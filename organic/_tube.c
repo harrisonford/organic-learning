@@ -42,12 +42,18 @@ void tube_run(int steps, const float *glot, const float *noise, int N, const flo
             njR[0] = rn * nL[0] + (1 + rn) * (L[ns] + R[ns - 1]);
         }
         /* air forced through a narrow place makes noise there, in step with how much air is moving */
-        *flow += 0.01f * (fabsf(R[k > 0 ? k - 1 : 0]) - *flow);
+        /* (how much air: what the glottis lets through, smoothed; not the wave at the narrow place, which holds the
+           noise itself: that fed on itself and the tube blew up, found 2026-11-28 16:19) */
+        *flow += 0.01f * (fabsf(glot[s]) - *flow);
         if (dk < thin) {
             float n = turb * noise[s] * (1 - dk / thin) * (*flow);
             jR[k] += n; jL[k] += n;
         }
-        for (int i = 0; i < N; i++) { R[i] = jR[i] * fade; L[i] = jL[i + 1] * fade; }
+        for (int i = 0; i < N; i++) {
+            R[i] = jR[i] * fade; L[i] = jL[i + 1] * fade;
+            if (!(R[i] > -50.0f && R[i] < 50.0f)) R[i] = 0;   /* a wave never grows without bound; nor may a fault */
+            if (!(L[i] > -50.0f && L[i] < 50.0f)) L[i] = 0;
+        }
         float lips = R[N - 1] * (A[N - 1] > 0 ? 1.0f : 0.0f);
         njL[M] = nR[M - 1] * lip_refl;
         for (int i = 1; i < M; i++) {
@@ -56,7 +62,11 @@ void tube_run(int steps, const float *glot, const float *noise, int N, const flo
             njR[i] = nR[i - 1] - w;
             njL[i] = nL[i] + w;
         }
-        for (int i = 0; i < M; i++) { nR[i] = njR[i] * fade; nL[i] = njL[i + 1] * fade; }
+        for (int i = 0; i < M; i++) {
+            nR[i] = njR[i] * fade; nL[i] = njL[i + 1] * fade;
+            if (!(nR[i] > -50.0f && nR[i] < 50.0f)) nR[i] = 0;
+            if (!(nL[i] > -50.0f && nL[i] < 50.0f)) nL[i] = 0;
+        }
         out[s] = lips + nR[M - 1] * (Av > 1e-6f ? 1.0f : 0.0f);
     }
 }

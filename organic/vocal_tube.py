@@ -69,6 +69,8 @@ class TubeTract:
         self.shape = (0.5, 0.0, 1.0, 0.0)  # at rest: the tongue low in the middle, the mouth open, the nose shut
         self.phase, self.pitch, self.flow = 0.0, 1.0, ctypes.c_float(0.0)
         self.drop = 1.0  # the pressure across the glottis, as a share of the lungs': it falls when no air can leave
+        self.at, self.speed = np.asarray(self.shape, np.float32), np.zeros(4, np.float32)  # where the muscles are, and how fast they move
+        self.lungs = 0.0  # the breath behind the voice now (0 none, 1 full): it comes up and dies away, it does not switch
 
     def __getstate__(self):
         return {k: v for k, v in self.__dict__.items() if k not in ("lib", "flow")}
@@ -77,6 +79,9 @@ class TubeTract:
         self.__dict__.update(d)
         self.lib, self.flow = _kernel(), ctypes.c_float(0.0)
         self.__dict__.setdefault("drop", 1.0)
+        self.__dict__.setdefault("at", np.asarray(self.shape, np.float32))
+        self.__dict__.setdefault("speed", np.zeros(4, np.float32))
+        self.__dict__.setdefault("lungs", 0.0)
 
     def _glottis(self, n, voiced):
         """n steps of the glottis: one rounded pulse a cycle that shuts faster than it opens (so the voice has
@@ -120,3 +125,35 @@ class TubeTract:
         from scipy.signal import resample_poly
         y = resample_poly(out, 1, 3)  # down to 16 kHz
         return np.clip(0.25 * y, -1, 1).astype(np.float32)
+
+    def voice(self, ms, target=None, breath=1.0, quick=5.0):
+        """The next `ms` of one breath (2026-11-28 16:17): in place of a sound for each gesture with a stop between, the
+        voice goes on while the muscles move. Each of the four is a mass on a spring drawn to its `target` (the shape
+        last asked for if none is given), as fast as it can without swinging past it; `quick` is the fastest rhythm
+        the mouth could keep, in cycles a second (a jaw manages five or six: to be checked). `breath` is how hard the
+        lungs push (0 to stop): the pressure comes up in some 50 ms and dies away in some 80, the pitch and the
+        loudness follow it, so a breath that runs out falls in pitch as a real one does. 16 kHz, float32."""
+        if target is not None:
+            self.shape = tuple(float(np.clip(v, 0, 1)) for v in target)
+        goal, w, breath = np.asarray(self.shape, np.float32), 2 * np.pi * quick, float(np.clip(breath, 0, 1))
+        steps = int(TUBE * ms / 1000) // 3 * 3
+        chunk, dt = 240, 240 / TUBE  # the muscles and the breath are moved every 5 ms
+        out, noise = np.zeros(steps, np.float32), self.rng.standard_normal(steps).astype(np.float32)
+        base = self.f0
+        for s in range(0, steps, chunk):
+            e = min(s + chunk, steps)
+            p0 = self.at.copy()
+            self.speed += dt * (w * w * (goal - self.at) - 2 * w * self.speed)  # a spring that just does not overshoot
+            self.at = np.clip(self.at + dt * self.speed, -0.05, 1.05)
+            self.lungs = float(np.clip(self.lungs + (breath - self.lungs) * (1 - np.exp(-dt / (0.05 if breath > self.lungs else 0.08))), 0, 1))
+            d0, d1 = diameters(*np.clip(p0[:3], 0, 1)), diameters(*np.clip(self.at[:3], 0, 1))
+            shut = float(d1[2:].min()) <= 0.0 and self.at[3] < 0.05
+            self.drop += ((0.0 if shut else 1.0) - self.drop) * (1 - np.exp(-dt / (0.07 if shut else 0.03)))
+            self.f0 = base * (0.8 + 0.2 * self.lungs)  # less breath, lower pitch
+            glot = self._glottis(e - s, self.drop * self.lungs ** 1.5) * np.float32(0.3 + 0.7 * self.lungs)
+            self.lib.tube_run(e - s, glot, noise[s:e].copy(), N, d0, d1, NOSE, self.nose, 0.4 * float(np.clip(p0[3], 0, 1)), 0.4 * float(np.clip(self.at[3], 0, 1)),
+                              NOSE_AT, self.R, self.L, self.nR, self.nL, 0.75, -0.85, 0.999, 0.3, 0.6, ctypes.byref(self.flow), out[s:e])
+        self.f0 = base
+        from scipy.signal import resample_poly
+        return np.clip(0.25 * resample_poly(out, 1, 3), -1, 1).astype(np.float32)
+

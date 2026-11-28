@@ -6307,3 +6307,27 @@ is much data:** 32,768 units level with 2,048 up to 10,000 photographs and 2–6
 second-order reader ahead of the Hebbian link at 100,000 by 5 points or more (as on every benchmark so far).
 If instead the 2,048-unit curve is flat from 20,000 on, the page's brain is already near what its eye allows;
 if it is still gaining two points a doubling at 100,000, I am wrong about the ceiling and data is the lever.
+
+### 2026-11-28 16:20 — A voice on one breath; and a fault in the tube that could have poisoned the hosted brain
+
+**Why it sounds robotic, the part that is the body's.** On the page each gesture is its own 200 ms sound with
+nothing between: inside a call, 65% of the time is silence, every sound starts and stops at full strength and
+at one pitch. No throat does that: an utterance is one breath, the voice goes on while the mouth moves, and
+pitch and loudness follow the pressure of the lungs. `TubeTract.voice` (in `organic/vocal_tube.py`) is that:
+the next stretch of one breath; the four muscles each a mass on a spring drawn to its target as fast as it can
+without swinging past (the fastest rhythm it could keep set at five cycles a second: mine, to be checked); the
+breath's pressure coming up in about 50 ms and dying in about 80, the pitch at 80–100% and the loudness
+following it. The same eighteen random shapes both ways (`experiments/tube_voice_check.py`): silent 10 ms
+frames inside a call 0.65 as now, 0.01 on one breath; the pitch along a call 390 → 364 → 262 Hz as the breath
+runs out. Four sounds sent to Kris; the brain does not use `voice` yet (its mouth is still a sound a gesture;
+the mouth's step in `organic/stream.py` has to be rebuilt to make sound as time passes, and the map from
+gesture to sound with it).
+
+**A fault of mine, found by that test.** The hiss at a narrow place was scaled by the wave at that place, which
+includes the hiss itself: it fed on itself, and with some shapes the tube's numbers grew without bound and
+became not-a-number. Twelve of eighteen random shapes did it in the longer sounds; in the 200 ms sounds the page
+uses I did not see it, but the hosted brain ran that code from 15:34 to 16:19, and a sound that is not a number
+would go into the mouth's own hearing and its map. **Mended:** the hiss follows the air the glottis lets
+through; no wave may pass a bound; 1,200 random shapes through both ways of sounding give no bad number and
+none clipped. The hosted brain was started again from the clean grown brain on the mended tube (16:19). What I
+should have done: run the thousand random shapes before the body went on the page, not after.
