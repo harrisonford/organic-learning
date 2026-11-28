@@ -6716,3 +6716,35 @@ twentieth a stretch), the rise from taking part (a tenth).
 will not be used equally: half of all activity carried by under a third of them, and some never active. If it
 is under 0.03, sets of units that each see a twenty-third of the code cannot stand in for prototypes that see
 all of it, and the share each unit reads is the next thing to vary.
+
+### 2026-11-28 18:54 — The bench holds; the first shaped layer is heading for chance too; what to vary next (said before)
+
+**The bench reproduces the run it was cut from:** the prototypes on the written-out stretches give 0.089 at the
+end (0.025 / 0.051 / 0.060 / 0.081 along the life) where the run itself gave 0.086 (the stretches are kept at
+half precision); the chance-wired layer gives 0.014 on the bench and gave 0.017 in its own run. The four-times-
+wider chance layer ended at 0.019 (control 0.007). So a design can be read on the bench in minutes.
+
+**The set-coded layer shaped by use, so far:** 0.010 / 0.020 / 0.013 at 1,000 / 2,500 / 5,000 captions (median
+rank 404 at 5,000 against the chance wiring's 437 and the prototypes' 270). I said 0.03–0.07 at the end; it is
+**heading under that**, a little better than chance wiring and no more. Its units are used unequally, as said
+(half of all activity carried by 286 to 457 of 2,048 units), and none is idle.
+
+**Why a set may fail where one winner works, before trying more** (reasoning, to be tested). The link reads a
+caption as the sum of its stretches' unit activity, and two captions are alike to it as far as those sums
+overlap. With one winner a stretch marks one unit in 1,024: two captions overlap only where they share a
+sound. With a twentieth of the layer answering every stretch, a dozen stretches light some four hundred of
+the 1,024 units: every caption's sum covers much of the layer and any two overlap by chance. And each unit
+judges a stretch by a twenty-third of its code, 178 numbers of 4,096, where a prototype judges by all of it.
+Biology's numbers leave room on both: the fly's 5–10% is for a layer reading about fifty channels; in
+auditory cortex under one cell in twenty answers a given sound, in the hippocampus's dentate gyrus about one
+in a hundred or fewer; and a cortical cell reads thousands of inputs, not six.
+
+**What I vary next on the bench, at 2,500 captions** (the prototypes there: 0.051; one number is ±0.007): how
+strongly the inhibitory unit holds the layer (so that about 5%, 1% or 0.2% of it answers a stretch) and how
+much of the code a unit reads (a twenty-third, a quarter, all). Nine settings of the chance-wired layer first
+(minutes each), then the shaped layer at the three best. This is a search over two numbers that biology
+leaves open, read on one measure: whatever comes out is a regime to be justified from biology and tested on
+another reader and seed, not a setting to keep because it scored.
+**What I say:** for chance wiring nothing reaches half the prototypes' number (all under 0.025): the units are
+not where the sound is, however sparse. For the shaped layer, with 1% or fewer answering and a quarter or
+more of the code read: 0.03–0.05 at 2,500.

@@ -65,6 +65,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-grid`** (2026-11-28 18:54, behind `organic-units-lab`; about 20 minutes): the chance-wired layer at
+  nine settings (5%, 1%, 0.2% of the layer answering; a unit reading a twenty-third, a quarter, all of the code),
+  2,500 captions each → out/bench/units_grid_fly_g*_f*.log; then the shaped layer at the three best. Said before:
+  VISION.md 18:54.
+- (READ 18:53: the bench gives the prototypes 0.089 where their run gave 0.086; chance wiring 0.014.)
+  `organic-online-dump`; `organic-units-lab` still running its third design (shaped: 0.013 at 5,000).
 - **`organic-online-dump`** (2026-11-28 18:05; MemoryMax 3000M; about 40 minutes): the prototypes' run on reader 2,
   seed 0, writing out the stretches the sound units are given → out/bench/stretches_top2_s0/ (about 2.4 GB) and
   out/bench/grounded_online_top2_live0.5_circuit_layerborn_dump_s0.log (its end must be 0.086). Then on the bench
@@ -2336,4 +2342,9 @@ Still Kris's own:
   layer** (`DUMP`, `experiments/units_lab.py`): a design is scored in minutes on the very same sound. The first
   design to try, said before (VISION.md 18:07): the set-coded layer with chance wiring whose links are shaped by
   use, allotment by excitability in place of the counter.
+- 2026-11-28 18:54 Health at 18:53: the one known alert (`organic-photo`); 9.3 GB available, 410 GB free. **The
+  bench holds** (prototypes 0.089 on it, 0.086 in their own run). **The first shaped set-coded layer is heading
+  for chance** (0.013 at 5,000; I said 0.03–0.07 at the end). Reasoned why a set of a twentieth of the layer,
+  each unit judging by a twenty-third of the code, may fail where one winner judging by all of it works; nine
+  settings of sparseness and of how much a unit reads are queued on the bench, said before (VISION.md 18:54).
 

@@ -76,7 +76,9 @@ class Fly:
     def __init__(self, k, dim, seed, shaped=False):
         self.r = np.random.default_rng(seed)
         self.mask = self.r.random((k, dim)) < FAN
-        self.W = self.mask.astype(np.float32)
+        # a link that exists has a strength of its own, by chance (2026-11-28 18:54: with every link alike, a unit that
+        # read the whole code was the same as every other)
+        self.W = (self.mask * self.r.random(self.mask.shape)).astype(np.float32)
         self.W /= np.linalg.norm(self.W, axis=1, keepdims=True)
         self.shaped, self.use, self.share = shaped, np.zeros(k), []
         self.exc = np.zeros(k, np.float32)  # each unit's own excitability: wanders slowly, a little up when it has taken part
