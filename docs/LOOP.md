@@ -74,7 +74,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   (`experiments/mouth_turns_check.py` on the level-2 brain) → out/bench/mouth_turns_level2500_s0.log. Said before:
   VISION.md 12:29.
 - (READ 12:27.) `organic-online-layer-born-seeds` (0.091, 0.077) and `organic-two-voices-allborn` (both pairs).
-- **Hosted on the page since 12:53: the childhood's level 3** (5,000 captions) **with the drive on** (LIVE.md decision 24; levels 1 and 2 from 11:42 and 12:28; the brain Kris used at 12:46: out/live/brain_s0.before-1128-125201.pkl). As each later level is kept
+- **Hosted on the page since 13:18: the childhood's level 4** (7,500 captions, 8.7 hours lived) **with the drive on** (LIVE.md decision 24). **Kris, 13:17: keep the latest best model, clean up the rest**: the brains kept aside and levels 1–3 are deleted; `host_level.sh` now replaces. When the last level (8,927) is kept: host it, test, host it clean, delete level 4. As each later level is kept
   (2,500 about 12:20; 5,000 about 13:30; 7,500 about 14:40; the end about 15:20): if the page is asleep, host it
   (`~/kid-a/live/host_level.sh out/live_raised/brain_s0_level<N>.pkl`), run the page test, host it again clean
   (`KEEP=0`), tell Kris. Kris's ten-minute brain of the morning: out/live/brain_s0.kris-1052.pkl.
@@ -2142,4 +2142,8 @@ Still Kris's own:
   the brain before starting the bridge. **Next:** the sound-to-input mapping of the drive, looked at with
   observations and not tuned; the own-voice survey and its organic check; host levels 4 and 5; the paper's
   figures with the seeds.
+- 2026-11-28 13:19 **Kris: "you can keep the latest best model clean up the rest".** Level 4 (7,500 captions: typed
+  letters 0.086 in the first ten of 1,000, the sound 0.140 in the first ten of 300) hosted and tested; the two
+  brains kept aside from his sessions and levels 1–3 deleted (five files, about 730 MB); hosting replaces from
+  now on. Not touched: the ended lives' brains (a separate decision of his, still open).
 

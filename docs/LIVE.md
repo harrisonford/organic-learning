@@ -245,7 +245,8 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     letters call up. **Level 1 (1,000 captions) hosted 11:42.** What a visitor should know: it remembers its
     childhood by letters far better than by sound; it was raised on one reader's voice and will find little in
     another's; it still babbles without waiting (decision pending the drive, VISION.md 11:19). A newer level
-    replaces the hosted brain and does not contain what a visitor taught the older one. The childhood
+    replaces the hosted brain and does not contain what a visitor taught the older one (Kris, 13:17: only the
+    latest best model is kept; older levels and visitors' session brains are deleted). The childhood
     photographs are COCO's (various Creative Commons licences): fine on a private page, to be checked before
     anything public.
 23. **Letters and sound have a tile each** (a sound no longer wipes what a word called up), a typed line keeps
