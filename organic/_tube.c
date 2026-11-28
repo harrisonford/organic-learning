@@ -9,7 +9,8 @@ static float refl(float a, float b) { float s = a + b; return s < 1e-9f ? 0.999f
 
 void tube_run(int steps, const float *glot, const float *noise, int N, const float *d0, const float *d1,
               int M, const float *nd, float v0, float v1, int ns, float *R, float *L, float *nR, float *nL,
-              float glot_refl, float lip_refl, float fade, float thin, float turb, float *flow, float *out)
+              float glot_refl, float lip_refl, float fade, float thin, float turb, float *flow, float *out,
+              float soft, float *lips_lp, float *nose_lp)
 {
     float jR[64], jL[64], njR[32], njL[32];
     for (int s = 0; s < steps; s++) {
@@ -26,7 +27,10 @@ void tube_run(int steps, const float *glot, const float *noise, int N, const flo
         float v = v0 + t * (v1 - v0);
         float Av = v * v;
         jR[0] = L[0] * glot_refl + glot[s];
-        jL[N] = R[N - 1] * lip_refl;
+        /* at the open end the high notes leave and the low ones turn back: what is reflected is the wave smoothed
+           (`soft`: how much of each step's change it follows), so the high resonances are damped as in a mouth */
+        *lips_lp += soft * (R[N - 1] - *lips_lp);
+        jL[N] = *lips_lp * lip_refl;
         for (int i = 1; i < N; i++) {
             float r = refl(A[i - 1], A[i]);
             float w = r * (R[i - 1] + L[i]);
@@ -55,7 +59,8 @@ void tube_run(int steps, const float *glot, const float *noise, int N, const flo
             if (!(L[i] > -50.0f && L[i] < 50.0f)) L[i] = 0;
         }
         float lips = R[N - 1] * (A[N - 1] > 0 ? 1.0f : 0.0f);
-        njL[M] = nR[M - 1] * lip_refl;
+        *nose_lp += soft * (nR[M - 1] - *nose_lp);
+        njL[M] = *nose_lp * lip_refl;
         for (int i = 1; i < M; i++) {
             float r = refl(nd[i - 1] * nd[i - 1], nd[i] * nd[i]);
             float w = r * (nR[i - 1] + nL[i]);

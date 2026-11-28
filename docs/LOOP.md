@@ -2285,4 +2285,12 @@ Still Kris's own:
   15.3% at 100,000 (said 11–15%), about a point a doubling; a link sixteen times larger is level (I said 2–6
   points ahead: wrong); a second-order reader on the same units is 6.5 points ahead at 100,000 and steeper: the
   reader limits, not the amount or the size.
+- 2026-11-28 17:03 **Kris heard the one-breath voice: static, no words, eyes not on things** (VISION.md 17:03). The
+  static was four faults of the body (a corner in the glottal flow, pitch trembling inside a cycle, breath that
+  did not die with the breath, joins between pieces): mended, measured, hosted 17:01. Told him why it cannot
+  answer in words and what is proposed (the lives' next-unit cells brought onto the clock for letters, with
+  growth, after the sequences survey). His point on size taken: bigger is to be tried when the structure can
+  grow. The household at 7,500 captions is at chance from the sound; the scaling run is flat with more captions
+  of the same photographs. **Next:** the two surveys (structure, sequences) and their organic checks; the
+  household's last reading; the first growth probe.
 

@@ -28,6 +28,7 @@ import numpy as np
 
 RATE, TUBE = 16000, 48000
 N, NOSE, NOSE_AT = 10, 6, 4  # sections of the mouth's tube and of the nose; the section before which the nose leaves
+SOFT = 0.45  # how much of a step's change the open end turns back (1: all of it, no loss of the high notes); mine, to be checked by ear
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -37,7 +38,7 @@ def _kernel():
         subprocess.run(["cc", "-O2", "-shared", "-fPIC", "-o", so, src, "-lm"], check=True)
     lib = ctypes.CDLL(so)
     f, fp, i = ctypes.c_float, np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS"), ctypes.c_int
-    lib.tube_run.argtypes = [i, fp, fp, i, fp, fp, i, fp, f, f, i, fp, fp, fp, fp, f, f, f, f, f, ctypes.POINTER(f), fp]
+    lib.tube_run.argtypes = [i, fp, fp, i, fp, fp, i, fp, f, f, i, fp, fp, fp, fp, f, f, f, f, f, ctypes.POINTER(f), fp, f, ctypes.POINTER(f), ctypes.POINTER(f)]
     lib.tube_run.restype = None
     return lib
 
@@ -68,16 +69,19 @@ class TubeTract:
         self.nose = np.concatenate([np.linspace(0.4, 1.2, NOSE // 2), np.linspace(1.2, 0.5, NOSE - NOSE // 2)]).astype(np.float32)
         self.shape = (0.5, 0.0, 1.0, 0.0)  # at rest: the tongue low in the middle, the mouth open, the nose shut
         self.phase, self.pitch, self.flow = 0.0, 1.0, ctypes.c_float(0.0)
+        self.lip, self.nostril, self._fir = ctypes.c_float(0.0), ctypes.c_float(0.0), None
         self.drop = 1.0  # the pressure across the glottis, as a share of the lungs': it falls when no air can leave
         self.at, self.speed = np.asarray(self.shape, np.float32), np.zeros(4, np.float32)  # where the muscles are, and how fast they move
         self.lungs = 0.0  # the breath behind the voice now (0 none, 1 full): it comes up and dies away, it does not switch
 
     def __getstate__(self):
-        return {k: v for k, v in self.__dict__.items() if k not in ("lib", "flow")}
+        return {k: v for k, v in self.__dict__.items() if k not in ("lib", "flow", "lip", "nostril")}
 
     def __setstate__(self, d):
         self.__dict__.update(d)
         self.lib, self.flow = _kernel(), ctypes.c_float(0.0)
+        self.lip, self.nostril = ctypes.c_float(0.0), ctypes.c_float(0.0)
+        self.__dict__.setdefault("_fir", None)
         self.__dict__.setdefault("drop", 1.0)
         self.__dict__.setdefault("at", np.asarray(self.shape, np.float32))
         self.__dict__.setdefault("speed", np.zeros(4, np.float32))
@@ -87,17 +91,34 @@ class TubeTract:
         """n steps of the glottis: one rounded pulse a cycle that shuts faster than it opens (so the voice has
         overtones), the cycle a little irregular and its pitch drifting, breath always there and more when the
         folds are slack."""
-        f = self.f0 * self.pitch * (1 + 0.015 * self.rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1)))
-        ph = (self.phase + np.cumsum(f / TUBE)) % 1.0
+        # the pitch wanders a little from one cycle to the next (about half a percent) and drifts slowly; it does not
+        # tremble inside a cycle (as first written it did, which roughened the voice)
+        self.jit = 0.8 * getattr(self, "jit", 0.0) + 0.004 * float(self.rng.standard_normal())
+        ph = (self.phase + np.cumsum(np.full(n, self.f0 * self.pitch * (1 + self.jit) / TUBE))) % 1.0
         self.phase = float(ph[-1])
         self.pitch = float(np.clip(self.pitch + 0.004 * self.rng.standard_normal(), 0.9, 1.12))
-        opening = 0.62 - 0.12 * self.tense  # the share of a cycle the folds take to open
-        closing = 0.16 - 0.06 * self.tense
+        opening = 0.6 - 0.12 * self.tense  # the share of a cycle the folds take to open
+        closing = 0.26 - 0.1 * self.tense  # and to shut: quicker, which is what gives the voice its overtones
+        # (2026-11-28 17:00) The flow has no corner anywhere (it eases out of opening and into shutting): with a
+        # corner at the moment of closure every cycle rang the whole tube like a click, and a third of the sound was
+        # hiss between the notes. Breath is in proportion to the air that is passing, and soft.
         x = np.where(ph < opening, 0.5 * (1 - np.cos(np.pi * ph / opening)),
-                     np.where(ph < opening + closing, np.cos(0.5 * np.pi * (ph - opening) / closing), 0.0))
+                     np.where(ph < opening + closing, 0.5 * (1 + np.cos(np.pi * (ph - opening) / closing)), 0.0))
         pulse = np.diff(x, prepend=x[0]) * (TUBE / self.f0) * 0.12  # what drives the tube is how fast the flow changes
-        breath = (0.03 + 0.05 * (1 - self.tense)) * self.rng.standard_normal(n) * (0.4 + 0.6 * x)
-        return (voiced * pulse + breath).astype(np.float32)  # breath passes whether or not the folds vibrate
+        breath = (0.004 + 0.012 * (1 - self.tense)) * self.rng.standard_normal(n) * (0.3 + 0.7 * x)
+        return (voiced * (pulse + breath)).astype(np.float32)
+
+    def _out(self, out):
+        """From the tube's 48,000 steps a second down to 16 kHz, as one unbroken sound from call to call (the filter
+        keeps what it holds between pieces: taken a piece at a time, every join clicked)."""
+        from scipy.signal import firwin, lfilter
+        if getattr(self, "_fir", None) is None:
+            self._fir = firwin(63, 7000, fs=TUBE).astype(np.float32)
+            self._zi, self._skip = np.zeros(62, np.float32), 0
+        y, self._zi = lfilter(self._fir, [1.0], out, zi=self._zi)
+        y = y[self._skip::3]
+        self._skip = (self._skip - len(out)) % 3
+        return np.clip(0.25 * y, -1, 1).astype(np.float32)
 
     def say(self, shape, ms=200, voiced=1.0, move=0.6):
         """`ms` of sound while the tract goes from the shape it has to `shape` (in the first `move` of the time, easing
@@ -120,11 +141,10 @@ class TubeTract:
             self.drop += ((0.0 if shut else 1.0) - self.drop) * (1 - np.exp(-(e - s) / TUBE / (0.07 if shut else 0.03)))
             glot[s:e] *= np.float32(self.drop)
             self.lib.tube_run(e - s, glot[s:e].copy(), noise[s:e].copy(), N, d0, d1, NOSE, self.nose, 0.4 * float(p0[3]), 0.4 * float(p1[3]),
-                              NOSE_AT, self.R, self.L, self.nR, self.nL, 0.75, -0.85, 0.999, 0.3, 0.6, ctypes.byref(self.flow), out[s:e])
+                              NOSE_AT, self.R, self.L, self.nR, self.nL, 0.75, -0.85, 0.999, 0.3, 0.6, ctypes.byref(self.flow), out[s:e],
+                              SOFT, ctypes.byref(self.lip), ctypes.byref(self.nostril))
         self.shape = shape
-        from scipy.signal import resample_poly
-        y = resample_poly(out, 1, 3)  # down to 16 kHz
-        return np.clip(0.25 * y, -1, 1).astype(np.float32)
+        return self._out(out)
 
     def voice(self, ms, target=None, breath=1.0, quick=5.0):
         """The next `ms` of one breath (2026-11-28 16:17): in place of a sound for each gesture with a stop between, the
@@ -150,10 +170,10 @@ class TubeTract:
             shut = float(d1[2:].min()) <= 0.0 and self.at[3] < 0.05
             self.drop += ((0.0 if shut else 1.0) - self.drop) * (1 - np.exp(-dt / (0.07 if shut else 0.03)))
             self.f0 = base * (0.8 + 0.2 * self.lungs)  # less breath, lower pitch
-            glot = self._glottis(e - s, self.drop * self.lungs ** 1.5) * np.float32(0.3 + 0.7 * self.lungs)
+            glot = self._glottis(e - s, self.drop * self.lungs ** 1.5)  # breath and voice alike die with the air
             self.lib.tube_run(e - s, glot, noise[s:e].copy(), N, d0, d1, NOSE, self.nose, 0.4 * float(np.clip(p0[3], 0, 1)), 0.4 * float(np.clip(self.at[3], 0, 1)),
-                              NOSE_AT, self.R, self.L, self.nR, self.nL, 0.75, -0.85, 0.999, 0.3, 0.6, ctypes.byref(self.flow), out[s:e])
+                              NOSE_AT, self.R, self.L, self.nR, self.nL, 0.75, -0.85, 0.999, 0.3, 0.6, ctypes.byref(self.flow), out[s:e],
+                              SOFT, ctypes.byref(self.lip), ctypes.byref(self.nostril))
         self.f0 = base
-        from scipy.signal import resample_poly
-        return np.clip(0.25 * resample_poly(out, 1, 3), -1, 1).astype(np.float32)
+        return self._out(out)
 

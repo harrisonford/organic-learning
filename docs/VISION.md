@@ -6482,3 +6482,53 @@ With one more caption of each photograph (234,574 captions): 0.151 / 0.162 / 0.2
   said 5 or more), and its curve is steeper. So the answer to "would more data keep increasing performance" is:
   for this brain a little, for a better learner on the same senses a good deal more. The gain is in how it
   learns, not in more of it or bigger.
+
+### 2026-11-28 17:03 — Kris hears the one-breath voice: static, no words, eyes not on things. What was mended, and what he is owed
+
+**Kris, 16:56** (shortened): "the model is not responding words to me still babbling it has a lot of static the
+voice and a bit more when finishes talking ... i thought the model was able to talk back words at least why
+havent we achieved that do we need to feed it more conversations between two people? fixations are not focusing
+on things correctly either the only thing that works and feels hacky is typing a single word and showing me the
+picture ... it may very well be that we are missing a ton of human features and brain scale architecture even if
+numbers tell us numbers dont do it ... initial size numbers should not deter us from trying with bigger
+architectures of course constrained to hardware".
+
+**The static was mine, four faults in the body, measured and mended** (`organic/vocal_tube.py`, `_tube.c`):
+(1) the glottal flow had a corner at the moment of closure, so every cycle struck the tube like a click and the
+high resonances rang (jumps of half the full scale from one sample to the next); now it eases in and out;
+(2) the pitch trembled inside each cycle (my "jitter" was applied sample by sample); now it wanders a little
+from cycle to cycle; (3) the breath's hiss did not die with the breath (it stayed at three tenths), which is
+the "bit more when it finishes"; now breath and voice die together: 300–400 ms after a call the tract is at
+−75 dB where it was at −49; (4) each 50 ms piece was taken down to 16 kHz by itself, so every join clicked,
+twenty times a second; now one unbroken filter. And the open end now turns back less of the high notes, as a
+mouth does (how much: mine, to be judged by ear). After: the part of the sound above 4 kHz is 22 dB under the
+whole; the voice stands 11 dB over what is not voice (a rough measure, by how well the sound repeats at its
+pitch); 600 random shapes give no bad number and none clipped. Hosted 17:01. Whether it is still "static" to
+an ear I cannot tell.
+
+**Why it does not answer in words** (said to him plainly). Nothing in the real-time brain has ever been able to:
+it ties sounds and letters to sight and that is all. The brains of this project that answered in words are the
+staged lives' (in letters, about 0.46 above blind answering at first words), and they did it with one thing the
+real-time brain lacks: cells that learn, from what an adult says next, which unit comes next, given what is in
+view and what was just heard. More conversations would not help it now: there is nothing in it that could use
+them. They will matter when it has that, and again when being answered is what teaches it to wait.
+**Proposed, pending the sequences survey:** bring that mechanism onto the clock for letters first (predict the
+next letter from what the eye holds and the letters just before; then let it type what it predicts), because
+letters need no mouth; speech follows the speaking path. Flagged as he asked: as the lives had it this is one
+dense layer of fixed size, so it is to be designed with growth from the start (the lives' word cells did come
+into being one at a time) and not copied over.
+
+**The eyes:** not mended. The rate is an infant's now; what draws the eye is still colour contrast and motion
+over nine places. The vision survey's order stands (what a newborn's eye is drawn by; pursuit after direction
+selectivity).
+
+**Size:** he is right that today's numbers do not settle it. What they tested is more units of the same flat
+kind read the same way (four times the sound units; sixteen times the link). They say nothing about depth, a
+structure that grows, or a better rule at size. The machine: eight cores, 15 GB, and an 8 GB graphics card that
+at present only serves the staged world's judge and could carry large matrices without any backpropagation.
+Bigger is to be tried when the structure can grow, within that.
+
+**Two runs.** The household of thirty voices at 7,500 captions: 0.040 and 0.030 in the first ten of 300 from
+the sound (chance 0.033); its last reading is being made. The scaling run with the photographs' other captions:
+flat (0.148 / 0.162 / 0.235 for the page's link, the sixteen-times link, the second-order reader at 351,861
+captions).
