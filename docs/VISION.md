@@ -6644,3 +6644,38 @@ hears a stranger (0.013–0.033), and far below what the one-reader brain hears 
 hosted. The structure survey's reading: competition with nothing to gate it does not hold under input that
 keeps changing, and infants too begin tied to a talker. It is the test the new sound layer has to pass that
 the old one failed.
+
+### 2026-11-28 17:34 — The sound layer as the fly's, read: chance. A layer that learns nothing is not enough
+
+Reader 2, everything else as before, the 2,048 sound units wired by chance and never learned, a set of them
+held active by one inhibitory unit (5.1% of the layer for a stretch, 3.0–8.2%: the fly's range, as meant).
+The right caption in the first ten of 1,000:
+
+| captions heard | 1,000 | 2,500 | 5,000 | 7,500 | 8,927 |
+|---|---|---|---|---|---|
+| units wired by chance, a set active (this run) | 0.013 | 0.016 | 0.018 | 0.019 | **0.017** (median rank 446) |
+| prototypes claimed by one winner (three seeds) | 0.032 | 0.048 | 0.059 | 0.072 | 0.086 / 0.091 / 0.077 |
+
+The control (captions tied to other photographs): 0.013, median rank 476.
+
+**I said 0.05–0.09. Wrong, plainly: it is at chance** (a median rank of 446 against the control's 476 is all
+that separates them). The layer that has learned nothing hands the link nothing it can use.
+
+**Why, as far as I can see it** (two reasons, not yet told apart):
+1. *It is not an expansion.* The fly's layer is thirteen times wider than what it reads (about 150 inputs to
+   2,000 cells). Ours reads a stretch's code of 4,096 numbers (6,144 for three stretches) into 1,024 units: four
+   to six times *narrower*. The survey's "16 to 1" counted the 128 detectors, and I took it over without
+   checking what the units actually read. A chance wiring that narrows throws most of the code away.
+2. *The prototypes were learned, and that learning was doing the work.* A prototype sits where the sound's
+   stretches actually fall; a chance direction does not. In the fly the layer need not learn because its
+   input is a few dozen well-separated channels; ours is a dense code in which what tells two syllables apart
+   is a small part of what varies.
+Either way the conclusion for the design stands on the survey's own words: the fly's layer is the smallest
+form, and "Hebbian shaping of them is the better version". The set of active units held by inhibition stays
+(it is what biology has in place of one winner); what was wrong was to take away the learning with the
+winner. The learning has to come back as *links that form and are pruned*, not as prototypes claimed at once.
+
+**Two things started from this.** A check of reason 1, said before it runs: the same layer four times wider
+(4,096 units of each sort, so about as many units as numbers read). **What I say:** it rises but stays far
+under the prototypes, 0.02–0.04; if it reaches 0.06 the width was the whole story. And the design of the layer
+that learns by forming and pruning links (next entry, before it is built).
