@@ -6853,3 +6853,44 @@ with homeostasis at gain 5,000 and 50,000 reading all of the code, and at gain 5
 **What I say is what I said before these runs were void, unchanged**, since nothing valid has been seen:
 chance wiring under 0.025 everywhere; the shaped layer with few answering and much read 0.03–0.05; with
 homeostasis 0.04–0.055.
+
+### 2026-11-28 19:50 — The reruns, now with a layer at rest: what holds, what does not
+
+At 2,500 captions; the prototypes there 0.051, median rank 329; chance 0.010, rank 500.
+
+**Chance wiring, never learned** (twelve settings: 6%, 1%, 0.2%, 0.1% of the layer answering; a unit reading a
+twenty-third, a quarter, all of the code): 0.007–0.019, median ranks 450–508. **Said: under 0.025 everywhere.
+Held: chance at every setting.** So what I told Kris at 17:33 stands after all, now on a layer that is at
+rest: a layer that has not learned where the sound is gives the link nothing.
+
+**The shaped layer** (links moved by use; a unit reads all of the code unless said):
+
+| inhibition | homeostasis | score | median rank | of 2,048 units: carry half of all activity / never active |
+|---|---|---|---|---|
+| about 3 units answer | none | 0.017 | 452 | 23 / 1,715 |
+| about 3 units answer | yes | **0.029** | **336** | 957 / 0 |
+| 1 or 2 answer | none | 0.013 | 460 | 16 / 1,951 |
+| 1 or 2 answer | yes | **0.036** | **325** | 944 / 0 |
+| about 8 answer, a unit reads 1/23 | none | 0.014 | 454 | 129 / 33 |
+
+- **Without homeostasis: chance** (said 0.03–0.05: wrong), and this time the cause is seen on a layer at rest:
+  sixteen to twenty-three units take half of everything and most of the layer is never used. What I wrote at
+  19:17 without evidence now has it.
+- **With homeostasis: 0.029 and 0.036** (said 0.04–0.055: a little under on the score; the median rank, 325 and
+  336, is the prototypes' 329). One number each, ±0.007.
+
+**What this is and is not.** A unit held back when it has been busier than the layer is what the prototypes'
+counter did. So the layer that works is the prototypes' layer with two things changed: its units are **born
+by chance and become something by use** (no unit is claimed by the first stretch that arrives), and **up to a
+few answer** instead of exactly one. Both changes cost little. It is not yet a layer whose links form and are
+pruned, and the homeostasis is still a count against the layer's average, not a cell's own threshold tracking
+its own rate over time.
+
+**Next on the bench, said before.**
+1. Larger sets with homeostasis (about 1% and 6% of the layer answering, all of the code read): by the reasoning
+   of 18:54 they blur the caption's sum. **0.02–0.03 at 1%, 0.01–0.02 at 6%.**
+2. The whole life for the three-unit layer with homeostasis (prototypes: 0.089). **0.06–0.08.**
+3. Still running: a unit reading a twenty-third of the code, with homeostasis. **0.015–0.03**: a unit that sees
+   178 numbers of 4,096 cannot tell stretches apart well. If so, that is where links that form and are pruned
+   would earn their place: a unit that drops the links it uses least and tries new ones should climb from
+   there towards the full reading while keeping a twenty-third. That is the design after these.
