@@ -65,6 +65,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-links2`** (2026-11-28 20:15; about 25 minutes): both mechanisms at the budget, at a quarter, then
+  whole lives → out/bench/units_links2_*.log. Said before: VISION.md 20:15.
+- (READ 20:14: `organic-units-links`: shaped wiring beats chance wiring of the same size by thirty places of rank;
+  the run with both was over its budget, a flaw of the rule, mended.)
 - **`organic-units-links`** (2026-11-28 20:05; about 25 minutes): links that form and are pruned, five wirings at 2,500
   captions → out/bench/units_links_*.log. Said before: VISION.md 20:05.
 - (READ 20:03: `organic-units-next`: the three-unit layer with homeostasis over the whole life 0.085, level with the
@@ -2386,4 +2390,8 @@ Still Kris's own:
   the code read is near chance as said. The same design read 0.029 and 0.050 at 2,500 in two runs: single scores
   are looser than I quoted. **Links that form and are pruned** (overproduced and pruned; turnover that closes as a
   unit matures) are on the bench, said before (VISION.md 20:05).
+- 2026-11-28 20:15 **Links that form and are pruned, first reading:** a twenty-third by chance rank 450; with
+  turnover 420; overproduced and pruned 423; a quarter by chance 371; full 336–348. As said: a little better than
+  chance wiring, under the full reading. The run with both (380) was over budget by a flaw in my pruning rule;
+  mended and running again with the survival of new links printed, and whole lives; said before (VISION.md 20:15).
 

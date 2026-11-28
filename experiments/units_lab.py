@@ -132,24 +132,33 @@ class Fly:
                 g = a[act] / a[act].max()  # the more a unit is driven above the inhibition, the more it learns
                 self.use[act] += g
                 rate = (g / (1 + self.use[act] / 5))[:, None]
+                added = np.zeros(len(act), int)
                 if TURN:  # new links at chance places, starting at nothing
-                    for i in act:
+                    for j, i in enumerate(act):
                         new = self.r.integers(0, len(s), int(TURN * self.budget))
                         new = new[~self.mask[i, new]]
                         self.mask[i, new], self.W[i, new] = True, 0.0
                         self.formed += len(new)
+                        added[j] = len(new)
+                        self.fresh = getattr(self, "fresh", {})
+                        self.fresh[int(i)] = new
                 # a unit moves towards what it sees of the stretch, at unit length (2026-11-28 20:05: until now towards
                 # the part it sees at that part's own small length, which made a unit that reads little learn slowly)
                 W = self.W[act] + rate * (unit(s[None, :] * self.mask[act]) - self.W[act])
                 if TURN or BORN:  # the weakest links go: down to the budget, at most a tenth of a unit's links at a time
                     for j, i in enumerate(act):
                         n = int(self.mask[i].sum())
-                        drop = min(n - self.budget, max(int(TURN * self.budget), n // 10))
+                        # (2026-11-28 20:15) down to the budget: what was just added, and while the unit is over its
+                        # budget a tenth of its links besides (before, a unit born with too many that also tried new
+                        # links stopped losing them at about twice its budget: the run "both" of 20:14 is not at budget)
+                        drop = min(n - self.budget, int(added[j]) + (n // 10 if n - added[j] > self.budget else 0))
                         if drop > 0:
                             links = np.nonzero(self.mask[i])[0]
                             out_ = links[np.argpartition(np.abs(W[j, links]), drop - 1)[:drop]]
                             self.mask[i, out_], W[j, out_] = False, 0.0
                             self.pruned += drop
+                            if added[j]:  # how many of the links just tried outlived this pruning
+                                self.kept = getattr(self, "kept", 0) + int(self.mask[i, self.fresh[int(i)]].sum())
                 self.W[act] = W / (np.linalg.norm(W, axis=1, keepdims=True) + 1e-8)
                 self.exc[act] += EXCUP * g  # taking part leaves a unit a little readier (it fades below)
             self.exc += -0.01 * self.exc + 0.05 * self.r.standard_normal(len(self.exc)).astype(np.float32)  # and it wanders
@@ -178,13 +187,13 @@ def read(name):
     say(f"{name}: photograph -> its caption among {len(Bt)}: {rec(r)}; median rank {np.median(r) + 1:.0f}")
 
 
-M, mean = np.zeros((2 * K23, V_life.shape[1]), np.float32), np.zeros(2 * K23, np.float32)
+M, mean, seen = np.zeros((2 * K23, V_life.shape[1]), np.float32), np.zeros(2 * K23, np.float32), [0, 0]
 last = min(LIFE, MAXU or LIFE)
 for c in range(last):
     b = bag(c, True)
     mean += (b - mean) / (c + 1)
     M += unit(b - mean)[:, None] * V_life[c][None, :]
-    if c + 1 in (1000, 2500, 5000, 7500) or c + 1 == last:
+    if c + 1 in (250, 1000, 2500, 5000, 7500) or c + 1 == last:
         read(f"after {c + 1} captions")
         if DESIGN != "proto":
             u = np.sort(np.concatenate([pairs.used(), triples.used()]))[::-1]
@@ -195,4 +204,7 @@ for c in range(last):
             say(msg)
             if TURN or BORN:
                 L = np.concatenate([pairs.mask.sum(1), triples.mask.sum(1)])
-                say(f"   links a unit: median {int(np.median(L))} (from {int(L.min())} to {int(L.max())}) of {int(DP)} and {int(DT)} lines; formed so far {pairs.formed + triples.formed}, pruned {pairs.pruned + triples.pruned}")
+                f, k = pairs.formed + triples.formed, getattr(pairs, "kept", 0) + getattr(triples, "kept", 0)
+                say(f"   links a unit: median {int(np.median(L))} (from {int(L.min())} to {int(L.max())}) of {int(DP)} and {int(DT)} lines; formed so far {f}, pruned {pairs.pruned + triples.pruned}"
+                    + (f"; of the links tried since the last reading, {(k - seen[1]) / max(f - seen[0], 1):.3f} outlived the pruning that followed" if TURN else ""))
+                seen[:] = [f, k]

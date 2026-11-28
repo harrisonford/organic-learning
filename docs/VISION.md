@@ -6944,3 +6944,33 @@ reading. If it reaches the full reading's rank (about 340) with a twenty-third o
 the code and the links are doing something I did not foresee. Whatever the score, the mechanism is the
 philosophy's and stays as the way wiring comes about; the observations to keep are how many links are formed
 and pruned and when the turnover dies down.
+
+### 2026-11-28 20:15 — Links that form and are pruned: the first reading, a flaw in one run, the next said
+
+At 2,500 captions, about 3 units answering, homeostasis (the full reading: rank 336–348; chance: 500):
+
+| the wiring of a unit | score | median rank | I said (rank) |
+|---|---|---|---|
+| a twenty-third of the lines, by chance | 0.018 | 450 | 420–450 |
+| the same, with turnover | 0.029 | 420 | 390–430 |
+| born with a quarter, pruned by use to a twenty-third | 0.024 | 423 | 380–420 |
+| both | 0.032 | 380 | as the better of the two |
+| a quarter of the lines, by chance (reference) | 0.034 | 371 | 340–380 |
+
+**As said: wiring shaped by use beats chance wiring of the same size by a little** (thirty places of median
+rank) and stays under the full reading. One run each; the two mechanisms agree with each other.
+**The run with both is not a fair reading:** my pruning rule let a unit that was born with too many links and
+also tried new ones stop at about twice its budget (median 259 links where the budget averages 222, up to
+407). Its better rank may be its extra links. Mended (what was just added goes, and a tenth besides while the
+unit is over its budget); it runs again.
+Ten million links were tried and nearly as many pruned in 2,500 captions; whether that turnover dies down as
+units mature was not printed. It is now: of the links tried, the share that outlives the pruning that follows.
+
+**Running** (`organic-units-links2`), **said before:**
+- both, at the budget this time: **rank 400–425** (the 380 was the extra links);
+- the same two mechanisms at a quarter (born reading everything, pruned by use to a quarter, with turnover):
+  **rank 345–370**, a little better than a quarter by chance (371), close to the full reading;
+- the share of tried links that survive: **falls with the life**, from about four in ten in the first
+  captions to under two in ten by 2,500 and under one in ten by the end;
+- over the whole life (the full reading 0.085, rank 226): both at a twenty-third **0.03–0.05**, the shaped
+  quarter **0.06–0.08**.
