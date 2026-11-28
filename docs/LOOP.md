@@ -2201,4 +2201,14 @@ Still Kris's own:
   300: level with each other, as hoped, early); the test of four times the sound units is at 1,000 captions
   (0.023). **Next:** the tube tract as a probe (steps 0 and 1), checked by spectra; read the household and the
   size test as they end; the own-voice gate's design.
+- 2026-11-28 14:52 Health at 14:45: one alert, the same as 13:25: `organic-photo` has written nothing for 32 hours.
+  **Found why:** a free model it uses answers 404 (withdrawn), and each day's budget goes on failures (its log:
+  out/annotate.log). No staged life runs, so nothing waits on it; to mend (another free model, docs/WORLD.md)
+  before the next staged life, not before. **The tube vocal tract is built and checked as a body** (VISION.md
+  14:51; `organic/vocal_tube.py`, `organic/_tube.c`, `experiments/tube_tract_check.py`): right resonances for a
+  7.3 cm tube, three distinct vowels, the lips' closing bends the resonances as a "b" does, silence when shut, a
+  hum through the nose, a hiss through a narrow place; 11 ms for 200 ms of sound. Four sounds sent to Kris to
+  hear. Running: the household childhood (2,250 captions at 14:40), the test of four times the sound units
+  (0.046 at 2,500). **Next:** Kris's ear on the sounds; the own-voice gate's design (step 2 needs it and the
+  tube); read the two runs.
 

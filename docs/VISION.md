@@ -6161,3 +6161,44 @@ word; adult recordings replayed.
 filters; a tube tract is a few hundred). Step 2 is the first that touches the brain and waits for both the
 tube and the own-voice gate. I will build the tube as a probe, check its vowels and closures by their spectra
 (I cannot hear it; Kris can), and say what I expect before the brain is given it.
+
+### 2026-11-28 14:51 — A mouth that can close: the tube tract as a body (steps 0 and 1), checked by what I can measure
+
+`organic/vocal_tube.py` (`TubeTract`; inner loop in C, `organic/_tube.c`, compiled once with the system's
+compiler): ten sections of tube, 7.3 cm from glottis to lips, a nose of six sections behind a soft palate, waves
+scattered wherever the width changes. The design is the Pink Trombone's tract (MIT licence) shortened to an
+infant's length and written anew. Four things a muscle sets: where the tongue's hump is, how high, how far the
+lips are open, how far the soft palate. The voice: a glottal pulse at 400 Hz, irregular and drifting, with
+breath; it dies away when no air can leave (mouth and nose both shut) and returns when a way opens (the two
+times, 70 and 30 ms, are mine: to be checked). The old tract and everything that uses it are untouched; no brain
+has this body yet.
+
+**Moved by hand** (`experiments/tube_tract_check.py`; a body's test, not behaviour):
+- **The physics is right where it can be checked exactly:** a tube of one width resonates at 1,200 / 3,600 /
+  6,000 Hz, which is what a 7.3 cm tube closed at one end must do.
+- **Three vowels with different resonances** (a click through each shape): tongue low and mouth open 1,520 /
+  3,990 Hz; tongue high and front 490 / 6,130; tongue high and back with the lips nearly shut 660 / 1,990. As a
+  400 Hz voice the three differ in which harmonics stand up (the fourth for the first, the fundamental alone
+  for the second, the first two and the fifth for the third). Whether a person tells them apart I cannot say.
+- **Closing the lips bends the sound on the way:** on the open vowel the first resonance falls 1,520 → 1,230 →
+  760 → 350 Hz as the lips go from open to nearly shut, and the second 3,990 → 3,280. Nobody wrote that down;
+  it is what the tube does. It is the cue a listener uses for "b".
+- **Shut is silent, and the nose hums:** lips shut, nose shut: nothing comes out; with the soft palate open,
+  a hum 8 dB under the vowel, resonating at 510 Hz.
+- **A narrow place hisses:** breath through nearly shut lips is 7 dB louder than through an open mouth.
+- **Fast enough:** 200 ms of sound takes 11 ms to make (the old tract far less; a gesture's sound is made in
+  one go, so a step of the clock in which a gesture starts will run late by a step: to be spread over steps
+  when the brain gets this body).
+- **Not right yet, or not known:** shut lips are perfectly silent (a real voiced closure still sounds faintly
+  through the cheeks); the first 20 ms after release are 9 dB louder than the vowel, which may be the low first
+  resonance passing over the voice's pitch, or a pop; the tongue cannot close the tube (only the lips can), so
+  "d" and "g" are not in this body yet.
+
+Four sounds were sent to Kris to hear (three vowels on the new tract, the same on the old, lips cycling three
+times a second on the open vowel, and the same with the nose open): he is the ear for this step.
+
+**What I say before the brain gets it** (step 2, not built): given this body with the lips as one more thing to
+babble with and nothing else changed, babble will have closures at chance, ill-timed with the voice (the
+survey's "marginal babbling"), and no rhythm; rhythm and timing should come only when the ear hears the mouth
+and what makes a strong sound is strengthened. If plain babbling on this body already gave "bababa", that
+would be my shape of the gestures doing it, and I would have to look for where I had built it in.
