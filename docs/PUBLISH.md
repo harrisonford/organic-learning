@@ -362,4 +362,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   draft states and that needs a check:** the visual cortex was developed without labels on COCO photographs
   that may include the hearing test's photographs. Kris's title is kept with the second word added; two others
   are in the note at the top of DRAFT.md. Nothing uploaded anywhere.
+- **2026-11-28 12:29, for the next draft (13):** the born ear on reader 2 has three seeds, 0.086 / 0.091 / 0.077
+  (mean 0.085; controls at chance): the abstract's "one seed so far" becomes "one seed for readers 1 and 3, three
+  for reader 2", and fig_ear's lower panel can carry the seeds. Two voices with the hearing cortex born too (two
+  pairs with reader 1): the same picture as with the prepared cortex (VISION.md 11:45, 12:29). The live page now
+  hosts a raised brain (a childhood of one reader's captions on the clock; LIVE.md decision 22): the section "On
+  the clock" should say so when the childhood has ended and its last reading is in. Sleep replay of every
+  moment: nothing on three seeds (the section "What did nothing" already says replay did nothing, awake and
+  asleep). The survey of turn-taking (docs/RESEARCH_TURNS.md) is not for this paper until a mouth with a drive
+  has been measured.
 

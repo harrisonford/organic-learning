@@ -442,7 +442,40 @@ class StreamBrain:
                     # lasts while the hearing population still holds it (100 ms, twice its time constant). Tried without
                     # both (2026-11-26): the habits fed on the mouth's own echo, even its faint tail.
                     self.habit += self.heard_habit * m / m.max()
-        u = self.mouth.step(drive) if self.saying is None else None
+        gate = True
+        vd = getattr(self, "voice_drive", None)
+        if vd is not None:
+            # (2026-11-28 12:38) In place of a mouth that is always open: a drive to vocalise that builds up, opens the
+            # mouth for one call when it reaches a threshold, is spent by the call, and is held down by a heard voice.
+            # The model is Choi, Takahashi & Ghazanfar 2015 (J Neurophysiol 114:274; marmosets), its equations and
+            # constants unchanged:  D' = a|D| - A + noise,  A' = -b A + I while a voice is heard,  a call of 1.5 s when
+            # D reaches T, then D = 0;  a = 0.0003, b = 0.001, T = 1000, noise's spread 0.5, I = 0.0002 for a loud
+            # call and 0.0001 for a soft one. Read as: the constants are per millisecond (per second the model never
+            # calls in an hour, and the inhibition is 300 times too weak; the paper gives its step as 0.01 and its
+            # figure's time in seconds), the noise scaled by the root of the step, A fading by its own equation when
+            # the voice ends (the paper does not say), and I rising with how far the sound stands between the room's
+            # level and the loudest lately, up to the paper's loud call (the paper has two levels). Which gesture is
+            # made while the mouth is open is the race's, as before. Off unless `voice_drive` is given
+            # (docs/VISION.md 2026-11-28 12:38; docs/RESEARCH_TURNS.md).
+            calling = self.t < vd["until"]
+            if vd["until"] > 0 and not calling:  # the call has ended: the drive is spent
+                vd["D"], vd["until"] = 0.0, -1.0
+            if calling:
+                vd["A"] = 0.0
+            else:
+                heard = 0.0
+                if is_loud and world_row is not None:
+                    if getattr(self, "room", None) is not None and self.floor is not None:
+                        heard = float(np.clip((float(np.sum(world_row)) - self.floor) / (self.top - self.floor + 1e-8), 0, 1))
+                    else:
+                        heard = 1.0
+                vd["A"] += 10 * (-0.001 * vd["A"] + 0.0002 * heard)
+            vd["D"] += 10 * (0.0003 * abs(vd["D"]) - vd["A"]) + 0.5 * np.sqrt(10.0) * float(self.rng.standard_normal())
+            if not calling and vd["D"] >= 1000.0:
+                vd["until"], calling = self.t + 1.5, True
+                events.append(("call", 0))
+            gate = calling
+        u = self.mouth.step(drive) if self.saying is None and gate else None
         if u is not None:
             self.habit[u] += self.habit_step  # a gesture made becomes a little more likely (habit)
             events.append(("sound", u))

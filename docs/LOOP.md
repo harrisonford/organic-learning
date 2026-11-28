@@ -65,7 +65,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **Hosted on the page since 11:42: the childhood's level 1** (1,000 captions). As each later level is kept
+- **`organic-mouth-turns`** (2026-11-28 12:29; about 10 minutes): the present mouth observed as infants are
+  (`experiments/mouth_turns_check.py` on the level-2 brain) → out/bench/mouth_turns_level2500_s0.log. Said before:
+  VISION.md 12:29.
+- (READ 12:27.) `organic-online-layer-born-seeds` (0.091, 0.077) and `organic-two-voices-allborn` (both pairs).
+- **Hosted on the page since 12:28: the childhood's level 2** (2,500 captions; level 1 from 11:42). As each later level is kept
   (2,500 about 12:20; 5,000 about 13:30; 7,500 about 14:40; the end about 15:20): if the page is asleep, host it
   (`~/kid-a/live/host_level.sh out/live_raised/brain_s0_level<N>.pkl`), run the page test, host it again clean
   (`KEEP=0`), tell Kris. Kris's ten-minute brain of the morning: out/live/brain_s0.kris-1052.pkl.

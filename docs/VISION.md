@@ -5868,3 +5868,71 @@ running now). Against the life with nothing changed, seeds 0 / 1 / 2: first word
 0.47 / 0.46 / 0.46; two words 0.46 / 0.39 / 0.46 against 0.48 / 0.40 / 0.49; pages 0.21 / 0.17 / 0.19 against
 0.19 / 0.18 / 0.18; echo 0.69 / 0.60 / 0.41 against 0.51 / 0.40 / 0.52. **Nothing on three seeds**, as with the
 replay of rewarded moments: sleep replay of either kind neither protects a stage nor harms one here.
+
+### 2026-11-28 12:29 — Level 2 hosted; seeds; the pair 1→2 with the cortex born; the mouth's baseline (said before it runs)
+
+**The childhood's level 2 is on the page** (2,500 captions, 2.92 hours lived, 21,198 babbles; hosted 12:28, the
+page test passes). Typed letters find an unseen photograph's caption in the first ten of 1,000 at **0.057**
+(0.037 at level 1; median rank 263); the sound at 0.093 in the first ten of 300 (0.047; chance 0.033). In the
+test "sound lost" read 6.9 s: at start a raised brain has its childhood's photographs to make ready while sound
+is already arriving; to watch as the childhood grows.
+
+**The born ear on reader 2, three seeds: 0.086 / 0.091 / 0.077** (controls 0.008 / 0.016 / 0.007): mean 0.085. I
+said 0.075–0.097 for the two new ones: **held**. The same reader with everything prepared and each caption
+known whole (seed 0): 0.090.
+
+**Two voices with the cortex born, the pair 1→2:** first voice 0.034 at the change, **0.025** at the end
+(0.74 kept; median rank 344 → 415; I said at least 0.7: **held**, barely); later voice 0.024 before it is
+heard, **0.042** at the end against 0.026 alone (1.6 by the ratio, which I had said would be 0.75–1.1: **out**;
+by median rank the other way, 384 against 362 alone: the ratio of two numbers this small says little); the
+cortex's kinds hardly moved (0.99, lowest tenth 0.98: **held**). Both pairs with reader 1 now agree with the
+kept-cortex runs: the second voice is learned about as well as alone, the first is kept in one order (2→1)
+and loses a quarter in the other (1→2).
+
+**The mouth's baseline, before any drive is built** (`experiments/mouth_turns_check.py`: the observations the
+survey lists, on the level-2 brain; observations, never targets). **What I say:** alone it makes about 120
+sounds a minute and vocalises about 40% of the time, as regular as a clock allows (spread over mean under
+0.6), with no silence longer than three seconds. Spoken to, its sounds fall inside the voice exactly as often
+as the voice sounds (within three points of the voice's share of the time, and of the turned control), at the
+same rate inside the voice and in the gaps, and the first sound after the voice ends comes at a median of
+0.2–0.4 s because one was coming anyway. An infant: about 4 a minute, 5–7% of the time, in bouts.
+
+### 2026-11-28 12:40 — The mouth as it is, measured; and a published drive in its place (said before its run)
+
+**The baseline, read** (`out/bench/mouth_turns_level2500_s0.log`; everything I said held, as it should for a
+clock): alone, **124.5 sounds a minute, vocalising 42% of the time**, one sound every 0.48 s as regular as a
+metronome (spread over mean 0.12), the longest silence in ten minutes 0.7 s, one bout of 1,245 sounds. Spoken
+to (150 captions never heard, 3 s between): 123.2 a minute; **55% of its sounds start while the voice sounds,
+and the voice sounds 56% of the time** (the turned control: 56%); 122.0 a minute inside the voice and 124.8 in
+the gaps; the first sound after the voice ends at a median of 0.22 s, because one was coming anyway. An infant
+alone: about 4 a minute, 5–7% of the time, in bouts.
+
+**The model, checked at its source.** Choi, Takahashi & Ghazanfar 2015 (read in full on PubMed Central by a
+second agent, which could quote only short passages): a drive D, an auditory trace A, a motor output M;
+D′ = α|D| − A + noise; A′ = −bA + I while a call is heard; when D reaches T a call lasts 1.5 s and D returns
+to 0; α = 0.0003, T = 1,000, b = 0.001, noise of spread 0.5, I = 0.0002 for a loud call and 0.0001 for a soft
+one, step 0.01. The paper says its figure's time is in seconds and does not give the constants' unit, how the
+noise is scaled, or what A does when the call ends. **My readings, each tried:** taken per second the model
+never calls in an hour; taken per millisecond it calls every 18.6 s (10–90%: 13.7–33.4 s) with the noise
+scaled by the root of the step, every 22.9 s without. So the constants are per millisecond (my inference), the
+noise scaled as the method named in the paper does, and A fades by its own equation after the voice. With
+those: constantly spoken to (3.7 s of voice, 3 s of gap) the model **never calls**; with one 3 s call every
+20 s it calls 7 times an hour, never inside the call, 6.4 s after its end. The animals: a call about every
+10 s alone, replies 3.1–4.4 s after a call. So as published it is slower and more easily silenced than the
+animal it describes, and it has nothing that makes a voice *elicit* a sound, which is what a young infant's
+does (the survey's point 2). It is the published form of "a drive, spent by calling, held down by a voice",
+and that is what goes in first, unchanged.
+
+**In the brain** (`voice_drive` in `organic/stream.py`, off unless given; the default path is untouched): the
+mouth's race, which chooses the gesture, runs only while the mouth is open for a call. I is 0.0002 times how
+far the world's sound stands between the room's level and the loudest lately (the paper has two levels, loud
+and soft at half), and nothing when the ear holds the moment to be quiet. A trial of three minutes alone: the
+mouth opened 7 times, three sounds each.
+
+**What I say for the full observation** (the same script, `DRIVE=choi`, on the level-2 brain). Alone, ten
+minutes: the mouth opens **2–4 times a minute**, 2–3 sounds each, so **6–12 sounds a minute and 2–4% of the
+time**; spread over mean of the intervals above 1.5 (bouts); a longest silence of 30–60 s. Spoken to with 3 s
+gaps: **under 2 sounds a minute**, none or nearly none starting inside the voice. Spoken to with 20 s gaps
+(a second run): 1–3 openings a minute, **under a tenth of them inside the voice**, the first sound after the
+voice ends at a median of 5–12 s. What it will *not* show, and an infant does: more sound when spoken to than
+alone, and overlap. That gap is the next piece (a voice raising arousal), not a tuning of this one.
