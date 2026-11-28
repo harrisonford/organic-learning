@@ -2330,7 +2330,7 @@ Still Kris's own:
   inhibition; the learning comes back as links that form and are pruned. A check of the width started, said
   before. **Next:** design and probe the layer whose links form and are pruned (allotment by excitability,
   novelty as the gate), said before.
-- 2026-11-28 18:08 Health at 18:04: the one known alert (`organic-photo`); 8.0 GB available, 420 GB free. **The
+- 2026-11-28 18:07 Health at 18:04: the one known alert (`organic-photo`); 8.0 GB available, 420 GB free. **The
   chance-wired layer four times wider: no rise** (0.014–0.017; I said 0.02–0.04): the width was not it, the
   learning was. The scaling run ended: flat with all captions (0.150 / 0.158 / 0.232). **A bench for the sound
   layer** (`DUMP`, `experiments/units_lab.py`): a design is scored in minutes on the very same sound. The first
