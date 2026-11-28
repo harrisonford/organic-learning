@@ -243,7 +243,19 @@ class LiveBrain:
                     pictures += [v[1] for v in views]
                 like = np.concatenate(like)
                 best = int(np.argmax(like))
-                self.emit({"kind": "recall", "jpeg": pictures[best], "likeness": float(like[best]), "stands_out": float((like[best] - like.mean()) / (like.std() + 1e-8)), "letters": letters})
+                # (2026-11-28 16:25, after docs/RESEARCH_RECALL.md) What is shown is the page's reading of a code, not a
+                # picture the brain keeps: the code a word brings up is an average over many moments, a kind and not a
+                # moment, so it is shown as a blend of the six kept views nearest to it (each weighed by how far it
+                # stands above the rest), which is blurred where they differ, as the code is. One sharp photograph
+                # said "it remembers this", and it does not.
+                import io
+                from PIL import Image
+                top = np.argsort(-like)[:6]
+                w = np.maximum(like[top] - like.mean(), 1e-6)
+                mix = sum(wi * np.asarray(Image.open(io.BytesIO(pictures[i])).convert("RGB").resize((64, 64)), np.float32) for wi, i in zip(w, top)) / w.sum()
+                out = io.BytesIO()
+                Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)).save(out, "JPEG", quality=85)
+                self.emit({"kind": "recall", "jpeg": out.getvalue(), "likeness": float(like[best]), "stands_out": float((like[best] - like.mean()) / (like.std() + 1e-8)), "letters": letters})
             finally:
                 self._recalling = False
 

@@ -6331,3 +6331,55 @@ would go into the mouth's own hearing and its map. **Mended:** the hiss follows 
 through; no wave may pass a bound; 1,200 random shapes through both ways of sounding give no bad number and
 none clipped. The hosted brain was started again from the clean grown brain on the mended tube (16:19). What I
 should have done: run the thousand random shapes before the body went on the page, not after.
+
+### 2026-11-28 16:28 — Two surveys in: how recall works, and vision from video. The organic checks, and what changes
+
+**How recall works** (`docs/RESEARCH_RECALL.md`; an agent's, 298 references marked by how far each was read).
+Kris asked "is memory really work like that?" **No.** A cue brings back a pattern of activity in the cortex
+that perceived the thing, weaker and coarser and meaning before detail, rebuilt each time; it is not a kept
+picture found by search. Two learners do it: a fast one (hippocampus) that writes one episode under a sparse
+key and completes it from a part, and a slow one (cortex) that learns kinds. **Our Hebbian link is the slow
+half and only that:** a prototype per word, which is faithful as far as it goes (a word brings up a kind, in
+adults and infants) and holds no moment at all. **The picture search is the page's instrument** (the same
+kind of decoding researchers use on brains: "nearest of the supplied set"), and it misled in the ways he
+felt: one sharp photograph for a blurred code; a gallery the page holds and the brain does not; never able to
+show that nothing comes back.
+- **Done on the page (decision 27):** what a word or a sound brings up is shown as a blend of the six kept
+  views nearest to the code, blurred where they differ as the code is, and blank when nothing stands out.
+- **Organic check for a real memory of moments** (not built; the survey's order): a sparse separated key before
+  anything is tied (well established); one exposure writing an index that completes from a part and brings the
+  eye's code back; replay at rest; detail lost before gist; a novelty gate. The staged lives' episode store
+  (`organic/episodes.py`) is the index in slot form with hand-set size and steepness, and returns reply units,
+  not the eye's code: it is the thing to rebuild when this is taken up, not to move over as it is.
+
+**Vision from video** (`docs/RESEARCH_VISION_VIDEO.md`; 255 references). What bears on Kris's points:
+- **Why real order taught our cortex nothing** has an animal answer: rats reared on frame-shuffled films keep
+  their simple cells and lose complex cells (55% → 39%). A one-layer cortex of patch filters is the
+  simple-cell stage, which does not care about order. Time builds *tolerance* in a stage above (a monkey's
+  object cells shift with what follows what; chicks build view tolerance from a slow turn and not a fast one),
+  and *direction selectivity*, which in ferret and cat needs hours of seeing motion and fails under strobe
+  rearing. We have neither stage.
+- **Faces:** newborns follow a face-like pattern within minutes of birth, and most of that is explained by
+  general biases (top-heavy, dark-on-light, moving, seen through low acuity); a face-specific preference
+  appears at about three months; an inborn face template is still a proposal, and the route under the cortex
+  is weaker than I said to Kris an hour ago (silencing the thalamic relay abolishes the colliculus's face
+  response in monkeys). So: **no face detector, no template.** The general biases go into the eye's priority
+  map and whether it follows a face is then an observation.
+- **Our eye moves like an adult's, not an infant's:** infants at ten weeks make about 1.6 saccades a second
+  (ours 3.5), hold fixation "stickily" until about four months, and pursue smoothly under 15% of the time at
+  birth, with a gain of 0.5 at two months and 0.8 by six. Pursuit is a reflex that nulls the slip of the image
+  and needs direction-selective units to tell it which way.
+- **Seeing is of change:** a stabilised image fades in seconds; the eye's own drift carries fine detail.
+- **Order of building, by evidence:** a transient channel with adaptation; fixational drift; the priority map's
+  additions (transients, low acuity, the upper field, sticky hold); direction selectivity learned from a
+  lagged input, with shuffled frames as the control; pursuit that waits for it; a pooling stage with a trace
+  rule (the rules here are computational only); blurry-first input.
+- **Material:** infant head-camera corpora need an institutional agreement, and one of them restricts use by
+  AI agents: not for us as things stand. Free: what we fetch from Commons, CORe50, and two others to look at
+  (their licences to be read first).
+
+**What I take from both, for the order of work** (Kris's direction of 15:40): (1) the mouth speaks on one
+breath, when his ear has judged the sounds; (2) vision: the first probe is direction selectivity learned from
+Commons video with shuffled frames as the control, because it is the cleanest test of "does time teach this
+eye anything now", and pursuit and following faces wait on it; with it the eye's priority map gets the
+infant's numbers and biases; (3) memory of moments after those. Each said before it runs.

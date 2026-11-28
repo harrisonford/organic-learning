@@ -276,3 +276,11 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     the mouth, and is taught nothing about closing. What it says is shown as letters for the eye only: a closure
     as "b" (or "m" with the nose open), a vowel by where the tongue is. `MOUTH=formants` gives the old mouth back.
 
+27. **What a word or a sound brings up is shown as a blend, and blank when nothing stands out** (2026-11-28
+    16:27; `organic/live.py`; docs/RESEARCH_RECALL.md; VISION.md 16:28). The page's reading of a code, not a
+    picture the brain keeps: the six kept views nearest to the code, each weighed by how far it stands above the
+    rest, laid over one another. Kris doubted "the pictures type of saving memories" and was right: the brain
+    holds a kind per word (an average), no moment, and no picture.
+28. **The tube's hiss no longer feeds on itself** (16:19; VISION.md 16:19): the hosted brain ran a tube that could
+    blow up to not-a-number from 15:34 to 16:19 and was restarted clean.
+
