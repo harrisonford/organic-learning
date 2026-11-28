@@ -27,6 +27,10 @@ import numpy as np
 DUMP, DESIGN, SEED = os.environ.get("DUMP", "out/bench/stretches_top2_s0"), os.environ.get("DESIGN", "proto"), int(os.environ.get("SEED", 0))
 K23, FAN, GAIN, EXC = int(os.environ.get("K23", 1024)), float(os.environ.get("FAN", 1 / 23)), float(os.environ.get("GAIN", 48)), float(os.environ.get("EXC", 0.3))
 MAXU = int(os.environ.get("MAXU", 0))
+# (2026-11-28 19:18) HOMEO: how strongly a unit that has been more active than the layer's average is held back (its
+# threshold rises with its own activity: the homeostasis of a cell's firing rate; 0.3 is what the prototypes' counter
+# used, 0: none). EXCUP: how much taking part raises a unit's excitability (0: it only wanders).
+HOMEO, EXCUP = float(os.environ.get("HOMEO", 0)), float(os.environ.get("EXCUP", 0.1))
 unit = lambda X: X / (np.linalg.norm(X, axis=-1, keepdims=True) + 1e-8)  # noqa: E731
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -101,7 +105,7 @@ class Fly:
         for s in S:  # one stretch at a time: what a stretch teaches is there for the next
             d = self.W @ s
             sd = float(d.std()) + 1e-8
-            a = self.settle((d + EXC * sd * self.exc)[None])[0]
+            a = self.settle((d + EXC * sd * self.exc - HOMEO * (self.use / (self.use.mean() + 1e-8) - 1))[None])[0]
             self.share.append(float((a > 0).mean()))
             act = np.nonzero(a > 0)[0]
             if len(act):
@@ -110,7 +114,7 @@ class Fly:
                 rate = (g / (1 + self.use[act] / 5))[:, None]
                 W = self.W[act] + rate * (s[None, :] * self.mask[act] - self.W[act])
                 self.W[act] = W / (np.linalg.norm(W, axis=1, keepdims=True) + 1e-8)
-                self.exc[act] += 0.1 * g  # taking part leaves a unit a little readier (it fades below)
+                self.exc[act] += EXCUP * g  # taking part leaves a unit a little readier (it fades below)
             self.exc += -0.01 * self.exc + 0.05 * self.r.standard_normal(len(self.exc)).astype(np.float32)  # and it wanders
             out += a / (np.linalg.norm(a) + 1e-8)
         return out

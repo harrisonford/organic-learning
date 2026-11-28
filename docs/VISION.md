@@ -6775,3 +6775,38 @@ them there. (The fly's layer can be unlearned because its input is some fifty we
 **Running now, as said at 18:54:** the shaped layer (links moved by use, allotment by excitability, no counter)
 at four settings where few units answer and each reads much: about 0.3% or 1.5% of the layer answering, a unit
 reading a quarter or all of the code; 2,500 captions each. What I said stands: 0.03–0.05 there.
+
+### 2026-11-28 19:18 — The shaped layer at four settings: chance. What collapsed, and the homeostasis I had thrown out
+
+At 2,500 captions (the prototypes there: 0.051, rank 329):
+
+| the shaped layer | score | median rank | units carrying half of all activity (of 2,048) |
+|---|---|---|---|
+| about 0.2% answering, a unit reads a quarter | 0.017 | 447 | 69 |
+| about 0.3% answering, a unit reads all | 0.008 | 470 | 125 |
+| about 1% answering, a unit reads a quarter | 0.014 | 443 | 125 |
+| about 1.5% answering, a unit reads all | 0.015 | 466 | 309 |
+
+**I said 0.03–0.05. Wrong: all four are at chance.** The last column says why: a few dozen to a few hundred
+units take half of everything. With nothing holding a busy unit back, and a rule of mine that made a unit
+*readier* each time it took part, the units that won early went on winning; the layer cut the sound into a
+few coarse pieces and the link had nothing fine to read. The prototypes' layer used every one of its 2,048
+units about equally (75 to 157 wins each), and that evenness was doing work I had not credited.
+
+**What I threw out with the counter.** The survey calls a counter that forces equal use the wrong way to
+*allot a memory*, and it is; but I also removed the only thing in the layer that kept a cell from firing too
+much. That thing is real biology under another name: a cell's firing rate is held near a set level over days
+by its own threshold and synapse strengths (the homeostasis of firing rate; the threshold that slides with a
+cell's own activity). A cell that has been too active becomes harder to drive. So the two are not
+alternatives: readiness that rises for hours after taking part decides *which* cells take a new memory;
+homeostasis over a longer time keeps any cell from taking them all. I had built the first without the second.
+(To be checked against the survey's sources before it is called established here: it is in my memory as
+well established, and not in the report's ten.)
+
+**Next on the bench, said before:** the shaped layer with that homeostasis (a unit held back in proportion to
+how far its own activity stands above the layer's average, at the strength the prototypes' counter had), born
+by chance and never claimed, a few units answering (about 0.3%) and each reading all of the code; with and
+without the readiness that rises on taking part; and with a larger set (1.5%) or a quarter of the code.
+**What I say:** with homeostasis and few units answering it comes level with the prototypes at 2,500 captions,
+**0.04–0.055**; the readiness added on top costs little (within 0.01); the larger set and the quarter of the
+code each cost something (0.025–0.045).
