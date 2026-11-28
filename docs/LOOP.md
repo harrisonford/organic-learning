@@ -406,7 +406,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
 **FIRST (Kris, 2026-11-28 16:50): "follow the philosphy please ... we need to improve to be more than just a
 embedding with extra steps research deeply".** A structure fixed at birth is a departure from this project's
-founding idea (a brain that grows), and it was mine (VISION.md 16:53). From now on growth and pruning of units
+founding idea (a brain that grows), and it was mine (VISION.md 16:52). From now on growth and pruning of units
 and of connections, and connections that form slowly, are designed into every organ from biology. Order:
 (1) the two surveys (docs/RESEARCH_STRUCTURE.md, docs/RESEARCH_SEQUENCES.md) and their organic checks; (2) a
 first probe: sound units recruited by what is new, synapses that begin absent, form slowly and are pruned, in a
@@ -2278,9 +2278,9 @@ Still Kris's own:
   surveys started (structure: growth, pruning, allotment, the fly; sequences: from association to words in
   order). **Next:** the scaling probe and the household's end (about 17:00–17:10); the direction-selectivity
   probe on Commons video; the two surveys' organic checks.
-- 2026-11-28 16:54 **Kris: a structure fixed at birth is worrying; follow the philosophy; more than an embedding with
-  extra steps** (VISION.md 16:53; queue FIRST; saved to memory). Measured how fixed the hosted brain is (all 2,048
-  sound units claimed in the first eighty captions, all used evenly, every one of 8.4 million synapses of the
+- 2026-11-28 16:52 **Kris: a structure fixed at birth is worrying; follow the philosophy; more than an embedding with
+  extra steps** (VISION.md 16:52; queue FIRST; saved to memory). Measured how fixed the hosted brain is (all 2,048
+  sound units claimed in the first hundred captions, all used evenly, every one of 8.4 million synapses of the
   link non-zero). **The scaling curve read:** typed letters to sight rises from 9.4% at 5,000 photographs to
   15.3% at 100,000 (said 11–15%), about a point a doubling; a link sixteen times larger is level (I said 2–6
   points ahead: wrong); a second-order reader on the same units is 6.5 points ahead at 100,000 and steeper: the

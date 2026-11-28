@@ -6428,7 +6428,7 @@ docs/RESEARCH_STRUCTURE.md and docs/RESEARCH_SEQUENCES.md).
   a "sparse separated key". We hold a copy of the fly wiring data already (fetched earlier for another
   question).
 
-### 2026-11-28 16:53 — "Follow the philosophy": a structure fixed at birth is the wrong brain. And the scaling curve, read
+### 2026-11-28 16:52 — "Follow the philosophy": a structure fixed at birth is the wrong brain. And the scaling curve, read
 
 **Kris, 16:50**, to my saying that nothing in the page's brain grows or is pruned: "worrying follow the
 philosphy please, ok same with slow connections improve please, we need to improve to be more than just a
@@ -6441,7 +6441,7 @@ units formed by use. When I built the real-time brain I took the short road for 
 of units, all claimed at once, read through dense links. I did not flag it, and should have.
 
 **How fixed it is, measured on the hosted brain** (10.4 hours lived):
-- All 2,048 sound units are claimed within the first eighty captions or so of a life of 8,927 (the first
+- All 2,048 sound units are claimed within the first hundred captions of a life of 8,927 (the first
   stretches of sound each found one) and none is ever added or lost.
 - Every unit is used about equally: 75 to 157 wins each, the median 109; half of all wins are carried by 956
   units, which is as even as it can be. The rule that keeps every unit in use (a handicap for a unit that wins
