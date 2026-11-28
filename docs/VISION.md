@@ -6590,3 +6590,57 @@ else born with the life as before; beside 0.086 / 0.091 / 0.077 with the prototy
 learned nothing. If it holds, the page's "clusters" were never needed, and the growth and pruning of *links*
 onto such a layer (steps 3 and 1) is the place for experience to shape it. If it falls to chance, the
 prototypes were doing work a chance wiring cannot, and the links' forming has to carry it.
+
+### 2026-11-28 17:12 — From association to a word: the fourth survey; the household's end; Kris sets the scope
+
+**Kris, 17:10:** keep going; and "given that we know current performance in real life thanks to kid a we dont
+need to push further than first grader make it interact with simple words would be an achievement at this
+point". Also an idea: keep the answers already judged good ("if it says doggy for dog ... for that question
+that response is good, ranked by complexity level"), so the judge is not needed for what has been seen.
+- **The scope is taken:** the aim is a brain that interacts in simple words. Nothing beyond a first grader.
+- **The cache exists and is right:** every judged (stage, question, expected answers, what was said) is kept in
+  `data/judgments.jsonl`, 2.57 million of them, and the judge is asked only for what is new; the stage is in
+  the key, which is his "ranked by level". What it lacks is his other half: it keeps a fingerprint and a
+  number, not the words, so a person cannot read down the accepted answers and check them (the paper still
+  owes that a person labels the judge). To add when the staged world is next worked on: keep the words beside
+  the number.
+
+**From association to words** (`docs/RESEARCH_SEQUENCES.md`; an agent's, 481 references, most read as
+abstracts). What matters:
+- **The brain is not behind for its age.** Tying words to scenes is an infant's comprehension at 6 to 12 months.
+  Infants understand 50 words at about 13 months and say 50 at about 18.
+- **What is missing for one spoken word:** a heard form held in order for a second or more; a motor plan made of
+  syllables it already babbles; a reason to speak. **Order is the common gap**, and it has measured local rules
+  (a link strengthened when its input comes *before* the cell fires; traces of 0.3–2 s gated by a broadcast).
+- **Two words come at about a hundred spoken words**, as frames copied from what is heard; the stage follows
+  what is known, not age. Learning syntax from prediction error has only backpropagation solutions; local ones
+  reach phonemes, small grammars, toy sentences.
+- **Letters:** expect letter-run statistics and whole runs tied to scenes (which is what the page's brain
+  does), and typed output with a typist's errors; do not expect letter-to-sound rules.
+- **A nine-step path:** ordered links in the ear → chunks (a unit for a run that recurs) → a store of a second or
+  more that keeps order → a plan read out in order to the mouth → a reason to speak → naming (the association
+  run backwards into the production path, no separate naming network) → one-step prediction and surprise →
+  ordered pairs → slots that generalise. Steps 1, 2, 3 and 7 have local-rule solutions in small models; a heard
+  word to an understandable spoken word, a reason to speak, pairs on real speech and generalising slots are
+  open in the literature.
+
+**The organic check, and what it does to my proposal of 17:03** (next-letter prediction, then typing). The
+survey's path says the same thing more exactly and I take its form: not a dense layer predicting the next
+letter, but *ordered links* between units (step 1), from which one-step prediction and surprise fall out (step
+7), chunks above them (step 2), and a read-out to the keys through the same queue as to the mouth ("beside the
+path: letters and typing"). It joins the structure survey's design: ordered links are links that form and are
+pruned. So the sound and letter layers get, in this order: a set of active units held by inhibition (running
+now as the fly probe); ordered links between them that form fast and survive by use; novelty and surprise as
+the broadcast that gates change; chunks; then the store and the queue to mouth and keys. Each a probe, said
+before, measured by the infant observation the surveys name (the first: words against part-words after a
+two-minute stream).
+
+**The household of thirty voices, read to the end** (9,000 captions, 11.6 hours lived; said at 13:50). From
+the sound, in the first ten of 1,000: **0.019 in the household's voices and 0.019 in voices never heard**
+(median rank 456 and 439; chance 0.010 and 500). I said 0.02–0.05 for the household: **just under.** That the
+two would be within 0.01 of each other: **held** (they are equal). Typed letters in the same brain: 0.129.
+So a brain raised among thirty voices hears every voice, known or not, about as well as the one-reader brain
+hears a stranger (0.013–0.033), and far below what the one-reader brain hears in its own reader (0.076). Not
+hosted. The structure survey's reading: competition with nothing to gate it does not hold under input that
+keeps changing, and infants too begin tied to a talker. It is the test the new sound layer has to pass that
+the old one failed.

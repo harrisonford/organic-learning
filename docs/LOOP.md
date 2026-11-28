@@ -69,7 +69,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   mushroom body (units wired by chance and never learned, one inhibitory unit, a set of units for a stretch),
   reader 2, the rest born with the life → out/bench/grounded_online_top2_live0.5_circuit_layerborn_fly_s0.log.
   Said before: VISION.md 17:10 (0.05–0.09 beside 0.086 / 0.091 / 0.077 with prototypes).
-- (IN 17:06: docs/RESEARCH_STRUCTURE.md; organic check VISION.md 17:10.) The sequences survey is still out.
+- (IN 17:06: docs/RESEARCH_STRUCTURE.md; organic check VISION.md 17:10. IN 17:10: docs/RESEARCH_SEQUENCES.md; organic check VISION.md 17:12.)
 - **Two research agents** (started 16:30): how a brain's structure grows, prunes and allots memory, and the fruit
   fly's learning circuit → docs/RESEARCH_STRUCTURE.md; from association to a word and to ordered words →
   docs/RESEARCH_SEQUENCES.md. Then their organic checks.
@@ -84,7 +84,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 - **`organic-online-k4096`** (2026-11-28 13:55; MemoryMax 3200M; about an hour): the born ear on reader 2 with four
   times the sound units → out/bench/grounded_online_top2_live0.5_circuit_layerborn_k4096_s0.log. Said before:
   VISION.md 13:55 (no gain: 0.075–0.095).
-- **`organic-live-childhood-house`** (2026-11-28 13:50; MemoryMax 3000M; about 2.5 hours): the page's brain raised
+- (ENDED, READ 17:12: 0.019 from the sound in the household's voices and in voices never heard; not hosted.) **`organic-live-childhood-house`** (2026-11-28 13:50; MemoryMax 3000M; about 2.5 hours): the page's brain raised
   in a household of thirty voices (`READER=house`) → out/bench/live_childhood_house_s0.log, out/live_raised_house/.
   Said before: VISION.md 13:50 (household 0.02–0.05, voices never heard within 0.01 of it). **Not to be hosted
   unless it hears better than the one-reader brain on voices never heard**; the hosted brain stays
@@ -2304,4 +2304,14 @@ Still Kris's own:
   not one winner; change is gated by novelty. Claiming every unit at once by one winner and a counter has no
   counterpart. Ten mechanisms adopted for the sound layer and then every organ. **The first probe started, said
   before:** the sound layer as the fly's (chance wiring, one inhibitory unit, nothing claimed).
+- 2026-11-28 17:13 **The sequences survey is in** (VISION.md 17:12; memoize): the brain is at an infant's
+  comprehension at 6–12 months; order is the common gap; a nine-step path from ordered links to pairs, of which
+  the first steps have local-rule solutions and the later ones are open. My next-letter proposal is replaced by
+  its form: ordered links that form and are pruned, prediction and surprise from them, chunks, a queue to the
+  mouth and to the keys. **The household read to its end:** 0.019 / 0.019 from the sound (heard and unheard
+  voices; I said 0.02–0.05 and within 0.01 of each other), letters 0.129; not hosted. **Kris set the scope:**
+  interacting in simple words, nothing beyond a first grader (saved to memory). His idea of keeping judged
+  answers: the cache exists (2.57 million); to add when the staged world is next worked on: keep the words, so a
+  person can check them. **Next:** read the fly probe (about 18:00); then ordered links on a set of active
+  units, said before, with the words-against-part-words observation.
 
