@@ -6002,3 +6002,24 @@ auditory brainstem). "Mine" is not a stored fact but a condition: my mouth is ac
 Recognising a recording of oneself is a different and weaker ability. The wrong shortcuts it names are the
 ones we have or might reach for: a flag, muting the microphone, an engineered echo canceller. The organic
 check and a plan are the next entry.
+
+### 2026-11-28 13:36 — The childhood has ended; its last reading; the grown brain is on the page
+
+The page's brain has lived its childhood: 8,927 captions, 10.37 hours on its clock (2 h 21 min of computing),
+76,196 babbles, its ear holding 0.80 of the speech's rows to be sound. Read on 1,000 photographs never seen,
+captions never heard, nothing learning:
+
+| captions lived | 1,000 | 2,500 | 5,000 | 7,500 | 8,927 |
+|---|---|---|---|---|---|
+| typed letters, first ten of 1,000 | 0.037 | 0.057 | 0.075 | 0.086 | **0.094** (median rank 178) |
+| the sound, first ten of 300 (chance 0.033) | 0.047 | 0.093 | 0.100 | 0.140 | |
+| the sound, first ten of 1,000 | | | | | **0.076** (median rank 242) |
+
+**Against what I said (11:13).** The sound at the end, 0.045–0.075: **0.076, a hair over.** Typed letters at the
+end, 0.07–0.10: **held** (0.094; the offline measure of letter runs gave 0.093). So the page's own brain, with
+its mouth babbling throughout, its ear deciding for itself what is sound and no caption ends told to it, hears
+nearly as well as the one-pass probe's ear (0.086 on this reader) and reads letters as well as the offline
+measure. One life, one seed.
+
+Hosted at 13:36 with the drive on (the page test passes: a step 3.4 ms on a machine with nothing else running);
+level 4 deleted. This is the brain the page keeps until a better one is raised.

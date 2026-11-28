@@ -74,13 +74,13 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   (`experiments/mouth_turns_check.py` on the level-2 brain) → out/bench/mouth_turns_level2500_s0.log. Said before:
   VISION.md 12:29.
 - (READ 12:27.) `organic-online-layer-born-seeds` (0.091, 0.077) and `organic-two-voices-allborn` (both pairs).
-- **Hosted on the page since 13:18: the childhood's level 4** (7,500 captions, 8.7 hours lived) **with the drive on** (LIVE.md decision 24). **Kris, 13:17: keep the latest best model, clean up the rest**: the brains kept aside and levels 1–3 are deleted; `host_level.sh` now replaces. When the last level (8,927) is kept: host it, test, host it clean, delete level 4. As each later level is kept
+- **Hosted on the page since 13:36: the grown brain** (the childhood's last level: 8,927 captions, 10.4 hours lived; out/live_raised/brain_s0_level8927.pkl) **with the drive on** (LIVE.md decision 24). (Level 4 was hosted 13:18.) **Kris, 13:17: keep the latest best model, clean up the rest**: the brains kept aside and levels 1–3 are deleted; `host_level.sh` now replaces. When the last level (8,927) is kept: host it, test, host it clean, delete level 4. As each later level is kept
   (2,500 about 12:20; 5,000 about 13:30; 7,500 about 14:40; the end about 15:20): if the page is asleep, host it
   (`~/kid-a/live/host_level.sh out/live_raised/brain_s0_level<N>.pkl`), run the page test, host it again clean
   (`KEEP=0`), tell Kris. Kris's ten-minute brain of the morning: out/live/brain_s0.kris-1052.pkl.
 - **No life is running** (the tagb arm ended 11:10; nothing on three seeds). The lives' next question waits on the
   queue (B 5–8).
-- **`organic-live-childhood`** (2026-11-28 11:13; MemoryMax 3000M; about 3 hours): the page's own brain raised offline
+- (ENDED 13:33, READ 13:36: the sound 0.076, typed letters 0.094.) **`organic-live-childhood`** (2026-11-28 11:13; MemoryMax 3000M; about 3 hours): the page's own brain raised offline
   on reader 2's 8,927 captions with their photographs and letters (`experiments/live_childhood.py`) →
   out/bench/live_childhood_top2_s0.log; levels kept in out/live_raised/ (brain_s0_level{1000,2500,5000,7500,8927}.pkl,
   childhood.npz). Said before: VISION.md 11:13. **To do as levels arrive:** host the newest level on the page
@@ -2154,4 +2154,9 @@ Still Kris's own:
   for 31 hours (no life depends on it now): to look at. **Next:** the organic check for the own-voice
   prediction; the drive's sound-to-input mapping; host the childhood's last level (about 13:48) and delete
   level 4; the photo writer.
+- 2026-11-28 13:36 **The childhood has ended** (VISION.md 13:36; memoize): on unseen photographs the sound finds the
+  caption at 0.076 in the first ten of 1,000 (said 0.045–0.075) and typed letters at 0.094 (said 0.07–0.10). The
+  grown brain is hosted with the drive on; level 4 deleted. **Next:** the organic check for the own-voice
+  prediction (docs/RESEARCH_OWN_VOICE.md); the drive's sound-to-input mapping; the photo writer's silence; the
+  paper's "On the clock" section with the raised brain.
 
