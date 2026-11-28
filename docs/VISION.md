@@ -6591,7 +6591,7 @@ learned nothing. If it holds, the page's "clusters" were never needed, and the g
 onto such a layer (steps 3 and 1) is the place for experience to shape it. If it falls to chance, the
 prototypes were doing work a chance wiring cannot, and the links' forming has to carry it.
 
-### 2026-11-28 17:12 — From association to a word: the fourth survey; the household's end; Kris sets the scope
+### 2026-11-28 17:11 — From association to a word: the fourth survey; the household's end; Kris sets the scope
 
 **Kris, 17:10:** keep going; and "given that we know current performance in real life thanks to kid a we dont
 need to push further than first grader make it interact with simple words would be an achievement at this
