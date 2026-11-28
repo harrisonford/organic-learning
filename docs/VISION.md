@@ -6753,3 +6753,25 @@ more of the code read: 0.03–0.05 at 2,500.
 the chance wiring 0.014 and 441, the prototypes 0.089 and 214). **I said 0.03–0.07: under.** Shaping the links
 by use helps a little over chance wiring and nowhere near enough. Its use of units as said: half of all
 activity on 521 of 2,048 units, none idle, about 6% of the layer answering a stretch.
+
+### 2026-11-28 19:07 — Chance wiring is nothing at any setting; the shaped layer at four settings (running)
+
+The chance-wired layer at 2,500 captions, nine settings (the prototypes there: 0.051, median rank 329):
+
+| of the layer answering a stretch | a unit reads 1/23 of the code | a quarter | all of it |
+|---|---|---|---|
+| about 5% | 0.013 (rank 456) | 0.015 (475) | 0.010 (502) |
+| about 1.5% | 0.007 (466) | 0.015 (453) | 0.011 (494) |
+| about 0.2–0.5% | 0.015 (482) | 0.013 (468) | 0.006 (471) |
+
+**I said all under 0.025: held, and more than held: every one is at chance** (ranks 453–502 where chance is
+500). Neither the size of the answering set nor how much a unit reads matters when the units have learned
+nothing. Even with a single unit or two answering and reading everything, a unit that lies in a chance
+direction of a code of 4,096 numbers is not near anything: the nearest of a thousand chance directions to a
+stretch matches it by about 0.06, and two utterances of one word then land on different units. A prototype
+matches its stretches by a half and more. The units have to be *where the sound is*, and only learning puts
+them there. (The fly's layer can be unlearned because its input is some fifty well-separated channels.)
+
+**Running now, as said at 18:54:** the shaped layer (links moved by use, allotment by excitability, no counter)
+at four settings where few units answer and each reads much: about 0.3% or 1.5% of the layer answering, a unit
+reading a quarter or all of the code; 2,500 captions each. What I said stands: 0.03–0.05 there.
