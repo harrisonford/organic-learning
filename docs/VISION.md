@@ -6332,7 +6332,7 @@ through; no wave may pass a bound; 1,200 random shapes through both ways of soun
 none clipped. The hosted brain was started again from the clean grown brain on the mended tube (16:19). What I
 should have done: run the thousand random shapes before the body went on the page, not after.
 
-### 2026-11-28 16:28 — Two surveys in: how recall works, and vision from video. The organic checks, and what changes
+### 2026-11-28 16:24 — Two surveys in: how recall works, and vision from video. The organic checks, and what changes
 
 **How recall works** (`docs/RESEARCH_RECALL.md`; an agent's, 298 references marked by how far each was read).
 Kris asked "is memory really work like that?" **No.** A cue brings back a pattern of activity in the cortex

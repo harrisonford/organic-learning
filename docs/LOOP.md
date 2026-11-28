@@ -69,7 +69,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   more experience keep helping, and a bigger link (`experiments/scale_probe.py`: typed letters to sight on up to
   590,000 captions of 117,000 photographs, three sizes of link, a second-order reader beside) →
   out/bench/scale_letters_s0.log. Said before: VISION.md 15:53.
-- (BOTH IN by 16:26: docs/RESEARCH_RECALL.md and docs/RESEARCH_VISION_VIDEO.md; organic checks in VISION.md 16:28.) Two research agents (started 15:44): vision learned from video, faces, the eye's movements →
+- (BOTH IN by 16:24: docs/RESEARCH_RECALL.md and docs/RESEARCH_VISION_VIDEO.md; organic checks in VISION.md 16:24.) Two research agents (started 15:44): vision learned from video, faces, the eye's movements →
   docs/RESEARCH_VISION_VIDEO.md; how recall works and an honest way to show it → docs/RESEARCH_MEMORY.md.
 - (READ 15:43: 0.077, no gain, as said; its unit ended "failed" after the reading, in the words measure, which
   needs more memory at this size.) `organic-online-k4096`.
@@ -2248,7 +2248,7 @@ Still Kris's own:
   agent was told to write to docs/RESEARCH_RECALL.md (docs/RESEARCH_MEMORY.md is an older survey's and must
   stay). **Next:** the two surveys and their organic checks; the mouth's step rebuilt so the brain speaks on one
   breath (after Kris's ear); the scaling probe and the household's end (about 17:00–17:10); the photo writer.
-- 2026-11-28 16:29 **Both surveys in, their organic checks written** (VISION.md 16:28). Recall: the link is the slow
+- 2026-11-28 16:24 **Both surveys in, their organic checks written** (VISION.md 16:24). Recall: the link is the slow
   half of memory (a kind per word), the picture search is the page's instrument; the page now shows a blend and
   blank when nothing stands out (LIVE.md decision 27; kid-a commit local). Vision: a one-layer patch cortex is the
   stage that does not care about order (which is why order taught it nothing); time builds direction selectivity

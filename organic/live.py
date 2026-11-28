@@ -243,7 +243,7 @@ class LiveBrain:
                     pictures += [v[1] for v in views]
                 like = np.concatenate(like)
                 best = int(np.argmax(like))
-                # (2026-11-28 16:25, after docs/RESEARCH_RECALL.md) What is shown is the page's reading of a code, not a
+                # (2026-11-28 16:24, after docs/RESEARCH_RECALL.md) What is shown is the page's reading of a code, not a
                 # picture the brain keeps: the code a word brings up is an average over many moments, a kind and not a
                 # moment, so it is shown as a blend of the six kept views nearest to it (each weighed by how far it
                 # stands above the rest), which is blurred where they differ, as the code is. One sharp photograph
