@@ -6748,3 +6748,8 @@ another reader and seed, not a setting to keep because it scored.
 **What I say:** for chance wiring nothing reaches half the prototypes' number (all under 0.025): the units are
 not where the sound is, however sparse. For the shaped layer, with 1% or fewer answering and a quarter or
 more of the code read: 0.03–0.05 at 2,500.
+
+**Added 18:58, the shaped set-coded layer to its end:** 0.010 / 0.020 / 0.013 / 0.020 / **0.023** (median rank 400;
+the chance wiring 0.014 and 441, the prototypes 0.089 and 214). **I said 0.03–0.07: under.** Shaping the links
+by use helps a little over chance wiring and nowhere near enough. Its use of units as said: half of all
+activity on 521 of 2,048 units, none idle, about 6% of the layer answering a stretch.
