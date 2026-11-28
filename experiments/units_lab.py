@@ -31,6 +31,13 @@ MAXU = int(os.environ.get("MAXU", 0))
 # threshold rises with its own activity: the homeostasis of a cell's firing rate; 0.3 is what the prototypes' counter
 # used, 0: none). EXCUP: how much taking part raises a unit's excitability (0: it only wanders).
 HOMEO, EXCUP = float(os.environ.get("HOMEO", 0)), float(os.environ.get("EXCUP", 0.1))
+# (2026-11-28 20:05) Links that form and are pruned (docs/VISION.md 20:05; docs/RESEARCH_STRUCTURE.md, mechanisms 1 and 3).
+# A unit keeps FAN of the code's lines as links. BORN: the share it is born with (more than FAN: overproduced, then
+# pruned by use down to FAN, at most a tenth of its links each time it takes part). TURN: each time it takes part it
+# also tries new links at chance places (TURN times its budget of them); a new link starts at nothing and learns by
+# the unit's own rate, so a young unit's new links can displace old ones and a mature unit's cannot: the turnover
+# closes by itself as the unit settles. What goes is always the unit's weakest links: pruning by relative use.
+BORN, TURN = float(os.environ.get("BORN", 0)), float(os.environ.get("TURN", 0))
 unit = lambda X: X / (np.linalg.norm(X, axis=-1, keepdims=True) + 1e-8)  # noqa: E731
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -79,7 +86,8 @@ class Fly:
 
     def __init__(self, k, dim, seed, shaped=False):
         self.r = np.random.default_rng(seed)
-        self.mask = self.r.random((k, dim)) < FAN
+        self.mask = self.r.random((k, dim)) < (BORN or FAN)
+        self.budget, self.formed, self.pruned = int(round(FAN * dim)), 0, 0
         # a link that exists has a strength of its own, by chance (2026-11-28 18:54: with every link alike, a unit that
         # read the whole code was the same as every other)
         self.W = (self.mask * self.r.random(self.mask.shape)).astype(np.float32)
@@ -124,7 +132,24 @@ class Fly:
                 g = a[act] / a[act].max()  # the more a unit is driven above the inhibition, the more it learns
                 self.use[act] += g
                 rate = (g / (1 + self.use[act] / 5))[:, None]
-                W = self.W[act] + rate * (s[None, :] * self.mask[act] - self.W[act])
+                if TURN:  # new links at chance places, starting at nothing
+                    for i in act:
+                        new = self.r.integers(0, len(s), int(TURN * self.budget))
+                        new = new[~self.mask[i, new]]
+                        self.mask[i, new], self.W[i, new] = True, 0.0
+                        self.formed += len(new)
+                # a unit moves towards what it sees of the stretch, at unit length (2026-11-28 20:05: until now towards
+                # the part it sees at that part's own small length, which made a unit that reads little learn slowly)
+                W = self.W[act] + rate * (unit(s[None, :] * self.mask[act]) - self.W[act])
+                if TURN or BORN:  # the weakest links go: down to the budget, at most a tenth of a unit's links at a time
+                    for j, i in enumerate(act):
+                        n = int(self.mask[i].sum())
+                        drop = min(n - self.budget, max(int(TURN * self.budget), n // 10))
+                        if drop > 0:
+                            links = np.nonzero(self.mask[i])[0]
+                            out_ = links[np.argpartition(np.abs(W[j, links]), drop - 1)[:drop]]
+                            self.mask[i, out_], W[j, out_] = False, 0.0
+                            self.pruned += drop
                 self.W[act] = W / (np.linalg.norm(W, axis=1, keepdims=True) + 1e-8)
                 self.exc[act] += EXCUP * g  # taking part leaves a unit a little readier (it fades below)
             self.exc += -0.01 * self.exc + 0.05 * self.r.standard_normal(len(self.exc)).astype(np.float32)  # and it wanders
@@ -168,3 +193,6 @@ for c in range(last):
             if u.sum() > 0:
                 msg += f"; units carrying half of all activity: {int(np.searchsorted(np.cumsum(u) / u.sum(), 0.5)) + 1} of {len(u)}; never active: {int((u == 0).sum())}"
             say(msg)
+            if TURN or BORN:
+                L = np.concatenate([pairs.mask.sum(1), triples.mask.sum(1)])
+                say(f"   links a unit: median {int(np.median(L))} (from {int(L.min())} to {int(L.max())}) of {int(DP)} and {int(DT)} lines; formed so far {pairs.formed + triples.formed}, pruned {pairs.pruned + triples.pruned}")

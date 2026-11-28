@@ -6894,3 +6894,53 @@ its own rate over time.
    178 numbers of 4,096 cannot tell stretches apart well. If so, that is where links that form and are pruned
    would earn their place: a unit that drops the links it uses least and tries new ones should climb from
    there towards the full reading while keeping a twenty-third. That is the design after these.
+
+### 2026-11-28 20:05 — Sets and the whole life read; links that form and are pruned, said before they run
+
+**Read** (the layer shaped by use, with homeostasis; the prototypes: 0.051 and rank 329 at 2,500 captions, 0.089
+and rank 214 at the end of the life):
+
+| the layer | at 2,500 | I said | at the end of the life |
+|---|---|---|---|
+| about 3 units answer, all of the code read | 0.050 (rank 348) | | **0.085 (rank 226)**; I said 0.06–0.08 |
+| about 14 answer (1.4%) | 0.032 (371) | 0.02–0.03 | |
+| about 78 answer (7.6%) | 0.015 (428) | 0.01–0.02 | |
+| about 12 answer, a unit reads 1/23 | 0.017 (442) | 0.015–0.03 | |
+
+- **Over the whole life the three-unit layer is level with the prototypes**: 0.033 / 0.050 / 0.067 / 0.070 /
+  0.085 against 0.025 / 0.051 / 0.060 / 0.081 / 0.089. Above what I said. One seed, one reader.
+- **The same design gave 0.029 at 2,500 an hour ago and 0.050 now** (the two runs differ only in the number of
+  threads, which changes the order of sums and so, soon, which units win). So one score at 2,500 is looser
+  than the ±0.007 I have been quoting; the median rank moved less (336, 348). Scores from single runs here
+  are to be read with their ranks, and anything kept needs its seeds.
+- **Larger sets blur**, as reasoned at 18:54: the more units answer a stretch, the more any two captions
+  overlap. With this link, which reads a caption as a sum over its stretches, a few units a stretch is the
+  regime; biology's larger sets go with a reader that does more than sum.
+- **A unit reading a twenty-third of the code is near chance** even with homeostasis.
+
+**Links that form and are pruned** (the survey's first and third mechanisms; what Kris asked for at 16:50).
+A unit keeps a budget of links, a twenty-third of the code's lines. Two ways for the wiring to be shaped by
+use, alone and together:
+- **Overproduced, then pruned**: a unit is born with six times its budget (a quarter of the lines) and loses
+  its weakest links each time it takes part, at most a tenth at a time, down to the budget.
+- **Turnover**: each time it takes part it tries new links at chance places (a quarter of its budget). A new
+  link starts at nothing and learns at the unit's own rate, which falls with the unit's use; then the weakest
+  go. So a young unit's new links can displace old ones and a mature unit's cannot: the turnover closes by
+  what is learned, with no clock.
+What is pruned is always the unit's own weakest links: by relative use, no threshold. The numbers that are
+mine: six times, a tenth, a quarter. With it a mend: a unit now moves towards what it sees of a stretch at
+unit length (before, a unit that reads little was learning five times slower than one that reads all).
+
+**What I say** (2,500 captions, about 3 units answering, homeostasis; read by median rank first). The code a
+stretch arrives in is not sparse (some 200 of 1,024 dimensions carry it), so no 178 lines hold a stretch,
+however well chosen:
+- chance wiring of a twenty-third, with the mend: rank 420–450 (0.015–0.025);
+- with turnover: a little better, rank 390–430 (0.02–0.03);
+- overproduced and pruned: about the same as turnover or slightly better, rank 380–420 (0.02–0.035);
+- both: as the better of the two;
+- for reference, a unit that keeps a quarter of the lines: rank 340–380 (0.03–0.045).
+So I expect shaped wiring to beat chance wiring of the same size by a little and to stay well under the full
+reading. If it reaches the full reading's rank (about 340) with a twenty-third of the links, I am wrong about
+the code and the links are doing something I did not foresee. Whatever the score, the mechanism is the
+philosophy's and stays as the way wiring comes about; the observations to keep are how many links are formed
+and pruned and when the turnover dies down.

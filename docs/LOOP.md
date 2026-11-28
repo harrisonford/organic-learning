@@ -65,6 +65,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-links`** (2026-11-28 20:05; about 25 minutes): links that form and are pruned, five wirings at 2,500
+  captions → out/bench/units_links_*.log. Said before: VISION.md 20:05.
+- (READ 20:03: `organic-units-next`: the three-unit layer with homeostasis over the whole life 0.085, level with the
+  prototypes' 0.089; larger sets blur; a twenty-third of the code read is near chance.)
 - **`organic-units-next`** (2026-11-28 19:49, behind `organic-units-fix-shaped`; about 40 minutes): larger sets with
   homeostasis at 2,500 captions, then the whole life for the three-unit layer → out/bench/units_homeo_*.log. Said
   before: VISION.md 19:49.
@@ -2377,4 +2381,9 @@ Still Kris's own:
   (said 0.03–0.05: wrong). **With homeostasis: 0.029 and 0.036, median rank equal to the prototypes'** (said
   0.04–0.055: a little under). So units born by chance that become something by use, a few answering, work;
   links that form and are pruned are still to come. Larger sets and the whole life queued, said before.
+- 2026-11-28 20:05 **The chance-born layer shaped by use, three units answering, with homeostasis: 0.085 over the
+  whole life, level with the prototypes (0.089)**; I said 0.06–0.08. Larger sets blur as said; a twenty-third of
+  the code read is near chance as said. The same design read 0.029 and 0.050 at 2,500 in two runs: single scores
+  are looser than I quoted. **Links that form and are pruned** (overproduced and pruned; turnover that closes as a
+  unit matures) are on the bench, said before (VISION.md 20:05).
 
