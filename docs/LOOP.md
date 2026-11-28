@@ -65,6 +65,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-seeds`** (2026-11-28 20:34; about 27 minutes): seeds 10 and 20 of the layer's birth, full reading and
+  shaped quarter, whole lives → out/bench/units_seeds_*.log. Said before: VISION.md 20:34. **Then:** the layer into
+  the one-pass probe behind a switch (another reader; a life with a second voice).
+- (READ 20:33: `organic-units-links2`: shaped quarter 0.072 / rank 240 over the life; a twenty-third 0.038 / 344; the
+  share of new links that survive falls from 0.40 to 0.01 by itself.)
 - **`organic-units-links2`** (2026-11-28 20:15; about 25 minutes): both mechanisms at the budget, at a quarter, then
   whole lives → out/bench/units_links2_*.log. Said before: VISION.md 20:15.
 - (READ 20:14: `organic-units-links`: shaped wiring beats chance wiring of the same size by thirty places of rank;
@@ -2394,4 +2399,9 @@ Still Kris's own:
   turnover 420; overproduced and pruned 423; a quarter by chance 371; full 336–348. As said: a little better than
   chance wiring, under the full reading. The run with both (380) was over budget by a flaw in my pruning rule;
   mended and running again with the survival of new links printed, and whole lives; said before (VISION.md 20:15).
+- 2026-11-28 20:34 **A sound layer whose wiring comes about by use:** units born by chance, about three answering,
+  links overproduced, pruned by relative use to a quarter, turned over: **0.072 (rank 240) over the life** against
+  0.085 (226) reading everything and 0.089 (214) for the prototypes; everything said held. **The turnover closes
+  by itself** (four new links in ten survive early, one in a hundred at the end). Seeds running; then into the
+  probe for another reader and a second voice.
 

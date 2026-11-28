@@ -6974,3 +6974,46 @@ units mature was not printed. It is now: of the links tried, the share that outl
   captions to under two in ten by 2,500 and under one in ten by the end;
 - over the whole life (the full reading 0.085, rank 226): both at a twenty-third **0.03–0.05**, the shaped
   quarter **0.06–0.08**.
+
+### 2026-11-28 20:34 — A layer whose wiring comes about by use, over the whole life; the turnover closes by itself
+
+(All: units born by chance, about 3 answering a stretch, homeostasis. The prototypes: 0.051 / rank 329 at 2,500
+captions, 0.089 / rank 214 at the end.)
+
+| the wiring of a unit | at 2,500 | I said | end of the life | I said |
+|---|---|---|---|---|
+| all of the code | 0.050 (348) | | 0.085 (226) | |
+| born reading all, pruned by use to a quarter, with turnover | 0.034 (**338**) | rank 345–370 | **0.072 (240)** | 0.06–0.08 |
+| a quarter by chance | 0.034 (371) | | not run | |
+| born with a quarter, pruned to a twenty-third, with turnover (at budget now) | 0.029 (420) | rank 400–425 | 0.038 (344) | 0.03–0.05 |
+| a twenty-third by chance | 0.018 (450) | | not run | |
+
+**The share of newly tried links that outlive the pruning that follows them:**
+
+| captions lived | 250 | 1,000 | 2,500 | 5,000 | 7,500 | 8,927 |
+|---|---|---|---|---|---|---|
+| budget a twenty-third | 0.40 | 0.19 | 0.09 | 0.03 | 0.011 | 0.006 |
+| budget a quarter | 0.39 | 0.25 | 0.11 | 0.04 | 0.018 | 0.011 |
+
+- **Everything said held** (the shaped quarter slightly better at 2,500 than I said).
+- **A unit that keeps a quarter of the lines, chosen by its own use, reads nearly as well as one that keeps
+  all:** 0.072 and rank 240 at the end against 0.085 and 226 (the prototypes 0.089 and 214). At a twenty-third
+  it holds less than half (0.038), as the density of the code said it would.
+- **The turnover closes by what is learned, with no clock:** four new links in ten survive in the first
+  captions, one in a hundred at the end. Nothing in the rule says so: a new link starts at nothing and grows at
+  its unit's rate, the unit's rate falls with its use, and what is pruned is the unit's weakest. A critical
+  period of wiring came out of three ordinary rules.
+- The same run twice gives the same numbers when the thread count is the same (the 2,500 run and the life run
+  agree to the digit), so the bench is repeatable; across thread counts it is not, hence seeds.
+- One seed, one reader, one voice.
+
+**So the layer now has:** units that are not claimed but become; a set that answers, small; wiring that is
+overproduced, pruned by relative use and turned over until the unit settles. **It still has not:** a number of
+units that grows (a reserve of young units, recruiting on mismatch), novelty as a gate, a homeostasis that is
+a cell's own threshold, allotment by excitability (tried at 18:07 inside a layer that was not at rest: to be
+tried again). And it lives on the bench, not in the brain.
+
+**Running** (`organic-units-seeds`): two more seeds of the layer's birth for the full reading and for the
+shaped quarter, whole lives. **Said: the first seed holds**: full 0.075–0.095, shaped quarter 0.06–0.08.
+**Then:** the layer goes into the one-pass probe behind a switch, so that it can be read on another reader and,
+the test that matters for a structure that grows, in a life where a second voice arrives.
