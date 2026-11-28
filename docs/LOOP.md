@@ -65,7 +65,7 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **A second research agent** (started 12:50): how a brain tells and learns its own voice (Kris, 12:46) →
+- (IN 13:24: docs/RESEARCH_OWN_VOICE.md; a first reading in VISION.md 13:26; the organic check is owed.) **A second research agent** (started 12:50): how a brain tells and learns its own voice (Kris, 12:46) →
   docs/RESEARCH_OWN_VOICE.md. Then the organic check; the mouth's own sound is at present kept out of the
   word-learning ear by a flag, and the loudspeaker's echo not at all.
 - (READ 12:50.) `organic-mouth-turns` (the clock, as said) and `organic-mouth-drive` (the drive: alone as said;
@@ -593,7 +593,7 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
   October brains and no longer run as they are (logic_ablation, ear_breaks, organ_view, raw_specialization,
   timed_analysis; their results are in the docs). **Still yours to decide:** the SpokenCOCO archive (68 GB), the
   Commons videos' downloaded files (57 GB; the service waits under 100 GB free and grows 6 GB an hour), the COCO
-  zips (20 GB), three chat models nothing uses (8 GB), and the ended lives' brains since the review (about 160 GB).
+  zips (20 GB), three chat models nothing uses (8 GB), and the ended lives' brains since the review (about 160 GB) (DONE 2026-11-28 13:25: 167 GB deleted on his standing rule).
   **10:19, on Kris's word ("borra también los kid_s0–s2 y los duplicados de Downloads"):** ~/Downloads emptied (4.3 GB):
   its film (twice) and album were abandoned partial downloads, mostly zeros and unplayable (checked block by block;
   the whole film is in /srv/video, the album in /srv/music). **A correction:** I had listed "kid_s0–s2 levels dated
@@ -2146,4 +2146,12 @@ Still Kris's own:
   letters 0.086 in the first ten of 1,000, the sound 0.140 in the first ten of 300) hosted and tested; the two
   brains kept aside from his sessions and levels 1–3 deleted (five files, about 730 MB); hosting replaces from
   now on. Not touched: the ended lives' brains (a separate decision of his, still open).
+- 2026-11-28 13:27 **Kris asked what the staged lives' old brains were and why they were kept.** Counted: 205 GB (65
+  lives' final brains and 153 stage checkpoints). On his standing rule, after checking that nothing had them
+  open and that kid-a serves its own copies: **167.2 GB deleted** (out/monitor/deleted_2026-11-28.txt); kept
+  kid_s3, conv_s0, edge_s0, cleanw ×3, tagn ×3 and every log and level card; the disk is 52% full. **The
+  own-voice survey is in** (VISION.md 13:26). **Health at 13:25: one alert,** `organic-photo` has written nothing
+  for 31 hours (no life depends on it now): to look at. **Next:** the organic check for the own-voice
+  prediction; the drive's sound-to-input mapping; host the childhood's last level (about 13:48) and delete
+  level 4; the photo writer.
 

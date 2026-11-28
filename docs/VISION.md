@@ -5972,3 +5972,33 @@ having learned to speak: the behaviour would be installed, not grown, and what h
 about the brain. What can be borrowed is a body: the cochlea is one, the vocal tract is one. A better vocal
 tract (consonants, a jaw, voicing that can stop) is anatomy and may be taken from published articulatory
 synthesis; what the mouth does with it has to be the brain's.
+
+### 2026-11-28 13:26 — The staged lives' old brains, counted and cleaned; the own-voice survey is in
+
+**Kris, 13:21:** "what do you mean old brains of ended staged lives how many are we keeping and why?" Counted:
+the final brain and ear of **65 ended lives** (24 arms, mostly three seeds each; 130 files, 90 GB) and **153
+stage checkpoints** of them (a copy each time a life passed a stage; 115 GB): **205 GB**, not the 160 I had
+been writing. Why they were there: each life saves itself at its end and at every stage, and I had been
+treating their removal as his to decide, though his standing rule (2026-11-27) already says old brains nothing
+uses may go once checked. Nothing in the paper needs them: every figure and table is made from the lives'
+logs, which are kept. **Deleted at 13:25: 112 final files and 144 checkpoints, 167.2 GB** (list:
+`out/monitor/deleted_2026-11-28.txt`; the disk went from 70% to 52% full). Checked first: no process had one
+open; kid-a serves its own copies. **Kept (45 GB):** kid_s3, conv_s0 and edge_s0 (the lineages kid-a serves or
+its preview service names: final brains and checkpoints, so those lives can be continued), cleanw ×3 (the
+paper's whole learner, for the questions the paper still marks pending on saved learners) and tagn ×3 (the
+newest unchanged lives). All logs, scores and the 153 level cards stay.
+
+**Health at 13:25 raised one alert:** the photo world's writer (`organic-photo`) has written no new question
+for 31 hours. No life is running, so nothing waits on it; to be looked at next.
+
+**The own-voice survey is in** (`docs/RESEARCH_OWN_VOICE.md`, an agent's; about 170 references marked by how
+far each was read; numbers to be rechecked against the PDFs before any goes into code). In short: a brain does
+not label a sound as its own. Its vocal motor system inhibits its hearing from before the sound starts (about
+200 ms before in marmoset cortex, where most neurons are suppressed), with two parts: a gate timed to the act,
+and a learned prediction of what the voice will sound like. The suppression is not deafness: what does not
+match the prediction gets through, more strongly, and drives correction. The prediction is learned, by an
+anti-Hebbian rule on the copies of the motor command where the rule is known (electric fish; the mammalian
+auditory brainstem). "Mine" is not a stored fact but a condition: my mouth is active and what I hear matches.
+Recognising a recording of oneself is a different and weaker ability. The wrong shortcuts it names are the
+ones we have or might reach for: a flag, muting the microphone, an engineered echo canceller. The organic
+check and a plan are the next entry.
