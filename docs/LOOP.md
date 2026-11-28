@@ -2109,7 +2109,7 @@ Still Kris's own:
   prediction after them (it would also take out the loudspeaker's echo); learning from being answered later; no
   oscillator, no muting rule. **Next:** the baseline observations on the present mouth; Choi 2015 from its PDF;
   then the drive as a probe. And at 11:40: host the childhood's first level; read the seeds and the two voices.
-- 2026-11-28 11:46 Health at 11:41: one alert (tagb_s0 had ended as planned at 130,000; lists put right; no life
+- 2026-11-28 11:45 Health at 11:41: one alert (tagb_s0 had ended as planned at 130,000; lists put right; no life
   running now; 6.4 GB available, 288 GB free). **The childhood's level 1 is on the page** (LIVE.md decisions 22,
   23; VISION.md 11:45; memoize): typed words call up photographs of its childhood (55 of 60 first photographs
   for twelve words carry the word; memory, not naming of the new: 0.037 on unseen photographs at this level);
