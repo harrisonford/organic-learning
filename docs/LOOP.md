@@ -65,6 +65,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **Two research agents** (started 15:44): vision learned from video, faces, the eye's movements →
+  docs/RESEARCH_VISION_VIDEO.md; how recall works and an honest way to show it → docs/RESEARCH_MEMORY.md.
+- (READ 15:43: 0.077, no gain, as said; its unit ended "failed" after the reading, in the words measure, which
+  needs more memory at this size.) `organic-online-k4096`.
 - **`organic-online-k4096`** (2026-11-28 13:55; MemoryMax 3200M; about an hour): the born ear on reader 2 with four
   times the sound units → out/bench/grounded_online_top2_live0.5_circuit_layerborn_k4096_s0.log. Said before:
   VISION.md 13:55 (no gain: 0.075–0.095).
@@ -393,6 +397,13 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**0000. Kris, 2026-11-28 15:40: "back to the drawing board we should research further and improve".** His
+direction, as I read it: (1) **vision is to be built around video and real time**, not stills ("images are
+basically static videos for our brain"), and it should follow faces as people do; (2) the voice stays the
+brain's own, and must sound less robotic (a better body, not a voice model: my advice, which he asked for);
+(3) the page must not suggest that memory is stored pictures. In hand: two surveys
+(docs/RESEARCH_VISION_VIDEO.md, docs/RESEARCH_MEMORY.md); then their organic checks and probes, each said
+before. Stills stay as the literature's benchmark row only.
 **000. Kris, 2026-11-28 13:44, after testing the grown brain: "we need to keep improving it".** In his order of
 weight, as I read it: (1) a mouth that says more than vowels and can be asked to say a word (research running;
 then the organic check: a borrowed vocal tract as body; the ear hearing its own voice so that sound units tie to
@@ -2214,4 +2225,10 @@ Still Kris's own:
 - 2026-11-28 15:34 **Kris asked to hear the new mouth on the page: the hosted brain has it** (LIVE.md decision 26;
   VISION.md 15:34; kid-a commit local). Step 1 only (the body, babbled with); the prediction for what he hears is
   written. The 15:32 check of the runs is still owed in this iteration's next turn.
+- 2026-11-28 15:46 **Kris heard the new mouth on the page and turned the work** (VISION.md 15:45; queue 0000): too
+  robotic; not convinced by pictures as memory; bad at faces; vision should be of video and real time. Answered
+  with what I think and why; two surveys started; the eye's mark made small and eased (kid-a commit b8dd755,
+  local). **Four times the sound units: 0.077, no gain, as said.** **The household of voices is at chance from
+  the sound at 5,000 captions** (letters fine): heading against what I said. Video in hand: 17,752 Commons
+  videos, 260 hours at the eye's size.
 

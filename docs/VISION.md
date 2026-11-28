@@ -6221,3 +6221,51 @@ closure as "b", or "m" with the nose open, for the eye only.
 **What I said before** (14:50) stands as the prediction for what Kris will hear: closures at chance, ill-timed
 with the voice, no rhythm; mostly vowels still, some of them cut short or muffled by a mouth half shut, now
 and then a "ba"-like or "ma"-like release. If it already sounds like "bababa", I built it in.
+
+### 2026-11-28 15:45 — Kris, after hearing the new mouth: the voice, the pictures, faces, and vision from video
+
+**Kris, 15:40** (shortened, his words): the voice is "too robotic can we find a better voice for it, or you
+think we should try to simulate the voice biologically i dont know if its too big of a scope"; "i'm not
+conviced on the pictures type of saving memories we are doing is memory really work like that?"; the blob
+"still too big could be smoother"; "its really bad at following faces like humans do vision needs work"; "hows
+it going getting videos for dataset?"; and the turn: "even though cifar images is nice, that's not how humans
+live usually videos are dynamic ... images are basically static videos for our brain no? and that's why
+there's optical illusions ... back to the drawing board we should research further and improve".
+
+**Two runs read meanwhile.**
+- **Four times the sound units: 0.077** (0.023 / 0.046 / 0.064 / 0.071 along the life; control 0.010), beside
+  0.086 / 0.091 / 0.077 on three seeds with 1,024 of each sort. I said no gain (0.075–0.095): **held**. The ear
+  is not short of units; a bigger ear buys nothing on this test.
+- **The household of thirty voices, so far: at chance from the sound.** In the first ten of 300 (chance 0.033):
+  0.053 / 0.037 / 0.017 for the household's voices and 0.053 / 0.040 / 0.033 for voices never heard, at 1,000 /
+  2,500 / 5,000 captions, median rank 148–150 and 131–136 of 300. Typed letters in the same brain: 0.047 / 0.067
+  / 0.093. I said 0.02–0.05 of 1,000 at the end; it is heading for chance, as the many-voice ear of 11-27 was.
+  The end comes about 17:10. If it stays there: an ear that follows a voice with its circuits is not enough to
+  put thirty voices' sounds on the same units; the one-reader result does not grow into many voices by more
+  hearing alone.
+
+**What I told him, in substance.**
+- *The voice.* Keep it a body the brain drives; make the body better. What makes it robotic is mostly mine and
+  cheap to mend: a glottal pulse that is a bare cosine, ten lossless sections, every gesture a 200 ms step with
+  a stop between, no loss in the walls. A trained voice model would sound human whatever the brain did, which
+  is exactly what would stop us hearing the brain. Not a large scope: the source and the losses are a few
+  days of small steps, each checked by his ear.
+- *The pictures.* The brain keeps no pictures. What it keeps is the link: for each sound unit and each letter
+  unit, the running average of what the eye's code was with it. The pictures are the page's way of showing a
+  person what such an averaged code is like, by finding the stored view nearest to it: a way of reading the
+  brain, not its memory. He is right that it misleads: a crisp photograph says "it remembers this photograph",
+  and an average of many views is not that. And what the brain itself lacks is real: nothing in the page's
+  brain remembers one moment (the staged lives had a store for that), and nothing rebuilds a scene from part of
+  it. A survey of how recall works is running (docs/RESEARCH_MEMORY.md).
+- *Faces and video.* He is right, and our own measurement says so: on video of held objects, real order
+  taught this cortex nothing that shuffled frames did not, so it is a cortex for stills. Newborns turn to
+  face-like patterns from birth by a route under the cortex; pursuit comes in over the first months; a
+  stabilised image fades, so seeing is of change. Vision is to be rebuilt around a stream, from what is
+  established: a survey is running (docs/RESEARCH_VISION_VIDEO.md). The benchmark on stills stays as the
+  literature's row, as he ruled before.
+- *Video in hand:* 17,752 freely licensed Commons videos with their sound, 543 hours whole, of which the first
+  two minutes of each are kept at the eye's size (9.4 million frames, 260 hours at ten a second); mostly
+  vehicles, animals, nature, people. And CORe50's handheld objects. None of it is from an infant's point of
+  view; the survey is asked what exists there.
+
+**Done on the page:** the eye's mark a third of its size and eased with a little weight of its own.
