@@ -6645,7 +6645,7 @@ hosted. The structure survey's reading: competition with nothing to gate it does
 keeps changing, and infants too begin tied to a talker. It is the test the new sound layer has to pass that
 the old one failed.
 
-### 2026-11-28 17:34 — The sound layer as the fly's, read: chance. A layer that learns nothing is not enough
+### 2026-11-28 17:33 — The sound layer as the fly's, read: chance. A layer that learns nothing is not enough
 
 Reader 2, everything else as before, the 2,048 sound units wired by chance and never learned, a set of them
 held active by one inhibitory unit (5.1% of the layer for a stretch, 3.0–8.2%: the fly's range, as meant).

@@ -65,9 +65,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-online-fly4`** (2026-11-28 17:34; MemoryMax 3500M; about 40 minutes): the chance-wired layer four times
+- **`organic-online-fly4`** (2026-11-28 17:33; MemoryMax 3500M; about 40 minutes): the chance-wired layer four times
   wider (is narrowing the reason it failed?) → out/bench/grounded_online_top2_live0.5_circuit_layerborn_fly_k4096_s0.log.
-  Said before: VISION.md 17:34 (0.02–0.04).
+  Said before: VISION.md 17:33 (0.02–0.04).
 - (READ 17:33: 0.017, chance; I said 0.05–0.09.) `organic-online-fly`.
 - **`organic-online-fly`** (2026-11-28 17:10; MemoryMax 3000M; about 50 minutes): the sound layer as the fly's
   mushroom body (units wired by chance and never learned, one inhibitory unit, a set of units for a stretch),
@@ -2318,8 +2318,8 @@ Still Kris's own:
   answers: the cache exists (2.57 million); to add when the staged world is next worked on: keep the words, so a
   person can check them. **Next:** read the fly probe (about 18:00); then ordered links on a set of active
   units, said before, with the words-against-part-words observation.
-- 2026-11-28 17:35 **The sound layer as the fly's: chance** (0.017 against 0.077–0.091 with prototypes; I said
-  0.05–0.09; VISION.md 17:34; memoize). A layer that learns nothing hands the link nothing. Two reasons not yet
+- 2026-11-28 17:33 **The sound layer as the fly's: chance** (0.017 against 0.077–0.091 with prototypes; I said
+  0.05–0.09; VISION.md 17:33; memoize). A layer that learns nothing hands the link nothing. Two reasons not yet
   told apart: it narrows where the fly's widens (I took the survey's ratio over without checking what the units
   read), and the prototypes' learning was doing the work. Kept from it: a set of active units held by
   inhibition; the learning comes back as links that form and are pruned. A check of the width started, said
