@@ -2146,7 +2146,7 @@ Still Kris's own:
   letters 0.086 in the first ten of 1,000, the sound 0.140 in the first ten of 300) hosted and tested; the two
   brains kept aside from his sessions and levels 1–3 deleted (five files, about 730 MB); hosting replaces from
   now on. Not touched: the ended lives' brains (a separate decision of his, still open).
-- 2026-11-28 13:27 **Kris asked what the staged lives' old brains were and why they were kept.** Counted: 205 GB (65
+- 2026-11-28 13:26 **Kris asked what the staged lives' old brains were and why they were kept.** Counted: 205 GB (65
   lives' final brains and 153 stage checkpoints). On his standing rule, after checking that nothing had them
   open and that kid-a serves its own copies: **167.2 GB deleted** (out/monitor/deleted_2026-11-28.txt); kept
   kid_s3, conv_s0, edge_s0, cleanw ×3, tagn ×3 and every log and level card; the disk is 52% full. **The
