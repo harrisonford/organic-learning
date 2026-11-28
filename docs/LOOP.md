@@ -2298,7 +2298,7 @@ Still Kris's own:
   grow. The household at 7,500 captions is at chance from the sound; the scaling run is flat with more captions
   of the same photographs. **Next:** the two surveys (structure, sequences) and their organic checks; the
   household's last reading; the first growth probe.
-- 2026-11-28 17:11 **The structure survey is in and its organic check written** (VISION.md 17:10; memoize): brains
+- 2026-11-28 17:10 **The structure survey is in and its organic check written** (VISION.md 17:10; memoize): brains
   do not add units when learning stalls; they overproduce and prune connections, which form in seconds and are
   selected over weeks; a memory goes to the most excitable cells; a set of cells answers, held by inhibition,
   not one winner; change is gated by novelty. Claiming every unit at once by one winner and a counter has no
