@@ -6062,3 +6062,41 @@ between heard and unheard voices, which was the whole of the score for a one-voi
 lower level. Typed letters about as before (0.08–0.10). The earlier many-voice ear (11-27, fitted pieces) was
 at chance; if this one is too, then following the voice (the circuits) is not enough and the one-stretch
 units and a voice's own space are the next things to look at.
+
+### 2026-11-28 13:55 — Kris asks for more data and a bigger brain: what we hold, how big it is, and a first test of size
+
+**Kris, 13:54:** "we need to take more audio and video for training dataset then, what if we used youtube api
+... many have captions too we can slowly build a dataset also how big is our structure and making it bigger
+could it improve also?"
+
+**How big the hosted brain is** (counted from its file): about **50 million numbers**. A third is the eye's
+relay (4,096 × 4,096, computed in a batch); the two links to sight are 8.4 million each (2,048 sound units and
+2,048 letter units onto the eye's 4,096 numbers); the sound units themselves 10.5 million; the ear's relay 1
+million. In cells: 256 visual filters, 128 hearing detectors, 2,048 sound units, 2,048 letter units, 32 mouth
+gestures. (A staged life's brain is about 257 million.)
+
+**How much it has lived, against what we hold:** its childhood was 9.2 hours of one reader. SpokenCOCO as we
+hold it is **711 hours, 592,187 captions, 2,352 speakers**; the Commons collection is 16,674 freely licensed
+videos with their sound, still growing. The grown brain has heard 1.3% of the speech on the disk. So more
+experience does not need a new source yet.
+
+**YouTube, as I see it** (said to him): the official API gives search and metadata, not the video or its
+sound, and its captions call serves only a video's owner; fetching the media means a downloader, which
+YouTube's terms forbid, and most videos are all rights reserved. For a public project with a paper that is a
+risk I would not take quietly: his call. What gives the same thing with clear terms (each licence to be read
+before any download, as our rule says; these are from memory): Common Voice (thousands of speakers, Spanish
+too, public domain, with text and no pictures: for an ear that takes to any voice), Localized Narratives
+(people describing photographs aloud, COCO's among them), Places Audio (spoken captions like SpokenCOCO's),
+and what we already fetch from Commons.
+
+**Would bigger help? What our own numbers say.** The ear is at a ceiling that is not its own: written words
+through the same eye and link reach 8.8–9.4%, the ear 7.6–9.5%. So what limits the photograph test is the
+eye's code (one layer, 256 filters, 64 pixels), and size should be tried there first; a second layer did
+nothing in the lives, and the published soft competition gave four to seven points on CIFAR, so a better eye
+is more likely to be a better rule and more pixels than more of the same. Whether the ear is short of *units*
+can be tested today.
+
+**A first test of size, said before it runs:** the born ear on reader 2 with **four times the sound units**
+(4,096 of each sort in place of 1,024; `K23=4096` in the one-pass probe), beside 0.086 / 0.091 / 0.077 on three
+seeds at 1,024. **What I say: no gain beyond the seeds' spread, 0.075–0.095**, because the eye's ceiling is
+where it already is; if it comes out over 0.10 I am wrong about the ceiling and the ear was short of units.

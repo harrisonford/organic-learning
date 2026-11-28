@@ -65,6 +65,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-online-k4096`** (2026-11-28 13:55; MemoryMax 3200M; about an hour): the born ear on reader 2 with four
+  times the sound units → out/bench/grounded_online_top2_live0.5_circuit_layerborn_k4096_s0.log. Said before:
+  VISION.md 13:55 (no gain: 0.075–0.095).
 - **`organic-live-childhood-house`** (2026-11-28 13:50; MemoryMax 3000M; about 2.5 hours): the page's brain raised
   in a household of thirty voices (`READER=house`) → out/bench/live_childhood_house_s0.log, out/live_raised_house/.
   Said before: VISION.md 13:50 (household 0.02–0.05, voices never heard within 0.01 of it). **Not to be hosted
@@ -594,6 +597,12 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-11-28 13:55) More data, and from where.** He proposed YouTube through its API. My answer: the API gives
+  no media and its captions call serves only a video's owner; a downloader is against YouTube's terms and most
+  videos are all rights reserved: his call, and not one I take quietly for a public project. We hold 711 hours
+  of speech (2,352 speakers) of which the grown brain heard 9, and 16,674 Commons videos. Proposed instead, each
+  licence to be read first: Common Voice (many voices, Spanish, no pictures), Localized Narratives and Places
+  Audio (people describing photographs). **Waiting for: which of these, if any, to fetch.**
 - **The live page, after his first session** (docs/LIVE.md): whether the kid-a live code is pushed to its public
   repository (it is committed locally); whether the page stays tailnet-only; the three numbers of the room rule
   are provisional.
@@ -2179,4 +2188,9 @@ Still Kris's own:
   gliding; what it says shown as vowels in place of the mouth's map. Found by his test: a word said alone can
   fire no sound unit (units are runs of two and three stretches). Started: the household childhood (said
   before) and a survey of babble-to-words and vocal tracts. Queue item 000 is his direction.
+- 2026-11-28 13:56 **Kris asked for more data (YouTube) and whether a bigger brain would help** (VISION.md 13:55). The
+  hosted brain is about 50 million numbers and has heard 1.3% of the speech we hold. Size is being tried where it
+  can be today (four times the sound units, said before: no gain expected, the eye's code is the ceiling); the
+  eye itself (rule, pixels, filters) is the place a bigger or better structure should pay, to be probed next.
+  YouTube: my answer and the alternatives are under "Decisions waiting for Kris".
 

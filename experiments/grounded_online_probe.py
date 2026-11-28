@@ -24,7 +24,7 @@ from organic.cortex2 import Layer2, Relay  # noqa: E402
 DIR = os.path.expanduser("~/datasets/spokencoco")
 READER, SEED, TEST, FIRST = os.environ.get("READER", "top"), int(os.environ.get("SEED", 0)), int(os.environ.get("TEST", 1000)), int(os.environ.get("FIRST", 1000))
 MAXU, DEV = int(os.environ.get("MAXU", 0)), int(os.environ.get("DEV", 16000))
-KINDS, WINDOW, BANDS, HALF, SMOOTH, K23 = 128, 8, 8, 5, 5, 1024
+KINDS, WINDOW, BANDS, HALF, SMOOTH, K23 = 128, 8, 8, 5, 5, int(os.environ.get("K23", 1024))  # K23: sound units of each sort (2026-11-28 13:55: is the ear short of units?)
 CHECKS = [int(x) for x in os.environ.get("CHECKS", "1000,2500,5000,7500").split(",")]
 # (2026-11-27 19:42) LIVE (seconds; 0: off, each caption known whole as before): nothing is known of a caption before it
 # is heard. Each band is set against a running mean and spread of what was heard so far, and "quiet" is under a
@@ -335,7 +335,7 @@ for n, u in enumerate(life_u, 1):
             say(f"the circuit's code on held-out sound after {n} captions: participation ratio {de.sum() ** 2 / (de * de).sum():.0f} of {Ce.shape[1]}")
 Bt = read(M_other, mean, "the bags tied to other photographs (the control)")
 pickle.dump({"layer": layer, "relay": relay, "pairs": (pairs.U, pairs.wins, pairs.founded), "triples": (triples.U, triples.wins, triples.founded), "M": M, "mean": mean},
-            open(f"out/bench/grounded_online_ear_s{SEED}_r{READER}{f'_live{LIVE:g}' if LIVE else ''}{'_circuit' if RELAY == 'circuit' else ''}{'_layerborn' if LAYER == 'born' else ''}.pkl", "wb"))
+            open(f"out/bench/grounded_online_ear_s{SEED}_r{READER}{f'_live{LIVE:g}' if LIVE else ''}{'_circuit' if RELAY == 'circuit' else ''}{'_layerborn' if LAYER == 'born' else ''}{f'_k{K23}' if K23 != 1024 else ''}.pkl", "wb"))
 
 # a measure only: the caption's written words from its bag (ridge from the bags as they were heard, to the words)
 vocab = {}
