@@ -55,6 +55,14 @@ LAYER = os.environ.get("LAYER", "")
 # 5-10%). Nothing in the layer is claimed, so nothing in it can be used up or overwritten; what learns is the link.
 # A stretch's bag gets each active unit's activity (VISION.md 17:10).
 UNITS, FAN, GAIN = os.environ.get("UNITS", ""), float(os.environ.get("FAN", 1 / 23)), float(os.environ.get("GAIN", 48))
+# (2026-11-28 18:06) DUMP=<folder>: the stretches every caption gives the sound units (the runs of two and of three, as
+# the units get them) are written out in the order heard, the held-out captions' as the ear is at the end, with the
+# photographs' codes: so that other designs of the sound-unit layer can be tried on the very same sound in minutes
+# (experiments/units_lab.py) without hearing the life again. Nothing in the run changes.
+DUMP = os.environ.get("DUMP", "")
+if DUMP:
+    os.makedirs(DUMP, exist_ok=True)
+    dump = {"P": open(os.path.join(DUMP, "pairs.f16"), "wb"), "T": open(os.path.join(DUMP, "triples.f16"), "wb"), "n": []}
 t0 = time.time()
 
 
@@ -301,6 +309,9 @@ def bag(u, learning):
     out = np.zeros(2 * K23, np.float32)
     P = [np.concatenate(v[i: i + 2]) / np.sqrt(2) for i in range(len(v) - 1) if not gap[i]]
     T = [np.concatenate(v[i: i + 3]) / np.sqrt(3) for i in range(len(v) - 2) if not (gap[i] or gap[i + 1])]
+    if DUMP and (learning or dump.get("test")):
+        dump["P"].write(np.asarray(P, np.float16).tobytes()), dump["T"].write(np.asarray(T, np.float16).tobytes())
+        dump["n"].append([len(P), len(T)])
     if UNITS == "fly":  # a set of units answers each stretch; nothing in the layer learns
         if P:
             out[:K23] = pairs.many(np.stack(P)).sum(0)
@@ -369,6 +380,13 @@ for n, u in enumerate(life_u, 1):
             de = np.clip(np.linalg.eigvalsh(np.cov(Ce.T.astype(np.float64))), 0, None)
             say(f"the circuit's code on held-out sound after {n} captions: participation ratio {de.sum() ** 2 / (de * de).sum():.0f} of {Ce.shape[1]}")
 Bt = read(M_other, mean, "the bags tied to other photographs (the control)")
+if DUMP:  # the held-out captions' stretches, as the ear is now; then the counts and the photographs' codes
+    dump["test"] = True
+    for u in test_u:
+        bag(u, False)
+    dump["P"].close(), dump["T"].close()
+    np.savez(os.path.join(DUMP, "index.npz"), n=np.asarray(dump["n"]), life=len(life_u), V_life=V_life.astype(np.float16), V_test=V_test.astype(np.float16), dims=np.asarray([2 * D, 3 * D]))
+    say(f"the stretches written to {DUMP}: {len(dump['n'])} captions")
 if UNITS == "fly":
     say(f"the share of units active for a stretch: median {np.median(pairs.active):.3f} (pairs), {np.median(triples.active):.3f} (triples); 5th to 95th percentile {np.percentile(pairs.active, 5):.3f}-{np.percentile(pairs.active, 95):.3f}")
     sys.exit(0)  # the measures below read the prototypes

@@ -1,0 +1,152 @@
+"""Designs of the sound-unit layer tried on the very same sound, in minutes (2026-11-28 18:06; docs/VISION.md 17:10,
+17:33, 18:07; docs/RESEARCH_STRUCTURE.md).
+
+A one-pass run of the born ear with DUMP (experiments/grounded_online_probe.py) writes out, caption by caption in
+the order heard, the stretches the sound units are given (runs of two and of three), the held-out captions' as the
+ear is at the end, and the photographs' codes. Here a layer reads them once in that order, a caption's bag of unit
+activity is tied to its photograph by Hebb's rule exactly as in the probe (the bag less the running mean of the
+bags, at unit length), and the held-out captions are read at the end: the caption among 1,000 for its photograph.
+
+    DESIGN=proto     the units as they were: prototypes founded by the first stretches, one winner, a counter that
+                     keeps every unit in use (the number to reproduce: the dump run's own)
+    DESIGN=fly       units wired by chance and never learned, a set of them held active by one inhibitory unit
+    DESIGN=shaped    the fly's wiring, shaped by use: each unit reads a chance part of the code (FAN of it) and the
+                     links it has move towards what it is active for (the more it is driven above the layer's
+                     inhibition, the more), its rate falling with its own use; a set of units answers; which units
+                     win is not forced by a counter but tilted by each unit's own slowly wandering excitability
+                     (EXC: its spread, in spreads of the layer's drive)
+
+Printed beside the score, for a layer that learns: how the units are used (the share of the layer active for a
+stretch; how many units carry half of all activity; how many were never active), observations and not targets.
+
+    DUMP=out/bench/stretches_top2_s0 DESIGN=shaped python experiments/units_lab.py
+"""
+import os, sys, time
+import numpy as np
+
+DUMP, DESIGN, SEED = os.environ.get("DUMP", "out/bench/stretches_top2_s0"), os.environ.get("DESIGN", "proto"), int(os.environ.get("SEED", 0))
+K23, FAN, GAIN, EXC = int(os.environ.get("K23", 1024)), float(os.environ.get("FAN", 1 / 23)), float(os.environ.get("GAIN", 48)), float(os.environ.get("EXC", 0.3))
+MAXU = int(os.environ.get("MAXU", 0))
+unit = lambda X: X / (np.linalg.norm(X, axis=-1, keepdims=True) + 1e-8)  # noqa: E731
+t0 = time.time()
+say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
+
+z = np.load(os.path.join(DUMP, "index.npz"))
+n, LIFE, (DP, DT) = z["n"], int(z["life"]), z["dims"]
+V_life, V_test = z["V_life"].astype(np.float32), z["V_test"].astype(np.float32)
+Pm = np.memmap(os.path.join(DUMP, "pairs.f16"), np.float16, "r").reshape(-1, DP)
+Tm = np.memmap(os.path.join(DUMP, "triples.f16"), np.float16, "r").reshape(-1, DT)
+offP, offT = np.concatenate([[0], np.cumsum(n[:, 0])]), np.concatenate([[0], np.cumsum(n[:, 1])])
+stretches = lambda c: (np.asarray(Pm[offP[c]: offP[c + 1]], np.float32), np.asarray(Tm[offT[c]: offT[c + 1]], np.float32))  # noqa: E731
+
+
+class Proto:
+    """As the probe's Kinds."""
+
+    def __init__(self, k, dim, seed):
+        self.U, self.wins, self.founded = np.zeros((k, dim), np.float32), np.zeros(k), 0
+
+    def bag(self, S, learning):
+        out = np.zeros(len(self.U), np.float32)
+        if not len(S):
+            return out
+        if not learning:
+            np.add.at(out, np.argmax(self.U[: self.founded] @ S.T, axis=0), 1)
+            return out
+        for s in S:
+            if self.founded < len(self.U):
+                self.U[self.founded], self.wins[self.founded] = s, 1
+                c, self.founded = self.founded, self.founded + 1
+            else:
+                c = int(np.argmax(self.U @ s - 0.3 * (self.wins / (self.wins.mean() + 1e-8) - 1)))
+                self.wins[c] += 1
+                w = self.U[c] + (1.0 / (1 + self.wins[c] / 5)) * (s - self.U[c])
+                self.U[c] = w / (np.linalg.norm(w) + 1e-8)
+            out[c] += 1
+        return out
+
+    def used(self):
+        return self.wins
+
+
+class Fly:
+    """Chance wiring, one inhibitory unit; nothing learns. With SHAPED: the links a unit has move towards what it is
+    active for."""
+
+    def __init__(self, k, dim, seed, shaped=False):
+        self.r = np.random.default_rng(seed)
+        self.mask = self.r.random((k, dim)) < FAN
+        self.W = self.mask.astype(np.float32)
+        self.W /= np.linalg.norm(self.W, axis=1, keepdims=True)
+        self.shaped, self.use, self.share = shaped, np.zeros(k), []
+        self.exc = np.zeros(k, np.float32)  # each unit's own excitability: wanders slowly, a little up when it has taken part
+
+    def settle(self, Dr):
+        I = np.zeros((len(Dr), 1), np.float32)
+        for _ in range(30):
+            A = np.maximum(Dr - I, 0)
+            I = 0.5 * I + 0.5 * GAIN * A.mean(axis=1, keepdims=True)
+        return np.maximum(Dr - I, 0)
+
+    def bag(self, S, learning):
+        out = np.zeros(len(self.W), np.float32)
+        if not len(S):
+            return out
+        if not (self.shaped and learning):
+            A = self.settle(S @ self.W.T)
+            self.share.append(float((A > 0).mean()))
+            return unit(A).sum(0)
+        for s in S:  # one stretch at a time: what a stretch teaches is there for the next
+            d = self.W @ s
+            sd = float(d.std()) + 1e-8
+            a = self.settle((d + EXC * sd * self.exc)[None])[0]
+            self.share.append(float((a > 0).mean()))
+            act = np.nonzero(a > 0)[0]
+            if len(act):
+                g = a[act] / a[act].max()  # the more a unit is driven above the inhibition, the more it learns
+                self.use[act] += g
+                rate = (g / (1 + self.use[act] / 5))[:, None]
+                W = self.W[act] + rate * (s[None, :] * self.mask[act] - self.W[act])
+                self.W[act] = W / (np.linalg.norm(W, axis=1, keepdims=True) + 1e-8)
+                self.exc[act] += 0.1 * g  # taking part leaves a unit a little readier (it fades below)
+            self.exc += -0.01 * self.exc + 0.05 * self.r.standard_normal(len(self.exc)).astype(np.float32)  # and it wanders
+            out += a / (np.linalg.norm(a) + 1e-8)
+        return out
+
+    def used(self):
+        return self.use
+
+
+make = {"proto": lambda k, d, s: Proto(k, d, s), "fly": lambda k, d, s: Fly(k, d, s), "shaped": lambda k, d, s: Fly(k, d, s, shaped=True)}[DESIGN]
+pairs, triples = make(K23, int(DP), SEED), make(K23, int(DT), SEED + 1)
+say(f"{DESIGN}: {K23} + {K23} units; {LIFE} captions of the life, {len(n) - LIFE} held out" + (f"; each unit reads {FAN:.3f} of the code" if DESIGN != "proto" else ""))
+rec = lambda r: " ".join(f"R@{k} {np.mean(r < k):.3f}" for k in (1, 5, 10))  # noqa: E731
+
+
+def bag(c, learning):
+    P, T = stretches(c)
+    return np.concatenate([pairs.bag(P, learning), triples.bag(T, learning)])
+
+
+def read(name):
+    Bt = np.stack([bag(c, False) for c in range(LIFE, len(n))])
+    S = unit(unit(Bt - mean) @ M) @ V_test.T
+    r = (S > np.diag(S)[None, :]).sum(0)
+    say(f"{name}: photograph -> its caption among {len(Bt)}: {rec(r)}; median rank {np.median(r) + 1:.0f}")
+
+
+M, mean = np.zeros((2 * K23, V_life.shape[1]), np.float32), np.zeros(2 * K23, np.float32)
+last = min(LIFE, MAXU or LIFE)
+for c in range(last):
+    b = bag(c, True)
+    mean += (b - mean) / (c + 1)
+    M += unit(b - mean)[:, None] * V_life[c][None, :]
+    if c + 1 in (1000, 2500, 5000, 7500) or c + 1 == last:
+        read(f"after {c + 1} captions")
+        if DESIGN != "proto":
+            u = np.sort(np.concatenate([pairs.used(), triples.used()]))[::-1]
+            share = np.median(pairs.share[-2000:])
+            msg = f"   the share of the layer active for a stretch: {share:.3f}"
+            if u.sum() > 0:
+                msg += f"; units carrying half of all activity: {int(np.searchsorted(np.cumsum(u) / u.sum(), 0.5)) + 1} of {len(u)}; never active: {int((u == 0).sum())}"
+            say(msg)

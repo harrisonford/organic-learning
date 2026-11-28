@@ -65,6 +65,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-online-dump`** (2026-11-28 18:05; MemoryMax 3000M; about 40 minutes): the prototypes' run on reader 2,
+  seed 0, writing out the stretches the sound units are given → out/bench/stretches_top2_s0/ (about 2.4 GB) and
+  out/bench/grounded_online_top2_live0.5_circuit_layerborn_dump_s0.log (its end must be 0.086). Then on the bench
+  (`experiments/units_lab.py`): DESIGN=proto (must give the run's own number), fly, shaped. Said before:
+  VISION.md 18:07 (shaped: 0.03–0.07).
 - **`organic-online-fly4`** (2026-11-28 17:33; MemoryMax 3500M; about 40 minutes): the chance-wired layer four times
   wider (is narrowing the reason it failed?) → out/bench/grounded_online_top2_live0.5_circuit_layerborn_fly_k4096_s0.log.
   Said before: VISION.md 17:33 (0.02–0.04).
@@ -2325,4 +2330,10 @@ Still Kris's own:
   inhibition; the learning comes back as links that form and are pruned. A check of the width started, said
   before. **Next:** design and probe the layer whose links form and are pruned (allotment by excitability,
   novelty as the gate), said before.
+- 2026-11-28 18:08 Health at 18:04: the one known alert (`organic-photo`); 8.0 GB available, 420 GB free. **The
+  chance-wired layer four times wider: no rise** (0.014–0.017; I said 0.02–0.04): the width was not it, the
+  learning was. The scaling run ended: flat with all captions (0.150 / 0.158 / 0.232). **A bench for the sound
+  layer** (`DUMP`, `experiments/units_lab.py`): a design is scored in minutes on the very same sound. The first
+  design to try, said before (VISION.md 18:07): the set-coded layer with chance wiring whose links are shaped by
+  use, allotment by excitability in place of the counter.
 

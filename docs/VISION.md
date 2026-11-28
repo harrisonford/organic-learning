@@ -6679,3 +6679,40 @@ winner. The learning has to come back as *links that form and are pruned*, not a
 (4,096 units of each sort, so about as many units as numbers read). **What I say:** it rises but stays far
 under the prototypes, 0.02–0.04; if it reaches 0.06 the width was the whole story. And the design of the layer
 that learns by forming and pruning links (next entry, before it is built).
+
+### 2026-11-28 18:07 — The width was not it; a bench for the sound layer; the next design (said before it runs)
+
+**The chance-wired layer four times wider** (4,096 units of each sort; said at 17:33: 0.02–0.04, or 0.06 if width
+were the whole story): 0.017 / 0.017 / 0.017 / 0.014 at 1,000 / 2,500 / 5,000 / 7,500 captions; its end is a
+few minutes off and will not change the reading. **No rise at all: under what I said, and the width was not
+the story.** So it is the second reason: a layer that does not learn where the sound's stretches fall hands
+the link nothing, however wide. The scaling run ended meanwhile: with all 586,435 captions the page's link
+stands at 0.150, the sixteen-times link at 0.158, the second-order reader at 0.232; flat since the last new
+photograph, as said.
+
+**A bench, so that a design costs minutes and not an hour** (`DUMP` in the one-pass probe; `experiments/
+units_lab.py`): one run of the born ear writes out, caption by caption, the stretches the sound units are
+given and the photographs' codes; a layer design then reads them once in the same order and is scored the
+same way. The run that writes them is the prototypes' own run (seed 0), so the bench's first number must be
+that run's.
+
+**The design to try first on it, and why it is this one.** Biology's layer is a *set* of active cells, each
+with its own few inputs, held by inhibition. When I took away the single winner I also took away all
+learning, and the layer had nothing. The smallest step back towards learning that keeps the set:
+- each unit reads a chance part of the code (the fly's share, one in twenty-three), as before;
+- **the links a unit has move towards what it is active for**, the more the further it is driven above the
+  layer's inhibition; its rate falls with its own use (the rule the prototypes had, now for a unit that is one
+  of a set);
+- which units answer is tilted by each unit's own excitability, which wanders slowly and is raised a little by
+  taking part (the survey's allotment), **in place of the counter that forced every unit into equal use**;
+- nothing is claimed at a moment: a unit becomes something by being active for it.
+What is still not in it, to be added one at a time on the bench: links that are absent and form, pruning by
+relative use, novelty as the gate on change, a trickle of young units. The numbers that are mine in this
+step: the excitability's spread (0.3 of the drive's spread), its fading and wandering (a hundredth and a
+twentieth a stretch), the rise from taking part (a tenth).
+
+**What I say.** Shaped by use, the set-coded layer stands between the chance wiring and the prototypes:
+**0.03–0.07** at the end of reader 2's life (chance wiring 0.017, prototypes 0.086 on this seed). Its units
+will not be used equally: half of all activity carried by under a third of them, and some never active. If it
+is under 0.03, sets of units that each see a twenty-third of the code cannot stand in for prototypes that see
+all of it, and the share each unit reads is the next thing to vary.
