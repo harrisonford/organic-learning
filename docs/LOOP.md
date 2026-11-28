@@ -2240,9 +2240,9 @@ Still Kris's own:
   itself; the lives have stopped; the one-reader ear was still rising when its reader ran out; a bigger ear
   bought nothing; thirty voices are not mended by more hearing). The measurement is started, said before:
   `organic-scale`.
-- 2026-11-28 16:21 Health at 16:16: the one known alert (`organic-photo`, a withdrawn free model; 7.7 GB available,
+- 2026-11-28 16:19 Health at 16:16: the one known alert (`organic-photo`, a withdrawn free model; 7.7 GB available,
   433 GB free). The household childhood at 7,250 captions; the scaling probe working out the photographs' codes
-  (60,000 of 118,287). **A voice on one breath** (`TubeTract.voice`; VISION.md 16:20): sounds sent to Kris to
+  (60,000 of 118,287). **A voice on one breath** (`TubeTract.voice`; VISION.md 16:19): sounds sent to Kris to
   compare with the page's as it is. **A fault found and mended:** the tube could blow up to not-a-number on some
   shapes (the hiss fed on itself); the hosted brain restarted clean on the mended tube. The memory survey's
   agent was told to write to docs/RESEARCH_RECALL.md (docs/RESEARCH_MEMORY.md is an older survey's and must

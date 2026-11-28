@@ -6308,7 +6308,7 @@ second-order reader ahead of the Hebbian link at 100,000 by 5 points or more (as
 If instead the 2,048-unit curve is flat from 20,000 on, the page's brain is already near what its eye allows;
 if it is still gaining two points a doubling at 100,000, I am wrong about the ceiling and data is the lever.
 
-### 2026-11-28 16:20 — A voice on one breath; and a fault in the tube that could have poisoned the hosted brain
+### 2026-11-28 16:19 — A voice on one breath; and a fault in the tube that could have poisoned the hosted brain
 
 **Why it sounds robotic, the part that is the body's.** On the page each gesture is its own 200 ms sound with
 nothing between: inside a call, 65% of the time is silence, every sound starts and stops at full strength and

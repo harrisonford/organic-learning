@@ -1,4 +1,4 @@
-"""One breath in place of a sound a gesture (2026-11-28 16:18; docs/VISION.md 16:20): sounds for a person to compare.
+"""One breath in place of a sound a gesture (2026-11-28 16:18; docs/VISION.md 16:19): sounds for a person to compare.
 
 The tube mouth (organic/vocal_tube.py) moved by hand through the same random shapes twice: as the page's brain uses
 it now (a 200 ms sound for each gesture and nothing between), and with `voice`: one breath a call, the voice going
