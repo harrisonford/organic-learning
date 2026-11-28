@@ -7018,7 +7018,7 @@ shaped quarter, whole lives. **Said: the first seed holds**: full 0.075–0.095,
 **Then:** the layer goes into the one-pass probe behind a switch, so that it can be read on another reader and,
 the test that matters for a structure that grows, in a life where a second voice arrives.
 
-### 2026-11-28 20:36 — The layer out of the bench: `organic/grown.py`, and two other readers (said before)
+### 2026-11-28 20:35 — The layer out of the bench: `organic/grown.py`, and two other readers (said before)
 
 The layer the bench arrived at is now one class, `organic/grown.py` (`GrownLayer`: units born by chance, a small
 set held by one inhibitory unit at its exact resting point, homeostasis, links overproduced, pruned by relative
