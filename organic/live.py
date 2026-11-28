@@ -202,7 +202,10 @@ class LiveBrain:
         gestures = []
         if b.gestures is not None:
             share = b.habit / b.habit.sum()
-            gestures = [[round(float(f1)), round(float(f2)), round(float(h), 4), int(k)] for (f1, f2), h, k in zip(b.gestures, share, b.amap_n)]
+            if b.gestures.shape[1] == 4:  # a mouth that can close: each gesture a shape (tongue, height, lips, velum)
+                gestures = [[round(float(v), 2) for v in g] + [round(float(h), 4), int(k)] for g, h, k in zip(b.gestures, share, b.amap_n)]
+            else:
+                gestures = [[round(float(f1)), round(float(f2)), round(float(h), 4), int(k)] for (f1, f2), h, k in zip(b.gestures, share, b.amap_n)]
         return {"kind": "state", "age": round(b.t, 2), "step_ms": round(1000 * float(np.mean(took)), 2), "step_ms_max": round(1000 * float(np.max(took)), 2),
                 "behind_ms": round(1000 * behind), "sight_ms": round(1000 * float(np.mean(self.sight.took)), 1) if self.sight.took else 0.0, "views": len(self.sight.took),
                 "frames": n["frames"], "rows": n["rows"], "rows_lost": n["rows lost"], "letters": n["letters"],
@@ -300,7 +303,7 @@ class LiveBrain:
                     due["letters"] = True
                 elif e[0] == "sound":
                     self.count["voices"] += 1
-                    f1, f2 = (b.gestures[e[1]] if b.gestures is not None else (0, 0))
+                    f1, f2 = (b.gestures[e[1]][:2] if b.gestures is not None else (0, 0))
                     pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if b.said_pcm is not None else b""
                     self.emit({"kind": "voice", "gesture": int(e[1]), "f1": float(f1), "f2": float(f2), "pcm": pcm})
             # a recall is searched at most twice a second, and the last sound or letter is never left unanswered (before,

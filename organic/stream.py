@@ -175,7 +175,9 @@ class StreamBrain:
         # a vocal tract (organic/vocal.py): each motor unit a gesture, a place in the vowel space; what it sounds like is
         # heard, not known. None: the mouth makes symbols, as in the first version.
         self.tract, self.gestures, self.own = tract, None, []
-        if tract is not None:
+        if tract is not None and getattr(tract, "kind", "") == "tube":
+            self.gestures = self._shapes(motor_units)
+        elif tract is not None:
             f1 = self.rng.uniform(250, 850, motor_units)
             f2 = np.maximum(self.rng.uniform(700, 2500, motor_units), f1 + 300)
             self.gestures = np.stack([f1, f2], 1)
@@ -195,6 +197,22 @@ class StreamBrain:
         self.link_sum = None
         self.n_assoc = 0
         self.log = []
+
+    def _shapes(self, n):
+        """A gesture of a mouth that can close (organic/vocal_tube.py): a shape the tract moves to. The motor units are
+        scattered at random through what the muscles can do: the tongue's place and height anywhere; the lips from
+        pressed shut to wide (a quarter of the range is past touching, so one unit in five shuts the mouth); the soft
+        palate shut for half the units and open to some degree for the rest. These ranges are mine (2026-11-28)."""
+        return np.stack([self.rng.uniform(0, 1, n), self.rng.uniform(0, 1, n), np.clip(self.rng.uniform(-0.25, 1, n), 0, 1),
+                         np.clip(self.rng.uniform(-1, 1, n), 0, 1)], 1).astype(np.float32)
+
+    def give_tube(self, tract):
+        """A new mouth for a brain that had the mouth of formants: what its old gestures sounded like is no use to it,
+        so the mouth's habits and its map from gesture to sound begin again; nothing else is touched."""
+        self.tract, self.gestures = tract, self._shapes(len(self.habit))
+        self.habit[:] = 1.0
+        self.amap, self.amap_n = None, np.zeros(len(self.habit))
+        self.saying, self.said_codes, self.own, self.said_pcm = None, [], [], None
 
     def give_letters(self, units=2048, tau=2.0):
         self.letters, self.typed, self.typed_at = TraceLink(units, tau), b" ", self.t
@@ -482,7 +500,8 @@ class StreamBrain:
             if self.tract is not None:
                 from .cochlea import Cochlea
                 self._ear = getattr(self, "_ear", None) or Cochlea()
-                self.said_pcm = self.tract.say(*self.gestures[u], ms=200)  # kept for whoever plays it aloud (the live page)
+                # kept for whoever plays it aloud (the live page); a mouth that can close moves to the gesture's shape
+                self.said_pcm = self.tract.say(self.gestures[u], ms=200) if getattr(self.tract, "kind", "") == "tube" else self.tract.say(*self.gestures[u], ms=200)
                 self.own = list(self._ear.hear(self.said_pcm))
                 self.saying, self.said_codes = u, []
         for e in events:

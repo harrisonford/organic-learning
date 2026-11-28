@@ -2211,4 +2211,7 @@ Still Kris's own:
   hear. Running: the household childhood (2,250 captions at 14:40), the test of four times the sound units
   (0.046 at 2,500). **Next:** Kris's ear on the sounds; the own-voice gate's design (step 2 needs it and the
   tube); read the two runs.
+- 2026-11-28 15:36 **Kris asked to hear the new mouth on the page: the hosted brain has it** (LIVE.md decision 26;
+  VISION.md 15:35; kid-a commit local). Step 1 only (the body, babbled with); the prediction for what he hears is
+  written. The 15:32 check of the runs is still owed in this iteration's next turn.
 

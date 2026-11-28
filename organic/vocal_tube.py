@@ -59,6 +59,8 @@ def diameters(tongue, height, lips):
 
 
 class TubeTract:
+    kind = "tube"  # a gesture of this mouth is a shape (tongue, height, lips, velum), not a pair of formants
+
     def __init__(self, f0=400.0, seed=0, tense=0.6):
         self.lib, self.rng, self.f0, self.tense = _kernel(), np.random.default_rng(seed), f0, tense
         self.R, self.L = np.zeros(N, np.float32), np.zeros(N, np.float32)

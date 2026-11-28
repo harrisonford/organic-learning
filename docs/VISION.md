@@ -6202,3 +6202,22 @@ babble with and nothing else changed, babble will have closures at chance, ill-t
 survey's "marginal babbling"), and no rhythm; rhythm and timing should come only when the ear hears the mouth
 and what makes a strong sound is strengthened. If plain babbling on this body already gave "bababa", that
 would be my shape of the gestures doing it, and I would have to look for where I had built it in.
+
+### 2026-11-28 15:35 — The hosted brain is given the mouth that can close (Kris asked to hear it on the page)
+
+Kris, 15:25: "is it deployed the mouth? so i can check it on the kid a live". It was not. Now it is (LIVE.md
+decision 26): `give_tube` in `organic/stream.py` gives a brain the tube tract; its 32 motor units become shapes
+scattered at random through what the muscles can do (tongue place and height anywhere, lips from pressed shut
+to wide so that about one unit in five shuts the mouth, soft palate shut for half: these ranges are mine), and
+the mouth's habits and its map from gesture to sound begin again, because what the old gestures sounded like is
+no use to a new mouth. Nothing else in the brain is touched; the brain does not yet hear its own mouth with its
+word-learning ear, and nothing rewards a closure. This is step 1 only.
+
+Tried offline first, ninety seconds alone with the drive on: 12 sounds in four calls, one with the lips shut;
+a step 0.74 ms; the map from gesture to sound started (6 gestures). Six of this brain's 32 units shut the lips.
+On the page (headless test, a minute and fifty seconds): no errors; the line of what it says now shows a
+closure as "b", or "m" with the nose open, for the eye only.
+
+**What I said before** (14:50) stands as the prediction for what Kris will hear: closures at chance, ill-timed
+with the voice, no rhythm; mostly vowels still, some of them cut short or muffled by a mouth half shut, now
+and then a "ba"-like or "ma"-like release. If it already sounds like "bababa", I built it in.
