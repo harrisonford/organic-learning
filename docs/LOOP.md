@@ -2192,7 +2192,7 @@ Still Kris's own:
   can be today (four times the sound units, said before: no gain expected, the eye's code is the ceiling); the
   eye itself (rule, pixels, filters) is the place a bigger or better structure should pay, to be probed next.
   YouTube: my answer and the alternatives are under "Decisions waiting for Kris".
-- 2026-11-28 14:19 **The speaking survey is in; the organic check and an eight-step path are written** (VISION.md
+- 2026-11-28 14:18 **The speaking survey is in; the organic check and an eight-step path are written** (VISION.md
   14:18): a voice whose vowels can be heard; a tube tract with a jaw that closes (body, borrowed design); the
   ear hearing the mouth, by a gate and a learned prediction in place of the flag, so that babble can become
   syllabic; a map from sound back to gesture; crossing from a person's voice; the reply shaping the form;
