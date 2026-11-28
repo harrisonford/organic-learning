@@ -6975,7 +6975,7 @@ units mature was not printed. It is now: of the links tried, the share that outl
 - over the whole life (the full reading 0.085, rank 226): both at a twenty-third **0.03–0.05**, the shaped
   quarter **0.06–0.08**.
 
-### 2026-11-28 20:34 — A layer whose wiring comes about by use, over the whole life; the turnover closes by itself
+### 2026-11-28 20:33 — A layer whose wiring comes about by use, over the whole life; the turnover closes by itself
 
 (All: units born by chance, about 3 answering a stretch, homeostasis. The prototypes: 0.051 / rank 329 at 2,500
 captions, 0.089 / rank 214 at the end.)
