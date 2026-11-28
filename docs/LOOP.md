@@ -65,6 +65,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-online-grown-top`** and **`organic-online-grown-top3`** (2026-11-28 20:36; MemoryMax 3000M; about 45 minutes):
+  the born ear with the grown layer (`UNITS=grown`, organic/grown.py) on readers 1 and 3 →
+  out/bench/grounded_online_{top,top3}_live0.5_circuit_layerborn_grown_s0.log. Said before: VISION.md 20:36
+  (reader 1 0.04–0.055, reader 3 0.065–0.085).
 - **`organic-units-seeds`** (2026-11-28 20:33; about 27 minutes): seeds 10 and 20 of the layer's birth, full reading and
   shaped quarter, whole lives → out/bench/units_seeds_*.log. Said before: VISION.md 20:33. **Then:** the layer into
   the one-pass probe behind a switch (another reader; a life with a second voice).
@@ -2404,4 +2408,6 @@ Still Kris's own:
   0.085 (226) reading everything and 0.089 (214) for the prototypes; everything said held. **The turnover closes
   by itself** (four new links in ten survive early, one in a hundred at the end). Seeds running; then into the
   probe for another reader and a second voice.
+- 2026-11-28 20:36 The layer is out of the bench: `organic/grown.py` (`GrownLayer`), `UNITS=grown` in the one-pass
+  probe; it runs on readers 1 and 3, said before.
 

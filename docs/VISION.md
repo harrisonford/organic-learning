@@ -7017,3 +7017,15 @@ tried again). And it lives on the bench, not in the brain.
 shaped quarter, whole lives. **Said: the first seed holds**: full 0.075–0.095, shaped quarter 0.06–0.08.
 **Then:** the layer goes into the one-pass probe behind a switch, so that it can be read on another reader and,
 the test that matters for a structure that grows, in a life where a second voice arrives.
+
+### 2026-11-28 20:36 — The layer out of the bench: `organic/grown.py`, and two other readers (said before)
+
+The layer the bench arrived at is now one class, `organic/grown.py` (`GrownLayer`: units born by chance, a small
+set held by one inhibitory unit at its exact resting point, homeostasis, links overproduced, pruned by relative
+use to a quarter and turned over), and the one-pass probe takes it with `UNITS=grown`. It prints how far it is
+from rest beside its state (1e-5 in the smoke run).
+
+**Running** (`organic-online-grown-top`, `organic-online-grown-top3`): the born ear with this layer on readers 1
+and 3, seed 0, whole lives. The prototypes there: 0.060 and 0.095. On reader 2 the layer kept 0.072 of the
+prototypes' 0.089, four fifths. **What I say: the same share on the other readers: reader 1 0.04–0.055,
+reader 3 0.065–0.085.** If a reader falls to half or under, the bench was fitted to one voice.

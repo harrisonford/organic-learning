@@ -304,6 +304,10 @@ class Expansion:
 
 D = 2 * KINDS * BANDS
 pairs, triples = (Expansion(K23, 2 * D, SEED), Expansion(K23, 3 * D, SEED + 1)) if UNITS == "fly" else (Kinds(K23, 2 * D), Kinds(K23, 3 * D))
+if UNITS == "grown":  # (2026-11-28 20:35) the layer whose wiring comes about by use (organic/grown.py; VISION.md 20:33)
+    from organic.grown import GrownLayer
+    LINKS = float(os.environ.get("LINKS", 0.25))  # the share of the code's lines a unit keeps
+    pairs, triples = GrownLayer(K23, 2 * D, SEED, fan=LINKS), GrownLayer(K23, 3 * D, SEED + 1, fan=LINKS)
 
 
 def bag(u, learning):
@@ -315,6 +319,12 @@ def bag(u, learning):
     if DUMP and (learning or dump.get("test")):
         dump["P"].write(np.asarray(P, np.float16).tobytes()), dump["T"].write(np.asarray(T, np.float16).tobytes())
         dump["n"].append([len(P), len(T)])
+    if UNITS == "grown":
+        if P:
+            out[:K23] = pairs.bag(np.stack(P), learning)
+        if T:
+            out[K23:] = triples.bag(np.stack(T), learning)
+        return out
     if UNITS == "fly":  # a set of units answers each stretch; nothing in the layer learns
         if P:
             out[:K23] = pairs.many(np.stack(P)).sum(0)
@@ -371,7 +381,7 @@ for n, u in enumerate(life_u, 1):
     M += x[:, None] * V_life[n - 1][None, :]
     M_other += x[:, None] * V_life[other[n - 1]][None, :]
     if n in CHECKS or n == len(life_u):
-        read(M, mean, f"after {n} captions (kinds founded {pairs.founded} + {triples.founded})")
+        read(M, mean, f"after {n} captions (kinds founded {getattr(pairs, 'founded', K23)} + {getattr(triples, 'founded', K23)})")
         if LAYER == "born":  # does the hearing cortex come to rest? each kind against itself at the last reading
             now = layer.W[0].copy()
             if n != CHECKS[0]:
@@ -390,6 +400,10 @@ if DUMP:  # the held-out captions' stretches, as the ear is now; then the counts
     dump["P"].close(), dump["T"].close()
     np.savez(os.path.join(DUMP, "index.npz"), n=np.asarray(dump["n"]), life=len(life_u), V_life=V_life.astype(np.float16), V_test=V_test.astype(np.float16), dims=np.asarray([2 * D, 3 * D]))
     say(f"the stretches written to {DUMP}: {len(dump['n'])} captions")
+if UNITS == "grown":
+    for name, L in (("pairs", pairs), ("triples", triples)):
+        say(f"the grown layer ({name}): " + "; ".join(f"{k} {v:.4g}" for k, v in L.state().items()))
+    sys.exit(0)  # the measures below read the prototypes
 if UNITS == "fly":
     say(f"the share of units active for a stretch: median {np.median(pairs.active):.3f} (pairs), {np.median(triples.active):.3f} (triples); 5th to 95th percentile {np.percentile(pairs.active, 5):.3f}-{np.percentile(pairs.active, 95):.3f}")
     sys.exit(0)  # the measures below read the prototypes
