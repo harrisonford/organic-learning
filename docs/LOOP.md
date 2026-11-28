@@ -2225,7 +2225,7 @@ Still Kris's own:
 - 2026-11-28 15:34 **Kris asked to hear the new mouth on the page: the hosted brain has it** (LIVE.md decision 26;
   VISION.md 15:34; kid-a commit local). Step 1 only (the body, babbled with); the prediction for what he hears is
   written. The 15:32 check of the runs is still owed in this iteration's next turn.
-- 2026-11-28 15:46 **Kris heard the new mouth on the page and turned the work** (VISION.md 15:45; queue 0000): too
+- 2026-11-28 15:44 **Kris heard the new mouth on the page and turned the work** (VISION.md 15:44; queue 0000): too
   robotic; not convinced by pictures as memory; bad at faces; vision should be of video and real time. Answered
   with what I think and why; two surveys started; the eye's mark made small and eased (kid-a commit b8dd755,
   local). **Four times the sound units: 0.077, no gain, as said.** **The household of voices is at chance from

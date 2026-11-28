@@ -6222,7 +6222,7 @@ closure as "b", or "m" with the nose open, for the eye only.
 with the voice, no rhythm; mostly vowels still, some of them cut short or muffled by a mouth half shut, now
 and then a "ba"-like or "ma"-like release. If it already sounds like "bababa", I built it in.
 
-### 2026-11-28 15:45 — Kris, after hearing the new mouth: the voice, the pictures, faces, and vision from video
+### 2026-11-28 15:44 — Kris, after hearing the new mouth: the voice, the pictures, faces, and vision from video
 
 **Kris, 15:40** (shortened, his words): the voice is "too robotic can we find a better voice for it, or you
 think we should try to simulate the voice biologically i dont know if its too big of a scope"; "i'm not
