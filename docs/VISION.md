@@ -6269,3 +6269,41 @@ there's optical illusions ... back to the drawing board we should research furth
   view; the survey is asked what exists there.
 
 **Done on the page:** the eye's mark a third of its size and eased with a little weight of its own.
+
+### 2026-11-28 15:53 — Is it converging, or would more data, more time, a bigger brain keep helping? (said before the run)
+
+**Kris, 15:48:** "an important question also is if training is converging to these values of performance or
+greatly increasing dataset and time of training would keep increasing performance same with model size".
+
+**What the curves we have already say.**
+- *One plastic layer on a fixed code slows down by itself.* CIFAR seen once: 39.8% after 500 pictures, 59.5%
+  after 5,000, 68.7% after 50,000: twenty points for the first tenfold, nine for the second. The streaming
+  discriminant the same (37.5 / 62.0 / 73.9). Halving per tenfold points at a ceiling a few points higher, set
+  by the eye's code and not by how much is seen.
+- *The staged lives have stopped:* first words flat near 0.46 from 50,000 moments on, pages near 0.4, the stage
+  after at nothing. More moments of the same did not move them.
+- *The ear on one reader was still rising when its reader ran out* (3.2 / 4.8 / 5.9 / 7.2 / 8.6% at 1,000 to
+  8,927 captions), and so were typed letters in the childhood (3.7 / 5.7 / 7.5 / 8.6 / 9.4%). Not converged
+  inside the data they had; no one reader has more.
+- *Size, where tried:* four times the sound units, no gain (today); a second visual layer, +0.01 (the lives).
+  Published work says more filters in one layer do help on stills, up to thousands. Not tried by us at scale.
+- *And one thing no amount of data mended:* thirty voices (at chance so far).
+The structural reason I expect a ceiling: in this brain experience improves the *reading* of a code (the
+links), and the codes themselves stop improving once developed. A system that keeps getting better with data
+has features that keep getting better. Ours does not have that yet; it is what learning from video is for.
+
+**The measurement** (`experiments/scale_probe.py`): the one part that can be given far more than it has had.
+Typed letters tied to sight, as on the page, on every caption COCO's training photographs have: about 117,000
+photographs never seen before one after another (the page's brain has had 8,927), then their other captions (up
+to 590,000 captions in all: more telling, nothing new to see); read along the way on 1,000 photographs never
+seen; three sizes of link (2,048 units as on the page, 8,192, 32,768); and beside it a second-order reader
+(ridge) on the same units and code, to say whether the Hebbian link or the code is what limits. A trial on
+3,000 photographs: 7.7% at 3,000, 9.3% after their other captions.
+
+**What I say.** With 2,048 units: **11–15% at 100,000 photographs** (9.3–9.4% at 9,000 is known), each
+doubling worth less than the one before and under one point by the end: still rising, clearly slowing. More
+captions of the same photographs: one to two points more and then flat. **A bigger link helps only when there
+is much data:** 32,768 units level with 2,048 up to 10,000 photographs and 2–6 points ahead at 100,000. The
+second-order reader ahead of the Hebbian link at 100,000 by 5 points or more (as on every benchmark so far).
+If instead the 2,048-unit curve is flat from 20,000 on, the page's brain is already near what its eye allows;
+if it is still gaining two points a doubling at 100,000, I am wrong about the ceiling and data is the lever.

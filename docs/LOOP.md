@@ -65,6 +65,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-scale`** (2026-11-28 15:54; MemoryMax 4000M; about an hour, most of it the photographs' codes): does
+  more experience keep helping, and a bigger link (`experiments/scale_probe.py`: typed letters to sight on up to
+  590,000 captions of 117,000 photographs, three sizes of link, a second-order reader beside) →
+  out/bench/scale_letters_s0.log. Said before: VISION.md 15:53.
 - **Two research agents** (started 15:44): vision learned from video, faces, the eye's movements →
   docs/RESEARCH_VISION_VIDEO.md; how recall works and an honest way to show it → docs/RESEARCH_MEMORY.md.
 - (READ 15:43: 0.077, no gain, as said; its unit ended "failed" after the reading, in the words measure, which
@@ -2231,4 +2235,9 @@ Still Kris's own:
   local). **Four times the sound units: 0.077, no gain, as said.** **The household of voices is at chance from
   the sound at 5,000 captions** (letters fine): heading against what I said. Video in hand: 17,752 Commons
   videos, 260 hours at the eye's size.
+- 2026-11-28 15:54 **Kris asked whether it is converging or would keep rising with more data, time and size**
+  (VISION.md 15:53). What the curves in hand say is written there (one plastic layer on a fixed code slows by
+  itself; the lives have stopped; the one-reader ear was still rising when its reader ran out; a bigger ear
+  bought nothing; thirty voices are not mended by more hearing). The measurement is started, said before:
+  `organic-scale`.
 
