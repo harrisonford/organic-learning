@@ -254,6 +254,7 @@ class LiveBrain:
 
     def run(self, seconds=None):
         b, took, self._heard, jumped = self.brain, [], [], False
+        due = {"letters": False, "sound": False}
         start = nxt = time.monotonic()
         kept, steps = start, 0
         while not self.stop.is_set() and (seconds is None or time.monotonic() - start < seconds):
@@ -292,18 +293,20 @@ class LiveBrain:
                     self.count["saccades"] += 1
                 elif e[0] == "kind":
                     self.count["kinds"] += 1
-                    if time.monotonic() - self.recall_at > 0.5:
-                        self.recall_at = time.monotonic()
-                        self._recall()
+                    due["sound"] = True
                 elif e[0] == "letters":
-                    if time.monotonic() - self.recall_at > 0.5:
-                        self.recall_at = time.monotonic()
-                        self._recall(letters=True)
+                    due["letters"] = True
                 elif e[0] == "sound":
                     self.count["voices"] += 1
                     f1, f2 = (b.gestures[e[1]] if b.gestures is not None else (0, 0))
                     pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if b.said_pcm is not None else b""
                     self.emit({"kind": "voice", "gesture": int(e[1]), "f1": float(f1), "f2": float(f2), "pcm": pcm})
+            # a recall is searched at most twice a second, and the last sound or letter is never left unanswered (before,
+            # one typed within half a second of the last search was dropped: a word's last letters, as a rule)
+            if (due["letters"] or due["sound"]) and time.monotonic() - self.recall_at > 0.5 and not self._recalling:
+                which = "letters" if due["letters"] else "sound"
+                due[which], self.recall_at = False, time.monotonic()
+                self._recall(letters=which == "letters")
             if steps % 5 == 0:
                 if self.sight.seen is not None and self.sight.seen is not self.last_seen and time.monotonic() - self.view_at > 0.5:
                     self.last_seen, self.view_at = self.sight.seen, time.monotonic()

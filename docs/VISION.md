@@ -5830,3 +5830,41 @@ end to its onset): the baseline, which needs no new mechanism; (b) Choi 2015's e
 from the PDF; (c) then the drive behind a switch in `organic/stream.py`, said before it runs, measured by the
 same observations (they are observations, never targets). The brain being raised now has the old mouth; the
 next one is raised with the new one.
+
+### 2026-11-28 11:45 — A raised brain is on the page (level 1); a seed; two voices with the cortex born; replay, three seeds
+
+**The childhood's first level is hosted** (LIVE.md decision 22). After 1,000 captions (1.17 hours lived, on the
+clock, babbling 8,397 times meanwhile; its ear held 0.79 of the speech's rows to be sound): typed letters find
+an unseen photograph's caption in the first ten of 1,000 at **0.037** (median rank 355); the sound at 0.047 in
+the first ten of 300 (chance 0.033; median rank 133 of 300). Both small, as a level this early should be; the
+end is what I said numbers for. It runs at 1.6 s a caption beside two probes, so the whole takes about four
+hours, not three.
+
+**What typing a word does on the page, measured before telling Kris** (a measure only: the captions' text is
+used to check): for twelve words typed alone (pizza, dog, train, horse, banana, cat, bus, kitchen, giraffe,
+tennis, snow, beach), 55 of the 60 photographs it calls up first (five each) have that word in their caption,
+where 1–5% of its photographs do; the best one stands 4.0–7.3 spreads above the rest. This is **memory of its
+own childhood** (photographs it saw while those letters arrived), not naming of something new: on photographs
+never seen the same level scores the 0.037 above. On the page the letters' tile shows the photograph (checked
+in the headless test: pizza, giraffe, train, kitchen each bring up one).
+
+**Two faults of the page found by that test and mended:** the picture beside a typed line belonged to the line
+before it (a recall arrives while the next word is typed); and the last letters of a word were never answered
+(a recall asked for within half a second of the last one was dropped). Letters and sound now have a tile each,
+so a sound no longer wipes what a word called up.
+
+**Seed 1 of the born ear, reader 2: 0.091** (0.024 / 0.050 / 0.066 / 0.078 along the life; control 0.016). I
+said 0.075–0.097: **held**. Seed 0 was 0.086. Seed 2 is at 0.071 at 7,500 and ends within minutes.
+
+**Two voices with the hearing cortex born too, the pair 2→1** (said at 08:58: later voice 0.75–1.1 of alone,
+first voice keeps at least 0.7, cortex hardly moves): first voice 0.033 at the change and **0.034** at the end
+(kept, **held**); later voice 0.013 before it is heard, **0.035** at the end against 0.031 alone (1.13: **just
+over** what I said); the cortex's kinds against themselves at the change: median 0.99, lowest tenth 0.98
+(**held**); the two voices share the sound kinds as before (overlap 0.45). So a cortex that has slowed serves a
+second voice as well as a prepared one did. The pair 1→2 is running.
+
+**Replay of every moment in sleep, the third seed** (`tagb_s0` ended at 130,000; lists put right; no life is
+running now). Against the life with nothing changed, seeds 0 / 1 / 2: first words 0.44 / 0.42 / 0.47 against
+0.47 / 0.46 / 0.46; two words 0.46 / 0.39 / 0.46 against 0.48 / 0.40 / 0.49; pages 0.21 / 0.17 / 0.19 against
+0.19 / 0.18 / 0.18; echo 0.69 / 0.60 / 0.41 against 0.51 / 0.40 / 0.52. **Nothing on three seeds**, as with the
+replay of rewarded moments: sleep replay of either kind neither protects a stage nor harms one here.

@@ -235,3 +235,20 @@ survey is running (how infants and other vocal learners come to stop, wait and a
 when it is in); the mechanism goes in after its organic check, not as a rule "be silent while there is sound".
 Until then the voice switch on the dock silences the loudspeaker (the brain goes on babbling; its wave shows).
 
+22. **The page hosts a raised brain, not a newborn** (Kris, 2026-11-28 about 11:07: "i want the trained model even if
+    its bad"; decision of that hour, VISION.md 11:13 and 11:45). The page's own brain lives a childhood offline
+    (`experiments/live_childhood.py`: one reader's captions on the clock, the photograph in view, the letters as
+    it is spoken) and is kept at 1,000 / 2,500 / 5,000 / 7,500 captions and the end: levels of one brain, in
+    order, in `out/live_raised/`. `~/kid-a/live/host_level.sh <level>` puts one on the page (the brain that was
+    there is kept beside it). With it comes `childhood.npz`, the photographs it saw: a recall is searched among
+    them and the session's views together, so a typed word shows the photograph of its childhood that those
+    letters call up. **Level 1 (1,000 captions) hosted 11:42.** What a visitor should know: it remembers its
+    childhood by letters far better than by sound; it was raised on one reader's voice and will find little in
+    another's; it still babbles without waiting (decision pending the drive, VISION.md 11:19). A newer level
+    replaces the hosted brain and does not contain what a visitor taught the older one. The childhood
+    photographs are COCO's (various Creative Commons licences): fine on a private page, to be checked before
+    anything public.
+23. **Letters and sound have a tile each** (a sound no longer wipes what a word called up), a typed line keeps
+    the picture its own letters called up, and the last letters or sound are always answered (a recall asked for
+    within half a second of the last was dropped before).
+

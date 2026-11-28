@@ -65,6 +65,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **Hosted on the page since 11:42: the childhood's level 1** (1,000 captions). As each later level is kept
+  (2,500 about 12:20; 5,000 about 13:30; 7,500 about 14:40; the end about 15:20): if the page is asleep, host it
+  (`~/kid-a/live/host_level.sh out/live_raised/brain_s0_level<N>.pkl`), run the page test, host it again clean
+  (`KEEP=0`), tell Kris. Kris's ten-minute brain of the morning: out/live/brain_s0.kris-1052.pkl.
+- **No life is running** (the tagb arm ended 11:10; nothing on three seeds). The lives' next question waits on the
+  queue (B 5–8).
 - **`organic-live-childhood`** (2026-11-28 11:13; MemoryMax 3000M; about 3 hours): the page's own brain raised offline
   on reader 2's 8,927 captions with their photographs and letters (`experiments/live_childhood.py`) →
   out/bench/live_childhood_top2_s0.log; levels kept in out/live_raised/ (brain_s0_level{1000,2500,5000,7500,8927}.pkl,
@@ -2103,4 +2109,14 @@ Still Kris's own:
   prediction after them (it would also take out the loudspeaker's echo); learning from being answered later; no
   oscillator, no muting rule. **Next:** the baseline observations on the present mouth; Choi 2015 from its PDF;
   then the drive as a probe. And at 11:40: host the childhood's first level; read the seeds and the two voices.
+- 2026-11-28 11:46 Health at 11:41: one alert (tagb_s0 had ended as planned at 130,000; lists put right; no life
+  running now; 6.4 GB available, 288 GB free). **The childhood's level 1 is on the page** (LIVE.md decisions 22,
+  23; VISION.md 11:45; memoize): typed words call up photographs of its childhood (55 of 60 first photographs
+  for twelve words carry the word; memory, not naming of the new: 0.037 on unseen photographs at this level);
+  page test passes; two faults of the page mended (which line a picture belongs to; the last letters never
+  answered); kid-a commits local. **Seed 1 of the born ear: 0.091** (said 0.075–0.097). **Two voices with the
+  cortex born, 2→1:** first voice kept (0.033 → 0.034), later voice 0.035 against 0.031 alone, the cortex still
+  (0.99). **Replay of every moment in sleep: nothing on three seeds.** **Next:** host each level as it comes;
+  the baseline observations of the mouth and the drive (VISION.md 11:19); seed 2's end and the pair 1→2 into
+  the paper's figures.
 
