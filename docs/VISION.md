@@ -6162,7 +6162,7 @@ filters; a tube tract is a few hundred). Step 2 is the first that touches the br
 tube and the own-voice gate. I will build the tube as a probe, check its vowels and closures by their spectra
 (I cannot hear it; Kris can), and say what I expect before the brain is given it.
 
-### 2026-11-28 14:51 — A mouth that can close: the tube tract as a body (steps 0 and 1), checked by what I can measure
+### 2026-11-28 14:50 — A mouth that can close: the tube tract as a body (steps 0 and 1), checked by what I can measure
 
 `organic/vocal_tube.py` (`TubeTract`; inner loop in C, `organic/_tube.c`, compiled once with the system's
 compiler): ten sections of tube, 7.3 cm from glottis to lips, a nose of six sections behind a soft palate, waves
