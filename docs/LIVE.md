@@ -252,3 +252,18 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     the picture its own letters called up, and the last letters or sound are always answered (a recall asked for
     within half a second of the last was dropped before).
 
+24. **The hosted brain has a drive to vocalise in place of the endless babble** (2026-11-28 12:53; `VOICE_DRIVE=choi`,
+    the default in `~/kid-a/live/brain_service.py`; `voice_drive` in `organic/stream.py`; VISION.md 12:40, 12:54).
+    Choi, Takahashi & Ghazanfar 2015, equations and constants unchanged (a marmoset model; my readings of its
+    units are in VISION.md 12:40): the urge builds, the mouth opens for 1.5 s when it reaches its threshold
+    (about three sounds), the urge is spent, and a heard voice holds it down. Measured on the level-2 brain:
+    alone 2.6 openings a minute, 7.9 sounds, 3% of the time (the old mouth: 124.5 sounds a minute, 42%); spoken
+    to without pause, silent; spoken to with long gaps, it calls about as often as alone and, against what I
+    said, often *on* the voice. On the page the voice icon carries a ring that fills as the urge builds. What a
+    visitor should expect: long quiet, a short babble every twenty seconds or so when nothing is heard, nothing
+    while they talk without pause, and no answer that comes quickly after they stop. With the loudspeaker on and
+    no headphones its own voice comes back through the microphone and holds its urge down like anyone's.
+    `VOICE_DRIVE=off` gives the old mouth back.
+25. **The eye is drawn as a soft blob** over what it sees sharply, with a trail of at most four lines that fade
+    within a second (Kris, 12:46).
+

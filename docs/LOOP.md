@@ -65,11 +65,16 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **A second research agent** (started 12:50): how a brain tells and learns its own voice (Kris, 12:46) →
+  docs/RESEARCH_OWN_VOICE.md. Then the organic check; the mouth's own sound is at present kept out of the
+  word-learning ear by a flag, and the loudspeaker's echo not at all.
+- (READ 12:50.) `organic-mouth-turns` (the clock, as said) and `organic-mouth-drive` (the drive: alone as said;
+  with long gaps it calls on the voice, against what I said).
 - **`organic-mouth-turns`** (2026-11-28 12:29; about 10 minutes): the present mouth observed as infants are
   (`experiments/mouth_turns_check.py` on the level-2 brain) → out/bench/mouth_turns_level2500_s0.log. Said before:
   VISION.md 12:29.
 - (READ 12:27.) `organic-online-layer-born-seeds` (0.091, 0.077) and `organic-two-voices-allborn` (both pairs).
-- **Hosted on the page since 12:28: the childhood's level 2** (2,500 captions; level 1 from 11:42). As each later level is kept
+- **Hosted on the page since 12:53: the childhood's level 3** (5,000 captions) **with the drive on** (LIVE.md decision 24; levels 1 and 2 from 11:42 and 12:28; the brain Kris used at 12:46: out/live/brain_s0.before-1128-125201.pkl). As each later level is kept
   (2,500 about 12:20; 5,000 about 13:30; 7,500 about 14:40; the end about 15:20): if the page is asleep, host it
   (`~/kid-a/live/host_level.sh out/live_raised/brain_s0_level<N>.pkl`), run the page test, host it again clean
   (`KEEP=0`), tell Kris. Kris's ten-minute brain of the morning: out/live/brain_s0.kris-1052.pkl.
@@ -2123,4 +2128,18 @@ Still Kris's own:
   (0.99). **Replay of every moment in sleep: nothing on three seeds.** **Next:** host each level as it comes;
   the baseline observations of the mouth and the drive (VISION.md 11:19); seed 2's end and the pair 1→2 into
   the paper's figures.
+- 2026-11-28 12:55 Health at 12:27: all healthy (8.8 GB available, 288 GB free; no life running). **Level 2 hosted
+  12:28, level 3 at 12:53 with a drive to vocalise** (LIVE.md decisions 22–25). **The born ear on reader 2, three
+  seeds: 0.086 / 0.091 / 0.077.** Two voices with the cortex born, both pairs read. **The mouth measured as
+  infants are:** a clock (124.5 sounds a minute, 42% of the time; the voice makes no difference to it). **A
+  published drive (Choi 2015, unchanged) behind `voice_drive`:** checked at its source by a second agent; its
+  constants only work per millisecond (my inference); in the brain, alone, 2.6 openings a minute and 3% of the
+  time as said; spoken to without pause, silent; with 20 s gaps 41% of its calls fall on the voice (I said
+  under a tenth): the mapping from sound to the model's input is mine and decides this. **Kris, 12:46:** the eye
+  as a blob (done), own-voice recognition to be researched (agent running), a talking model asked about (answer:
+  no; a better vocal tract is anatomy and may be borrowed). A fault found on the way: a raised brain took 44 s
+  to start (its childhood's pictures were read from disk once per picture); mended, and hosting now waits for
+  the brain before starting the bridge. **Next:** the sound-to-input mapping of the drive, looked at with
+  observations and not tuned; the own-voice survey and its organic check; host levels 4 and 5; the paper's
+  figures with the seeds.
 

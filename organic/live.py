@@ -142,9 +142,9 @@ class LiveBrain:
         self.childhood, cp = None, os.path.join(home, "childhood.npz")
         if os.path.exists(cp):
             z = np.load(cp)
-            ends = z["ends"]
-            mean = z["codes"].astype(np.float32).mean(0)
-            self.childhood = (unit(z["codes"].astype(np.float32) - mean), mean, [z["jpeg"][a:e].tobytes() for a, e in zip(np.concatenate([[0], ends[:-1]]), ends)])
+            ends, codes, jpeg = z["ends"], z["codes"].astype(np.float32), z["jpeg"]  # each read once (an .npz reads an array anew every time it is asked for)
+            mean = codes.mean(0)
+            self.childhood = (unit(codes - mean), mean, [jpeg[a:e].tobytes() for a, e in zip(np.concatenate([[0], ends[:-1]]), ends)])
         self.ear, self.lock, self.stop = LiveEar(), threading.Lock(), threading.Event()
         self.frame, self.rows, self.texts = None, collections.deque(), collections.deque()
         self.count = collections.Counter()
@@ -213,7 +213,9 @@ class LiveBrain:
                 "kinds_heard": n["kinds"], "views_kept": len(self.views), "gestures": gestures,
                 "relay_heard": float(getattr(getattr(getattr(b, "kinds_ear", None), "relay", None), "n", 0)) / 100,
                 "cortex_heard": float(getattr(getattr(getattr(getattr(b, "kinds_ear", None), "layer", None), "circuit", None), "n", 0)) / 100,
-                "hearing": round(float(np.mean(self.sound_held)), 2) if self.sound_held else 0.0}  # share of the last second its ear held to be sound
+                "hearing": round(float(np.mean(self.sound_held)), 2) if self.sound_held else 0.0,  # share of the last second its ear held to be sound
+                # with a drive to vocalise (organic/stream.py `voice_drive`): how far it stands towards its threshold
+                "drive": (round(float(np.clip(b.voice_drive["D"] / 1000.0, 0, 1)), 2) if getattr(b, "voice_drive", None) else None)}
 
     def _recall(self, letters=False):
         """The kept view most like what the eye held with the kinds now sounding (or the letters now typed); how far it

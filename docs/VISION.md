@@ -5936,3 +5936,39 @@ gaps: **under 2 sounds a minute**, none or nearly none starting inside the voice
 (a second run): 1–3 openings a minute, **under a tenth of them inside the voice**, the first sound after the
 voice ends at a median of 5–12 s. What it will *not* show, and an infant does: more sound when spoken to than
 alone, and overlap. That gap is the next piece (a voice raising arousal), not a tuning of this one.
+
+### 2026-11-28 12:54 — The drive, read (one prediction wrong); level 3 hosted with it; Kris's next questions
+
+**The published drive in the brain, read** (`out/bench/mouth_turns_level2500_choi_s0.log`, `..._gap20_s0.log`).
+Alone, ten minutes: the mouth opened **26 times, 2.6 a minute** (I said 2–4), a median of 20.2 s apart, three
+sounds each: **7.9 sounds a minute, vocalising 3% of the time** (said 6–12 and 2–4%), in 26 bouts, spread
+over mean 1.60 (said over 1.5), the longest silence 60.6 s (said 30–60: a hair over). The clock it replaces:
+124.5 a minute, 42% of the time. An infant alone: about 4 a minute, 5–7%. Spoken to with 3 s between
+captions: **not one sound in 17 minutes** (said under 2 a minute: held).
+**Spoken to with 20 s between: wrong.** I said under a tenth of the openings would fall inside the voice.
+**41% did, and the voice sounds 16% of the time**: 13.1 sounds a minute while the voice sounds against 3.5 in
+the gaps, and the first sound after a voice ends at a median of 23.5 s (said 5–12). The reason, as far as I
+can see it: the drive's own period is about 20 s and the captions came every 23.7 s; the inhibition my mapping
+gives is weak (I rises with how far the sound stands above the room, and is nothing between syllables), enough
+to hold a low drive down but only to slow a drive that is already high, so the two rhythms lock with the call
+landing on the voice. With the paper's own input (0.0002 for the whole of a call) my stand-alone run put no
+call inside. So what a heard voice does here depends on a mapping the paper does not give, and the result is
+the mapping's as much as the model's. **Not settled; the mapping is the next thing to look at, not to tune
+until the number looks right.**
+
+**Hosted since 12:53: the childhood's level 3 with this drive on** (5,000 captions, 5.8 hours lived; typed
+letters find an unseen photograph's caption at **0.075** in the first ten of 1,000, the sound at 0.100 in the
+first ten of 300). LIVE.md decision 24. Kris asked for a brain that is not babbling without end to test, and a
+drive that is published and unchanged is the honest thing to put there, with what is known of it said.
+
+**Kris, 12:46** (after testing level 2): the eye should be "a blob like UX", the saccade lines fewer and
+fading faster (done: a soft blob breathing a little, a trail of at most four lines gone within a second);
+"people do hear themselves when talking it should eventually recognize its own voice when talking (no
+headphones on me) how does that work in the human brain? research it too" (a second survey is running →
+docs/RESEARCH_OWN_VOICE.md); and whether a lightweight open-weight talking model would be better, "although
+thats not good right because sounds should come straight from mouth eventually no?". **My answer to the last,
+given to him:** he is right. A trained speech model would make the page *sound* like speech without the brain
+having learned to speak: the behaviour would be installed, not grown, and what he would hear would say nothing
+about the brain. What can be borrowed is a body: the cochlea is one, the vocal tract is one. A better vocal
+tract (consonants, a jaw, voicing that can stop) is anatomy and may be taken from published articulatory
+synthesis; what the mouth does with it has to be the brain's.
