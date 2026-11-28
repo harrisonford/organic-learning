@@ -6810,3 +6810,46 @@ without the readiness that rises on taking part; and with a larger set (1.5%) or
 **What I say:** with homeostasis and few units answering it comes level with the prototypes at 2,500 captions,
 **0.04–0.055**; the readiness added on top costs little (within 0.01); the larger set and the quarter of the
 code each cost something (0.025–0.045).
+
+### 2026-11-28 19:30 — A fault in my bench: the layer's inhibition never came to rest. Tonight's set-coded readings are void
+
+**What happened.** The four runs with homeostasis came back absurd (one with a perfect score because its layer was
+silent and every caption tied; one with half its units never active), so I looked at the layer instead of the
+score. The set of active units is where one inhibitory unit comes to rest: it holds every unit back by its gain
+times the layer's mean activity. I had been finding that point by thirty half-steps towards it. That only
+converges while the gain times the share of the layer active stays under about three. On this sound it does
+not, at any gain I used, 48 included: on 400 stretches the loop's last steps go none active, none, 9% active,
+all active; it ended with no unit active for 6% of stretches and its inhibition off its resting value by more
+than the value itself. The same loop was in the one-pass probe (`UNITS=fly`).
+
+**What is void, plainly.** Every reading of a set-coded layer since 17:33:
+- the chance-wired layer in the probe (0.017 at 17:33) and four times wider (0.019 at 18:07). These were read
+  from a layer that mostly answered with its more driven units but at a wrong and jumping threshold: not
+  nothing, not the design either;
+- on the bench: chance wiring at nine settings (19:07), the shaped layer over the life (0.023, 18:58) and at
+  four settings (19:17), and the four with homeostasis.
+**And the explanation I gave at 19:17 is unsupported**: "a few units took everything, because I threw out the
+homeostasis with the counter" was read from units used by a layer that was not settling. The point about
+biology may still be right (firing-rate homeostasis is a different thing from allotment and the counter was
+standing in for it); the evidence I gave for it is not evidence. What I told Kris at 17:33, that the fly-style
+layer fails, is likewise **not yet known**.
+The prototypes' numbers and the bench's agreement with their run (0.089 against 0.086) are untouched: no
+inhibition loop is in them.
+
+**The mend.** The resting point is solved exactly (sort the drives; the k most driven stay above an
+inhibition of g·their sum/(1+g·k), for the largest k that holds; residual 1e-5), in the bench and in the
+probe. At its true resting point the probe's layer has 5.6% of units active at gain 48, as it was meant to.
+A further thing seen on the way: the very first captions' stretches are all of one sign (the circuit just
+born), so a chance-wired layer answers them with 40% of its units.
+
+**What should have caught it,** and is now the habit for anything that settles: print the residual of the
+resting condition beside the first number, before any score is read. The same lesson as the tube's fault this
+afternoon in another place: look at the thing's state before its score.
+
+**Running again** (`organic-units-fix-fly`, `organic-units-fix-shaped`; 2,500 captions each; the prototypes
+there 0.051): chance wiring at four strengths of inhibition (gain 48, 500, 5,000, 50,000: from about 5% of
+the layer answering down to a unit or two) and three shares of the code read; the shaped layer without and
+with homeostasis at gain 5,000 and 50,000 reading all of the code, and at gain 500 reading a twenty-third.
+**What I say is what I said before these runs were void, unchanged**, since nothing valid has been seen:
+chance wiring under 0.025 everywhere; the shaped layer with few answering and much read 0.03–0.05; with
+homeostasis 0.04–0.055.

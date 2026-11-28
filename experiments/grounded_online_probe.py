@@ -290,11 +290,14 @@ class Expansion:
         """The activity of every unit for each stretch (rows): what is left of its drive above the layer's inhibition,
         which is GAIN times the layer's mean activity (settled by a few rounds)."""
         Dr = np.asarray(S, np.float32) @ self.W.T
-        I = np.zeros((len(Dr), 1), np.float32)
-        for _ in range(30):
-            A = np.maximum(Dr - I, 0)
-            I = 0.5 * I + 0.5 * GAIN * A.mean(axis=1, keepdims=True)
-        A = np.maximum(Dr - I, 0)
+        # (2026-11-28 19:29) the inhibition's resting point solved exactly. Until now thirty half-steps towards it were
+        # taken, which swing and end anywhere when GAIN times the share active is over about three: the runs of 17:33
+        # and 18:07 (UNITS=fly) were read from that and are void (docs/VISION.md 19:29; experiments/units_lab.py).
+        g = GAIN / Dr.shape[1]
+        S = -np.sort(-Dr, axis=1)
+        I = g * np.cumsum(S, axis=1) / (1 + g * np.arange(1, Dr.shape[1] + 1))
+        k = (S > I).sum(axis=1)
+        A = np.maximum(Dr - np.where(k > 0, I[np.arange(len(Dr)), np.maximum(k - 1, 0)], 0.0).astype(np.float32)[:, None], 0)
         self.active.append(float((A > 0).mean()))
         return A / (np.linalg.norm(A, axis=1, keepdims=True) + 1e-8)
 

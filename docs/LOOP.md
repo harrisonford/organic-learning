@@ -65,6 +65,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-fix-fly`** and **`organic-units-fix-shaped`** (2026-11-28 19:29; about 20 and 35 minutes): the bench
+  again with the inhibition at its true resting point → out/bench/units_fix_fly_g*_f*.log,
+  out/bench/units_fix_shaped_*.log. Said before: VISION.md 19:30 (unchanged from 18:54 and 19:17).
+- (VOID: `organic-units-grid`, `-grid2`, `-grid3`, the shaped run of `organic-units-lab`, and the two `UNITS=fly`
+  probe runs of 17:33 and 18:07: the inhibition loop had not settled. VISION.md 19:30.)
 - **`organic-units-grid3`** (2026-11-28 19:17; about 20 minutes): the shaped layer with a cell's own homeostasis (a busy
   unit held back), four settings, 2,500 captions each → out/bench/units_grid_homeo_*.log. Said before: VISION.md
   19:17 (few answering, all of the code read: 0.04–0.055, level with the prototypes' 0.051).
@@ -2357,4 +2362,9 @@ Still Kris's own:
   wrong twice.** Cause read from its own print: a few dozen to a few hundred units took half of all activity;
   with the counter I had thrown out the only homeostasis of a unit's firing. Runs with homeostasis started, said
   before (VISION.md 19:17). Memoize written.
+- 2026-11-28 19:30 **A fault of mine: the set-coded layer's inhibition was found by a loop that never came to
+  rest; every set-coded reading since 17:33 is void, the 17:33 report to Kris included, and my 19:17 explanation
+  is unsupported.** Found because the homeostasis runs came back absurd and I looked at the layer. Mended (the
+  resting point solved exactly, in the bench and the probe); reruns started; predictions unchanged. New habit:
+  the residual of anything that settles is printed before a score is read.
 

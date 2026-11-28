@@ -88,11 +88,23 @@ class Fly:
         self.exc = np.zeros(k, np.float32)  # each unit's own excitability: wanders slowly, a little up when it has taken part
 
     def settle(self, Dr):
-        I = np.zeros((len(Dr), 1), np.float32)
-        for _ in range(30):
-            A = np.maximum(Dr - I, 0)
-            I = 0.5 * I + 0.5 * GAIN * A.mean(axis=1, keepdims=True)
-        return np.maximum(Dr - I, 0)
+        """Where one inhibitory unit that sums the layer's activity and holds it back by GAIN times its mean comes to
+        rest: I = GAIN * mean(max(Dr - I, 0)), solved exactly (2026-11-28 19:29). The loop used until then (thirty
+        half-steps towards it) only comes to rest while GAIN times the share of the layer active stays under about
+        three; on this sound it swung and ended anywhere at every gain tried (48, 400, 3,000), so every
+        reading taken before this time is void (docs/VISION.md 19:29). SETTLE=loop: the old loop."""
+        if os.environ.get("SETTLE") == "loop":
+            I = np.zeros((len(Dr), 1), np.float32)
+            for _ in range(30):
+                A = np.maximum(Dr - I, 0)
+                I = 0.5 * I + 0.5 * GAIN * A.mean(axis=1, keepdims=True)
+            return np.maximum(Dr - I, 0)
+        g = GAIN / Dr.shape[1]
+        S = -np.sort(-Dr, axis=1)  # each row's drives, the largest first
+        I = g * np.cumsum(S, axis=1) / (1 + g * np.arange(1, Dr.shape[1] + 1))  # the inhibition if the k most driven were active
+        k = (S > I).sum(axis=1)  # the units that stay above it: the k most driven, for the largest k that holds
+        rest = np.where(k > 0, I[np.arange(len(Dr)), np.maximum(k - 1, 0)], 0.0).astype(np.float32)
+        return np.maximum(Dr - rest[:, None], 0)
 
     def bag(self, S, learning):
         out = np.zeros(len(self.W), np.float32)
