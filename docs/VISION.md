@@ -6532,3 +6532,61 @@ Bigger is to be tried when the structure can grow, within that.
 the sound (chance 0.033); its last reading is being made. The scaling run with the photographs' other captions:
 flat (0.148 / 0.162 / 0.235 for the page's link, the sixteen-times link, the second-order reader at 351,861
 captions).
+
+### 2026-11-28 17:10 — How a brain's structure grows: the survey, the organic check, and a first probe (said before it runs)
+
+`docs/RESEARCH_STRUCTURE.md` (an agent's; 417 references marked by how far each was read; its candidate forms
+are proposals, the numbers are the papers').
+
+**What it says to Kris's questions.**
+- *"Are we generating more clusters, and then pruning?"* A brain does not add units when learning stalls.
+  Cortex's neurons are there at birth. What is overproduced and pruned is **connections**: synapse density
+  peaks at about three months in auditory cortex and after fifteen months in prefrontal, about half again above
+  the adult's, and pruning runs for years (into the third decade in prefrontal cortex). New neurons are a
+  steady trickle in a few places (the hippocampus's dentate gyrus, high in infancy), kept if used; nothing shows
+  them being made because performance stalled.
+- *"Neurons form connections slowly, correct?"* Half right. A new contact grows in seconds and is a working
+  synapse within a day or so; learning a skill adds a tenth more contacts within an hour. **The slow part is
+  selection:** three quarters of the new ones are gone in two weeks, and very few last. Fast to form, slow to
+  keep.
+- *What makes one form or go:* forming follows novelty, a broadcast signal within a second or two of the
+  coincidence, and sleep; removal follows disuse *relative to the neighbours on the same cell*. No global
+  threshold, and no sign that a performance error triggers growth.
+- *Which cells get a memory:* the most excitable at that moment, and they stay excitable for hours, so events
+  close in time share cells; inhibition keeps the number of cells constant. **Claiming every unit by a single
+  winner in the first minutes, and forcing equal use with a counter, has no counterpart.** That is what the
+  page's brain does.
+- *The fly's mapped learning circuit:* about 2,000 cells in a wide layer, each reading 6–7 of about 150 inputs
+  chosen mostly by chance and wired without experience; one inhibitory cell holds 5–10% of them active; the
+  only fast learning is at their outputs, and only when a teaching cell (reward, punishment, or novelty itself)
+  fires within about a second. Our sound layer has the fly's count (16 to 1 against 13 to 1) and none of its
+  design: ours reads everything, learns its inputs as prototypes at once, lets exactly one unit answer (one in
+  2,048, a hundred times sparser than the fly's), and its links change with no signal saying when.
+- *Why thirty voices failed, by this:* learning by competition with nothing to gate it is known to be unstable
+  when the input keeps changing, and infants themselves begin tied to a talker, with many talkers *hurting*
+  word-to-thing learning at 7–9 months. So "works at once for thirty voices" is more than an infant does.
+
+**The organic check** (the survey's ten mechanisms, as I take them; all are connections' or cells' own
+affairs, none is a schedule or a score):
+1. more links than will be kept, pruned by use relative to a cell's other links (well established);
+2. one inhibitory unit holding a set of cells active, not one winner (well established);
+3. links that form fast and survive only if used again (well established);
+4. change gated by a novelty signal the brain computes itself, over a trace of a second or two (well established);
+5. a plastic period that closes by what has been learned, not by the clock (well established);
+6. allotment by excitability, in place of a counter that forces equal use (established in rodents);
+7. selection in sleep; 8. links on several time scales; 9. a trickle of young units; 10. recruiting on mismatch,
+   which should fall out of 2, 4 and 6.
+**All ten go into the design of the sound layer and then of every organ.** The order: 2 first (it replaces the
+single winner, and everything else stands on a set of active cells), then 3 and 1 (links that form and are
+pruned), 4 (novelty), 6 (excitability), then the rest.
+
+**The first probe: the sound layer as the fly's** (`UNITS=fly` in the one-pass probe; step 2 alone). Each of
+the 2,048 units reads one in twenty-three of the numbers of a stretch's code, by chance, never learned (the
+fly's ratio); one inhibitory unit holds the layer (its strength set once so that it settles at about 7%, the
+fly's range; a trial gave 4.8%); a stretch is answered by a set of about a hundred units; nothing in the layer
+is claimed, so nothing can be used up or overwritten; the link to sight learns as before. Reader 2, everything
+else born with the life as before; beside 0.086 / 0.091 / 0.077 with the prototypes.
+**What I say:** between 0.05 and 0.09: no worse than a third below the prototypes, with a layer that has
+learned nothing. If it holds, the page's "clusters" were never needed, and the growth and pruning of *links*
+onto such a layer (steps 3 and 1) is the place for experience to shape it. If it falls to chance, the
+prototypes were doing work a chance wiring cannot, and the links' forming has to carry it.

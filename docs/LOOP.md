@@ -65,6 +65,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-online-fly`** (2026-11-28 17:10; MemoryMax 3000M; about 50 minutes): the sound layer as the fly's
+  mushroom body (units wired by chance and never learned, one inhibitory unit, a set of units for a stretch),
+  reader 2, the rest born with the life → out/bench/grounded_online_top2_live0.5_circuit_layerborn_fly_s0.log.
+  Said before: VISION.md 17:10 (0.05–0.09 beside 0.086 / 0.091 / 0.077 with prototypes).
+- (IN 17:06: docs/RESEARCH_STRUCTURE.md; organic check VISION.md 17:10.) The sequences survey is still out.
 - **Two research agents** (started 16:30): how a brain's structure grows, prunes and allots memory, and the fruit
   fly's learning circuit → docs/RESEARCH_STRUCTURE.md; from association to a word and to ordered words →
   docs/RESEARCH_SEQUENCES.md. Then their organic checks.
@@ -2293,4 +2298,10 @@ Still Kris's own:
   grow. The household at 7,500 captions is at chance from the sound; the scaling run is flat with more captions
   of the same photographs. **Next:** the two surveys (structure, sequences) and their organic checks; the
   household's last reading; the first growth probe.
+- 2026-11-28 17:11 **The structure survey is in and its organic check written** (VISION.md 17:10; memoize): brains
+  do not add units when learning stalls; they overproduce and prune connections, which form in seconds and are
+  selected over weeks; a memory goes to the most excitable cells; a set of cells answers, held by inhibition,
+  not one winner; change is gated by novelty. Claiming every unit at once by one winner and a counter has no
+  counterpart. Ten mechanisms adopted for the sound layer and then every organ. **The first probe started, said
+  before:** the sound layer as the fly's (chance wiring, one inhibitory unit, nothing claimed).
 

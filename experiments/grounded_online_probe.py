@@ -47,6 +47,14 @@ RELAY = os.environ.get("RELAY", "batch")
 # LIVE off, of the caption's strongest). With RELAY=circuit the relay too hears nothing before the life
 # (VISION.md 2026-11-28 06:39).
 LAYER = os.environ.get("LAYER", "")
+# (2026-11-28 17:09) UNITS=fly: the sound units are not prototypes claimed one stretch at a time by a single winner, but
+# what the fruit fly's mushroom body has (docs/RESEARCH_STRUCTURE.md): every unit reads a few of the stretch code's
+# numbers, chosen by chance and never learned (FAN of them: the fly's Kenyon cells read 6-7 of about 150 inputs, one
+# in twenty-three), and one inhibitory unit that sums the whole layer and holds it down, so that a set of units
+# answers a stretch, not one (GAIN 48 settles at about 7% active whatever the input's strength; the fly's is
+# 5-10%). Nothing in the layer is claimed, so nothing in it can be used up or overwritten; what learns is the link.
+# A stretch's bag gets each active unit's activity (VISION.md 17:10).
+UNITS, FAN, GAIN = os.environ.get("UNITS", ""), float(os.environ.get("FAN", 1 / 23)), float(os.environ.get("GAIN", 48))
 t0 = time.time()
 
 
@@ -262,8 +270,29 @@ class Kinds:
         return np.argmax(self.U[: self.founded] @ np.asarray(S, np.float32).T, axis=0)
 
 
+class Expansion:
+    """A wide layer that is wired by chance and held sparse by one inhibitory unit (UNITS=fly)."""
+
+    def __init__(self, n, dim, seed):
+        r = np.random.default_rng(seed)
+        self.W = (r.random((n, dim)) < FAN).astype(np.float32)
+        self.founded, self.active = n, []
+
+    def many(self, S):
+        """The activity of every unit for each stretch (rows): what is left of its drive above the layer's inhibition,
+        which is GAIN times the layer's mean activity (settled by a few rounds)."""
+        Dr = np.asarray(S, np.float32) @ self.W.T
+        I = np.zeros((len(Dr), 1), np.float32)
+        for _ in range(30):
+            A = np.maximum(Dr - I, 0)
+            I = 0.5 * I + 0.5 * GAIN * A.mean(axis=1, keepdims=True)
+        A = np.maximum(Dr - I, 0)
+        self.active.append(float((A > 0).mean()))
+        return A / (np.linalg.norm(A, axis=1, keepdims=True) + 1e-8)
+
+
 D = 2 * KINDS * BANDS
-pairs, triples = Kinds(K23, 2 * D), Kinds(K23, 3 * D)
+pairs, triples = (Expansion(K23, 2 * D, SEED), Expansion(K23, 3 * D, SEED + 1)) if UNITS == "fly" else (Kinds(K23, 2 * D), Kinds(K23, 3 * D))
 
 
 def bag(u, learning):
@@ -272,6 +301,12 @@ def bag(u, learning):
     out = np.zeros(2 * K23, np.float32)
     P = [np.concatenate(v[i: i + 2]) / np.sqrt(2) for i in range(len(v) - 1) if not gap[i]]
     T = [np.concatenate(v[i: i + 3]) / np.sqrt(3) for i in range(len(v) - 2) if not (gap[i] or gap[i + 1])]
+    if UNITS == "fly":  # a set of units answers each stretch; nothing in the layer learns
+        if P:
+            out[:K23] = pairs.many(np.stack(P)).sum(0)
+        if T:
+            out[K23:] = triples.many(np.stack(T)).sum(0)
+        return out
     if learning:
         for s in P:
             out[pairs(s, True)] += 1
@@ -334,6 +369,9 @@ for n, u in enumerate(life_u, 1):
             de = np.clip(np.linalg.eigvalsh(np.cov(Ce.T.astype(np.float64))), 0, None)
             say(f"the circuit's code on held-out sound after {n} captions: participation ratio {de.sum() ** 2 / (de * de).sum():.0f} of {Ce.shape[1]}")
 Bt = read(M_other, mean, "the bags tied to other photographs (the control)")
+if UNITS == "fly":
+    say(f"the share of units active for a stretch: median {np.median(pairs.active):.3f} (pairs), {np.median(triples.active):.3f} (triples); 5th to 95th percentile {np.percentile(pairs.active, 5):.3f}-{np.percentile(pairs.active, 95):.3f}")
+    sys.exit(0)  # the measures below read the prototypes
 pickle.dump({"layer": layer, "relay": relay, "pairs": (pairs.U, pairs.wins, pairs.founded), "triples": (triples.U, triples.wins, triples.founded), "M": M, "mean": mean},
             open(f"out/bench/grounded_online_ear_s{SEED}_r{READER}{f'_live{LIVE:g}' if LIVE else ''}{'_circuit' if RELAY == 'circuit' else ''}{'_layerborn' if LAYER == 'born' else ''}{f'_k{K23}' if K23 != 1024 else ''}.pkl", "wb"))
 
