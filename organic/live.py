@@ -316,8 +316,11 @@ class LiveBrain:
                 elif e[0] == "sound":
                     self.count["voices"] += 1
                     f1, f2 = (b.gestures[e[1]][:2] if b.gestures is not None else (0, 0))
-                    pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if b.said_pcm is not None else b""
+                    on_breath = getattr(b, "breath_voice", False)  # then a gesture is only a mark; the sound comes as it is made
+                    pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if (b.said_pcm is not None and not on_breath) else b""
                     self.emit({"kind": "voice", "gesture": int(e[1]), "f1": float(f1), "f2": float(f2), "pcm": pcm})
+                elif e[0] == "voice":  # 50 ms of the voice of one breath (no gesture: 0xFFFFFFFF)
+                    self.emit({"kind": "voice", "gesture": 0xFFFFFFFF, "f1": 0.0, "f2": 0.0, "pcm": (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes()})
             # a recall is searched at most twice a second, and the last sound or letter is never left unanswered (before,
             # one typed within half a second of the last search was dropped: a word's last letters, as a rule)
             if (due["letters"] or due["sound"]) and time.monotonic() - self.recall_at > 0.5 and not self._recalling:

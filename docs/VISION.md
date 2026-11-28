@@ -6383,3 +6383,47 @@ breath, when his ear has judged the sounds; (2) vision: the first probe is direc
 Commons video with shuffled frames as the control, because it is the cleanest test of "does time teach this
 eye anything now", and pursuit and following faces wait on it; with it the eye's priority map gets the
 infant's numbers and biases; (3) memory of moments after those. Each said before it runs.
+
+### 2026-11-28 16:39 — The brain speaks on one breath (hosted); an infant's eye rate; a map on the page; Kris's next questions
+
+**Kris, 16:27** (shortened): he will test the new voice once it is on the page; "if performance doesnt
+improve are we generating more clusters? and then pruning? i has to be a slow process probably neurons form
+conections slow in human brains correct? ... it feels like we're just embedding images and concepts we wont
+push to talking and typing sentences if we keep like this nor words, we need to research further, also i know
+they mapped fruit fly brain ... could give hints on how structure leanrs things i feel like memory allocation
+dynamics in our brain need work too"; the blended recall "more gibberish and you know what maybe that's fine
+it feels more real"; "eye movements still dont feel correct"; and he asked for "a representation of the brain
+architecture below the images ... just to have a grasp of what's going on with that brain".
+
+**Done, and hosted at 16:38** (LIVE.md decisions 29–31):
+- *The mouth speaks on one breath* (`breath_voice` in `organic/stream.py`, the mouth's step for a tube): while
+  the mouth is open for a call the voice goes on, made 50 ms at a time as the clock runs; a gesture only says
+  where the muscles are to go, and still counts as "being said" for 200 ms for the map from gesture to sound;
+  the lungs run down along the call (by three tenths: mine); when the call ends the voice dies away. Offline,
+  three minutes alone: 9 calls, 27 gestures, 16.2 s of sound in 324 pieces with no gap inside a call, every
+  number a number, a step 1.3 ms on average (22 ms at worst), the map learned for 13 gestures. On the page
+  (headless, a silent microphone): 18 gestures in two minutes, shown as "aui uao mau uaa aui"; no errors. I
+  cannot hear it.
+- *The eye jumps at an infant's rate:* 1.6 a second in place of 3.5 (ten-week-old infants watching video:
+  Gharib & Thompson 2022, as read in the vision survey; a few labs, small samples). Measured on the page: 176
+  jumps in 110 s. This is the rate only; the holding of fixation, pursuit and what draws the eye are the work
+  ahead.
+- *A map of the brain on the page:* ten parts and what leads to what (eye → sight, ear → hearing → sounds,
+  keys → letters, all three to the ties; hearing holds down the urge; urge → mouth), each lit when it is used.
+
+**His questions, as I answered them** (from what I know; two surveys are running to check it:
+docs/RESEARCH_STRUCTURE.md and docs/RESEARCH_SEQUENCES.md).
+- *More clusters, then pruning?* Not in this brain: its structure is fixed at birth. All 2,048 sound units are
+  claimed within the first minute or two of sound and are never added to or taken away; the eye has its 256
+  filters before the life begins. Nothing grows when learning stalls and nothing unused is removed. Brains do
+  both: far more synapses than are kept are made in infancy and pruned over years, and in an adult learning a
+  skill new contacts appear within hours and a minority of them last. That is a real gap, not a detail.
+- *Slow?* The strength of an existing contact changes in seconds to minutes; a new contact takes hours to form
+  and days to weeks to become lasting; the large rewiring of childhood takes years. Ours is all of the first
+  kind.
+- *Only embedding?* Yes: this brain ties things together and nothing in it orders or produces. That is why it
+  cannot say or type a word, let alone two. No model I know of gets to sentences by local rules alone.
+- *The fly:* the best mapped learning circuit there is. Its mushroom body is a wide sparse layer with learning
+  only at its output, switched on by reward and punishment cells: the same shape the recall survey asks for as
+  a "sparse separated key". We hold a copy of the fly wiring data already (fetched earlier for another
+  question).

@@ -65,6 +65,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **Two research agents** (started 16:30): how a brain's structure grows, prunes and allots memory, and the fruit
+  fly's learning circuit → docs/RESEARCH_STRUCTURE.md; from association to a word and to ordered words →
+  docs/RESEARCH_SEQUENCES.md. Then their organic checks.
 - **`organic-scale`** (2026-11-28 15:54; MemoryMax 4000M; about an hour, most of it the photographs' codes): does
   more experience keep helping, and a bigger link (`experiments/scale_probe.py`: typed letters to sight on up to
   590,000 captions of 117,000 photographs, three sizes of link, a second-order reader beside) →
@@ -401,6 +404,10 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**00000. Kris, 2026-11-28 16:27: "keep working having all this in mind and what you proposed".** Added to 0000:
+structure that grows and prunes, and how memory is allotted (research first; the fly's wiring as a guide);
+getting from association to words and ordered words (research first); eye movements that feel right; he tests
+each thing once it is on the page, so each step that can be heard or seen goes on the page when it is safe.
 **0000. Kris, 2026-11-28 15:40: "back to the drawing board we should research further and improve".** His
 direction, as I read it: (1) **vision is to be built around video and real time**, not stills ("images are
 basically static videos for our brain"), and it should follow faces as people do; (2) the voice stays the
@@ -2256,4 +2263,10 @@ Still Kris's own:
   should move like an infant's. **Next, in order:** the mouth on one breath (after Kris's ear); a probe of
   direction selectivity learned from Commons video, shuffled frames as the control, said before; the scaling
   probe and the household's end (17:00–17:10).
+- 2026-11-28 16:39 **Hosted for Kris to test:** the brain speaks on one breath (LIVE.md decision 29), the eye jumps
+  at an infant's rate (30), a map of the brain's parts is on the page (31); kid-a commit 991826e, local. Offline
+  first: three minutes alone, 9 calls, no bad number. His questions answered (VISION.md 16:39) and two more
+  surveys started (structure: growth, pruning, allotment, the fly; sequences: from association to words in
+  order). **Next:** the scaling probe and the household's end (about 17:00–17:10); the direction-selectivity
+  probe on Commons video; the two surveys' organic checks.
 

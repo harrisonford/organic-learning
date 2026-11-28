@@ -417,7 +417,9 @@ class StreamBrain:
         self.since_said = 0 if (self.saying is not None or self.own) else getattr(self, "since_said", 10 ** 6) + 1
         if self.saying is not None and self.sound is not None:  # while a gesture sounds, what is heard is kept for its map
             self.said_codes.append(self.sound.x.copy())
-            if not self.own:  # the gesture has ended: Hebb's rule, the running mean of what was heard while it sounded
+            # the gesture has ended (on one breath: its time is up, the voice goes on): Hebb's rule, the running mean of
+            # what was heard while it sounded
+            if (self.t >= getattr(self, "say_end", 0.0)) if getattr(self, "breath_voice", False) else (not self.own):
                 u0 = self.saying
                 if self.amap is None:
                     self.amap = np.zeros((len(self.habit), len(self.sound.x)), np.float32)
@@ -494,7 +496,30 @@ class StreamBrain:
                 events.append(("call", 0))
             gate = calling
         u = self.mouth.step(drive) if self.saying is None and gate else None
-        if u is not None:
+        breath = getattr(self, "breath_voice", False) and getattr(self.tract, "kind", "") == "tube"
+        if breath:
+            # (2026-11-28 16:32) One breath a call (organic/vocal_tube.py `voice`): while the mouth is open the voice goes
+            # on, made 50 ms at a time as the clock runs, and a gesture only says where the muscles are to go; the
+            # lungs run down along the call (by three tenths over its 1.5 s: mine), and when the call ends the voice
+            # dies away by itself. With no drive to open and shut the mouth, the voice lasts while a gesture does.
+            if u is not None:
+                self.habit[u] += self.habit_step
+                events.append(("sound", u))
+                self.tract.shape = tuple(float(v) for v in self.gestures[u])
+                self.saying, self.said_codes, self.say_end = u, [], self.t + 0.2
+            on = (gate and vd is not None) or (vd is None and self.saying is not None)
+            self.voice_steps = getattr(self, "voice_steps", 0) + 1
+            if self.voice_steps % 5 == 0 and (on or self.tract.lungs > 0.02):
+                spent = float(np.clip((self.t - (vd["until"] - 1.5)) / 1.5, 0, 1)) if (vd is not None and on) else 0.0
+                self.said_pcm = self.tract.voice(50, breath=(1.0 - 0.3 * spent) if on else 0.0)
+                from .cochlea import Cochlea, HOP
+                self._ear = getattr(self, "_ear", None) or Cochlea()
+                x = np.concatenate([getattr(self, "_own_tail", np.zeros(0, np.float32)), self.said_pcm])
+                rows = list(self._ear.hear(x))
+                self._own_tail = x[len(rows) * HOP:]
+                self.own += rows
+                events.append(("voice", -1))
+        elif u is not None:
             self.habit[u] += self.habit_step  # a gesture made becomes a little more likely (habit)
             events.append(("sound", u))
             if self.tract is not None:

@@ -284,3 +284,13 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
 28. **The tube's hiss no longer feeds on itself** (16:19; VISION.md 16:19): the hosted brain ran a tube that could
     blow up to not-a-number from 15:34 to 16:19 and was restarted clean.
 
+29. **The hosted brain speaks on one breath** (2026-11-28 16:38; `BREATH=1`, the default in `brain_service.py`;
+    `breath_voice` in `organic/stream.py`; VISION.md 16:19, 16:39). While the mouth is open for a call the voice
+    goes on, made 50 ms at a time; gestures move the muscles; pitch and loudness follow the breath, which runs
+    down along the call. The page plays the pieces joined (a tenth of a second held back at the start of a call).
+    `BREATH=0`: a sound a gesture, as before.
+30. **The eye jumps at an infant's rate, 1.6 a second** (`EYE_RATE`; Gharib & Thompson 2022 by way of
+    docs/RESEARCH_VISION_VIDEO.md). The rate only.
+31. **A map of the brain on the page**, under the two tiles: ten parts and what leads to what, each lit when it
+    is used (Kris, 16:27). On a narrow screen it is hidden.
+
