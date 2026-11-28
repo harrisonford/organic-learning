@@ -268,8 +268,8 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
 25. **The eye is drawn as a soft blob** over what it sees sharply, with a trail of at most four lines that fade
     within a second (Kris, 12:46).
 
-26. **The hosted brain's mouth can close** (2026-11-28 15:35; `MOUTH=tube`, the default in `brain_service.py`;
-    `organic/vocal_tube.py`, `give_tube` in `organic/stream.py`; VISION.md 14:18, 14:50, 15:35). A tube of an
+26. **The hosted brain's mouth can close** (2026-11-28 15:34; `MOUTH=tube`, the default in `brain_service.py`;
+    `organic/vocal_tube.py`, `give_tube` in `organic/stream.py`; VISION.md 14:18, 14:50, 15:34). A tube of an
     infant's length with lips, a tongue and a soft palate in place of two fixed formants. A brain that had the old
     mouth is given the new one when the service starts; its mouth's habits and gesture-to-sound map begin again.
     Step 1 of the path only: it babbles with the new body, hears itself only through the old self-hearing path of

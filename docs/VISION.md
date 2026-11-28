@@ -6203,7 +6203,7 @@ survey's "marginal babbling"), and no rhythm; rhythm and timing should come only
 and what makes a strong sound is strengthened. If plain babbling on this body already gave "bababa", that
 would be my shape of the gestures doing it, and I would have to look for where I had built it in.
 
-### 2026-11-28 15:35 — The hosted brain is given the mouth that can close (Kris asked to hear it on the page)
+### 2026-11-28 15:34 — The hosted brain is given the mouth that can close (Kris asked to hear it on the page)
 
 Kris, 15:25: "is it deployed the mouth? so i can check it on the kid a live". It was not. Now it is (LIVE.md
 decision 26): `give_tube` in `organic/stream.py` gives a brain the tube tract; its 32 motor units become shapes
