@@ -6427,3 +6427,58 @@ docs/RESEARCH_STRUCTURE.md and docs/RESEARCH_SEQUENCES.md).
   only at its output, switched on by reward and punishment cells: the same shape the recall survey asks for as
   a "sparse separated key". We hold a copy of the fly wiring data already (fetched earlier for another
   question).
+
+### 2026-11-28 16:53 — "Follow the philosophy": a structure fixed at birth is the wrong brain. And the scaling curve, read
+
+**Kris, 16:50**, to my saying that nothing in the page's brain grows or is pruned: "worrying follow the
+philosphy please, ok same with slow connections improve please, we need to improve to be more than just a
+embedding with extra steps research deeply to improve ok keep working on it".
+
+He is right, and this is my departure, not a gap I inherited. This project began as a brain whose structure
+grows (clusters that grow by their affinity to the problem; watching the structure evolve). The staged lives'
+brain still had some of that: word cells came into being when a unit was first heard in a reply, the ear's
+units formed by use. When I built the real-time brain I took the short road for every organ: a fixed number
+of units, all claimed at once, read through dense links. I did not flag it, and should have.
+
+**How fixed it is, measured on the hosted brain** (10.4 hours lived):
+- All 2,048 sound units are claimed within the first eighty captions or so of a life of 8,927 (the first
+  stretches of sound each found one) and none is ever added or lost.
+- Every unit is used about equally: 75 to 157 wins each, the median 109; half of all wins are carried by 956
+  units, which is as even as it can be. The rule that keeps every unit in use (a handicap for a unit that wins
+  often) leaves no unit idle and none for something new. The brain raised among thirty voices looks the same
+  (85 to 133 wins): thirty voices had to share units that one voice had already filled.
+- The link from sound to sight is 8.4 million synapses and every one of them is non-zero. Nothing is ever
+  absent, so nothing can form, and nothing is removed.
+- The eye's 256 filters and the ear's 128 detectors are a number I chose.
+So "an embedding with extra steps" is a fair description of what is there: a fixed table of units and a dense
+linear map.
+
+**What changes** (queue item 0 from now): growth and pruning are part of the design of every organ, from
+biology. Research first, as he says: the survey on structure is running (docs/RESEARCH_STRUCTURE.md: synapse
+formation and pruning and their time scales, what recruits new units, how a memory is allotted, the fruit
+fly's mapped learning circuit), and the one on sequences (docs/RESEARCH_SEQUENCES.md). Then the organic check,
+and a first probe where it is easiest to see: sound units that are recruited when something new is heard and
+not all at once, synapses that start absent, form slowly where two sides are active together and are removed
+when unused, in a life with a second voice, where the fixed brain is known to fail. Said before it runs.
+
+**The scaling curve, read** (`out/bench/scale_letters_s0.log`; said at 15:53). Typed letters to sight, Hebbian
+link, photographs never seen before one after another; the right caption in the first ten of 1,000:
+
+| photographs seen | 1,000 | 2,000 | 5,000 | 10,000 | 20,000 | 50,000 | 100,000 | 117,287 |
+|---|---|---|---|---|---|---|---|---|
+| link of 2,048 units (the page's) | 0.050 | 0.063 | 0.094 | 0.107 | 0.124 | 0.137 | 0.153 | 0.148 |
+| link of 32,768 units | 0.052 | 0.065 | 0.099 | 0.103 | 0.127 | 0.142 | 0.148 | 0.153 |
+| a second-order reader, 2,048 units | 0.035 | 0.057 | 0.080 | 0.127 | 0.151 | 0.187 | 0.216 | 0.218 |
+
+With one more caption of each photograph (234,574 captions): 0.151 / 0.162 / 0.230. The rest is still running.
+- **More experience keeps helping, slowly:** I said 11–15% at 100,000: **15.3%, at the top.** From 10,000 on each
+  doubling is worth about a point to a point and a half (I said under one by the end): about four and a half
+  points for ten times the photographs. Not converged; nowhere near worth ten times the life.
+- **A bigger link does nothing:** I said 2–6 points ahead at 100,000 with sixteen times the units: **wrong,
+  level at every size of life.** With the four-times-larger ear of this afternoon that is twice today that
+  more units of the same kind bought nothing.
+- **The reader is what limits, more than the eye:** the second-order reader on the same 2,048 units and the same
+  code is behind the Hebbian link up to 5,000 photographs and ahead from 10,000, by 6.5 points at 100,000 (I
+  said 5 or more), and its curve is steeper. So the answer to "would more data keep increasing performance" is:
+  for this brain a little, for a better learner on the same senses a good deal more. The gain is in how it
+  learns, not in more of it or bigger.
