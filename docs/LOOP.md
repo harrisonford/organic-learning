@@ -2128,7 +2128,7 @@ Still Kris's own:
   (0.99). **Replay of every moment in sleep: nothing on three seeds.** **Next:** host each level as it comes;
   the baseline observations of the mouth and the drive (VISION.md 11:19); seed 2's end and the pair 1→2 into
   the paper's figures.
-- 2026-11-28 12:55 Health at 12:27: all healthy (8.8 GB available, 288 GB free; no life running). **Level 2 hosted
+- 2026-11-28 12:54 Health at 12:27: all healthy (8.8 GB available, 288 GB free; no life running). **Level 2 hosted
   12:28, level 3 at 12:53 with a drive to vocalise** (LIVE.md decisions 22–25). **The born ear on reader 2, three
   seeds: 0.086 / 0.091 / 0.077.** Two voices with the cortex born, both pairs read. **The mouth measured as
   infants are:** a clock (124.5 sounds a minute, 42% of the time; the voice makes no difference to it). **A
