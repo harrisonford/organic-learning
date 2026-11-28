@@ -65,9 +65,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-units-next`** (2026-11-28 19:50, behind `organic-units-fix-shaped`; about 40 minutes): larger sets with
+- **`organic-units-next`** (2026-11-28 19:49, behind `organic-units-fix-shaped`; about 40 minutes): larger sets with
   homeostasis at 2,500 captions, then the whole life for the three-unit layer → out/bench/units_homeo_*.log. Said
-  before: VISION.md 19:50.
+  before: VISION.md 19:49.
 - (READ 19:49: `organic-units-fix-fly` chance at all twelve settings; `organic-units-fix-shaped` five of six read,
   the sixth, a twenty-third of the code with homeostasis, still running.)
 - **`organic-units-fix-fly`** and **`organic-units-fix-shaped`** (2026-11-28 19:29; about 20 and 35 minutes): the bench
@@ -2372,7 +2372,7 @@ Still Kris's own:
   is unsupported.** Found because the homeostasis runs came back absurd and I looked at the layer. Mended (the
   resting point solved exactly, in the bench and the probe); reruns started; predictions unchanged. New habit:
   the residual of anything that settles is printed before a score is read.
-- 2026-11-28 19:50 **The reruns on a layer at rest.** Chance wiring: chance at twelve settings (said; held; the
+- 2026-11-28 19:49 **The reruns on a layer at rest.** Chance wiring: chance at twelve settings (said; held; the
   17:33 report stands after all). Shaped without homeostasis: chance, a couple of dozen units take everything
   (said 0.03–0.05: wrong). **With homeostasis: 0.029 and 0.036, median rank equal to the prototypes'** (said
   0.04–0.055: a little under). So units born by chance that become something by use, a few answering, work;

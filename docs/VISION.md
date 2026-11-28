@@ -6854,7 +6854,7 @@ with homeostasis at gain 5,000 and 50,000 reading all of the code, and at gain 5
 chance wiring under 0.025 everywhere; the shaped layer with few answering and much read 0.03–0.05; with
 homeostasis 0.04–0.055.
 
-### 2026-11-28 19:50 — The reruns, now with a layer at rest: what holds, what does not
+### 2026-11-28 19:49 — The reruns, now with a layer at rest: what holds, what does not
 
 At 2,500 captions; the prototypes there 0.051, median rank 329; chance 0.010, rank 500.
 
