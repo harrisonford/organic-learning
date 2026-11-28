@@ -6776,7 +6776,7 @@ them there. (The fly's layer can be unlearned because its input is some fifty we
 at four settings where few units answer and each reads much: about 0.3% or 1.5% of the layer answering, a unit
 reading a quarter or all of the code; 2,500 captions each. What I said stands: 0.03–0.05 there.
 
-### 2026-11-28 19:18 — The shaped layer at four settings: chance. What collapsed, and the homeostasis I had thrown out
+### 2026-11-28 19:17 — The shaped layer at four settings: chance. What collapsed, and the homeostasis I had thrown out
 
 At 2,500 captions (the prototypes there: 0.051, rank 329):
 

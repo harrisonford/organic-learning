@@ -27,7 +27,7 @@ import numpy as np
 DUMP, DESIGN, SEED = os.environ.get("DUMP", "out/bench/stretches_top2_s0"), os.environ.get("DESIGN", "proto"), int(os.environ.get("SEED", 0))
 K23, FAN, GAIN, EXC = int(os.environ.get("K23", 1024)), float(os.environ.get("FAN", 1 / 23)), float(os.environ.get("GAIN", 48)), float(os.environ.get("EXC", 0.3))
 MAXU = int(os.environ.get("MAXU", 0))
-# (2026-11-28 19:18) HOMEO: how strongly a unit that has been more active than the layer's average is held back (its
+# (2026-11-28 19:17) HOMEO: how strongly a unit that has been more active than the layer's average is held back (its
 # threshold rises with its own activity: the homeostasis of a cell's firing rate; 0.3 is what the prototypes' counter
 # used, 0: none). EXCUP: how much taking part raises a unit's excitability (0: it only wanders).
 HOMEO, EXCUP = float(os.environ.get("HOMEO", 0)), float(os.environ.get("EXCUP", 0.1))

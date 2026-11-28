@@ -67,7 +67,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 ## Running
 - **`organic-units-grid3`** (2026-11-28 19:17; about 20 minutes): the shaped layer with a cell's own homeostasis (a busy
   unit held back), four settings, 2,500 captions each → out/bench/units_grid_homeo_*.log. Said before: VISION.md
-  19:18 (few answering, all of the code read: 0.04–0.055, level with the prototypes' 0.051).
+  19:17 (few answering, all of the code read: 0.04–0.055, level with the prototypes' 0.051).
 - (READ 19:06 and 19:16: `organic-units-grid` chance wiring at nine settings, all at chance; `organic-units-grid2`
   the shaped layer without homeostasis at four settings, all at chance.)
 - **`organic-units-grid`** (2026-11-28 18:54, behind `organic-units-lab`; about 20 minutes): the chance-wired layer at
@@ -2352,9 +2352,9 @@ Still Kris's own:
   for chance** (0.013 at 5,000; I said 0.03–0.07 at the end). Reasoned why a set of a twentieth of the layer,
   each unit judging by a twenty-third of the code, may fail where one winner judging by all of it works; nine
   settings of sparseness and of how much a unit reads are queued on the bench, said before (VISION.md 18:54).
-- 2026-11-28 19:18 **Chance wiring is nothing at any sparseness or fan-in** (said: under 0.025; held). **The shaped
+- 2026-11-28 19:17 **Chance wiring is nothing at any sparseness or fan-in** (said: under 0.025; held). **The shaped
   layer: 0.023 at the end of the life (said 0.03–0.07) and chance at four sparser settings (said 0.03–0.05):
   wrong twice.** Cause read from its own print: a few dozen to a few hundred units took half of all activity;
   with the counter I had thrown out the only homeostasis of a unit's firing. Runs with homeostasis started, said
-  before (VISION.md 19:18). Memoize written.
+  before (VISION.md 19:17). Memoize written.
 
