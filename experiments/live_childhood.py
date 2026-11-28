@@ -41,15 +41,44 @@ utts = [u for u in map(json.loads, open(os.path.join(DIR, "cochlea.jsonl"))) if 
 count = {}
 for u in utts:
     count[u["speaker"]] = count.get(u["speaker"], 0) + 1
-who = sorted(count, key=count.get, reverse=True)[int(READER[3:] or 1) - 1]
-by_image = {}
-for u in utts:
-    if u["speaker"] == who:
-        by_image.setdefault(u["image"], []).append(u)
-images = sorted(by_image)
-images = [images[i] for i in rng.permutation(len(images))]
-test_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[:TEST]]
-life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]][: MAXU or None]
+order = sorted(count, key=count.get, reverse=True)
+if READER == "house":
+    # (2026-11-28 13:50) A household in place of one reader: HOUSE voices (the readers ranked 4th and on by how much
+    # they read), EACH captions of each, heard in turns of BLOCK captions a voice; no photograph twice. Read at the
+    # end on photographs never seen, in the household's voices and in as many voices never heard (VISION.md 13:50).
+    HOUSE, EACH, BLOCK = int(os.environ.get("HOUSE", 30)), int(os.environ.get("EACH", 300)), int(os.environ.get("BLOCK", 20))
+    by_speaker, taken = {}, set()
+    for u in utts:
+        by_speaker.setdefault(u["speaker"], []).append(u)
+
+    def pick(speaker, n):
+        out = []
+        for i in rng.permutation(len(by_speaker[speaker])):
+            u = by_speaker[speaker][i]
+            if u["image"] not in taken:
+                taken.add(u["image"])
+                out.append(u)
+                if len(out) == n:
+                    break
+        return out
+
+    house, strangers = order[3: 3 + HOUSE], order[3 + HOUSE: 3 + 2 * HOUSE]
+    per = -(-TEST // HOUSE)
+    test_u = [u for sp in house for u in pick(sp, per)][:TEST]
+    test_strange = [u for sp in strangers for u in pick(sp, per)][:TEST]
+    lives = {sp: pick(sp, EACH) for sp in house}
+    life_u = [u for r in range(EACH // BLOCK) for sp in rng.permutation(house) for u in lives[sp][r * BLOCK: (r + 1) * BLOCK]][: MAXU or None]
+else:
+    who = order[int(READER[3:] or 1) - 1]
+    by_image = {}
+    for u in utts:
+        if u["speaker"] == who:
+            by_image.setdefault(u["image"], []).append(u)
+    images = sorted(by_image)
+    images = [images[i] for i in rng.permutation(len(images))]
+    test_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[:TEST]]
+    life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]][: MAXU or None]
+    test_strange = []
 grams = np.memmap(os.path.join(DIR, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
 raw = lambda u: np.asarray(grams[u["start"]: u["start"] + u["rows"]], np.float32)  # noqa: E731
 row_of = {i: r for r, i in enumerate(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
@@ -82,6 +111,7 @@ def codes(us):
 
 
 V_life, V_test = codes(life_u), codes(test_u)
+SOUND_TESTS = [("the household's voices" if READER == "house" else "the sound", test_u, V_test)] + ([("voices never heard", test_strange, codes(test_strange))] if test_strange else [])
 say("the photographs' codes")
 QUIET = np.zeros(64, np.float32)
 
@@ -139,32 +169,33 @@ def read(n, sound_n):
         L.trace[:], (b.typed, b.typed_at) = kept, typed
         r_img, r_cap = ranks(R, V_test, (L.sight_sum / L.sight_time).astype(np.float32))
         say(f"after {n} captions, typed letters: photograph -> its caption among {len(test_u)}: {rec(r_img)}; caption -> its photograph: {rec(r_cap)}; median rank {np.median(r_img) + 1:.0f} / {np.median(r_cap) + 1:.0f} (called up nothing: {none})")
-    us, V = test_u[:sound_n], V_test[:sound_n]
-    state = (ear.mu.copy(), ear.var.copy(), ear.top, b.kind_trace.copy(), b.floor, b.top)
-    ear.pause()
-    ear.learning = b.kind_learn = False
-    R, none = np.zeros((len(us), V.shape[1]), np.float32), 0
-    for i, u in enumerate(us):
-        ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
-        b.kind_trace[:] = 0
-        total, events = np.zeros_like(b.kind_trace), []
-        for row in raw(u):
-            b._hear_kinds(row, True, events)
-            total += b.kind_trace
-        for what, k in ear.pause():
-            b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += 1.0
-        total += b.kind_trace * SILENCE / 2
-        r = b.recall(total)
-        none += r is None
-        if r is not None:
-            R[i] = r
-    ear.mu, ear.var, ear.top = state[0], state[1], state[2]
-    b.kind_trace[:], b.floor, b.top = state[3], state[4], state[5]
-    ear.learning = b.kind_learn = True
-    if b.sight_time > 0:
-        r_img, r_cap = ranks(R, V, (b.sight_sum / b.sight_time).astype(np.float32))
-        say(f"after {n} captions, the sound: photograph -> its caption among {len(us)}: {rec(r_img)}; caption -> its photograph: {rec(r_cap)}; median rank {np.median(r_img) + 1:.0f} / {np.median(r_cap) + 1:.0f}"
-            f" (called up nothing: {none}; sound units founded {ear.pairs.founded} + {ear.triples.founded}; babbles so far {babbles}; its ear held {held_sound / max(1, rows_heard):.2f} of the sound's rows to be sound)")
+    for name, all_u, all_V in SOUND_TESTS:
+        us, V = all_u[:sound_n], all_V[:sound_n]
+        state = (ear.mu.copy(), ear.var.copy(), ear.top, b.kind_trace.copy(), b.floor, b.top)
+        ear.pause()
+        ear.learning = b.kind_learn = False
+        R, none = np.zeros((len(us), V.shape[1]), np.float32), 0
+        for i, u in enumerate(us):
+            ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
+            b.kind_trace[:] = 0
+            total, events = np.zeros_like(b.kind_trace), []
+            for row in raw(u):
+                b._hear_kinds(row, True, events)
+                total += b.kind_trace
+            for what, k in ear.pause():
+                b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += 1.0
+            total += b.kind_trace * SILENCE / 2
+            r = b.recall(total)
+            none += r is None
+            if r is not None:
+                R[i] = r
+        ear.mu, ear.var, ear.top = state[0], state[1], state[2]
+        b.kind_trace[:], b.floor, b.top = state[3], state[4], state[5]
+        ear.learning = b.kind_learn = True
+        if b.sight_time > 0:
+            r_img, r_cap = ranks(R, V, (b.sight_sum / b.sight_time).astype(np.float32))
+            say(f"after {n} captions, {name}: photograph -> its caption among {len(us)}: {rec(r_img)}; caption -> its photograph: {rec(r_cap)}; median rank {np.median(r_img) + 1:.0f} / {np.median(r_cap) + 1:.0f}"
+                f" (called up nothing: {none}; sound units founded {ear.pairs.founded} + {ear.triples.founded}; babbles so far {babbles}; its ear held {held_sound / max(1, rows_heard):.2f} of the sound's rows to be sound)")
 
 
 def level(n):

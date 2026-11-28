@@ -65,6 +65,13 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-live-childhood-house`** (2026-11-28 13:50; MemoryMax 3000M; about 2.5 hours): the page's brain raised
+  in a household of thirty voices (`READER=house`) → out/bench/live_childhood_house_s0.log, out/live_raised_house/.
+  Said before: VISION.md 13:50 (household 0.02–0.05, voices never heard within 0.01 of it). **Not to be hosted
+  unless it hears better than the one-reader brain on voices never heard**; the hosted brain stays
+  out/live_raised/brain_s0_level8927.pkl until then.
+- **A third research agent** (started 13:45): from babble to words, and a vocal tract to borrow →
+  docs/RESEARCH_SPEAKING.md.
 - (IN 13:24: docs/RESEARCH_OWN_VOICE.md; a first reading in VISION.md 13:26; the organic check is owed.) **A second research agent** (started 12:50): how a brain tells and learns its own voice (Kris, 12:46) →
   docs/RESEARCH_OWN_VOICE.md. Then the organic check; the mouth's own sound is at present kept out of the
   word-learning ear by a flag, and the loudspeaker's echo not at all.
@@ -384,6 +391,13 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**000. Kris, 2026-11-28 13:44, after testing the grown brain: "we need to keep improving it".** In his order of
+weight, as I read it: (1) a mouth that says more than vowels and can be asked to say a word (research running;
+then the organic check: a borrowed vocal tract as body; the ear hearing its own voice so that sound units tie to
+gestures; letters tied to sound units, so a typed word can sound inside and reach the mouth); (2) an ear that
+takes to his voice (the household childhood, running; and units of one stretch, so that a word said alone can
+fire something); (3) the own-voice prediction (docs/RESEARCH_OWN_VOICE.md; organic check owed); (4) the drive's
+sound-to-input mapping. The page's look is his to steer: visual, calm, minimal.
 **00. Kris, 2026-11-28 about 11:07: the page hosts a trained brain, not a newborn** ("i want the trained model even
 if its bad"), and the wait-and-respond dynamic is researched and then built into the architecture, organic over
 performance. In hand: the childhood (Running), the survey (docs/RESEARCH_TURNS.md when in). Then: the organic
@@ -2159,4 +2173,10 @@ Still Kris's own:
   grown brain is hosted with the drive on; level 4 deleted. **Next:** the organic check for the own-voice
   prediction (docs/RESEARCH_OWN_VOICE.md); the drive's sound-to-input mapping; the photo writer's silence; the
   paper's "On the clock" section with the raised brain.
+- 2026-11-28 13:51 **Kris tested the grown brain** (VISION.md 13:50): letters work, his voice does not, the ear's
+  tile flickered through chance images, the mouth is still vowels, it cannot be asked to say a word. Done at
+  once on the page (kid-a commit 786de0f, local): the ear's tile keeps what stood out; the eye smaller and
+  gliding; what it says shown as vowels in place of the mouth's map. Found by his test: a word said alone can
+  fire no sound unit (units are runs of two and three stretches). Started: the household childhood (said
+  before) and a survey of babble-to-words and vocal tracts. Queue item 000 is his direction.
 

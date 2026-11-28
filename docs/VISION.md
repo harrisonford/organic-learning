@@ -6023,3 +6023,42 @@ measure. One life, one seed.
 
 Hosted at 13:36 with the drive on (the page test passes: a step 3.4 ms on a machine with nothing else running);
 level 4 deleted. This is the brain the page keeps until a better one is raised.
+
+### 2026-11-28 13:50 — Kris tests the grown brain; a household of voices (said before it runs)
+
+**Kris, 13:44, after testing the grown brain** (his words, shortened): typed words find images "really well";
+"the ear is not really recognizing as well as the text", he said PIZZA, DOG, HORSE and "the text works instant
+but not the ear"; "i just see the ear go through a lot of random images"; the mouth is "still just babbles
+vocal ... we need to research further and improve on it"; asked "can you say horse, can you say mom it doesnt
+do it i thought it was smarter"; the blob should be smaller and smoother; the babble map "would be better to
+just show what it's trying to say"; "i dont even understand vocals its trying to say"; "so for now our brain
+just evokes images?"
+
+**What is true, said to him plainly.** Yes: this brain's only understanding is association. Letters and
+sounds are tied to what the eye held with them, and the tile shows the stored picture (a childhood
+photograph, or a camera view of the last ten minutes) that best matches; it makes no picture and no sentence.
+It has never been taught to turn a sound or a word into its own mouth's gestures, so it cannot say "horse";
+and its mouth can only make vowels. Three reasons his voice finds little, in the order I think they weigh:
+(1) it grew up on one reader, and a voice never heard finds 1–3.5%; (2) **a word said alone can fire no sound
+unit**: the units are runs of two and three syllable-long stretches, so "dog" and "horse" (one stretch, as a rule) fire
+nothing and "pizza" one unit at best; I had not seen this until he tried it; (3) a room and a laptop
+microphone against clean recordings.
+
+**Done on the page at once:** the ear's tile keeps the view that stood out and lets a new one in only if it
+stands out as much (it was changing twice a second, mostly on chance); the eye is drawn smaller and glides; the
+mouth's map is replaced by what it says, as the vowels nearest to its sounds.
+
+**Research started** (an agent → docs/RESEARCH_SPEAKING.md): how infants get from babble to words, and which
+vocal tract can be borrowed as a body.
+
+**A household of voices** (`READER=house` in `experiments/live_childhood.py`). The same childhood, but among
+thirty readers (those ranked 4th to 33rd by how much they read), 300 captions of each, in turns of twenty: 9,000
+captions, no photograph twice. Read at the end on photographs never seen: 1,000 captions in the household's
+voices, and 1,000 in thirty voices never heard. Thirty and three hundred are mine (a household is a handful
+of voices, a corpus is thousands; thirty is what gives each voice 300 captions in a childhood of this length).
+**What I say:** from the sound, the household's voices at **0.02–0.05** in the first ten of 1,000 (the one
+reader's brain: 0.076 on its reader), and voices never heard **within 0.01 of that** (0.015–0.045): the gap
+between heard and unheard voices, which was the whole of the score for a one-voice brain, mostly closes, at a
+lower level. Typed letters about as before (0.08–0.10). The earlier many-voice ear (11-27, fitted pieces) was
+at chance; if this one is too, then following the voice (the circuits) is not enough and the one-stretch
+units and a voice's own space are the next things to look at.
