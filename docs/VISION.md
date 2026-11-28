@@ -6100,3 +6100,64 @@ can be tested today.
 (4,096 of each sort in place of 1,024; `K23=4096` in the one-pass probe), beside 0.086 / 0.091 / 0.077 on three
 seeds at 1,024. **What I say: no gain beyond the seeds' spread, 0.075–0.095**, because the eye's ceiling is
 where it already is; if it comes out over 0.10 I am wrong about the ceiling and the ear was short of units.
+
+### 2026-11-28 14:18 — From babble to words: the third survey, the organic check, and the path
+
+Kris (13:44): the mouth is "still just babbles", "i dont even understand vocals", "can you say horse, can you
+say mom it doesnt do it ... we need to keep improving it". The survey is `docs/RESEARCH_SPEAKING.md` (an
+agent's; references marked by how far each was read; its unverified items are listed at its end and nothing
+of theirs goes into code unchecked). With `docs/RESEARCH_OWN_VOICE.md` it gives one picture.
+
+**What they say, together.**
+- **Infants do not get to words through vowels.** They get there through a rhythmic opening and closing of
+  the mouth on top of voicing: canonical babbling ("bababa"), from about 7 months, about three cycles a second.
+  Our mouth cannot close. That, before anything in the brain, is why it can only make vowels.
+- **That step needs hearing oneself.** Deaf infants reach canonical babbling late or not at all, and soon
+  after an implant is switched on. Our word-learning ear is kept from the mouth's sound by a flag. So the
+  flag is not only the wrong shortcut for telling voices apart; it removes the teacher.
+- **How a brain hears itself:** the motor act quiets hearing from before the sound and predicts what will be
+  heard; what does not match gets through more strongly and drives correction. The prediction is learned, by
+  an anti-Hebbian rule on copies of the motor command where the rule is known. Not deafness, not a label.
+- **Imitation at first is mostly the adult's.** The mother matches 41–57% of the infant's sounds; the infant's
+  own imitation of vowels at 3–5 months is a shift in what it produces, not a copy on demand. A prompt reply
+  makes babble more syllabic within ten minutes; the same replies at unrelated times do not.
+- **First words are made of syllables the child already babbles.** So "mama" is a fair first target and
+  "horse" is not (its hiss comes late in children too).
+- **Our vowels are hard to tell apart for known reasons:** each is one fixed pair of formants with no movement,
+  at a pitch so high that the formants are sampled sparsely; at an infant's pitch only /i a u/ are safe.
+- **No published model reaches understandable words by local rules alone.** Hebbian models stop at vowels;
+  the ones that reach words use a designed reward and a teaching caregiver, or a trained recogniser. So this
+  is the frontier, and I should not promise Kris words soon.
+
+**The organic check, and the order** (the survey's eight steps, as I take them; body may be borrowed, brain
+learns by local rules, each step measured by the observation used on infants, never tuned to it):
+0. **A voice whose vowels can be heard** (body; a repair): formants that move into and out of a vowel, a
+   breathy source with drifting pitch, one consistent tract length. Not to be done by lowering the pitch to an
+   adult's.
+1. **A tract that can close, and a jaw** (body): a tube model at an infant's 7–8 cm with a jaw or lip opening
+   that reaches zero, a tongue, a velum. Designs to borrow: the Pink Trombone tract (MIT licence) or gnuspeech's
+   tube model (GPL-3, with a 7.5 cm voice). One more thing for the mouth to babble with, treated like the rest.
+   Not a list of syllables, not a "ba" gesture, not a table from phoneme to formant.
+2. **Hearing itself makes babble syllabic** (brain): the ear hears the mouth (the flag goes; the gate and the
+   learned prediction from the own-voice survey take its place), and a gesture followed by strong activity in
+   its own ear is strengthened. Should emerge: "bababa"; and with the ear cut off, it must *not*.
+3. **A map from sound back to gesture**, for syllables: the map babbling already learns, extended from a point
+   to a short path and learned backwards too (Hebbian, one loop delay apart).
+4. **Crossing from a person's voice to its own:** when a person answers its sound with theirs, the two are
+   active together and ordinary association ties them. Needs a person who answers.
+5. **The reply shapes the form** (the turn-taking mechanism's reward applied to the gesture before the reply).
+6. **Drift** toward the speech it hears: nothing new, should fall out of 4.
+7. **A heard word evokes a rough sequence:** gestures made in a row become linked in order; the ear's trace
+   holds a word's syllables together for a moment and each evokes its gesture. "Say mama" answered by two
+   closed-then-open syllables would be success here; "horse" answered by a vowel is the correct result.
+And beside 7, the piece I had sketched for typed words: letters and sound units are heard together in a
+childhood with subtitles, so a Hebbian link between them would let a typed word sound inside and reach the
+mouth by the same road. To be checked against reading research before it is built.
+
+**What I will not do:** a speech model; a designer's table from word to gestures; a reward for matching a
+word; adult recordings replayed.
+
+**What comes first:** steps 0 and 1 are body and can start now (`organic/vocal.py` is 43 lines of formant
+filters; a tube tract is a few hundred). Step 2 is the first that touches the brain and waits for both the
+tube and the own-voice gate. I will build the tube as a probe, check its vowels and closures by their spectra
+(I cannot hear it; Kris can), and say what I expect before the brain is given it.

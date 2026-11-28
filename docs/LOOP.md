@@ -73,8 +73,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   Said before: VISION.md 13:50 (household 0.02–0.05, voices never heard within 0.01 of it). **Not to be hosted
   unless it hears better than the one-reader brain on voices never heard**; the hosted brain stays
   out/live_raised/brain_s0_level8927.pkl until then.
-- **A third research agent** (started 13:45): from babble to words, and a vocal tract to borrow →
-  docs/RESEARCH_SPEAKING.md.
+- (IN 14:17: docs/RESEARCH_SPEAKING.md; the organic check and the path are VISION.md 14:18.) A third research agent (started 13:45).
 - (IN 13:24: docs/RESEARCH_OWN_VOICE.md; a first reading in VISION.md 13:26; the organic check is owed.) **A second research agent** (started 12:50): how a brain tells and learns its own voice (Kris, 12:46) →
   docs/RESEARCH_OWN_VOICE.md. Then the organic check; the mouth's own sound is at present kept out of the
   word-learning ear by a flag, and the loudspeaker's echo not at all.
@@ -2193,4 +2192,13 @@ Still Kris's own:
   can be today (four times the sound units, said before: no gain expected, the eye's code is the ceiling); the
   eye itself (rule, pixels, filters) is the place a bigger or better structure should pay, to be probed next.
   YouTube: my answer and the alternatives are under "Decisions waiting for Kris".
+- 2026-11-28 14:19 **The speaking survey is in; the organic check and an eight-step path are written** (VISION.md
+  14:18): a voice whose vowels can be heard; a tube tract with a jaw that closes (body, borrowed design); the
+  ear hearing the mouth, by a gate and a learned prediction in place of the flag, so that babble can become
+  syllabic; a map from sound back to gesture; crossing from a person's voice; the reply shaping the form;
+  drift; a heard word evoking a rough sequence. No published model reaches words by local rules alone. The
+  household childhood is at 1,000 captions (household 0.053 and voices never heard 0.053 in the first ten of
+  300: level with each other, as hoped, early); the test of four times the sound units is at 1,000 captions
+  (0.023). **Next:** the tube tract as a probe (steps 0 and 1), checked by spectra; read the household and the
+  size test as they end; the own-voice gate's design.
 
