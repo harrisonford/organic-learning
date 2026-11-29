@@ -46,6 +46,35 @@ state = (ear.mu.copy(), ear.var.copy(), ear.top)
 pick = np.random.default_rng(SEED)
 
 
+class Seen:
+    """(2026-11-28 22:54) What the sound units are given is kept, so that the same prototypes can be read in other
+    ways than "the one that wins": the SETS most like a stretch, each to its degree."""
+
+    def __init__(self, inner):
+        self.inner, self.seen = inner, []
+
+    def __call__(self, x, learning):
+        self.seen.append(np.asarray(x, np.float32))
+        return self.inner(x, learning)
+
+    def __getattr__(self, k):
+        return getattr(self.inner, k)
+
+
+ear.pairs, ear.triples = Seen(ear.pairs), Seen(ear.triples)
+
+
+def sets(units, S, k):
+    """The k prototypes most like each stretch, each by how far it stands above the next one down; summed."""
+    out = np.zeros(len(units.U), np.float32)
+    for x in S:
+        a = units.U[: units.founded] @ x
+        cut = np.sort(a)[-(k + 1)]
+        act = np.maximum(a - cut, 0)
+        out[: units.founded] += act / (np.linalg.norm(act) + 1e-8)
+    return out
+
+
 def spans(X, k):
     """A clip's frames cut into k equal spans, the mean of each, end to end."""
     edges = np.linspace(0, len(X), k + 1).astype(int)
@@ -61,7 +90,7 @@ def describe(path):
     if len(on) < 8:
         return None
     ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
-    events = []
+    events, ear.pairs.seen, ear.triples.seen = [], [], []
     for row in rows:
         events += ear.step(row, quiet=False)
     C = np.asarray(ear.C) if len(ear.C) else np.zeros((1, 1024), np.float32)
@@ -70,7 +99,11 @@ def describe(path):
     for what, k, *w in events:
         bag[k + (ear.k23 if what == "triple" else 0)] += w[0] if w else 1.0
     T = spans(on, 8).reshape(8, 64)
-    return {"the cochlea, averaged": on.mean(0), "the cochlea, in time": T.ravel(), "  each band's own mean taken off": (T - T.mean(0)).ravel(),
+    P, T3 = ear.pairs.seen, ear.triples.seen
+    more = {"what the sound units are given, averaged": np.concatenate([np.mean(P, axis=0) if P else np.zeros(ear.pairs.U.shape[1], np.float32), np.mean(T3, axis=0) if T3 else np.zeros(ear.triples.U.shape[1], np.float32)])}
+    for k in (1, 3, 10, 30, 100):
+        more[f"the sound units, the {k} most like a stretch"] = np.concatenate([sets(ear.pairs, P, k), sets(ear.triples, T3, k)])
+    return more | {"the cochlea, averaged": on.mean(0), "the cochlea, in time": T.ravel(), "  each band's own mean taken off": (T - T.mean(0)).ravel(),
             "  differences between neighbouring bands": np.diff(T, axis=1).ravel(), "  both": np.diff(T - T.mean(0), axis=1).ravel(),
             "the ear's code, averaged": C.mean(0), "the ear's code, in time": spans(C, 4), "the sound units": bag}
 

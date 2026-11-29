@@ -7328,3 +7328,39 @@ units: 0.12–0.20, near chance.** That is: the word is there across strangers i
 it is lost in what this brain learned from one voice, most of all in the sound units. If instead the
 cochlea's pattern in time is under 0.30, the loss is before anything we learned and the ear's front end is
 the place to work.
+
+### 2026-11-28 22:54 — Where another voice is lost: at the sound units. And a single word gives them three stretches
+
+600 single words, ten words by sixty strangers each, through the raised brain's ear; is the clip most like a
+clip (among all other speakers') the same word? Chance 0.10.
+
+| stage | same word | I said |
+|---|---|---|
+| the cochlea's bands, averaged over the clip | 0.32 | about 0.20 |
+| the cochlea's pattern in time (eight spans) | 0.54 | 0.40–0.55 |
+| ... each band's own mean taken off | **0.59** | a little more |
+| ... differences between neighbouring bands | 0.36 | |
+| the ear's learned code, averaged | 0.42 | 0.20–0.30 |
+| the ear's learned code, in time (four spans) | 0.47 | 0.30–0.45 |
+| **the sound units (what the link to sight reads)** | **0.19** | 0.12–0.20 |
+
+- **As said in the main: the word is there across strangers in what the cochlea gives (0.54–0.59), mostly
+  still there in the code this ear learned from one voice (0.47; better than I said), and lost at the sound
+  units (0.19).** The front end is not the first thing to mend. (A crude nearest-neighbour reading of eight
+  spans is a floor for what the cochlea holds, not a ceiling.)
+- **A single word gives the sound units about three events**, and for 7% of the clips none. The units read runs
+  of two and of three stretches; a one-syllable word is one or two stretches. So a word said alone hardly
+  reaches the layer that carries meaning, whoever says it: **the ear was built, by me, for running speech.**
+  That is the second step of Kris's test (one word) breaking separately from the first (his voice).
+- Two things in what we built tonight bear on this: the layer for *single* stretches with ordered links
+  (22:30) is the structure a single word needs; and prototypes fitted to one voice with one winner cut another
+  voice's sounds into cells at chance.
+
+**Next on this lab, said before:** the same prototypes read not by their one winner but by the set most like
+each stretch, each unit to its degree (the 3, 10, 30, 100 most like), and what the units are given, averaged.
+**What I say:** what the units are given holds the word about as the ear's code does, 0.35–0.45; the one
+winner 0.19 (seen); **wider sets recover much of it: 0.22–0.28 at 3, 0.28–0.36 at 10, 0.30–0.40 at 30 and at
+100.** If so there is a tension to report and not to hide: tonight's bench found that for the raising voice a
+few units answering is best and larger sets blur; for a stranger's voice the opposite may hold. Biology's
+answer to that tension is the thing to find (the survey running on talker normalisation), not a set size
+picked by either score.
