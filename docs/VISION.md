@@ -8007,3 +8007,17 @@ time; first five raising photographs hold the thing (chance 0.17).
 Over what I said throughout, and wrong about strangers: a single person's few namings already carry some way
 to other voices. **A thing named once is found again two times in three; named three times, nine in ten.**
 That is the learning rate a person at the page would feel.
+
+### 2026-11-29 03:13 — The changed brain passes the page exam and is on the page: a thing can be named to it
+
+**The page exam on the raised brain with both changes and no naming:** typed 0.90 (0.90), in a question 0.50
+(0.50), its own reader's captions **0.56** (0.52), other voices' captions 0.20 (0.21), strangers' single words
+0.18 (0.18). As said: what it could do it still can; its own reader a little better.
+**On the page since 03:12** (LIVE.md decision 33; the page test passes: a sound calls up a view, 6 ms a step,
+no errors): the living hosted brain's ear was given the layer for single stretches, and recall reads each
+unit's own link. The brain as it was is kept beside it until Kris has tried.
+**What is claimed and what is not.** Claimed, from the exams: through this brain's own link, one person naming
+a thing three times with the thing in view is found again in that person's voice. Not claimed: that it will
+work for Kris. His microphone, his room, his voice at the page's sound level, a thing held to a camera where
+the exam filled the eye with a photograph: none of that has been examined, and it cannot be without him. If
+it fails for him, that failure is the next exam's specification.

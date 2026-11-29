@@ -81,6 +81,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **On the page since 2026-11-29 03:12:** the hold (decision 32) and naming (decision 33: a layer for single stretches
+  grafted onto the living brain's ear, recall by each unit's own link). The brain as it was:
+  out/live/brain_s0.before-singles.pkl (to delete once Kris has tried the new one and keeps it). `HOLD=0`,
+  `SINGLES=0`, `EACH=0` in the service's environment put each back.
 - **`organic-teach-exam`** (2026-11-29 02:31; about 35 minutes): one person names six things three times, through the
   stream brain's own code, four settings (a layer for single stretches grafted or not; recall by each unit's own link
   or not) → out/bench/teach_exam_graft{0,1}_each{0,1}.log. Said before: VISION.md 02:31.
@@ -2586,4 +2590,8 @@ Still Kris's own:
 - 2026-11-29 02:36 **The hold is on the page** (LIVE.md decision 32; kid-a commit local): at the page's rate 0.84
   jumps a second from 1.74, the typical clip 0.92 from 0.84, two clips of thirty held elsewhere (one before). The
   page test passes. For Kris to judge; `HOLD=0` puts it back.
+- 2026-11-29 03:13 **One person naming a thing three times is found again in their own voice: 0.90 on the bench
+  (five teachers), 64 of 64 through the page's own brain code with a layer for single stretches and a per-unit
+  recall; as hosted before: 0.15.** The changed brain passes the page exam (nothing lost) and **is on the page
+  since 03:12** (LIVE.md decision 33). Night report 2 to Kris's email.
 

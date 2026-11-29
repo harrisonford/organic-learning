@@ -302,4 +302,17 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     the typical clip from 0.84; a stay with the face 0.96 s from 0.71. **Mixed, and said so:** in two clips of
     thirty (one before) the eye is held by something that is not the face. The exam is filmed speakers, not Kris's
     camera; `HOLD=0` puts it back. Two earlier forms failed on the exam and were taken out.
+33. **A thing can be named to it** (2026-11-29 03:12; `SINGLES=1`, `EACH=1`, the defaults in `brain_service.py`;
+    organic/hear_stream.py `add_singles`, organic/stream.py `grow_kinds` and `recall_each`; VISION.md 2026-11-29
+    00:38 to 03:13). Kris, 22:40: his spoken word is not recognised; "how can we make it so training and then
+    experience on kid a app is more aligned". The living hosted brain's ear was given, once, a layer for single
+    stretches of sound (shaped by 1,500 of its childhood's captions heard again; its links to sight begin empty and
+    are made on the page), and its recall now reads each sounding unit's own link over its own time. Examined first:
+    through the brain's own code one person naming a thing three times is found again in their own voice 64 times
+    of 64 (as hosted before: 0.15, chance 0.17), and the page exam without any naming reads as before (typed 0.90,
+    its own reader's captions 0.56 from 0.52, strangers still at chance). The brain as it was is kept beside it
+    (out/live/brain_s0.before-singles.pkl) until Kris has tried it. **To try:** hold a thing to the camera, say its
+    name alone, three times a second or two apart; later say the name again with the thing out of view and watch
+    what the sound brings up. **Not known:** whether his microphone, room and voice behave as the filmed and
+    recorded ones did; that is the test.
 
