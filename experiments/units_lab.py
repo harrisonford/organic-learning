@@ -38,6 +38,11 @@ HOMEO, EXCUP = float(os.environ.get("HOMEO", 0)), float(os.environ.get("EXCUP", 
 # the unit's own rate, so a young unit's new links can displace old ones and a mature unit's cannot: the turnover
 # closes by itself as the unit settles. What goes is always the unit's weakest links: pruning by relative use.
 BORN, TURN = float(os.environ.get("BORN", 0)), float(os.environ.get("TURN", 0))
+# (2026-11-28 21:36) OWN=<step>: the homeostasis is each cell's own (docs/RESEARCH_BIO_AI.md 3(c); the rule of Lazar,
+# Pipa & Triesch 2009): a threshold that rises by OWN times (the cell's activity less its target rate TARGET) at every
+# stretch, in place of the count against the layer's average (HOMEO). A cell that has been active more than its
+# target becomes harder to drive, one that has been idle easier, each by its own history alone.
+OWN, TARGET = float(os.environ.get("OWN", 0)), float(os.environ.get("TARGET", 0.003))
 unit = lambda X: X / (np.linalg.norm(X, axis=-1, keepdims=True) + 1e-8)  # noqa: E731
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -93,6 +98,7 @@ class Fly:
         self.W = (self.mask * self.r.random(self.mask.shape)).astype(np.float32)
         self.W /= np.linalg.norm(self.W, axis=1, keepdims=True)
         self.shaped, self.use, self.share = shaped, np.zeros(k), []
+        self.T = np.zeros(k, np.float32)  # each unit's own threshold (OWN)
         self.exc = np.zeros(k, np.float32)  # each unit's own excitability: wanders slowly, a little up when it has taken part
 
     def settle(self, Dr):
@@ -119,13 +125,15 @@ class Fly:
         if not len(S):
             return out
         if not (self.shaped and learning):
-            A = self.settle(S @ self.W.T)
+            A = self.settle(S @ self.W.T - self.T)
             self.share.append(float((A > 0).mean()))
             return unit(A).sum(0)
         for s in S:  # one stretch at a time: what a stretch teaches is there for the next
             d = self.W @ s
             sd = float(d.std()) + 1e-8
-            a = self.settle((d + EXC * sd * self.exc - HOMEO * (self.use / (self.use.mean() + 1e-8) - 1))[None])[0]
+            a = self.settle((d + EXC * sd * self.exc - self.T - HOMEO * (self.use / (self.use.mean() + 1e-8) - 1))[None])[0]
+            if OWN:
+                self.T += OWN * (a / (a.max() + 1e-8) - TARGET)
             self.share.append(float((a > 0).mean()))
             act = np.nonzero(a > 0)[0]
             if len(act):
@@ -202,6 +210,9 @@ for c in range(last):
             if u.sum() > 0:
                 msg += f"; units carrying half of all activity: {int(np.searchsorted(np.cumsum(u) / u.sum(), 0.5)) + 1} of {len(u)}; never active: {int((u == 0).sum())}"
             say(msg)
+            if OWN:
+                T = np.concatenate([pairs.T, triples.T])
+                say(f"   the cells' own thresholds: from {T.min():.3f} to {T.max():.3f}, quartiles {np.percentile(T, 25):.3f} / {np.median(T):.3f} / {np.percentile(T, 75):.3f}")
             if TURN or BORN:
                 L = np.concatenate([pairs.mask.sum(1), triples.mask.sum(1)])
                 f, k = pairs.formed + triples.formed, getattr(pairs, "kept", 0) + getattr(triples, "kept", 0)

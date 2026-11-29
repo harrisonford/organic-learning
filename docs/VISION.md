@@ -7087,3 +7087,30 @@ how it sits with allotment by excitability); (2) recycling with a protected yout
 units, to be read on the two-voice life now running; (3) motion-defined proto-objects as the teacher of gaze
 → the eye's next probe; (4) song-style reinforcement for babbling with the brain's own ear as critic → step 3
 of the speaking path; (5) rewiring by use → done tonight on the bench.
+
+### 2026-11-28 21:36 — Three seeds of the layer; each cell's own threshold, said before it runs
+
+**Three seeds of the layer's birth, whole lives on the bench** (the prototypes 0.089, rank 214; in the probe on
+three seeds of the ear 0.086 / 0.091 / 0.077):
+
+| the wiring | seed 0 | seed 10 | seed 20 | mean |
+|---|---|---|---|---|
+| a unit reads all of the code | 0.085 (226) | 0.069 (217) | 0.082 (228) | 0.079 |
+| born reading all, pruned by use to a quarter, with turnover | 0.072 (240) | 0.077 (256) | 0.082 (243) | 0.077 |
+
+Said: full 0.075–0.095 (one of two under), quarter 0.06–0.08 (one of two just over). **The layer whose wiring
+comes about by use reads as well as the one that keeps every link, on three seeds, and both stand a little
+under the prototypes** (about a point of score, twenty to thirty places of rank).
+
+**Each cell's own threshold** (the survey's second regulator; the rule of the self-organising recurrent network:
+the threshold rises by a step times the cell's activity less its target rate, at every input). It replaces
+the count against the layer's average: a cell knows only its own history. Two numbers: the step, and the
+target rate, which I set to what the inhibition already gives (three units in a thousand) so that the two do
+not pull against each other; if they disagree the thresholds drift together until the layer's rate is the
+target, so the target is in the end the layer's sparseness, a number biology can be asked for.
+**What I say** (shaped quarter, 2,500 captions; the count gave rank 338–364 on three seeds): with a step of
+0.03 **the same within the noise, rank 330–380**, and the same evenness (half of all activity on more than 800
+of 2,048 units, none idle). A step of 0.01 holds a busy unit back too slowly at the start, when one learning
+step makes a unit match its sound far better than its unlearned neighbours: **rank 360–410**. A step of 0.1:
+as 0.03 or slightly worse. If none comes near the count, the count's strong early round-robin (every unit used
+once before any is used twice) was doing work a threshold cannot, and that is worth knowing.
