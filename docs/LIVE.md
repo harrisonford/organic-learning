@@ -302,6 +302,10 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     the typical clip from 0.84; a stay with the face 0.96 s from 0.71. **Mixed, and said so:** in two clips of
     thirty (one before) the eye is held by something that is not the face. The exam is filmed speakers, not Kris's
     camera; `HOLD=0` puts it back. Two earlier forms failed on the exam and were taken out.
+    **Corrected 2026-11-29 08:20:** those numbers were read on a loaded machine that dropped some clips; on the same
+    thirty clips, idle: the face in the window 0.89 from 0.86, 0.80 jumps a second from 1.78, a stay 1.24 s from
+    0.85 s, and no clip lost to something else (30 of 30 above chance both ways). The hold is a plain gain on this
+    exam, not a mixed one. (Habituation to what does not change was tried on top, 08:03 to 08:20: nothing; off.)
 33. **A thing can be named to it** (2026-11-29 03:12; `SINGLES=1`, `EACH=1`, the defaults in `brain_service.py`;
     organic/hear_stream.py `add_singles`, organic/stream.py `grow_kinds` and `recall_each`; VISION.md 2026-11-29
     00:38 to 03:13). Kris, 22:40: his spoken word is not recognised; "how can we make it so training and then

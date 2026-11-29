@@ -30,9 +30,9 @@ videos = [v for v in map(json.loads, open(os.path.join(D, "videos.jsonl"))) if p
           and v["duration"] > SKIP + SECONDS and os.path.exists(os.path.join(D, "raw", v.get("raw", "")))]
 rng = np.random.default_rng(SEED)
 videos = [videos[i] for i in rng.permutation(len(videos))]
-# (2026-11-29 08:21) the clips an exam is run on are written down the first time and used ever after: on a busy machine
+# (2026-11-29 08:20) the clips an exam is run on are written down the first time and used ever after: on a busy machine
 # some clips were dropped when their decoding ran out of time and others took their place, so two runs were not on
-# the same thirty and a difference between them was read as a result (docs/VISION.md 08:11, 08:21).
+# the same thirty and a difference between them was read as a result (docs/VISION.md 08:11, 08:20).
 CLIPS = f"out/bench/gaze_exam_clips_n{N}_s{SEED}.json"
 if os.path.exists(CLIPS):
     keep = json.load(open(CLIPS))
