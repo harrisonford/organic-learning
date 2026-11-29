@@ -8117,3 +8117,37 @@ fit the picture and are not words). A word typed in and typed back out of what i
 word for 3 to 5 of the ten. If the name comes out for more than a quarter of unseen photographs I have
 underrated what a letters-and-sight link holds; if a real word comes out less than half the time, order one
 to three keys back is not enough to hold a word together and the survey's chunks are needed first.
+
+### 2026-11-29 04:07 — A word out through the keys: it types real words, and mostly the word "a"
+
+The childhood read once (8,927 captions as typed letters, each with its photograph); 242 photographs never
+seen, each of one of ten things, put in mind one at a time; one word typed by the race.
+
+| | typed | I said |
+|---|---|---|
+| nothing in mind | "a" | a commonest word |
+| a photograph in mind: the thing's name | **0.04** | 0.05–0.15 |
+| ... a word of that photograph's captions (the commonest thirty aside) | 0.10 | 0.15–0.30 |
+| ... a real word | **0.84** | 0.60–0.80 |
+| sight alone, no order: the name / a real word | 0.06 / 0.24 | under 0.05 / 0.20–0.40 |
+| a word typed in and typed back out of what it brings to mind | 4 of 10 (dog, horse, bird, train) | 3 to 5 |
+
+What it types for pizzas never seen: "a" 9 times, **"pizza" 6**, "plate" 2, "on" 2, "vegetable" once. For
+giraffes: "a", "group", "zebra", "graffe". For dogs: "a" 13 times of 30.
+- **Order one to three keys back holds a word together** (0.84 real words; better than I said), and by itself
+  it holds the *commonest* word together best: every caption begins with "a", so "a" and then a space
+  outdraws everything, and what is in mind only sometimes wins the first key.
+- **Under what I said on naming** (0.04, and no better than sight alone). Where it does name (pizza, six times)
+  the picture is distinctive and the word's first runs are rare elsewhere.
+- **So the survey's order of steps is not to be skipped.** In its account what is in mind does not compete with
+  order key by key; it *chooses a chunk* (a word as one unit), and order then only plays that chunk out
+  (competitive queuing). A chain steered by sight at every key is the "embedding with extra steps" Kris
+  suspected such a thing would be, and the bench shows it failing in just that way: fluent, and saying "a".
+- For the typed-in word coming back out (4 of 10) the same reading holds: the word's own runs bring its
+  picture to mind, and the picture brings back those runs when they are rare enough.
+
+**Kept as an observation; nothing built on it.** What it changes in the proposal of 04:04: between piece 2
+(order) and piece 3 (sight) there has to be a piece that makes a word one thing that can be chosen: a unit for
+a run of keys between spaces, formed by use, which sight can excite as a whole and which then plays its keys
+out. In typed text the space is given; in sound it is not, and there the same piece is the segmentation
+question the ordered links of 22:30 were the first step towards. That is the next bench, on Kris's word.

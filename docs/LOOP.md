@@ -2618,4 +2618,8 @@ Still Kris's own:
   hosted brain's), and not hosted tonight** so that Kris's try at naming changes one thing. `organic-photo` stopped
   (it failed every batch and spent its share on that; the cause is not a withdrawn model). Still running: the
   childhood with the normalising front end (at 5,000 captions: sound 0.123 of 300; the prototypes read 0.100 there).
+- 2026-11-29 04:07 **A word out, examined on a bench** (`experiments/keys_lab.py`; VISION.md 04:04, 04:06, 04:07): order
+  links among keys steered by sight type real words 0.84 of the time and the thing's name 0.04 (mostly "a"; "pizza"
+  for 6 pizzas of 26). The survey's chunks cannot be skipped: what is in mind must choose a word as one unit.
+  Proposal and bench are for Kris to read; nothing of it is in the brain.
 
