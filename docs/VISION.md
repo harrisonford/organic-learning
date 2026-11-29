@@ -7780,3 +7780,8 @@ would give. With tonight's later findings this reads differently than it would h
 second voice is not a matter of this layer's plasticity at all (22:53, 00:11); it is what the link is given to
 hold constant (00:38). The reserve of young units and novelty as a gate stay on the list as biology's
 mechanisms, but they are not what the page is waiting for.
+
+**Added 00:49, the diet with no exam speaker on it (seed 0):** the word alone by strangers **0.70** (dog 0.88, cat
+0.60, bird 0.80, bed 0.68, tree 0.78, house 0.50; chance 0.17), strangers' captions 0.36, the raising voice's 0.44.
+Keeping the diet's speakers and the exam's strictly apart takes nothing away. (Seeds 1 and 2 failed at once on a
+slip of mine, the bench's seed used as the raised brain's file name; mended, they run now.)

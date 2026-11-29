@@ -133,10 +133,10 @@ codes_path = os.path.join(CACHE, f"sight_{hashlib.md5(','.join(str(u['image']) f
 if missing or not os.path.exists(codes_path):
     tmp = f"out/tmp/wordlab_{os.getpid()}"
     os.makedirs(tmp)
-    for f in (f"brain_s{SEED}.pkl", "childhood.npz", f"hearing_s{SEED}.pkl"):
+    for f in ("brain_s0.pkl", "childhood.npz", "hearing_s0.pkl"):
         shutil.copy(os.path.join(HOME, f), tmp)
     try:
-        live = LiveBrain(seed=SEED, home=tmp, emit=lambda e: None)
+        live = LiveBrain(seed=0, home=tmp, emit=lambda e: None)  # the raised brain is the one there is; SEED is the bench's (which captions, the layer's birth)
     finally:
         shutil.rmtree(tmp)
     live.sight.stop = True
