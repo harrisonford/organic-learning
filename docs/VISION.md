@@ -8990,3 +8990,17 @@ the eye wander (jumps up by more than half). On the one-face exam `SYNC=1` chang
   on a scale where motion and contrast each reach 1. Tripling it changed nothing, so it is not the weight. Next,
   where the eye's time goes (the column of each face, or straddling both), with no synchrony and with a draw ten
   times as strong, as a diagnosis only.
+
+**Added 14:55, where the synchrony goes.** On the thirty pairs with a draw ten times as strong (a diagnosis):
+saccades land on the speaking face's column 0.41, the middle 0.27, the silent face's 0.33 (the draw's gap inside
+the eye 0.074, the bare rule's: the draw is computed right; checked on one pair, 0.221 in both); **but the eye's
+time is 0.34 / 0.36 / 0.30**: after landing, pursuit carries it into the middle, straddling both faces. Pursuit
+goes to the centre of all the motion in the window *and a quarter of its side around it*, and the margin holds the
+other face's motion. So the eye chooses the speaker and then slides off it; a tracker without a target (the survey's
+second: pursuit must follow the target, not any motion).
+**Mend, behind a switch** (`pursuit_fovea`): pursuit driven by the motion near the middle of the gaze, weighed by a
+Gaussian about the window's middle (σ a quarter of the side), as pursuit in the animal follows the slip on and near
+the fovea and the selected one of two moving things (Lisberger and Westbrook 1985; Recanzone and Wurtz 1999). σ mine.
+**What I say:** on two faces with `SYNC=1`, straddling 0.36 → 0.20–0.28, the speaking face's column 0.38–0.45
+against the silent's 0.30–0.35, the middle on the speaking face 0.05–0.10 above the silent one; without synchrony
+the two faces still about equal. On one face, the middle on the face 0.68 → 0.68–0.75.

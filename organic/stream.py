@@ -442,6 +442,17 @@ class StreamBrain:
         if field.sum() <= 1e-6:
             return None
         rr, cc = np.mgrid[r0:r1, c0:c1]
+        if getattr(self, "pursuit_fovea", False):
+            # (2026-11-29 14:55) `pursuit_fovea`: pursuit is driven by the motion near the middle of the gaze, weighed
+            # by a Gaussian about the window's middle (sigma a quarter of its side), not by all motion in the window and
+            # a margin (docs/VISION.md 14:55: on two faces the margin's motion of the other face dragged the eye into
+            # the middle, straddling both). In the animal pursuit follows the target's slip on and near the fovea and
+            # the selected one of two moving things, little the periphery's (Lisberger and Westbrook 1985; Recanzone
+            # and Wurtz 1999).
+            mr, mc = float(self.pos[0]) + side / 2, float(self.pos[1]) + side / 2
+            field = field * np.exp(-((rr - mr) ** 2 + (cc - mc) ** 2) / (2 * (side / 4) ** 2))
+            if field.sum() <= 1e-6:
+                return None
         centre = np.array([(rr * field).sum(), (cc * field).sum()], np.float32) / field.sum()
         return np.clip(centre - side / 2, 0, H - side).astype(np.float32)
 

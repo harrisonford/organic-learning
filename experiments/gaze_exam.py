@@ -83,6 +83,7 @@ b.template_draw_only = os.environ.get("TEMPLATE", "0") == "draw"
 b.hold_where_is = os.environ.get("HOLD_HERE", "0") != "0"
 b.sync_drive = float(os.environ.get("SYNC", 0))  # (2026-11-29 14:19) what changes in step with the sound draws the eye (organic/stream.py _sync_update)
 b.sync_tau = float(os.environ.get("SYNC_TAU", 1.0))
+b.pursuit_fovea = os.environ.get("FOVEA", "0") != "0"  # (2026-11-29 14:55) pursuit by the motion near the middle of the gaze
 TWO = os.environ.get("TWO", "0") != "0"  # (2026-11-29 14:19) two faces side by side, the sound of one (docs/VISION.md 14:19)
 
 
@@ -117,7 +118,7 @@ say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pur
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
 still_in, still_on = [], []
-on_silent, half_talk, columns = [], [], np.zeros(3)
+on_silent, half_talk, columns, landed, sync_gap = [], [], np.zeros(3), np.zeros(3), []
 for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
     used += 1
     used_pages.append(page)
@@ -126,7 +127,16 @@ for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
     mid_in, mid_on = [], []  # (2026-11-29 12:50) a still eye on the middle window, as a baseline (docs/RESEARCH_TRACKING.md)
     for step in range(min(len(rows), 5 * len(frames))):
         frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
-        jumps += sum(1 for e in b.step(frame, rows[step] if SOUND else QUIET) if e[0] == "saccade")
+        evs = b.step(frame, rows[step] if SOUND else QUIET)
+        jumps += sum(1 for e in evs if e[0] == "saccade")
+        if silent is not None:
+            for e in evs:
+                if e[0] == "saccade":  # where saccades land: the speaking face's column, the middle, the silent face's
+                    col = int(e[1]) % 3
+                    landed[(col if boxes[0][0] < 0.5 else 2 - col)] += 1
+            if frame is not None and getattr(b, "sync_places", None) is not None:
+                sp = b.sync_places
+                sync_gap.append(float(sp[[0, 3, 6]].mean() - sp[[2, 5, 8]].mean()) * (1 if boxes[0][0] < 0.5 else -1))
         steps += 1
         if b.frame is None or not len(b.places):
             continue
@@ -167,6 +177,7 @@ say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" i
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
 if TWO:
     say(f"the eye's time by column: the speaking face's {columns[0] / columns.sum():.2f}, straddling both {columns[1] / columns.sum():.2f}, the silent face's {columns[2] / columns.sum():.2f}")
+    say(f"saccades land: on the speaking face's column {landed[0] / max(landed.sum(), 1):.2f}, the middle {landed[1] / max(landed.sum(), 1):.2f}, the silent face's {landed[2] / max(landed.sum(), 1):.2f}; the synchrony draw's gap (speaking column less silent) {np.mean(sync_gap) if sync_gap else float('nan'):.3f} over {len(sync_gap)} frames")
     say(f"TWO FACES, THE SOUND OF ONE: the window's middle on the speaking face {on_face.mean():.2f}, on the silent face {np.mean(on_silent):.2f}; in the speaking face's half {np.mean(half_talk):.2f} (above half in {np.mean(np.asarray(half_talk) > 0.5):.2f} of the clips)")
 say(f"A STILL EYE ON THE MIDDLE WINDOW: the face's centre inside it {np.mean(still_in):.2f}; its middle on the face {np.mean(still_on):.2f}")
 say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
