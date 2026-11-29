@@ -8039,7 +8039,7 @@ cup in a hand is smaller and duller, and a person's own room is not a filmed spe
 go wrong for Kris; it does not replace his try.
 
 **Added 03:44, the page-like naming, five teachers:** the eye's window was mostly on the held-up picture
-$(grep -o "held up for [0-9.]*" out/bench/teach_exam_scene_graft1_each1.log | cut -d' ' -f4) of the time; **the teacher's own unheard word finds its thing 0.83 of the time (55 of 66; before any
+0.85 of the time; **the teacher's own unheard word finds its thing 0.83 of the time (55 of 66; before any
 naming 0.16; chance 0.17)**; strangers saying the words 0.44. Said 0.80–0.95: held, at the low end. Against the
 photograph filling the eye (1.00): a held-up picture in a busy view, with the brain's own eye free, costs about
 a naming in six. The page's brain, as it now is, learns a name from three namings in a scene like the page's.
