@@ -97,7 +97,7 @@ class LaterSight:
 
 
 class LiveBrain:
-    def __init__(self, seed=0, home="out/live", emit=None, view=64, cortex_path=None, keep_every=300.0, settings=None, sleep_after=3.0, ear_units=""):
+    def __init__(self, seed=0, home="out/live", emit=None, view=64, cortex_path=None, keep_every=300.0, settings=None, sleep_after=3.0, ear_units="", ear_front=""):
         os.makedirs(home, exist_ok=True)
         self.home, self.seed, self.emit, self.keep_every = home, seed, emit or (lambda e: None), keep_every
         self.cortex = pickle.load(open(cortex_path or f"out/bench/cortex_ph_d_s{seed}.pkl", "rb"))
@@ -127,7 +127,7 @@ class LiveBrain:
             from .hear_stream import HearingLayer
             # (2026-11-28 22:03) ear_units="grown": a newborn's sound units are the layer whose wiring comes about by
             # use (organic/grown.py); a brain that is loaded keeps the ear it has
-            ear = StreamEar(HearingLayer(seed=seed), RelayCircuit(1024, rate=1e-4, block=50, seed=seed), tau=0.5, units=ear_units, seed=seed)
+            ear = StreamEar(HearingLayer(seed=seed), RelayCircuit(1024, rate=1e-4, block=50, seed=seed), tau=0.5, units=ear_units, seed=seed, front=ear_front)  # ear_front="level": hear_stream.py
             ear.relay_learns, ear.relay_later, ear.relay_block, ear.layer_learns = "sound", True, 330, "sound"
             self.brain.give_ear(ear, kind_tau=1.0)
         if getattr(self.brain, "letters", None) is None:

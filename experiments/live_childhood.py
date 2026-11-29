@@ -99,7 +99,7 @@ os.makedirs(HOME, exist_ok=True)
 for f in (f"brain_s{SEED}.pkl",):  # a childhood starts from birth
     if os.path.exists(os.path.join(HOME, f)):
         os.remove(os.path.join(HOME, f))
-live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ.get("UNITS", ""))  # UNITS=grown: organic/grown.py
+live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ.get("UNITS", ""), ear_front=os.environ.get("FRONT", ""))  # UNITS=grown: organic/grown.py
 live.sight.stop = True
 b, held = live.brain, Held()
 b.sight_later = held

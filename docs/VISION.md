@@ -7525,3 +7525,57 @@ inferences marked). Against what the exam and the lab found:
 3. The infant's diet: one main voice, a few others, a tenth single words with the thing in view: on the bench
    after the six designs running now.
 4. Sound and sight in synchrony as the eye's teacher: the eye's next probe, on the video with sound we hold.
+
+### 2026-11-28 23:22 — A front-end lab on strangers' words, said before
+
+`experiments/front_end_lab.py`: the 600 strangers' single words through the cochlea alone; nothing learns. On top
+of the pattern in time (0.54; 0.59 with each band's mean over the clip off): the bands smoothed over 3, 5, 9
+neighbours (the envelope and not the voice's harmonics); two clips compared at the best shift of up to 5 bands
+(vocal-tract length); each span over its own level; each band over its own spread; the change between spans.
+**What I say:** smoothing over 5 bands helps a little, **0.60–0.66**; over 9 it starts to lose the word (back
+under 0.60). Comparing at the best shift of 2–3 bands helps more, **+0.04–0.08**, and together with smoothing
+reaches **0.66–0.74**. Level and contrast: within 0.03 of the mean-off pattern (it already removes most of
+it). Change between spans: worse than the pattern (0.40–0.50), since eight spans are already coarse. If the
+shift does nothing, the difference between strangers is not mainly the length of the tract at this
+resolution, and the survey's arithmetic does not carry to these clips.
+
+### 2026-11-28 23:25 — The front end: letting go of loudness and smoothing the bands takes strangers from 0.54 to 0.75
+
+600 strangers' single words through the cochlea alone; is the clip most like a clip the same word? (chance 0.10)
+
+| what is done to the cochlea's pattern in time | as it is | bands smoothed over 3 | over 5 | over 9 |
+|---|---|---|---|---|
+| nothing | 0.54 | 0.56 | 0.54 | 0.54 |
+| each band's mean over the clip off | 0.59 | 0.64 | 0.65 | 0.63 |
+| each moment's bands over that moment's level | 0.68 | 0.72 | 0.73 | 0.71 |
+| the same held by the usual level (what an ear on a clock can do) | 0.68 | 0.73 | **0.75** | 0.72 |
+| ... and then each band over its own spread | 0.64 | 0.67 | 0.68 | 0.68 |
+| each band less its mean over its spread | 0.62 | 0.63 | 0.65 | 0.63 |
+| the change between spans | 0.54 | 0.59 | 0.58 | 0.54 |
+
+Compared at the best shift along the frequency axis: 0.59 → 0.65 at one band, no more after; with the bands
+smoothed over five, nothing (0.65 → 0.66).
+- Said: smoothing over five 0.60–0.66: **held** (0.65); over nine losing the word: wrong, it holds. The shift
+  +0.04–0.08: half right (+0.06 at one band), and **it does not add to smoothing** as I said it would (0.66,
+  not 0.66–0.74 by that route): the two do the same thing, a tolerance of one or two bands.
+- Said: level within 0.03 of the mean-off pattern. **Wrong, and it is the main result: dividing each moment's
+  spectrum by its own level is the largest single gain (+0.09), and with five-band smoothing strangers' words
+  go from 0.54 to 0.75 with nothing learned.**
+- **And our ear does the one thing in the table that costs:** it divides each band by its own running spread.
+  Mean removal per band helps; a spread per band takes back about 0.07.
+
+**Built** (`StreamEar(front="level")`; `LiveBrain(ear_front=...)`; `FRONT=level` in the childhood): each
+moment's bands over that moment's level plus the usual level (a gain control with the usual level as its
+half-point, no number of mine in it), smoothed over five bands, each band less its running mean, one spread
+for all bands. Biology's name for the first is divisive gain control, found at every station below cortex;
+the smoothing is the frequency integration the survey gives as about 3 Bark. The five is mine, from the
+table's flat top at 3 to 9.
+
+**Queued behind the bench** (`organic-childhood-level`, about 3 hours, then the exam and the stage-by-stage
+lab on it by themselves): the hosted brain's childhood again, the same units, only this front end.
+**What I say** (the hosted brain: its own reader 0.52, other voices' captions 0.21, strangers' single words
+0.18; stage by stage: the ear's code in time 0.47, the sound units 0.19): its own reader about the same,
+0.45–0.60; **other voices' captions up to 0.25–0.35**; strangers' single words 0.18–0.25, still near chance,
+because one word still gives the units three events and the link was taught on captions; stage by stage
+**the ear's code 0.55–0.65 and the sound units 0.22–0.30.** If other voices do not move at all, a front end
+that makes strangers alike at the cochlea is undone by what is learned after it, and the units are the place.

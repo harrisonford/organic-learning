@@ -97,7 +97,7 @@ class HearingLayer(Layer2):
 
 
 class StreamEar:
-    def __init__(self, layer, relay, kinds=128, bands=8, k23=1024, tau=2.0, window=8, half=5, smooth=5, learning=True, units="", seed=0):
+    def __init__(self, layer, relay, kinds=128, bands=8, k23=1024, tau=2.0, window=8, half=5, smooth=5, learning=True, units="", seed=0, front=""):
         self.layer, self.relay, self.n_kinds, self.bands, self.k23 = layer, relay, kinds, bands, k23
         self.k, self.window, self.half, self.smooth, self.learning = 0.01 / tau, window, half, smooth, learning
         D = 2 * kinds * bands
@@ -106,6 +106,13 @@ class StreamEar:
         # (organic/grown.py; docs/VISION.md 20:33): a few units answer a stretch, each to its degree, and what the ear
         # gives out for it is one ("pair" | "triple", unit, how much) for each, where a prototype gave one (sort, kind).
         self.units = units
+        # (2026-11-28 23:23) front="level": the ear normalises before it categorises (docs/RESEARCH_PAGE_GAP.md A;
+        # docs/VISION.md 23:22, 23:24). Each moment's bands are divided by that moment's level plus the usual level
+        # (a gain control that keeps the spectrum's shape and lets go of how loud), smoothed over five neighbouring
+        # bands (the envelope, not the voice's harmonics), and then, as before, each band less its running mean; the
+        # spread they are divided by is one for all bands. On 600 strangers' single words the cochlea's pattern is the
+        # same word for 0.54 of clips as it comes and for 0.75 so treated (experiments/front_end_lab.py).
+        self.front, self.lvl = front, None
         if units == "grown":
             from .grown import GrownLayer
             self.pairs, self.triples = GrownLayer(k23, 2 * D, seed), GrownLayer(k23, 3 * D, seed + 1)
@@ -250,11 +257,21 @@ class StreamEar:
         its own voice): it counts as quiet whatever its loudness. Or a number: the loudness (as this ear smooths it)
         under which there is no sound, the room's level as the listener keeps it."""
         row, out = np.asarray(row, np.float32), []
-        if self.mu is None:
-            self.mu, self.var = row.copy(), np.ones_like(row)
-        self.mu = self.mu + self.k * (row - self.mu)
-        self.var = self.var + self.k * ((row - self.mu) ** 2 - self.var)
-        self.z.append((row - self.mu) / (np.sqrt(self.var) + 1e-3))
+        if getattr(self, "front", "") == "level":
+            lvl = float(row.mean())
+            self.lvl = lvl if getattr(self, "lvl", None) is None else self.lvl + self.k * (lvl - self.lvl)
+            x = np.convolve(np.pad(row / (lvl + self.lvl + 1e-6), 2, mode="edge"), np.full(5, 0.2, np.float32), mode="valid").astype(np.float32)
+            if self.mu is None:
+                self.mu, self.var = x.copy(), np.ones_like(x)
+            self.mu = self.mu + self.k * (x - self.mu)
+            self.var = self.var + self.k * ((x - self.mu) ** 2 - self.var)
+            self.z.append((x - self.mu) / (np.sqrt(float(self.var.mean())) + 1e-3))
+        else:
+            if self.mu is None:
+                self.mu, self.var = row.copy(), np.ones_like(row)
+            self.mu = self.mu + self.k * (row - self.mu)
+            self.var = self.var + self.k * ((row - self.mu) ** 2 - self.var)
+            self.z.append((row - self.mu) / (np.sqrt(self.var) + 1e-3))
         self.sums.append(float(row.sum()))
         if len(self.z) < self.window:
             return out

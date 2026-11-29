@@ -81,6 +81,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-childhood-level`** (2026-11-28 23:25; waits for the word bench, then about 3 hours 20; MemoryMax 3200M): the
+  hosted brain's childhood with the normalising front end (`FRONT=level`), then the page exam and the stage-by-stage
+  lab → out/live_raised_level/, out/bench/live_childhood_top2_level_s0.log, page_exam_live_raised_level_s0.log,
+  voice_gap_live_raised_level_s0.log. Said before: VISION.md 23:25.
 - **`organic-word-lab-one`**, **`organic-word-lab-many`** (2026-11-28 23:11; about 45 minutes, most of it the ear's pass,
   kept in out/bench/word_lab_cache): the page-like bench, one voice or ten, 3 / 14 / 70 units answering →
   out/bench/word_lab_{one,many}_g{5000,500,50}.log. Said before: VISION.md 23:11.
@@ -2521,4 +2525,9 @@ Still Kris's own:
   ear, read the page exam's way on raising voices, strangers and strangers' single words. Six designs running,
   said before (I expect the single word to stay near chance whatever the layer: the link is taught on whole
   captions).
+- 2026-11-28 23:25 **Third survey read** (docs/RESEARCH_PAGE_GAP.md; VISION.md 23:22): normalise before categorising;
+  thirty equal voices is not an infant's diet; single words are 9% of it and matter most; sound in step with sight
+  finds the face. **Front-end lab:** each moment's bands over its level, smoothed over five bands: strangers' same
+  word 0.54 → 0.75, nothing learned; our ear's per-band spread costs 0.07. **Built** `StreamEar(front="level")`;
+  a childhood with it queued with its exam, said before.
 
