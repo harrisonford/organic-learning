@@ -2754,4 +2754,6 @@ Still Kris's own:
   biological mechanisms que no hemos probado quizás papers del sota de voice recognition pueden darnos biological hints
   que funcionan lo mismo con el ojo y su seguimiento dale sigue con loop".** Two surveys started (voices; tracking);
   meanwhile untried mechanisms I know are tested on the front-end lab (strangers' single words, nothing learned).
+- 2026-11-29 12:37 Health at 12:37: `organic-photo` waits for its daily share to renew (the old alert); 9.4 GB available,
+  309 GB free. The voices survey is writing (85 KB so far); the tracking survey not yet. Nothing else running.
 
