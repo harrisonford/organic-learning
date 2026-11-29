@@ -81,7 +81,7 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **Two surveys by agents** (2026-11-29 11:57): docs/RESEARCH_VOICES.md (recognising words across voices: the state of
+- **Two surveys by agents** (2026-11-29 12:05): docs/RESEARCH_VOICES.md (recognising words across voices: the state of
   the art in machine speech and its biological counterparts; untried biology; ten ranked with cheap tests) and
   docs/RESEARCH_TRACKING.md (following and re-finding a chosen thing, a face first: machine trackers and saliency and
   their biology; eight ranked with tests on the eye's exam).
@@ -2750,7 +2750,7 @@ Still Kris's own:
 - 2026-11-29 11:47 **The talk artifact for the neuroscientists updated to v20** (https://claude.ai/artifact/NLZYiDC19SLy3UHpsvRHwL):
   six cards from the night: when a person used it; a word met alone with its thing in view; a fast memory beside a
   slow one; sound units that come about by use (and order); the eye, depth first then time; an eye that stays.
-- 2026-11-29 11:57 **Kris (11:55): "tenemos que mejorar la capacidad de reconocer distintas voces deep research y probar
+- 2026-11-29 12:05 **Kris (about 12:00): "tenemos que mejorar la capacidad de reconocer distintas voces deep research y probar
   biological mechanisms que no hemos probado quizás papers del sota de voice recognition pueden darnos biological hints
   que funcionan lo mismo con el ojo y su seguimiento dale sigue con loop".** Two surveys started (voices; tracking);
   meanwhile untried mechanisms I know are tested on the front-end lab (strangers' single words, nothing learned).
