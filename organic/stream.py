@@ -364,21 +364,27 @@ class StreamBrain:
         ratio, PSR). The template moves towards what is at the peak by an eighth a frame, a slow copy by a hundredth,
         only while the peak stands out; a saccade starts a new template at the new place. Gives (target, confidence)."""
         H = self.frame.shape[0]
-        f = 4
+        # (2026-11-29 13:03) `template_fovea`: the template is of the middle of the window (half its side, at half the
+        # frame's size), what a fovea holds, not of the whole window: a window half the frame wide is mostly background,
+        # and its template followed the background off the face (VISION.md 13:03)
+        fov = getattr(self, "template_fovea", False)
+        f = 2 if fov else 4
         Hs, ws = H // f, (H // 2) // f
         small = self.frame[: Hs * f, : Hs * f].reshape(Hs, f, Hs, f, -1).mean(axis=(1, 3))
         r0, c0 = int(round(float(self.pos[0]) / f)), int(round(float(self.pos[1]) / f))
         r0, c0 = min(max(r0, 0), Hs - ws), min(max(c0, 0), Hs - ws)
+        q = ws // 4 if fov else 0  # the fovea's offset inside the window
+        fs = ws - 2 * q
 
         def patch(r, c):
-            v = small[r: r + ws, c: c + ws].ravel()
+            v = small[r + q: r + q + fs, c + q: c + q + fs].ravel()
             v = v - v.mean()
             return v / (np.linalg.norm(v) + 1e-6)
 
         if getattr(self, "tmpl", None) is None or getattr(self, "tmpl_where", None) != self.where:
             self.tmpl, self.tmpl_slow, self.tmpl_where = patch(r0, c0), patch(r0, c0), self.where
             return None, 0.0
-        R = 6
+        R = 8 if fov else 6
         spots = [(r, c) for r in range(max(0, r0 - R), min(Hs - ws, r0 + R) + 1) for c in range(max(0, c0 - R), min(Hs - ws, c0 + R) + 1)]
         P = np.stack([patch(r, c) for r, c in spots])
         score = P @ self.tmpl
@@ -448,8 +454,8 @@ class StreamBrain:
                     self.target = self._pursuit_target()
                     if getattr(self, "template", False):
                         t_, self.tmpl_conf = self._template_target()
-                        if t_ is not None and self.tmpl_conf > 0:
-                            self.target = t_
+                        if t_ is not None and self.tmpl_conf > 0 and not getattr(self, "template_draw_only", False):
+                            self.target = t_  # (`template_draw_only`: pursuit stays with motion; the template only holds)
             self.view = self._see()
         if self.frame is not None:
             self.ior *= np.exp(-DT / 1.0)

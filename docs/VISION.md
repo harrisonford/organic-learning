@@ -8868,3 +8868,33 @@ template; and while the held thing is found with confidence it keeps a draw of i
 stands still. Numbers from the survey (MOSSE's 0.125), the 6 cells and the 3 mine.
 **What I say** (the survey's figures, which I adopt): the window's middle on the face **0.73–0.83** (from 0.68), a
 stay with the face **1.5–2.5 s** (from 1.15), jumps 0.5–0.75 a second (from 0.84), no more clips lost.
+
+**Added 13:03, the template: worse.** The window's middle on the face **0.46** with the hold (0.68 without the
+template), 0.45 without the hold; the face in the window 0.65 (0.82); stays with the face 0.66 s (1.15). Said
+0.73–0.83 and 1.5–2.5 s: **wrong, the other way.** The reason is in what the template was of: the eye's window is
+half the frame, the face a tenth of it, so the template was mostly background, and pursuit of the template
+followed the background off the talking face, where pursuit of motion had stayed on it. A tracker's template is of
+its target, and the eye has no target smaller than its window. A fovea is: **tried next, said before** (`TEMPLATE=
+fovea`): the template of the middle of the window (half its side, at twice the resolution), searched within eight
+cells. **The window's middle on the face 0.65–0.78; if under 0.68, a template of what is merely in the middle of
+the gaze is not enough either, and the eye first needs to know a thing from its ground (the survey's 6, a learned
+kind of thing worth staying on).**
+
+**Added 13:13, the template's parts, apart** (thirty clips; the hold alone: the window's middle on the face 0.68, the
+face in the window 0.82, 0.84 jumps a second, stays 1.15 s):
+
+| | middle on the face | face in the window | jumps a second | a stay with the face |
+|---|---|---|---|---|
+| the hold alone | **0.68** | 0.82 | 0.84 | 1.15 s |
+| + a template of the window, pursued | 0.46 | 0.65 | 0.79 | 0.66 s |
+| + a template of the fovea, pursued | 0.52 | 0.70 | 0.80 | 0.82 s |
+| + a template of the fovea that only holds (pursuit by motion) | 0.68 | 0.81 | 0.78 | 0.94 s |
+
+- Said for the fovea: 0.65–0.78: **wrong (0.52).** **Pursuing a template is what hurts**, of the window or of the
+  fovea: a template learned of whatever is in the middle of the gaze drifts onto the ground, while pursuing what
+  moves stays on a talking face, which is the thing that moves. As a hold only it changes nothing.
+- So the survey's first mechanism, as built here, does not help this eye; what it lacks is not a memory of what it
+  is on but a sense of what is a thing against its ground. A template is only as good as its target, and this eye
+  has no target. Not adopted; the switches stay off. The survey's sixth (a learned kind of thing worth staying on,
+  taught by the ear's synchrony and the eye's own stays) is where that lives, and a still talker's face is where the
+  eye's motion anchor fails.

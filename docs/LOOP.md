@@ -2771,4 +2771,7 @@ Still Kris's own:
   A still middle window beats the eye on "face in window" (0.84 vs 0.82): the headline measure is now the window's
   middle on the face (eye 0.68, still middle 0.49). A template of what the eye holds built behind a switch; exam
   running, said before.
+- 2026-11-29 13:13 **A template of what the eye holds: pursued, it hurts** (the window's middle on the face 0.46 / 0.52
+  for window / fovea templates, against the hold's 0.68); as a hold only, nothing (0.68). It drifts onto the ground;
+  motion keeps the eye on a talking face. Not adopted. The eye needs a sense of a thing against its ground first.
 

@@ -77,7 +77,11 @@ if os.environ.get("EYE_RATE"):  # (2026-11-29 01:57) the page runs its eye at 1.
 b.still_draw = float(os.environ.get("STILL", 1))  # a diagnosis: how much what stands out without moving draws the eye
 b.habituate = float(os.environ.get("HABIT", 0))  # (2026-11-29 08:03) seconds for what does not change to stop drawing the eye; 0: never
 b.hold = os.environ.get("HOLD", "0") != "0"
-b.template = os.environ.get("TEMPLATE", "0") != "0"  # (2026-11-29 12:54) a template of what the eye holds (organic/stream.py)  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
+b.template = os.environ.get("TEMPLATE", "0") != "0"
+b.template_fovea = os.environ.get("TEMPLATE", "0") == "fovea"
+b.template_draw_only = os.environ.get("TEMPLATE", "0") == "draw"
+b.template_fovea = b.template_fovea or b.template_draw_only
+b.template = b.template or b.template_fovea  # (2026-11-29 12:54) a template of what the eye holds (organic/stream.py)  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
 say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}; the race's rate {b.eye.rate:g}; used to what does not change over {b.habituate:g} s; a template of what it holds: {'yes' if b.template else 'no'}")
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
