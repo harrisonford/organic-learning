@@ -8782,3 +8782,21 @@ thirty voices instead of one changes nothing that matters at any stage: the lear
 input gives either way, and the units lose it either way. The loss is in how a stretch becomes a unit (one
 winner, fitted to the stretches it met), not in which voices it met. What has carried a word across strangers
 so far is only what the word was met *with* (the diet).
+
+### 2026-11-29 13:02 — The voices survey, and its cheap tests on strangers' single words (said before)
+
+`docs/RESEARCH_VOICES.md` (an agent's; the predictions in it are its own, made before any test). Its main reading
+agrees with the lab: the cochlea is no longer where strangers are lost (0.75 with nothing learned); the learned
+code drops to about 0.5 and the units to about 0.2. Machine speech shows the same: hard clusters of a good code add
+60–100% to the error across speakers, more clusters more. Its ten, of which four are cheap here
+(`experiments/voices_lab.py`; anything learned is learned from the collection's other 25 words by speakers never
+asked):
+- **log** in place of the cochlea's 0.3 power, so a band's fixed colouring is something to subtract: **±0.03**;
+- **graded units**: prototypes by competitive learning on frames, each frame a soft set over them, pooled in
+  spans (in place of one winner per stretch; one winner per frame beside it): **graded 0.55–0.72, one winner a
+  frame 0.30–0.45** (the survey: 0.6–0.75);
+- **the talker space**: directions of the training speakers' average frames, taken out (adaptation to the
+  variation between voices met so far): **+0.00–0.04**;
+- **what differs between voices of one word**, from pairs of the same word by two voices (the referent says they
+  are one word), taken out: **+0.03–0.08**, the largest of the four (the survey: error 28 → 18 in engineering);
+- and the check: of the wrong nearest clips, how many are the same speaker (voice still in the code).
