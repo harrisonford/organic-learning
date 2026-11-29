@@ -87,6 +87,8 @@ if GRAFT:
     ear.add_singles(singles)
     ear.singles_learn = True  # as on the page, where nothing stops learning
     b.grow_kinds()
+if getattr(ear, "singles", None) is not None:
+    ear.singles_learn = True
 b.recall_each = EACH
 say(f"the brain of {HOME}; the ear's units: {ear.n_units()} ({'with' if GRAFT else 'without'} a layer for single stretches); recall by each unit's own link: {'yes' if EACH else 'no'}; {K} namings a word")
 
@@ -169,7 +171,7 @@ pick = np.random.default_rng(7)
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
 before, after, others, chance = [], [], [], np.mean([1 - (1 - has(w).mean()) ** 5 for w in WORDS])
 for t in range(TEACHERS):
-    snap = (b.kind_link.copy(), b.kind_time.copy(), b.sight_sum.copy(), b.sight_time, copy.deepcopy(ear.singles) if GRAFT else None)
+    snap = (b.kind_link.copy(), b.kind_time.copy(), b.sight_sum.copy(), b.sight_time, copy.deepcopy(ear.singles) if getattr(ear, "singles", None) is not None else None)
     plan = {}
     for w in WORDS:
         able = sorted(sp for sp, fs in files[w].items() if len(fs) >= K + 2)
@@ -185,7 +187,7 @@ for t in range(TEACHERS):
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
-    if GRAFT:
+    if snap[4] is not None:
         ear.singles = snap[4]
     say(f"   teacher {t + 1}: before {share(before[-len(WORDS) * 2:])} ...")
 if SCENE:

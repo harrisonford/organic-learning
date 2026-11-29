@@ -99,7 +99,7 @@ os.makedirs(HOME, exist_ok=True)
 for f in (f"brain_s{SEED}.pkl",):  # a childhood starts from birth
     if os.path.exists(os.path.join(HOME, f)):
         os.remove(os.path.join(HOME, f))
-live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ.get("UNITS", ""), ear_front=os.environ.get("FRONT", ""))  # UNITS=grown: organic/grown.py
+live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ.get("UNITS", ""), ear_front=os.environ.get("FRONT", ""), ear_singles=os.environ.get("SINGLES", "0") != "0")  # UNITS=grown: organic/grown.py
 live.sight.stop = True
 b, held = live.brain, Held()
 b.sight_later = held
@@ -183,7 +183,7 @@ def read(n, sound_n):
                 b._hear_kinds(row, True, events)
                 total += b.kind_trace
             for what, k, *w in ear.pause():
-                b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += w[0] if w else 1.0
+                b.kind_trace[ear.index(what, k)] += w[0] if w else 1.0
             total += b.kind_trace * SILENCE / 2
             r = b.recall(total)
             none += r is None

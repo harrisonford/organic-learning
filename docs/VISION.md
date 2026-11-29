@@ -8151,3 +8151,32 @@ giraffes: "a", "group", "zebra", "graffe". For dogs: "a" 13 times of 30.
 a run of keys between spaces, formed by use, which sight can excite as a whole and which then plays its keys
 out. In typed text the space is given; in sound it is not, and there the same piece is the segmentation
 question the ordered links of 22:30 were the first step towards. That is the next bench, on Kris's word.
+
+### 2026-11-29 04:55 — The childhood with the normalising front end: a little better everywhere, not the leap
+
+The hosted brain's childhood again, the same units, only the ear's front end changed (`FRONT=level`):
+
+| | front end normalising | the hosted brain's childhood | I said |
+|---|---|---|---|
+| the sound, of 1,000 (median rank) | 0.066 (258) | 0.076 (242) | |
+| page exam: its own reader's captions | **0.59** | 0.52 | 0.45–0.60 |
+| page exam: other voices' captions | 0.23 | 0.21 | 0.25–0.35 |
+| page exam: strangers' single words | 0.21 | 0.18 | 0.18–0.25 |
+| strangers' same word: the ear's code in time | **0.53** | 0.47 | 0.55–0.65 |
+| ... what the sound units are given / the units, one winner | 0.43 / 0.22 | 0.40 / 0.19 | — / 0.22–0.30 |
+
+- Three of five as said, two just under. **A gain at every stage and in every row of the exam but one, and all
+  of them small.** At the cochlea this front end took strangers from 0.54 to 0.75; after the hearing cortex and
+  relay have learned on top of it, 0.53 is left. Most of what it gives is spent again by what is learned after
+  it, as I said it might be.
+- So the front end is worth having (its own reader's captions 0.59, the best reading yet) and is not the
+  answer to strangers; the diet is (00:38), and naming is the page's form of it.
+
+**One more childhood, running** (`organic-childhood-all`, about four hours, its exams by themselves): a brain
+born with everything the night found at once: the normalising front end; the sound units for runs wired by use
+(`UNITS=grown`); a layer for single stretches from birth; recall by each unit's own link.
+**What I say:** the sound of 1,000 at 0.055–0.08; the page exam's own-reader row 0.50–0.62, strangers 0.18–0.26
+(no diet in this childhood: nothing is named to it); and the two teaching exams, which are what matter for
+the page: **a photograph filling the eye, three namings: 0.85–1.00; a picture held up in a scene: 0.70–0.90.**
+If it teaches as well as the grafted brain and reads its own voice better, it is the candidate for the page
+after Kris has tried what is there.

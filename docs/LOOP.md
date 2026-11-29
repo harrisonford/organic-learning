@@ -81,6 +81,13 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-childhood-all`** (2026-11-29 04:55; MemoryMax 3500M; about 4 hours, then its exams): a brain born with the
+  normalising front end, grown layers, single-stretch units and per-unit recall → out/live_raised_all/,
+  out/bench/live_childhood_top2_all_s0.log, page_exam_live_raised_all_s0.log, teach_exam_all_each1.log,
+  teach_exam_all_scene_each1.log. Said before: VISION.md 04:55. The candidate for the page after Kris has tried
+  what is there.
+- (READ 04:53: `organic-childhood-level`: sound 0.066 / 258; page exam own reader 0.59, other voices 0.23, single
+  words 0.21; strangers' same word in the ear's code 0.53 from 0.47. Its brain: out/live_raised_level/.)
 - **`organic-photo` STOPPED 2026-11-29 04:04** (by me): every batch has failed with "HTTP Error 404" since the 27th, and
   each night it spent its whole day's share of requests (200) on failures. Found: all three adult models answer a
   single request (`experiments/world/model_scan.py`, 04:04: each writes ten items and names a picture), so no model
@@ -2622,4 +2629,8 @@ Still Kris's own:
   links among keys steered by sight type real words 0.84 of the time and the thing's name 0.04 (mostly "a"; "pizza"
   for 6 pizzas of 26). The survey's chunks cannot be skipped: what is in mind must choose a word as one unit.
   Proposal and bench are for Kris to read; nothing of it is in the brain.
+- 2026-11-29 04:55 Health at 04:53: `organic-photo` not running (stopped by me at 04:04) and its old alert; 9.5 GB
+  available, 339 GB free. **The childhood with the normalising front end: a little better at every stage (its own
+  reader 0.59 from 0.52; strangers 0.23 and 0.21 from 0.21 and 0.18), not the leap the cochlea alone showed.** A
+  last childhood started: everything the night found in one brain, with its three exams. Night report 3 to Kris.
 
