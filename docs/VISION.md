@@ -8301,3 +8301,23 @@ chance**, 0.5–0.8 jumps a second (the clips where the eye was held elsewhere a
 bright and still that also flickers a little; if it is instead something that truly moves, a caption
 scrolling, habituation will not free the eye and the count stays at 28). Habituation without the hold: 0.80–
 0.86 with the jumps still at about 1.7.
+
+### 2026-11-29 08:12 — Habituation with the hold: the face in the eye's window 0.89 of the time, every clip above chance
+
+Thirty clips at the page's rate:
+
+| | the face in the window | quartiles over clips | above chance | jumps a second | a stay with the face |
+|---|---|---|---|---|---|
+| the hold, with habituation to what does not change | **0.89** | 0.87 / 0.93 / 0.97 | **30 of 30** | 0.86 | 1.19 s |
+| habituation alone | 0.86 | 0.83 / 0.89 / 0.94 | 30 of 30 | 1.71 | 0.94 s |
+| (earlier, other conditions: the hold alone) | 0.81 | 0.69 / 0.92 / 0.97 | 28 of 30 | 0.84 | 0.96 s |
+| (earlier: as it is) | 0.79 | 0.74 / 0.84 / 0.94 | 29 of 30 | 1.74 | 0.71 s |
+
+- Said for the hold with habituation: 0.83–0.90, the typical clip 0.92 or more, 29 or 30 of 30, 0.5–0.8 jumps:
+  **held** (the jumps a little over). Said for habituation alone: 0.80–0.86 with the jumps unchanged: held.
+- **The clips where the eye was held by something else are gone, and the weakest quarter of clips rises from
+  0.69 to 0.87.** What held the eye there was something still, which is what I guessed and could not know.
+- **A caution before this is believed:** the thirty clips of this run are not quite the thirty of the earlier
+  runs (the face is 0.13 of the frame here, 0.10–0.11 there): last night, under load, some clips were dropped
+  when decoding ran out of time, and others took their place. The two rows marked "earlier" are being run
+  again now on an idle machine, so that all four rows are the same clips. Until then the comparison is loose.
