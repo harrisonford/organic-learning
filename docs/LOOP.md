@@ -2583,4 +2583,7 @@ Still Kris's own:
   three times is understood in their own voice on the bench (12 of 12, two teachers).** Why the page cannot do it
   (units for runs; a recall that drowns the new under the old), and the two switches that would let it
   (`add_singles`, `recall_each`); an exam of teaching through the brain's own code started, said before.
+- 2026-11-29 02:36 **The hold is on the page** (LIVE.md decision 32; kid-a commit local): at the page's rate 0.84
+  jumps a second from 1.74, the typical clip 0.92 from 0.84, two clips of thirty held elsewhere (one before). The
+  page test passes. For Kris to judge; `HOLD=0` puts it back.
 

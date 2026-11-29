@@ -7941,3 +7941,23 @@ as it is, **at chance after three namings (0.15–0.30)**; with the new layer bu
 word are heard at last); **with both, 0.60–0.90**, and strangers saying the words 0.25–0.45. If both together
 do not reach a half, the page's Hebbian link (a trace fading over a second, tied to what the eye holds) loses
 something the bench's link kept, and I find what before anything is hosted.
+
+### 2026-11-29 02:36 — The eye at the page's own rate; the hold goes on the page, said as mixed
+
+Thirty clips, the race at the page's 1.6:
+
+| | as it is | held by what it is on | I said |
+|---|---|---|---|
+| jumps a second | 1.74 | **0.84** | about 1.5; 0.4–0.7 |
+| the face's centre in the eye's window | 0.79 | 0.81 | 0.70–0.78; — |
+| ... quartiles over clips | 0.74 / 0.84 / 0.94 | 0.69 / **0.92** / 0.97 | the typical clip 0.90 or more |
+| ... above chance in | 29 clips of 30 | 28 of 30 | |
+| a stay with the face (median) | 0.71 s | 0.96 s | |
+
+At the page's rate the eye as it is was already better than what I had been quoting (the face in its window
+0.79 of the time, not 0.74 at twice the jumps). The hold halves the jumps and lifts the typical clip to 0.92;
+it costs the lowest quarter of clips a little and one more clip is lost to something that is not the face.
+**It is on the page since 02:36** (`HOLD=1`; LIVE.md decision 32; the page test passes; `HOLD=0` puts it
+back), because it is what Kris asked for and the exam says the typical case is better, and I say with it what
+the exam cannot: these are filmed speakers, not his room; the eye still knows nothing of faces; and whether it
+*looks* to him like an eye that follows him is his to judge in the morning.

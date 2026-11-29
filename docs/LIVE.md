@@ -293,4 +293,13 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     docs/RESEARCH_VISION_VIDEO.md). The rate only.
 31. **A map of the brain on the page**, under the two tiles: ten parts and what leads to what, each lit when it
     is used (Kris, 16:27). On a narrow screen it is hidden.
+32. **The place the eye is on holds it** (2026-11-29 02:36; `HOLD=1`, the default in `brain_service.py`; organic/
+    stream.py `hold`; VISION.md 2026-11-29 00:33 to 02:36). Kris, 22:40: "the fixations are not following my face
+    as humans would". The eye's exam (`experiments/gaze_exam.py`: thirty filmed speakers as the page sends them, a
+    face detector to measure only) showed an eye that finds the speaker and leaves at its rate whatever it is on: a
+    clock. Now another place gathers towards a jump only by what it draws above the place the eye is on. At the
+    page's rate: 0.84 jumps a second from 1.74; the face in the eye's window 0.81 of the time from 0.79, and 0.92 in
+    the typical clip from 0.84; a stay with the face 0.96 s from 0.71. **Mixed, and said so:** in two clips of
+    thirty (one before) the eye is held by something that is not the face. The exam is filmed speakers, not Kris's
+    camera; `HOLD=0` puts it back. Two earlier forms failed on the exam and were taken out.
 
