@@ -8321,3 +8321,29 @@ Thirty clips at the page's rate:
   runs (the face is 0.13 of the frame here, 0.10–0.11 there): last night, under load, some clips were dropped
   when decoding ran out of time, and others took their place. The two rows marked "earlier" are being run
   again now on an idle machine, so that all four rows are the same clips. Until then the comparison is loose.
+
+### 2026-11-29 08:20 — On the same clips habituation adds nothing; the gain I reported at 08:11 was the clips
+
+All four on an idle machine, the same thirty clips (the face 0.13 of the frame), the page's rate:
+
+| | the face in the window | quartiles over clips | above chance | jumps a second | a stay with the face |
+|---|---|---|---|---|---|
+| as it is | 0.86 | 0.83 / 0.89 / 0.92 | 30 of 30 | 1.78 | 0.85 s |
+| habituation alone | 0.86 | 0.83 / 0.89 / 0.94 | 30 of 30 | 1.71 | 0.94 s |
+| the hold alone | **0.89** | 0.89 / 0.94 / 0.96 | 30 of 30 | **0.80** | 1.24 s |
+| the hold with habituation | 0.89 | 0.87 / 0.93 / 0.97 | 30 of 30 | 0.86 | 1.19 s |
+
+- **Habituation does nothing here** (0.86 and 0.86; 0.89 and 0.89). What I reported forty minutes ago as its
+  gain, the lost clips recovered and the weakest quarter lifted from 0.69 to 0.87, was the difference between
+  two sets of clips. I had flagged the comparison as loose; it was worse than loose, it was wrong, and my
+  sentence "what held the eye there was something still, which is what I guessed" was a story fitted to it.
+- **What does hold on the same clips: the hold.** Half the jumps (0.80 from 1.78), the face in the window 0.89
+  from 0.86, the weakest quarter 0.89 from 0.83, a stay half again as long. That is the change that is on the
+  page, and on this set it costs no clip.
+- The numbers I gave for the hold in the night (0.79 → 0.81, two clips lost) were on a different thirty, read
+  on a loaded machine. Which thirty is "right" is not a question; **an exam whose items change between runs is
+  not an exam.** Mended: the clips are written down the first time (`out/bench/gaze_exam_clips_n30_s0.json`,
+  from this idle run's selection when it is next made) and used ever after; a run that cannot read them all
+  says so.
+- **Habituation is not adopted.** It stays behind its switch, off, with this record. The mechanism is the
+  infant's and may matter in a room with a bright window behind a person; these filmed speakers do not show it.

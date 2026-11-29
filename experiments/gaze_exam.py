@@ -30,6 +30,14 @@ videos = [v for v in map(json.loads, open(os.path.join(D, "videos.jsonl"))) if p
           and v["duration"] > SKIP + SECONDS and os.path.exists(os.path.join(D, "raw", v.get("raw", "")))]
 rng = np.random.default_rng(SEED)
 videos = [videos[i] for i in rng.permutation(len(videos))]
+# (2026-11-29 08:21) the clips an exam is run on are written down the first time and used ever after: on a busy machine
+# some clips were dropped when their decoding ran out of time and others took their place, so two runs were not on
+# the same thirty and a difference between them was read as a result (docs/VISION.md 08:11, 08:21).
+CLIPS = f"out/bench/gaze_exam_clips_n{N}_s{SEED}.json"
+if os.path.exists(CLIPS):
+    keep = json.load(open(CLIPS))
+    videos = sorted([v for v in videos if v["page"] in keep], key=lambda v: keep.index(v["page"]))
+used_pages = []
 
 
 def clip(v):
@@ -83,6 +91,7 @@ for v in videos:
         continue
     frames, rows, boxes = got
     used += 1
+    used_pages.append(v["page"])
     hit, hit_face, base, run, was = [], [], [], 0, None
     for step in range(min(len(rows), 5 * len(frames))):
         frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
@@ -105,6 +114,10 @@ for v in videos:
         run, was = run + 1, now
     inside.append(np.mean(hit)), chance.append(np.mean(base)), on_face.append(np.mean(hit_face)), area.append(float((boxes[:, 2] * boxes[:, 3]).mean()))
 live.sight.stop = True
+if not os.path.exists(CLIPS):
+    json.dump(used_pages, open(CLIPS, "w"))
+elif used_pages != json.load(open(CLIPS)):
+    say(f"NOT THE SAME CLIPS as {CLIPS}: {len(used_pages)} of them read this time")
 inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_face)
 say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")

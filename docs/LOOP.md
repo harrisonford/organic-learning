@@ -2681,4 +2681,8 @@ Still Kris's own:
 - 2026-11-29 08:03 Health at 08:03: `organic-photo` stopped (by me); 9.5 GB available, 317 GB free; the page up, not
   used since 03:13. Queue item 4 begun: the eye gets used to what does not change (`habituate`, behind a switch);
   its exam at the page's rate running, said before.
+- 2026-11-29 08:20 **A wrong reading of mine, caught by its own rerun:** habituation's "gain" (08:11) was two
+  different sets of clips; on the same thirty it adds nothing and is not adopted. The hold does hold on the same
+  clips (0.86 → 0.89, jumps 1.78 → 0.80, no clip lost). The eye's exam now writes its clips down and keeps to them
+  (`organic-gaze-fix` is making the list: out/bench/gaze_exam_clips_n30_s0.json).
 
