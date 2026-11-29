@@ -8180,3 +8180,47 @@ born with everything the night found at once: the normalising front end; the sou
 the page: **a photograph filling the eye, three namings: 0.85–1.00; a picture held up in a scene: 0.70–0.90.**
 If it teaches as well as the grafted brain and reads its own voice better, it is the candidate for the page
 after Kris has tried what is there.
+
+### 2026-11-29 07:16 — The brain born with everything: it reads strangers best, and cannot be taught a name. Why, and what follows
+
+`out/live_raised_all`: the normalising front end, sound units for runs wired by use, a layer for single stretches
+from birth, recall by each unit's own link; the hosted brain's childhood.
+
+| | born with everything | the hosted brain as raised | I said |
+|---|---|---|---|
+| the sound, of 1,000 (median rank) | 0.054 (268) | 0.076 (242) | 0.055–0.08 |
+| page exam: its own reader's captions | 0.56 | 0.52 | 0.50–0.62 |
+| page exam: other voices' captions | **0.26** | 0.21 | 0.18–0.26 |
+| page exam: strangers' single words (chance 0.17) | **0.28** | 0.18 | 0.18–0.26 |
+| **taught: a photograph filling the eye, three namings** | **0.34** (before: 0.23) | grafted: 1.00 | 0.85–1.00 |
+| **taught: a picture held up in a scene** | **0.30** (before: 0.18) | grafted: 0.83 | 0.70–0.90 |
+
+- The best reading of strangers yet with nothing named to it (0.26 and 0.28): single stretches tied to sight
+  through a whole childhood do carry something to other voices.
+- **And it cannot be taught: 0.34 and 0.30 where I said 0.85 and 0.70. Wrong by a wide margin, and the most
+  useful wrong of the night.** The grafted brain learned a name in three namings *because its new units' links
+  were empty*: a unit's own link, over its own time, was the thing and nothing else. In a brain whose single
+  units have lived ten hours, each unit's own link is an average over thousands of moments, and three namings
+  move it by a thousandth. I mended the drowning *across* units at 02:58 and left it standing *inside* each
+  unit.
+- **This reaches the brain on the page.** Its grafted links are empty today, so naming will work at first; as
+  it lives (whatever is heard while whatever is seen) they fill, and what is named later will be drowned the
+  same way. A brain that never stops learning, as built, learns less and less from each new thing. That is
+  the opposite of what Kris called the killer feature.
+
+**What biology has for this, and it is among the best established things in the surveys:** two learning
+systems, one that takes a thing in at once and is written over, one that gathers slowly for ever (the
+hippocampus and the cortex; children's fast mapping of a word from one hearing).
+**Built, behind a switch** (`fast_link`, organic/stream.py): beside each unit's slow link a fast one, which
+moves towards what the eye holds now by the same weight the slow link grows by, taken as a share: a unit that
+sounds for its second of trace writes about two thirds of the present sight over what its fast link held.
+No rate of its own. Recall adds the two readings, each at unit length. What is new overwrites what was; what
+is old stays in the slow link.
+**Running** (`organic-teach-fast`), **said before:**
+1. the brain born with everything, with the fast link: three namings **0.85–1.00** (from 0.34);
+2. the grafted brain after it has *lived* 500 more captions before anything is named, no fast link: **it falls
+   from 1.00 to 0.40–0.70** (the fading I have just claimed for the page);
+3. the same with the fast link: **0.85–1.00**;
+4. the brain born with everything, fast link, a picture held up in a scene: **0.65–0.85**.
+If 2 does not fall, my account of why the combined brain cannot be taught is wrong and I look again before
+touching the page.

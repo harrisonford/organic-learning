@@ -81,6 +81,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-teach-fast`** (2026-11-29 07:16; about 40 minutes): the teaching exam with a fast link beside the slow one,
+  and on a grafted brain that has lived 500 captions first → out/bench/teach_fast_all.log, teach_soak500_graft.log,
+  teach_soak500_graft_fast.log, teach_fast_all_scene.log. Said before: VISION.md 07:16.
+- (READ 07:14: `organic-childhood-all`: sound 0.054 / 268; page exam own reader 0.56, other voices 0.26, single words
+  0.28; **taught: 0.34 and 0.30** (the grafted brain 1.00 and 0.83). Its brain: out/live_raised_all/.)
 - **`organic-childhood-all`** (2026-11-29 04:54; MemoryMax 3500M; about 4 hours, then its exams): a brain born with the
   normalising front end, grown layers, single-stretch units and per-unit recall → out/live_raised_all/,
   out/bench/live_childhood_top2_all_s0.log, page_exam_live_raised_all_s0.log, teach_exam_all_each1.log,
@@ -2659,4 +2664,8 @@ Still Kris's own:
 - 2026-11-29 06:54 Health at 06:54: `organic-photo` stopped (by me); 7.9 GB available, 325 GB free. The combined
   childhood is at 8,250 captions (at 7,500: sound 0.143 of 300; the hosted brain's childhood read 0.140 there, the
   front end's 0.147, the grown layer's 0.123). Its three exams follow by themselves. The page not yet used.
+- 2026-11-29 07:16 **The brain born with everything reads strangers best (0.26, 0.28) and cannot be taught a name
+  (0.34; I said 0.85–1.00).** Why: a unit's own link, after ten hours, is an average three namings cannot move; the
+  graft worked because its links were empty, **so the page's naming will fade as it lives.** A fast link beside
+  the slow one built behind a switch (two learning systems); four exams running, said before.
 

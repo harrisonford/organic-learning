@@ -270,6 +270,17 @@ class StreamBrain:
                 self.kind_time[idx] += w
                 self.sight_sum += float(w.sum()) * v
                 self.sight_time += float(w.sum())
+                if getattr(self, "fast_link", False):
+                    # (2026-11-29 07:15) a fast link beside the slow one (the two learning systems: one that takes a
+                    # thing in at once and is written over, one that gathers for ever). Each sounding unit's fast
+                    # link moves towards what the eye holds now by the same weight the slow link grows by, as a
+                    # share: a unit that sounds for its second of trace writes about two thirds of the present
+                    # sight over what its fast link held. No rate of its own; what is new overwrites what was.
+                    if getattr(self, "kind_fast", None) is None or len(self.kind_fast) != len(self.kind_trace):
+                        self.kind_fast, self.fast_held = np.zeros((len(self.kind_trace), len(v)), np.float32), np.zeros(len(self.kind_trace), np.float32)
+                    r = np.minimum(w, 1.0)[:, None]
+                    self.kind_fast[idx] += r * ((v - (self.sight_sum / self.sight_time).astype(np.float32))[None, :] - self.kind_fast[idx])
+                    self.fast_held[idx] += r[:, 0] * (1 - self.fast_held[idx])
 
     def grow_kinds(self):
         """The ear has been given more units (`add_singles`) in a brain that is already living: their traces and their
@@ -280,23 +291,36 @@ class StreamBrain:
             self.kind_time = np.concatenate([self.kind_time, np.zeros(more, np.float64)])
             if self.kind_link is not None:
                 self.kind_link = np.concatenate([self.kind_link, np.zeros((more, self.kind_link.shape[1]), np.float32)])
+            if getattr(self, "kind_fast", None) is not None:
+                self.kind_fast = np.concatenate([self.kind_fast, np.zeros((more, self.kind_fast.shape[1]), np.float32)])
+                self.fast_held = np.concatenate([self.fast_held, np.zeros(more, np.float32)])
 
     def recall(self, trace=None):
         """What the eye held with the kinds now sounding (or with `trace`), less what it held with kinds on the whole."""
         q = self.kind_trace if trace is None else trace
         if self.kind_link is None or self.sight_time <= 0:
             return None
+        slow, fast = None, None
         idx = np.nonzero((q > 0.02) & (self.kind_time > 0))[0]
         if getattr(self, "recall_each", False) and len(idx):
             # (2026-11-29 02:29) each sounding unit says what the eye held with IT (its link over its own time), and
             # they are averaged by how much each sounds. As it was, the links were summed and then divided by the
             # units' summed time, so a unit with hours behind it outweighed one that has met its thing three times.
             each = self.kind_link[idx] / self.kind_time[idx][:, None].astype(np.float32)
-            return (q[idx] @ each) / float(q[idx].sum()) - (self.sight_sum / self.sight_time).astype(np.float32)
-        t = float(q[idx] @ self.kind_time[idx]) if len(idx) else 0.0
-        if t <= 0:
-            return None
-        return (q[idx] @ self.kind_link[idx]) / t - (self.sight_sum / self.sight_time).astype(np.float32)
+            slow = (q[idx] @ each) / float(q[idx].sum()) - (self.sight_sum / self.sight_time).astype(np.float32)
+        else:
+            t = float(q[idx] @ self.kind_time[idx]) if len(idx) else 0.0
+            if t > 0:
+                slow = (q[idx] @ self.kind_link[idx]) / t - (self.sight_sum / self.sight_time).astype(np.float32)
+        if getattr(self, "fast_link", False) and getattr(self, "kind_fast", None) is not None and len(self.kind_fast) == len(q):
+            # (2026-11-29 07:15) and what the eye held the last times these units sounded (the fast link), each unit by
+            # how much it sounds and how much it holds; the two readings each at unit length, added
+            wf = q * self.fast_held * (q > 0.02)
+            if wf.sum() > 0:
+                fast = (wf @ self.kind_fast) / float(wf.sum())
+        if slow is None or fast is None:
+            return slow if fast is None else fast
+        return slow / (np.linalg.norm(slow) + 1e-8) + fast / (np.linalg.norm(fast) + 1e-8)
 
     def _loud(self, row):
         if row is None:

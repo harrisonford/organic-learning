@@ -32,6 +32,10 @@ GRAFT, EACH = os.environ.get("GRAFT", "0") != "0", os.environ.get("EACH", "0") !
 # moves and talks (frames of filmed speakers); the brain's own eye decides where to look, by its race and its hold, at
 # the page's rate; the cortex answers for the window the eye is on; the mouth has its drive, as on the page.
 SCENE = os.environ.get("SCENE", "0") != "0"
+# (2026-11-29 07:15) FAST=1: the brain's fast link beside the slow one (organic/stream.py `fast_link`). SOAK=n: before any
+# naming the brain LIVES n more captions of its childhood's reader with their photographs (links learning), as a
+# brain on the page will have lived before a thing is named to it: a grafted layer's links are then no longer empty.
+FAST, SOAK = os.environ.get("FAST", "0") != "0", int(os.environ.get("SOAK", 0))
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -90,7 +94,8 @@ if GRAFT:
 if getattr(ear, "singles", None) is not None:
     ear.singles_learn = True
 b.recall_each = EACH
-say(f"the brain of {HOME}; the ear's units: {ear.n_units()} ({'with' if GRAFT else 'without'} a layer for single stretches); recall by each unit's own link: {'yes' if EACH else 'no'}; {K} namings a word")
+b.fast_link = FAST
+say(f"the brain of {HOME}; the ear's units: {ear.n_units()} ({'with' if GRAFT else 'without'} a layer for single stretches); recall by each unit's own link: {'yes' if EACH else 'no'}; a fast link: {'yes' if FAST else 'no'}; {K} namings a word")
 
 
 def rows_of(path):
@@ -141,13 +146,17 @@ def name_in_scene(path, c):
 def hear(path, sight=None):
     """A clip heard. With `sight`: the eye holds that photograph and Hebb's rule runs (a naming); without: nothing is
     learned and what the clip calls up is given back."""
+    return hear_rows(rows_of(path), sight)
+
+
+def hear_rows(rows, sight=None):
     ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
     b.kind_trace[:] = 0
     b.kind_learn = sight is not None
     if sight is not None:
         b.sight.x = sight
     total, events = np.zeros_like(b.kind_trace), []
-    for row in rows_of(path):
+    for row in rows:
         b._hear_kinds(row, True, events)
         total += b.kind_trace
     for what, k, *w in ear.pause():
@@ -163,6 +172,10 @@ def first_five(path, w):
     return None if r is None else bool(has(w)[np.argsort(-(C @ unit(r)))[:5]].any())
 
 
+if SOAK:
+    for c in range(4000, 4000 + SOAK):
+        hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
+    say(f"lived {SOAK} more captions with their photographs before anything is named")
 files = {w: {} for w in WORDS}
 for w in WORDS:
     for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*.wav"))):
@@ -171,7 +184,8 @@ pick = np.random.default_rng(7)
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
 before, after, others, chance = [], [], [], np.mean([1 - (1 - has(w).mean()) ** 5 for w in WORDS])
 for t in range(TEACHERS):
-    snap = (b.kind_link.copy(), b.kind_time.copy(), b.sight_sum.copy(), b.sight_time, copy.deepcopy(ear.singles) if getattr(ear, "singles", None) is not None else None)
+    snap = (b.kind_link.copy(), b.kind_time.copy(), b.sight_sum.copy(), b.sight_time, copy.deepcopy(ear.singles) if getattr(ear, "singles", None) is not None else None,
+            None if getattr(b, "kind_fast", None) is None else (b.kind_fast.copy(), b.fast_held.copy()))
     plan = {}
     for w in WORDS:
         able = sorted(sp for sp, fs in files[w].items() if len(fs) >= K + 2)
@@ -189,6 +203,10 @@ for t in range(TEACHERS):
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
     if snap[4] is not None:
         ear.singles = snap[4]
+    if snap[5] is not None:
+        b.kind_fast, b.fast_held = snap[5]
+    elif getattr(b, "kind_fast", None) is not None:
+        b.kind_fast[:], b.fast_held[:] = 0, 0
     say(f"   teacher {t + 1}: before {share(before[-len(WORDS) * 2:])} ...")
 if SCENE:
     say(f"while a thing was being named, the eye's window was mostly on the picture held up for {np.mean(on_thing):.2f} of the time (the picture is a quarter of the frame)")
