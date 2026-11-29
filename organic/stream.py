@@ -45,11 +45,11 @@ class Race:
         self.acc, self.rate, self.noise, self.rng = np.zeros(n, np.float32), rate, noise, rng
 
     def step(self, drive, hold=0.0):
-        """`hold`: the drive of what is held now (the place the eye is on). The others race relative to the strongest
-        of all, the held one among them: while what is held is the strongest thing there is, the others are slow to
-        cross, and the act waits (2026-11-29 00:32; the fixation cells that compete with the saccade cells)."""
+        """`hold`: the drive of what is held now (the place the eye is on). Another gathers only by what it draws above
+        that; while what is held is the strongest thing there is, only noise can carry the eye off (2026-11-29 00:32,
+        01:24; the fixation cells that hold down the cells that launch a saccade)."""
         top = max(float(drive.max()), float(hold))
-        d = self.rate * drive / top if top > 0 else np.zeros_like(drive)
+        d = self.rate * np.maximum(drive - hold, 0) / top if top > 0 else np.zeros_like(drive)
         self.acc += DT * d + self.noise * np.sqrt(DT) * self.rng.standard_normal(len(d)) * (drive > 0)
         self.acc = np.maximum(self.acc, 0)
         k = int(np.argmax(self.acc))
@@ -367,21 +367,6 @@ class StreamBrain:
                     if self.pos is None:
                         self.pos = np.array(self.places[self.where][:2], np.float32)
                     self.target = self._pursuit_target()
-            if getattr(self, "hold", False):
-                # (2026-11-29 00:52) what the eye already holds in its window does not call it away: the other places
-                # are measured again on a picture in which the window the eye is on shows nothing (and nothing moves
-                # there). A place that overlaps the window draws only by what it has outside it.
-                H = self.frame.shape[0]
-                side = H // 2
-                r, c = (self.pos if (self.pursuit_tau and self.pos is not None) else self.places[self.where][:2])
-                r, c = int(np.clip(round(float(r)), 0, H - side)), int(np.clip(round(float(c)), 0, H - side))
-                out = self.frame.copy()
-                out[r: r + side, c: c + side] = np.median(self.frame.reshape(-1, self.frame.shape[2]), axis=0)
-                self.places_out = np.array([s_ for _, _, s_ in places(out)], np.float32)
-                if self.moving is not None:
-                    m = self.moving.copy()
-                    m[r: r + side, c: c + side] = 0
-                    self.moving_out = np.array([s_ for _, _, s_ in places(np.repeat(m[..., None], 3, axis=2))], np.float32)
             self.view = self._see()
         if self.frame is not None:
             self.ior *= np.exp(-DT / 1.0)
@@ -393,18 +378,14 @@ class StreamBrain:
                 drive = (still * sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
-            # (2026-11-29 00:32) `hold`: the place the eye is on takes part in the race as what holds it. Until now a
-            # saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the eye
-            # was a clock (0.45 s a stay on a speaker's face, 1.3 departures a second: experiments/gaze_exam.py). With
-            # `hold` the other places race relative to the strongest of all places, the fixated one among them (its
-            # drive as it stands, with no trace of its own past), so the eye stays while what it is on outdraws the
-            # rest and leaves as before when it does not. Off unless asked.
-            own = 0.0
-            if getattr(self, "hold", False) and getattr(self, "places_out", None) is not None:
-                moves = self.motion_drive and self.moving is not None and getattr(self, "moving_out", None) is not None
-                still = getattr(self, "still_draw", 1.0)
-                own = float(still * sal[self.where] / (sal.max() + 1e-8) + (self.moving_places[self.where] / (self.moving_places.max() + 1e-8) if moves else 0.0))
-                drive = (still * self.places_out / (sal.max() + 1e-8) + (self.moving_out / (self.moving_places.max() + 1e-8) if moves else 0.0)) * (1 - self.ior)
+            # (2026-11-29 00:32, 01:24) `hold`: the place the eye is on takes part in the race as what holds it. Until now
+            # a saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the
+            # eye was a clock (3.2 jumps a second on a speaker's face: experiments/gaze_exam.py). With `hold` another
+            # place gathers towards a saccade only by what it draws *above* the place the eye is on (the fixation cells
+            # hold the saccade cells down), so the eye stays while what it is on outdraws the rest; noise still lets it
+            # go. Two earlier forms (dividing by the strongest of all; measuring the others outside the window) did
+            # little or harm (docs/VISION.md 00:55, 01:24). Off unless asked.
+            own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
             drive[self.where] = 0.0  # a saccade goes elsewhere
             k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
             if k is not None:

@@ -7822,3 +7822,33 @@ less than twice a second and the face is in the window 0.85 or more; with the ho
 second. If so, the organic mechanism to build is habituation to what stays the same (a place's draw falling
 while it does not change and returning when it does), which infants show and which would also be the first
 thing in this eye that is learned from its own looking. If not, the suspect is wrong and I look again.
+
+### 2026-11-29 01:23 — What pulls the eye away: my suspect was half right, and the race itself is the clock
+
+Twelve clips (the eye as it is: the face in its window 0.74 of the time, 3.17 jumps a second):
+
+| what stands out unmoving draws the eye | the fixated place in the race (second form) | the face in the window | jumps a second |
+|---|---|---|---|
+| as always | no | 0.74 | 3.17 |
+| as always | yes | 0.69 | 2.79 |
+| not at all | no | 0.81 | 2.72 |
+| not at all | yes | 0.75 | 1.76 |
+
+- Said: with movement alone the eye jumps under twice a second and the face is in the window 0.85 or more.
+  **No: 2.72 jumps a second, 0.81.** What stands out unmoving does cost the face seven points, so the suspect
+  was real; but it is not why the eye cannot stay.
+- **Why it cannot stay is the race as I wrote it weeks ago:** every place's drive is taken relative to the
+  strongest, "so that the strongest crosses in about 1 / rate seconds". Whatever is in view, however faint the
+  strongest other thing, something crosses three times a second. A clock by construction, as the mouth was.
+- Both my mends kept that division and only added the fixated place to it; that cannot make an eye stay when
+  the neighbouring places, which overlap the window by half, draw nearly as much as the place itself.
+
+**The third form** (same switch, the other two taken out): another place gathers towards a saccade only by
+what it draws **above** the place the eye is on. Subtraction, not division: the fixation cells of the
+colliculus hold the saccade cells down, and a saccade is released when something outdraws what is held (or
+when what is held fades). Neighbours that share the face draw no more than the face's own place, so they do
+not pull; a still bright wall draws less than a face that both stands out and moves; noise still lets the eye
+go after some seconds. No number added. Everything that stands out keeps its draw (the diagnosis's zero was a
+diagnosis).
+**What I say (twelve clips):** 0.3–0.9 jumps a second; the face in the window 0.85–0.95; a stay with the face
+1.5–5 s. The same risk as before: an eye held by something that is not the face.
