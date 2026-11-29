@@ -524,6 +524,16 @@ class StreamBrain:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
             if getattr(self, "sync_drive", 0) and getattr(self, "sync_places", None) is not None and len(self.sync_places) == len(drive):
                 drive = drive + float(self.sync_drive) * self.sync_places * (1 - self.ior)  # (2026-11-29 14:19) see _sync_update
+            if getattr(self, "prio_tau", 0):
+                # (2026-11-29 15:25) `prio_tau`: a priority map with memory. Each place's draw is the leaky integral of what
+                # drew it over the last `prio_tau` seconds, not the moment's alone, so a talking face keeps its draw
+                # through a pause and agreement with the voice adds up over seconds (docs/VISION.md 15:25). In the
+                # animal, the colliculus's build-up cells and the priority maps of LIP and FEF hold and accumulate
+                # (Munoz and Wurtz 1995; Bisley and Goldberg 2010). The race then runs on the held map.
+                if getattr(self, "prio", None) is None or len(self.prio) != len(drive):
+                    self.prio = np.asarray(drive, np.float32).copy()
+                self.prio += (DT / float(self.prio_tau)) * (drive - self.prio)
+                drive = self.prio.copy()
             # (2026-11-29 00:32, 01:23) `hold`: the place the eye is on takes part in the race as what holds it. Until now
             # a saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the
             # eye was a clock (3.2 jumps a second on a speaker's face: experiments/gaze_exam.py). With `hold` another

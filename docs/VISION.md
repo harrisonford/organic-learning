@@ -9042,3 +9042,16 @@ inhibition that kept the eye from the speaker.
   synchrony that is *learned into* a look (14:12: a learned face-pointing look, but on one face no better than
   motion). Not adopted: synchrony, pursuit by the fovea and the weaker inhibition stay behind their switches, off;
   on one face none beats the hold alone (0.68), and a two-face page is not what Kris uses.
+
+### 2026-11-29 15:25 — A priority map with memory (said before)
+
+The eye weighs each moment afresh: a talking face loses its draw in every pause, and the voice's agreement is not
+added up. **Built, behind a switch** (`prio_tau`): each place's draw is the leaky integral of what drew it over the
+last `prio_tau` seconds; the race and the hold run on that held map. Biology: the colliculus's build-up cells and the
+priority maps of LIP and FEF, which hold and accumulate (Munoz and Wurtz 1995; Bisley and Goldberg 2010). The time
+constants (0.5 s and 1.5 s) mine.
+**What I say:** one face, the window's middle on the face 0.68 → **0.70–0.76** at 1.5 s (0.69–0.72 at 0.5 s), a stay
+with the face 1.15 → 1.4–2.0 s, jumps down by 0.1–0.3 a second. Two faces with synchrony at 1.5 s: the speaker's
+column **0.40–0.48** against the silent's 0.28–0.33 (its share of the faces' time 0.54 → 0.58–0.63). If one face
+falls under 0.66, a held map keeps the eye on what it has *left* (the inhibition no longer cuts the draw at once)
+and the jumps go back and forth.
