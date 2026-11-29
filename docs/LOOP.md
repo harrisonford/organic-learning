@@ -81,6 +81,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-sync-eye`** (2026-11-28 23:54; a few minutes): forty videos of people speaking, what changes in step with
+  the sound against the sound moved away → out/bench/sync_eye_lab.log, sync_eye_lab.png. Said before: VISION.md 23:54.
+- (INTERIM 23:53, the word bench: one voice, 3 units answering: raising voice 0.44, strangers' captions 0.20, the
+  word alone 0.19, same word 0.19; 17 units: 0.33 / 0.13 / 0.24 / 0.23; ten voices, 4 units: 0.21 / 0.16 / 0.17 /
+  0.20. The grown childhood is slow beside everything else: 2,500 captions at 5,537 s, so it ends about 03:30.)
 - **`organic-childhood-level`** (2026-11-28 23:25; waits for the word bench, then about 3 hours 20; MemoryMax 3200M): the
   hosted brain's childhood with the normalising front end (`FRONT=level`), then the page exam and the stage-by-stage
   lab → out/live_raised_level/, out/bench/live_childhood_top2_level_s0.log, page_exam_live_raised_level_s0.log,
@@ -2530,4 +2535,7 @@ Still Kris's own:
   finds the face. **Front-end lab:** each moment's bands over its level, smoothed over five bands: strangers' same
   word 0.54 → 0.75, nothing learned; our ear's per-band spread costs 0.07. **Built** `StreamEar(front="level")`;
   a childhood with it queued with its exam, said before.
+- 2026-11-28 23:54 Health at 23:53: the one known alert (`organic-photo`); 4.6 GB available, 372 GB free. Seven units
+  run; nothing more is started until the bench ends (memory). **The eye's probe written and started**
+  (`experiments/sync_eye_lab.py`: what changes in step with the sound), said before.
 

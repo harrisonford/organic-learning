@@ -1,4 +1,4 @@
-"""Does what moves in step with the sound show the eye where the speaker is? (2026-11-28 23:56; docs/VISION.md 23:56;
+"""Does what moves in step with the sound show the eye where the speaker is? (2026-11-28 23:54; docs/VISION.md 23:54;
 docs/RESEARCH_PAGE_GAP.md D2, D3; rule 12: "the fixations are not following my face as humans would".)
 
 No face detector and no template: the brain has an ear, and a talking face is the thing in view that changes when

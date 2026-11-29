@@ -7580,7 +7580,7 @@ because one word still gives the units three events and the link was taught on c
 **the ear's code 0.55–0.65 and the sound units 0.22–0.30.** If other voices do not move at all, a front end
 that makes strangers alike at the cochlea is undone by what is learned after it, and the units are the place.
 
-### 2026-11-28 23:56 — The eye's next probe: what moves in step with the sound (said before)
+### 2026-11-28 23:54 — The eye's next probe: what moves in step with the sound (said before)
 
 Kris: "the fixations are not following my face as humans would". The survey's most organic lead: a talking
 face is the thing in view that changes when the sound does, and a model finds the speaker from that alone.
