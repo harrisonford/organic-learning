@@ -8753,3 +8753,24 @@ adaptation what level division did); onsets alone 0.45–0.55, beside the best +
 the best +0.00–0.04; the talker's spectrum off 0.60–0.68 (better than the clip's own mean, 0.59, by being
 steadier) and with the best 0.74–0.78; elastic time on the best **0.76–0.84**, the largest gain, since eight equal
 spans make a slow "seven" and a fast one misalign.
+
+**Added 12:08, the lab** (595 strangers' single words; same word among the nearest other speaker's clip; chance 0.10):
+
+| what is done to the cochlea's output | same word | I said |
+|---|---|---|
+| the pattern in time | 0.56 | (0.54 before) |
+| each moment over its level, five-band smoothing (the best so far) | 0.75 | |
+| adaptation (PCEN), 400 ms / smoothed / 100 ms smoothed | 0.54 / 0.57 / 0.61 | 0.60–0.70; 0.70–0.78 |
+| onsets and offsets alone / beside the best | 0.53 / 0.76 | 0.45–0.55 / +0.00–0.03 |
+| modulations alone / of the best / **beside the best** | 0.44 / 0.60 / **0.79** | 0.35–0.50 / — / +0.00–0.04 |
+| the talker's spectrum off / with the best | 0.62 / 0.75 | 0.60–0.68 / 0.74–0.78 |
+| elastic time, on the best (200 words asked) | 0.78 | 0.76–0.84 |
+
+- **Adaptation as the machines do it (PCEN) is worse than dividing each moment by its own level** (0.61 at best
+  against 0.75): wrong by a wide margin; a running average per band over hundreds of milliseconds removes the
+  formants' slow shape along with the voice. The brain's fast, divisive gain across bands is what works here.
+- **Cortical modulations add the most** (0.75 → 0.79, at the top of what I said), the talker's spectrum nothing
+  once each moment is divided by its level, onsets +0.01, elastic time +0.03 on a subset.
+- So the cochlea and a front end can hand on a stranger's word at about 0.75–0.79 with nothing learned; the loss
+  is after (the ear's learned code 0.47–0.53, the units 0.19–0.22). What the learned stages do with many voices
+  is the question, and the diet the answer seen so far.
