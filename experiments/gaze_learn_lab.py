@@ -41,6 +41,8 @@ def place_motion(mv):
 store = np.memmap(os.path.join(VD, "frames_64.u8"), np.uint8, "r").reshape(-1, 64, 64, 3)
 vids = [v for v in map(json.loads, open(os.path.join(VD, "videos.jsonl"))) if v["frames"] >= 30]
 w, mean_code, n = np.zeros(256), np.zeros(256), 0
+SHUFFLE = os.environ.get("SHUFFLE", "0") != "0"  # (2026-11-29 11:37) the control: each frame's movement paired with another frame's places
+last_pm = None
 for k in range(FRAMES):
     v = vids[int(rng.integers(len(vids)))]
     i = v["start"] + int(rng.integers(1, v["frames"]))
@@ -51,6 +53,8 @@ for k in range(FRAMES):
     if mv is None:
         continue
     pm, pc = place_motion(mv), place_codes(b)
+    if SHUFFLE:
+        pm, last_pm = (last_pm if last_pm is not None else pm), pm
     n += 1
     mean_code += (pc.mean(0) - mean_code) / n
     if pm.max() <= 1e-6:
@@ -70,7 +74,8 @@ for a_ in ann["annotations"]:
 th = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
 ids = json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json")))
 r2 = np.random.default_rng(0)
-res = {"learned from motion": [], "contrast (as the eye has it)": [], "chance": []}
+res = {"learned from motion": [], "contrast (as the eye has it)": [], "chance": [], "the middle place and the one under it": []}
+each_place = []
 for word in ["dog", "cat", "pizza", "horse", "bird", "bed", "train", "giraffe"]:
     cand = [k for k in r2.permutation(len(ids))[:40000] if any(nm == word for nm, _ in boxes.get(ids[k], []))][:60]
     for k in cand:
@@ -92,4 +97,8 @@ for word in ["dog", "cat", "pizza", "horse", "bird", "bed", "train", "giraffe"]:
         res["learned from motion"].append(np.mean([holds(*PLACES[j]) for j in np.argsort(-score)[:2]]))
         res["contrast (as the eye has it)"].append(np.mean([holds(r, c) for r, c, _ in sorted(places(img), key=lambda p: -p[2])[:2]]))
         res["chance"].append(np.mean([holds(*PLACES[j]) for j in r2.choice(9, 2, replace=False)]))
+        res["the middle place and the one under it"].append(np.mean([holds(16, 16), holds(32, 16)]))
+        each_place.append([holds(*pl) for pl in PLACES])
+ep = np.mean(each_place, axis=0)
+say("each place alone, how often it holds the thing: " + ", ".join(f"{pl} {v:.2f}" for pl, v in zip(PLACES, ep)) + f"; the best two fixed places, chosen afterwards: {np.sort(ep)[-2:].mean():.3f}")
 say(f"STILL PHOTOGRAPHS ({len(res['chance'])}), the two places ranked highest hold half of an outlined thing: " + "; ".join(f"{k} {np.mean(v):.3f}" for k, v in res.items()))

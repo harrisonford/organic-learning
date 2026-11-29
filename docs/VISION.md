@@ -8712,3 +8712,23 @@ half of an outlined dog, cat, pizza, horse, bird, bed, train or giraffe? (The ey
 learns, but at 64 pixels with a code of colour and texture it will learn mostly "not sky, not wall" and lift little.
 If it is under 0.24, the one-stage eye's code of a place cannot carry what makes a thing move, and the deeper eye
 (S3 sees a head) should be its input.
+
+**Added 11:37, motion as the teacher, seed 0:** the two places the learned priority ranks highest hold the named
+thing **0.289** of the time (contrast 0.230, chance 0.214; 480 photographs, 19,727 pairs of frames). Said 0.25–0.32:
+held. Before believing it, two controls and two seeds more, said before they run: (1) the same rule with each
+frame's movement paired with another frame's places (shuffled): **at chance, 0.20–0.23**; (2) where things are in
+COCO photographs regardless of what they look like (each place alone, and the middle place with the one under it):
+the middle pair **0.26–0.30**, which would mean the priority learned little beyond "look at the middle, low", the
+place where things are in both videos and photographs; then the gain is a position, and I say so. Seeds 1 and 2:
+0.27–0.31.
+
+**Added 11:46, the controls: it learned a position, not a thing.** Seeds 1 and 2: 0.285 and 0.289 (said 0.27–0.31).
+But **the middle place with the one under it, chosen without looking at anything, holds the thing 0.295** of the
+time (the middle place alone 0.33; the best two fixed places 0.303), at or above the learned priority; and **with
+movement paired to the wrong frame's places, the rule still reaches 0.271** (said 0.20–0.23: wrong). So what the
+priority learned is mostly where things are in a picture (the middle, low: in video and photographs alike things
+are framed there) and what a framed thing's place looks like on average, not what moving things look like. The
+honest gain of motion over its shuffled control is 0.015, inside the noise of 480 photographs.
+**And the eye's contrast (0.23) is worse than looking at the middle (0.33).** A plain centre bias, which infants
+have, would put the eye on the named thing more often than anything the eye does today. That is worth knowing
+before any of this goes on the page: there the hold and the drive from motion already do the work.

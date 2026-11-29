@@ -2738,4 +2738,9 @@ Still Kris's own:
   0.12–0.13). **With words tied to what the eye looks at: worse** (0.07): the eye's most salient places hold the
   named thing 0.23 of the time against 0.21 at chance. In still photographs the eye has nothing to look for; motion,
   faces and things held up are what the next childhood needs (video, or the page).
+- 2026-11-29 11:46 **Motion as the teacher of where to look: it learned a position** (0.285–0.289, the fixed middle pair
+  0.295, the shuffled control 0.271). In still photographs the middle (0.33) beats the eye's contrast (0.23). Nothing
+  to put on the page. The eye's lessons of the morning: depth helps crops; time at the top helps only against its
+  controls; in still photographs it has nothing to look for. The next eye work wants video with named, moving things
+  (Localized Narratives, Kris's call) or the page itself.
 
