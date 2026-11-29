@@ -73,6 +73,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-order-lab`** (2026-11-28 22:07; about 40 minutes): ordered links between sound units over reader 2's life,
+  with chance-partner and frequency controls → out/bench/order_lab_s0.log. Said before (after a smoke run was
+  seen, as recorded): VISION.md 22:07.
 - **`organic-childhood-grown`** (2026-11-28 22:04; MemoryMax 3200M; about 3 hours): the page's brain born with the grown
   layer lives the hosted brain's childhood → out/live_raised_grown/ (levels and childhood.npz),
   out/bench/live_childhood_top2_grown_s0.log. Said before: VISION.md 22:04 (sound 0.055–0.08; hosted only if no
@@ -2464,4 +2467,7 @@ Still Kris's own:
 - 2026-11-28 22:04 **The grown layer on readers 1 and 3: 0.061 and 0.069** (prototypes 0.060 and 0.095): not fitted
   to one voice. `LiveBrain(ear_units="grown")`; **a childhood for the page's brain with the layer started**, said
   before; it is hosted only if no worse.
+- 2026-11-28 22:07 **The sequences path begun** (`experiments/order_lab.py`): asymmetric Hebbian links between the
+  grown layer's units, one stretch back, against chance-partner links and frequency; the life run started, said
+  before (the smoke run's numbers were seen first and are recorded as such).
 

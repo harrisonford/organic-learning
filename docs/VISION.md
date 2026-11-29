@@ -7210,3 +7210,33 @@ with this layer → out/live_raised_grown/. The hosted brain's childhood ended a
 against 0.089), the letters unchanged (they do not pass through the layer). **It is hosted only if the sound
 is no worse than 0.06 and the page test passes;** what Kris would notice on the page is nothing, and I will
 say so: this is the structure he asked for underneath, at no loss, not a new behaviour.
+
+### 2026-11-28 22:07 — The first step towards words: does order leave something in links between sound units?
+
+**Why now.** The second survey's weightiest line: no reader in the brain is a flat sum over a word; cells
+sensitive to order and to combinations integrate 80 to 350 ms. Everything our ear learns is read as a sum over
+a caption. The path from association to words (docs/RESEARCH_SEQUENCES.md) begins with ordered links, and
+Kris's page test says the same from the other side: it does not answer in words because nothing in it holds a
+word as an order of sounds.
+
+**The observation** (`experiments/order_lab.py`, on the stretches written out at 18:05): single stretches go
+to a layer wired by use (`organic/grown.py`, 1,024 units); between its units a link grows by Hebb's rule from
+the units that answered the stretch before to those that answer this one. Asymmetric, one stretch back,
+nothing else: no hand-made pairs or triples. Two controls learned in the same pass: the same rule with "the
+stretch before" replaced by another stretch of the same caption at chance (what merely goes together: the
+voice, the topic, the layer's habits), and bare frequency. Read on held-out captions: where the unit that
+answers a stretch stands among the 1,024 when they are ranked from the stretch before.
+
+**What I say, and what I had already seen.** Before any run I expected: ordered links put the unit among the
+first ten for 10–20% of steps (median place 120–200), chance-partner links 4–6% (about 300), frequency about
+3%. Then the smoke run (150 captions only) printed: ordered 0.067 (median place 164), chance partner 0.018
+(170), frequency 0.002. So this is no longer blind, and I say what the smoke changed: the chance-partner links
+do far better on the median than I expected (the layer's units go together within a caption), so the median
+will not separate the two much; the first ten will.
+**For the whole life: ordered links 0.10–0.20 among the first ten, chance-partner links 0.02–0.04; median
+places both under 150 and within 40 of each other.** If the ordered links are not at least three times the
+chance-partner links on the first ten, order is leaving little beyond co-occurrence, and one stretch back is
+too short or the units too coarse.
+**What it would mean:** a link that knows what sound follows what is the raw material for a chunk (a run whose
+steps are predictable, bounded by steps that are not), which is the survey's account of how a word is found in
+a stream with no pauses between words.
