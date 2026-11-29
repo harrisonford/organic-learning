@@ -9228,3 +9228,26 @@ before the namings and at the end). Against no rests (0.66; reading as it is), a
 (10 × what was lived). **What I say:** with the budget, the teacher's word **0.75–0.85** and reading unchanged (within
 0.01 of rank); without the budget, the word 0.60–0.70 and reading **worse** (the last 300 captions outweigh the
 childhood's).
+
+**Added 18:40, rests in a life** (draw 7; a rest right after the namings and one after every 10 later captions; all
+three with the reading measure, so comparable among themselves):
+
+| | the teacher's word / strangers | reading its childhood's captions: photo's rank (0 best, chance 0.5) / among first 50 |
+|---|---|---|
+| before the namings | 0.12 / — | 0.178 / 0.12 |
+| no rests | 0.58 / 0.24 | 0.114 / 0.13 |
+| **rests, fixed budget (716 each)** | **0.88 / 0.38** | 0.147 / 0.09 |
+| rests, 10 × what was lived | 0.78 / 0.32 | 0.229 / 0.05 |
+
+- Said: with the budget 0.75–0.85 (0.88, over) and reading unchanged (**wrong**: rank 0.147 against no rests' 0.114);
+  without the budget 0.60–0.70 (**wrong**, 0.78) and reading worse (right, 0.229).
+- **Rests with a fixed budget keep a name through a life (0.88 against 0.58) and cost some of what the brain knew**
+  (its own captions' photographs found less well than with no rests, though still better than before the 300
+  captions). Without the budget the cost is large and the name is kept less. Replay that is only of the recent
+  favours the recent; in the animal, consolidation interleaves the old with the new (the survey's fourth), and this
+  replay has nothing old in it.
+- The no-rest arm reads 0.58 here and 0.66 at 16:48 on the same draw: the reading pass itself (150 captions heard
+  through the ear, whose units keep learning) shifts the brain a little. Comparisons are within this table.
+- **Next, said before: the trade-off,** rests less often (every 50 captions, budget 716) and the same rests with a
+  smaller budget (every 10, budget 240). **What I say:** every 50: the word 0.82–0.90, reading 0.115–0.130; budget 240:
+  the word 0.70–0.82, reading 0.115–0.130.

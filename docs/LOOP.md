@@ -81,9 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-rest-a`, `organic-teach-rest-b`** (2026-11-29 18:23; about 25 minutes): rests every 10 captions in the
-  later life (budget or none) against no rests, with a reading measure of the childhood's captions →
-  out/bench/teach_rest_*.log. Said before: VISION.md 18:22.
+- **`organic-teach-rest2-a`, `organic-teach-rest2-b`** (2026-11-29 18:41; about 12 minutes): rests every 50 captions,
+  and every 10 with a smaller budget → out/bench/teach_rest50_budget.log, teach_rest10_budget240.log. Said: VISION.md 18:40.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2823,4 +2822,7 @@ Still Kris's own:
   work (one sleep after namings and captions), with tags by agreement (waking reactivation).
 - 2026-11-29 18:22 One sleep after namings and 300 captions: 0.62 whatever the tags; the naming is overwritten in the fast
   link before it can be replayed. Rest must come soon after learning. Rests in a life with a reading measure, running.
+- 2026-11-29 18:40 **Rests in a life:** with a fixed budget a name is kept (0.88 vs 0.58 with no rests) at some cost to
+  reading the childhood's captions (photo rank 0.147 vs 0.114); without the budget 0.78 and a large cost (0.229). The
+  trade-off running.
 
