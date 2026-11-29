@@ -7282,3 +7282,36 @@ answer): rank 366 at 2,500 (said 345–375) and **0.062, rank 260 over the life*
 2,048 units, 16%** (I said about a quarter; auditory cortex's own figure is 16% of cells for half the
 spikes, which is a coincidence of the spread I chose and not a result); but 229 units had not yet answered
 anything: a cell with a low target waits long for its threshold to fall. Its whole life is still running.
+
+### 2026-11-28 22:47 — Kris's test, and the lesson: I was not measuring what he does. The page exam
+
+**Kris, 22:40, after the page:** his "pizza" is not recognised at all, typed text is; the eye does not follow
+his face as a person's would; typed questions ("do you like pizza") get no response; "validation through the
+kid a app is failing immensely how can we make it so training and then experience on kid a app is more
+aligned". He likes that it never stops learning as it is used ("that feature is killer"). Slow, organic, no
+quick wins; work through the night; reports and drafts to his email.
+
+**He is right, and it is the method that failed, not only the brain.** Every number I reported for the ear
+today was "a whole caption, read by the voice that raised the brain, finds its photograph". Kris says one
+word, in his voice, through his microphone, in his room. That is three steps away from anything I measured,
+and I let good numbers stand for a brain that does nothing he tries. From now on (**rule 12**) a brain is
+examined as he uses it before anything is claimed for it or hosted, and that exam is reported first.
+
+**The page exam** (`experiments/page_exam.py`): the raised brain, through the page's own code (its ear, its
+letters, its recall among its childhood's photographs), nothing learning. One score for everything: of the
+five photographs a recall brings up first, is one a photograph of the thing named? A ladder, to see where it
+breaks: the word typed alone; typed in a question; a whole caption with the word in the childhood's voice;
+the same in voices never heard; the word alone in voices never heard (a public set of single spoken words by
+thousands of speakers, being fetched: Speech Commands, CC BY 4.0, 2.3 GB, for measuring only. I fetched it
+without asking because it is small, open and only an exam; data to *raise* a brain on remains Kris's call).
+
+**A first look, two words and six items each (the smoke run; not a result):** typed alone 1.00; in a question
+0.67; a caption in its own voice 0.58; captions in other voices 0.17, which is chance (0.17).
+**What I say for the full exam (ten words, forty items each):** typed alone 0.9–1.0; in a question 0.6–0.8
+(the other words of the question pull other photographs in); its own voice 0.45–0.65; **other voices at chance
+(within 0.05 of it); single words in other voices at chance.** That is: the ear this brain has is an ear for
+one voice. The household of thirty voices (13:50) said the same in another way and I filed it as a failed
+probe instead of as the page's main fault.
+**And it answers nothing in words because it has no way to put a word out:** the letters go in as hashed runs
+that cannot be read back, and the mouth's shapes are not tied to what it hears. That is the sequences path
+(the ordered links of 22:30 are its first step), and it is a build, not a tuning.

@@ -57,6 +57,14 @@ The loop's wakeups fire only while the session is alive: nothing a life needs ma
     fixations not on things, the voice). Surveys go to docs/RESEARCH_*.md with checked references (generic queries
     only). The page and the scores choose where to look; biology chooses what is adopted.
 
+12. **A brain is examined as Kris uses it** (Kris, 2026-11-28 22:40: "validation through the kid a app is failing
+    immensely how can we make it so training and then experience on kid a app is more aligned"; "keep sending me
+    reports and drafts to my email"). Before anything is claimed for a brain or it is hosted: the page exam
+    (`experiments/page_exam.py`: voices never heard, single words, typed questions, through the page's own code;
+    gaze on a face to be added), reported first; retrieval in the raising voice second. Raising moves towards the
+    page's conditions (many voices, single words, video with people). It never stops learning: every design keeps
+    that. Reports and drafts go to his email without being asked again.
+
 ## Keeping the loop alive (2026-11-24)
 - **Queues share one memory gate (2026-11-26):** several queue scripts gating on "3.3 GB available" can all pass in the
   same minute when a job ends and start together (four were waiting at once on 2026-11-26). New queue scripts
@@ -73,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-fetch-words`** (2026-11-28 22:44): Speech Commands v0.02 (CC BY 4.0, 2.3 GB) → ~/datasets/speech_commands/v2,
+  for the page exam only. **A survey by an agent** (22:44): docs/RESEARCH_PAGE_GAP.md (talker normalisation, single
+  words, faces, aligning raising with live use).
 - **`organic-two-voices-grown2`** (2026-11-28 22:30; MemoryMax 2800M; about 90 minutes beside the childhood): the
   two-voice life again with `MAXU=2500` as the prototypes' had (the first start lacked it: stopped; its reading at
   2,500 kept: 0.035 / rank 374) → out/bench/two_voices_top2_top_allborn_grown_s0.log. Said before: VISION.md 21:12.
@@ -2485,4 +2496,9 @@ Still Kris's own:
   first reading, 0.035 / 374 against the prototypes' 0.033 / 358, kept). Own threshold with the target halved:
   0.062 / rank 260 over the life (the count 0.072–0.082). Own targets: use as unequal as cortex's (16% of units for
   half the activity) at rank 386 against 366, a tenth of the units not yet used at 2,500; its life runs.
+- 2026-11-28 22:47 **Kris tested the page (22:40): his voice is not recognised, the eye does not follow his face,
+  questions get nothing; "validation through the kid a app is failing immensely".** → rule 12, memory. **The page
+  exam written** (`experiments/page_exam.py`); a first look says the ear is an ear for one voice (other voices at
+  chance). Single spoken words by many speakers being fetched for it; a survey on talker normalisation and faces
+  started. Reports to his email from tonight.
 
