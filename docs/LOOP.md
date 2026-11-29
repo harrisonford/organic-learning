@@ -73,6 +73,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-childhood-grown`** (2026-11-28 22:04; MemoryMax 3200M; about 3 hours): the page's brain born with the grown
+  layer lives the hosted brain's childhood → out/live_raised_grown/ (levels and childhood.npz),
+  out/bench/live_childhood_top2_grown_s0.log. Said before: VISION.md 22:04 (sound 0.055–0.08; hosted only if no
+  worse than 0.06 and the page test passes: `~/kid-a/live/host_level.sh`).
+- (READ 22:02: `organic-online-grown-top` 0.061 / rank 284 (prototypes 0.060 / 248); `-top3` 0.069 / 212 (0.095 / 222).)
 - **`organic-units-own2`** (2026-11-28 21:55; about 40 minutes): each cell's own threshold with the target halved, with
   each cell its own target, then whole lives → out/bench/units_own2_*.log. Said before: VISION.md 21:55.
 - (READ 21:54: `organic-units-own`: ranks 370 / 380 / 384 at steps 0.01 / 0.03 / 0.1; the count 338–364.)
@@ -2456,4 +2461,7 @@ Still Kris's own:
   per cell; equal use is not biology; no reader in the brain is a flat sum over a word. **Each cell's own
   threshold does the count's work** (ranks 370–384 against 338–364; none idle); the target turned out to set the
   layer's sparseness. Next on the bench, said before: the target halved, each cell its own target, whole lives.
+- 2026-11-28 22:04 **The grown layer on readers 1 and 3: 0.061 and 0.069** (prototypes 0.060 and 0.095): not fitted
+  to one voice. `LiveBrain(ear_units="grown")`; **a childhood for the page's brain with the layer started**, said
+  before; it is hosted only if no worse.
 

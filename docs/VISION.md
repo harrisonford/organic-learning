@@ -7184,3 +7184,29 @@ seeds.
    first.** Biology's unequal use stays in whatever it costs, unless the cost is large (more than 60 places),
    in which case that is a finding to understand, not a setting to quietly drop.
 3. Whole lives of both (the count gave 0.072 / 0.077 / 0.082). **0.06–0.08.**
+
+### 2026-11-28 22:04 — The layer on two other readers; a childhood for the page's brain with it (said before)
+
+**Readers 1 and 3 in the one-pass probe, whole lives** (the born ear, seed 0; the control at chance):
+
+| reader | the grown layer | the prototypes | I said |
+|---|---|---|---|
+| 1 | **0.061** (rank 284) | 0.060 (248) | 0.04–0.055 |
+| 2 (bench, three seeds of the layer) | 0.077 (246) | 0.089 (214) | |
+| 3 | **0.069** (rank 212) | 0.095 (222) | 0.065–0.085 |
+
+Reader 1 over what I said, reader 3 inside it. **The bench was not fitted to one voice.** Across the three
+readers the layer keeps the prototypes' median rank on one, loses about thirty places on two; on the score it
+is level on one and a fifth to a quarter under on two. At the end of each life: about 2.7 units of a thousand
+answer a stretch, every unit in use, the layer at rest to 1e-6, and of some sixty million links tried about
+one in fifteen outlived its pruning.
+
+**For the page:** `LiveBrain(ear_units="grown")` gives a newborn the layer; a brain that is loaded keeps the
+ear it has. **Running** (`organic-childhood-grown`, about three hours): the childhood the hosted brain had
+(reader 2's 8,927 captions with their photographs and letters, 10.4 hours on the clock) lived by a brain born
+with this layer → out/live_raised_grown/. The hosted brain's childhood ended at: sound 0.076 of 1,000 (rank
+242), typed letters 0.094.
+**What I say:** the sound 0.055–0.08 (level with the hosted brain within the noise, as the bench's 0.077
+against 0.089), the letters unchanged (they do not pass through the layer). **It is hosted only if the sound
+is no worse than 0.06 and the page test passes;** what Kris would notice on the page is nothing, and I will
+say so: this is the structure he asked for underneath, at no loss, not a new behaviour.
