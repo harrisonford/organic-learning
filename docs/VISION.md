@@ -8365,3 +8365,22 @@ keeps to it. The four readings (as it is, the hold, habituation, both) are being
 after another (`organic-gaze-fixed`). **What I say, modestly:** the hold: the jumps halved, the face in the
 window within 0.04 of "as it is" either way; habituation: within 0.03 of without it. Those four are the first
 I will treat as the eye's exam.
+
+### 2026-11-29 09:08 — The eye's exam on its written list: the first readings that can be compared
+
+Thirty clips, the same thirty for all four (out/bench/gaze_exam_clips_n30_s0.json), the page's rate:
+
+| | the face in the window | quartiles over clips | above chance | jumps a second | a stay with the face |
+|---|---|---|---|---|---|
+| as it is | 0.78 | 0.67 / 0.87 / 0.90 | 29 of 30 | 1.75 | 0.70 s |
+| the hold (on the page) | **0.82** | 0.76 / **0.92** / 0.94 | 28 of 30 | **0.84** | **1.15 s** |
+| habituation alone | 0.79 | 0.69 / 0.87 / 0.93 | 28 of 30 | 1.72 | 0.75 s |
+| the hold with habituation | 0.81 | 0.77 / 0.92 / 0.94 | 28 of 30 | 0.86 | 1.10 s |
+
+Said (08:46): the hold halves the jumps and moves the face within 0.04 either way; habituation within 0.03. Held.
+- **The hold, read fairly at last:** half the jumps, a stay with the face two thirds longer, the typical clip
+  0.87 → 0.92 and the weakest quarter 0.67 → 0.76; one clip of thirty more where the eye is held by something
+  else. A modest gain, and the one Kris will see is the slower, longer looking.
+- **Habituation to what does not change: nothing**, with or without the hold. Off, not adopted.
+- These four replace every reading of the eye's exam taken before 08:24 (each was on its own thirty clips,
+  because the collection grows under the exam: 08:46).

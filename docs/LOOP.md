@@ -2685,4 +2685,8 @@ Still Kris's own:
   different sets of clips; on the same thirty it adds nothing and is not adopted. The hold does hold on the same
   clips (0.86 → 0.89, jumps 1.78 → 0.80, no clip lost). The eye's exam now writes its clips down and keeps to them
   (`organic-gaze-fix` is making the list: out/bench/gaze_exam_clips_n30_s0.json).
+- 2026-11-29 09:08 **The eye's exam on its written list** (the first comparable readings): the hold 0.82 from 0.78,
+  half the jumps, stays two thirds longer, one clip more lost; habituation nothing (off). LIVE decision 32
+  corrected again. **Kris, about 09:05: the model is now Opus 5.5 ("se nos acabó fable"), "puedes seguir
+  mejorando".** Commit attribution changes accordingly. The page has not been used since the 03:13 test.
 

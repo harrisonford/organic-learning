@@ -306,6 +306,10 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     thirty clips, idle: the face in the window 0.89 from 0.86, 0.80 jumps a second from 1.78, a stay 1.24 s from
     0.85 s, and no clip lost to something else (30 of 30 above chance both ways). The hold is a plain gain on this
     exam, not a mixed one. (Habituation to what does not change was tried on top, 08:03 to 08:20: nothing; off.)
+    **Corrected again 09:08:** the 08:20 reading was not on the same clips either (the video collection grows, so the
+    exam's thirty changed between runs; VISION.md 08:46). On the written list of thirty: the face in the window 0.82
+    from 0.78, the typical clip 0.92 from 0.87, 0.84 jumps a second from 1.75, a stay 1.15 s from 0.70 s, and 28
+    clips of 30 above chance from 29. A modest gain, mostly in how long it looks.
 33. **A thing can be named to it** (2026-11-29 03:12; `SINGLES=1`, `EACH=1`, the defaults in `brain_service.py`;
     organic/hear_stream.py `add_singles`, organic/stream.py `grow_kinds` and `recall_each`; VISION.md 2026-11-29
     00:38 to 03:13). Kris, 22:40: his spoken word is not recognised; "how can we make it so training and then
