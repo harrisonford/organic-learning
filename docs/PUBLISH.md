@@ -406,4 +406,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the layer whose wiring comes about by use, the ordered links, the eye's exam and the hold, the three surveys'
   citations. Three references added to REFERENCES.md for the new section, none opened by hand. The childhood with
   the normalising front end is marked [pending] in the text.
+- **2026-11-29 07:44, a correction draft 14 must carry.** Draft 13's section "When a person uses it" ends on the
+  brain that "finds the teacher's word 64 times in 64, and loses nothing it could do before". True of that exam, and
+  it leaves out what was found four hours later (VISION.md 07:15 to 07:42): that brain learned a name because its
+  added units' links were empty; as it lives the same naming falls (0.69 after half an hour of speech heard; 0.34
+  in a brain ten hours old), and a fast link beside the slow one is what restores it (0.92 to 0.97; a memory of
+  minutes, faded to the slow link's level after about twenty). The section should end on that: two learning
+  systems, the second not yet joined to the first by any consolidation. Kris was told in night report 4.
 
