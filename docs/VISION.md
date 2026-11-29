@@ -8043,3 +8043,24 @@ go wrong for Kris; it does not replace his try.
 naming 0.16; chance 0.17)**; strangers saying the words 0.44. Said 0.80–0.95: held, at the low end. Against the
 photograph filling the eye (1.00): a held-up picture in a busy view, with the brain's own eye free, costs about
 a naming in six. The page's brain, as it now is, learns a name from three namings in a scene like the page's.
+
+### 2026-11-29 04:03 — The childhood with the grown layer: no worse, and held back from the page for a reason
+
+The hosted brain's childhood (reader 2's 8,927 captions, 10.4 hours on the clock) lived by a brain born with the
+layer whose wiring comes about by use (`out/live_raised_grown`):
+
+| | grown layer | the hosted brain's childhood | I said |
+|---|---|---|---|
+| the sound, of 1,000 (median rank) | **0.070** (267) | 0.076 (242) | 0.055–0.08 |
+| typed letters, of 1,000 | 0.094 | 0.094 | unchanged |
+| page exam: typed / in a question | 0.90 / 0.50 | 0.90 / 0.50 | |
+| page exam: its own reader's captions | 0.48 | 0.52 | |
+| page exam: other voices' captions / strangers' single words | 0.18 / 0.17 | 0.21 / 0.18 | |
+
+As said: level within the noise, the letters untouched. It meets the line I drew for hosting (no worse than
+0.06). **I do not host it tonight**, and not for its numbers: at 03:12 the page's living brain was given the
+means to be named things, which is what Kris will try, and to put another brain under him now would change
+two things at once and throw away what the page's brain has lived. The grown layer's place is in the next
+brain that is raised, together with what the night found (units for single stretches from birth, recall by
+each unit's own link, the front end if its childhood bears it out), and that brain goes through all three
+exams first.
