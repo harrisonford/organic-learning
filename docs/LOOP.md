@@ -2672,7 +2672,7 @@ Still Kris's own:
   would be at 0.69 after half an hour without it).** Retention: 0.94 after 50 captions in between, 0.66 after 300
   (I said 0.50–0.75 and 0.25–0.50: too pessimistic); a memory of minutes. Ready on the page behind `FAST=1`, off
   (LIVE.md decision 34; kid-a commit local). Not built: consolidation, a key separate for each moment.
-- 2026-11-29 07:44 Night report 4 emailed to Kris (the page's naming fades as it lives; the fast link ready, off).
+- 2026-11-29 07:42 Night report 4 emailed to Kris (the page's naming fades as it lives; the fast link ready, off).
   PUBLISH.md has the correction draft 14 must carry. Nothing is running. Next from the queue that does not wait for
   him: the eye's habituation to what does not change (item 4), as a probe with its exam.
 
