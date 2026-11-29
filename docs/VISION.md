@@ -8569,3 +8569,17 @@ An agent's survey, rule 11; most sources opened, about seventeen through search 
   random weights; the time stage on shuffled frames.
 - **Flagged (Kris, 28th, 16:50):** fixed widths and pooling, a probe of what depth buys; the organ that follows is
   to grow its units and form its fan-in by co-activity.
+
+### 2026-11-29 10:15 — The four-stage eye, depth alone first (said before)
+
+`experiments/eye_stack_probe.py`, the survey's stack: S1 the eye's own; S2 512, S3 1,024, S4 2,048 kinds on 3 × 3
+windows, max pooling 3 × 3 by 2 between (views 5, 11, 23, 47 pixels); each group of 32 kinds hears channels chosen
+by correlation; windows standardised channel by channel and set to unit length. Developed stage after stage
+(5,000 glances each, 64 windows a glance), each frozen before the next, by SoftHebb's rule (a softmax over a
+group's kinds; the winner Hebbian, the others anti-Hebbian) with the conscience the first layer has. The glances:
+half a held-out COCO photograph enlarged, as the brain's eye has it when it looks somewhere. Arm `random`: the
+same stack at chance, nothing developed. Measured by the crops' lift per stage and all together.
+**What I say** (the survey's figures, which I adopt; this run's S1 baseline about 3.2, dogs 1.45–1.6, cats 1.4–2.1):
+developed, the median **3.5–4.2** with all stages, **dogs 1.6–2.0, cats 1.6–2.2**, the first gain on dogs and cats at
+S3; random, within 0.3 of developed on the median. If dogs stay under 1.6 developed, more stages are not the lever
+and the eye's diet is (looking at whole things, gaze on them; and time at the top, which is the next arm).

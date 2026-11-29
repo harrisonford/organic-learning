@@ -81,6 +81,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-eye-stack-{dev,random}`** (2026-11-29 10:15; MemoryMax 3000M each; about 40 minutes): the four-stage eye,
+  developed by soft competition stage after stage, and the same at chance → out/bench/eye_stack_{dev,random}_s0.log.
+  Said before: VISION.md 10:15.
+- (READ 10:12: the survey on the eye's depth, docs/RESEARCH_EYE_DEPTH.md.)
 - **A survey by an agent** (2026-11-29 09:50): docs/RESEARCH_EYE_DEPTH.md (receptive fields along the ventral stream;
   deep vision by local rules; what teaches shape rather than texture; a proposed next probe for the eye).
 - **`organic-eye-depth-{photos,order,trace,shuffled}`** (2026-11-29 09:19; MemoryMax 2200M each; about an hour): a
@@ -2715,4 +2719,6 @@ Still Kris's own:
 - 2026-11-29 09:48 **`organic-photo` mended** (a withdrawn free model; the spare in its place; errors now carry the
   provider's words) and started; it resumes when today's share renews. Queue item 7 done.
 - 2026-11-29 09:49 Paper draft 14 built and emailed to Kris with a short morning report (in Spanish, as he now writes).
+- 2026-11-29 10:15 The eye's depth survey read (VISION.md 10:13); its four-stage probe started (developed and random),
+  said before. Flagged: fixed widths; the organ is to grow.
 
