@@ -8225,7 +8225,7 @@ is old stays in the slow link.
 If 2 does not fall, my account of why the combined brain cannot be taught is wrong and I look again before
 touching the page.
 
-### 2026-11-29 07:27 — The fast link: all four as said. And the question it raises at once
+### 2026-11-29 07:26 — The fast link: all four as said. And the question it raises at once
 
 Three namings, the teacher's own unheard word (chance 0.17):
 

@@ -36,7 +36,7 @@ SCENE = os.environ.get("SCENE", "0") != "0"
 # naming the brain LIVES n more captions of its childhood's reader with their photographs (links learning), as a
 # brain on the page will have lived before a thing is named to it: a grafted layer's links are then no longer empty.
 FAST, SOAK = os.environ.get("FAST", "0") != "0", int(os.environ.get("SOAK", 0))
-# (2026-11-29 07:28) AFTER=n: between the namings and the exam the brain lives n more captions with their photographs
+# (2026-11-29 07:26) AFTER=n: between the namings and the exam the brain lives n more captions with their photographs
 # (other sounds, other sights): is what was named still there, or written over?
 AFTER = int(os.environ.get("AFTER", 0))
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
