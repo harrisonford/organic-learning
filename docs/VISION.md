@@ -9146,3 +9146,24 @@ Tried as a second sleep after the 300 captions (they are replayed too). **What I
 0.80–0.90 against no sleep 0.60–0.72; with the second sleep the teacher's word **0.70–0.82** (the 300 captions'
 moments, replayed, overwrite part of what the first sleep gave). If it falls under 0.66, replay of whatever was
 heard is interference, and what is tagged must be what mattered (a word met with its thing in view), not all use.
+
+**Added 17:12, sleep on three draws, and its cost** (three namings of six words by five teachers, then 300 captions of
+other speech; the teacher's own word, never heard / strangers saying it):
+
+| draw of teachers | no sleep (fast link) | **one sleep, 10 replays** |
+|---|---|---|
+| 7 | 0.66 / 0.25 | **0.86** / 0.41 |
+| 8 | 0.57 / 0.21 | **0.89** / 0.34 |
+| 9 | 0.76 / 0.24 | **0.97** / 0.37 |
+| mean | 0.66 / 0.23 | **0.91 / 0.37** |
+| draw 7, a second sleep after the 300 captions | | 0.70 / 0.22 |
+
+- Said for the new draws: sleep 0.80–0.90 against 0.60–0.72: right for 8, over for 9 (both arms higher on that
+  draw). **On three draws, one sleep between naming and the rest of life keeps what was named (0.91 against 0.66)
+  and carries it to strangers' voices (0.37 against 0.23).**
+- **And the cost is as said:** a second sleep that replays the 300 captions too takes the teacher's word to 0.70
+  and strangers to 0.22, nearly back to no sleep (said 0.70–0.82: the low edge). Replaying *whatever* was heard
+  since the last sleep favours the last stretch of life over everything, the naming included. So sleep as built
+  helps only when what is tagged is what mattered. What decides that in the animal (novelty, reward, repetition,
+  how weakly a thing was learned) is the next question, and a survey is the next step, before any rule of mine.
+- Not on the page: the page's sleep stops the clock; giving it replay waits on what is tagged, and on Kris.
