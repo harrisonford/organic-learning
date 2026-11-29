@@ -1,4 +1,4 @@
-"""Untried biology for strangers' words, before anything is learned (2026-11-29 12:07; docs/VISION.md 12:07; Kris, about
+"""Untried biology for strangers' words, before anything is learned (2026-11-29 12:06; docs/VISION.md 12:06; Kris, about
 12:00: "probar biological mechanisms que no hemos probado").
 
 The measure of experiments/front_end_lab.py: 600 single words (ten words, sixty strangers each; Speech Commands, for

@@ -8733,7 +8733,7 @@ honest gain of motion over its shuffled control is 0.015, inside the noise of 48
 have, would put the eye on the named thing more often than anything the eye does today. That is worth knowing
 before any of this goes on the page: there the hold and the drive from motion already do the work.
 
-### 2026-11-29 12:07 — Kris: better at other voices, from untried biology and the state of the art. A first lab (said before)
+### 2026-11-29 12:06 — Kris: better at other voices, from untried biology and the state of the art. A first lab (said before)
 
 **Kris, about 12:00:** "tenemos que mejorar la capacidad de reconocer distintas voces, deep research y probar
 biological mechanisms que no hemos probado; quizás papers del SOTA de voice recognition pueden darnos biological
