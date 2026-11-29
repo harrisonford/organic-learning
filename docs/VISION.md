@@ -7991,3 +7991,19 @@ captions 0.52, other voices 0.21). **What I say:** typed unchanged (letters do n
 reader's captions within 0.08 of 0.52, either way (each unit's own link changes how old units are weighed, and
 I do not know the sign); other voices and single words still near chance, since nothing has been named to it.
 **If its own reader's captions fall under 0.40 it does not go on the page as it is.**
+
+### 2026-11-29 03:11 — One person naming a thing, on the bench, five teachers: three namings 0.90, one naming 0.64
+
+One person says each of six words alone in a life of 3,000 captions, a photograph of the thing in view each
+time; first five raising photographs hold the thing (chance 0.17).
+
+| | teacher 1 | 2 | 3 | 4 | 5 | all | I said |
+|---|---|---|---|---|---|---|---|
+| **three namings: the teacher's own unheard word** | 1.00 | 1.00 | 0.75 | 1.00 | 0.77 | **0.90** (55 of 61) | 0.60–0.85 |
+| three namings: strangers saying it | 0.45 | 0.37 | 0.41 | 0.38 | 0.45 | 0.41 | under 0.30 |
+| **one naming: the teacher's own unheard word** | 0.77 | 0.85 | 0.54 | 0.62 | 0.43 | **0.64** (44 of 69) | 0.40–0.60 |
+| one naming: strangers saying it | 0.28 | 0.53 | 0.36 | 0.28 | 0.38 | 0.37 | under 0.30 |
+
+Over what I said throughout, and wrong about strangers: a single person's few namings already carry some way
+to other voices. **A thing named once is found again two times in three; named three times, nine in ten.**
+That is the learning rate a person at the page would feel.
