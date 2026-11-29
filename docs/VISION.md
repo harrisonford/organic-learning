@@ -7873,3 +7873,20 @@ What this is: the first form in which what the eye is on matters to whether it l
 that knows a face. It stays on what outdraws the rest, and in two clips that is something else.
 **Running** (`organic-gaze-hold3b`): the same on all thirty clips, and the eye as it is on the same thirty with
 its jumps counted, so the two can be set side by side before anything goes on the page.
+
+### 2026-11-29 01:58 — The hold on thirty clips; the diet on a second seed; and the exam was not at the page's rate
+
+**The hold (subtraction) on all thirty clips:** the face's centre in the eye's window 0.77 of the time (as it
+is: 0.74), in the typical clip 0.90 (0.79); 0.97 jumps a second; a stay with the face 0.81 s (0.45); above
+chance in 27 clips of 30 (as it is: 30 of 30). The same picture as on twelve: no longer a clock, much better
+in the typical clip, and in one clip in ten held by something else.
+**The diet, speaker-disjoint, on a second seed** (other captions, another birth of the layer): the word alone
+by strangers **0.55 with the diet, 0.17 without** (chance 0.18); strangers' captions 0.34 against 0.21; the
+raising voice's 0.51 against 0.49. With seed 0 (0.70 against 0.19) that is two of three; the third runs.
+**A thing I had not matched to the page:** the page runs its eye's race at 1.6 a second (an infant's rate,
+set by hand on the 28th at 16:34), and the exam has been running the brain's own 3.3. So the "3.2 jumps a
+second" that I called what Kris saw is twice what the page does. The exam is being run again at the page's
+rate, as it is and with the hold (`organic-gaze-page-rate`), and only that reading decides whether the hold
+goes on the page. **What I say:** as it is at the page's rate, about 1.5 jumps a second and the face in the
+window about as before (0.70–0.78); with the hold, 0.4–0.7 jumps a second and the typical clip at 0.90 or
+more.
