@@ -1,5 +1,9 @@
 # Organic Learning: Small-Scale Experiments Toward Organic Intelligence, Without Backpropagation
 
+**Draft 15, 2026-11-29 (afternoon). Not for circulation.** Against draft 14: the voices survey's mechanisms tried
+(a paragraph in "When a person uses it", with the correction of a check we first read wrongly); "Following a face"
+added to "The parts"; the front-end childhood's result in place of its [pending]; two rows added to the table of
+wrong assumptions; the abstract's "no redesign" widened. No new figure. Eleven references to add, none opened.
 **Draft 14, 2026-11-29 (morning). Not for circulation.** Against draft 13: the end of "When a person uses it"
 corrected (naming through the grafted layer fades as the brain lives; a fast link beside the slow one; a memory
 of minutes); a new section "The parts, built to change and examined as used" (the sound units that come about by
@@ -39,10 +43,12 @@ That is as good as the same ear with its cortex and relay prepared in advance, a
 written words reach through the same eye. **Real time.** The same ear runs on a 10 ms clock with the same
 output, and is live on a web page behind a camera and a microphone. **In use.** When a person sat down at that
 page, it failed him: his spoken word found nothing. An exam that asks what he asked shows a stranger's single
-word found at chance (18% against 17%), and shows that no redesign of the sound layer moves it. A diet does: a
+word found at chance (18% against 17%), and shows that no redesign of the sound layer moves it, nor five
+mechanisms taken from machine speech and the auditory system. A diet does: a
 word said alone with its thing in view, about once in ten captions, takes a stranger's single word to 64%, and
 one person naming a thing three times is found again in that person's voice nine times in ten. We also report what did nothing (replay, a
-second layer, a staged childhood that stalls after picture books), six assumptions of ours that were wrong, and
+second layer, seven ways for the eye to stay with a face, a staged childhood that stalls after picture books),
+ten assumptions of ours that were wrong, and
 the limits: one seed so far for the hearing results, a visual cortex that is still prepared in advance, and
 scores far below those of trained speech-and-image models.
 
@@ -237,7 +243,8 @@ and asked at each stage whether the clip most like a clip, among all the other s
 (Figure 7, middle; chance 10%). In what the cochlea gives, 54%. In the code the ear learned from one voice,
 47%. At the sound units, where one unit wins each sound, 19%. The word is not lost at the ear's front; it is
 lost where the ear decides. (The front can also do better with nothing learned: letting go of loudness and
-smoothing neighbouring bands gives 75%. A childhood with that front end is running. **[pending]**)
+smoothing neighbouring bands gives 75%. A childhood with that front end is a little better at every stage, and
+spends most of the gain again in what it learns after the front: 53% in its learned code, against 47%.)
 
 The natural move was a better layer, so we tried six on a bench that scores a layer this way in minutes: few
 or many units answering each sound, one voice or ten raising it. None moved a stranger's single word off
@@ -251,6 +258,23 @@ stranger's whole sentence 39% instead of 20%. The units are no more alike for tw
 do not need to be: forty people saying "dog" with a dog in view write forty slightly different patterns onto
 the same photographs, and a forty-first overlaps enough of them. The thing in view is what is held constant;
 thirty voices reading thirty different sentences hold nothing.
+
+Voices are what machine speech has worked hardest on, so we went through what it and the auditory system do about
+them that we had not tried, each with what we expected written down first. A stage that keeps how fast energy
+changes in time and across frequency, the way auditory cortex is tuned **[check: Chi, Ru & Shamma 2005]**, set
+beside the front end, adds four points (79%). Adapting each band to its own recent past, as auditory nerve fibres
+do and as machine front ends now copy **[check: Wang et al. 2017]**, loses fourteen to twenty-one. Taking out the
+directions in which talkers differ, learned from other talkers or from pairs of one word in two voices, loses
+three to forty-seven; subtracting each talker's average voice, at the front or before the units, gains nothing.
+Graded units, each 10 ms of sound answering softly over many prototypes instead of one unit winning a run of
+syllables, make two strangers' words alike two and a half times as often (48% against 19%), and on the bench with
+photographs change nothing: a stranger's single word finds its thing 19% of the time without the diet and 62%
+with it. We also told part of this wrongly at first. We read the losses as showing that the code did not carry
+the voice, because when a stranger's nearest clip was the wrong word it was almost never by the same speaker. In
+that sample only one clip in five had a clip by its own speaker to be confused with, and chance would have made
+one error in two thousand a same-speaker one. Asked properly, a speaker's other word is among a clip's nearest
+tenth twice as often as chance. The voice is in the code, in the same directions as the word. A code can make two
+voices agree; what ties a word to a thing is what it was met with.
 
 A page has one person at it, so we asked the smallest version. One person names each of six things, alone,
 with the thing in view, and is examined later on recordings of theirs that were never heard. Named once: found
@@ -312,6 +336,27 @@ developed on video with a trace of its own recent activity, so that a thing seen
 next, did not move dogs at all; its units see an eighth of the picture and could not see a dog whole. The
 eye's next step is stages whose view grows to cover the thing.
 
+*Following a face.* A survey of how trackers and primates follow a thing told us first that our measure was
+wrong. An eye that never leaves the middle of the picture has the face in its window 84% of the time, more than
+ours. What a still eye cannot fake is the middle of its window on the face: ours 68%, the still one 49%. By that
+measure we tried seven things the survey and the animal suggested. A template of what the eye holds, learned
+while it holds it, as every working tracker has **[check: Bolme et al. 2010]**: pursued, it slides onto the
+background (46% to 52%); a template is only as good as its target, and this eye has none smaller than its window.
+A look worth staying on, learned by Hebb's rule from what changes when the voice does, on sixty videos the exam
+never uses: it points at faces (51%, against 3% when learned with another video's sound), and on one centred
+talking face it is no better than going where things move. So we made the exam where only the voice can help:
+two faces side by side and the sound of one. Over a second, the face whose change goes with the sound is the
+speaker's 61% of the time, where motion cannot tell (49%); infants look to the face that moves with a voice
+**[check: Kuhl & Meltzoff 1982; Lewkowicz 2010]**, and cells of the superior colliculus answer most to sight and
+sound that arrive together **[check: Stein & Meredith 1993]**. Given that as a draw, the eye's saccades chose the
+speaker more often than not, and then pursuit, which followed all the motion in and around the window, carried
+the eye into the middle, between the two. Pursuit by the motion near the middle of the gaze **[check: Lisberger
+& Westbrook 1985]** ended the sliding and cost the one-face exam four points; a weaker inhibition of return
+**[check: Smith & Henderson 2009]** changed nothing; a priority map that holds each place's draw for a second
+**[check: Bisley & Goldberg 2010]** sent the eye back and forth. The speaker ends with 52% to 54% of the time the
+eye spends on faces. None of the seven beats the plain hold on one face, and none went on the page. The eye
+weighs each moment afresh, where a person's preference is built from seconds of agreement.
+
 ## Raising it: a staged childhood
 
 Before any of this, the learner was raised in a small world of real photographs and of speech written by
@@ -343,15 +388,16 @@ way an organic intelligence should be brought up.
 ## What did nothing, and what we got wrong
 
 A good deal of what we built contributed nothing we could measure: replay of stored moments, awake and in
-sleep; a second cortical layer (+0.01), and again on video with a trace; habituation of the eye; dendritic
-branches on the word cells; our own Hebbian filters on enlarged pictures; and two ways for a word to come out.
+sleep; a second cortical layer (+0.01), and again on video with a trace; habituation of the eye, and seven ways for it to stay
+with a face; dendritic branches on the word cells; our own Hebbian filters on enlarged pictures; taking the talker
+out of the sound, three ways; and two ways for a word to come out.
 A chain of keys steered at every key by what is in mind types real words 84% of the time and the name of an
 unseen photograph's thing 4%: mostly "a". A word chosen whole by what is in mind answers a typed question with
 its thing 40% of the time and "where is the dog" with "the". With an eye that hardly tells a dog from a chair,
 neither could do better.
 
-More useful are the assumptions that turned out wrong. The first five made the learner look better or busier
-than it was, or a part of it worse; the sixth is the one this paper is built on.
+More useful are the assumptions that turned out wrong. Most made the learner look better or busier than it was,
+or a part of it worse; the sixth is the one this paper is built on.
 
 | What we assumed | What happened |
 |---|---|
@@ -362,6 +408,8 @@ than it was, or a part of it worse; the sixth is the one this paper is built on.
 | Enlarging a picture to fit the eye is harmless. | Half of what a small window can show is gone; our development "did nothing" only on pictures with half their detail missing. |
 | The ear has to be prepared: a developed cortex, a fitted relay, a schedule. | Each piece was removed with the loss written down beforehand. The relay cost about a point, as predicted. The cortex, expected to cost up to a quarter, cost nothing for any of three speakers. |
 | A good score on our test is a brain that works. | It found its own reader's sentences and nothing a person said to it. We had measured the one thing it could do. |
+| "The face is in the eye's window" measures following a face. | An eye that never moves from the middle of the picture scores higher than ours (84% against 82%). |
+| Errors almost never by the same speaker show the voice is not in the code. | In that sample chance would make one error in two thousand a same-speaker one. Asked properly, the voice is there. |
 | An exam's items stay put between runs. | The eye's thirty clips were drawn from a collection that grows by the hour; every run had its own thirty, and twice we explained a difference that was only the clips. |
 
 ## Limits

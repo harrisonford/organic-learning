@@ -435,3 +435,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
      (0.61 over a second, motion 0.49): [the eye's draw from synchrony, pending].
   3. Two more surveys to cite from: RESEARCH_VOICES.md, RESEARCH_TRACKING.md; Stein and Meredith 1993, Dodd 1979,
      Kuhl and Meltzoff 1982, Lewkowicz 2010, Bolme et al. 2010 (MOSSE) to add to REFERENCES.md, none opened.
+- **2026-11-29 15:45, draft 15 built** (15 pages, ten figures; sent to Kris): items 1 and 2 of 14:21 written in (a voices
+  paragraph in "When a person uses it", with the correction of the same-speaker check; "Following a face" in "The
+  parts"); the front-end childhood's result in place of its [pending]; two rows in the table (now ten); the abstract
+  widened. Eleven references added to REFERENCES.md, all from memory, none opened. Still open: the three surveys of
+  the 28th's citations; a figure for the eye or the voices if Kris wants one.
+

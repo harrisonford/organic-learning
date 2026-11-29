@@ -2799,4 +2799,5 @@ Still Kris's own:
   PUBLISH; memoize and Kris told.
 - 2026-11-29 15:42 Talker-relative normalisation before the units (from the talker's other words): no gain (0.61 / 0.53).
   The voices survey's first mechanism tried at both places; nothing. Next: draft 15.
+- 2026-11-29 15:45 Draft 15 built (15 pages) and sent to Kris with the afternoon's report.
 
