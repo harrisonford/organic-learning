@@ -107,7 +107,7 @@ class StreamEar:
         # gives out for it is one ("pair" | "triple", unit, how much) for each, where a prototype gave one (sort, kind).
         self.units = units
         # (2026-11-28 23:23) front="level": the ear normalises before it categorises (docs/RESEARCH_PAGE_GAP.md A;
-        # docs/VISION.md 23:22, 23:24). Each moment's bands are divided by that moment's level plus the usual level
+        # docs/VISION.md 23:22, 23:25). Each moment's bands are divided by that moment's level plus the usual level
         # (a gain control that keeps the spectrum's shape and lets go of how loud), smoothed over five neighbouring
         # bands (the envelope, not the voice's harmonics), and then, as before, each band less its running mean; the
         # spread they are divided by is one for all bands. On 600 strangers' single words the cochlea's pattern is the
