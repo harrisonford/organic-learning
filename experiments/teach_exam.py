@@ -27,6 +27,11 @@ from organic.live import LiveBrain, LiveEar  # noqa: E402
 DIR, WORDS_DIR = os.path.expanduser("~/datasets/spokencoco"), os.path.expanduser("~/datasets/speech_commands/v2")
 HOME, K, TEACHERS, SHAPE = os.environ.get("HOME_DIR", "out/live_raised"), int(os.environ.get("K", 3)), int(os.environ.get("TEACHERS", 5)), int(os.environ.get("SHAPE", 1500))
 GRAFT, EACH = os.environ.get("GRAFT", "0") != "0", os.environ.get("EACH", "0") != "0"
+# (2026-11-29 03:30) SCENE=1: the naming as it would be at the page. Not a photograph filling the eye, but a picture of the
+# thing HELD UP in a camera's view (a quarter of the frame, trembling a little as a hand does) in front of a person who
+# moves and talks (frames of filmed speakers); the brain's own eye decides where to look, by its race and its hold, at
+# the page's rate; the cortex answers for the window the eye is on; the mouth has its drive, as on the page.
+SCENE = os.environ.get("SCENE", "0") != "0"
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -92,6 +97,45 @@ def rows_of(path):
     return LiveEar().hear(np.concatenate([np.zeros(1600, np.float32), x, np.zeros(4800, np.float32)]))
 
 
+if SCENE:
+    import json as _json, re, subprocess
+    row_of = {i: r for r, i in enumerate(_json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
+    thumbs = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
+    VD = os.path.expanduser("~/datasets/commons_video")
+    vids = [v for v in map(_json.loads, open(os.path.join(VD, "videos.jsonl"))) if re.search(r"interview|speaks|Weekly Address|statement", v["title"]) and v["duration"] > 40 and os.path.exists(os.path.join(VD, "raw", v.get("raw", "")))]
+    scenes = []
+    for v in [vids[i] for i in np.random.default_rng(3).permutation(len(vids))[:12]]:
+        f = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "20", "-t", "4", "-i", os.path.join(VD, "raw", v["raw"]), "-vf", "fps=20,crop=min(iw\\,ih):min(iw\\,ih),scale=128:128:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], capture_output=True, timeout=300).stdout
+        if len(f) >= 60 * 128 * 128 * 3:
+            scenes.append(np.frombuffer(f, np.uint8).reshape(-1, 128, 128, 3)[:80].astype(np.float32) / 255)
+    b.sight_later, b.hold, b.eye.rate = None, True, 1.6
+    if getattr(b, "voice_drive", None) is None:
+        b.voice_drive = dict(D=0.0, A=0.0, until=-1.0)
+    on_thing = []
+    say(f"{len(scenes)} scenes of a person talking, for a picture to be held up in")
+
+
+def name_in_scene(path, c):
+    """A naming at the page: the picture of the thing held up in a scene, the word said alone; the brain lives it."""
+    scene, thumb = scenes[int(pick.integers(len(scenes)))], np.asarray(thumbs[row_of[life_u[c]["image"]]]).astype(np.float32) / 255
+    r0, c0 = [(6, 6), (6, 58), (58, 6), (58, 58)][int(pick.integers(4))]
+    rows = [np.zeros(64, np.float32)] * 100 + list(rows_of(path)) + [np.zeros(64, np.float32)] * 80
+    ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
+    b.kind_trace[:] = 0
+    b.kind_learn = True
+    for step, row in enumerate(rows):
+        frame = None
+        if step % 5 == 0:
+            frame = scene[(step // 5) % len(scene)].copy()
+            dr, dc = pick.integers(-2, 3, 2)
+            frame[r0 + dr: r0 + dr + 64, c0 + dc: c0 + dc + 64] = thumb
+        b.step(frame, row)
+        if b.frame is not None and len(b.places):
+            r, c_ = (b.pos if (b.pursuit_tau and b.pos is not None) else b.places[b.where][:2])
+            on_thing.append(max(0.0, min(r + 64, r0 + 64) - max(r, r0)) * max(0.0, min(c_ + 64, c0 + 64) - max(c_, c0)) / 4096 > 0.5)
+    b.kind_learn = False
+
+
 def hear(path, sight=None):
     """A clip heard. With `sight`: the eye holds that photograph and Hebb's rule runs (a naming); without: nothing is
     learned and what the clip calls up is given back."""
@@ -136,11 +180,14 @@ for t in range(TEACHERS):
     order = [(w, f) for w, (teach, _, _) in plan.items() for f in teach]
     for i in pick.permutation(len(order)):  # the namings, the words in turn as they come
         w, f = order[i]
-        hear(f, sight=codes[int(pick.choice(np.nonzero(has(w))[0]))])
+        c = int(pick.choice(np.nonzero(has(w))[0]))
+        name_in_scene(f, c) if SCENE else hear(f, sight=codes[c])
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
     if GRAFT:
         ear.singles = snap[4]
     say(f"   teacher {t + 1}: before {share(before[-len(WORDS) * 2:])} ...")
+if SCENE:
+    say(f"while a thing was being named, the eye's window was mostly on the picture held up for {np.mean(on_thing):.2f} of the time (the picture is a quarter of the frame)")
 say(f"THE TEACHER'S OWN WORD, never heard, first five childhood photographs hold the thing (chance {chance:.2f}): before any naming {share(before)}; after {K} namings a word {share(after)}; strangers saying it after those namings {share(others)}")

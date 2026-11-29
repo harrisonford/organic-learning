@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-teach-scene`** (2026-11-29 03:32; about 10 minutes): naming in a page-like scene (a picture held up in front
+  of a talking person, the brain's own eye deciding), five teachers → out/bench/teach_exam_scene_graft1_each1.log.
+  Said (after one teacher was seen): VISION.md 03:32.
 - **On the page since 2026-11-29 03:12:** the hold (decision 32) and naming (decision 33: a layer for single stretches
   grafted onto the living brain's ear, recall by each unit's own link). The brain as it was:
   out/live/brain_s0.before-singles.pkl (to delete once Kris has tried the new one and keeps it). `HOLD=0`,
@@ -2598,4 +2601,8 @@ Still Kris's own:
   Figure 7; PUBLISH.md says what is in and what is still to write). Night report 2 emailed at 03:14. Still running:
   the two childhoods (grown layer: its page exam follows by itself; normalising front end: then its exam and the
   stage-by-stage lab). Next when they are in: report 3; the talk artifact's numbers; then the path to words out.
+- 2026-11-29 03:32 Health at 03:29: the one known alert; 6.6 GB available, 349 GB free. The grown childhood is at
+  7,500 captions (sound 0.123 of 300; the prototypes' childhood read 0.140 there). The teaching exam made more like
+  the page (a picture held up in a scene, the brain's own eye): one teacher 0.92, the eye on the picture 0.85 of the
+  time; five teachers running.
 

@@ -8021,3 +8021,19 @@ a thing three times with the thing in view is found again in that person's voice
 work for Kris. His microphone, his room, his voice at the page's sound level, a thing held to a camera where
 the exam filled the eye with a photograph: none of that has been examined, and it cannot be without him. If
 it fails for him, that failure is the next exam's specification.
+
+### 2026-11-29 03:32 — Naming as it would be at the page: a picture held up in front of a talking person
+
+The teaching exam of 02:58 filled the eye with a photograph of the thing. At the page the thing is held up to a
+camera in front of a person who moves and talks, and the brain's own eye decides where to look. `SCENE=1` in
+`experiments/teach_exam.py`: the picture of the thing is a quarter of the frame, trembling a little, over
+frames of filmed speakers; the brain lives each naming through its whole step (its eye with the hold at the
+page's rate, the cortex answering for the window the eye is on, the mouth with its drive); what it ties the
+word to is whatever its eye was on. Read as before, among the childhood's photographs.
+**A first look at one teacher was seen before I said anything:** the eye's window was mostly on the picture
+0.85 of the time while it was named, and the teacher's unheard word found its thing 12 times of 13 (0.92);
+strangers 0.59.
+**For all five teachers I say (knowing that): the teacher's own word 0.80–0.95, the eye on the picture
+0.75–0.90.** What this still is not: a bright photograph a quarter of the frame wide draws this eye strongly; a
+cup in a hand is smaller and duller, and a person's own room is not a filmed speaker's. It narrows what could
+go wrong for Kris; it does not replace his try.
