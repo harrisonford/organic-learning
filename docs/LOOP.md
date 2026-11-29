@@ -2797,4 +2797,6 @@ Still Kris's own:
   the voice is absent (only 22% of clips have a same-speaker clip; chance 0.05%). Done properly: the voice is in the
   code (a speaker's other word among a clip's nearest tenth 0.18–0.27, chance 0.10). Marked withdrawn in VISION and
   PUBLISH; memoize and Kris told.
+- 2026-11-29 15:42 Talker-relative normalisation before the units (from the talker's other words): no gain (0.61 / 0.53).
+  The voices survey's first mechanism tried at both places; nothing. Next: draft 15.
 

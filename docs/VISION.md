@@ -9092,3 +9092,17 @@ that clip ranks among all clips of other words (0 the nearest; 0.5 if the voice 
   is not that the voice is absent; it is that those directions carry the word too, so taking them out takes the
   word with them. The 12:38 reading ("words that sound alike, not voices") is withdrawn; both are there.
 - The lesson for checks: a rate is only evidence beside the rate chance gives on the same sample.
+
+**15:44, said before: talker-relative normalisation before the units** (the voices survey's first, part iii, which
+the corrected check makes worth trying again): each frame less its talker's mean frame, taken from 1–6 of that
+talker's *other* words, in place of one mean for everyone; the units learned the same way on the pool. Read for
+graded units and for one winner a frame. **What I say:** the same word 0.62 → **0.64–0.70** for graded units, one
+winner a frame 0.52 → 0.56–0.65; the same speaker's other word's rank 0.38 → 0.42–0.48 (less voice). If the units'
+same word does not rise, the voice in the code is not what stands between strangers' words at the units.
+**Added 15:42:** graded units 0.62 → **0.61**, one winner a frame 0.52 → **0.53**; the same speaker's other word's rank
+0.378 → 0.358 (graded), 0.441 → 0.416 (one winner): **wrong on every count**: no gain, and a little more of the
+voice, not less (what is left of a talker after his average spectrum is taken off is how he moves through a word,
+and that the units keep). With the front end's version (12:06: 0.75 → 0.75) the survey's first mechanism is now
+tried at both places it named; it gives nothing here, and by the survey's own reading the voice in the code is not
+what stands between strangers' words. What does stand between them is still the one I keep finding: what a word
+was met with.
