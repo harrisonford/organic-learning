@@ -281,6 +281,30 @@ class StreamBrain:
                     r = np.minimum(w, 1.0)[:, None]
                     self.kind_fast[idx] += r * ((v - (self.sight_sum / self.sight_time).astype(np.float32))[None, :] - self.kind_fast[idx])
                     self.fast_held[idx] += r[:, 0] * (1 - self.fast_held[idx])
+                    if getattr(self, "fast_tag", None) is None or len(self.fast_tag) != len(self.kind_trace):
+                        self.fast_tag = np.zeros(len(self.kind_trace), np.float32)
+                    self.fast_tag[idx] += r[:, 0]  # how much each unit's fast link was written since the last sleep
+
+    def consolidate(self, replays=10):
+        """(2026-11-29 16:36) Sleep: what the fast link holds is handed to the slow one (docs/VISION.md 16:36). Each unit
+        whose fast link was written since the last sleep (its tag: how much) has the moment its fast link holds replayed
+        `replays` times into its slow link, as if lived again with the tag's weight each time; then the tags are
+        cleared. In the animal: the hippocampus replays recent experience in sleep and the cortex takes it in slowly
+        (Wilson and McNaughton 1994; McClelland, McNaughton and O'Reilly 1995); what is consolidated is what was tagged
+        by recent use (synaptic tagging and capture: Frey and Morris 1997). The number of replays is mine."""
+        tag = getattr(self, "fast_tag", None)
+        if tag is None or self.kind_link is None or getattr(self, "kind_fast", None) is None or not tag.any():
+            return 0
+        idx = np.nonzero(tag > 0)[0]
+        mean = (self.sight_sum / self.sight_time).astype(np.float32)
+        w = (float(replays) * tag[idx]).astype(np.float32)
+        moment = self.kind_fast[idx] + mean[None, :]
+        self.kind_link[idx] += w[:, None] * moment
+        self.kind_time[idx] += w
+        self.sight_sum += (w[:, None] * moment).sum(0)
+        self.sight_time += float(w.sum())
+        self.fast_tag[:] = 0
+        return len(idx)
 
     def grow_kinds(self):
         """The ear has been given more units (`add_singles`) in a brain that is already living: their traces and their
@@ -294,6 +318,8 @@ class StreamBrain:
             if getattr(self, "kind_fast", None) is not None:
                 self.kind_fast = np.concatenate([self.kind_fast, np.zeros((more, self.kind_fast.shape[1]), np.float32)])
                 self.fast_held = np.concatenate([self.fast_held, np.zeros(more, np.float32)])
+            if getattr(self, "fast_tag", None) is not None:
+                self.fast_tag = np.concatenate([self.fast_tag, np.zeros(more, np.float32)])
 
     def recall(self, trace=None):
         """What the eye held with the kinds now sounding (or with `trace`), less what it held with kinds on the whole."""

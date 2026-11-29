@@ -9107,7 +9107,7 @@ tried at both places it named; it gives nothing here, and by the survey's own re
 what stands between strangers' words. What does stand between them is still the one I keep finding: what a word
 was met with.
 
-### 2026-11-29 16:40 — Localized Narratives, read before asking again (a correction to two reports)
+### 2026-11-29 16:33 — Localized Narratives, read before asking again (a correction to two reports)
 
 Read on the project's page (google.github.io/localized-narratives; nothing downloaded): **the CC BY 4.0 licence
 covers "the annotations"; the page states no licence for the voice recordings.** I wrote "CC BY 4.0" to Kris twice
@@ -9119,3 +9119,19 @@ path (no bulk audio download). What it would give the brain is not single words 
 each word, where in the photograph the speaker's hand was, which is joint attention, a well-established predictor
 of what infants learn from what they hear. Whether the audio may be used at all is the first question, and it is
 Kris's (and perhaps the authors'); until then nothing is fetched.
+
+### 2026-11-29 16:36 — Sleep that hands the fast link to the slow one (said before)
+
+The fast link keeps a name for minutes and nothing hands it on (draft 15: "a memory of minutes"; after 300 captions
+of other speech, three namings are found 0.66 of the time with the fast link, 0.61 with the slow link alone).
+**Built** (`consolidate`, organic/stream.py; `SLEEP=n` in teach_exam.py): each unit's fast link carries a tag, how
+much it was written since the last sleep; in sleep, each tagged unit's fast moment is replayed `n` times into its
+slow link (as if lived again with the tag's weight), and the tags clear. Biology: replay of recent experience in
+sleep and slow cortical uptake (Wilson and McNaughton 1994; complementary learning systems), what is replayed
+being what recent use tagged (synaptic tagging and capture, Frey and Morris 1997). The number of replays mine.
+The exam: the same as at 07:26 (500 captions lived first, three namings of six words by five teachers, then 300
+more captions of other speech), with one sleep between the namings and the 300.
+**What I say:** with 10 replays, the teacher's word after the 300 captions **0.72–0.85** (from 0.66 with the fast
+link, 0.61 slow alone); with 30 replays 0.78–0.90; strangers saying the word after the namings as before (0.25)
+or a little up. If 10 replays give under 0.70, a unit's slow link has lived too long for one night of replay to move
+it, and the slow system needs a measure of how new a thing is (the survey's reserve of young units).

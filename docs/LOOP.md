@@ -81,6 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-teach-sleep`** (2026-11-29 16:37; about 15 minutes): the teach exam with one sleep between the namings and
+  300 captions of other speech, 10 and 30 replays → out/bench/teach_after300_sleep{10,30}.log. Said before: VISION.md 16:36.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2803,7 +2805,7 @@ Still Kris's own:
 - 2026-11-29 15:52 Talk artifact v21: the eye's card corrected (a still eye scores more on "face in window"; the middle on the
   face is the measure), two cards added (two faces, one voice; voices share a code with the word); seven references
   checked on Crossref.
-- 2026-11-29 16:40 Localized Narratives read (no download): CC BY 4.0 covers the annotations; the audio's licence is not
+- 2026-11-29 16:33 Localized Narratives read (no download): CC BY 4.0 covers the annotations; the audio's licence is not
   stated (I had told Kris "CC BY 4.0" twice; corrected by email). It gives speech with pointing (mouse traces timed
   with the words), one OGG per narrative. Kris's call, with the licence question first.
 

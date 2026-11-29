@@ -39,6 +39,9 @@ FAST, SOAK = os.environ.get("FAST", "0") != "0", int(os.environ.get("SOAK", 0))
 # (2026-11-29 07:26) AFTER=n: between the namings and the exam the brain lives n more captions with their photographs
 # (other sounds, other sights): is what was named still there, or written over?
 AFTER = int(os.environ.get("AFTER", 0))
+# (2026-11-29 16:36) SLEEP=n: between the namings and the later life the brain sleeps once, its fast link handed to the
+# slow one with n replays (organic/stream.py `consolidate`); 0: no sleep
+SLEEP = int(os.environ.get("SLEEP", 0))
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -197,10 +200,14 @@ for t in range(TEACHERS):
         plan[w] = (files[w][sp][:K], files[w][sp][K: K + 3], [strangers[i] for i in pick.permutation(len(strangers))[:15]])
     before += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     order = [(w, f) for w, (teach, _, _) in plan.items() for f in teach]
+    if getattr(b, "fast_tag", None) is not None:
+        b.fast_tag[:] = 0  # the brain has slept before the namings: only what comes now is tagged
     for i in pick.permutation(len(order)):  # the namings, the words in turn as they come
         w, f = order[i]
         c = int(pick.choice(np.nonzero(has(w))[0]))
         name_in_scene(f, c) if SCENE else hear(f, sight=codes[c])
+    if SLEEP:
+        n_sl = b.consolidate(SLEEP)
     for c in range(6000, 6000 + AFTER):
         hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
@@ -208,6 +215,8 @@ for t in range(TEACHERS):
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
     if snap[4] is not None:
         ear.singles = snap[4]
+    if getattr(b, "fast_tag", None) is not None:
+        b.fast_tag[:] = 0
     if snap[5] is not None:
         b.kind_fast, b.fast_held = snap[5]
     elif getattr(b, "kind_fast", None) is not None:
