@@ -47,7 +47,7 @@ pick = np.random.default_rng(SEED)
 
 
 class Seen:
-    """(2026-11-28 22:54) What the sound units are given is kept, so that the same prototypes can be read in other
+    """(2026-11-28 22:53) What the sound units are given is kept, so that the same prototypes can be read in other
     ways than "the one that wins": the SETS most like a stretch, each to its degree."""
 
     def __init__(self, inner):

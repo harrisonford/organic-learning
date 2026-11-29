@@ -7329,7 +7329,7 @@ it is lost in what this brain learned from one voice, most of all in the sound u
 cochlea's pattern in time is under 0.30, the loss is before anything we learned and the ear's front end is
 the place to work.
 
-### 2026-11-28 22:54 — Where another voice is lost: at the sound units. And a single word gives them three stretches
+### 2026-11-28 22:53 — Where another voice is lost: at the sound units. And a single word gives them three stretches
 
 600 single words, ten words by sixty strangers each, through the raised brain's ear; is the clip most like a
 clip (among all other speakers') the same word? Chance 0.10.
