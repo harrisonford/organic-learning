@@ -81,6 +81,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-page-exam-grown`** (2026-11-28 23:07; waits for `organic-childhood-grown`, then about 10 minutes): the page
+  exam on the brain raised with the grown layer → out/bench/page_exam_live_raised_grown_s0.log. The hosted brain's:
+  typed 0.90, question 0.50, own voice 0.52, other voices 0.21, single words 0.18 (chance 0.15–0.17).
+- (READ 22:57–23:06: page exam on the hosted brain and on the household brain; `organic-voice-gap`, `-gap2`;
+  `organic-order-lab2`: ordered 0.222 / place 89, clean control 0.016 / 523; `organic-units-own2`: own targets 0.050
+  / rank 321 over the life against 0.062 / 260 with one target.)
 - **`organic-fetch-words`** (2026-11-28 22:44): Speech Commands v0.02 (CC BY 4.0, 2.3 GB) → ~/datasets/speech_commands/v2,
   for the page exam only. **A survey by an agent** (22:44): docs/RESEARCH_PAGE_GAP.md (talker normalisation, single
   words, faces, aligning raising with live use).
@@ -2501,4 +2507,11 @@ Still Kris's own:
   exam written** (`experiments/page_exam.py`); a first look says the ear is an ear for one voice (other voices at
   chance). Single spoken words by many speakers being fetched for it; a survey on talker normalisation and faces
   started. Reports to his email from tonight.
+- 2026-11-28 23:07 **The page exam, in full** (VISION.md 22:58, 23:07): hosted brain typed 0.90 / question 0.50 / its
+  own reader 0.52 / other voices 0.21 / single words by strangers 0.18 (chance 0.15–0.17); the thirty-voice brain
+  0.20 for everyone. **Where a stranger's word is lost** (22:53, 22:56): at the sound units (0.19 of 0.40 given
+  them; 0.34 read as a set of a hundred), and a single word gives them three events. **Ordered links: all order**
+  (23:04). Own targets cost 61 places of rank over the life (said within 25: wrong; kept as a finding).
+  **Night report 1 emailed to Kris 23:07.** Next: the survey on voices and faces; a layer for single stretches
+  read as a graded set, raised on several voices, judged by the page exam; the exam on the grown childhood.
 

@@ -7436,3 +7436,25 @@ share among the first ten):
 - This is the first measured piece of the path to words: units born by chance, wired by use, with links that
   know what follows what, learned in one pass with Hebb's rule, still improving at the end of a life. And the
   layer it stands on is the layer of *single* stretches that a single spoken word needs (22:53).
+
+### 2026-11-28 23:07 — The household brain on the page exam: many voices help no one with these units
+
+The brain raised this afternoon by thirty voices (`out/live_raised_house`), same exam:
+
+| | one-reader brain (on the page) | thirty-voice brain | chance | I said (thirty voices) |
+|---|---|---|---|---|
+| typed alone | 0.90 | 0.90 | 0.15 | about 0.9 |
+| typed in a question | 0.50 | 0.50 | 0.15 | |
+| a caption, a voice that raised it | 0.52 | **0.20** | 0.15 | 0.20–0.30 |
+| a caption, voices never heard | 0.21 | **0.20** | 0.15 | the same as its own within 0.05 |
+| the word alone, voices never heard | 0.18 | 0.22 | 0.17 | 0.17–0.25 |
+
+All as said. **Strangers do no better on the brain that heard thirty voices** (0.20 and 0.22 against 0.21 and
+0.18: inside the noise of 400 and 210 items); it only lost the one voice the other has. So this afternoon's
+reading of the household was not the wrong measure misleading me: one-winner prototypes of runs of
+syllables, raised on thirty voices at once, serve neither the voices heard nor strangers. More voices alone is
+not the mend; what the units are and how they are read is.
+
+**Night report 1 sent to Kris's email at 23:07** (the exam's table, where the voice is lost, why there is no
+answer, what was built, what runs tonight, four things that are his call: the single-word set I fetched
+unasked, data to raise on, whether time with him on the page may count as its life, the eye).
