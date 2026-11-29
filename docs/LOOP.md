@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-tag-a`, `organic-teach-tag-b`** (2026-11-29 17:35; about 25 minutes): what sleep replays (tags of
-  all use, by surprise, by surprise over familiarity; a fixed budget or not), the two-sleep case → out/bench/teach_sleep2_*.log,
-  teach_sleep1_surprise.log. Said before: VISION.md 17:35.
+- **`organic-teach-end-a`, `organic-teach-end-b`** (2026-11-29 18:05; about 15 minutes): one sleep after namings and 300
+  captions, a fixed budget, tags of all use / surprise over familiarity / agreement → out/bench/teach_sleepend_*.log.
+  Said before: VISION.md 18:04.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2818,4 +2818,7 @@ Still Kris's own:
 - 2026-11-29 17:35 Replay survey read (docs/RESEARCH_REPLAY.md): no brain replays everything evenly; novelty, weak learning,
   waking replay and a small per-night chance decide. Tags by surprise and a fixed budget built; the two-sleep case
   running, said before.
+- 2026-11-29 18:04 **What sleep replays:** with a fixed budget the two-sleep case keeps the name 0.88–0.89 whatever the tags
+  (the even control too); without one, 0.66–0.72. The amount, not the selection. Selection tested next where it must
+  work (one sleep after namings and captions), with tags by agreement (waking reactivation).
 

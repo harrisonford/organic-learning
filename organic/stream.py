@@ -279,6 +279,13 @@ class StreamBrain:
                     if getattr(self, "kind_fast", None) is None or len(self.kind_fast) != len(self.kind_trace):
                         self.kind_fast, self.fast_held = np.zeros((len(self.kind_trace), len(v)), np.float32), np.zeros(len(self.kind_trace), np.float32)
                     r = np.minimum(w, 1.0)[:, None]
+                    if getattr(self, "tag_mode", "all") == "agree":
+                        # (2026-11-29 18:04) how far the moment agrees with what the unit's fast link already held (before
+                        # this write): a pairing that comes again is a waking reactivation (docs/RESEARCH_REPLAY.md 2:
+                        # what is reactivated awake is what sleep replays)
+                        m0 = (v - (self.sight_sum / self.sight_time).astype(np.float32))[None, :]
+                        f0 = self.kind_fast[idx]
+                        agree = np.clip((f0 * m0).sum(1) / (np.linalg.norm(f0, axis=1) * np.linalg.norm(m0) + 1e-8), 0, 1).astype(np.float32)
                     self.kind_fast[idx] += r * ((v - (self.sight_sum / self.sight_time).astype(np.float32))[None, :] - self.kind_fast[idx])
                     self.fast_held[idx] += r[:, 0] * (1 - self.fast_held[idx])
                     if getattr(self, "fast_tag", None) is None or len(self.fast_tag) != len(self.kind_trace):
@@ -289,6 +296,8 @@ class StreamBrain:
                     self.fast_used[idx] += r[:, 0]  # how much was lived since the last sleep (sets how long it replays)
                     if mode == "all":
                         self.fast_tag[idx] += r[:, 0]  # how much each unit's fast link was written since the last sleep
+                    elif mode == "agree":
+                        self.fast_tag[idx] += r[:, 0] * agree
                     else:
                         # (2026-11-29 17:35) `tag_mode` "surprise": a unit is tagged by how far the moment is from what
                         # its slow link expects (one less the cosine of the two, each less the sight's mean); "surprise_freq":

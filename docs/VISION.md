@@ -9188,3 +9188,28 @@ square root mine.
 the budget 0.80–0.88; surprise over familiarity with the budget 0.82–0.90**, without it 0.75–0.85; the first sleep
 alone with surprise tags 0.84–0.90. If the even budget does as well as surprise, the loss at 17:12 was the amount of
 replay, not what was replayed.
+
+**Added 18:04, what sleep replays** (draw 7; namings, a sleep, 300 captions, a second sleep; the teacher's word /
+strangers):
+
+| the second sleep | budget: as much as the first sleep (716) | no budget: 10 × what was lived (117,899) |
+|---|---|---|
+| tags of all use | **0.88** / 0.38 | 0.70 / 0.22 (17:12) |
+| tags by surprise | 0.89 / 0.38 | 0.66 / 0.22 |
+| tags by surprise over familiarity | 0.89 / 0.38 | 0.72 / 0.23 |
+| (no second sleep, surprise tags) | 0.89 / 0.38 | |
+
+- Said: the even budget 0.75–0.82 (**wrong: 0.88**), surprise with budget 0.80–0.88 (0.89), over familiarity 0.82–0.90
+  (right), surprise without budget 0.72–0.80 (**0.66, wrong**), the first sleep alone 0.84–0.90 (right).
+- **By the survey's own control, the loss at 17:12 was the amount of replay, not what was replayed.** A sleep of fixed
+  length (here as long as the first) spread over the 300 captions' 2,981 units gives each almost nothing, and the
+  name survives; ten replays of everything lived since the last sleep rewrites the slow links with the last stretch.
+  It is what the survey's numbers say of the animal: a night replays each trace with a small chance.
+- **Surprise does not tell a naming from a caption here**: its tags are 0.88 of the plain ones for both (63/72 for the
+  namings, 10,357/11,790 for the captions); over familiarity, the namings 0.21 and the captions 0.16. So selection
+  has not been tested by this case: the namings were alone in the first sleep. The case where it must work is one
+  sleep after namings *and* 300 captions (a person names a thing and talks on before the brain rests), with a fixed
+  budget. **Next, said before:** that case, with tags of all use, by surprise over familiarity, and by **agreement**
+  (the survey's second: what was already reactivated awake is replayed in sleep; here, a unit is tagged by how far the
+  moment agrees with what its fast link already held, so a pairing that comes again is tagged and a one-off is
+  not). With a budget of 716: all **0.66–0.72**, surprise over familiarity 0.67–0.74, **agreement 0.72–0.85**.

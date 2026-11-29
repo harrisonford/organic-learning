@@ -46,7 +46,10 @@ SLEEP_AFTER = os.environ.get("SLEEP_AFTER", "0") != "0"
 # (2026-11-29 17:35) TAG=all|surprise|surprise_freq: what is tagged for replay; BUDGET=1: every sleep replays as much in all as
 # the first did (a sleep of fixed length), shared by what is tagged
 TAG, BUDGET = os.environ.get("TAG", "all"), os.environ.get("BUDGET", "0") != "0"
-sleep_mass = []  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
+sleep_mass = []
+# (2026-11-29 18:04) SLEEP_WHEN=between (as before) | end: one sleep only, after the later life; BUDGET_MASS=x: every sleep
+# replays x in all (a sleep of fixed length), shared by the tags
+SLEEP_WHEN, BUDGET_MASS = os.environ.get("SLEEP_WHEN", "between"), os.environ.get("BUDGET_MASS")  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -214,12 +217,15 @@ for t in range(TEACHERS):
         w, f = order[i]
         c = int(pick.choice(np.nonzero(has(w))[0]))
         name_in_scene(f, c) if SCENE else hear(f, sight=codes[c])
-    if SLEEP:
-        n_sl = b.consolidate(SLEEP)
+    if SLEEP and SLEEP_WHEN == "between":
+        n_sl = b.consolidate(SLEEP, budget=float(BUDGET_MASS) if BUDGET_MASS else None)
         sleep_mass.append(b.last_sleep[2])
         say(f"   sleep 1: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
     for c in range(6000, 6000 + AFTER):
         hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
+    if SLEEP and SLEEP_WHEN == "end":
+        b.consolidate(SLEEP, budget=float(BUDGET_MASS) if BUDGET_MASS else None)
+        say(f"   the one sleep, after: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
     if SLEEP and SLEEP_AFTER:
         b.consolidate(SLEEP, budget=sleep_mass[-1] if BUDGET else None)
         say(f"   sleep 2: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
