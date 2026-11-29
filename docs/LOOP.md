@@ -73,6 +73,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-order-lab2`** (2026-11-28 22:30; about 25 minutes): ordered links again with a clean chance-partner control
+  and links from two back → out/bench/order_lab2_s0.log. Said before: VISION.md 22:30.
+- (READ 22:28: `organic-order-lab`: ordered links 0.222 among the first ten, median place 89; chance partner 0.087,
+  350 (not clean); frequency 0.014, 458.)
 - **`organic-order-lab`** (2026-11-28 22:07; about 40 minutes): ordered links between sound units over reader 2's life,
   with chance-partner and frequency controls → out/bench/order_lab_s0.log. Said before (after a smoke run was
   seen, as recorded): VISION.md 22:07.
@@ -2470,4 +2474,8 @@ Still Kris's own:
 - 2026-11-28 22:07 **The sequences path begun** (`experiments/order_lab.py`): asymmetric Hebbian links between the
   grown layer's units, one stretch back, against chance-partner links and frequency; the life run started, said
   before (the smoke run's numbers were seen first and are recorded as such).
+- 2026-11-28 22:30 **Ordered links between sound units carry the order of speech:** the next sound's unit among
+  the first ten of 1,024 for 22% of held-out steps (median place 89; frequency 458). My control held a fifteenth
+  of the true order (said 0.02–0.04, read 0.087: wrong) and my line of "three times" read 2.6; cleaned and
+  running again with links from two back, said before.
 

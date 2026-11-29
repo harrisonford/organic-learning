@@ -47,6 +47,7 @@ def runs(c):
 
 layer = GrownLayer(N, D, SEED)
 L_order, L_chance, freq = np.zeros((N, N), np.float32), np.zeros((N, N), np.float32), np.zeros(N, np.float32)
+L_two = np.zeros((N, N), np.float32)  # (2026-11-28 22:30) from the stretch two back, by the same rule
 rng = np.random.default_rng(SEED + 7)
 
 
@@ -57,17 +58,18 @@ def dense(act, how):
 
 
 def read(name):
-    place = {"ordered links": [], "chance-partner links": [], "frequency": []}
+    place = {"ordered links": [], "ordered, one and two back": [], "chance-partner links": [], "frequency": []}
     rows = lambda L: L / (L.sum(axis=1, keepdims=True) + 1e-8)  # noqa: E731  (what follows a unit, as shares)
-    Ro, Rc, f = rows(L_order), rows(L_chance), freq / (freq.sum() + 1e-8)
+    Ro, Rc, R2, f = rows(L_order), rows(L_chance), rows(L_two), freq / (freq.sum() + 1e-8)
     for c in range(LIFE, len(n)):
         for run in runs(c):
             A = [dense(*layer.one(s, False)) for s in run]
-            for prev, now in zip(A[:-1], A[1:]):
+            for t, (prev, now) in enumerate(zip(A[:-1], A[1:])):
                 if not prev.any() or not now.any():
                     continue
                 j = int(np.argmax(now))
-                for key, score in (("ordered links", prev @ Ro), ("chance-partner links", prev @ Rc), ("frequency", f)):
+                both = prev @ Ro + (A[t - 1] @ R2 if t else 0)
+                for key, score in (("ordered links", prev @ Ro), ("ordered, one and two back", both), ("chance-partner links", prev @ Rc), ("frequency", f)):
                     place[key].append(int((score > score[j]).sum()))
     say(f"{name}: where the unit that answers a stretch stands among {N}, told from the stretch before ({len(place['frequency'])} steps on held-out captions): "
         + "; ".join(f"{k}: median place {np.median(v) + 1:.0f}, among the first ten {np.mean(np.asarray(v) < 10):.3f}" for k, v in place.items()))
@@ -79,11 +81,19 @@ for c in range(last):
     R = runs(c)
     A = [[dense(*layer.one(s, True)) for s in run] for run in R]
     flat = [a for run in A for a in run]
+    at = 0
     for run in A:
-        for prev, now in zip(run[:-1], run[1:]):
+        for t, (prev, now) in enumerate(zip(run[:-1], run[1:])):
             L_order += prev[:, None] * now[None, :]
-            L_chance += flat[int(rng.integers(len(flat)))][:, None] * now[None, :]
+            if t:
+                L_two += run[t - 1][:, None] * now[None, :]
+            # (2026-11-28 22:30) the chance partner is never this stretch nor one within two of it: in the first run a
+            # fifteenth of these links were the true stretch before, and as many the stretch itself
+            far = [i for i in range(len(flat)) if abs(i - (at + t + 1)) > 2]
+            if far:
+                L_chance += flat[far[int(rng.integers(len(far)))]][:, None] * now[None, :]
             freq += now
+        at += len(run)
     if c + 1 in (1000, 2500, 5000) or c + 1 == last:
         read(f"after {c + 1} captions")
         st = layer.state()

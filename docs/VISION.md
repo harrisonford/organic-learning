@@ -7240,3 +7240,33 @@ too short or the units too coarse.
 **What it would mean:** a link that knows what sound follows what is the raw material for a chunk (a run whose
 steps are predictable, bounded by steps that are not), which is the survey's account of how a word is found in
 a stream with no pauses between words.
+
+### 2026-11-28 22:30 — Order leaves a great deal in links between sound units; my control was not clean
+
+Reader 2's life; read on 13,909 steps of held-out captions; where the unit that answers a stretch stands among
+1,024, told from the stretch before (median place; share among the first ten):
+
+| captions lived | ordered links | chance-partner links | frequency |
+|---|---|---|---|
+| 1,000 | 163; 0.126 | 283; 0.034 | 509; 0.010 |
+| 2,500 | 141; 0.173 | 348; 0.051 | 487; 0.011 |
+| 5,000 | 110; 0.205 | 361; 0.067 | 472; 0.014 |
+| 8,927 | **89; 0.222** | 350; 0.087 | 458; 0.014 |
+
+- Said: ordered links 0.10–0.20 among the first ten: **0.222, a little over**. Chance-partner links 0.02–0.04:
+  0.087, **wrong**. Median places "both under 150 and within 40 of each other": **wrong, 89 against 350.** What
+  I expected before the smoke run (about 300 for the chance partner) was right, and the smoke run at 150
+  captions misled me: early in a life everything in a caption goes together.
+- By the line I drew (three times the chance partner on the first ten) the end reads 2.6 and fails; it read
+  3.7, 3.4, 3.1 on the way. **But the control was not clean:** a caption has about fifteen stretches, so one
+  chance partner in fifteen *was* the true stretch before, and one in fifteen was the stretch itself. The
+  control was learning a fifteenth of the real thing, which is why it kept rising.
+- **What stands whatever the control:** a link from one stretch back, grown by Hebb's rule between units born
+  by chance, places the next sound's unit among the first ten of 1,024 more than one time in five, and at a
+  median of 89 where knowing nothing gives 458. It is still improving at the end of the life.
+
+**Running again** (`organic-order-lab2`), **said before** (the short check's numbers were not looked at this
+time): the chance partner never within two stretches of the one it stands in for; and beside the link from
+one back, a link from two back by the same rule. **Clean control at the end: 0.02–0.05 among the first ten,
+median place 380–450. One and two back together: 0.24–0.28, median place 65–85**: a small gain, because most
+of what two back knows, one back knows.
