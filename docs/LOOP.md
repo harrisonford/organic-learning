@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **A survey agent** (2026-11-29 17:13): what the animal replays in sleep and by what local signal (tagging and capture,
+  novelty, reward, repetition, weak learning, interleaving) → docs/RESEARCH_REPLAY.md. Then a tag rule from it, said
+  before, on the teach exam with the second sleep (the cost case, 0.70).
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
