@@ -7598,3 +7598,30 @@ best patch lies in the upper half and the middle columns (where a speaker's head
 cuts or a moving camera, will fail, and some of the forty are those. If true is not above moved, then at 25
 frames a second and 8-pixel patches the mouth's movement is too small or too fast for this, and the probe
 says so before anything is built into the eye.
+
+### 2026-11-28 23:56 — What moves in step with the sound: a weak pointer at this size, weaker than I said
+
+Forty clips of people speaking (30 s, 25 frames a second, 64 × 64, 8 × 8 patches), no detector anywhere.
+
+| | the true sound | the sound moved 7 s away | where most changes (no sound) |
+|---|---|---|---|
+| the best patch's agreement with the sound (median) | 0.116 | 0.073 | |
+| best patch in the upper half | 0.42 | 0.53 | 0.50 |
+| best patch in the middle four columns | 0.68 | 0.47 | **0.88** |
+| both (a patch at chance: 0.25) | 0.30 | 0.25 | 0.40 |
+
+- Said: true above moved in 75–90% of clips. **It is 65% (26 of 40): under.** Said the best patch in the upper
+  middle for 45–65%: **0.30, under**, and my line was badly drawn: a speaker's mouth is as often in the lower
+  half of this square as the upper. On the columns alone the true sound does point to the middle (0.68 against
+  0.47 for the moved sound).
+- The montage (`out/bench/sync_eye_lab.png`) shows what the numbers blur: in about half the clips the bright
+  patches sit on the face, mouth or chin (in a close-up, on the whole face at 0.37); in the others they are
+  scattered, at the level the moved sound gives.
+- **Plain change, with no sound at all, points to the middle columns in 88% of clips**: better than the
+  synchrony does. And the patch that goes with the sound is the patch that changes most in only 5% of clips:
+  the two are different signals.
+- So: synchrony with sound is real and small at this size and this length; it is not, as it stands, the thing
+  that will put the eye on Kris's face. The eye already has a drive from change, and he says it does not follow
+  him; before any new signal goes in, **the eye needs its own page exam**: where its gaze falls on videos of
+  a person speaking to a camera, against where the face is. A detector may be used *to measure that*, as
+  transcripts measure the ear, never inside the brain.
