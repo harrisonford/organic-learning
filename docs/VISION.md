@@ -8783,7 +8783,7 @@ input gives either way, and the units lose it either way. The loss is in how a s
 winner, fitted to the stretches it met), not in which voices it met. What has carried a word across strangers
 so far is only what the word was met *with* (the diet).
 
-### 2026-11-29 13:02 — The voices survey, and its cheap tests on strangers' single words (said before)
+### 2026-11-29 12:38 — The voices survey, and its cheap tests on strangers' single words (said before)
 
 `docs/RESEARCH_VOICES.md` (an agent's; the predictions in it are its own, made before any test). Its main reading
 agrees with the lab: the cochlea is no longer where strangers are lost (0.75 with nothing learned); the learned
@@ -8800,3 +8800,30 @@ asked):
 - **what differs between voices of one word**, from pairs of the same word by two voices (the referent says they
   are one word), taken out: **+0.03–0.08**, the largest of the four (the survey: error 28 → 18 in engineering);
 - and the check: of the wrong nearest clips, how many are the same speaker (voice still in the code).
+
+**Added 12:40, the voices lab** (`out/bench/voices_lab.log`, `voices_lab_graded_spans.log`; 596 strangers' words):
+
+| | same word | I said |
+|---|---|---|
+| the best front, eight spans | 0.76 | |
+| log in place of the power law | 0.68 | ±0.03: wrong |
+| the talker space taken out (3 / 8 / 16 directions) | 0.70 / 0.51 / 0.30 | +0.00–0.04: wrong |
+| what differs between voices of one word taken out (8 / 32 / 96) | 0.73 / 0.59 / 0.29 | +0.03–0.08: wrong |
+| **graded units over frames** (64 or 256 prototypes), eight spans | **0.61–0.62** | 0.55–0.72 |
+| one winner a frame | 0.52–0.55 | 0.30–0.45: better |
+| graded units, **pooled with no order** (as the brain's traces sum) | **0.48–0.49** | |
+| one winner a frame, pooled with no order | 0.35–0.39 | |
+| the front itself pooled with no order | 0.39 | |
+| (the brain's units today: one winner per run of stretches, no order) | (0.19–0.22) | |
+
+- **Taking voice directions out hurts**, and the check says why: **of the wrong nearest clips, almost none are the
+  same speaker** (0.00–0.03). At the front end the code is not carrying the voice; its errors are words that sound
+  alike across people, and directions learned from voices are directions words also use.
+- **What carries a stranger's word is the grain of the units**: graded units at each 10 ms frame, summed over a
+  word with no order at all, keep it **0.48** of the time, two and a half times the brain's units today (one
+  winner per run of two or three syllable-sized stretches, 0.19). The survey's second mechanism holds.
+**Next, said before:** the same frame units in the page-like bench (`experiments/word_lab.py`, `UNITS=frames`): a
+layer of graded units over each 10 ms frame of the front end, learned by competitive learning as the captions are
+heard, each utterance a sum of soft answers, the same Hebbian link to sight. **What I say:** the raising voice's
+captions about as now (0.40–0.50); strangers' captions **0.25–0.35** (now 0.20); **strangers' single words with no
+diet 0.25–0.40** (now 0.19, chance 0.17); with the diet above the stretch units' 0.64.
