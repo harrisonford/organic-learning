@@ -25,8 +25,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from organic.adults import PER_DAY, Adults, image_part, parse_json  # noqa: E402
 
 DAILY = 200  # photo share; text world 140, curriculum 100, reserve 60 (total 500 = half the allowance)
-MODELS = ["nvidia/nemotron-3.5-super-vl:free", "inclusionai/ling-3.2-flash:free"]  # ling in place of dots-studio/dots-3-note-preview:free (withdrawn; 404), after the scan of 2026-11-25 (out/model_scan.log, docs/WORLD.md)
-SPARE = ["particle-ai/particle-1:free"]  # 2026-11-27 (scan: writes and sees): takes the place of whichever of the two is rate-limited, only while it is
+MODELS = ["nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free"]  # (2026-11-29 09:48) particle in place of inclusionai/ling-3.2-flash:free: "This model is unavailable for free" (404) since about the 27th; every batch failed and each day's share was spent on failures. Found by the error now saying what the provider said (organic/adults.py).
+# was: ["nvidia/nemotron-3.5-super-vl:free", "inclusionai/ling-3.2-flash:free"]  # ling in place of dots-studio/dots-3-note-preview:free (withdrawn; 404), after the scan of 2026-11-25 (out/model_scan.log, docs/WORLD.md)
+SPARE = []  # (2026-11-29 09:48) the spare is now one of the two; none left: a rate-limited adult waits its cooling-off  # 2026-11-27 (scan: writes and sees): takes the place of whichever of the two is rate-limited, only while it is
 COOL = 1800  # seconds a rate-limited model rests
 ANGLES = [
     "the people: what they are doing, wearing, holding, how many, how they might feel",

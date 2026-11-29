@@ -99,7 +99,11 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   what is there.
 - (READ 04:53: `organic-childhood-level`: sound 0.066 / 258; page exam own reader 0.59, other voices 0.23, single
   words 0.21; strangers' same word in the ear's code 0.53 from 0.47. Its brain: out/live_raised_level/.)
-- **`organic-photo` STOPPED 2026-11-29 04:04** (by me): every batch has failed with "HTTP Error 404" since the 27th, and
+- **`organic-photo` MENDED and STARTED again 2026-11-29 09:48:** the cause was `inclusionai/ling-3.2-flash:free`, no longer
+  free ("This model is unavailable for free", 404), in every pair; `particle-ai/particle-1:free` (the spare, tried on a
+  fresh batch: writes well) takes its place, no spare left. organic/adults.py now says in its errors what the provider
+  said (the account id left out). Today's share was spent on the night's failures: it resumes at the new day.
+- (was:) **`organic-photo` STOPPED 2026-11-29 04:04** (by me): every batch has failed with "HTTP Error 404" since the 27th, and
   each night it spent its whole day's share of requests (200) on failures. Found: all three adult models answer a
   single request (`experiments/world/model_scan.py`, 04:04: each writes ten items and names a picture), so no model
   is withdrawn; the 404 is in the batch's own path (several pictures in one request, or the fetching of a picture
@@ -2706,4 +2710,6 @@ Still Kris's own:
   second layer adds 0.2–0.3 to the median whatever it learns from). Its units see about 8 × 8 pixels: they cannot
   see a dog to be taught one. Next for the eye: stages whose windows grow to cover the thing, the trace at the
   stage that sees it whole (an architecture build, flagged; behind the page's needs).
+- 2026-11-29 09:48 **`organic-photo` mended** (a withdrawn free model; the spare in its place; errors now carry the
+  provider's words) and started; it resumes when today's share renews. Queue item 7 done.
 

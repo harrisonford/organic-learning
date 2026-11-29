@@ -14,7 +14,7 @@ Every response is cached by a hash of the request, so nothing is asked twice.
 
 import base64
 import fcntl
-import hashlib
+import hashlib, re
 import io
 import json
 import os
@@ -135,7 +135,11 @@ class Adults:
                     self.last_error = f"HTTP {e.code}"  # said in the failure, so a log tells which model and why (2026-11-26)
                     time.sleep(20 * (attempt + 1))
                     continue
-                raise
+                try:  # (2026-11-29 09:48) what the provider said, in the failure (a bare "404" hid it for two days)
+                    said = re.sub(r',?\s*"user_id"\s*:\s*"[^"]*"', "", e.read()[:400].decode("utf-8", "replace"))[:300]  # (not the account's id)
+                except Exception:  # noqa: BLE001
+                    said = ""
+                raise RuntimeError(f"HTTP Error {e.code}: {said}") from e
             except (urllib.error.URLError, TimeoutError) as e:
                 self.last_error = f"{type(e).__name__} after {time.time() - t0:.0f}s"
                 time.sleep(20 * (attempt + 1))
