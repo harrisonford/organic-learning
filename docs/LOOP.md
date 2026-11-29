@@ -2793,4 +2793,8 @@ Still Kris's own:
 - 2026-11-29 15:38 A held priority map: worse (0.64–0.65; the eye goes back and forth). Seven of the tracking survey's
   and my mechanisms tried this afternoon; none beats the hold alone on one face. Next: draft 15 (voices and following),
   then the voices survey's untried units normalisation.
+- 2026-11-29 15:40 **Correction:** the 12:38 check ("wrong neighbours are almost never the same speaker") could not show
+  the voice is absent (only 22% of clips have a same-speaker clip; chance 0.05%). Done properly: the voice is in the
+  code (a speaker's other word among a clip's nearest tenth 0.18–0.27, chance 0.10). Marked withdrawn in VISION and
+  PUBLISH; memoize and Kris told.
 

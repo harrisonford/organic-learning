@@ -8819,6 +8819,7 @@ asked):
 - **Taking voice directions out hurts**, and the check says why: **of the wrong nearest clips, almost none are the
   same speaker** (0.00–0.03). At the front end the code is not carrying the voice; its errors are words that sound
   alike across people, and directions learned from voices are directions words also use.
+  **[Withdrawn 15:40: the check could not show this; the voice is in the code (VISION.md 15:40).]**
 - **What carries a stranger's word is the grain of the units**: graded units at each 10 ms frame, summed over a
   word with no order at all, keep it **0.48** of the time, two and a half times the brain's units today (one
   winner per run of two or three syllable-sized stretches, 0.19). The survey's second mechanism holds.
@@ -9067,3 +9068,27 @@ a mechanism that has not earned the first. Not adopted; the switch stays off.
   beats the hold alone on one face (0.68).** Synchrony is real (it points at faces against its control; it picks
   the speaker of two in 0.61–0.72 of moments) and small in what the eye does with it (0.52–0.54 of face time). The
   exam that would show what the page lacks for Kris is a recording of his own camera, which waits on his word.
+
+### 2026-11-29 15:40 — A correction: the voice IS in the code (the 12:06–12:38 check was uninformative)
+
+At 12:38 I wrote that when a stranger's nearest clip is the wrong word it is almost never the same speaker (0.00–
+0.03), and read it as "the code does not carry the voice; what confuses strangers is words that sound alike". I
+put that in the report to Kris and in memoize. **The check could not show it.** Of the 600 test clips only 22% have
+any clip of another word by the same speaker, and if the speaker did not matter the same speaker would be 0.05% of
+wrong neighbours; 0.00 is what chance gives too, and 0.03 (graded units, log front) is sixty times chance.
+**Done properly** (`experiments/voice_rank_check.py`): for each clip with another word by the same speaker, where
+that clip ranks among all clips of other words (0 the nearest; 0.5 if the voice were not in the code):
+
+| | mean rank | among the nearest tenth (chance 0.10) |
+|---|---|---|
+| the cochlea's pattern | 0.42 | 0.23 |
+| the best front end (level, smoothing) | 0.45 | 0.18 |
+| graded frame units on it | 0.38 | 0.27 |
+
+- **The voice is in the code**, modestly: a speaker's other word is twice as likely as chance to be among a clip's
+  nearest tenth. The best front end holds the least of it, which is part of why it is the best; graded units
+  bring more of it back.
+- What stands: removing the directions in which talkers differ hurts (measured, 0.76 → 0.70 … 0.30). The reason
+  is not that the voice is absent; it is that those directions carry the word too, so taking them out takes the
+  word with them. The 12:38 reading ("words that sound alike, not voices") is withdrawn; both are there.
+- The lesson for checks: a rate is only evidence beside the rate chance gives on the same sample.

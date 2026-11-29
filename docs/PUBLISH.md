@@ -422,8 +422,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
 
 - **2026-11-29 14:21, for draft 15** (not yet written in; draft 14 is the latest sent):
   1. **Voices** (VISION.md 12:06–12:42; docs/RESEARCH_VOICES.md): the cochlea keeps a stranger's word (0.75 nothing
-     learned; 0.79 with cortical modulations); removing "the voice" hurts and the check says why (wrong neighbours
-     are almost never the same speaker); the loss is at one-winner sound units (0.19), graded frame units keep it
+     learned; 0.79 with cortical modulations); removing "the voice" hurts (the directions in which talkers
+     differ carry the word too; the voice IS in the code, a speaker's other word twice chance among a clip's nearest
+     tenth; the 12:38 reading "wrong neighbours are almost never the same speaker" withdrawn at 15:40); the loss is
+     at one-winner sound units (0.19), graded frame units keep it
      (0.48 pooled) and still do not carry a stranger's single word to its photo without the diet (0.19; 0.62 with
      it). The section's claim: across voices the lever is what a word was met with, not the code.
   2. **Following a face** (VISION.md 12:55–): a still middle window beats the eye on "face in the window", so the
