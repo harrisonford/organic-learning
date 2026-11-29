@@ -8282,7 +8282,7 @@ the fast link also changes what a sound brings up on the page (what the eye held
 which I cannot judge for him. It should go on once he has tried naming as it is, and before the page's brain
 has lived much: after about half an hour of speech heard, naming without it is at 0.69 and falling.
 
-### 2026-11-29 08:04 — The eye gets used to what does not change (said before)
+### 2026-11-29 08:03 — The eye gets used to what does not change (said before)
 
 Queue item 4, and the first thing in this eye that would come from its own looking. The diagnosis of 01:23: what
 merely stands out without moving costs the face seven points, and comes back to full strength a second after

@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-gaze-habit`** (2026-11-29 08:04; about 20 minutes): the eye's exam at the page's rate with habituation to what
+- **`organic-gaze-habit`** (2026-11-29 08:03; about 20 minutes): the eye's exam at the page's rate with habituation to what
   does not change, with and without the hold → out/bench/gaze_exam_rate1.6_hold{1,0}_habit5_n30.log. Said before:
-  VISION.md 08:04.
+  VISION.md 08:03.
 - **`organic-teach-fast`** (2026-11-29 07:15; about 40 minutes): the teaching exam with a fast link beside the slow one,
   and on a grafted brain that has lived 500 captions first → out/bench/teach_fast_all.log, teach_soak500_graft.log,
   teach_soak500_graft_fast.log, teach_fast_all_scene.log. Said before: VISION.md 07:15.
@@ -2678,7 +2678,7 @@ Still Kris's own:
 - 2026-11-29 07:42 Night report 4 emailed to Kris (the page's naming fades as it lives; the fast link ready, off).
   PUBLISH.md has the correction draft 14 must carry. Nothing is running. Next from the queue that does not wait for
   him: the eye's habituation to what does not change (item 4), as a probe with its exam.
-- 2026-11-29 08:04 Health at 08:03: `organic-photo` stopped (by me); 9.5 GB available, 317 GB free; the page up, not
+- 2026-11-29 08:03 Health at 08:03: `organic-photo` stopped (by me); 9.5 GB available, 317 GB free; the page up, not
   used since 03:13. Queue item 4 begun: the eye gets used to what does not change (`habituate`, behind a switch);
   its exam at the page's rate running, said before.
 
