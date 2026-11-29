@@ -8548,3 +8548,24 @@ dogs 1.45, cats 1.36):
 - So the eye's next step is not a rule but a shape: stages whose windows grow until one covers the thing, each
   developed as the first was, and the trace tried at the stage that sees the whole crop. That is a build of the
   eye's architecture, flagged here before it is made (Kris, 28th, 16:50), and it waits behind what the page needs.
+
+### 2026-11-29 10:14 — The survey on the eye's depth (docs/RESEARCH_EYE_DEPTH.md), and what I take from it
+
+An agent's survey, rule 11; most sources opened, about seventeen through search summaries only (listed there).
+- The ventral stream has four stages after V1 before what a thing is can be read out easily, each seeing about
+  twice as far as the last; **texture comes first and shape two stages later** (63% of V2 cells prefer natural
+  texture to matched noise against 15% in V1). A one-stage code of colour and texture is what a V1 stage gives.
+- **Every local-rule stack that recognises whole objects ends in a stage whose view covers the object** (SoftHebb,
+  VisNet's fourth layer, HMAX, an STDP network, hierarchical slow features), and temporal learning acts at the
+  upper, pooling stages, never the first.
+- A correction to my reading of 09:44: the second layer saw 10 × 10 pixels, about the share of the image that a
+  bag of 33-pixel patches uses on ImageNet with success; so the window was not the only limit: one stage of
+  templates inside it is too little processing. In a local stack the two come together: each stage adds a
+  nonlinearity and doubles the view.
+- **Its proposal, which I take as the next probe:** the eye's own first layer; then three stages of 512, 1,024 and
+  2,048 kinds on 3 × 3 windows with overlapping 3 × 3 pooling by 2 between them (views of 5, 11, 23 and 47 pixels,
+  a global pool over the rest: V1 : V2 : V4 : IT); soft winner-take-all Hebbian learning (SoftHebb's rule) at stages
+  2–4, each developed on stills and frozen before the next; time only at the top. Controls: the same stack with
+  random weights; the time stage on shuffled frames.
+- **Flagged (Kris, 28th, 16:50):** fixed widths and pooling, a probe of what depth buys; the organ that follows is
+  to grow its units and form its fan-in by co-activity.
