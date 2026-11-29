@@ -36,6 +36,9 @@ SCENE = os.environ.get("SCENE", "0") != "0"
 # naming the brain LIVES n more captions of its childhood's reader with their photographs (links learning), as a
 # brain on the page will have lived before a thing is named to it: a grafted layer's links are then no longer empty.
 FAST, SOAK = os.environ.get("FAST", "0") != "0", int(os.environ.get("SOAK", 0))
+# (2026-11-29 07:28) AFTER=n: between the namings and the exam the brain lives n more captions with their photographs
+# (other sounds, other sights): is what was named still there, or written over?
+AFTER = int(os.environ.get("AFTER", 0))
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -198,6 +201,8 @@ for t in range(TEACHERS):
         w, f = order[i]
         c = int(pick.choice(np.nonzero(has(w))[0]))
         name_in_scene(f, c) if SCENE else hear(f, sight=codes[c])
+    for c in range(6000, 6000 + AFTER):
+        hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
@@ -210,4 +215,4 @@ for t in range(TEACHERS):
     say(f"   teacher {t + 1}: before {share(before[-len(WORDS) * 2:])} ...")
 if SCENE:
     say(f"while a thing was being named, the eye's window was mostly on the picture held up for {np.mean(on_thing):.2f} of the time (the picture is a quarter of the frame)")
-say(f"THE TEACHER'S OWN WORD, never heard, first five childhood photographs hold the thing (chance {chance:.2f}): before any naming {share(before)}; after {K} namings a word {share(after)}; strangers saying it after those namings {share(others)}")
+say(f"THE TEACHER'S OWN WORD, never heard, first five childhood photographs hold the thing (chance {chance:.2f}): before any naming {share(before)}; after {K} namings a word{f" and {AFTER} more captions lived" if AFTER else ""} {share(after)}; strangers saying it after those namings {share(others)}")

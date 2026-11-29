@@ -8224,3 +8224,31 @@ is old stays in the slow link.
 4. the brain born with everything, fast link, a picture held up in a scene: **0.65–0.85**.
 If 2 does not fall, my account of why the combined brain cannot be taught is wrong and I look again before
 touching the page.
+
+### 2026-11-29 07:27 — The fast link: all four as said. And the question it raises at once
+
+Three namings, the teacher's own unheard word (chance 0.17):
+
+| the brain | fast link | found | I said |
+|---|---|---|---|
+| born with everything (a photograph filling the eye) | no | 0.34 | |
+| born with everything | **yes** | **0.97** | 0.85–1.00 |
+| grafted, after living 500 more captions first | no | **0.69** | 0.40–0.70 |
+| grafted, after living 500 more captions first | **yes** | **0.92** | 0.85–1.00 |
+| born with everything, a picture held up in a scene | yes | 0.77 | 0.65–0.85 |
+
+- **The account holds.** A brain that has lived can no longer be taught through its slow links (0.34), and the
+  page's grafted brain would already be at 0.69 after half an hour of speech heard; with a fast link beside
+  the slow one both are taught again (0.97, 0.92). Strangers saying the taught words: 0.45–0.54.
+- **But these exams name a thing and ask at once.** A fast link that is written over each time its unit sounds
+  is written over by everything said afterwards: with a thousand units and three answering each stretch, a
+  unit sounds about once in every minute and a half of speech. What is named at breakfast would be gone by
+  the second cup of coffee.
+
+**So before it goes anywhere: the same exam with a life between the naming and the question** (`AFTER=n`: n
+more captions with other photographs lived in between; grafted brain, lived 500 first, fast link on).
+**What I say:** after 50 captions in between, **0.50–0.75**; after 300, **0.25–0.50**, back towards what the
+slow link alone still holds. If that is what comes out, the fast link as built is half the animal's answer:
+it takes a thing in at once, and it lacks what keeps one memory from being written over by the next (in the
+hippocampus, a key that is sparse and separate for each moment, and replay that hands the memory to the slow
+system). The recall survey has that as "a memory of moments"; it was on the list and I had put it off.
