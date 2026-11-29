@@ -8302,7 +8302,7 @@ bright and still that also flickers a little; if it is instead something that tr
 scrolling, habituation will not free the eye and the count stays at 28). Habituation without the hold: 0.80–
 0.86 with the jumps still at about 1.7.
 
-### 2026-11-29 08:12 — Habituation with the hold: the face in the eye's window 0.89 of the time, every clip above chance
+### 2026-11-29 08:11 — Habituation with the hold: the face in the eye's window 0.89 of the time, every clip above chance
 
 Thirty clips at the page's rate:
 
