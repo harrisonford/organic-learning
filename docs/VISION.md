@@ -8065,7 +8065,7 @@ brain that is raised, together with what the night found (units for single stret
 each unit's own link, the front end if its childhood bears it out), and that brain goes through all three
 exams first.
 
-### 2026-11-29 04:05 — A word out: what it would take, set down for Kris before anything is built
+### 2026-11-29 04:04 — A word out: what it would take, set down for Kris before anything is built
 
 Kris's third finding has had no work tonight: "do you like pizza" gets nothing back. It gets nothing because the
 brain has no way out for a word. This is a proposal to be read, not a build; by his rule of the 28th (16:50)
@@ -8100,3 +8100,20 @@ path has chunks and a short ordered store between links and production, and skip
 that look like words by accident. A bench can say, in an evening, how often such a chain steered by sight
 produces the right word for a thing it has read about (a number with a chance level), before anything is put
 on the page. **Proposed next step, on his word:** that bench, with the prediction said first.
+
+### 2026-11-29 04:06 — A word out through the keys: the bench, said before it runs
+
+The proposal of 04:04 said a bench could tell in an evening what its pieces give. It is cheap enough to run
+tonight as an observation (nothing of it goes into the brain or onto the page without Kris's word).
+`experiments/keys_lab.py`: the hosted brain's childhood read once as typed letters with each photograph in
+view. Two Hebbian links, nothing else: from the run of letters just felt to the key that follows; and between
+a run of letters and what the eye held, read towards the keys. To type, a race among 27 keys, each driven by
+what order says follows and by how well the run it would complete goes with what is in mind, each relative
+to its own strongest and added. A space ends the word.
+**What I say.** With nothing in mind it types a commonest word ("a"). With a photograph never seen in mind:
+**the thing's name 5–15% of the time; a word of that photograph's captions (the commonest thirty aside)
+15–30%; a real word 60–80%.** Sight alone, without order: the name under 5%, a real word 20–40% (strings that
+fit the picture and are not words). A word typed in and typed back out of what it brings to mind: the same
+word for 3 to 5 of the ten. If the name comes out for more than a quarter of unseen photographs I have
+underrated what a letters-and-sight link holds; if a real word comes out less than half the time, order one
+to three keys back is not enough to hold a word together and the survey's chunks are needed first.
