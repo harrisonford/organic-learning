@@ -8908,7 +8908,7 @@ no change.** (Stays with the face read 0.91–1.15 s across runs of the same eye
 answers beside the clock in its own thread, so runs differ a little; the middle on the face does not move.) Kept
 behind its switch, off.
 
-### 2026-11-29 14:05 — What is worth looking at, learned from what changes with the voice (said before)
+### 2026-11-29 14:04 — What is worth looking at, learned from what changes with the voice (said before)
 
 The tracking survey's sixth, in its simplest form, offline first (`experiments/sync_prior_lab.py`): in sixty videos
 of people speaking that are *not* the exam's, five moments a second, each of the eye's nine places' look (its

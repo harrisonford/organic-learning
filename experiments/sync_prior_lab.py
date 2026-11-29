@@ -1,4 +1,4 @@
-"""What is worth looking at, learned from what changes with the voice (2026-11-29 14:05; docs/VISION.md 14:05;
+"""What is worth looking at, learned from what changes with the voice (2026-11-29 14:04; docs/VISION.md 14:04;
 docs/RESEARCH_TRACKING.md 6: a learned kind of thing worth staying on, taught by synchrony with the ear; CONLERN).
 
 The eye has no sense of what a thing is against its ground (VISION.md 13:13). Here a priority over its nine places is
