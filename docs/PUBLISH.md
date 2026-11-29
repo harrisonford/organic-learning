@@ -400,3 +400,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
      the speaker: weak at this size (65% of clips), reported as that.
   7. Three surveys to cite from, each with its unverified list: RESEARCH_BIO_AI.md, RESEARCH_HOMEOSTASIS.md,
      RESEARCH_PAGE_GAP.md. Speech Commands (Warden 2018, CC BY 4.0) is used to examine only and must be named.
+- **2026-11-29 03:17, draft 13 built and sent to Kris** (13 pages, ten figures): items 1 to 3 of the list above are in
+  it as one section, "When a person uses it", with Figure 7 (`experiments/paper_figures13.py`); the abstract has a
+  fourth result; Limits says the page failed the one person who has used it. **Still to write in** (items 4 to 7):
+  the layer whose wiring comes about by use, the ordered links, the eye's exam and the hold, the three surveys'
+  citations. Three references added to REFERENCES.md for the new section, none opened by hand. The childhood with
+  the normalising front end is marked [pending] in the text.
+

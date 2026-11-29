@@ -41,14 +41,20 @@ FIGURES = [  # (the words that first point to it, the file, its width, the capti
      "0: none shared). Three pairs of speakers, one seed each."),
     ("Figure 6, `fig_clock.pdf`,", "fig_clock.pdf", 100,
      "One sentence through the ear on the 10 ms clock (a real caption; only its loudness is shown)."),
-    ("Figure 7, `fig_life.pdf`,", "fig_life.pdf", 88,
+    ("Figure 7, `fig_page.pdf`,", "fig_page.pdf", 100,
+     "When a person uses it. Left: what the hosted brain finds when it is given what a person at the page gives it (ten words). "
+     "Middle: 600 single words by strangers through the ear; at each stage, whether the nearest clip by another speaker is the "
+     "same word. Right: a stranger's single word on a bench that scores a layer the same way (grey: the best of six designs; "
+     "green: with a word said alone, its thing in view, after one caption in ten), and one person's own word after that person "
+     "has named the thing (blue), on the bench and through the hosted brain's own code. Dashed lines: chance."),
+    ("Figure 8, `fig_life.pdf`,", "fig_life.pdf", 88,
      "One life in the staged world (seed 0). Lines: score above blind answering on held-out questions, every 5,000 moments. "
      "The band on top shows the stage the world was in. Below: what the learner babbled with nothing said to it, and what it "
      "answered when asked to name a picture, at four ages (the first short samples in the log, not chosen)."),
-    ("Figure 8, `fig_examples.pdf`,", "fig_examples.pdf", 96,
+    ("Figure 9, `fig_examples.pdf`,", "fig_examples.pdf", 96,
      "What a learner says after 115,000 moments. Top: single pictures; bottom: picture-book pages, where it must look at one "
      "thing. The first six held-out items of each kind, in order, not chosen. Above each picture, the question; below, the answer."),
-    ("Figure 9, `fig_ablation.pdf`,", "fig_ablation.pdf", 96,
+    ("Figure 10, `fig_ablation.pdf`,", "fig_ablation.pdf", 96,
      "A life with one part removed, at 50,000 moments: score above blind answering. Bars: mean of three seeds; "
      "dots: the seeds; dashed line: the whole learner's mean."),
 ]

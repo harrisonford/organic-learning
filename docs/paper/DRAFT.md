@@ -1,6 +1,12 @@
 # Organic Learning: Small-Scale Experiments Toward Organic Intelligence, Without Backpropagation
 
-**Draft 12, 2026-11-28, rewritten to Kris's brief of that morning. Not for circulation.** This note is not part of
+**Draft 13, 2026-11-29. Not for circulation.** What changed against draft 12: a new section, "When a person uses
+it", with a new Figure 7 (what the hosted brain finds when it is asked what a person asks; where a stranger's
+word is lost; what moves a single spoken word), after Kris's test of the page on the evening of the 28th; a
+fourth result in the abstract; two lines in Limits; the later figures renumbered. Not yet written in, and listed
+in docs/PUBLISH.md: the layer whose wiring comes about by use, the ordered links, the eye's exam. The infant
+references of the new section were read as abstracts by a survey and are marked [check].
+**Draft 12, 2026-11-28, rewritten to Kris's brief of that morning.** This note is not part of
 the paper (the build leaves it out). Kris's words: the draft uses "organic learning" and "organic intelligence";
 the line "it was the code, not the rule" is out; "as visual as possible and concise"; the real-time work is in.
 What changed against draft 11 (22 pages, 14,500 words, five figures): about a third of the words, nine figures,
@@ -26,7 +32,11 @@ caption once beside its photograph, and is never given text, finds the right cap
 among 1,000 within its first ten guesses 6.0%, 8.6% and 9.5% of the time for three speakers (chance is 1%).
 That is as good as the same ear with its cortex and relay prepared in advance, and it is the ceiling that
 written words reach through the same eye. **Real time.** The same ear runs on a 10 ms clock with the same
-output, and is live on a web page behind a camera and a microphone. We also report what did nothing (replay, a
+output, and is live on a web page behind a camera and a microphone. **In use.** When a person sat down at that
+page, it failed him: his spoken word found nothing. An exam that asks what he asked shows a stranger's single
+word found at chance (18% against 17%), and shows that no redesign of the sound layer moves it. A diet does: a
+word said alone with its thing in view, about once in ten captions, takes a stranger's single word to 64%, and
+one person naming a thing three times is found again in that person's voice nine times in ten. We also report what did nothing (replay, a
 second layer, a staged childhood that stalls after picture books), six assumptions of ours that were wrong, and
 the limits: one seed so far for the hearing results, a visual cortex that is still prepared in advance, and
 scores far below those of trained speech-and-image models.
@@ -194,12 +204,61 @@ desktop processor.
 
 That brain is live on a private web page. A browser streams its camera, its microphone and what is typed
 through a database to the brain; the page shows where the eye is looking, what the brain babbles, and which
-past view a sound reminds it of. Whoever speaks to it first is the voice its hearing forms on. We have tested
-the page with recorded speech played as the microphone, and not yet with a person in a room, where there is
-hum, echo and its own voice coming back from the loudspeaker. Typed letters are a third stream on the same
+past view a sound reminds it of. Whoever speaks to it first is the voice its hearing forms on. We had tested
+the page with recorded speech played as the microphone, and not with a person in a room, where there is
+hum, echo and its own voice coming back from the loudspeaker. The next section is what happened when a person
+sat down at it. Typed letters are a third stream on the same
 clock: runs of three and four letters, with no words cut out, tied to sight in the same way; on the captions as
 written that finds a caption's photograph as well as whole words do (9.3% against 8.8%). Nothing from the camera
 or microphone is stored.
+
+## When a person uses it
+
+One of us sat down at the page, said "pizza" into a laptop, and nothing came back. Typed, the word brought up
+pizzas at once. Asked "do you like pizza", the brain said nothing, because it has no way to say anything. He
+was right to be unimpressed, and the fault was ours twice over: in the brain, and in what we had been
+measuring. Every hearing number in the sections above is a whole caption, in the voice that raised the ear,
+finding its photograph. He had said one word, in his own voice, in his own room.
+
+So we wrote down what he did as an exam and gave it to the hosted brain through the page's own code. One
+score for everything: of the five photographs a recall brings up first, is one a photograph of the thing
+named? Figure 7, `fig_page.pdf`, left, is the answer. A typed word: 90%. The same word inside a typed question:
+50%. A sentence in the raising voice: 52%. A sentence in a voice it has never heard: 21%. One word in a voice
+it has never heard: 18%, where five photographs at chance give 17%. A brain raised on thirty voices instead of
+one scores 20% for all of them, its own included.
+
+Where does a stranger's word go? We put 600 single words, ten words by sixty strangers each, through the ear
+and asked at each stage whether the clip most like a clip, among all the other speakers, is the same word
+(Figure 7, middle; chance 10%). In what the cochlea gives, 54%. In the code the ear learned from one voice,
+47%. At the sound units, where one unit wins each sound, 19%. The word is not lost at the ear's front; it is
+lost where the ear decides. (The front can also do better with nothing learned: letting go of loudness and
+smoothing neighbouring bands gives 75%. A childhood with that front end is running. **[pending]**)
+
+The natural move was a better layer, so we tried six on a bench that scores a layer this way in minutes: few
+or many units answering each sound, one voice or ten raising it. None moved a stranger's single word off
+chance (Figure 7, right, top bar). What moved it was not in the layer at all. Infants hear single words in
+about one utterance in eleven, often right after a sentence that holds the word ("See the doggie? Doggie!"),
+and how often a word is said alone predicts whether it is learned **[check: Brent & Siskind 2001; Swingley &
+Humphrey 2018]**. We gave the bench that diet: after about one caption in ten, the thing in the photograph is
+named once more, alone, by a stranger, with the photograph still in view. A stranger's single word then finds
+its thing 64% of the time (three seeds: 70%, 55%, 68%; the diet's speakers and the exam's kept apart), and a
+stranger's whole sentence 39% instead of 20%. The units are no more alike for two strangers than before. They
+do not need to be: forty people saying "dog" with a dog in view write forty slightly different patterns onto
+the same photographs, and a forty-first overlaps enough of them. The thing in view is what is held constant;
+thirty voices reading thirty different sentences hold nothing.
+
+A page has one person at it, so we asked the smallest version. One person names each of six things, alone,
+with the thing in view, and is examined later on recordings of theirs that were never heard. Named once: found
+64% of the time. Named three times: 90% (five teachers). The hosted brain itself, taught this way through its
+own code, learned nothing (15%), for two reasons of our making: its sound units read runs of two and three
+syllables, which a word said alone hardly reaches, and its recall let a unit with ten hours behind it outweigh
+one that had met its thing three times. With a layer for single syllables added to the living ear and each
+unit's link read over its own time, the same brain finds the teacher's word 64 times in 64, and loses nothing
+it could do before. That brain is on the page now. Whether it works for a person in a room, and not for
+recordings, we do not yet know.
+
+The single words are from Speech Commands **[check: Warden 2018]**, used to examine and, on the bench only, to
+teach; six words; one raised ear.
 
 ## Raising it: a staged childhood
 
@@ -209,14 +268,14 @@ several things appear and it must look at one. Answers are judged for meaning by
 every score is reported above the best blind strategy, on a scale where ignoring the picture scores 0 and an
 adult scores 1.
 
-Figure 7, `fig_life.pdf`, follows one life. For 5,000 moments the learner only babbles ("ather cathay");
+Figure 8, `fig_life.pdf`, follows one life. For 5,000 moments the learner only babbles ("ather cathay");
 within a few thousand moments of being asked for names it is giving some; both curves level off near 0.4. The
 babble, which nobody rewards, drifts toward the world's words: "can you bus" at 110,000 moments.
 
-Figure 8, `fig_examples.pdf`, shows what it says at the end, on the first six test items of each kind, not
+Figure 9, `fig_examples.pdf`, shows what it says at the end, on the first six test items of each kind, not
 chosen. A mouse close up is a "lion"; a page with a horse and a cow gets "cowbanana".
 
-Figure 9, `fig_ablation.pdf`, removes one part at a time, three lives each, and repeats the benchmark's
+Figure 10, `fig_ablation.pdf`, removes one part at a time, three lives each, and repeats the benchmark's
 verdict in the learner's own world. The relay is the only part whose removal costs anything on single pictures.
 Looking is what page naming depends on (0.36 falls to 0.02 without it). And the episodic store, a fast memory
 for single moments, gives one-shot memory of an instance and never of its category: named once on a page, a
@@ -253,7 +312,10 @@ One desktop machine, small codes, small tests. The hearing results rest on three
 seed each, on 1,000 test pairs, and on read speech recorded cleanly. The visual cortex and its relay are still
 prepared before the life, without labels, on photographs that may include those later used as tests; "born
 with the life" is true of hearing only. We compared against one backpropagation architecture, plainly trained.
-The sizes of everything are set by hand and none comes from anatomy. The live page has not met a real room.
+The sizes of everything are set by hand and none comes from anatomy. The live page has met one person in one
+room, and failed him; what we then found about single words and strangers is from a bench with a frozen ear,
+six words and recorded speech, and the brain that can be taught a name has not yet been taught one by a person.
+It cannot answer in words at all.
 In the staged world the stages, the adults and the judge are ours or language models, and no person has yet
 labelled the judge's decisions. Nothing here says any of it holds at scale.
 
