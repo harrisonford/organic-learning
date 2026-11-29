@@ -2437,4 +2437,10 @@ Still Kris's own:
 - 2026-11-28 21:12 **The grown layer is in the real-time ear behind a switch** (`StreamEar(units="grown")`: weighted
   events; `stream.py`, `stream_kinds_probe.py`, `live_childhood.py` take them). A two-voice life with it started,
   said before. Next for the page: a childhood raised with `units="grown"`, hosted only if it is no worse.
+- 2026-11-28 21:33 **First survey under rule 11 read** (docs/RESEARCH_BIO_AI.md; VISION.md 21:33): three regulators
+  on three clocks for a layer usable for life (weights normalised each step; each cell's own threshold towards its
+  own rate; recycling of the least used units with a protected youth); the songbird's reinforcement as the learning
+  signal for the mouth; motion-defined figures as the teacher of gaze. Interim: seeds full 0.085 / 0.069 / 0.082,
+  shaped quarter 0.072 / 0.077 / (running); readers 1 and 3 at 5,000 captions 0.045 and 0.061 (prototypes 0.052
+  and 0.079).
 

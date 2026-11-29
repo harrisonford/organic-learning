@@ -7052,3 +7052,38 @@ theirs). Not better at taking the second voice: by the time it arrives the units
 turnover has closed, exactly as the prototypes' rates had, and nothing in the layer yet answers novelty with
 new units or reopened plasticity. If that is what is seen, it is the measured case for the next two
 mechanisms (a reserve of young units; novelty as the gate), not a failure of this one.
+
+### 2026-11-28 21:33 — The first survey under rule 11: what the large labs and the local-rule literature give us
+
+`docs/RESEARCH_BIO_AI.md` (an agent's; about 120 references, each marked with how it was opened; the numbers it
+read only through a page summary are marked and need a human's eye before they are quoted). What I take from it:
+
+- **The large labs have given few learning rules a local-rule brain can use.** Their work of this kind is
+  descriptions of trained networks in biology's words (sparse features, circuits), models of the brain trained
+  by backprop (grid cells, hippocampal models, the fly's visual system from its connectome), and data
+  (connectomes). Two practices carry over: a small top set over a wide layer, and **re-seeding units that have
+  gone dead**. The one lab result that is itself a local rule is the dopamine finding that value cells weight
+  good and bad surprises differently.
+- **A layer usable for life needs three regulators on three clocks**, and tonight's bench found the same from
+  the other side: (i) normalising a unit's incoming weights at every step (we do); (ii) **each cell's own
+  threshold moving towards its own target rate** over hundreds to thousands of inputs (ours is a count against
+  the layer's average: the abstraction one model line uses, but in the animal the set point is the cell's own,
+  restored over days and in waking); (iii) over much longer, **recycling the units of lowest use onto what is
+  badly matched, with a protected youth**: the same step deep learning arrived at for "loss of plasticity"
+  (a non-gradient step), and biology's supply of young excitable cells. Without (ii), models show exactly
+  what the bench showed at 19:49: some units silent for ever, others always on.
+- **Words out:** the best evidence is the songbird: a dopamine signal that says whether this rendition was
+  better than recent ones against a stored auditory memory, and a three-factor local rule that follows it. No
+  model of the last three years goes from a heard word to an intelligible spoken word by local rules: nobody
+  has what Kris is asking for; the path of RESEARCH_SPEAKING.md stands, with the bird's rule as its learning
+  signal.
+- **Gaze on things:** infants segment by common motion before static cues, and people fixate the centres of
+  objects. A figure defined by motion can teach a static one with no detector. That joins the eye's work to
+  the video we already hold.
+
+**Its shortlist, and what I do with it:** (1) the three regulators → the next bench step is the cell's own
+threshold in place of the count (waiting for the second survey, which asks exactly how the animal does it and
+how it sits with allotment by excitability); (2) recycling with a protected youth → the reserve of young
+units, to be read on the two-voice life now running; (3) motion-defined proto-objects as the teacher of gaze
+→ the eye's next probe; (4) song-style reinforcement for babbling with the brain's own ear as critic → step 3
+of the speaking path; (5) rewiring by use → done tonight on the bench.
