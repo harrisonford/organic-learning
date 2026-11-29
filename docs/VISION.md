@@ -8384,3 +8384,78 @@ Said (08:46): the hold halves the jumps and moves the face within 0.04 either wa
 - **Habituation to what does not change: nothing**, with or without the hold. Off, not adopted.
 - These four replace every reading of the eye's exam taken before 08:24 (each was on its own thirty clips,
   because the collection grows under the exam: 08:46).
+
+### 2026-11-29 09:10 — A word out as one unit (said before it runs)
+
+Kris, about 09:05, the model now Opus 5.5: "puedes seguir mejorando" (you can keep improving). I take it as the
+go for benches, which change nothing in the brain or on the page; what goes on the page still waits for his try.
+`experiments/chunk_lab.py`, after keys_lab (04:07: a chain of keys steered by sight types "a"): a run of keys
+between spaces becomes a unit the second time it is met (formed by use), with its keys in order as its own; each
+chunk's link to what the eye held, by Hebb's rule, read as each unit's own link (the brain's `recall_each`). What
+is in mind excites the chunks; the most excited plays out its keys. Read on the 242 photographs never seen of
+keys_lab, and on typed questions ("do you like pizza", "where is the dog", "can you say bird", "is that a tree"),
+where what comes to mind is what the question's letter runs bring up, as the brain's letters do.
+**What I say:**
+- the thing's name for a photograph never seen: **0.10–0.25** (from 0.04), with rare chunks (met two or three
+  times, their links one or two photographs) taking many answers: allowing only chunks used five or twenty times
+  raises it to **0.20–0.35**;
+- a word of that photograph's captions (the commonest thirty aside): 0.35–0.55;
+- **a typed question answered with the thing it asks about: 0.70–0.95**, the question's other words almost
+  never (their links are near the mean, which is subtracted);
+- if the name is not above 0.10 even among well-used chunks, sight does not single out a word among four
+  thousand and the step to words needs more than one link (the survey's short ordered store, or naming as the
+  diet: words met with their things), and I say that.
+
+**Added 09:12, the first run, and a fault of mine in it.** Unseen photographs: the thing's name 0.03 (chunks used
+five times or more 0.05, twenty 0.07); a word of its captions 0.05–0.16. Typed questions: the thing asked about
+**0.25**, and **"a" or "the" 0.40**. All far under what I said. Two causes, seen in the links:
+- *My fault:* each chunk's own average was set to unit length. "a" (used 14,933 times) has an average 0.013 from
+  the mean of all sight; at unit length that remainder points anywhere at full strength, and the question's own
+  "the" and "a" runs, averaged over the same photographs, point the same way, so they answered themselves.
+  The brain does not do this (its recall takes averages and sums as they are). Also, I took off a *running* mean
+  as the links grew, which leaves early photographs leaning one way in every common word.
+- *The eye's limit, which is real:* averaged over its 284 photographs, "dog" stands 0.070 from the mean, where 284
+  photographs at chance would stand about 0.059 from it: **the dog photographs are hardly more alike in the eye's
+  code than any photographs are.** Pizza and giraffe stand about twice chance. A typed word can still find its
+  photographs (the average points the right way, and among 8,927 photographs the nearest five are often right),
+  but one photograph does not single out one word among 2,545. Naming from sight waits on the eye.
+**Run again** with the brain's own readings (raw sums, the mean of all sight taken off when read): each chunk's own
+average; its sum; and its sum over the square root of its uses (a match weighed against the noise of so many
+uses). **What I say:** unseen photographs, the name under 0.12 whichever reading (the eye's limit); **typed
+questions answered with the thing: own average 0.30–0.60** (rare chunks, their links one or two photographs, are
+loud), **sum 0.40–0.80** (frequent words that lean one way are loud), **sum over the root of uses 0.60–0.90.**
+
+**Added 09:14, the three readings** (the same links; `out/bench/chunk_lab_readings_s0.log`):
+
+| reading of each chunk's link | unseen photograph: its name / a word of its captions | typed question: the thing / a word of the question | I said (question) |
+|---|---|---|---|
+| own average (the brain's `recall_each`) | 0.00 / 0.00 | 0.00 / 0.00 | 0.30–0.60 |
+| sum (the brain's first recall) | 0.05 / 0.08 | 0.05 / **0.45** ("the", "a") | 0.40–0.80 |
+| sum over the root of uses | **0.12 / 0.22** | **0.40** / 0.25 | 0.60–0.90 |
+
+- Wrong on all three questions' rows. Own average: words met two or three times, their links one photograph each,
+  answer everything ("shuttle", "banks"). Sum: the commonest words answer everything. Weighed against the noise
+  of their uses: pizza, cat, train, giraffe and bed are answered with themselves in three questions of four, and
+  "where is the ..." is answered "the" every time.
+- The photograph's name, 0.12, is over the "under 0.12" I gave for the eye's limit only by its edge.
+- **"the" answers because the question's "the" brought it to mind.** What a question brings to mind is every run of
+  its letters weighed by how often each run has been met, and a function word's runs have been met thousands
+  of times. In a child what stands out in "where is the dog" is "dog": the unexpected part. The ordered links
+  of 22:30 are a measure of the expected (the sequences survey's step 7: prediction and surprise).
+**Tried next, said before:** each key of the question brings its runs to mind in proportion to how unexpected
+that key was after the keys before it (`SURPRISE=1`; by order links among keys learned from the same childhood).
+**The thing asked about 0.55–0.85; a word of the question under 0.10** (sum over the root of uses).
+
+**Added 09:13, surprise:** no change (the thing asked about 0.40; a word of the question 0.25). "Where is the dog" is
+still answered "the": the "t" after "is " is unexpected enough to bring "the" to mind, and then what decides is
+the last line of the 09:12 run: **in the eye's code the photographs whose captions say "the" are more alike
+(1.73 times chance) than the photographs of dogs are (1.15), of birds (1.24), of houses (1.00: no more than any
+photographs)**. Pizza (2.12), trains (1.98) and giraffes (1.58), things of one colour and texture, stand out most.
+That is an eye that codes colour and texture and hardly what a thing is, and no reading of the link can name
+from it what it does not hold.
+**What the two benches say about words out, together:** a word must be one unit, chosen whole (the chain of keys
+typed "a"); the unit must be read against the noise of its uses (its own average lets rare words shout, its sum
+lets common ones); and then what limits naming is the eye. A typed question is answered with its thing four
+times in ten, and never for "where is the ...". **Not built into anything; the words-out bench stops here until
+the eye is better**, and the eye goes up the queue: a measure first (how far the eye's code tells things apart
+beyond colour and texture), then the video work the queue has had since the 27th.

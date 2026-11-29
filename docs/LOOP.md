@@ -2689,4 +2689,9 @@ Still Kris's own:
   half the jumps, stays two thirds longer, one clip more lost; habituation nothing (off). LIVE decision 32
   corrected again. **Kris, about 09:05: the model is now Opus 5.5 ("se nos acabó fable"), "puedes seguir
   mejorando".** Commit attribution changes accordingly. The page has not been used since the 03:13 test.
+- 2026-11-29 09:13 **Words out as one unit** (`experiments/chunk_lab.py`; VISION.md 09:10–09:13): a fault of mine
+  first (unit-length averages), then three readings and surprise: a typed question is answered with its thing 0.40
+  at best, an unseen photograph named 0.12. What limits it is the eye: dog photographs are hardly more alike in its
+  code than any photographs (1.15 times chance; "the"-captions 1.73). The words-out bench stops until the eye is
+  better; a measure of the eye first.
 
