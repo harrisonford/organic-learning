@@ -81,9 +81,6 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-gaze-prio-a`, `organic-gaze-prio-b`** (2026-11-29 15:26; about 15 minutes): the eye's exams with a priority
-  map that holds and adds up (one face at 1.5 s and 0.5 s; two faces at 1.5 s with and without synchrony) →
-  out/bench/gaze_exam_*prio*.log. Said before: VISION.md 15:25.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2793,4 +2790,7 @@ Still Kris's own:
   viewing), said before, running.
 - 2026-11-29 15:24 Inhibition of return weakened: no change. The eye's afternoon on two faces: synchrony gives the
   speaker 0.52–0.54 of the faces' time; nothing adopted (one face: none beats the hold alone). Back to voices.
+- 2026-11-29 15:38 A held priority map: worse (0.64–0.65; the eye goes back and forth). Seven of the tracking survey's
+  and my mechanisms tried this afternoon; none beats the hold alone on one face. Next: draft 15 (voices and following),
+  then the voices survey's untried units normalisation.
 

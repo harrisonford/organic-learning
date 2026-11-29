@@ -9055,3 +9055,15 @@ with the face 1.15 → 1.4–2.0 s, jumps down by 0.1–0.3 a second. Two faces 
 column **0.40–0.48** against the silent's 0.28–0.33 (its share of the faces' time 0.54 → 0.58–0.63). If one face
 falls under 0.66, a held map keeps the eye on what it has *left* (the inhibition no longer cuts the draw at once)
 and the jumps go back and forth.
+
+**Added 15:38, the held priority map: worse.** One face, the window's middle on the face 0.65 at 1.5 s, 0.64 at 0.5 s
+(0.68 without); jumps 1.10–1.12 a second (0.84); a stay with the face 0.75–0.85 s (1.15). Two faces with synchrony
+0.34 / 0.35 / 0.31, without 0.32 / 0.35 / 0.32: nothing. Said 0.70–0.76 and longer stays: **wrong**, and the way I
+named in case: a held map keeps the draw of the place just left (the inhibition cuts its input, not its memory),
+so the race sends the eye back and forth. A held map would need a held inhibition with it; that is one more knob on
+a mechanism that has not earned the first. Not adopted; the switch stays off.
+- The afternoon's count on the eye: a template (pursued or holding), the hold where the eye is, a look learned from
+  synchrony, a draw from synchrony, pursuit by the fovea, a weaker inhibition of return, a held priority map. **None
+  beats the hold alone on one face (0.68).** Synchrony is real (it points at faces against its control; it picks
+  the speaker of two in 0.61–0.72 of moments) and small in what the eye does with it (0.52–0.54 of face time). The
+  exam that would show what the page lacks for Kris is a recording of his own camera, which waits on his word.
