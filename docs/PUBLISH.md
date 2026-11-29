@@ -420,3 +420,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   turnover study to choose from the survey), none opened. Still to do: the three surveys' citations; a figure for
   the eye's code and for the fading, if Kris wants them.
 
+- **2026-11-29 14:21, for draft 15** (not yet written in; draft 14 is the latest sent):
+  1. **Voices** (VISION.md 12:06–12:42; docs/RESEARCH_VOICES.md): the cochlea keeps a stranger's word (0.75 nothing
+     learned; 0.79 with cortical modulations); removing "the voice" hurts and the check says why (wrong neighbours
+     are almost never the same speaker); the loss is at one-winner sound units (0.19), graded frame units keep it
+     (0.48 pooled) and still do not carry a stranger's single word to its photo without the diet (0.19; 0.62 with
+     it). The section's claim: across voices the lever is what a word was met with, not the code.
+  2. **Following a face** (VISION.md 12:55–): a still middle window beats the eye on "face in the window", so the
+     headline is the window's middle on the face (hold 0.68, still middle 0.49); a tracker's template, pursued,
+     drifts onto the ground (0.46–0.52); synchrony with the voice teaches a face-pointing look (0.51, against 0.03
+     for its control) no better than motion on one face; two faces and one voice, where only synchrony can tell
+     (0.61 over a second, motion 0.49): [the eye's draw from synchrony, pending].
+  3. Two more surveys to cite from: RESEARCH_VOICES.md, RESEARCH_TRACKING.md; Stein and Meredith 1993, Dodd 1979,
+     Kuhl and Meltzoff 1982, Lewkowicz 2010, Bolme et al. 2010 (MOSSE) to add to REFERENCES.md, none opened.
