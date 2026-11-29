@@ -9167,3 +9167,24 @@ other speech; the teacher's own word, never heard / strangers saying it):
   helps only when what is tagged is what mattered. What decides that in the animal (novelty, reward, repetition,
   how weakly a thing was learned) is the next question, and a survey is the next step, before any rule of mine.
 - Not on the page: the page's sleep stops the clock; giving it replay waits on what is tagged, and on Kris.
+
+### 2026-11-29 17:36 — What sleep should replay: the replay survey, and tags by surprise (said before)
+
+`docs/RESEARCH_REPLAY.md` (an agent's; sources and what was read in full listed). **No brain is known to replay
+everything since the last sleep evenly.** What is replayed: what was novel (a familiar experience hardly at all;
+reactivation after a novel one lasts hours), what was little learned (in people, cueing in sleep helps the poorly
+remembered and not the near-perfect), what was already replayed in waking pauses, a change in reward; and a night
+replays each trace with a small chance (the 1995 model: about 1.5 reinstatements of a fresh item against 50 old
+ones a day). Tags last about an hour to three. Its first advice: tags by surprise, under a fixed budget, with two
+controls (the same budget shared evenly; a tag by recency only).
+**Built** (`tag_mode`, `consolidate(budget=)`): "surprise" tags a unit by how far the moment is from what its slow
+link expects (one less their cosine); "surprise_freq" divides that by the square root of how long the unit has
+sounded in its life. How much a sleep replays is set by how much was lived since the last one (10 replays of it),
+shared out by the tags; `BUDGET=1` makes every sleep replay as much as the first (a sleep of fixed length). The
+square root mine.
+**The case** is the one that failed at 17:12: namings, a sleep, 300 captions, a second sleep, then the exam (draw 7:
+0.70 with tags of all use; 0.86 with the first sleep alone; 0.66 with none).
+**What I say:** the budget shared evenly (the control) 0.75–0.82; surprise without budget 0.72–0.80; **surprise with
+the budget 0.80–0.88; surprise over familiarity with the budget 0.82–0.90**, without it 0.75–0.85; the first sleep
+alone with surprise tags 0.84–0.90. If the even budget does as well as surprise, the loss at 17:12 was the amount of
+replay, not what was replayed.

@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **A survey agent** (2026-11-29 17:13): what the animal replays in sleep and by what local signal (tagging and capture,
-  novelty, reward, repetition, weak learning, interleaving) → docs/RESEARCH_REPLAY.md. Then a tag rule from it, said
-  before, on the teach exam with the second sleep (the cost case, 0.70).
+- **`organic-teach-tag-a`, `organic-teach-tag-b`** (2026-11-29 17:36; about 25 minutes): what sleep replays (tags of
+  all use, by surprise, by surprise over familiarity; a fixed budget or not), the two-sleep case → out/bench/teach_sleep2_*.log,
+  teach_sleep1_surprise.log. Said before: VISION.md 17:36.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2815,4 +2815,7 @@ Still Kris's own:
 - 2026-11-29 17:12 **Sleep, three draws:** one sleep between naming and 300 captions keeps the name 0.91 (no sleep 0.66)
   and strangers 0.37 (0.23). A second sleep replaying the captions too: 0.70. What is tagged must be what mattered;
   survey of what the animal replays (novelty, reward, repetition) next.
+- 2026-11-29 17:36 Replay survey read (docs/RESEARCH_REPLAY.md): no brain replays everything evenly; novelty, weak learning,
+  waking replay and a small per-night chance decide. Tags by surprise and a fixed budget built; the two-sleep case
+  running, said before.
 

@@ -42,7 +42,11 @@ AFTER = int(os.environ.get("AFTER", 0))
 # (2026-11-29 16:34) SLEEP=n: between the namings and the later life the brain sleeps once, its fast link handed to the
 # slow one with n replays (organic/stream.py `consolidate`); 0: no sleep
 SLEEP = int(os.environ.get("SLEEP", 0))
-SLEEP_AFTER = os.environ.get("SLEEP_AFTER", "0") != "0"  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
+SLEEP_AFTER = os.environ.get("SLEEP_AFTER", "0") != "0"
+# (2026-11-29 17:35) TAG=all|surprise|surprise_freq: what is tagged for replay; BUDGET=1: every sleep replays as much in all as
+# the first did (a sleep of fixed length), shared by what is tagged
+TAG, BUDGET = os.environ.get("TAG", "all"), os.environ.get("BUDGET", "0") != "0"
+sleep_mass = []  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -102,6 +106,7 @@ if getattr(ear, "singles", None) is not None:
     ear.singles_learn = True
 b.recall_each = EACH
 b.fast_link = FAST
+b.tag_mode = TAG
 say(f"the brain of {HOME}; the ear's units: {ear.n_units()} ({'with' if GRAFT else 'without'} a layer for single stretches); recall by each unit's own link: {'yes' if EACH else 'no'}; a fast link: {'yes' if FAST else 'no'}; {K} namings a word")
 
 
@@ -203,16 +208,21 @@ for t in range(TEACHERS):
     order = [(w, f) for w, (teach, _, _) in plan.items() for f in teach]
     if getattr(b, "fast_tag", None) is not None:
         b.fast_tag[:] = 0  # the brain has slept before the namings: only what comes now is tagged
+    if getattr(b, "fast_used", None) is not None:
+        b.fast_used[:] = 0
     for i in pick.permutation(len(order)):  # the namings, the words in turn as they come
         w, f = order[i]
         c = int(pick.choice(np.nonzero(has(w))[0]))
         name_in_scene(f, c) if SCENE else hear(f, sight=codes[c])
     if SLEEP:
         n_sl = b.consolidate(SLEEP)
+        sleep_mass.append(b.last_sleep[2])
+        say(f"   sleep 1: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
     for c in range(6000, 6000 + AFTER):
         hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
     if SLEEP and SLEEP_AFTER:
-        b.consolidate(SLEEP)
+        b.consolidate(SLEEP, budget=sleep_mass[-1] if BUDGET else None)
+        say(f"   sleep 2: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
@@ -220,6 +230,8 @@ for t in range(TEACHERS):
         ear.singles = snap[4]
     if getattr(b, "fast_tag", None) is not None:
         b.fast_tag[:] = 0
+    if getattr(b, "fast_used", None) is not None:
+        b.fast_used[:] = 0
     if snap[5] is not None:
         b.kind_fast, b.fast_held = snap[5]
     elif getattr(b, "kind_fast", None) is not None:

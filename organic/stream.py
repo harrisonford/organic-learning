@@ -283,9 +283,28 @@ class StreamBrain:
                     self.fast_held[idx] += r[:, 0] * (1 - self.fast_held[idx])
                     if getattr(self, "fast_tag", None) is None or len(self.fast_tag) != len(self.kind_trace):
                         self.fast_tag = np.zeros(len(self.kind_trace), np.float32)
-                    self.fast_tag[idx] += r[:, 0]  # how much each unit's fast link was written since the last sleep
+                    mode = getattr(self, "tag_mode", "all")
+                    if getattr(self, "fast_used", None) is None or len(self.fast_used) != len(self.kind_trace):
+                        self.fast_used = np.zeros(len(self.kind_trace), np.float32)
+                    self.fast_used[idx] += r[:, 0]  # how much was lived since the last sleep (sets how long it replays)
+                    if mode == "all":
+                        self.fast_tag[idx] += r[:, 0]  # how much each unit's fast link was written since the last sleep
+                    else:
+                        # (2026-11-29 17:35) `tag_mode` "surprise": a unit is tagged by how far the moment is from what
+                        # its slow link expects (one less the cosine of the two, each less the sight's mean); "surprise_freq":
+                        # and that over the square root of how long the unit has sounded in its life (docs/RESEARCH_REPLAY.md
+                        # 1: replay goes to what is novel and little learned; a familiar experience is hardly replayed)
+                        mean = (self.sight_sum / self.sight_time).astype(np.float32)
+                        mom = v[None, :] - mean[None, :]
+                        tt = np.maximum(self.kind_time[idx], 1e-6).astype(np.float32)
+                        slow = self.kind_link[idx] / tt[:, None] - mean[None, :]
+                        cos = (slow * mom).sum(1) / (np.linalg.norm(slow, axis=1) * np.linalg.norm(mom) + 1e-8)
+                        nov = np.clip(1 - cos, 0, 1).astype(np.float32)
+                        if mode == "surprise_freq":
+                            nov = nov / np.sqrt(1 + tt)
+                        self.fast_tag[idx] += r[:, 0] * nov
 
-    def consolidate(self, replays=10):
+    def consolidate(self, replays=10, budget=None):
         """(2026-11-29 16:34) Sleep: what the fast link holds is handed to the slow one (docs/VISION.md 16:34). Each unit
         whose fast link was written since the last sleep (its tag: how much) has the moment its fast link holds replayed
         `replays` times into its slow link, as if lived again with the tag's weight each time; then the tags are
@@ -297,13 +316,23 @@ class StreamBrain:
             return 0
         idx = np.nonzero(tag > 0)[0]
         mean = (self.sight_sum / self.sight_time).astype(np.float32)
-        w = (float(replays) * tag[idx]).astype(np.float32)
+        used = getattr(self, "fast_used", None)
+        mass = float(replays) * float(used.sum() if used is not None and len(used) == len(tag) else tag.sum())
+        # what is replayed is shared by the tags; how much, by how much was lived (or by `budget`)
+        w = (mass * tag[idx] / float(tag[idx].sum())).astype(np.float32)
+        if budget is not None:
+            # (2026-11-29 17:35) a sleep of fixed length: the same total replay whatever was tagged, shared by the tags
+            # (docs/RESEARCH_REPLAY.md: each trace has a small chance of being replayed in a night)
+            w = (float(budget) * tag[idx] / float(tag[idx].sum())).astype(np.float32)
+        self.last_sleep = (len(idx), float(tag.sum()), float(w.sum()))
         moment = self.kind_fast[idx] + mean[None, :]
         self.kind_link[idx] += w[:, None] * moment
         self.kind_time[idx] += w
         self.sight_sum += (w[:, None] * moment).sum(0)
         self.sight_time += float(w.sum())
         self.fast_tag[:] = 0
+        if used is not None:
+            used[:] = 0
         return len(idx)
 
     def grow_kinds(self):
