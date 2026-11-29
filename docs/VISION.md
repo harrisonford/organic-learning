@@ -9106,3 +9106,16 @@ and that the units keep). With the front end's version (12:06: 0.75 → 0.75) th
 tried at both places it named; it gives nothing here, and by the survey's own reading the voice in the code is not
 what stands between strangers' words. What does stand between them is still the one I keep finding: what a word
 was met with.
+
+### 2026-11-29 16:40 — Localized Narratives, read before asking again (a correction to two reports)
+
+Read on the project's page (google.github.io/localized-narratives; nothing downloaded): **the CC BY 4.0 licence
+covers "the annotations"; the page states no licence for the voice recordings.** I wrote "CC BY 4.0" to Kris twice
+today as if it covered the audio; it does not say so. What it holds for COCO: 142,845 narratives (train 134,272, val
+8,573; 5k images narrated five times); each record has the written caption, `timed_caption` (a word or a few words
+with start and end times in the recording; the page does not say how they were aligned to the audio), the mouse
+`traces` (points with times: where the speaker pointed while speaking), and one OGG per narrative fetched by its own
+path (no bulk audio download). What it would give the brain is not single words but speech *with pointing*: at
+each word, where in the photograph the speaker's hand was, which is joint attention, a well-established predictor
+of what infants learn from what they hear. Whether the audio may be used at all is the first question, and it is
+Kris's (and perhaps the authors'); until then nothing is fetched.

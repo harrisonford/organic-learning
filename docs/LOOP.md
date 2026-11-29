@@ -2803,4 +2803,7 @@ Still Kris's own:
 - 2026-11-29 15:52 Talk artifact v21: the eye's card corrected (a still eye scores more on "face in window"; the middle on the
   face is the measure), two cards added (two faces, one voice; voices share a code with the word); seven references
   checked on Crossref.
+- 2026-11-29 16:40 Localized Narratives read (no download): CC BY 4.0 covers the annotations; the audio's licence is not
+  stated (I had told Kris "CC BY 4.0" twice; corrected by email). It gives speech with pointing (mouse traces timed
+  with the words), one OGG per narrative. Kris's call, with the licence question first.
 
