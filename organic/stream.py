@@ -47,7 +47,7 @@ class Race:
     def step(self, drive, hold=0.0):
         """`hold`: the drive of what is held now (the place the eye is on). Another gathers only by what it draws above
         that; while what is held is the strongest thing there is, only noise can carry the eye off (2026-11-29 00:32,
-        01:24; the fixation cells that hold down the cells that launch a saccade)."""
+        01:23; the fixation cells that hold down the cells that launch a saccade)."""
         top = max(float(drive.max()), float(hold))
         d = self.rate * np.maximum(drive - hold, 0) / top if top > 0 else np.zeros_like(drive)
         self.acc += DT * d + self.noise * np.sqrt(DT) * self.rng.standard_normal(len(d)) * (drive > 0)
@@ -378,13 +378,13 @@ class StreamBrain:
                 drive = (still * sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
-            # (2026-11-29 00:32, 01:24) `hold`: the place the eye is on takes part in the race as what holds it. Until now
+            # (2026-11-29 00:32, 01:23) `hold`: the place the eye is on takes part in the race as what holds it. Until now
             # a saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the
             # eye was a clock (3.2 jumps a second on a speaker's face: experiments/gaze_exam.py). With `hold` another
             # place gathers towards a saccade only by what it draws *above* the place the eye is on (the fixation cells
             # hold the saccade cells down), so the eye stays while what it is on outdraws the rest; noise still lets it
             # go. Two earlier forms (dividing by the strongest of all; measuring the others outside the window) did
-            # little or harm (docs/VISION.md 00:55, 01:24). Off unless asked.
+            # little or harm (docs/VISION.md 00:55, 01:23). Off unless asked.
             own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
             drive[self.where] = 0.0  # a saccade goes elsewhere
             k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
