@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-gaze-hold3`** (2026-11-29 01:23; a few minutes): the eye's exam on twelve clips with the third form of the
+  hold (subtraction) → out/bench/gaze_exam_hold3_n12.log. Said before: VISION.md 01:23.
+- (READ 01:22: `organic-gaze-diag`: what stands out unmoving costs the face 7 points; the race is the clock.)
 - **`organic-word-lab-teach`** (2026-11-29 00:50; behind `organic-word-lab-strict`, then about 45 minutes): one person
   teaches each word 3 times or once, five teachers → out/bench/word_lab_teach{3,1}_t{0..4}.log. Said before:
   VISION.md 00:50. **`organic-word-lab-strict`** (00:49 again): the speaker-disjoint diet, seeds 1 and 2 with their
@@ -2559,4 +2562,9 @@ Still Kris's own:
   (00:38): a stranger's single word 0.19 → 0.65**; a speaker-disjoint run on three seeds is going. The two-voice
   life with the grown layer reads as the prototypes did so far (second voice 0.029 / rank 374; first kept 0.029 /
   385), as said. docs/PUBLISH.md has what draft 13 must carry.
+- 2026-11-29 01:26 Health at 01:26: the one known alert (`organic-photo`); 4.0 GB available, 362 GB free. Five
+  units run and the machine is slow under them: the grown childhood is at 5,000 captions after 3.3 hours (it ends
+  about 04:30) and the childhood with the normalising front end at 1,000 after an hour (it ends in the morning).
+  Nothing more is started. The eye: two mends failed, the diagnosis says the race is a clock by construction, a
+  third form (subtraction) is on the exam. The diet's seeds 1 and 2 are on the ear's pass; one-teacher runs behind.
 
