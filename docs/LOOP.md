@@ -2549,4 +2549,9 @@ Still Kris's own:
   page exam built** (a detector to measure only): on filmed speakers the eye is on the face 0.77 of the time in
   half-second stays, which is not what Kris saw; his own camera is needed to make the exam the page's (his call).
   **The diet** on the bench, said before.
+- 2026-11-29 00:43 Health at 00:42: the one known alert (`organic-photo`); **2.9 GB available** with six units
+  running (each 1.1–1.7 GB): nothing more is started until two of them end; 367 GB free. **The diet on the bench
+  (00:38): a stranger's single word 0.19 → 0.65**; a speaker-disjoint run on three seeds is going. The two-voice
+  life with the grown layer reads as the prototypes did so far (second voice 0.029 / rank 374; first kept 0.029 /
+  385), as said. docs/PUBLISH.md has what draft 13 must carry.
 

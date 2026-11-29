@@ -372,3 +372,31 @@ organic learner behaves and what each part does, measured honestly, not a score.
   asleep). The survey of turn-taking (docs/RESEARCH_TURNS.md) is not for this paper until a mouth with a drive
   has been measured.
 
+- **2026-11-29 00:43, for the next draft (13), from the night of 28–29 November.** The paper must change in
+  substance, not only in numbers, and the draft goes to Kris when these are in it:
+  1. **A section "What it does when you use it"** before any claim about the ear: the page exam
+     (`experiments/page_exam.py`; VISION.md 22:58, 23:07). Typed word 0.90, typed question 0.50, the raising
+     voice's unheard captions 0.52, other voices' captions 0.21, a stranger's single word 0.18 (chance 0.15–0.17),
+     no answer in words. Every retrieval number of the present draft belongs to the third of these and the draft
+     must say so where it gives them. The household of thirty voices: 0.20 for everyone.
+  2. **Where a stranger's word is lost** (VISION.md 22:53, 22:56, 23:25): in the cochlea's pattern 0.54 (0.75
+     with gain control and five-band smoothing), in the ear's learned code 0.47, at the one-winner sound units
+     0.19 (0.34 read as a set of a hundred). A figure: the five stages as bars.
+  3. **The diet** (VISION.md 00:11, 00:38), if the three-seed speaker-disjoint run holds: six layer designs leave a
+     stranger's single word at chance; a word said alone with its thing in view, about one caption in ten, takes
+     it to 0.65 and strangers' captions from 0.20 to 0.41. This is the paper's most transferable finding so far
+     and wants its own figure (the six designs flat, the diet's step) and the infant literature beside it
+     (docs/RESEARCH_PAGE_GAP.md B: 9% isolated words; the references there are marked by how they were read and
+     most are abstracts: every one to be opened before it is cited).
+  4. **Structure that comes about by use** (VISION.md 19:49 to 22:04): the layer of chance-born units with
+     homeostasis, links overproduced, pruned by relative use and turned over (0.077 against 0.089 over a life,
+     three seeds; held on two other readers); the turnover that closes by itself, said as agreeing with biology
+     in direction only (docs/RESEARCH_HOMEOSTASIS.md D). And the fault of 17:33–19:30 (an inhibition that never
+     came to rest) belongs in the methods as what "print the residual before the score" came from.
+  5. **Order** (VISION.md 22:30, 23:04): one-back Hebbian links between sound units place the next unit among the
+     first ten of 1,024 for 22% of held-out steps against 1.6% for a control that ignores order.
+  6. **The eye is a clock** (VISION.md 00:33): on filmed speakers the face is in the eye's window 0.74 of the
+     time in stays of 0.45 s; the mend and its reading when it is in. Sound in step with sight as a pointer to
+     the speaker: weak at this size (65% of clips), reported as that.
+  7. Three surveys to cite from, each with its unverified list: RESEARCH_BIO_AI.md, RESEARCH_HOMEOSTASIS.md,
+     RESEARCH_PAGE_GAP.md. Speech Commands (Warden 2018, CC BY 4.0) is used to examine only and must be named.
