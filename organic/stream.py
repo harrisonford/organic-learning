@@ -368,7 +368,7 @@ class StreamBrain:
                         self.pos = np.array(self.places[self.where][:2], np.float32)
                     self.target = self._pursuit_target()
             if getattr(self, "hold", False):
-                # (2026-11-29 00:55) what the eye already holds in its window does not call it away: the other places
+                # (2026-11-29 00:52) what the eye already holds in its window does not call it away: the other places
                 # are measured again on a picture in which the window the eye is on shows nothing (and nothing moves
                 # there). A place that overlaps the window draws only by what it has outside it.
                 H = self.frame.shape[0]

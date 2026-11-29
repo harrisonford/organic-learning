@@ -7801,7 +7801,7 @@ after three namings, a voice's own words differ too much from one saying to the 
 page-side diet would need many namings before it showed anything; that would be worth knowing before asking
 Kris to try it.
 
-### 2026-11-29 00:56 — The eye's mend did little; a second did worse; what is pulling the eye away?
+### 2026-11-29 00:55 — The eye's mend did little; a second did worse; what is pulling the eye away?
 
 **The fixated place in the race** (said at 00:33: stays of 1.0–2.5 s, the face in the window 0.80–0.92): on the
 thirty clips a stay with the face lasts **0.54 s** (from 0.45) and the face is in the window 0.76 of the time
