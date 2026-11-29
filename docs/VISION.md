@@ -7961,3 +7961,33 @@ it costs the lowest quarter of clips a little and one more clip is lost to somet
 back), because it is what Kris asked for and the exam says the typical case is better, and I say with it what
 the exam cannot: these are filmed speakers, not his room; the eye still knows nothing of faces; and whether it
 *looks* to him like an eye that follows him is his to judge in the morning.
+
+### 2026-11-29 02:59 — Through the page's own brain code: three namings, and the teacher's word is found 64 times of 64
+
+`experiments/teach_exam.py`: the hosted brain as it was raised; a photograph of the thing in the eye, one person
+says the word alone, three times with three photographs, six words; then that person's clips never heard, read
+among the childhood's photographs (first five hold the thing; chance 0.17). Five teachers in turn.
+
+| the ear | recall | the teacher's own word after three namings | strangers saying it | I said (teacher) |
+|---|---|---|---|---|
+| as hosted | as hosted | 0.15 | 0.19 | 0.15–0.30 |
+| as hosted | each unit's own link | 0.15 | 0.19 | 0.30–0.50 |
+| + a layer for single stretches | as hosted | 0.67 | 0.25 | 0.20–0.40 |
+| + a layer for single stretches | each unit's own link | **1.00 (64 of 64)** | **0.56** | 0.60–0.90 |
+
+(Before any naming: 0.15.)
+- **As hosted, three namings teach it nothing**, which is what Kris found with his voice.
+- **With both changes, every one of the 64 unheard clips of the five teachers finds its thing**, and strangers
+  saying the taught words find it more than half the time. Above what I said on both.
+- Said wrong twice in the middle rows: the new recall alone does nothing (the old units simply do not answer a
+  word said alone; there is nothing for it to hear), and the new layer alone already gives 0.67 (a word said
+  alone sounds few of the old units, so they drown it less than I reckoned).
+- The link here is the page's own: a trace fading over a second, Hebb's rule with what the eye holds, every
+  50 ms. It loses nothing the bench's link kept.
+
+**Before it goes on the page** (rule 12): the page exam on the same brain with both changes and *no* teaching
+(`GRAFT=1 EACH=1`), to see that what it could do it still can (typed 0.90, a question 0.50, its own reader's
+captions 0.52, other voices 0.21). **What I say:** typed unchanged (letters do not pass through this); its own
+reader's captions within 0.08 of 0.52, either way (each unit's own link changes how old units are weighed, and
+I do not know the sign); other voices and single words still near chance, since nothing has been named to it.
+**If its own reader's captions fall under 0.40 it does not go on the page as it is.**

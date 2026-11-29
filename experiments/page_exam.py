@@ -87,9 +87,15 @@ finally:
     shutil.rmtree(tmp)
 live.sight.stop = True
 b, ear, C = live.brain, live.brain.kinds_ear, live.childhood[0]
+if os.environ.get("GRAFT", "0") != "0":  # (2026-11-29 02:59) the ear given a layer for single stretches, as experiments/teach_exam.py shaped it
+    import pickle
+    ear.add_singles(pickle.load(open(os.environ.get("SINGLES", "out/bench/singles_shaped_top2_n1500.pkl"), "rb")))
+    ear.singles_learn = False
+    b.grow_kinds()
+b.recall_each = os.environ.get("EACH", "0") != "0"  # recall by each sounding unit's own link (organic/stream.py)
 assert len(C) <= len(life_u), (len(C), len(life_u))
 has = lambda w: np.array([bool({w, w + "s"} & words_of[u["image"]]) for u in life_u[: len(C)]])  # noqa: E731
-say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old, {len(C)} photographs of its childhood; sound units: {type(ear.pairs).__name__}")
+say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old, {len(C)} photographs of its childhood; sound units: {type(ear.pairs).__name__}, {ear.n_units()} in all; recall by each unit's own link: {'yes' if b.recall_each else 'no'}")
 ear.pause()
 ear.learning = b.kind_learn = False
 state = (ear.mu.copy(), ear.var.copy(), ear.top)
@@ -119,7 +125,7 @@ def heard(rows, w):
         b._hear_kinds(row, True, events)
         total += b.kind_trace
     for what, k, *x in ear.pause():
-        b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += x[0] if x else 1.0
+        b.kind_trace[ear.index(what, k)] += x[0] if x else 1.0
     total += b.kind_trace * 25
     return first_five(b.recall(total) if total.any() else None, w), len(events)
 
