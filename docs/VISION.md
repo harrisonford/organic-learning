@@ -9005,7 +9005,7 @@ the fovea and the selected one of two moving things (Lisberger and Westbrook 198
 against the silent's 0.30–0.35, the middle on the speaking face 0.05–0.10 above the silent one; without synchrony
 the two faces still about equal. On one face, the middle on the face 0.68 → 0.68–0.75.
 
-**Added 15:08, pursuit by the fovea** (thirty pairs / clips; columns: the speaking face's, straddling, the silent's):
+**Added 15:07, pursuit by the fovea** (thirty pairs / clips; columns: the speaking face's, straddling, the silent's):
 
 | | columns | middle on speaking / silent | one face: middle on the face |
 |---|---|---|---|

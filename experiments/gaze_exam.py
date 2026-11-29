@@ -83,7 +83,7 @@ b.template_draw_only = os.environ.get("TEMPLATE", "0") == "draw"
 b.hold_where_is = os.environ.get("HOLD_HERE", "0") != "0"
 b.sync_drive = float(os.environ.get("SYNC", 0))  # (2026-11-29 14:19) what changes in step with the sound draws the eye (organic/stream.py _sync_update)
 b.sync_tau = float(os.environ.get("SYNC_TAU", 1.0))
-b.ior_strength = float(os.environ.get("IOR", 1.0))  # (2026-11-29 15:08) how fully the place left is shut
+b.ior_strength = float(os.environ.get("IOR", 1.0))  # (2026-11-29 15:07) how fully the place left is shut
 b.pursuit_fovea = os.environ.get("FOVEA", "0") != "0"  # (2026-11-29 14:54) pursuit by the motion near the middle of the gaze
 TWO = os.environ.get("TWO", "0") != "0"  # (2026-11-29 14:19) two faces side by side, the sound of one (docs/VISION.md 14:19)
 

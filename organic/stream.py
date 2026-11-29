@@ -544,7 +544,7 @@ class StreamBrain:
             drive[self.where] = 0.0  # a saccade goes elsewhere
             k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
             if k is not None:
-                # (2026-11-29 15:08) `ior_strength`: how fully the place left is shut (1 as always). In free viewing the
+                # (2026-11-29 15:07) `ior_strength`: how fully the place left is shut (1 as always). In free viewing the
                 # return to a place just left is not rare but about 2.7 times as frequent as chance (inhibition of return
                 # is weak in scenes; "facilitation of return": Smith and Henderson 2009, Wilming et al. 2013)
                 self.ior[self.where] = float(getattr(self, "ior_strength", 1.0))
