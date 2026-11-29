@@ -8152,7 +8152,7 @@ a run of keys between spaces, formed by use, which sight can excite as a whole a
 out. In typed text the space is given; in sound it is not, and there the same piece is the segmentation
 question the ordered links of 22:30 were the first step towards. That is the next bench, on Kris's word.
 
-### 2026-11-29 04:55 — The childhood with the normalising front end: a little better everywhere, not the leap
+### 2026-11-29 04:54 — The childhood with the normalising front end: a little better everywhere, not the leap
 
 The hosted brain's childhood again, the same units, only the ear's front end changed (`FRONT=level`):
 
