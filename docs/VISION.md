@@ -7416,3 +7416,23 @@ thirty voices at once were too much for these units); **voices never heard the s
 (what it has does not depend on who speaks); single words 0.17–0.25. If strangers do *better* on it than on
 the one-reader brain (over 0.21 and 0.18), then many voices help strangers even where they hurt the score I
 was watching, and the afternoon's "failed probe" was read by the wrong measure.
+
+### 2026-11-28 23:04 — Ordered links with a clean control: all of it is order
+
+At the end of reader 2's life, on 13,909 held-out steps (median place of the next sound's unit among 1,024;
+share among the first ten):
+
+| | ordered links, one back | one and two back together | partner at chance (never within two) | frequency |
+|---|---|---|---|---|
+| | **89; 0.222** | 92; 0.221 | 523; 0.016 | 458; 0.014 |
+
+- Said for the clean control: 0.02–0.05, median 380–450. **It is lower still: at chance** (0.016, median 523).
+  What goes together in a caption without regard to order tells nothing about the next sound's unit; the first
+  control's 0.087 was all leaked order. **So the whole of the ordered links' knowledge is order: fourteen times
+  the control**, where the line I drew was three.
+- Said for the link from two back: a small gain (0.24–0.28). **Wrong: none** (0.221). Summed as it is here, two
+  back adds nothing to one back. Whether it would as a *conjunction* (this unit after that pair), which is what
+  order-sensitive cells do, is a different mechanism and is not what was tried.
+- This is the first measured piece of the path to words: units born by chance, wired by use, with links that
+  know what follows what, learned in one pass with Hebb's rule, still improving at the end of a life. And the
+  layer it stands on is the layer of *single* stretches that a single spoken word needs (22:53).
