@@ -37,9 +37,9 @@ def clip(v):
     import cv2
     path = os.path.join(D, "raw", v["raw"])
     base = ["ffmpeg", "-v", "error", "-nostdin", "-ss", str(SKIP), "-t", str(SECONDS), "-i", path]
-    f = subprocess.run(base + ["-vf", "fps=20,crop=min(iw\\,ih):min(iw\\,ih),scale=128:128:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], capture_output=True, timeout=120).stdout
-    big = subprocess.run(base + ["-vf", "fps=1,crop=min(iw\\,ih):min(iw\\,ih),scale=256:256", "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], capture_output=True, timeout=120).stdout
-    a = subprocess.run(base + ["-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "pipe:1"], capture_output=True, timeout=120).stdout
+    f = subprocess.run(base + ["-vf", "fps=20,crop=min(iw\\,ih):min(iw\\,ih),scale=128:128:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], capture_output=True, timeout=400).stdout
+    big = subprocess.run(base + ["-vf", "fps=1,crop=min(iw\\,ih):min(iw\\,ih),scale=256:256", "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], capture_output=True, timeout=400).stdout
+    a = subprocess.run(base + ["-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "pipe:1"], capture_output=True, timeout=400).stdout
     frames = np.frombuffer(f, np.uint8).reshape(-1, 128, 128, 3)
     big = np.frombuffer(big, np.uint8).reshape(-1, 256, 256, 3)
     if len(frames) < 20 * SECONDS - 5 or len(big) < SECONDS - 1:
@@ -64,10 +64,11 @@ try:
 finally:
     shutil.rmtree(tmp)
 b = live.brain
+b.still_draw = float(os.environ.get("STILL", 1))  # a diagnosis: how much what stands out without moving draws the eye
 b.hold = os.environ.get("HOLD", "0") != "0"  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
-say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}")
+say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}")
 QUIET = np.zeros(64, np.float32)
-inside, chance, on_face, stays, used, area = [], [], [], {True: [], False: []}, 0, []
+inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
 for v in videos:
     if used >= N:
         break
@@ -82,7 +83,8 @@ for v in videos:
     hit, hit_face, base, run, was = [], [], [], 0, None
     for step in range(min(len(rows), 5 * len(frames))):
         frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
-        b.step(frame, rows[step] if SOUND else QUIET)
+        jumps += sum(1 for e in b.step(frame, rows[step] if SOUND else QUIET) if e[0] == "saccade")
+        steps += 1
         if b.frame is None or not len(b.places):
             continue
         H = b.frame.shape[0]
@@ -104,4 +106,5 @@ inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_
 say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
 say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
+say(f"the eye jumps {jumps / (steps * 0.01):.2f} times a second (a fixation lasts {steps * 0.01 / max(jumps, 1):.2f} s on average)")
 say(f"a stay with the face in the window lasts {np.median(stays[True]) if stays[True] else 0:.2f} s (median; {len(stays[True])} stays); a stay without it {np.median(stays[False]) if stays[False] else 0:.2f} s ({len(stays[False])})")

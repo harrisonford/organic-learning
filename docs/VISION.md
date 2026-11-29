@@ -7800,3 +7800,25 @@ generalise to other voices, and need not: the page has one voice. If the teacher
 after three namings, a voice's own words differ too much from one saying to the next for this layer, and the
 page-side diet would need many namings before it showed anything; that would be worth knowing before asking
 Kris to try it.
+
+### 2026-11-29 00:56 — The eye's mend did little; a second did worse; what is pulling the eye away?
+
+**The fixated place in the race** (said at 00:33: stays of 1.0–2.5 s, the face in the window 0.80–0.92): on the
+thirty clips a stay with the face lasts **0.54 s** (from 0.45) and the face is in the window 0.76 of the time
+(from 0.74). **Far under what I said.** The reason is in the eye's nine places: neighbours overlap the window
+by half, hold the same face, and so draw almost as strongly as the place the eye is on; being relative to "the
+strongest of all" barely slows them.
+**A second mend, built on that reading** (what the eye already holds in its window does not call it away:
+the other places are measured on a picture in which the window shows nothing), tried on four clips: the eye
+still jumps 2.7 times a second (from 3.2) and the face is in the window *less* (0.64 from 0.73). Worse. Not
+kept as a result; the code is behind the same switch and off.
+**So I do not yet know what pulls the eye away, and I stop mending until I do.** The suspect: what merely
+stands out without moving (a flag, a bookshelf, a bright wall). It is counted as much as movement, each
+relative to its own strongest, and it comes back to full strength a second after the eye has left it, for
+ever. A person, and an infant after the first looks, stops being drawn by what does not change; our eye never
+does. **A diagnosis, not a design** (`organic-gaze-diag`, twelve clips): the same exam with what stands out
+unmoving given no draw at all, with and without the hold. **What I say:** with movement alone the eye jumps
+less than twice a second and the face is in the window 0.85 or more; with the hold as well, under once a
+second. If so, the organic mechanism to build is habituation to what stays the same (a place's draw falling
+while it does not change and returning when it does), which infants show and which would also be the first
+thing in this eye that is learned from its own looking. If not, the suspect is wrong and I look again.

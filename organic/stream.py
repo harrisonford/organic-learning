@@ -367,13 +367,30 @@ class StreamBrain:
                     if self.pos is None:
                         self.pos = np.array(self.places[self.where][:2], np.float32)
                     self.target = self._pursuit_target()
+            if getattr(self, "hold", False):
+                # (2026-11-29 00:55) what the eye already holds in its window does not call it away: the other places
+                # are measured again on a picture in which the window the eye is on shows nothing (and nothing moves
+                # there). A place that overlaps the window draws only by what it has outside it.
+                H = self.frame.shape[0]
+                side = H // 2
+                r, c = (self.pos if (self.pursuit_tau and self.pos is not None) else self.places[self.where][:2])
+                r, c = int(np.clip(round(float(r)), 0, H - side)), int(np.clip(round(float(c)), 0, H - side))
+                out = self.frame.copy()
+                out[r: r + side, c: c + side] = np.median(self.frame.reshape(-1, self.frame.shape[2]), axis=0)
+                self.places_out = np.array([s_ for _, _, s_ in places(out)], np.float32)
+                if self.moving is not None:
+                    m = self.moving.copy()
+                    m[r: r + side, c: c + side] = 0
+                    self.moving_out = np.array([s_ for _, _, s_ in places(np.repeat(m[..., None], 3, axis=2))], np.float32)
             self.view = self._see()
         if self.frame is not None:
             self.ior *= np.exp(-DT / 1.0)
             sal = np.array([s for _, _, s in self.places], np.float32)
             if self.motion_drive and self.moving is not None:  # each source relative to its own strongest, then added
                 mot = self.moving_places
-                drive = (sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
+                # (`still_draw`, for a diagnosis only: how much what merely stands out, unmoving, draws the eye; 1 as always)
+                still = getattr(self, "still_draw", 1.0)
+                drive = (still * sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
             # (2026-11-29 00:32) `hold`: the place the eye is on takes part in the race as what holds it. Until now a
@@ -382,7 +399,12 @@ class StreamBrain:
             # `hold` the other places race relative to the strongest of all places, the fixated one among them (its
             # drive as it stands, with no trace of its own past), so the eye stays while what it is on outdraws the
             # rest and leaves as before when it does not. Off unless asked.
-            own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
+            own = 0.0
+            if getattr(self, "hold", False) and getattr(self, "places_out", None) is not None:
+                moves = self.motion_drive and self.moving is not None and getattr(self, "moving_out", None) is not None
+                still = getattr(self, "still_draw", 1.0)
+                own = float(still * sal[self.where] / (sal.max() + 1e-8) + (self.moving_places[self.where] / (self.moving_places.max() + 1e-8) if moves else 0.0))
+                drive = (still * self.places_out / (sal.max() + 1e-8) + (self.moving_out / (self.moving_places.max() + 1e-8) if moves else 0.0)) * (1 - self.ior)
             drive[self.where] = 0.0  # a saccade goes elsewhere
             k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
             if k is not None:
