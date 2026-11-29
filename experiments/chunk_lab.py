@@ -91,6 +91,34 @@ if CODE == "deep":
 clean = lambda text: " " + "".join(ch for ch in text.lower() if ch in KEYS).strip() + " "  # noqa: E731
 run = lambda s: zlib.crc32(s.encode()) % UNITS  # noqa: E731
 
+# (2026-11-29 11:26) SIGHT=look: what the eye holds while a caption is heard is not the photograph whole but what the
+# eye LOOKS at: the LOOKS places of the nine (organic/stream.py `places`: windows of half the view) that stand out most,
+# each enlarged to the eye's 64 pixels and coded by the one-stage eye, their codes averaged (as the trace of a few
+# fixations would hold them). The same for a photograph never seen. The childhood gave the eye photographs whole.
+SIGHT, LOOKS = os.environ.get("SIGHT", "whole"), int(os.environ.get("LOOKS", 2))
+if SIGHT == "look":
+    from PIL import Image
+    from organic.stream import places
+    eye_cortex = pickle.load(open("out/bench/cortex_ph_d_s0.pkl", "rb"))
+    th_ = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
+    rm_ = {i: r for r, i in enumerate(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
+
+    def looked(image):
+        img = np.asarray(th_[rm_[image]], np.float32) / 255
+        ps = sorted(places(img), key=lambda p: -p[2])[:LOOKS]
+        ws = [np.asarray(Image.fromarray((img[r: r + 32, c: c + 32] * 255).astype(np.uint8)).resize((64, 64), Image.BILINEAR), np.float32) / 255 for r, c, _ in ps]
+        return np.mean([eye_cortex.whole(w, 4) for w in ws], axis=0).astype(np.float32)
+
+    look_cache = f"out/bench/chunk_lab_look{LOOKS}_codes.npz"
+    if os.path.exists(look_cache):
+        zl = np.load(look_cache)
+        codes, look_of = zl["life"], dict(zip(zl["test_ids"].tolist(), zl["test"]))
+    else:
+        codes = np.stack([looked(u["image"]) for u in life_u])
+        tids = sorted({u["image"] for u in test_u})
+        look_of = dict(zip(tids, [looked(i) for i in tids]))
+        np.savez(look_cache, life=codes, test=np.stack([look_of[i] for i in tids]), test_ids=np.array(tids))
+
 # --- one pass: chunks formed by use, each chunk's link to sight; the letter runs' link to sight (as the brain has it)
 met, chunk_of, links, uses = {}, {}, [], []
 run_link, run_seen = np.zeros((UNITS, codes.shape[1]), np.float32), np.zeros(UNITS, np.float32)
@@ -177,7 +205,7 @@ for w in WORDS:
     us = [u for u in test_u if {w, w + "s"} & words_of[u["image"]]][:N]
     got = {m: [] for m in tot}
     for u in us:
-        v = (relay_(deep_of[u["image"]]) if CODE == "deep" else cortex.whole(np.asarray(thumbs[row_of[u["image"]]]).astype(np.float32) / 255, 4)).astype(np.float32) - M
+        v = (look_of[u["image"]] if SIGHT == "look" else relay_(deep_of[u["image"]]) if CODE == "deep" else cortex.whole(np.asarray(thumbs[row_of[u["image"]]]).astype(np.float32) / 255, 4)).astype(np.float32) - M
         for m in tot:
             a = answer(v, m)
             got[m].append(a)

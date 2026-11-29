@@ -2734,4 +2734,8 @@ Still Kris's own:
   only. Neither is in the brain: the deep eye changes the sight code all links are tied to (the next brain raised).
 - 2026-11-29 11:08 The words-out bench with the four-stage eye's code (`CODE=deep`), said before; coding the childhood's
   9,000 photographs through the stack first (about 12 minutes; kept in out/bench/chunk_lab_deep_codes.npz).
+- 2026-11-29 11:31 **Words out with the deeper eye: a little better** (an unseen photograph named 0.14–0.17 against
+  0.12–0.13). **With words tied to what the eye looks at: worse** (0.07): the eye's most salient places hold the
+  named thing 0.23 of the time against 0.21 at chance. In still photographs the eye has nothing to look for; motion,
+  faces and things held up are what the next childhood needs (video, or the page).
 

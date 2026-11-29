@@ -8666,7 +8666,7 @@ code matters less). If the name stays near 0.12, a deeper eye that sorts crops b
 childhood's whole photographs by what is in them, and the eye's diet (looking at things) matters more than its
 depth.
 
-**Added 11:26, the words-out bench with the four-stage eye's code** (`out/bench/chunk_lab_deep_log`, codes kept in
+**Added 11:26, the words-out bench with the four-stage eye's code** (`out/bench/chunk_lab_deep_s0.log`, codes kept in
 out/bench/chunk_lab_deep_codes.npz): an unseen photograph's name **0.14** (chunks used twenty times or more: **0.17**;
 the one-stage eye 0.12 and 0.13); a word of its captions 0.24 and 0.28 (0.22 and 0.27); a typed question answered
 with its thing 0.42 (0.40), with a word of the question 0.40 (0.25). Said: the name 0.15–0.25, a caption word
@@ -8674,3 +8674,29 @@ with its thing 0.42 (0.40), with a word of the question 0.40 (0.25). Said: the n
 third better sorts the childhood's *whole* photographs only a little better by what is in them. As I said it
 might: what the eye was given matters more than its depth. The childhood gave it whole photographs (by my design:
 live_childhood.py hands the eye the photograph whole, "as bookkeeping", where on the page it looks at a part).
+
+### 2026-11-29 11:26 — The eye's diet: tie words to what the eye looks at, not to the whole photograph (said before)
+
+`SIGHT=look` in `experiments/chunk_lab.py`: while a caption is heard the eye holds what it *looks at*: the two of its
+nine places (windows of half the view, the brain's own `places`) that stand out most, each enlarged to 64 pixels
+and coded by the one-stage eye, their codes averaged as the trace of two fixations would hold them. The same for
+a photograph never seen. Nothing else changes (one-stage eye, the same link, the same reading).
+**What I say:** an unseen photograph's name **0.15–0.25** (whole: 0.12), a word of its captions 0.25–0.35 (0.22); the
+typed question about the same (0.40). If it is no better than whole photographs, the places that stand out are
+not where the named things are (a bright sky, a white plate), and what the eye should look at is a question for
+the gaze, not for the diet.
+
+**Added 11:31, the diet of looking: worse, and why.** Tying words to the two places that stand out most: an unseen
+photograph's name **0.07** (whole photographs 0.12), a word of its captions 0.17 (0.22), the typed question 0.35
+(0.40). Said 0.15–0.25: **wrong.** And the check I named: of the eye's two most salient places, **0.23** hold at
+least half of an outlined dog, cat, pizza, horse, bird, bed, train or giraffe; two places at chance hold one
+**0.21** of the time (480 photographs). **The eye's sense of what stands out (contrast against the surround) does
+not find the things captions name.** Looking at the wrong quarter of a photograph is worse than taking it whole.
+On the page the eye stays on what moves (the hold, the drive from change), and that found the held-up picture
+0.85 of the time; in a still photograph nothing moves, and contrast is all it has.
+So the eye's diet cannot be mended by where it looks until it has something better to look for. That is
+another place where the infant studies point at motion as the teacher (a thing is what moves together), and at
+faces, and at what a carer points to or holds up; the still photographs of the childhood have none of these.
+**What follows for raising the next brain** (written here for when Kris decides): its childhood should not be
+still photographs with captions read over them; it should be video in which things move and are named, or the
+page itself.
