@@ -8252,3 +8252,32 @@ slow link alone still holds. If that is what comes out, the fast link as built i
 it takes a thing in at once, and it lacks what keeps one memory from being written over by the next (in the
 hippocampus, a key that is sparse and separate for each moment, and replay that hands the memory to the slow
 system). The recall survey has that as "a memory of moments"; it was on the list and I had put it off.
+
+### 2026-11-29 07:42 — Is what was named still there after more life? Longer than I said, and then it fades
+
+The grafted brain, lived 500 captions first; three namings; then more captions with other photographs lived
+before the teacher's unheard word is asked (chance 0.17):
+
+| captions lived between the naming and the question | fast link | slow link only | I said (fast) |
+|---|---|---|---|
+| none | 0.92 | 0.69 | |
+| 50 (three or four minutes of speech) | **0.94** | | 0.50–0.75 |
+| 300 (about twenty minutes) | **0.66** | 0.61 | 0.25–0.50 |
+
+- **Wrong on the pessimistic side, twice.** After a few minutes of other speech the name is as findable as at
+  once (0.94); my reckoning that every unit is written over every minute and a half ignored that the units for
+  runs of two and three are far more particular to a word than that. After twenty minutes the fast link has
+  faded to what the slow link holds by then (0.66 against 0.61).
+- So the fast link is a memory of minutes; what is left after it is whatever the slow link has gathered. From
+  three namings that is about 0.6 in a young layer and about 0.3 in a brain ten hours old. That is a fair
+  picture of a word heard three times: caught at once, held a while, kept only if it is met again. The diet
+  (a word met some dozens of times with its thing) is what makes it stay, and the bench showed that at 00:38.
+- **What is still missing, said plainly:** nothing hands what the fast link holds over to the slow one (replay,
+  consolidation), and the fast link's key is the sound units themselves, shared by all speech, not a key
+  separate for each moment. Both are on the list (docs/RESEARCH_RECALL.md) and neither is built.
+
+**For the page:** the fast link is ready behind a switch (`FAST=1` in the service; LIVE.md decision 34) and
+**left off**. Kris's first namings fall where the grafted links are still empty and it works without it; and
+the fast link also changes what a sound brings up on the page (what the eye held the last times it was heard),
+which I cannot judge for him. It should go on once he has tried naming as it is, and before the page's brain
+has lived much: after about half an hour of speech heard, naming without it is at 0.69 and falling.

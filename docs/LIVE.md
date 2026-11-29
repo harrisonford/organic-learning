@@ -315,4 +315,12 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     name alone, three times a second or two apart; later say the name again with the thing out of view and watch
     what the sound brings up. **Not known:** whether his microphone, room and voice behave as the filmed and
     recorded ones did; that is the test.
+34. **A fast link, ready and off** (2026-11-29 07:42; `FAST=1` in `brain_service.py`, default 0; organic/stream.py
+    `fast_link`; VISION.md 2026-11-29 07:15 to 07:42). Naming as hosted (decision 33) works while the grafted
+    layer's links are empty and fades as the brain lives (1.00 → 0.69 after half an hour of speech heard; 0.34 in
+    a brain ten hours old), because each unit's slow link is an average over its whole life. Beside it, a fast link
+    that takes in what the eye holds at once and is written over later: 0.92–0.97 after three namings in brains
+    that have lived, holding for minutes and fading to the slow link's level in about twenty. Left off so that
+    Kris's first try changes one thing; it also changes what a sound brings up on the page. To turn on: the
+    service's environment `FAST=1`, restart the brain then the bridge, run the page test.
 

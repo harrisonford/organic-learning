@@ -2668,4 +2668,8 @@ Still Kris's own:
   (0.34; I said 0.85–1.00).** Why: a unit's own link, after ten hours, is an average three namings cannot move; the
   graft worked because its links were empty, **so the page's naming will fade as it lives.** A fast link beside
   the slow one built behind a switch (two learning systems); four exams running, said before.
+- 2026-11-29 07:42 **The fast link: all four exams as said (0.97, 0.92 in brains that have lived; the page's naming
+  would be at 0.69 after half an hour without it).** Retention: 0.94 after 50 captions in between, 0.66 after 300
+  (I said 0.50–0.75 and 0.25–0.50: too pessimistic); a memory of minutes. Ready on the page behind `FAST=1`, off
+  (LIVE.md decision 34; kid-a commit local). Not built: consolidation, a key separate for each moment.
 
