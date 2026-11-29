@@ -81,8 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-rest2-a`, `organic-teach-rest2-b`** (2026-11-29 18:41; about 12 minutes): rests every 50 captions,
-  and every 10 with a smaller budget → out/bench/teach_rest50_budget.log, teach_rest10_budget240.log. Said: VISION.md 18:40.
+- **`organic-teach-rest3-a`, `organic-teach-rest3-b`** (2026-11-29 18:51; about 20 minutes): draws 8 and 9, no rests and
+  rests every 50 with budget 716, with reading → out/bench/teach_rest_none_p{8,9}.log, teach_rest50_budget_p{8,9}.log.
+  Said: VISION.md 18:51.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2825,4 +2826,7 @@ Still Kris's own:
 - 2026-11-29 18:40 **Rests in a life:** with a fixed budget a name is kept (0.88 vs 0.58 with no rests) at some cost to
   reading the childhood's captions (photo rank 0.147 vs 0.114); without the budget 0.78 and a large cost (0.229). The
   trade-off running.
+- 2026-11-29 18:51 **The trade-off:** rests every 50 captions with a fixed budget keep the name 0.88 (no rests 0.58) with
+  reading within 0.01 (0.120 vs 0.114); the cost is set by how much of recent life is replayed against what was lived.
+  Draws 8 and 9 running.
 

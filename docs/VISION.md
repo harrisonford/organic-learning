@@ -9251,3 +9251,21 @@ three with the reading measure, so comparable among themselves):
 - **Next, said before: the trade-off,** rests less often (every 50 captions, budget 716) and the same rests with a
   smaller budget (every 10, budget 240). **What I say:** every 50: the word 0.82–0.90, reading 0.115–0.130; budget 240:
   the word 0.70–0.82, reading 0.115–0.130.
+
+**Added 18:51, the trade-off** (draw 7, with the reading measure; no rests: the word 0.58, reading 0.114 / 0.13):
+
+| rests | the word / strangers | reading: rank / among first 50 | replay of the later life, against what it lived |
+|---|---|---|---|
+| every 10, budget 716 | 0.88 / 0.38 | 0.147 / 0.09 | 1.8 × |
+| **every 50, budget 716** | **0.88 / 0.40** | **0.120 / 0.12** | 0.36 × |
+| every 10, budget 240 | 0.84 / 0.35 | 0.124 / 0.12 | 0.6 × |
+| every 10, 10 × what was lived | 0.78 / 0.32 | 0.229 / 0.05 | 10 × |
+
+- Said: every 50, the word 0.82–0.90 and reading 0.115–0.130 (**right, both**); budget 240, 0.70–0.82 (0.84, over) and
+  reading 0.115–0.130 (right).
+- **What sets the cost is how much of the recent life is replayed against how much was lived**: at a third to a half
+  of it, reading is within 0.01 of no rests, and the name is still kept (0.84–0.88 against 0.58). The naming's own
+  rest is what keeps the name; the later rests only need to be small. In the animal's numbers a fresh item gets
+  about 1.5 reinstatements a day against 50 for old ones: replay of the new is a small share of a night.
+- One draw. **Next: draws 8 and 9** for no rests and rests every 50 with budget 716, said before: the word 0.80–0.95
+  against 0.55–0.75, reading within 0.015 of no rests on both.
