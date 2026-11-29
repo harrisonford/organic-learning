@@ -7088,7 +7088,7 @@ units, to be read on the two-voice life now running; (3) motion-defined proto-ob
 → the eye's next probe; (4) song-style reinforcement for babbling with the brain's own ear as critic → step 3
 of the speaking path; (5) rewiring by use → done tonight on the bench.
 
-### 2026-11-28 21:36 — Three seeds of the layer; each cell's own threshold, said before it runs
+### 2026-11-28 21:35 — Three seeds of the layer; each cell's own threshold, said before it runs
 
 **Three seeds of the layer's birth, whole lives on the bench** (the prototypes 0.089, rank 214; in the probe on
 three seeds of the ear 0.086 / 0.091 / 0.077):

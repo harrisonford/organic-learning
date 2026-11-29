@@ -73,8 +73,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-units-own`** (2026-11-28 21:36; about 10 minutes): each cell's own threshold in place of the count, three
-  steps → out/bench/units_own_step*.log. Said before: VISION.md 21:36.
+- **`organic-units-own`** (2026-11-28 21:35; about 10 minutes): each cell's own threshold in place of the count, three
+  steps → out/bench/units_own_step*.log. Said before: VISION.md 21:35.
 - (READ 21:34: `organic-units-seeds`: full 0.085 / 0.069 / 0.082; shaped quarter 0.072 / 0.077 / 0.082.)
 - **`organic-two-voices-grown`** (2026-11-28 21:12; MemoryMax 2800M; about 70 minutes): the stream brain with the grown
   layer in its ear (`UNITS=grown`), reader 2 then reader 1 → out/bench/two_voices_top2_top_allborn_grown_s0.log.
@@ -2446,7 +2446,7 @@ Still Kris's own:
   signal for the mouth; motion-defined figures as the teacher of gaze. Interim: seeds full 0.085 / 0.069 / 0.082,
   shaped quarter 0.072 / 0.077 / (running); readers 1 and 3 at 5,000 captions 0.045 and 0.061 (prototypes 0.052
   and 0.079).
-- 2026-11-28 21:36 **Three seeds:** the layer wired by use (a quarter of the links) 0.077 on average, the full
+- 2026-11-28 21:35 **Three seeds:** the layer wired by use (a quarter of the links) 0.077 on average, the full
   reading 0.079, the prototypes 0.089: the wiring by use costs nothing, both a little under the prototypes. **Each
   cell's own threshold** in place of the count is on the bench, said before.
 

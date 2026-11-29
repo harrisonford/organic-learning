@@ -38,7 +38,7 @@ HOMEO, EXCUP = float(os.environ.get("HOMEO", 0)), float(os.environ.get("EXCUP", 
 # the unit's own rate, so a young unit's new links can displace old ones and a mature unit's cannot: the turnover
 # closes by itself as the unit settles. What goes is always the unit's weakest links: pruning by relative use.
 BORN, TURN = float(os.environ.get("BORN", 0)), float(os.environ.get("TURN", 0))
-# (2026-11-28 21:36) OWN=<step>: the homeostasis is each cell's own (docs/RESEARCH_BIO_AI.md 3(c); the rule of Lazar,
+# (2026-11-28 21:35) OWN=<step>: the homeostasis is each cell's own (docs/RESEARCH_BIO_AI.md 3(c); the rule of Lazar,
 # Pipa & Triesch 2009): a threshold that rises by OWN times (the cell's activity less its target rate TARGET) at every
 # stretch, in place of the count against the layer's average (HOMEO). A cell that has been active more than its
 # target becomes harder to drive, one that has been idle easier, each by its own history alone.
