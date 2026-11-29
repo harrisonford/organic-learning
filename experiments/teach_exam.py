@@ -39,7 +39,7 @@ FAST, SOAK = os.environ.get("FAST", "0") != "0", int(os.environ.get("SOAK", 0))
 # (2026-11-29 07:26) AFTER=n: between the namings and the exam the brain lives n more captions with their photographs
 # (other sounds, other sights): is what was named still there, or written over?
 AFTER = int(os.environ.get("AFTER", 0))
-# (2026-11-29 16:36) SLEEP=n: between the namings and the later life the brain sleeps once, its fast link handed to the
+# (2026-11-29 16:34) SLEEP=n: between the namings and the later life the brain sleeps once, its fast link handed to the
 # slow one with n replays (organic/stream.py `consolidate`); 0: no sleep
 SLEEP = int(os.environ.get("SLEEP", 0))
 WORDS = "dog,cat,bird,bed,tree,house".split(",")

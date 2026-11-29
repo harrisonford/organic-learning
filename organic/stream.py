@@ -286,7 +286,7 @@ class StreamBrain:
                     self.fast_tag[idx] += r[:, 0]  # how much each unit's fast link was written since the last sleep
 
     def consolidate(self, replays=10):
-        """(2026-11-29 16:36) Sleep: what the fast link holds is handed to the slow one (docs/VISION.md 16:36). Each unit
+        """(2026-11-29 16:34) Sleep: what the fast link holds is handed to the slow one (docs/VISION.md 16:34). Each unit
         whose fast link was written since the last sleep (its tag: how much) has the moment its fast link holds replayed
         `replays` times into its slow link, as if lived again with the tag's weight each time; then the tags are
         cleared. In the animal: the hippocampus replays recent experience in sleep and the cortex takes it in slowly

@@ -9120,7 +9120,7 @@ each word, where in the photograph the speaker's hand was, which is joint attent
 of what infants learn from what they hear. Whether the audio may be used at all is the first question, and it is
 Kris's (and perhaps the authors'); until then nothing is fetched.
 
-### 2026-11-29 16:36 — Sleep that hands the fast link to the slow one (said before)
+### 2026-11-29 16:34 — Sleep that hands the fast link to the slow one (said before)
 
 The fast link keeps a name for minutes and nothing hands it on (draft 15: "a memory of minutes"; after 300 captions
 of other speech, three namings are found 0.66 of the time with the fast link, 0.61 with the slow link alone).

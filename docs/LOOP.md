@@ -81,8 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-sleep`** (2026-11-29 16:37; about 15 minutes): the teach exam with one sleep between the namings and
-  300 captions of other speech, 10 and 30 replays → out/bench/teach_after300_sleep{10,30}.log. Said before: VISION.md 16:36.
+- **`organic-teach-sleep`** (2026-11-29 16:34; about 15 minutes): the teach exam with one sleep between the namings and
+  300 captions of other speech, 10 and 30 replays → out/bench/teach_after300_sleep{10,30}.log. Said before: VISION.md 16:34.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
