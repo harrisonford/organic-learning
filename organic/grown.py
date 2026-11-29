@@ -50,7 +50,13 @@ class GrownLayer:
     def held_back(self):
         return self.homeo * (self.use / (self.use.mean() + 1e-8) - 1) if self.homeo else 0.0
 
+    # what the prototypes' layer is asked for by code that reads either
+    founded = property(lambda self: int((self.use > 0).sum()))
+    U = property(lambda self: self.W)
+    wins = property(lambda self: self.use)
+
     def bag(self, S, learning):
+        """The summed activity for the inputs of one utterance."""
         out = np.zeros(len(self.W), np.float32)
         S = np.asarray(S, np.float32)
         if not len(S):
@@ -60,36 +66,45 @@ class GrownLayer:
             self.share.append(float((A > 0).mean()))
             return unit(A).sum(0)
         for s in S:  # one input at a time: what one teaches is there for the next
-            a = self.settle((self.W @ s - self.held_back())[None])[0]
-            self.share.append(float((a > 0).mean()))
-            act = np.nonzero(a > 0)[0]
-            if not len(act):
-                continue
-            g = a[act] / a[act].max()
-            self.use[act] += g
-            rate = (g / (1 + self.use[act] / 5))[:, None]
-            added, fresh = np.zeros(len(act), int), {}
-            if self.turn:  # new links at chance places, starting at nothing
-                for j, i in enumerate(act):
-                    new = self.r.integers(0, len(s), int(self.turn * self.budget))
-                    new = new[~self.mask[i, new]]
-                    self.mask[i, new], self.W[i, new] = True, 0.0
-                    added[j], fresh[j] = len(new), new
-                    self.formed += len(new)
-            W = self.W[act] + rate * (unit(s[None, :] * self.mask[act]) - self.W[act])
-            for j, i in enumerate(act):  # the weakest links go: what was just added, and a tenth besides while over budget
-                n = int(self.mask[i].sum())
-                drop = min(n - self.budget, int(added[j]) + (n // 10 if n - added[j] > self.budget else 0))
-                if drop > 0:
-                    links = np.nonzero(self.mask[i])[0]
-                    gone = links[np.argpartition(np.abs(W[j, links]), drop - 1)[:drop]]
-                    self.mask[i, gone], W[j, gone] = False, 0.0
-                    self.pruned += drop
-                    if added[j]:
-                        self.kept += int(self.mask[i, fresh[j]].sum())
-            self.W[act] = unit(W)
-            out += a / (np.linalg.norm(a) + 1e-8)
+            act, w = self.one(s, True)
+            out[act] += w
         return out
+
+    def one(self, s, learning):
+        """One input: the units that answer and how much each (their activity at unit length). Learns if asked."""
+        s = np.asarray(s, np.float32)
+        a = self.settle((self.W @ s - self.held_back())[None])[0]
+        self.share.append(float((a > 0).mean()))
+        act = np.nonzero(a > 0)[0]
+        how = a[act] / (np.linalg.norm(a) + 1e-8)
+        if not len(act) or not learning:
+            return act, how
+        g = a[act] / a[act].max()
+        self.use[act] += g
+        rate = (g / (1 + self.use[act] / 5))[:, None]
+        added, fresh = np.zeros(len(act), int), {}
+        if self.turn:  # new links at chance places, starting at nothing
+            for j, i in enumerate(act):
+                new = self.r.integers(0, len(s), int(self.turn * self.budget))
+                new = new[~self.mask[i, new]]
+                self.mask[i, new], self.W[i, new] = True, 0.0
+                added[j], fresh[j] = len(new), new
+                self.formed += len(new)
+        W = self.W[act] + rate * (unit(s[None, :] * self.mask[act]) - self.W[act])
+        for j, i in enumerate(act):  # the weakest links go: what was just added, and a tenth besides while over budget
+            n = int(self.mask[i].sum())
+            drop = min(n - self.budget, int(added[j]) + (n // 10 if n - added[j] > self.budget else 0))
+            if drop > 0:
+                links = np.nonzero(self.mask[i])[0]
+                gone = links[np.argpartition(np.abs(W[j, links]), drop - 1)[:drop]]
+                self.mask[i, gone], W[j, gone] = False, 0.0
+                self.pruned += drop
+                if added[j]:
+                    self.kept += int(self.mask[i, fresh[j]].sum())
+        self.W[act] = unit(W)
+        if len(self.share) > 20000:  # observations kept short in a long life
+            self.share, self.residual = self.share[-5000:], self.residual[-5000:]
+        return act, how
 
     def state(self):
         """Observations, not targets."""

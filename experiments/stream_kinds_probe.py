@@ -89,7 +89,8 @@ LAYER = os.environ.get("LAYER", "")
 if LAYER == "born":
     from organic.hear_stream import HearingLayer  # noqa: E402
     kept["layer"] = HearingLayer(seed=SEED)
-brain.give_ear(StreamEar(kept["layer"], kept["relay"], tau=LIVE), kind_tau=TRACE)
+UNITS = os.environ.get("UNITS", "")  # (2026-11-28 21:09) grown: the sound units' layer whose wiring comes about by use
+brain.give_ear(StreamEar(kept["layer"], kept["relay"], tau=LIVE, units=UNITS, seed=SEED), kind_tau=TRACE)
 brain.kinds_ear.relay_learns, brain.kinds_ear.layer_learns = bool(RELAY), LAYER == "born"
 if RELAY:
     say(f"the relay is a circuit that learns along the life ({RELAY})")
@@ -106,8 +107,8 @@ def hear(u, v):
     events = []
     for row in raw(u):
         brain._hear_kinds(row, True, events)
-    for what, k in ear.pause():
-        brain.kind_trace[k + (ear.k23 if what == "triple" else 0)] += 1.0
+    for what, k, *w in ear.pause():
+        brain.kind_trace[k + (ear.k23 if what == "triple" else 0)] += w[0] if w else 1.0
         events.append(1)
     for _ in range(quiet_steps):
         brain._hear_kinds(None, False, events)
@@ -127,8 +128,8 @@ def read(name, test_u=None, V_test=None):
         for row in raw(u):
             brain._hear_kinds(row, True, events)
             total += brain.kind_trace
-        for what, k in ear.pause():
-            brain.kind_trace[k + (ear.k23 if what == "triple" else 0)] += 1.0
+        for what, k, *w in ear.pause():
+            brain.kind_trace[k + (ear.k23 if what == "triple" else 0)] += w[0] if w else 1.0
             events.append(("kind", k + (ear.k23 if what == "triple" else 0)))
         for _, i in events:
             used[i] += 1

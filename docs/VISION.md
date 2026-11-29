@@ -7029,3 +7029,26 @@ from rest beside its state (1e-5 in the smoke run).
 and 3, seed 0, whole lives. The prototypes there: 0.060 and 0.095. On reader 2 the layer kept 0.072 of the
 prototypes' 0.089, four fifths. **What I say: the same share on the other readers: reader 1 0.04–0.055,
 reader 3 0.065–0.085.** If a reader falls to half or under, the bench was fitted to one voice.
+
+### 2026-11-28 21:13 — The layer in the real-time ear; a life with a second voice, said before
+
+**Interim readings** (runs still going). Seeds of the layer's birth on the bench, over the life: the full
+reading 0.085 and 0.069 (ranks 226, 217; I said 0.075–0.095 for the second: under on the score, the rank
+better); the shaped quarter 0.072 and 0.077 (ranks 240, 256; said 0.06–0.08: held). Full and quarter are not
+told apart by these. On readers 1 and 3 in the probe, at 2,500 captions, the layer reads 0.039 / rank 378 and
+0.049 / rank 325 where the prototypes read 0.042 / 363 and 0.044 / 328: level so far. (In the class a busy unit
+is held back when the layer is read as well as when it learns; on the bench only when it learned. A cell's
+threshold does not know a test from a life, so the class is the one to keep.)
+
+**In the real-time ear** (`organic/hear_stream.py`, `StreamEar(..., units="grown")`): where a prototype gave one
+(sort, kind) for a stretch, the layer gives one (sort, unit, how much) for each unit that answers; the stream
+brain's trace takes the degree. Nothing changes unless asked. Seven milliseconds a stretch on a busy machine.
+
+**Running** (`organic-two-voices-grown`): the stream brain, everything born with it, 2,500 captions of reader
+2 and then 2,500 of reader 1, as at 08:58 with the prototypes (first voice 0.033, rank 358; the second voice
+after its 2,500: 0.035, rank 370, alone 0.031; the first voice kept: 0.034, rank 394).
+**What I say:** the same as the prototypes within the noise (each reading 0.025–0.04, ranks within 40 of
+theirs). Not better at taking the second voice: by the time it arrives the units' rates have fallen and the
+turnover has closed, exactly as the prototypes' rates had, and nothing in the layer yet answers novelty with
+new units or reopened plasticity. If that is what is seen, it is the measured case for the next two
+mechanisms (a reserve of young units; novelty as the gate), not a failure of this one.

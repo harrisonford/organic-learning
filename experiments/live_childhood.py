@@ -182,8 +182,8 @@ def read(n, sound_n):
             for row in raw(u):
                 b._hear_kinds(row, True, events)
                 total += b.kind_trace
-            for what, k in ear.pause():
-                b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += 1.0
+            for what, k, *w in ear.pause():
+                b.kind_trace[k + (ear.k23 if what == "triple" else 0)] += w[0] if w else 1.0
             total += b.kind_trace * SILENCE / 2
             r = b.recall(total)
             none += r is None

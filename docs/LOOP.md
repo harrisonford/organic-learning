@@ -73,6 +73,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-two-voices-grown`** (2026-11-28 21:13; MemoryMax 2800M; about 70 minutes): the stream brain with the grown
+  layer in its ear (`UNITS=grown`), reader 2 then reader 1 → out/bench/two_voices_top2_top_allborn_grown_s0.log.
+  Said before: VISION.md 21:13 (the same as the prototypes; not better at the second voice).
 - **Two surveys by agents** (2026-11-28 21:08): docs/RESEARCH_BIO_AI.md (work joining biology and AI from the large
   labs and academia; the three weak points) and docs/RESEARCH_HOMEOSTASIS.md (firing-rate homeostasis against
   allotment by excitability; sparse codes and how they are read; critical periods of wiring; adding units).
@@ -2431,4 +2434,7 @@ Still Kris's own:
   work is on the bench, not in the page's brain. The stream ear takes single winners (`("pair", k)` events,
   organic/hear_stream.py `_close`; organic/stream.py line 254): the grown layer's small set has to enter there as
   weighted events before it can reach the page or the two-voice life.
+- 2026-11-28 21:13 **The grown layer is in the real-time ear behind a switch** (`StreamEar(units="grown")`: weighted
+  events; `stream.py`, `stream_kinds_probe.py`, `live_childhood.py` take them). A two-voice life with it started,
+  said before. Next for the page: a childhood raised with `units="grown"`, hosted only if it is no worse.
 

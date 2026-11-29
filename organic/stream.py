@@ -251,9 +251,9 @@ class StreamBrain:
                 # the loudest moment is one voice's peak): a sound is what stands clear of the background the ear has
                 # adapted to, by `room_clear` (set by hand, provisional: docs/LIVE.md)
                 quiet = getattr(self, "room_clear", 1.25) * self.floor
-            for what, k in ear.step(row, quiet=quiet):
+            for what, k, *w in ear.step(row, quiet=quiet):  # (a grown layer's unit comes with how much it answered)
                 i = k + (ear.k23 if what == "triple" else 0)
-                self.kind_trace[i] += 1.0
+                self.kind_trace[i] += w[0] if w else 1.0
                 events.append(("kind", i))
         self.kind_steps += 1
         if self.kind_learn and self.kind_steps % 5 == 0 and self.frame is not None:

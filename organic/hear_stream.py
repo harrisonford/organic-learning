@@ -97,11 +97,18 @@ class HearingLayer(Layer2):
 
 
 class StreamEar:
-    def __init__(self, layer, relay, kinds=128, bands=8, k23=1024, tau=2.0, window=8, half=5, smooth=5, learning=True):
+    def __init__(self, layer, relay, kinds=128, bands=8, k23=1024, tau=2.0, window=8, half=5, smooth=5, learning=True, units="", seed=0):
         self.layer, self.relay, self.n_kinds, self.bands, self.k23 = layer, relay, kinds, bands, k23
         self.k, self.window, self.half, self.smooth, self.learning = 0.01 / tau, window, half, smooth, learning
         D = 2 * kinds * bands
         self.pairs, self.triples = Kinds(k23, 2 * D), Kinds(k23, 3 * D)
+        # (2026-11-28 21:09) units="grown": the sound units are the layer whose wiring comes about by use
+        # (organic/grown.py; docs/VISION.md 20:33): a few units answer a stretch, each to its degree, and what the ear
+        # gives out for it is one ("pair" | "triple", unit, how much) for each, where a prototype gave one (sort, kind).
+        self.units = units
+        if units == "grown":
+            from .grown import GrownLayer
+            self.pairs, self.triples = GrownLayer(k23, 2 * D, seed), GrownLayer(k23, 3 * D, seed + 1)
         self.mu, self.var, self.top = None, None, 0.0
         # (2026-11-28) a relay that is a circuit (organic/cortex2.py RelayCircuit) goes on learning from what is heard,
         # as in the one-pass probe: the frames of an utterance are coded with the synapses as they were when it began,
@@ -218,6 +225,14 @@ class StreamEar:
                 h = (a + b) // 2
                 C = np.asarray(self.C[a:b])
                 self.chain = (self.chain + [np.concatenate([unit(C[: h - a].mean(0)), unit(C[h - a:].mean(0))]) / np.sqrt(2)])[-3:]
+                if getattr(self, "units", "") == "grown":
+                    for what, units_, n in (("pair", self.pairs, 2), ("triple", self.triples, 3)):
+                        if len(self.chain) >= n:
+                            act, w = units_.one(np.concatenate(self.chain[-n:]) / np.sqrt(n), self.learning)
+                            out.extend((what, int(k), float(x)) for k, x in zip(act, w))
+                    self.done = b
+                    i += 1
+                    continue
                 if len(self.chain) >= 2:
                     k = self.pairs(np.concatenate(self.chain[-2:]) / np.sqrt(2), self.learning)
                     if k is not None:
