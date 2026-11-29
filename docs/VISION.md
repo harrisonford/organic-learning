@@ -8064,3 +8064,39 @@ two things at once and throw away what the page's brain has lived. The grown lay
 brain that is raised, together with what the night found (units for single stretches from birth, recall by
 each unit's own link, the front end if its childhood bears it out), and that brain goes through all three
 exams first.
+
+### 2026-11-29 04:05 — A word out: what it would take, set down for Kris before anything is built
+
+Kris's third finding has had no work tonight: "do you like pizza" gets nothing back. It gets nothing because the
+brain has no way out for a word. This is a proposal to be read, not a build; by his rule of the 28th (16:50)
+a design of this kind is flagged first.
+
+**What there is to stand on, all measured:**
+- a word in (typed, or now named by a person) brings up what the eye held with it (0.90 typed; named, 0.83);
+- links between sound units that know what follows what, learned in one pass (the next unit among the first
+  ten of 1,024 for 22% of steps; all of it order, 23:04);
+- a mouth that is a tube with a drive to call, whose shapes are not yet tied to what the ear hears
+  (docs/RESEARCH_SPEAKING.md step 2), and keys that go in as runs of letters that cannot be read back.
+
+**The shortest organic way to a first word out is through the keys, not the mouth,** because a key is already
+its own unit: there are twenty-seven of them and no inverse problem. What would be added, each piece with a
+biology it copies and each small:
+1. **Keys as an organ that can act.** One unit a key, raced like the eye's places and the mouth's gestures, with
+   a drive of its own (it types when something outdraws silence, as the eye now stays when nothing does).
+2. **The keys' own ordered links**, the rule measured last night on sound units: from the key just felt to the
+   key that follows, learned from every line it has read (its childhood's captions arrived as typed letters).
+   Alone this babbles letter strings in the manner of what it has read (canonical babbling, in letters).
+3. **Sight to keys.** The link that exists runs from letters to what the eye holds; the same Hebbian events also
+   write the other direction (what the eye holds, to the keys felt with it). A recall, or a thing in view, then
+   biases the race: with a pizza in mind, p-i-z-z-a outdraws other strings.
+4. **A reason to type and a reason to stop:** the drive of piece 1 rising when it has been addressed (letters or
+   a voice just ended: the turn-taking survey), and falling as it types.
+What it would look like on the page: Kris types "pizza?" or says a name he has taught, the thing comes to
+mind, and a short string comes back that is, on a good day, "pizza".
+
+**What I am unsure of, and why I do not just build it:** piece 3 with piece 2 is a letter chain steered by a
+picture, which is close to the "embedding with extra steps" he does not want if it is all there is; the survey's
+path has chunks and a short ordered store between links and production, and skipping them may give strings
+that look like words by accident. A bench can say, in an evening, how often such a chain steered by sight
+produces the right word for a thing it has read about (a number with a chance level), before anything is put
+on the page. **Proposed next step, on his word:** that bench, with the prediction said first.

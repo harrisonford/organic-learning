@@ -81,7 +81,7 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-photo` STOPPED 2026-11-29 04:05** (by me): every batch has failed with "HTTP Error 404" since the 27th, and
+- **`organic-photo` STOPPED 2026-11-29 04:04** (by me): every batch has failed with "HTTP Error 404" since the 27th, and
   each night it spent its whole day's share of requests (200) on failures. Found: all three adult models answer a
   single request (`experiments/world/model_scan.py`, 04:04: each writes ten items and names a picture), so no model
   is withdrawn; the 404 is in the batch's own path (several pictures in one request, or the fetching of a picture
@@ -2613,7 +2613,7 @@ Still Kris's own:
   7,500 captions (sound 0.123 of 300; the prototypes' childhood read 0.140 there). The teaching exam made more like
   the page (a picture held up in a scene, the brain's own eye): one teacher 0.92, the eye on the picture 0.85 of the
   time; five teachers running.
-- 2026-11-29 04:05 Health at 04:03: the one known alert; 8.1 GB available, 346 GB free. **The page-like naming on
+- 2026-11-29 04:04 Health at 04:03: the one known alert; 8.1 GB available, 346 GB free. **The page-like naming on
   five teachers: 0.83** (03:44). **The grown childhood ended: no worse (0.070; page exam within the noise of the
   hosted brain's), and not hosted tonight** so that Kris's try at naming changes one thing. `organic-photo` stopped
   (it failed every batch and spent its share on that; the cause is not a withdrawn model). Still running: the
