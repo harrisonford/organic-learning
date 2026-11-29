@@ -8503,3 +8503,23 @@ alone 2.01. Said: the eye 2.5–4.0, the pixels 1.8–2.5, dogs 1.5–2.5, cats 
   same thing across its turns and bends, which is what a dog needs and what a still photograph cannot teach.
   This is the queue's video item for the eye, now with a measure to judge it by (the crops' lift, dogs and cats
   first), and it is the next build.
+
+### 2026-11-29 09:20 — A second layer for the eye that learns from video with a trace (said before)
+
+The eye's code is one layer of 256 filters on 5 × 5 windows of pixels. That a single layer of local filters codes
+colour and texture is what it is; a second layer developed on still photographs added almost nothing on the
+17th, and the note then was that depth needs a reason to differ. `experiments/eye_depth_probe.py` gives it one:
+the second layer (256 kinds in 16 groups, each listening to 32 of the first layer's, 3 × 3 windows) develops on
+clips of video in order (Commons, 10 frames a second, 40-frame clips, 16,000 frames), and a kind that has been
+answering in the last frames is readier to answer now (a trace of its own wins, fading by 0.8 a frame, added to
+its drive in spreads of the drive): the kind that took a thing in one frame tends to take it in the next, as
+it turns and bends, and learns that view too (Földiák 1991; Wallis & Rolls 1997). Controls: the same layer
+developed on still photographs; on the same video in order without the trace; with the trace on the frames
+shuffled. The first layer is the eye's own and unchanged. Measured by the crops' lift.
+It is a probe of a mechanism with the fixed layer we have; if it earns its place, the organ is to be built to
+grow, as the ear's units were last night (flagged, per Kris's rule of the 28th, 16:50).
+**What I say:** the photos and order-without-trace layers within 0.3 of the first layer's median lift and no
+better on dogs and cats (about 1.5 and 2); **with the trace, dogs and cats up by at least 0.3 each over order
+without it**, and the shuffled control no better than order. If the trace does not lift dogs and cats, time
+in this form teaches the eye's filters no more than it taught a layer on top of them on the 27th, and the next
+thing to try is the predictive rule (Halvagal & Zenke 2023) the queue has had since then.

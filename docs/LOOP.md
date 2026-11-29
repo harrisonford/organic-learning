@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-eye-depth-{photos,order,trace,shuffled}`** (2026-11-29 09:20; MemoryMax 2200M each; about an hour): a
+  second layer of the eye developed on still photographs / video in order / video with a trace / shuffled frames
+  with a trace; measured by the crops' lift → out/bench/eye_depth_{variant}_s0.log. Said before: VISION.md 09:20.
 - **`organic-gaze-habit`** (2026-11-29 08:03; about 20 minutes): the eye's exam at the page's rate with habituation to what
   does not change, with and without the hold → out/bench/gaze_exam_rate1.6_hold{1,0}_habit5_n30.log. Said before:
   VISION.md 08:03.
@@ -2698,4 +2701,5 @@ Still Kris's own:
   together 2.19 times chance (pixels 1.70), on things looked at 3.22 (pixels 2.16); dogs 1.1 and 1.6, cats 2.1,
   chairs 1.9, against zebras 14, aeroplanes 13. A colour-and-texture eye. Next build: the eye learning from video
   with a trace (what stays the same while it moves), judged by the crops' lift.
+- 2026-11-29 09:20 A second layer for the eye learning from video with a trace: four variants running, said before.
 
