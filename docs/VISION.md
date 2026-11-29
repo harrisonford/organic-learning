@@ -8774,3 +8774,11 @@ spans make a slow "seven" and a fast one misalign.
 - So the cochlea and a front end can hand on a stranger's word at about 0.75–0.79 with nothing learned; the loss
   is after (the ear's learned code 0.47–0.53, the units 0.19–0.22). What the learned stages do with many voices
   is the question, and the diet the answer seen so far.
+
+**Added 12:09, the brain raised on thirty voices, stage by stage** (the same 595 words): the cochlea in time 0.54,
+the ear's learned code 0.44 averaged and **0.50 in time** (the one-reader brain 0.47), what the units are given 0.44
+(0.40), the units read as a set of a hundred 0.36 (0.34), **the units, one winner, 0.20** (0.19). Raising the ear on
+thirty voices instead of one changes nothing that matters at any stage: the learned code keeps most of what its
+input gives either way, and the units lose it either way. The loss is in how a stretch becomes a unit (one
+winner, fitted to the stretches it met), not in which voices it met. What has carried a word across strangers
+so far is only what the word was met *with* (the diet).
