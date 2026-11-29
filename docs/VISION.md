@@ -7689,3 +7689,31 @@ house stay within 0.06 of chance** (a word must itself have been met alone, with
 voice's captions unchanged within 0.04; with 17 units answering, the single words 0.03–0.08 higher than with
 3. If the taught words do not rise, then even with the right diet this layer's units are not the same for
 two strangers saying one word (the same-word measure says 0.19–0.23), and everything waits on the front end.
+
+### 2026-11-29 00:33 — The eye's exam on thirty clips: on the face, and never staying. The eye is a clock too
+
+Thirty clips of one person speaking to a camera, 20 s each, the raised brain's eye:
+
+| | with the sound | the sound off | I said (after three clips) |
+|---|---|---|---|
+| the face's centre inside the eye's window (nine places at chance: 0.40) | **0.74** | 0.73 | 0.60–0.80; the same without sound |
+| the middle of the window on the face itself (the face is 0.11 of the frame) | 0.57 | 0.56 | |
+| a stay with the face lasts (median) | **0.45 s** | 0.42 s | 0.4–0.8 s |
+| a stay without it | 0.13 s | 0.13 s | |
+
+Above chance in every clip. As said, sound changes nothing: the eye does not use the ear. **The eye finds the
+speaker and cannot stay: 770 stays in 600 seconds, 1.3 departures a second.**
+**Why, in the code:** the race for the next saccade is run among the *other* places only, each relative to the
+strongest of them, so the strongest other place crosses about every 1 / rate seconds **whatever the eye is
+on**. This afternoon I found the mouth was a clock (124 sounds a minute whatever it heard) and gave it a
+drive; the eye is the same clock, and Kris saw it before I measured it. An infant of two months does the
+opposite: it stays on a face for seconds and has trouble leaving.
+**The mend, behind a switch** (`hold`; organic/stream.py): the place the eye is on takes part in the race as
+what holds it. The other places race relative to the strongest of all places, the fixated one among them. So
+the eye stays while what it is on outdraws the rest, and leaves as before when it does not; the race's noise
+still lets it go in the end. No number added: it is the same normalisation with one more place in it. In the
+animal these are the fixation cells of the colliculus, which compete with the cells that launch a saccade.
+**What I say for the same thirty clips with it:** a stay with the face **1.0–2.5 s** (from 0.45); the face in
+the window **0.80–0.92** of the time (from 0.74); stays without the face still short (under 0.4 s). The risk:
+an eye that settles on something that is not the face (a bright caption, a logo) and is held there; if "above
+chance" falls from every clip to under nine in ten, that is what happened.

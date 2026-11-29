@@ -64,7 +64,8 @@ try:
 finally:
     shutil.rmtree(tmp)
 b = live.brain
-say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}")
+b.hold = os.environ.get("HOLD", "0") != "0"  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
+say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}")
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area = [], [], [], {True: [], False: []}, 0, []
 for v in videos:

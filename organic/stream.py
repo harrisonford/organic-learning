@@ -44,8 +44,11 @@ class Race:
     def __init__(self, n, rate, noise, rng):
         self.acc, self.rate, self.noise, self.rng = np.zeros(n, np.float32), rate, noise, rng
 
-    def step(self, drive):
-        top = float(drive.max())
+    def step(self, drive, hold=0.0):
+        """`hold`: the drive of what is held now (the place the eye is on). The others race relative to the strongest
+        of all, the held one among them: while what is held is the strongest thing there is, the others are slow to
+        cross, and the act waits (2026-11-29 00:32; the fixation cells that compete with the saccade cells)."""
+        top = max(float(drive.max()), float(hold))
         d = self.rate * drive / top if top > 0 else np.zeros_like(drive)
         self.acc += DT * d + self.noise * np.sqrt(DT) * self.rng.standard_normal(len(d)) * (drive > 0)
         self.acc = np.maximum(self.acc, 0)
@@ -373,8 +376,15 @@ class StreamBrain:
                 drive = (sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
+            # (2026-11-29 00:32) `hold`: the place the eye is on takes part in the race as what holds it. Until now a
+            # saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the eye
+            # was a clock (0.45 s a stay on a speaker's face, 1.3 departures a second: experiments/gaze_exam.py). With
+            # `hold` the other places race relative to the strongest of all places, the fixated one among them (its
+            # drive as it stands, with no trace of its own past), so the eye stays while what it is on outdraws the
+            # rest and leaves as before when it does not. Off unless asked.
+            own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
             drive[self.where] = 0.0  # a saccade goes elsewhere
-            k = self.eye.step(drive) if self.blind <= 0 else None
+            k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
             if k is not None:
                 self.ior[self.where] = 1.0
                 self.where, self.blind = k, 0.03
