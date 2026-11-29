@@ -64,7 +64,7 @@ try:
 finally:
     shutil.rmtree(tmp)
 b = live.brain
-if os.environ.get("EYE_RATE"):  # (2026-11-29 01:58) the page runs its eye at 1.6 jumps a second (brain_service.py); the exam ran the brain's own 3.3
+if os.environ.get("EYE_RATE"):  # (2026-11-29 01:57) the page runs its eye at 1.6 jumps a second (brain_service.py); the exam ran the brain's own 3.3
     b.eye.rate = float(os.environ["EYE_RATE"])
 b.still_draw = float(os.environ.get("STILL", 1))  # a diagnosis: how much what stands out without moving draws the eye
 b.hold = os.environ.get("HOLD", "0") != "0"  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)

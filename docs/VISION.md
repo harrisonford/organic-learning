@@ -7874,7 +7874,7 @@ that knows a face. It stays on what outdraws the rest, and in two clips that is 
 **Running** (`organic-gaze-hold3b`): the same on all thirty clips, and the eye as it is on the same thirty with
 its jumps counted, so the two can be set side by side before anything goes on the page.
 
-### 2026-11-29 01:58 — The hold on thirty clips; the diet on a second seed; and the exam was not at the page's rate
+### 2026-11-29 01:57 — The hold on thirty clips; the diet on a second seed; and the exam was not at the page's rate
 
 **The hold (subtraction) on all thirty clips:** the face's centre in the eye's window 0.77 of the time (as it
 is: 0.74), in the typical clip 0.90 (0.79); 0.97 jumps a second; a stay with the face 0.81 s (0.45); above

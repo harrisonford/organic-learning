@@ -81,6 +81,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-gaze-page-rate`** (2026-11-29 01:57; behind `organic-gaze-hold3b`, about 25 minutes): the eye's exam at the
+  page's own rate (1.6), as it is and with the hold, thirty clips → out/bench/gaze_exam_rate1.6_hold{0,1}_n30.log.
+  Said before: VISION.md 01:57. **This reading decides whether the hold goes on the page** (a line in
+  ~/kid-a/live/brain_service.py beside EYE_RATE, then a restart of the brain and the bridge).
 - **`organic-gaze-hold3`** (2026-11-29 01:23; a few minutes): the eye's exam on twelve clips with the third form of the
   hold (subtraction) → out/bench/gaze_exam_hold3_n12.log. Said before: VISION.md 01:23.
 - (READ 01:22: `organic-gaze-diag`: what stands out unmoving costs the face 7 points; the race is the clock.)
@@ -2567,4 +2571,7 @@ Still Kris's own:
   about 04:30) and the childhood with the normalising front end at 1,000 after an hour (it ends in the morning).
   Nothing more is started. The eye: two mends failed, the diagnosis says the race is a clock by construction, a
   third form (subtraction) is on the exam. The diet's seeds 1 and 2 are on the ear's pass; one-teacher runs behind.
+- 2026-11-29 01:57 Health at 01:57: the one known alert; 4.1 GB available, 358 GB free. The hold on thirty clips:
+  0.97 jumps a second, the typical clip 0.90, three clips of thirty held elsewhere. The diet on a second seed: 0.55
+  against 0.17. The eye's exam had run at 3.3 jumps a second where the page runs 1.6: run again at the page's rate.
 
