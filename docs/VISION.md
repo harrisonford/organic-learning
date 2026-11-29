@@ -7364,3 +7364,24 @@ winner 0.19 (seen); **wider sets recover much of it: 0.22–0.28 at 3, 0.28–0.
 few units answering is best and larger sets blur; for a stranger's voice the opposite may hold. Biology's
 answer to that tension is the thing to find (the survey running on talker normalisation), not a set size
 picked by either score.
+
+### 2026-11-28 22:56 — The same prototypes read as sets: a stranger's word comes half-way back
+
+Same lab, same 595 clips (chance 0.10; what the sound units are given holds the word at 0.40; I said 0.35–0.45):
+
+| how the same prototypes are read | same word | I said |
+|---|---|---|
+| the one most like a stretch (as the brain does) | 0.19 | seen |
+| the 3 most like it, each to its degree | 0.25 | 0.22–0.28 |
+| the 10 | 0.29 | 0.28–0.36 |
+| the 30 | 0.30 | 0.30–0.40 |
+| the 100 | 0.34 | 0.30–0.40 |
+
+**Everything said held.** Nothing was learned again: the prototypes are the ones raised on one voice. Read by
+their single winner they lose half of what they are given about a stranger's word; read as a graded set of a
+hundred they keep most of it (0.34 of 0.40). **So the tension is real and now measured from both sides:** for
+the voice that raised the brain, on whole captions read as a sum, a few units answering is best and larger
+sets blur (20:05); for a stranger's single word, the single winner is the worst reading and wide graded sets
+the best. A brain cannot have two set sizes by who is speaking. What biology does about it is the question
+for the survey that is running (normalising the voice before categories; categories learned from many voices
+slowly; the child's own voice as a bridge), and it is why the next layer is judged by the page exam first.
