@@ -7625,3 +7625,32 @@ Forty clips of people speaking (30 s, 25 frames a second, 64 × 64, 8 × 8 patch
   him; before any new signal goes in, **the eye needs its own page exam**: where its gaze falls on videos of
   a person speaking to a camera, against where the face is. A detector may be used *to measure that*, as
   transcripts measure the ear, never inside the brain.
+
+### 2026-11-28 23:59 — The eye's page exam, and a first look that does not match what Kris saw
+
+`experiments/gaze_exam.py`: videos of one person speaking to a camera (Commons), as the page sends them (128 ×
+128, 20 frames a second, with their sound), through the stream brain's own step. Where the face is, each
+second, comes from a small face detector used **only to measure** (as transcripts measure the ear; a model
+file of 230 KB fetched for it, and the library to run it installed in the project's environment; nothing of
+it reaches the brain). Clips are kept when one face is found throughout, a seventh to two thirds of the frame
+wide. Read: how much of the time the face's centre is inside the window the eye holds, against the eye's nine
+places at chance; how much of the time the middle of the window is on the face; how long a stay lasts.
+
+**A first look at three clips (seen before I said anything, so it is not a prediction):** the face's centre is
+inside the eye's window 0.77 of the time (chance 0.44), the window's middle on the face 0.66 of the time (the
+face is 0.12 of the frame). **The eye is on the face**, by the drive from change and its pursuit. That is not
+what Kris sees. I checked the page's drawing: the marker is drawn at the middle of the window the brain
+reports, and picture and marker are mirrored together; the drawing is right.
+**So again an offline number that does not match the page**, and this time I say so before leaning on it. What
+differs, as far as I can tell without his camera: these are filmed speakers, steady, well lit, on a still
+background, and the face is the only thing that changes; and the one number that may hold what he sees is the
+third: **a stay with the face lasts 0.58 s and then the eye must leave** (a saccade always goes elsewhere), 68
+times in a minute. A person watching a face stays on it, moving within it; an infant of two months stares at
+it for seconds. An eye that is on the face three quarters of the time in half-second visits looks, on the
+page, like an eye that will not stay.
+
+**Running** (`organic-gaze-exam`): thirty clips, with the sound and with it off. **What I say (after the three
+clips):** the face's centre in the window 0.60–0.80 against 0.40–0.48 at chance; the same within 0.05 with the
+sound off (the eye has no use for sound yet); stays with the face of 0.4–0.8 s. **What it needs from Kris:**
+half a minute of his own camera as he sits at the page, kept by his leave for the exam alone, is the only
+way to make the eye's exam the page's; nothing is stored today and I will not start storing on my own.

@@ -1,0 +1,106 @@
+"""The eye's page exam: is the brain looking at the person who is speaking to it? (2026-11-28 23:59; docs/VISION.md
+23:59; rule 12; Kris, 2026-11-28 22:40: "the fixations are not following my face as humans would".)
+
+Videos of one person speaking to a camera (Wikimedia Commons, ~/datasets/commons_video/raw; SECONDS seconds of each,
+as the page sends them: 128 x 128, 20 frames a second, with their sound through the cochlea, 10 ms at a time) are
+given to the raised brain through the code the page runs (the stream brain's step: its nine places, its race, its
+habits, its pursuit). Where the face is in each second is found with a face detector, for measuring only, as
+transcripts measure the ear: nothing of it reaches the brain. Clips are kept when one face is found throughout and
+it is between a seventh and two thirds of the frame wide, as a person at a laptop is.
+
+Read: the share of time the face's centre is inside the window the eye holds (a quarter of the frame), against the
+same for the eye's nine places taken at chance; the share of time the middle of the eye's window is on the face
+itself; and how long the eye stays once it is on the face against how long it stays elsewhere.
+
+    HOME_DIR=out/live_raised N=30 python experiments/gaze_exam.py
+"""
+import json, os, re, shutil, subprocess, sys, time
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from organic.live import LiveBrain, LiveEar  # noqa: E402
+
+D = os.path.expanduser("~/datasets/commons_video")
+HOME, SEED, N, SECONDS, SKIP = os.environ.get("HOME_DIR", "out/live_raised"), int(os.environ.get("SEED", 0)), int(os.environ.get("N", 30)), int(os.environ.get("SECONDS", 20)), int(os.environ.get("SKIP", 15))
+SOUND = os.environ.get("SOUND", "1") != "0"
+t0 = time.time()
+say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
+pat = re.compile(r"interview|speech|speaks|speaking|talks|address|lecture|statement|message|explains|greeting", re.I)
+A = {a["page"]: a for a in map(json.loads, open(os.path.join(D, "audio.jsonl")))}
+videos = [v for v in map(json.loads, open(os.path.join(D, "videos.jsonl"))) if pat.search(v["title"]) and A.get(v["page"], {}).get("sound")
+          and v["duration"] > SKIP + SECONDS and os.path.exists(os.path.join(D, "raw", v.get("raw", "")))]
+rng = np.random.default_rng(SEED)
+videos = [videos[i] for i in rng.permutation(len(videos))]
+
+
+def clip(v):
+    """The frames as the page sends them, the sound's rows, and the face's box in each second (as shares of the frame)."""
+    import cv2
+    path = os.path.join(D, "raw", v["raw"])
+    base = ["ffmpeg", "-v", "error", "-nostdin", "-ss", str(SKIP), "-t", str(SECONDS), "-i", path]
+    f = subprocess.run(base + ["-vf", "fps=20,crop=min(iw\\,ih):min(iw\\,ih),scale=128:128:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], capture_output=True, timeout=120).stdout
+    big = subprocess.run(base + ["-vf", "fps=1,crop=min(iw\\,ih):min(iw\\,ih),scale=256:256", "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"], capture_output=True, timeout=120).stdout
+    a = subprocess.run(base + ["-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "pipe:1"], capture_output=True, timeout=120).stdout
+    frames = np.frombuffer(f, np.uint8).reshape(-1, 128, 128, 3)
+    big = np.frombuffer(big, np.uint8).reshape(-1, 256, 256, 3)
+    if len(frames) < 20 * SECONDS - 5 or len(big) < SECONDS - 1:
+        return None
+    det = cv2.FaceDetectorYN.create(os.path.expanduser("~/datasets/face_detector/face_detection_yunet_2023mar.onnx"), "", (256, 256), 0.7)
+    boxes = []
+    for img in big:
+        _, faces = det.detect(img)
+        if faces is None or len(faces) != 1 or not (256 / 7 < faces[0][2] < 256 * 2 / 3):
+            return None
+        boxes.append(np.clip(faces[0][:4] / 256, 0, 1))  # x, y, w, h
+    rows = np.asarray(LiveEar().hear(np.frombuffer(a, "<i2").astype(np.float32) / 32768))
+    return frames, rows, np.stack(boxes)
+
+
+tmp = f"out/tmp/gaze_{os.getpid()}"
+os.makedirs(tmp)
+for f in (f"brain_s{SEED}.pkl", "childhood.npz", f"hearing_s{SEED}.pkl"):
+    shutil.copy(os.path.join(HOME, f), tmp)
+try:
+    live = LiveBrain(seed=SEED, home=tmp, emit=lambda e: None)
+finally:
+    shutil.rmtree(tmp)
+b = live.brain
+say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}")
+QUIET = np.zeros(64, np.float32)
+inside, chance, on_face, stays, used, area = [], [], [], {True: [], False: []}, 0, []
+for v in videos:
+    if used >= N:
+        break
+    try:
+        got = clip(v)
+    except Exception:
+        got = None
+    if got is None:
+        continue
+    frames, rows, boxes = got
+    used += 1
+    hit, hit_face, base, run, was = [], [], [], 0, None
+    for step in range(min(len(rows), 5 * len(frames))):
+        frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
+        b.step(frame, rows[step] if SOUND else QUIET)
+        if b.frame is None or not len(b.places):
+            continue
+        H = b.frame.shape[0]
+        r, c = (b.pos if (b.pursuit_tau and b.pos is not None) else b.places[b.where][:2])
+        x, y, w, h = boxes[min(step // 100, len(boxes) - 1)]
+        fx, fy = (x + w / 2) * H, (y + h / 2) * H
+        side = H / 2
+        now = bool(c <= fx < c + side and r <= fy < r + side)  # the face's centre is inside the eye's window
+        hit.append(now)
+        hit_face.append(bool(x * H <= c + side / 2 < (x + w) * H and y * H <= r + side / 2 < (y + h) * H))  # the window's middle is on the face
+        base.append(np.mean([pc <= fx < pc + side and pr <= fy < pr + side for pr, pc, _ in b.places]))
+        if was is not None and now != was:
+            stays[was].append(run * 0.01)
+            run = 0
+        run, was = run + 1, now
+    inside.append(np.mean(hit)), chance.append(np.mean(base)), on_face.append(np.mean(hit_face)), area.append(float((boxes[:, 2] * boxes[:, 3]).mean()))
+live.sight.stop = True
+inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_face)
+say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
+say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
+say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
+say(f"a stay with the face in the window lasts {np.median(stays[True]) if stays[True] else 0:.2f} s (median; {len(stays[True])} stays); a stay without it {np.median(stays[False]) if stays[False] else 0:.2f} s ({len(stays[False])})")
