@@ -49,6 +49,14 @@ The loop's wakeups fire only while the session is alive: nothing a life needs ma
    bench_stream.py). My reading, to be confirmed by Kris: this settles "which size is the paper's benchmark"
    for the 64-pixel eye fed real pictures.
 
+11. **Research is a standing step of the loop** (Kris, 2026-11-28 21:06: "always search for more research, try to
+    find anthropic, openAi, google type research that merges biology with AI for ideas and pure biology too, always
+    in research for organic over performance, but performance and the uX help us prioritize what needs research
+    focus for possible fixes"). Each stretch of work: look for work from the large labs that joins biology and AI,
+    and for pure neuroscience, aimed at what the live page and the measures show as weakest (now: no words back,
+    fixations not on things, the voice). Surveys go to docs/RESEARCH_*.md with checked references (generic queries
+    only). The page and the scores choose where to look; biology chooses what is adopted.
+
 ## Keeping the loop alive (2026-11-24)
 - **Queues share one memory gate (2026-11-26):** several queue scripts gating on "3.3 GB available" can all pass in the
   same minute when a job ends and start together (four were waiting at once on 2026-11-26). New queue scripts
@@ -65,6 +73,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **Two surveys by agents** (2026-11-28 21:08): docs/RESEARCH_BIO_AI.md (work joining biology and AI from the large
+  labs and academia; the three weak points) and docs/RESEARCH_HOMEOSTASIS.md (firing-rate homeostasis against
+  allotment by excitability; sparse codes and how they are read; critical periods of wiring; adding units).
+- (INTERIM 21:06: seeds: full reading seed 10: 0.069 / rank 217; shaped quarter seed 10: 0.077 / rank 256; seed 20
+  running. Readers 1 and 3 with the grown layer at 2,500 captions: 0.039 / 378 and 0.049 / 325, the prototypes there
+  0.042 / 363 and 0.044 / 328.)
 - **`organic-online-grown-top`** and **`organic-online-grown-top3`** (2026-11-28 20:35; MemoryMax 3000M; about 45 minutes):
   the born ear with the grown layer (`UNITS=grown`, organic/grown.py) on readers 1 and 3 →
   out/bench/grounded_online_{top,top3}_live0.5_circuit_layerborn_grown_s0.log. Said before: VISION.md 20:35
@@ -2410,4 +2424,11 @@ Still Kris's own:
   probe for another reader and a second voice.
 - 2026-11-28 20:35 The layer is out of the bench: `organic/grown.py` (`GrownLayer`), `UNITS=grown` in the one-pass
   probe; it runs on readers 1 and 3, said before.
+- 2026-11-28 21:08 Health at 21:06: the one known alert (`organic-photo`); 7.0 GB available; the disk falls about
+  8 GB an hour, which is the Commons video daemon (138 GB of frames, its floor is 100 GB free; 367 GB free now).
+  **Kris (21:06): research is a standing step** → rule 11, memory and memoize; two surveys started. He asked
+  whether the live page is updated: told plainly that it is the 17:02 build (the voice mend) and that tonight's
+  work is on the bench, not in the page's brain. The stream ear takes single winners (`("pair", k)` events,
+  organic/hear_stream.py `_close`; organic/stream.py line 254): the grown layer's small set has to enter there as
+  weighted events before it can reach the page or the two-voice life.
 
