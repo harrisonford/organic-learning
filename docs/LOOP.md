@@ -81,6 +81,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-teach-exam`** (2026-11-29 02:31; about 35 minutes): one person names six things three times, through the
+  stream brain's own code, four settings (a layer for single stretches grafted or not; recall by each unit's own link
+  or not) → out/bench/teach_exam_graft{0,1}_each{0,1}.log. Said before: VISION.md 02:31.
+- (READ 02:11: the diet on three seeds: 0.64 against 0.20. 02:28: at the page's rate the eye as it is: the face in
+  the window 0.79, 1.74 jumps a second; the hold at that rate still running. One-teacher bench: 12 of 12, twice.)
 - **`organic-gaze-page-rate`** (2026-11-29 01:57; behind `organic-gaze-hold3b`, about 25 minutes): the eye's exam at the
   page's own rate (1.6), as it is and with the hold, thirty clips → out/bench/gaze_exam_rate1.6_hold{0,1}_n30.log.
   Said before: VISION.md 01:57. **This reading decides whether the hold goes on the page** (a line in
@@ -2574,4 +2579,8 @@ Still Kris's own:
 - 2026-11-29 01:57 Health at 01:57: the one known alert; 4.1 GB available, 358 GB free. The hold on thirty clips:
   0.97 jumps a second, the typical clip 0.90, three clips of thirty held elsewhere. The diet on a second seed: 0.55
   against 0.17. The eye's exam had run at 3.3 jumps a second where the page runs 1.6: run again at the page's rate.
+- 2026-11-29 02:31 Health at 02:28: the one known alert; 4.0 GB available, 355 GB free. **One person naming a thing
+  three times is understood in their own voice on the bench (12 of 12, two teachers).** Why the page cannot do it
+  (units for runs; a recall that drowns the new under the old), and the two switches that would let it
+  (`add_singles`, `recall_each`); an exam of teaching through the brain's own code started, said before.
 

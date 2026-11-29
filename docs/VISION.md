@@ -7912,3 +7912,32 @@ Word by word with the diet (seeds 0 / 1 / 2): dog 0.88 / 0.60 / 0.78; cat 0.60 /
 other strangers' single words findable (0.20 → 0.64) and doubles what a stranger's whole sentence finds
 (0.20 → 0.39), at no cost to the raising voice. On a bench, with a frozen ear and six words; the claim is
 that and no more.
+
+### 2026-11-29 02:31 — One person, three namings (the bench); and the same asked of the page's own brain
+
+**On the bench so far** (two of five teachers at three namings; one person says each of six words alone three
+times in a life of 3,000 captions, 18 events in all, each with a photograph of the thing in view):
+**the teacher's own word, on clips never heard, finds its thing 12 times of 12, twice** (I said 0.60–0.85);
+strangers saying those words 0.45 and 0.37 (I said under 0.30; chance 0.17). The rest are running.
+
+**Why the page cannot do this today, though it never stops learning:** (1) its sound units read runs of two
+and three stretches, and a word said alone gives them about three events or none; (2) its recall sums the
+links of the units that sound and divides by their summed *time*, so a unit with ten hours behind it
+outweighs, a thousand to one, a unit that has met its thing three times: whatever is newly learned is
+drowned by the childhood.
+**Built, behind switches** (organic/hear_stream.py `add_singles`; organic/stream.py `grow_kinds`,
+`recall_each`): the ear can be given a layer for single stretches in a brain that is already living, its links
+to sight beginning empty; and recall can read each sounding unit's own link over its own time and average
+those by how much each sounds (every unit says what the eye held with *it*; in the animal, a cell's outgoing
+synapses are scaled as a set, so a much-used cell does not shout).
+**The exam** (`experiments/teach_exam.py`), through the stream brain's own code: a photograph of the thing
+fills the eye, one person says the word alone, three times in all with three photographs; then the same
+person's unheard clip is read the page exam's way among the childhood's photographs. Five teachers in turn,
+the brain put back between them. The new layer is first shaped by 1,500 of the childhood's captions heard
+again (nothing else learning).
+**What I say** (a first look at the hosted brain as it is, one teacher, was seen: 0.10 before, 0.20 after):
+as it is, **at chance after three namings (0.15–0.30)**; with the new layer but the old recall, little more
+(0.20–0.40: drowned); with the new recall but no new layer, some (0.30–0.50: the old units that answer the
+word are heard at last); **with both, 0.60–0.90**, and strangers saying the words 0.25–0.45. If both together
+do not reach a half, the page's Hebbian link (a trace fading over a second, tied to what the eye holds) loses
+something the bench's link kept, and I find what before anything is hosted.

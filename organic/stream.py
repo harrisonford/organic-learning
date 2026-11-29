@@ -237,7 +237,7 @@ class StreamBrain:
                     events.append(("letters", u))
 
     def give_ear(self, ear, kind_tau=1.0):
-        n = 2 * ear.k23
+        n = ear.n_units()
         self.kinds_ear, self.kind_tau, self.kind_learn, self.kind_steps = ear, kind_tau, True, 0
         self.kind_trace, self.kind_time = np.zeros(n, np.float32), np.zeros(n, np.float64)
         self.kind_link, self.sight_sum, self.sight_time = None, None, 0.0
@@ -255,7 +255,7 @@ class StreamBrain:
                 # adapted to, by `room_clear` (set by hand, provisional: docs/LIVE.md)
                 quiet = getattr(self, "room_clear", 1.25) * self.floor
             for what, k, *w in ear.step(row, quiet=quiet):  # (a grown layer's unit comes with how much it answered)
-                i = k + (ear.k23 if what == "triple" else 0)
+                i = ear.index(what, k)
                 self.kind_trace[i] += w[0] if w else 1.0
                 events.append(("kind", i))
         self.kind_steps += 1
@@ -271,12 +271,28 @@ class StreamBrain:
                 self.sight_sum += float(w.sum()) * v
                 self.sight_time += float(w.sum())
 
+    def grow_kinds(self):
+        """The ear has been given more units (`add_singles`) in a brain that is already living: their traces and their
+        links to sight begin empty beside the ones there are."""
+        more = self.kinds_ear.n_units() - len(self.kind_trace)
+        if more > 0:
+            self.kind_trace = np.concatenate([self.kind_trace, np.zeros(more, np.float32)])
+            self.kind_time = np.concatenate([self.kind_time, np.zeros(more, np.float64)])
+            if self.kind_link is not None:
+                self.kind_link = np.concatenate([self.kind_link, np.zeros((more, self.kind_link.shape[1]), np.float32)])
+
     def recall(self, trace=None):
         """What the eye held with the kinds now sounding (or with `trace`), less what it held with kinds on the whole."""
         q = self.kind_trace if trace is None else trace
         if self.kind_link is None or self.sight_time <= 0:
             return None
         idx = np.nonzero((q > 0.02) & (self.kind_time > 0))[0]
+        if getattr(self, "recall_each", False) and len(idx):
+            # (2026-11-29 02:29) each sounding unit says what the eye held with IT (its link over its own time), and
+            # they are averaged by how much each sounds. As it was, the links were summed and then divided by the
+            # units' summed time, so a unit with hours behind it outweighed one that has met its thing three times.
+            each = self.kind_link[idx] / self.kind_time[idx][:, None].astype(np.float32)
+            return (q[idx] @ each) / float(q[idx].sum()) - (self.sight_sum / self.sight_time).astype(np.float32)
         t = float(q[idx] @ self.kind_time[idx]) if len(idx) else 0.0
         if t <= 0:
             return None

@@ -216,6 +216,17 @@ class StreamEar:
             if len(self.P) >= self.relay_block:
                 self._layer_learn()
 
+    def add_singles(self, layer):
+        """A layer for single stretches (organic/grown.py), beside the units for runs of two and three."""
+        self.singles = layer
+
+    def n_units(self):
+        return 2 * self.k23 + (len(self.singles.W) if getattr(self, "singles", None) is not None else 0)
+
+    def index(self, what, k):
+        """Where a unit of a sort stands among all the ear's units: runs of two, runs of three, single stretches."""
+        return k + {"pair": 0, "triple": self.k23, "single": 2 * self.k23}[what]
+
     def _trough(self, t):
         if t >= 1 and self.env[t] == min(self.env[max(0, t - self.half): t + self.half + 1]):
             self.cuts.append(t)
@@ -232,6 +243,13 @@ class StreamEar:
                 h = (a + b) // 2
                 C = np.asarray(self.C[a:b])
                 self.chain = (self.chain + [np.concatenate([unit(C[: h - a].mean(0)), unit(C[h - a:].mean(0))]) / np.sqrt(2)])[-3:]
+                # (2026-11-29 02:29) `singles`: a layer for single stretches beside the units for runs of two and three
+                # (a word said alone is one to three stretches and hardly reaches those: docs/VISION.md 22:53, 00:38).
+                # Given with `add_singles`; what it gives out is ("single", unit, how much).
+                singles = getattr(self, "singles", None)
+                if singles is not None:
+                    act, w = singles.one(self.chain[-1], getattr(self, "singles_learn", self.learning))
+                    out.extend(("single", int(k), float(x)) for k, x in zip(act, w))
                 if getattr(self, "units", "") == "grown":
                     for what, units_, n in (("pair", self.pairs, 2), ("triple", self.triples, 3)):
                         if len(self.chain) >= n:
