@@ -7785,3 +7785,18 @@ mechanisms, but they are not what the page is waiting for.
 0.60, bird 0.80, bed 0.68, tree 0.78, house 0.50; chance 0.17), strangers' captions 0.36, the raising voice's 0.44.
 Keeping the diet's speakers and the exam's strictly apart takes nothing away. (Seeds 1 and 2 failed at once on a
 slip of mine, the bench's seed used as the raised brain's file name; mended, they run now.)
+
+### 2026-11-29 00:50 — What the page could be: one person names a thing a few times (said before)
+
+The diet of 00:38 was many strangers each naming a thing once. The page is one person, Kris, who could name a
+thing a few times with it in view, and then be understood *in his own voice*. On the bench (`TEACH=k`): one
+person teaches each of the six words, saying it alone k times in the whole life of 3,000 captions (18 events
+in all at k=3; 6 at k=1), each time after a caption whose photograph holds the thing; examined on other
+clips of the same word by the same person, never heard, and beside it the strangers as before. Five different
+teachers a word (five runs), k = 3 and k = 1.
+**What I say:** taught three times, the teacher's own unheard word finds its thing **0.60–0.85** of the time
+(chance 0.17); taught once, 0.40–0.60. **Strangers stay near chance (under 0.30)**: one teacher does not
+generalise to other voices, and need not: the page has one voice. If the teacher's own word is not found
+after three namings, a voice's own words differ too much from one saying to the next for this layer, and the
+page-side diet would need many namings before it showed anything; that would be worth knowing before asking
+Kris to try it.

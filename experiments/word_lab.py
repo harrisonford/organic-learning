@@ -35,6 +35,10 @@ SINGLE = "dog,cat,bird,bed,tree,house,happy,stop,seven,yes".split(",")
 # a stranger who is not one of the exam's (Speech Commands; on this bench only: no brain is raised on it). DIET_EVERY:
 # after one such caption in so many.
 DIET, DIET_EVERY = [w for w in os.environ.get("DIET", "").split(",") if w], int(os.environ.get("DIET_EVERY", 1))
+# (2026-11-29 00:50) TEACH=k: what the page could be (docs/VISION.md 00:38, 00:50): ONE person teaches each word of the
+# diet, saying it alone k times in the whole life, each time after a caption whose photograph holds the thing; and is
+# examined on other clips of the same word in the same person's voice, never heard. TSEED: which person.
+TEACH, TSEED = int(os.environ.get("TEACH", 0)), int(os.environ.get("TSEED", 0))
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 os.makedirs(CACHE, exist_ok=True)
@@ -119,15 +123,28 @@ if DIET:
     # (2026-11-29 00:38) no speaker of the exam's clips, of any word, says a word of the diet (before: only not the same clip)
     examined = {os.path.basename(f).split("_")[0] for cs in clips.values() for f in cs}
     pool = {w: [f for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav"))) if os.path.basename(f).split("_")[0] not in examined] for w in DIET}
-    k = 0
+    k, taught = 0, {}
+    if TEACH:
+        rt = np.random.default_rng(1000 + TSEED)
+        for w in DIET:
+            by = {}
+            for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*.wav"))):
+                if os.path.basename(f).split("_")[0] not in examined:
+                    by.setdefault(os.path.basename(f).split("_")[0], []).append(f)
+            able = sorted(sp for sp, fs in by.items() if len(fs) >= TEACH + 2)
+            fs = by[able[int(rt.integers(len(able)))]]
+            where = [c for c, u in enumerate(life) if {w, w + "s"} & words_of[u["image"]] and c not in said_alone]
+            for f, c in zip(fs[:TEACH], rt.permutation(where)[:TEACH]):
+                said_alone[int(c)] = f
+            taught[w] = fs[TEACH: TEACH + 3]
     for c, u in enumerate(life):
         ws = [w for w in DIET if {w, w + "s"} & words_of[u["image"]]]
-        if ws:
+        if ws and not TEACH:
             k += 1
             if k % DIET_EVERY == 0:
                 w = ws[int(rng.integers(len(ws)))]
                 said_alone[c] = pool[w][int(rng.integers(len(pool[w])))]
-todo = life + [u for a, b_ in exam.values() for u in a + b_] + [c for cs in clips.values() for c in cs] + list(said_alone.values())
+todo = life + [u for a, b_ in exam.values() for u in a + b_] + [c for cs in clips.values() for c in cs] + list(said_alone.values()) + ([f for fs in taught.values() for f in fs] if DIET else [])
 missing = [x for x in todo if not os.path.exists(key(x))]
 codes_path = os.path.join(CACHE, f"sight_{hashlib.md5(','.join(str(u['image']) for u in life).encode()).hexdigest()}.npy")
 if missing or not os.path.exists(codes_path):
@@ -204,6 +221,8 @@ for w in WORDS:
         tot["the word alone, strangers"] += got
         tot.setdefault("chance for the single words", []).append(1 - (1 - p) ** 5)
         say(f"   the word alone, strangers: {w:6s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; in {int(has(w).sum())} of the raising photographs" + (f"; said alone {sum(1 for f in said_alone.values() if os.sep + w + os.sep in f)} times" if DIET else "") + ")")
+if DIET and TEACH:
+    tot["the word alone, the one who taught it"] = [first_five(f, w) for w, fs in taught.items() for f in fs]
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
 say("THE EXAM, first five photographs hold the thing named: " + "; ".join(f"{k}: {share(v)}" for k, v in tot.items()))
 B, lab = [], []

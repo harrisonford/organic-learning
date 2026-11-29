@@ -81,6 +81,11 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-word-lab-teach`** (2026-11-29 00:50; behind `organic-word-lab-strict`, then about 45 minutes): one person
+  teaches each word 3 times or once, five teachers → out/bench/word_lab_teach{3,1}_t{0..4}.log. Said before:
+  VISION.md 00:50. **`organic-word-lab-strict`** (00:49 again): the speaker-disjoint diet, seeds 1 and 2 with their
+  no-diet twins → out/bench/word_lab_diet6_strict_s{1,2}.log, word_lab_one_g5000_s{1,2}.log (seed 0: 0.70).
+- (READ 00:45: `organic-two-voices-grown2`: as the prototypes, as said.)
 - **`organic-word-lab-diet`** (2026-11-29 00:11; about 25 minutes): the infant's diet on the bench (a word said alone after
   its caption, the thing in view) → out/bench/word_lab_diet{6_g5000,3_g5000,6_g500}.log. Said before: VISION.md 00:11.
 - **`organic-gaze-exam`** (2026-11-28 23:59; about 25 minutes): the eye's page exam, thirty clips, with and without
