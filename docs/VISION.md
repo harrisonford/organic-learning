@@ -9213,3 +9213,18 @@ strangers):
   (the survey's second: what was already reactivated awake is replayed in sleep; here, a unit is tagged by how far the
   moment agrees with what its fast link already held, so a pairing that comes again is tagged and a one-off is
   not). With a budget of 716: all **0.66–0.72**, surprise over familiarity 0.67–0.74, **agreement 0.72–0.85**.
+
+**Added 18:22, one sleep after namings and 300 captions** (budget 716): the teacher's word **0.62** with tags of all use,
+by surprise over familiarity, and by agreement alike (no sleep 0.66). Said 0.66–0.72, 0.67–0.74, 0.72–0.85: **all
+wrong.** No tag can save what is no longer there: by the time of that sleep, each unit's fast link holds the last
+caption it sounded in, not the naming; the naming's moment was overwritten before it could be replayed. So the
+sleep must come before the fast link is written over, which is what biology says of rest: memory gains from quiet
+rest right after learning, before other things are learned (awake rest consolidation, an established finding the
+replay survey points to). On the page that is every pause after the person names something.
+**Next, said before: rests in a life.** The later life with a rest after every 10 captions (each replaying with the
+fixed budget, 716, shared by all use since the last rest), a rest right after the namings, and a reading measure of
+what the brain knew before (150 of its own childhood's captions, the rank of each one's photograph among the 8,927;
+before the namings and at the end). Against no rests (0.66; reading as it is), and against rests without a budget
+(10 × what was lived). **What I say:** with the budget, the teacher's word **0.75–0.85** and reading unchanged (within
+0.01 of rank); without the budget, the word 0.60–0.70 and reading **worse** (the last 300 captions outweigh the
+childhood's).

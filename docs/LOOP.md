@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-end-a`, `organic-teach-end-b`** (2026-11-29 18:05; about 15 minutes): one sleep after namings and 300
-  captions, a fixed budget, tags of all use / surprise over familiarity / agreement → out/bench/teach_sleepend_*.log.
-  Said before: VISION.md 18:04.
+- **`organic-teach-rest-a`, `organic-teach-rest-b`** (2026-11-29 18:23; about 25 minutes): rests every 10 captions in the
+  later life (budget or none) against no rests, with a reading measure of the childhood's captions →
+  out/bench/teach_rest_*.log. Said before: VISION.md 18:22.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2821,4 +2821,6 @@ Still Kris's own:
 - 2026-11-29 18:04 **What sleep replays:** with a fixed budget the two-sleep case keeps the name 0.88–0.89 whatever the tags
   (the even control too); without one, 0.66–0.72. The amount, not the selection. Selection tested next where it must
   work (one sleep after namings and captions), with tags by agreement (waking reactivation).
+- 2026-11-29 18:22 One sleep after namings and 300 captions: 0.62 whatever the tags; the naming is overwritten in the fast
+  link before it can be replayed. Rest must come soon after learning. Rests in a life with a reading measure, running.
 

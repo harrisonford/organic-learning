@@ -49,7 +49,28 @@ TAG, BUDGET = os.environ.get("TAG", "all"), os.environ.get("BUDGET", "0") != "0"
 sleep_mass = []
 # (2026-11-29 18:04) SLEEP_WHEN=between (as before) | end: one sleep only, after the later life; BUDGET_MASS=x: every sleep
 # replays x in all (a sleep of fixed length), shared by the tags
-SLEEP_WHEN, BUDGET_MASS = os.environ.get("SLEEP_WHEN", "between"), os.environ.get("BUDGET_MASS")  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
+SLEEP_WHEN, BUDGET_MASS = os.environ.get("SLEEP_WHEN", "between"), os.environ.get("BUDGET_MASS")
+# (2026-11-29 18:22) REST_EVERY=k: in the later life a rest after every k captions, each replaying as a sleep does (with
+# BUDGET_MASS if given); READ=1: how well the brain reads its own childhood's captions (150 it lived, none of the soak's
+# or the later life's: the rank of the caption's own photograph among the 8,927, 0 the first, 0.5 chance), before the
+# namings and at the end: what replay costs the rest of what it knows
+REST_EVERY, READ = int(os.environ.get("REST_EVERY", 0)), os.environ.get("READ", "0") != "0"
+
+
+def read_score():
+    ranks, top50 = [], []
+    for c in range(8000, 8150):
+        r = hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32))
+        if r is None:
+            continue
+        s_ = C @ unit(r)
+        k = int((s_ > s_[c]).sum())
+        ranks.append(k / len(C))
+        top50.append(k < 50)
+    return float(np.mean(ranks)), float(np.mean(top50))
+
+
+reads = []  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -202,6 +223,8 @@ for t in range(TEACHERS):
     snap = (b.kind_link.copy(), b.kind_time.copy(), b.sight_sum.copy(), b.sight_time, copy.deepcopy(ear.singles) if getattr(ear, "singles", None) is not None else None,
             None if getattr(b, "kind_fast", None) is None else (b.kind_fast.copy(), b.fast_held.copy()))
     plan = {}
+    if READ and t == 0:
+        reads.append(("before the namings", read_score()))
     for w in WORDS:
         able = sorted(sp for sp, fs in files[w].items() if len(fs) >= K + 2)
         sp = able[int(pick.integers(len(able)))]
@@ -221,8 +244,10 @@ for t in range(TEACHERS):
         n_sl = b.consolidate(SLEEP, budget=float(BUDGET_MASS) if BUDGET_MASS else None)
         sleep_mass.append(b.last_sleep[2])
         say(f"   sleep 1: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
-    for c in range(6000, 6000 + AFTER):
+    for j, c in enumerate(range(6000, 6000 + AFTER)):
         hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
+        if SLEEP and REST_EVERY and (j + 1) % REST_EVERY == 0:
+            b.consolidate(SLEEP, budget=float(BUDGET_MASS) if BUDGET_MASS else None)
     if SLEEP and SLEEP_WHEN == "end":
         b.consolidate(SLEEP, budget=float(BUDGET_MASS) if BUDGET_MASS else None)
         say(f"   the one sleep, after: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
@@ -230,6 +255,10 @@ for t in range(TEACHERS):
         b.consolidate(SLEEP, budget=sleep_mass[-1] if BUDGET else None)
         say(f"   sleep 2: {b.last_sleep[0]} units replayed, tags {b.last_sleep[1]:.1f}, replay mass {b.last_sleep[2]:.1f}")
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
+    if READ and t == 0:
+        reads.append(("after the namings and the later life", read_score()))
+        for name, (rk, t50) in reads:
+            say(f"   READING its own childhood's captions, {name}: the photograph's rank {rk:.3f} (chance 0.5); among the first 50: {t50:.2f}")
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]
     if snap[4] is not None:
