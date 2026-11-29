@@ -568,7 +568,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
-**NOW (2026-11-29 05:55, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
+**NOW (2026-11-29 05:54, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
 What the night settled, and the order it leaves:
 1. **Kris's try at naming** on the page (LIVE.md decision 33) and at the eye's hold (decision 32). Whatever fails
    for him is the next exam's specification. His calls waiting: keep or revert; a "show it a picture" button;
@@ -2653,7 +2653,7 @@ Still Kris's own:
   available, 339 GB free. **The childhood with the normalising front end: a little better at every stage (its own
   reader 0.59 from 0.52; strangers 0.23 and 0.21 from 0.21 and 0.18), not the leap the cochlea alone showed.** A
   last childhood started: everything the night found in one brain, with its three exams. Night report 3 to Kris.
-- 2026-11-29 05:55 Health at 05:54: `organic-photo` stopped (by me); 8.0 GB available, 331 GB free. The combined
+- 2026-11-29 05:54 Health at 05:54: `organic-photo` stopped (by me); 8.0 GB available, 331 GB free. The combined
   childhood is at 4,000 captions (0.89 s a caption: it ends about 07:10, then its three exams). The queue's head
   rewritten to what the night leaves (NOW, seven items). The page has not been used since 03:13.
 
