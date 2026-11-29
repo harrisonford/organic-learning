@@ -7458,3 +7458,28 @@ not the mend; what the units are and how they are read is.
 **Night report 1 sent to Kris's email at 23:07** (the exam's table, where the voice is lost, why there is no
 answer, what was built, what runs tonight, four things that are his call: the single-word set I fetched
 unasked, data to raise on, whether time with him on the page may count as its life, the eye).
+
+### 2026-11-28 23:11 — A bench that examines a layer the page's way; the first six designs, said before
+
+`experiments/word_lab.py`: the raised brain's ear up to the sound units is taken as it is, nothing learning (it
+keeps a stranger's word at 0.47). Single stretches go to a layer wired by use (`organic/grown.py`); a caption's
+summed activity is tied to its photograph by Hebb's rule in one pass. Read the page exam's way (first five
+raising photographs hold the thing named) for unheard captions of a raising voice, captions of voices never
+heard, and single words by strangers; and for the single words, whether the clip most like a clip is the
+same word. Minutes a design once the ear's stretches are kept.
+
+**Running** (`organic-word-lab-one`, `organic-word-lab-many`): raised on 3,000 captions of the ear's own
+reader, or on 3,000 shared among ten voices in turns; with about 3, about 14 or about 70 units of 1,024
+answering a stretch. Five photographs at chance: about 0.15–0.19.
+**What I say:**
+- One voice, 3 units: the raising voice's captions 0.35–0.50; strangers' captions within 0.06 of chance; the
+  word alone by strangers at chance; same-word among strangers 0.15–0.22 (chance 0.10).
+- Wider sets: the raising voice's captions fall (to 0.25–0.40 at 70 units), and **same-word among strangers
+  rises to 0.25–0.35**, as it did for the prototypes read as sets.
+- Ten voices: the raising voices' captions 0.20–0.30, and strangers' the same as theirs.
+- **And through all six the exam's last row, the word alone by strangers, stays within 0.10 of chance.** The
+  layer can be made to keep a stranger's word (the same-word measure will show it), but the link to sight is
+  learned from whole captions, each a sum of some fifteen stretches of which the named thing is one or two; a
+  word said alone is a thin question put to a link that was never taught one word at a time. If that is what
+  comes out, the next lever is not the layer: it is **what a word is tied to when it is learned**, the diet,
+  which is where the page and infancy agree (a thing in view, its word said alone or stressed).

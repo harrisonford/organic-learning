@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-word-lab-one`**, **`organic-word-lab-many`** (2026-11-28 23:11; about 45 minutes, most of it the ear's pass,
+  kept in out/bench/word_lab_cache): the page-like bench, one voice or ten, 3 / 14 / 70 units answering →
+  out/bench/word_lab_{one,many}_g{5000,500,50}.log. Said before: VISION.md 23:11.
 - **`organic-page-exam-grown`** (2026-11-28 23:07; waits for `organic-childhood-grown`, then about 10 minutes): the page
   exam on the brain raised with the grown layer → out/bench/page_exam_live_raised_grown_s0.log. The hosted brain's:
   typed 0.90, question 0.50, own voice 0.52, other voices 0.21, single words 0.18 (chance 0.15–0.17).
@@ -2514,4 +2517,8 @@ Still Kris's own:
   (23:04). Own targets cost 61 places of rank over the life (said within 25: wrong; kept as a finding).
   **Night report 1 emailed to Kris 23:07.** Next: the survey on voices and faces; a layer for single stretches
   read as a graded set, raised on several voices, judged by the page exam; the exam on the grown childhood.
+- 2026-11-28 23:11 **A bench for rule 12** (`experiments/word_lab.py`): a layer of single stretches after the raised
+  ear, read the page exam's way on raising voices, strangers and strangers' single words. Six designs running,
+  said before (I expect the single word to stay near chance whatever the layer: the link is taught on whole
+  captions).
 
