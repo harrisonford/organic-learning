@@ -7852,3 +7852,24 @@ go after some seconds. No number added. Everything that stands out keeps its dra
 diagnosis).
 **What I say (twelve clips):** 0.3–0.9 jumps a second; the face in the window 0.85–0.95; a stay with the face
 1.5–5 s. The same risk as before: an eye held by something that is not the face.
+
+### 2026-11-29 01:30 — The third form of the hold: a third as many jumps, and in two clips of twelve an eye held elsewhere
+
+Twelve clips (as it is: the face in the window 0.74, 3.17 jumps a second, a stay with the face 0.37 s):
+
+| | as it is | held by what it is on (subtraction) | I said |
+|---|---|---|---|
+| jumps a second | 3.17 | **1.03** | 0.3–0.9 |
+| the face's centre in the eye's window | 0.74 | 0.79 | 0.85–0.95 |
+| ... over clips: quartiles | 0.61 / 0.80 / 0.87 | 0.77 / **0.91** / 0.96 | |
+| ... above chance in | 0.92 of clips | 0.83 of clips | the risk I named |
+| a stay with the face (median) | 0.37 s | 0.86 s | 1.5–5 s |
+
+**Better in the direction said and short of the numbers said.** The eye is no longer a clock: it jumps once a
+second and not three times, and in most clips the face is in its window nine tenths of the time. And the risk
+came true in two clips of twelve: there the eye is held by something that is not the face, for most of the
+clip. So the mean hardly moves while the typical clip moves a great deal.
+What this is: the first form in which what the eye is on matters to whether it leaves. What it is not: an eye
+that knows a face. It stays on what outdraws the rest, and in two clips that is something else.
+**Running** (`organic-gaze-hold3b`): the same on all thirty clips, and the eye as it is on the same thirty with
+its jumps counted, so the two can be set side by side before anything goes on the page.
