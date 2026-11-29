@@ -116,7 +116,7 @@ def stretches_of(x):
 
 said_alone = {}  # the place in the life -> the clip of the word said alone after it
 if DIET:
-    # (2026-11-29 00:39) no speaker of the exam's clips, of any word, says a word of the diet (before: only not the same clip)
+    # (2026-11-29 00:38) no speaker of the exam's clips, of any word, says a word of the diet (before: only not the same clip)
     examined = {os.path.basename(f).split("_")[0] for cs in clips.values() for f in cs}
     pool = {w: [f for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav"))) if os.path.basename(f).split("_")[0] not in examined] for w in DIET}
     k = 0
