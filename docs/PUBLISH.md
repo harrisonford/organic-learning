@@ -413,4 +413,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   in a brain ten hours old), and a fast link beside the slow one is what restores it (0.92 to 0.97; a memory of
   minutes, faded to the slow link's level after about twenty). The section should end on that: two learning
   systems, the second not yet joined to the first by any consolidation. Kris was told in night report 4.
+- **2026-11-29 09:52, draft 14 built and sent to Kris** (14 pages, ten figures): the correction of 07:42 is in ("When a
+  person uses it" ends on the fading and the fast link); a new section "The parts, built to change and examined as
+  used" (sound units by use, order, the eye's exam and code, the second layer on video); words out in "What did
+  nothing"; two rows in the table of wrong assumptions. Two references added (McClelland et al. 1995; a spine
+  turnover study to choose from the survey), none opened. Still to do: the three surveys' citations; a figure for
+  the eye's code and for the fading, if Kris wants them.
 

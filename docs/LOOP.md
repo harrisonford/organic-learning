@@ -2712,4 +2712,5 @@ Still Kris's own:
   stage that sees it whole (an architecture build, flagged; behind the page's needs).
 - 2026-11-29 09:48 **`organic-photo` mended** (a withdrawn free model; the spare in its place; errors now carry the
   provider's words) and started; it resumes when today's share renews. Queue item 7 done.
+- 2026-11-29 09:52 Paper draft 14 built and emailed to Kris with a short morning report (in Spanish, as he now writes).
 

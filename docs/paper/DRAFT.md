@@ -1,5 +1,10 @@
 # Organic Learning: Small-Scale Experiments Toward Organic Intelligence, Without Backpropagation
 
+**Draft 14, 2026-11-29 (morning). Not for circulation.** Against draft 13: the end of "When a person uses it"
+corrected (naming through the grafted layer fades as the brain lives; a fast link beside the slow one; a memory
+of minutes); a new section "The parts, built to change and examined as used" (the sound units that come about by
+use, order, the eye's exam and code); two ways for a word to come out added to what did nothing; two rows added
+to the table of wrong assumptions. No new figure.
 **Draft 13, 2026-11-29. Not for circulation.** What changed against draft 12: a new section, "When a person uses
 it", with a new Figure 7 (what the hosted brain finds when it is asked what a person asks; where a stranger's
 word is lost; what moves a single spoken word), after Kris's test of the page on the evening of the 28th; a
@@ -254,11 +259,58 @@ own code, learned nothing (15%), for two reasons of our making: its sound units 
 syllables, which a word said alone hardly reaches, and its recall let a unit with ten hours behind it outweigh
 one that had met its thing three times. With a layer for single syllables added to the living ear and each
 unit's link read over its own time, the same brain finds the teacher's word 64 times in 64, and loses nothing
-it could do before. That brain is on the page now. Whether it works for a person in a room, and not for
-recordings, we do not yet know.
+it could do before.
+
+That was true for a few hours. A brain raised with the same single-syllable layer from birth reads strangers
+better than any other (26% of their sentences, 28% of their single words) and cannot be taught a name: three
+namings, 34%. The graft had worked because its new units' links were empty, so each link was the named thing
+and nothing else; after ten hours of life each link is an average over thousands of moments, which three
+namings barely move. The grafted brain itself falls to 69% after half an hour of other speech heard first. A
+brain that never stops learning, built this way, learns less from each new thing. Brains are not built this
+way: they have a fast system that takes a thing in at once and is written over, beside a slow one that
+gathers for good **[check: McClelland, McNaughton & O'Reilly 1995]**. We gave each sound unit a fast link
+beside its slow one, with no rate of its own (it moves by the weight the slow link grows by, taken as a
+share). Three namings are then found 97% of the time in the brain ten hours old and 92% in the grafted brain
+that has lived; 94% after three or four more minutes of other speech, and 66% after twenty, where the slow
+link alone has 61%. A memory of minutes, kept only if the word is met again, which is a fair account of a word
+heard three times. Nothing yet hands the fast link's content to the slow one. The page hosts the grafted brain,
+with the fast link ready and off; whether naming works for a person in a room, and not for recordings, we do
+not yet know.
 
 The single words are from Speech Commands **[check: Warden 2018]**, used to examine and, on the bench only, to
 teach; six words; one raised ear.
+
+## The parts, built to change and examined as used
+
+Three of the brain's parts were rebuilt or examined in the same night, each judged by what it does when used.
+
+*Sound units that come about by use.* The ear's units had been prototypes, each claimed by the first sound that
+reached it, one winning per sound. In their place we put units born with chance wiring, a few answering each
+sound under one inhibitory unit, a busy unit held back (the homeostasis of firing), links overproduced and
+pruned by relative use to a quarter of what each could reach, and new links tried at chance places each time a
+unit takes part. Over a life this reads 7.7% of 1,000 against the prototypes' 8.9% (three seeds of the layer),
+and held on two other readers. The share of new links that outlive their pruning falls from four in ten to one
+in a hundred by itself, a closing of plasticity with no clock in it; it agrees with the falling turnover of
+spines in development only in direction **[check]**. Without the homeostasis two dozen units take everything and
+the layer is at chance. Units wired by chance and never learned are at chance at every sparseness we tried.
+That last series was first read through an inhibition that never came to rest; every reading taken that way was
+void, and since then anything that settles prints how far it is from rest before a score is read.
+
+*Order.* Between the units for single syllables, a link learned by Hebb's rule from the units that answered the
+syllable before to those that answer this one places the next syllable's unit among the first ten of 1,024 for
+22% of held-out steps; links learned from a syllable taken at chance from the same sentence, 1.6%. It is the
+first step of the way from association to words, and it is not yet used for anything.
+
+*The eye, examined.* On thirty videos of a person speaking to a camera, sent as the page sends them, with a
+face detector used only to measure, the eye has the face in its window 78% of the time and leaves it 1.75 times
+a second, whatever it is on. Letting the place it is on hold it (another place draws it away only by what it
+draws above that place) halves the jumps, makes a stay on the face two thirds longer, and has the face in the
+window 82% of the time. Habituation to what does not change added nothing. And the eye's code, asked how
+often a crop of a thing has crops of the same thing among its ten nearest, puts zebras together fourteen times
+as often as chance and dogs 1.6 times: one layer of local filters, a code of colour and texture. A second layer
+developed on video with a trace of its own recent activity, so that a thing seen in one frame is learned in the
+next, did not move dogs at all; its units see an eighth of the picture and could not see a dog whole. The
+eye's next step is stages whose view grows to cover the thing.
 
 ## Raising it: a staged childhood
 
@@ -291,8 +343,12 @@ way an organic intelligence should be brought up.
 ## What did nothing, and what we got wrong
 
 A good deal of what we built contributed nothing we could measure: replay of stored moments, awake and in
-sleep; a second cortical layer (+0.01); dendritic branches on the word cells; and our own
-Hebbian filters on enlarged pictures.
+sleep; a second cortical layer (+0.01), and again on video with a trace; habituation of the eye; dendritic
+branches on the word cells; our own Hebbian filters on enlarged pictures; and two ways for a word to come out.
+A chain of keys steered at every key by what is in mind types real words 84% of the time and the name of an
+unseen photograph's thing 4%: mostly "a". A word chosen whole by what is in mind answers a typed question with
+its thing 40% of the time and "where is the dog" with "the". With an eye that hardly tells a dog from a chair,
+neither could do better.
 
 More useful are the assumptions that turned out wrong. The first five made the learner look better or busier
 than it was, or a part of it worse; the sixth is the one this paper is built on.
@@ -305,6 +361,8 @@ than it was, or a part of it worse; the sixth is the one this paper is built on.
 | Reward can teach the eye what to trust. | The weight we were pleased with rose just as far when its signal was shuffled. The answer was timing, and it was in the literature. |
 | Enlarging a picture to fit the eye is harmless. | Half of what a small window can show is gone; our development "did nothing" only on pictures with half their detail missing. |
 | The ear has to be prepared: a developed cortex, a fitted relay, a schedule. | Each piece was removed with the loss written down beforehand. The relay cost about a point, as predicted. The cortex, expected to cost up to a quarter, cost nothing for any of three speakers. |
+| A good score on our test is a brain that works. | It found its own reader's sentences and nothing a person said to it. We had measured the one thing it could do. |
+| An exam's items stay put between runs. | The eye's thirty clips were drawn from a collection that grows by the hour; every run had its own thirty, and twice we explained a difference that was only the clips. |
 
 ## Limits
 
