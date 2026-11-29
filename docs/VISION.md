@@ -7579,3 +7579,22 @@ lab on it by themselves): the hosted brain's childhood again, the same units, on
 because one word still gives the units three events and the link was taught on captions; stage by stage
 **the ear's code 0.55–0.65 and the sound units 0.22–0.30.** If other voices do not move at all, a front end
 that makes strangers alike at the cochlea is undone by what is learned after it, and the units are the place.
+
+### 2026-11-28 23:56 — The eye's next probe: what moves in step with the sound (said before)
+
+Kris: "the fixations are not following my face as humans would". The survey's most organic lead: a talking
+face is the thing in view that changes when the sound does, and a model finds the speaker from that alone.
+Our brain has an ear and does not use it for its eye.
+`experiments/sync_eye_lab.py`: forty of the 429 videos of people speaking that we hold from Wikimedia Commons,
+30 s each at 25 frames a second, with their sound through the cochlea. For each of 8 × 8 patches: how far its
+frame-to-frame change goes with the sound's loudness (each less its own running mean over a second): what a
+Hebbian link between "this place changed" and "the sound rose" would hold. A control that needs no labels:
+the same with the sound moved seven seconds from its picture. No face detector anywhere, not even to measure;
+the montage is for our eyes.
+**What I say:** the best patch agrees with the true sound at about 0.10–0.20 (median), with the moved sound
+at 0.04–0.08 (what the best of 64 patches gives by chance); **true above moved in 75–90% of the clips**; the
+best patch lies in the upper half and the middle columns (where a speaker's head is in most such videos) for
+45–65% of clips against 25% at chance and against less for the moved sound. Speeches filmed from afar, with
+cuts or a moving camera, will fail, and some of the forty are those. If true is not above moved, then at 25
+frames a second and 8-pixel patches the mouth's movement is too small or too fast for this, and the probe
+says so before anything is built into the eye.
