@@ -372,7 +372,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   asleep). The survey of turn-taking (docs/RESEARCH_TURNS.md) is not for this paper until a mouth with a drive
   has been measured.
 
-- **2026-11-29 00:43, for the next draft (13), from the night of 28–29 November.** The paper must change in
+- **2026-11-29 00:42, for the next draft (13), from the night of 28–29 November.** The paper must change in
   substance, not only in numbers, and the draft goes to Kris when these are in it:
   1. **A section "What it does when you use it"** before any claim about the ear: the page exam
      (`experiments/page_exam.py`; VISION.md 22:58, 23:07). Typed word 0.90, typed question 0.50, the raising
