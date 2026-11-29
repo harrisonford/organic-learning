@@ -7760,3 +7760,23 @@ again with no exam speaker on the diet, on three seeds). It is not a brain on th
 page itself is where that can happen**: it never stops learning, so a thing in view and Kris saying its name
 is exactly this diet in his own voice, through his own microphone, in his own room. That is the alignment he
 asked for, from the other side: not only make the exam like the page, make the page part of the raising.
+
+### 2026-11-29 00:45 — The two-voice life with the grown layer: as the prototypes, as said
+
+The stream brain, everything born with it; 2,500 captions of reader 2, then 2,500 of reader 1.
+
+| | grown layer | prototypes (08:58) |
+|---|---|---|
+| the first voice after its 2,500 | 0.035 (rank 374) | 0.033 (358) |
+| the second voice before any of it | 0.007 (479) | 0.013 (478) |
+| the second voice after its 2,500 | 0.029 (374) | 0.035 (370); alone 0.031 (373) |
+| the first voice, kept | 0.029 (385) | 0.034 (394) |
+| a unit against itself across the change (cosine, median) | 0.84 | 0.75 |
+| the two voices' use of the units (1: the same units as often) | 0.59 | 0.45 |
+
+**As said: the same as the prototypes within the noise, and not better at taking the second voice.** Its units
+move less at the change and the two voices share them more, which is what settled rates and a closed turnover
+would give. With tonight's later findings this reads differently than it would have this morning: taking a
+second voice is not a matter of this layer's plasticity at all (22:53, 00:11); it is what the link is given to
+hold constant (00:38). The reserve of young units and novelty as a gate stay on the list as biology's
+mechanisms, but they are not what the page is waiting for.
