@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-eye-time`** (2026-11-29 10:41; MemoryMax 3500M; about 35 minutes): a slow stage on the four-stage eye's top,
+  learned from CORe50 in order / shuffled / without trace → out/bench/eye_time_dev_s0.log (codes cached in
+  out/bench/eye_time_codes_dev_s0.npz). Said before: VISION.md 10:41.
 - **`organic-eye-stack-{dev,random}`** (2026-11-29 10:15; MemoryMax 3000M each; about 40 minutes): the four-stage eye,
   developed by soft competition stage after stage, and the same at chance → out/bench/eye_stack_{dev,random}_s0.log.
   Said before: VISION.md 10:15.

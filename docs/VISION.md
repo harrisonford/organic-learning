@@ -8608,3 +8608,18 @@ The crops' lift (6,000 crops of twenty things):
 - What has not been tried, and is where the survey says learning should matter: **time at the top** (a thing turning
   in front of the eye, learned at S4 and above with the latent predictive rule), and **looking at whole things**
   during development (the glances were half photographs anywhere).
+
+### 2026-11-29 10:41 — Time at the top of the four-stage eye (said before)
+
+`experiments/eye_time_probe.py`: the developed four-stage eye's top code (S3 as 2 × 2, S4 whole), whitened to its
+512 strongest directions on CORe50's training sessions; above it 256 cells learn by Hebb's rule on a trace of their
+own answer with the subspace rule's decay (the slow stage of the 27th, now on the deep stack's top): videos of
+objects turned in the hand, frames in order; controls shuffled and without the trace. Measured on the held-out
+sessions (another room and light): the nearest frame from another session is the same object (chance 0.02) or the
+same kind (0.10); and the COCO crops' lift, to see whether anything learned from turning objects carries.
+On the 27th, on the one-stage eye: the code itself 0.117 (same object, whole frame); the slow stage in order
+0.116, shuffled 0.119, without the trace 0.113: time taught nothing.
+**What I say:** the deep top code itself finds the same object in another session **0.15–0.25** and the same kind
+0.25–0.40 (depth helped the crops; it should help here); the slow stage in order **above shuffled and plain by
+0.02–0.05** on the same object (now the cells see the whole object, so what is slow is the object, not texture);
+on the crops, the slow stage within 0.2 of the top code (objects turned in the hand are not dogs).
