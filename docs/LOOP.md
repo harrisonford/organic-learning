@@ -73,6 +73,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-two-voices-grown2`** (2026-11-28 22:30; MemoryMax 2800M; about 90 minutes beside the childhood): the
+  two-voice life again with `MAXU=2500` as the prototypes' had (the first start lacked it: stopped; its reading at
+  2,500 kept: 0.035 / rank 374) → out/bench/two_voices_top2_top_allborn_grown_s0.log. Said before: VISION.md 21:12.
 - **`organic-order-lab2`** (2026-11-28 22:30; about 25 minutes): ordered links again with a clean chance-partner control
   and links from two back → out/bench/order_lab2_s0.log. Said before: VISION.md 22:30.
 - (READ 22:28: `organic-order-lab`: ordered links 0.222 among the first ten, median place 89; chance partner 0.087,
@@ -2478,4 +2481,8 @@ Still Kris's own:
   the first ten of 1,024 for 22% of held-out steps (median place 89; frequency 458). My control held a fifteenth
   of the true order (said 0.02–0.04, read 0.087: wrong) and my line of "three times" read 2.6; cleaned and
   running again with links from two back, said before.
+- 2026-11-28 22:31 A slip: the two-voice life lacked `MAXU=2500`; stopped and started again (45 minutes lost; its
+  first reading, 0.035 / 374 against the prototypes' 0.033 / 358, kept). Own threshold with the target halved:
+  0.062 / rank 260 over the life (the count 0.072–0.082). Own targets: use as unequal as cortex's (16% of units for
+  half the activity) at rank 386 against 366, a tenth of the units not yet used at 2,500; its life runs.
 

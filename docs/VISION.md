@@ -7270,3 +7270,15 @@ time): the chance partner never within two stretches of the one it stands in for
 one back, a link from two back by the same rule. **Clean control at the end: 0.02–0.05 among the first ten,
 median place 380–450. One and two back together: 0.24–0.28, median place 65–85**: a small gain, because most
 of what two back knows, one back knows.
+
+**Added 22:31.** (1) **A slip of mine:** the two-voice life of 21:12 was started without `MAXU=2500`, so its first
+voice would have run to 5,000 captions and not matched the prototypes' life (2,500 and 2,500). Its reading at
+2,500 captions of the first voice is good and kept: **0.035, median rank 374**, the prototypes' 0.033 and 358
+(as said: level). Stopped at 22:30 and started again as it should be (`organic-two-voices-grown2`); what I said
+stands. Forty-five minutes lost. (2) **Each cell's own threshold with the target halved** (so that about three
+answer): rank 366 at 2,500 (said 345–375) and **0.062, rank 260 over the life** (said 0.06–0.08; the count gave
+0.072–0.082, ranks 240–256): a little under the count, every unit in use. (3) **Each cell its own target**, at
+2,500: rank 386 (said within 25 of 366: held), score 0.024 against 0.041; **half of all activity on 321 of
+2,048 units, 16%** (I said about a quarter; auditory cortex's own figure is 16% of cells for half the
+spikes, which is a coincidence of the spread I chose and not a result); but 229 units had not yet answered
+anything: a cell with a low target waits long for its threshold to fall. Its whole life is still running.
