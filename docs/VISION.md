@@ -7654,3 +7654,38 @@ clips):** the face's centre in the window 0.60–0.80 against 0.40–0.48 at cha
 sound off (the eye has no use for sound yet); stays with the face of 0.4–0.8 s. **What it needs from Kris:**
 half a minute of his own camera as he sits at the page, kept by his leave for the exam alone, is the only
 way to make the eye's exam the page's; nothing is stored today and I will not start storing on my own.
+
+### 2026-11-29 00:12 — Six layers on the page-like bench: none moves the last row. The diet next (said before)
+
+Raised on 3,000 captions; the first five raising photographs hold the thing named (chance 0.15; for the single
+words 0.17); same word among strangers' clips (chance 0.10):
+
+| raised on | units answering a stretch | captions, a raising voice | captions, voices never heard | the word alone, strangers | same word among strangers |
+|---|---|---|---|---|---|
+| one voice | 3 | 0.44 | 0.20 | 0.19 | 0.19 |
+| one voice | 17 | 0.33 | 0.13 | 0.24 | 0.23 |
+| one voice | 82 | 0.24 | 0.15 | 0.20 | 0.23 |
+| ten voices | 4 | 0.21 | 0.16 | 0.17 | 0.20 |
+| ten voices | 19 | 0.21 | 0.14 | 0.13 | 0.21 |
+| ten voices | 94 | 0.19 | 0.19 | 0.18 | 0.19 |
+
+- Said: one voice and 3 units 0.35–0.50 for the raising voice (0.44), strangers near chance, single words at
+  chance, same word 0.15–0.22: **held.** Wider sets cost the raising voice: held (0.24 at 82, a touch under
+  what I said). **Wider sets lift same-word among strangers to 0.25–0.35: no, only to 0.23.** Ten voices
+  0.20–0.30 for their own captions and strangers the same: held.
+- **And, as said, the word alone by strangers stays at chance through all six.** Neither how many units
+  answer nor how many voices raise the layer moves the page's row.
+- (A single stretch layer does answer every clip: "nothing answered" is 0.00 where the runs of two and three
+  left one clip in fourteen with nothing.)
+
+**The diet** (the survey's B; `DIET=` on the bench): after a caption whose photograph holds one of six things
+(dog, cat, bird, bed, tree, house), every second time, the word is said once more alone with the photograph
+still in view, by a stranger who is not one of the exam's ("See the doggie? Doggie!": a quarter of infants'
+single words come like this). About a tenth of the captions. On the bench only; the single-word set was
+fetched to examine with, and no brain is raised on it without Kris's word.
+**What I say** (one voice, 3 units; without the diet 0.44 / 0.20 / 0.19): the word alone by strangers rises
+to **0.30–0.45 for the words that were said alone**; with only dog, cat and bird on the diet, **bed, tree and
+house stay within 0.06 of chance** (a word must itself have been met alone, with its thing); the raising
+voice's captions unchanged within 0.04; with 17 units answering, the single words 0.03–0.08 higher than with
+3. If the taught words do not rise, then even with the right diet this layer's units are not the same for
+two strangers saying one word (the same-word measure says 0.19–0.23), and everything waits on the front end.

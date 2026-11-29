@@ -81,6 +81,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-word-lab-diet`** (2026-11-29 00:12; about 25 minutes): the infant's diet on the bench (a word said alone after
+  its caption, the thing in view) → out/bench/word_lab_diet{6_g5000,3_g5000,6_g500}.log. Said before: VISION.md 00:12.
+- **`organic-gaze-exam`** (2026-11-28 23:59; about 25 minutes): the eye's page exam, thirty clips, with and without
+  sound → out/bench/gaze_exam_live_raised{,_nosound}_s0.log. Said (after three clips were seen): VISION.md 23:59.
+- (READ 00:10: the six bench designs: the word alone by strangers at chance in all; 23:55 `organic-sync-eye`: true
+  sound above moved in 65% of clips.) `organic-childhood-level` has begun its childhood (the bench is done).
 - **`organic-sync-eye`** (2026-11-28 23:54; a few minutes): forty videos of people speaking, what changes in step with
   the sound against the sound moved away → out/bench/sync_eye_lab.log, sync_eye_lab.png. Said before: VISION.md 23:54.
 - (INTERIM 23:53, the word bench: one voice, 3 units answering: raising voice 0.44, strangers' captions 0.20, the
@@ -2538,4 +2544,9 @@ Still Kris's own:
 - 2026-11-28 23:54 Health at 23:53: the one known alert (`organic-photo`); 4.6 GB available, 372 GB free. Seven units
   run; nothing more is started until the bench ends (memory). **The eye's probe written and started**
   (`experiments/sync_eye_lab.py`: what changes in step with the sound), said before.
+- 2026-11-29 00:12 **Six layers on the page-like bench: none moves the word alone by strangers** (all said; wider
+  sets lift same-word less than I said). **Sound-synchrony probe: weak** (65% of clips; said 75–90%). **The eye's
+  page exam built** (a detector to measure only): on filmed speakers the eye is on the face 0.77 of the time in
+  half-second stays, which is not what Kris saw; his own camera is needed to make the exam the page's (his call).
+  **The diet** on the bench, said before.
 

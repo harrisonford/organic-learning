@@ -30,6 +30,11 @@ RAISE, VOICES, CAPS, PER = os.environ.get("RAISE", "one"), int(os.environ.get("V
 N, GAIN, LINKS = int(os.environ.get("N", 1024)), float(os.environ.get("GAIN", 5000)), float(os.environ.get("LINKS", 0.25))
 WORDS = "pizza,dog,cat,horse,bird,bed,tree,house,train,giraffe".split(",")
 SINGLE = "dog,cat,bird,bed,tree,house,happy,stop,seven,yes".split(",")
+# (2026-11-29 00:11) DIET=<words>: the infant's diet (docs/RESEARCH_PAGE_GAP.md B): after a caption whose photograph holds
+# one of these things, the word is said once more ALONE, the photograph still in view ("See the doggie? Doggie!"), by
+# a stranger who is not one of the exam's (Speech Commands; on this bench only: no brain is raised on it). DIET_EVERY:
+# after one such caption in so many.
+DIET, DIET_EVERY = [w for w in os.environ.get("DIET", "").split(",") if w], int(os.environ.get("DIET_EVERY", 1))
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 os.makedirs(CACHE, exist_ok=True)
@@ -109,7 +114,18 @@ def stretches_of(x):
     return out
 
 
-todo = life + [u for a, b_ in exam.values() for u in a + b_] + [c for cs in clips.values() for c in cs]
+said_alone = {}  # the place in the life -> the clip of the word said alone after it
+if DIET:
+    pool = {w: [f for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav"))) if f not in set(clips.get(w, []))] for w in DIET}
+    k = 0
+    for c, u in enumerate(life):
+        ws = [w for w in DIET if {w, w + "s"} & words_of[u["image"]]]
+        if ws:
+            k += 1
+            if k % DIET_EVERY == 0:
+                w = ws[int(rng.integers(len(ws)))]
+                said_alone[c] = pool[w][int(rng.integers(len(pool[w])))]
+todo = life + [u for a, b_ in exam.values() for u in a + b_] + [c for cs in clips.values() for c in cs] + list(said_alone.values())
 missing = [x for x in todo if not os.path.exists(key(x))]
 codes_path = os.path.join(CACHE, f"sight_{hashlib.md5(','.join(str(u['image']) for u in life).encode()).hexdigest()}.npy")
 if missing or not os.path.exists(codes_path):
@@ -152,10 +168,15 @@ def bag(x, learning):
 
 
 M, mean = np.zeros((N, V.shape[1]), np.float32), np.zeros(N, np.float32)
+heard = 0
 for c, u in enumerate(life):
-    b = bag(u, True)
-    mean += (b - mean) / (c + 1)
-    M += unit(b - mean)[:, None] * V[c][None, :]
+    for x in [u] + ([said_alone[c]] if c in said_alone else []):  # the caption; then, on the diet, the word alone, the same photograph in view
+        b = bag(x, True)
+        heard += 1
+        mean += (b - mean) / heard
+        M += unit(b - mean)[:, None] * V[c][None, :]
+if DIET:
+    say(f"the diet: {len(said_alone)} words said alone after their captions ({', '.join(DIET)}), {len(said_alone) / len(life):.3f} of the captions")
 st = layer.state()
 say(f"the layer: share active {st['share active']:.4f}; half of all activity on {st['units carrying half of all activity']} of {N} units; never active {st['never active']}; furthest from rest {st['furthest from rest']:.1e}")
 
@@ -177,8 +198,10 @@ for w in WORDS:
     tot["captions, a raising voice"] += [first_five(u, w) for u in exam[w][0]]
     tot["captions, voices never heard"] += [first_five(u, w) for u in exam[w][1]]
     if w in clips:
-        tot["the word alone, strangers"] += [first_five(c, w) for c in clips[w]]
+        got = [first_five(c, w) for c in clips[w]]
+        tot["the word alone, strangers"] += got
         tot.setdefault("chance for the single words", []).append(1 - (1 - p) ** 5)
+        say(f"   the word alone, strangers: {w:6s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; in {int(has(w).sum())} of the raising photographs" + (f"; said alone {sum(1 for f in said_alone.values() if os.sep + w + os.sep in f)} times" if DIET else "") + ")")
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
 say("THE EXAM, first five photographs hold the thing named: " + "; ".join(f"{k}: {share(v)}" for k, v in tot.items()))
 B, lab = [], []
