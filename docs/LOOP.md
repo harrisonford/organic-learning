@@ -81,9 +81,6 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-gaze-ior-a`, `organic-gaze-ior-b`** (2026-11-29 15:07; about 20 minutes): the eye's exams with a weaker
-  inhibition of return, with synchrony, with and without pursuit by the fovea → out/bench/gaze_exam_*ior3*.log.
-  Said before: VISION.md 15:07.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2791,4 +2788,6 @@ Still Kris's own:
   and pursuit slid the eye into the middle; pursuit by the fovea mends that (straddling 0.36 → 0.22) and costs one face
   four points (0.64). The speaker's share 0.54. Next: inhibition of return weakened (returns are common in free
   viewing), said before, running.
+- 2026-11-29 15:24 Inhibition of return weakened: no change. The eye's afternoon on two faces: synchrony gives the
+  speaker 0.52–0.54 of the faces' time; nothing adopted (one face: none beats the hold alone). Back to voices.
 

@@ -9029,3 +9029,16 @@ the two faces still about equal. On one face, the middle on the face 0.68 → 0.
   0.45–0.55 against the silent's 0.25–0.32 with the fovea (0.40–0.48 against 0.28–0.33 without), the middle on the
   speaker 0.05–0.10 above the silent; without synchrony the faces about equal; one face 0.66–0.72, jumps about
   the same.
+
+**Added 15:24, inhibition of return weakened (0.3):** two faces with synchrony and the fovea 0.39 / 0.25 / 0.36 (0.41 /
+0.24 / 0.35 at full strength); without the fovea 0.34 / 0.35 / 0.31; without synchrony 0.39 / 0.22 / 0.39; one face
+0.62 with the fovea, 0.66 without. Said: the speaker's column 0.45–0.55: **wrong, no change.** It was not the
+inhibition that kept the eye from the speaker.
+- **Where the afternoon leaves the eye on two faces:** the speaker gets 0.52–0.54 of the faces' time with synchrony
+  (0.50 without), the saccades 0.54 of the landings on faces; the draw tells the speaker in 0.67–0.72 of frames by a
+  margin small beside what motion and contrast give, and nothing in the eye adds it up over time. A person's
+  preference comes from *seconds* of agreement; this eye weighs each moment afresh. Two ways that are biology's
+  and not yet tried: a draw that accumulates (the colliculus's build-up activity over hundreds of milliseconds), or
+  synchrony that is *learned into* a look (14:12: a learned face-pointing look, but on one face no better than
+  motion). Not adopted: synchrony, pursuit by the fovea and the weaker inhibition stay behind their switches, off;
+  on one face none beats the hold alone (0.68), and a two-face page is not what Kris uses.
