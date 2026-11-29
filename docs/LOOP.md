@@ -2728,4 +2728,8 @@ Still Kris's own:
   1.82–2.09 (all as said); **the same stack at chance does as well** (4.19; dogs 1.81–1.96): the gain is the
   architecture, nothing learned in stages 2–4 yet. Next: time at the top (S4 and a pooling population, the latent
   predictive rule, on CORe50 clips) against the chance stack.
+- 2026-11-29 11:08 **Time at the top of the four-stage eye** (three seeds): a slow stage learned from CORe50 in order
+  beats shuffled and no-trace on every seed (+0.02 to +0.04 same object), for the first time; and still keeps less
+  than the code it reads (0.135 against 0.143). Depth is the eye's gain; time does its part relative to controls
+  only. Neither is in the brain: the deep eye changes the sight code all links are tied to (the next brain raised).
 

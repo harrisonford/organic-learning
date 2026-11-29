@@ -8623,3 +8623,32 @@ On the 27th, on the one-stage eye: the code itself 0.117 (same object, whole fra
 0.25–0.40 (depth helped the crops; it should help here); the slow stage in order **above shuffled and plain by
 0.02–0.05** on the same object (now the cells see the whole object, so what is slow is the object, not texture);
 on the crops, the slow stage within 0.2 of the top code (objects turned in the hand are not dogs).
+
+### 2026-11-29 11:08 — Time at the top: order beats its controls on every seed, and still keeps less than it reads
+
+CORe50's held-out sessions (another room and light); the nearest frame from another session (chance: same object
+0.02, same kind 0.10); and the COCO crops' lift through the same stage.
+
+| | same object | same kind | crops: median / dog / cat |
+|---|---|---|---|
+| (the 27th) the one-stage eye's code, whole frame | 0.117 | | |
+| the four-stage eye's top code | **0.137** | 0.272 | 4.33 / 1.78 / 2.03 |
+| ... whitened to 512 directions | 0.143 | 0.255 | 3.99 / 1.88 / 2.51 |
+| a slow stage on it, **in order** (seeds 0 / 1 / 2) | **0.135 / 0.137 / 0.135** | 0.247 / 0.250 / 0.237 | 3.90 / 3.75 / 3.89 median |
+| shuffled | 0.115 / 0.108 / 0.104 | 0.217 / 0.228 / 0.221 | 3.81 / 3.58 / 3.63 |
+| no trace | 0.111 / 0.105 / 0.097 | 0.230 / 0.216 / 0.205 | 3.56 / 3.61 / 3.73 |
+
+- Said: the deep top code 0.15–0.25 for the same object (**0.137: under**), 0.25–0.40 for the same kind (0.272:
+  held). The order above shuffled and plain by 0.02–0.05 (**+0.020 to +0.038, every seed: held**). On the crops
+  within 0.2 of the code (held, mostly).
+- **For the first time time does something here**: on the 27th, on the one-stage eye, order was no better than
+  no trace; now, on the deep stack's top, order beats both controls on three seeds, by a fifth to a third.
+  What is slow at the top of a deep stack is more the object than it was at the bottom.
+- **And, as on the 27th, the slow stage keeps less than it reads** (0.135 against the whitened code's 0.143).
+  256 cells finding slow directions throw away what is not slow, and some of what tells one object from
+  another is not slow. The deep stack itself is worth more than anything learned on it so far (0.137 → the
+  stage's 0.135; the crops' median 4.33 → 3.9).
+- What I take: depth is the eye's gain today; time, learned at the top, does what biology says it should do
+  *relative to its controls* and does not yet add to what depth gives. Neither is in the brain. Putting the
+  deep stack into the brain would change the sight code every link is tied to, so it waits for the next brain
+  that is raised, and for Kris.

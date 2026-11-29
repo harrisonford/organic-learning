@@ -129,11 +129,12 @@ def show(label, te, cr):
 
 show("the top code, as it comes", unit(Xte - mu), Xcr)
 show(f"the top code, whitened ({DIM})", Wte, Wcr)
-rng = np.random.default_rng(31)
+SEED = int(os.environ.get("SEED", 0))  # (2026-11-29 11:07) the slow stage's birth and the videos' order; the codes are the same
+rng = np.random.default_rng(31 + SEED)
 order = np.concatenate([np.nonzero(TR[:, 4] == k)[0] for k in rng.permutation(len(train_v))])
 shuffled = rng.permutation(order)
 for arm, seq, trace in (("order", order, True), ("shuffled", shuffled, True), ("plain", order, False)):
-    r = np.random.default_rng(0)
+    r = np.random.default_rng(SEED)
     W = unit(r.standard_normal((KINDS, DIM)).astype(np.float32))
     tr, last = np.zeros(KINDS, np.float32), -1
     for n, i in enumerate(seq):
