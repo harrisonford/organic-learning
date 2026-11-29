@@ -2702,7 +2702,7 @@ Still Kris's own:
   chairs 1.9, against zebras 14, aeroplanes 13. A colour-and-texture eye. Next build: the eye learning from video
   with a trace (what stays the same while it moves), judged by the crops' lift.
 - 2026-11-29 09:19 A second layer for the eye learning from video with a trace: four variants running, said before.
-- 2026-11-29 09:45 **The eye's second layer from video with a trace: nothing** (dogs 1.39 with and without; a
+- 2026-11-29 09:44 **The eye's second layer from video with a trace: nothing** (dogs 1.39 with and without; a
   second layer adds 0.2–0.3 to the median whatever it learns from). Its units see about 8 × 8 pixels: they cannot
   see a dog to be taught one. Next for the eye: stages whose windows grow to cover the thing, the trace at the
   stage that sees it whole (an architecture build, flagged; behind the page's needs).

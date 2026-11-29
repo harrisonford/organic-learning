@@ -8524,7 +8524,7 @@ without it**, and the shuffled control no better than order. If the trace does n
 in this form teaches the eye's filters no more than it taught a layer on top of them on the 27th, and the next
 thing to try is the predictive rule (Halvagal & Zenke 2023) the queue has had since then.
 
-### 2026-11-29 09:45 — Time teaches the second layer nothing; it cannot see a dog to begin with
+### 2026-11-29 09:44 — Time teaches the second layer nothing; it cannot see a dog to begin with
 
 The crops' lift (6,000 crops of twenty things; the first layer alone, as computed in this probe: median 3.20,
 dogs 1.45, cats 1.36):
