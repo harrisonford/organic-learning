@@ -39,15 +39,41 @@ count, words_of = {}, {}
 for u in utts:
     count[u["speaker"]] = count.get(u["speaker"], 0) + 1
     words_of.setdefault(u["image"], set()).update(u["text"].lower().split())
-who = sorted(count, key=count.get, reverse=True)[int(READER[3:] or 1) - 1]
-by_image = {}
-for u in utts:
-    if u["speaker"] == who:
-        by_image.setdefault(u["image"], []).append(u)
-images = sorted(by_image)
-images = [images[i] for i in rng.permutation(len(images))]
-test_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[:TEST]]
-life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]]
+order = sorted(count, key=count.get, reverse=True)
+if READER == "house":  # (2026-11-28 22:59) a brain raised by a household of voices: its childhood as live_childhood.py chose it
+    HOUSE, EACH, BLOCK = int(os.environ.get("HOUSE", 30)), int(os.environ.get("EACH", 300)), int(os.environ.get("BLOCK", 20))
+    by_speaker, taken = {}, set()
+    for u in utts:
+        by_speaker.setdefault(u["speaker"], []).append(u)
+
+    def pick_(speaker, n):
+        out = []
+        for i in rng.permutation(len(by_speaker[speaker])):
+            u = by_speaker[speaker][i]
+            if u["image"] not in taken:
+                taken.add(u["image"])
+                out.append(u)
+                if len(out) == n:
+                    break
+        return out
+
+    house, strangers = order[3: 3 + HOUSE], order[3 + HOUSE: 3 + 2 * HOUSE]
+    per = -(-TEST // HOUSE)
+    test_u = [u for sp in house for u in pick_(sp, per)][:TEST]
+    test_strange = [u for sp in strangers for u in pick_(sp, per)][:TEST]
+    lives = {sp: pick_(sp, EACH) for sp in house}
+    life_u = [u for r in range(EACH // BLOCK) for sp in rng.permutation(house) for u in lives[sp][r * BLOCK: (r + 1) * BLOCK]]
+    who = set(house)
+else:
+    who = {order[int(READER[3:] or 1) - 1]}
+    by_image = {}
+    for u in utts:
+        if u["speaker"] in who:
+            by_image.setdefault(u["image"], []).append(u)
+    images = sorted(by_image)
+    images = [images[i] for i in rng.permutation(len(images))]
+    test_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[:TEST]]
+    life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]]
 grams = np.memmap(os.path.join(DIR, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
 raw = lambda u: np.asarray(grams[u["start"]: u["start"] + u["rows"]], np.float32)  # noqa: E731
 
@@ -113,8 +139,8 @@ for w in WORDS:
     p = float(has(w).mean())
     chance = 1 - (1 - p) ** 5
     with_w = [u for u in utts if w in u["text"].lower().split() and u["image"] not in seen]
-    own = [u for u in with_w if u["speaker"] == who]
-    other = [u for u in with_w if u["speaker"] != who]
+    own = [u for u in with_w if u["speaker"] in who]
+    other = [u for u in with_w if u["speaker"] not in who]
     own = [own[i] for i in pick.permutation(len(own))[:N]]
     other = [other[i] for i in pick.permutation(len(other))[:N]]
     files = sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav")))

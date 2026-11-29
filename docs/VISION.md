@@ -7385,3 +7385,34 @@ sets blur (20:05); for a stranger's single word, the single winner is the worst 
 the best. A brain cannot have two set sizes by who is speaking. What biology does about it is the question
 for the survey that is running (normalising the voice before categories; categories learned from many voices
 slowly; the child's own voice as a bridge), and it is why the next layer is judged by the page exam first.
+
+### 2026-11-28 22:59 — The page exam on the hosted brain: it knows typed words, half-knows its own reader, and no one else
+
+The brain on the page as it was raised (reader 2's 8,927 captions; `out/live_raised`), ten words (pizza, dog,
+cat, horse, bird, bed, tree, house, train, giraffe), nothing learning. The share of recalls whose first five
+photographs hold the thing named:
+
+| what it is given | share | five photographs at chance | I said |
+|---|---|---|---|
+| the word typed alone | **0.90** | 0.15 | 0.9–1.0 |
+| the word typed in a question | 0.50 | 0.15 | 0.6–0.8 |
+| a caption with the word, its own reader's voice, never heard (167) | **0.52** | 0.15 | 0.45–0.65 |
+| a caption with the word, voices never heard (400) | **0.21** | 0.15 | within 0.05 of chance |
+| the word alone, voices never heard (210; six of the words) | **0.18** | 0.17 | at chance |
+| an answer in words, spoken or typed | none | | |
+
+- **This is Kris's test in numbers.** Typed words work. Its own reader's captions work half the time. Another
+  voice saying a whole sentence: barely above chance (and most of that is one word, pizza, 0.55; without it
+  0.17). Another voice saying one word: chance, and one clip in seven calls up nothing at all.
+- A question halves a typed word (0.50; under what I said): the other words of the question bring their own
+  photographs. "house" typed alone fails (its captions say "houses", "house" inside other words).
+- Every offline number of today (0.076 of 1,000 and the rest) lives in the third row. The page lives in the
+  fourth, fifth and sixth.
+
+**Running:** the same exam on the brain raised by a household of thirty voices this afternoon
+(`out/live_raised_house`; its retrieval among a thousand was at chance, 0.019, for heard and unheard voices).
+**What I say:** typed about 0.9; its own voices' captions 0.20–0.30 (far under the one-reader brain's 0.52:
+thirty voices at once were too much for these units); **voices never heard the same as its own within 0.05**
+(what it has does not depend on who speaks); single words 0.17–0.25. If strangers do *better* on it than on
+the one-reader brain (over 0.21 and 0.18), then many voices help strangers even where they hurt the score I
+was watching, and the afternoon's "failed probe" was read by the wrong measure.
