@@ -9168,7 +9168,7 @@ other speech; the teacher's own word, never heard / strangers saying it):
   how weakly a thing was learned) is the next question, and a survey is the next step, before any rule of mine.
 - Not on the page: the page's sleep stops the clock; giving it replay waits on what is tagged, and on Kris.
 
-### 2026-11-29 17:36 — What sleep should replay: the replay survey, and tags by surprise (said before)
+### 2026-11-29 17:35 — What sleep should replay: the replay survey, and tags by surprise (said before)
 
 `docs/RESEARCH_REPLAY.md` (an agent's; sources and what was read in full listed). **No brain is known to replay
 everything since the last sleep evenly.** What is replayed: what was novel (a familiar experience hardly at all;
