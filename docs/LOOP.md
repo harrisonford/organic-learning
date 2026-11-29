@@ -81,10 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-sync-prior`** (2026-11-29 14:04; about 25 minutes): a priority over looks learned from what changes with
-  the voice, read on the eye's exam clips → out/bench/sync_prior_lab.log. Said before: VISION.md 14:04.
-- **`organic-gaze-template`** (2026-11-29 12:55; about 30 minutes): the eye's exam with a template of what it holds, with
-  and without the hold → out/bench/gaze_exam_template_{hold,nohold}.log. Said before: VISION.md 12:55.
+- **`organic-gaze-sync`** (2026-11-29 14:20; about 25 minutes): the eye's exam with two faces and one voice, with and
+  without a draw from synchrony; one face with it → out/bench/gaze_exam_{two_sync0,two_sync1,two_sync3,one_sync1}.log.
+  Said before: VISION.md 14:19.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2785,4 +2784,7 @@ Still Kris's own:
 - 2026-11-29 14:12 **Synchrony with the voice teaches a look that points at faces** (0.51 middle-on-face; with the wrong
   video's sound 0.03), no better than the most changed place (0.53) on talking-head clips. Not put in the eye. The
   eye's exam needs harder clips (a still face, a busy room, Kris's camera).
+- 2026-11-29 14:20 **Two faces, one voice:** synchrony of a face's change with the sound picks the speaker 0.61 over a
+  second (motion 0.49, control 0.38). A draw from synchrony built into the eye behind a switch (the colliculus's
+  multisensory cells); the two-faces exam running, said before.
 

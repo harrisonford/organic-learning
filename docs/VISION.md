@@ -8943,3 +8943,33 @@ its middle on the face / its window holding the face's centre):
 - Kept as a measured mechanism, not put in the eye: it costs a cortex pass per frame and on this exam adds
   nothing over motion. The exam needs clips where the face is not the obvious thing; Kris's own camera is the
   first such clip and waits on his word.
+
+### 2026-11-29 14:13 — Two faces, one voice (said before)
+
+The exam where synchrony is the only way (`experiments/two_faces_lab.py`): the middle halves of two of the exam's
+clips side by side, the sound of only one. Both faces move; one moves with the sound. People and infants look to
+the face that goes with the voice (intermodal matching; Dodd 1979, Kuhl and Meltzoff 1982, Lewkowicz 2010). Which
+half does each way pick, over half a second, one second, two: the half that changed more (motion), the half whose
+change goes most with the sound's loudness (synchrony, a Hebbian link's content), and synchrony with the other
+clip's sound (the control).
+**What I say:** motion 0.50 ± 0.03 (it cannot know); synchrony over one second **0.60–0.70**, rising with the
+span (two seconds 0.65–0.80); the control at or under 0.5 (it should pick the *other* face as often as synchrony
+picks the right one: 0.30–0.40). If synchrony over a second is under 0.58, a whole-half change signal is too
+coarse at the page's size (as the 23:56 probe found for patches), and the eye would need the mouth, not the face.
+
+**Added 14:19, two faces, one voice:** synchrony picks the speaking face **0.57 / 0.61 / 0.64** over half a second /
+one / two; motion 0.49; the control (the other clip's sound) 0.43 / 0.38 / 0.34, the mirror of synchrony, as it
+must be. Said 0.60–0.70 for a second (**right, at the low edge**), 0.65–0.80 for two (0.64, just under), motion and
+control right. **So a whole face's change, at the page's size, does carry which face is speaking**, weakly; a
+second is enough for most of it.
+**Built, behind a switch** (`sync_drive`, organic/stream.py `_sync_update`): each new frame, each of the nine
+places' change and the sound's loudness since the frame before; a running correlation of the two per place over
+`sync_tau` (1 s); its positive part draws the eye beside what stands out and what moves (and so also holds it,
+through the hold). Biology: the colliculus's multisensory cells, strongest for sight and sound together in time
+(Stein and Meredith 1993); infants look to the face that moves with the voice. The 1 s from the lab; the weight
+(1, then 3) mine. And the exam's two-faces mode (`TWO=1`): the middle halves of two clips of the written list side
+by side, the first's sound, the speaking face left and right in turn.
+**What I say** (thirty pairs, the page's rate, the hold): without synchrony the window's middle on the speaking
+face and on the silent one about equal (each 0.25–0.35); with `SYNC=1` the speaking face **0.05–0.15 above** the
+silent one, the eye in the speaking face's half 0.55–0.65; `SYNC=3` more (0.60–0.70) unless the noisy draw makes
+the eye wander (jumps up by more than half). On the one-face exam `SYNC=1` changes little (0.66–0.72).

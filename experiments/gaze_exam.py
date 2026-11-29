@@ -80,25 +80,48 @@ b.hold = os.environ.get("HOLD", "0") != "0"
 b.template = os.environ.get("TEMPLATE", "0") != "0"
 b.template_fovea = os.environ.get("TEMPLATE", "0") == "fovea"
 b.template_draw_only = os.environ.get("TEMPLATE", "0") == "draw"
-b.hold_where_is = os.environ.get("HOLD_HERE", "0") != "0"  # (2026-11-29 13:14) the hold where the eye actually is
+b.hold_where_is = os.environ.get("HOLD_HERE", "0") != "0"
+b.sync_drive = float(os.environ.get("SYNC", 0))  # (2026-11-29 14:19) what changes in step with the sound draws the eye (organic/stream.py _sync_update)
+b.sync_tau = float(os.environ.get("SYNC_TAU", 1.0))
+TWO = os.environ.get("TWO", "0") != "0"  # (2026-11-29 14:19) two faces side by side, the sound of one (docs/VISION.md 14:19)
+
+
+def source():
+    for v in videos:
+        try:
+            got = clip(v)
+        except Exception:
+            got = None
+        if got is not None:
+            yield v["page"], got[0], got[1], got[2], None
+
+
+def two_faces():
+    """The middle halves of two clips of the list side by side (each clip with the next), the sound of the first; the
+    speaking face left for even clips and right for odd ones; the faces' boxes moved with their halves."""
+    got = [g for g in source()][:N]
+
+    def move(bx, off):
+        x0, x1 = np.clip(bx[:, 0] - 0.25, 0, 0.5), np.clip(bx[:, 0] + bx[:, 2] - 0.25, 0, 0.5)
+        return np.stack([x0 + off, bx[:, 1], x1 - x0, bx[:, 3]], 1)
+
+    for i, (pa, fa, ra, ba, _) in enumerate(got):
+        _, fb, _, bb, _ = got[(i + 1) % len(got)]
+        n = min(len(fa), len(fb))
+        left = i % 2 == 0
+        halves = (fa[:n, :, 32:96], fb[:n, :, 32:96]) if left else (fb[:n, :, 32:96], fa[:n, :, 32:96])
+        yield pa, np.ascontiguousarray(np.concatenate(halves, axis=2)), ra[: 5 * n], move(ba, 0.0 if left else 0.5), move(bb, 0.5 if left else 0.0)  # (2026-11-29 13:14) the hold where the eye actually is
 b.template_fovea = b.template_fovea or b.template_draw_only
 b.template = b.template or b.template_fovea  # (2026-11-29 12:54) a template of what the eye holds (organic/stream.py)  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
 say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}; the race's rate {b.eye.rate:g}; used to what does not change over {b.habituate:g} s; a template of what it holds: {'yes' if b.template else 'no'}")
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
 still_in, still_on = [], []
-for v in videos:
-    if used >= N:
-        break
-    try:
-        got = clip(v)
-    except Exception:
-        got = None
-    if got is None:
-        continue
-    frames, rows, boxes = got
+on_silent, half_talk = [], []
+for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
     used += 1
-    used_pages.append(v["page"])
+    used_pages.append(page)
+    hit_silent, in_half = [], []
     hit, hit_face, base, run, was = [], [], [], 0, None
     mid_in, mid_on = [], []  # (2026-11-29 12:50) a still eye on the middle window, as a baseline (docs/RESEARCH_TRACKING.md)
     for step in range(min(len(rows), 5 * len(frames))):
@@ -118,12 +141,20 @@ for v in videos:
         mid_in.append(bool(H / 4 <= fx < 3 * H / 4 and H / 4 <= fy < 3 * H / 4))
         mid_on.append(bool(x * H <= H / 2 < (x + w) * H and y * H <= H / 2 < (y + h) * H))
         base.append(np.mean([pc <= fx < pc + side and pr <= fy < pr + side for pr, pc, _ in b.places]))
+        if silent is not None:
+            sx, sy, sw, sh = silent[min(step // 100, len(silent) - 1)]
+            hit_silent.append(bool(sx * H <= c + side / 2 < (sx + sw) * H and sy * H <= r + side / 2 < (sy + sh) * H))
+            in_half.append(bool((c + side / 2 < H / 2) == (x < 0.5)))  # the window's middle is in the speaking face's half
         if was is not None and now != was:
             stays[was].append(run * 0.01)
             run = 0
         run, was = run + 1, now
     inside.append(np.mean(hit)), chance.append(np.mean(base)), on_face.append(np.mean(hit_face)), area.append(float((boxes[:, 2] * boxes[:, 3]).mean()))
     still_in.append(np.mean(mid_in)), still_on.append(np.mean(mid_on))
+    if silent is not None:
+        on_silent.append(np.mean(hit_silent)), half_talk.append(np.mean(in_half))
+    if used >= N:
+        break
 live.sight.stop = True
 if not os.path.exists(CLIPS):
     json.dump(used_pages, open(CLIPS, "w"))
@@ -132,6 +163,8 @@ elif used_pages != json.load(open(CLIPS)):
 inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_face)
 say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
+if TWO:
+    say(f"TWO FACES, THE SOUND OF ONE: the window's middle on the speaking face {on_face.mean():.2f}, on the silent face {np.mean(on_silent):.2f}; in the speaking face's half {np.mean(half_talk):.2f} (above half in {np.mean(np.asarray(half_talk) > 0.5):.2f} of the clips)")
 say(f"A STILL EYE ON THE MIDDLE WINDOW: the face's centre inside it {np.mean(still_in):.2f}; its middle on the face {np.mean(still_on):.2f}")
 say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
 say(f"the eye jumps {jumps / (steps * 0.01):.2f} times a second (a fixation lasts {steps * 0.01 / max(jumps, 1):.2f} s on average)")

@@ -400,6 +400,34 @@ class StreamBrain:
             self.tmpl_slow = self.tmpl_slow + 0.01 * (P[k] - self.tmpl_slow)
         return np.array([pr * f, pc * f], np.float32), conf
 
+    def _sync_update(self):
+        """(2026-11-29 14:19) `sync_drive`: what changes in step with the sound draws the eye (docs/VISION.md 14:19;
+        two_faces_lab.py: of two faces, the one whose change goes with the voice is the speaker's 0.61 of the time over a
+        second, where motion cannot tell, 0.49). In the animal, the superior colliculus's multisensory cells answer most
+        to sight and sound that come together in time (Stein and Meredith 1993), and infants look to the face that moves
+        with a voice. Each new frame, each of the nine places' change since the frame before and the sound's loudness
+        since then; for each place a running correlation of the two over `sync_tau` seconds (exponentially weighted
+        means, variances and covariance; what a Hebbian link between "this place changed" and "the sound rose" holds,
+        less what each does alone). Its positive part, 0 to 1, is the place's draw from synchrony."""
+        H = self.frame.shape[0]
+        side = H // 2
+        prev, self.sync_prev = getattr(self, "sync_prev", None), self.frame
+        loud, self.sync_acc = float(getattr(self, "sync_acc", 0.0)), 0.0
+        if prev is None or prev.shape != self.frame.shape:
+            return
+        d = np.abs(self.frame - prev).mean(axis=2)
+        x = np.array([d[int(r): int(r) + side, int(c): int(c) + side].mean() for r, c, _ in self.places] + [loud], np.float64)
+        dt, self.sync_t = self.t - getattr(self, "sync_t", self.t), self.t
+        a = min(1.0, max(dt, 0.01) / getattr(self, "sync_tau", 1.0))
+        if getattr(self, "sync_m", None) is None or len(self.sync_m) != len(x):
+            self.sync_m, self.sync_v, self.sync_cov = x.copy(), np.zeros_like(x), np.zeros(len(x) - 1)
+            return
+        dx = x - self.sync_m
+        self.sync_m += a * dx
+        self.sync_v = (1 - a) * (self.sync_v + a * dx * dx)
+        self.sync_cov = (1 - a) * (self.sync_cov + a * dx[:-1] * dx[-1])
+        self.sync_places = np.clip(self.sync_cov / np.sqrt(self.sync_v[:-1] * self.sync_v[-1] + 1e-12), 0.0, 1.0).astype(np.float32)
+
     def _pursuit_target(self):
         """Where pursuit carries the eye: the fixated half centred on the centre of the motion within the eye's own
         field (the half it is on and a quarter of it around), or None when nothing there moves."""
@@ -433,9 +461,13 @@ class StreamBrain:
         """10 ms of life. Returns the events of this step: ('saccade', place), ('sound', unit)."""
         self.t += DT
         events = []
+        if sound_row is not None and getattr(self, "sync_drive", 0):
+            self.sync_acc = getattr(self, "sync_acc", 0.0) + float(np.sum(sound_row))
         if frame is not None:  # a new picture: the places that stand out are measured again
             self.frame = np.asarray(frame, np.float32)
             self.places = places(self.frame)
+            if getattr(self, "sync_drive", 0):
+                self._sync_update()
             if self.motion_drive or self.pursuit_tau:  # what moved since the frame before, against the view's own flow
                 f = self.frame.shape[0] // self.view_size if getattr(self, "view_size", None) else 1
                 if f > 1:  # a frame larger than the eye's view: what moves is found at the view's scale, each point f x f pixels
@@ -479,6 +511,8 @@ class StreamBrain:
                 drive = (still * sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)
+            if getattr(self, "sync_drive", 0) and getattr(self, "sync_places", None) is not None and len(self.sync_places) == len(drive):
+                drive = drive + float(self.sync_drive) * self.sync_places * (1 - self.ior)  # (2026-11-29 14:19) see _sync_update
             # (2026-11-29 00:32, 01:23) `hold`: the place the eye is on takes part in the race as what holds it. Until now
             # a saccade left for the strongest *other* place about every 1 / rate seconds whatever the eye was on: the
             # eye was a clock (3.2 jumps a second on a speaker's face: experiments/gaze_exam.py). With `hold` another
