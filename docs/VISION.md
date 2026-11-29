@@ -8523,3 +8523,28 @@ better on dogs and cats (about 1.5 and 2); **with the trace, dogs and cats up by
 without it**, and the shuffled control no better than order. If the trace does not lift dogs and cats, time
 in this form teaches the eye's filters no more than it taught a layer on top of them on the 27th, and the next
 thing to try is the predictive rule (Halvagal & Zenke 2023) the queue has had since then.
+
+### 2026-11-29 09:45 — Time teaches the second layer nothing; it cannot see a dog to begin with
+
+The crops' lift (6,000 crops of twenty things; the first layer alone, as computed in this probe: median 3.20,
+dogs 1.45, cats 1.36):
+
+| the second layer developed on | second layer alone: median / dog / cat | both layers: median / dog / cat |
+|---|---|---|
+| still photographs | 3.35 / 1.40 / 1.57 | **3.48** / 1.46 / 1.48 |
+| video in order, no trace | 3.27 / 1.39 / 1.51 | 3.38 / 1.39 / 1.49 |
+| **video in order, with the trace** | 3.38 / 1.39 / 1.58 | 3.39 / 1.38 / 1.52 |
+| video shuffled, with the trace | 3.34 / 1.44 / 1.60 | 3.45 / 1.46 / 1.51 |
+
+- Said: the trace lifts dogs and cats by at least 0.3 over order without it. **Wrong: dogs 1.39 and 1.39, cats
+  1.58 and 1.51.** No variant moves dogs at all; a second layer adds about 0.2–0.3 to the median whatever it
+  learned from, still photographs a hair the best.
+- **Why, I think, and it is structural:** a second-layer unit looks at 3 × 3 places of the first layer's map,
+  which is about 8 × 8 pixels of the 64. A dog is the whole crop. No rule, with a trace or without, can teach a
+  unit the shape of something it never sees whole; and the grid code that follows only lays out sixteen patches
+  of texture. In the animal, what a cell sees grows stage by stage along the way from V1 to the temporal lobe
+  (about 1° to 10–20°), and invariance learned from time (the trace's whole claim) is learned *at the stages
+  that see the whole thing* (VisNet's fourth layer, not its second).
+- So the eye's next step is not a rule but a shape: stages whose windows grow until one covers the thing, each
+  developed as the first was, and the trace tried at the stage that sees the whole crop. That is a build of the
+  eye's architecture, flagged here before it is made (Kris, 28th, 16:50), and it waits behind what the page needs.
