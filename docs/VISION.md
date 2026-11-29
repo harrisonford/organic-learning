@@ -7386,7 +7386,7 @@ the best. A brain cannot have two set sizes by who is speaking. What biology doe
 for the survey that is running (normalising the voice before categories; categories learned from many voices
 slowly; the child's own voice as a bridge), and it is why the next layer is judged by the page exam first.
 
-### 2026-11-28 22:59 — The page exam on the hosted brain: it knows typed words, half-knows its own reader, and no one else
+### 2026-11-28 22:58 — The page exam on the hosted brain: it knows typed words, half-knows its own reader, and no one else
 
 The brain on the page as it was raised (reader 2's 8,927 captions; `out/live_raised`), ten words (pizza, dog,
 cat, horse, bird, bed, tree, house, train, giraffe), nothing learning. The share of recalls whose first five

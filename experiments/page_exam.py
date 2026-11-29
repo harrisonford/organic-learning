@@ -40,7 +40,7 @@ for u in utts:
     count[u["speaker"]] = count.get(u["speaker"], 0) + 1
     words_of.setdefault(u["image"], set()).update(u["text"].lower().split())
 order = sorted(count, key=count.get, reverse=True)
-if READER == "house":  # (2026-11-28 22:59) a brain raised by a household of voices: its childhood as live_childhood.py chose it
+if READER == "house":  # (2026-11-28 22:58) a brain raised by a household of voices: its childhood as live_childhood.py chose it
     HOUSE, EACH, BLOCK = int(os.environ.get("HOUSE", 30)), int(os.environ.get("EACH", 300)), int(os.environ.get("BLOCK", 20))
     by_speaker, taken = {}, set()
     for u in utts:
