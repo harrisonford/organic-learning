@@ -81,6 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-sync-prior`** (2026-11-29 14:05; about 25 minutes): a priority over looks learned from what changes with
+  the voice, read on the eye's exam clips → out/bench/sync_prior_lab.log. Said before: VISION.md 14:05.
 - **`organic-gaze-template`** (2026-11-29 12:55; about 30 minutes): the eye's exam with a template of what it holds, with
   and without the hold → out/bench/gaze_exam_template_{hold,nohold}.log. Said before: VISION.md 12:55.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
@@ -2778,4 +2780,6 @@ Still Kris's own:
   survey's mechanisms tried (a template pursued or holding; the hold's place), none beats the hold alone. Report to Kris.
 - 2026-11-29 13:18 Report on voices and tracking emailed to Kris (in Spanish); asked: Localized Narratives (CC BY 4.0) to
   raise a brain on, and his try of naming on the page.
+- 2026-11-29 14:05 Health at 14:03: the old alert only; 9.5 GB available. The page not used since 03:13. Next from the
+  tracking survey: what is worth looking at, learned from synchrony with the voice (offline first), said before.
 

@@ -8907,3 +8907,17 @@ the place nearest to where the eye is (`HOLD_HERE=1`). **What I say:** small: th
 no change.** (Stays with the face read 0.91–1.15 s across runs of the same eye on the same clips: the eye's cortex
 answers beside the clock in its own thread, so runs differ a little; the middle on the face does not move.) Kept
 behind its switch, off.
+
+### 2026-11-29 14:05 — What is worth looking at, learned from what changes with the voice (said before)
+
+The tracking survey's sixth, in its simplest form, offline first (`experiments/sync_prior_lab.py`): in sixty videos
+of people speaking that are *not* the exam's, five moments a second, each of the eye's nine places' look (its
+first-layer code over the window) is tied by Hebb's rule to how much that place changes in step with the sound
+over the surrounding second, against the frame's other places. No detector, nothing named; a priority over
+looks, not positions (the 11:46 lesson: motion alone learned a position). Read on the exam's thirty clips: of the
+place each way picks, is its middle on the face; beside it the middle place, chance, the most changed place, the
+most contrasting place, and a control learned with another video's sound.
+**What I say:** the learned priority's pick has its middle on the face **0.50–0.62** (the middle place about 0.49;
+the most changed 0.40–0.55; contrast 0.25–0.40), the control near the middle place or under. If the learned pick
+is no better than the middle place, synchrony at this size teaches the eye no look worth staying on, as the 23:56
+probe suggested for patches.
