@@ -568,6 +568,26 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**NOW (2026-11-29 05:55, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
+What the night settled, and the order it leaves:
+1. **Kris's try at naming** on the page (LIVE.md decision 33) and at the eye's hold (decision 32). Whatever fails
+   for him is the next exam's specification. His calls waiting: keep or revert; a "show it a picture" button;
+   a short recording of his camera and microphone for the exams; single-word recordings to raise a brain on.
+2. **The candidate brain** (`organic-childhood-all`: front end, grown layers, single-stretch units, per-unit
+   recall): its three exams; host only after 1, and only if it teaches as well and reads its own reader better.
+3. **Words out**, on his word: the bench after `experiments/keys_lab.py`: a word as one unit that what is in mind
+   can choose (a run of keys between spaces, formed by use), order playing it out; the prediction said first. In
+   sound the same piece is segmentation: chunks from the ordered links of 22:30 (dips of predictability).
+4. **The eye**: habituation to what does not change (a place's draw falling while it stays the same), the first
+   thing in the eye learned from its own looking; the exam at the page's rate decides. Sound in step with sight
+   is weak at this size and waits for a larger view.
+5. **The diet in a childhood** (not only on the bench), once Kris says what single words may be used to raise a
+   brain; and the infant's share of voices (one main voice, a few others).
+6. **Draft 14**: items 4 to 7 of PUBLISH.md; the three [check] references; the talk artifact's numbers.
+7. Mend `organic-photo` before any staged life.
+What is kept from the list below: its mechanisms stay biology's and on the list (a reserve of young units,
+novelty as a gate, each cell's own threshold and target), but the page is not waiting for them (VISION.md 00:45).
+
 **FIRST (Kris, 2026-11-28 16:50): "follow the philosphy please ... we need to improve to be more than just a
 embedding with extra steps research deeply".** A structure fixed at birth is a departure from this project's
 founding idea (a brain that grows), and it was mine (VISION.md 16:52). From now on growth and pruning of units
@@ -2633,4 +2653,7 @@ Still Kris's own:
   available, 339 GB free. **The childhood with the normalising front end: a little better at every stage (its own
   reader 0.59 from 0.52; strangers 0.23 and 0.21 from 0.21 and 0.18), not the leap the cochlea alone showed.** A
   last childhood started: everything the night found in one brain, with its three exams. Night report 3 to Kris.
+- 2026-11-29 05:55 Health at 05:54: `organic-photo` stopped (by me); 8.0 GB available, 331 GB free. The combined
+  childhood is at 4,000 captions (0.89 s a caption: it ends about 07:10, then its three exams). The queue's head
+  rewritten to what the night leaves (NOW, seven items). The page has not been used since 03:13.
 
