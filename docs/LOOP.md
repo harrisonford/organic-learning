@@ -2776,4 +2776,6 @@ Still Kris's own:
   motion keeps the eye on a talking face. Not adopted. The eye needs a sense of a thing against its ground first.
 - 2026-11-29 13:17 The hold taken where the eye actually is: no change (0.68). The eye's afternoon: of the tracking
   survey's mechanisms tried (a template pursued or holding; the hold's place), none beats the hold alone. Report to Kris.
+- 2026-11-29 13:18 Report on voices and tracking emailed to Kris (in Spanish); asked: Localized Narratives (CC BY 4.0) to
+  raise a brain on, and his try of naming on the page.
 
