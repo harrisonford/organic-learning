@@ -1,4 +1,4 @@
-"""The voices survey's cheap tests (2026-11-29 13:02; docs/RESEARCH_VOICES.md; docs/VISION.md 13:02).
+"""The voices survey's cheap tests (2026-11-29 12:38; docs/RESEARCH_VOICES.md; docs/VISION.md 12:38).
 
 The measure of experiments/front_end_lab.py: single words by strangers (ten test words, Speech Commands, for measuring
 only); is the clip most like a clip, among all other speakers', the same word? (chance 0.10; the best front end so far,

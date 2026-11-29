@@ -179,9 +179,68 @@ say(f"raised on {len(life)} captions of {len(voices)} voice(s); {N} units, gain 
 # --- the layer and its link to sight, one pass
 D = stretches_of(life[0]).shape[1]
 layer = GrownLayer(N, D, SEED, fan=LINKS, gain=GAIN)
+UNITS_KIND, TAU_F = os.environ.get("UNITS", "stretches"), float(os.environ.get("TAU_F", 0.05))
+# (2026-11-29 12:40) UNITS=frames: graded units over every 10 ms frame (docs/VISION.md 12:40; docs/RESEARCH_VOICES.md 2):
+# the front end (each moment over its own level and the usual level, smoothed over five bands), N prototypes learned
+# by competitive learning with a conscience as the frames are heard (the winner moves, its step falling with its use),
+# and each frame answering as a soft set (softmax at temperature TAU_F over its likeness to each); an utterance is the
+# sum of its frames' answers (no order, as the brain's traces sum). The raised ear is not used at all.
+if UNITS_KIND == "frames":
+    from organic.live import LiveEar as _LE
+    fcache = os.path.join(CACHE, "frames")
+    os.makedirs(fcache, exist_ok=True)
+
+    def frames_of(x):
+        k_ = os.path.join(fcache, os.path.basename(key(x)))
+        if os.path.exists(k_):
+            return np.load(k_)
+        if isinstance(x, dict):
+            R = np.asarray(grams[x["start"]: x["start"] + x["rows"]], np.float32)
+        else:
+            with wave.open(x, "rb") as f:
+                pcm = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
+            R = np.asarray(_LE().hear(np.concatenate([np.zeros(1600, np.float32), pcm, np.zeros(4800, np.float32)])))
+        loud = R.sum(1)
+        R = R[loud > loud.min() + 0.3 * (loud.max() - loud.min())] if len(R) else R  # what is loud (sound, not silence)
+        X = R / (R.mean(1, keepdims=True) + R.mean() + 1e-8)
+        X = np.mean([np.pad(X, ((0, 0), (2, 2)), mode="edge")[:, i: i + X.shape[1]] for i in range(5)], axis=0)
+        np.save(k_, X.astype(np.float16))
+        return X.astype(np.float16)
+
+    class Frames:
+        def __init__(self, n, seed):
+            self.U, self.wins, self.mu, self.seen, self.r = None, np.ones(n), None, 0, np.random.default_rng(seed)
+            self.n = n
+
+        def bag(self, X, learning):
+            X = np.asarray(X, np.float32)
+            if not len(X):
+                return np.zeros(self.n, np.float32)
+            if self.U is None:  # born: prototypes at the first frames heard
+                self.mu = X.mean(0)
+                self.U = unit(X[self.r.integers(len(X), size=self.n)] - self.mu + 0.01 * self.r.standard_normal((self.n, X.shape[1])))
+            if learning:
+                for x in X:
+                    self.seen += 1
+                    self.mu += (x - self.mu) / min(self.seen, 20000)
+                    v = unit(x - self.mu)
+                    c = int(np.argmax(self.U @ v - 0.3 * (self.wins / self.wins.mean() - 1)))
+                    self.wins[c] += 1
+                    self.U[c] = unit(self.U[c] + (1.0 / (1 + self.wins[c] / 5)) * (v - self.U[c]))
+            Sm = unit(X - self.mu) @ self.U.T
+            P = np.exp((Sm - Sm.max(1, keepdims=True)) / TAU_F)
+            return (P / P.sum(1, keepdims=True)).sum(0).astype(np.float32)
+
+        def state(self):
+            u = np.sort(self.wins)[::-1]
+            return {"share active": 1.0, "units carrying half of all activity": int(np.searchsorted(np.cumsum(u) / u.sum(), 0.5)) + 1, "never active": int((self.wins <= 1).sum()), "furthest from rest": 0.0}
+
+    layer = Frames(N, SEED)
 
 
 def bag(x, learning):
+    if UNITS_KIND == "frames":
+        return layer.bag(frames_of(x), learning)
     S = stretches_of(x).astype(np.float32)
     return layer.bag(S[~np.isnan(S[:, 0])], learning)
 

@@ -81,6 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
+  and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
+- (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
 - **Two surveys by agents** (2026-11-29 12:05): docs/RESEARCH_VOICES.md (recognising words across voices: the state of
   the art in machine speech and its biological counterparts; untried biology; ten ranked with cheap tests) and
   docs/RESEARCH_TRACKING.md (following and re-finding a chosen thing, a face first: machine trackers and saliency and
@@ -2756,4 +2759,7 @@ Still Kris's own:
   meanwhile untried mechanisms I know are tested on the front-end lab (strangers' single words, nothing learned).
 - 2026-11-29 12:37 Health at 12:37: `organic-photo` waits for its daily share to renew (the old alert); 9.4 GB available,
   309 GB free. The voices survey is writing (85 KB so far); the tracking survey not yet. Nothing else running.
+- 2026-11-29 12:40 **The voices survey read; its cheap tests:** taking voice directions out hurts (the front end's
+  errors are not the same speaker); **graded units over 10 ms frames carry a stranger's word 0.48 even pooled with no
+  order, against the brain's units' 0.19.** In the page-like bench now, said before.
 
