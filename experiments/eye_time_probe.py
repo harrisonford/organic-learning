@@ -38,6 +38,8 @@ spec = importlib.util.spec_from_file_location("stack", os.path.join(os.path.dirn
 src = open(spec.origin).read().split("# --- pictures to develop on")[0]
 S = {"__file__": spec.origin, "__name__": "stack"}
 exec(compile(src, "eye_stack_probe", "exec"), S)
+import __main__  # noqa: E402  (the stages were pickled from eye_stack_probe.py run as the main script)
+__main__.Stage = S["Stage"]
 S["stages"][:] = pickle.load(open(f"out/bench/eye_stack_{STACK}_s0.pkl", "rb"))
 
 
