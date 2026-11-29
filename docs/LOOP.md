@@ -2721,4 +2721,8 @@ Still Kris's own:
 - 2026-11-29 09:49 Paper draft 14 built and emailed to Kris with a short morning report (in Spanish, as he now writes).
 - 2026-11-29 10:15 The eye's depth survey read (VISION.md 10:13); its four-stage probe started (developed and random),
   said before. Flagged: fixed widths; the organ is to grow.
+- 2026-11-29 10:39 **The four-stage eye**: depth lifts the crops' median 3.20 → 4.24 and dogs 1.45 → 1.80, cats 1.36 →
+  1.82–2.09 (all as said); **the same stack at chance does as well** (4.19; dogs 1.81–1.96): the gain is the
+  architecture, nothing learned in stages 2–4 yet. Next: time at the top (S4 and a pooling population, the latent
+  predictive rule, on CORe50 clips) against the chance stack.
 

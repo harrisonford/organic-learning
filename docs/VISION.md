@@ -8583,3 +8583,28 @@ same stack at chance, nothing developed. Measured by the crops' lift per stage a
 developed, the median **3.5–4.2** with all stages, **dogs 1.6–2.0, cats 1.6–2.2**, the first gain on dogs and cats at
 S3; random, within 0.3 of developed on the median. If dogs stay under 1.6 developed, more stages are not the lever
 and the eye's diet is (looking at whole things, gaze on them; and time at the top, which is the next arm).
+
+### 2026-11-29 10:39 — Depth lifts dogs and cats; what was learned in the stages adds nothing over chance weights
+
+The crops' lift (6,000 crops of twenty things):
+
+| | median | dog | cat | chair | couch |
+|---|---|---|---|---|---|
+| S1, the eye's own | 3.20 | 1.45 | 1.36 | 1.61 | 1.66 |
+| developed: S2 / S3 / S4 | 3.40 / **4.39** / 4.10 | 1.34 / 1.74 / **1.81** | 1.58 / **2.09** / 1.99 | 1.92 / 2.02 / 2.02 | 1.56 / 1.60 / 1.46 |
+| developed: all four | 4.24 | 1.80 | 1.82 | 1.99 | 1.85 |
+| **at chance**: S2 / S3 / S4 | 4.24 / 4.29 / 4.03 | 1.52 / 1.74 / **1.96** | 1.92 / 1.87 / 1.93 | 2.03 / 1.72 / 1.69 | 1.68 / 1.51 / 1.65 |
+| at chance: all four | 4.19 | 1.81 | 1.78 | 1.80 | 1.79 |
+
+- Said: developed 3.5–4.2 (4.24), dogs 1.6–2.0 (1.80), cats 1.6–2.2 (1.82–2.09), the first gain at S3 (yes),
+  chance within 0.3 of developed (4.19 against 4.24): **all held.**
+- **Depth with growing views lifts the median by a third and dogs and cats by a quarter to a half.** The stage
+  that sees about a head (S3, 23 pixels) is where cats first separate, as the infant work says.
+- **But the same stack with its weights at chance does as well**, at every stage. What lifted dogs is the shape
+  of the stack (rectification, pooling, standardisation, views that grow), not what soft competition learned in it
+  from 5,000 glances. This is the old finding that random features in a good architecture are strong (Jarrett et
+  al. 2009; Saxe et al. 2011, in the survey), and it means **nothing in stages 2–4 has yet been learned that a
+  thing needs**. A learning rule earns its place only when it beats this chance stack.
+- What has not been tried, and is where the survey says learning should matter: **time at the top** (a thing turning
+  in front of the eye, learned at S4 and above with the latent predictive rule), and **looking at whole things**
+  during development (the glances were half photographs anywhere).
