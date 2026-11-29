@@ -7717,3 +7717,46 @@ animal these are the fixation cells of the colliculus, which compete with the ce
 the window **0.80–0.92** of the time (from 0.74); stays without the face still short (under 0.4 s). The risk:
 an eye that settles on something that is not the face (a bright caption, a logo) and is held there; if "above
 chance" falls from every clip to under nine in ten, that is what happened.
+
+### 2026-11-29 00:38 — The diet moves the page's row: a word met alone with its thing, and strangers are understood
+
+One voice's 3,000 captions, 3 units answering; on top, after about one caption in ten, the caption's thing
+named once more alone by a stranger, the photograph still in view (298 times in all; exam strangers are others).
+First five raising photographs hold the thing named:
+
+| | no diet | six words on the diet | only dog, cat, bird on it | six words, 17 units |
+|---|---|---|---|---|
+| captions, the raising voice | 0.44 | 0.48 | 0.44 | 0.35 |
+| captions, voices never heard | 0.20 | **0.41** | 0.33 | 0.36 |
+| **the word alone, strangers** (chance 0.17) | 0.19 | **0.65** | 0.59 | 0.61 |
+
+The word alone by strangers, word by word (chance in brackets):
+
+| | dog (0.23) | cat (0.14) | bird (0.09) | bed (0.17) | tree (0.30) | house (0.08) |
+|---|---|---|---|---|---|---|
+| six on the diet | 0.78 | 0.75 | 0.60 | 0.50 | 0.93 | 0.38 |
+| dog, cat, bird on the diet | 1.00 | 0.88 | 0.90 | 0.25 | 0.42 | 0.10 |
+
+- Said: the words said alone rise to 0.30–0.45. **They rise to 0.65: far over.** Said: with only three on the
+  diet the other three stay within 0.06 of chance: nearly (bed +0.08, tree +0.12, house +0.02): **a word must
+  itself have been met alone, with its thing.** Said: the raising voice's captions unchanged: held. Said: 17
+  units a little better than 3 for strangers: no (0.61 against 0.65).
+- **Voices never heard, saying whole captions, double too (0.20 → 0.41)**: once a word has been tied to its
+  thing across a few dozen strangers, it is found inside a stranger's sentence.
+- Nothing else changed: the same frozen ear, the same layer, the same Hebbian link, the same strangers' words
+  that every layer of 00:11 left at chance. And the layer's units are still not "the same" for two strangers
+  (same-word 0.17–0.23): **the link does not need them to be.** Forty strangers saying "dog" with a dog in view
+  write forty slightly different sets of units onto the same photographs; a forty-first stranger overlaps
+  enough of them. This is the survey's sentence made into a number: variability across talkers helps a learner
+  that has something to hold constant, and the thing in view is what is held.
+- **So the afternoon's household of thirty voices failed for want of a diet, not for want of an ear**: thirty
+  voices reading thirty different sentences about thirty different photographs give the link nothing constant.
+
+**What this is not yet.** A bench, one seed, a frozen ear, six words, and the words alone came from the set I
+fetched to examine with (speakers kept apart from the exam's by clip, not yet by speaker: mended now, running
+again with no exam speaker on the diet, on three seeds). It is not a brain on the page. And the page's words
+(pizza, horse, giraffe) are not in that set at all.
+**What it says to do,** if it holds: the page's brain needs to meet words alone with their things, and **the
+page itself is where that can happen**: it never stops learning, so a thing in view and Kris saying its name
+is exactly this diet in his own voice, through his own microphone, in his own room. That is the alignment he
+asked for, from the other side: not only make the exam like the page, make the page part of the raising.
