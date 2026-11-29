@@ -415,6 +415,18 @@ class StreamBrain:
                 mot = self.moving_places
                 # (`still_draw`, for a diagnosis only: how much what merely stands out, unmoving, draws the eye; 1 as always)
                 still = getattr(self, "still_draw", 1.0)
+                tau = getattr(self, "habituate", 0)
+                if tau:
+                    # (2026-11-29 08:03) `habituate`: what stands out and does not change stops drawing the eye. Each
+                    # place has a measure of how used the eye is to it, rising towards 1 over `habituate` seconds
+                    # while nothing changes there and cut back at once by change there (by the place's share of the
+                    # strongest movement); only what stands out *unmoving* is weighed by it, movement draws as ever.
+                    if getattr(self, "used_to", None) is None or len(self.used_to) != len(sal):
+                        self.used_to = np.zeros(len(sal), np.float32)
+                    self.used_to += (DT / tau) * (1 - self.used_to)
+                    if frame is not None:
+                        self.used_to *= 1 - mot / (mot.max() + 1e-8)
+                    still = still * (1 - self.used_to)
                 drive = (still * sal / (sal.max() + 1e-8) + mot / (mot.max() + 1e-8)) * (1 - self.ior)
             else:
                 drive = sal / (sal.sum() + 1e-8) * (1 - self.ior)

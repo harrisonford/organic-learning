@@ -8281,3 +8281,23 @@ before the teacher's unheard word is asked (chance 0.17):
 the fast link also changes what a sound brings up on the page (what the eye held the last times it was heard),
 which I cannot judge for him. It should go on once he has tried naming as it is, and before the page's brain
 has lived much: after about half an hour of speech heard, naming without it is at 0.69 and falling.
+
+### 2026-11-29 08:04 — The eye gets used to what does not change (said before)
+
+Queue item 4, and the first thing in this eye that would come from its own looking. The diagnosis of 01:23: what
+merely stands out without moving costs the face seven points, and comes back to full strength a second after
+the eye leaves it, for ever. An infant stops being drawn by what stays the same and is drawn again when it
+changes (habituation and its release). Behind a switch (`habituate`, organic/stream.py): each of the nine
+places has a measure of how used the eye is to it, rising towards 1 over some seconds while nothing changes
+there and cut back at once by change there; only what stands out *unmoving* is weighed by it; movement draws
+as ever. One number is mine, the seconds: 5 (infants' looking falls off over seconds to tens of seconds).
+A weakness I can see before running it: "change there" is taken, like everything in this eye, relative to
+the strongest change in view, so in a scene where nothing really moves the least still place never becomes
+familiar. That is the same fault the race had and it will want the same kind of mend.
+**The eye's exam at the page's rate, thirty clips** (as it is: the face in the window 0.79, typical clip 0.84,
+1.74 jumps a second, 29 of 30 above chance; with the hold: 0.81, 0.92, 0.84 jumps, 28 of 30).
+**What I say:** the hold with habituation: **0.83–0.90, typical clip 0.92 or more, 29 or 30 of 30 above
+chance**, 0.5–0.8 jumps a second (the clips where the eye was held elsewhere are, I think, held by something
+bright and still that also flickers a little; if it is instead something that truly moves, a caption
+scrolling, habituation will not free the eye and the count stays at 28). Habituation without the hold: 0.80–
+0.86 with the jumps still at about 1.7.
