@@ -8732,3 +8732,24 @@ honest gain of motion over its shuffled control is 0.015, inside the noise of 48
 **And the eye's contrast (0.23) is worse than looking at the middle (0.33).** A plain centre bias, which infants
 have, would put the eye on the named thing more often than anything the eye does today. That is worth knowing
 before any of this goes on the page: there the hold and the drive from motion already do the work.
+
+### 2026-11-29 12:07 — Kris: better at other voices, from untried biology and the state of the art. A first lab (said before)
+
+**Kris, about 12:00:** "tenemos que mejorar la capacidad de reconocer distintas voces, deep research y probar
+biological mechanisms que no hemos probado; quizás papers del SOTA de voice recognition pueden darnos biological
+hints que funcionan; lo mismo con el ojo y su seguimiento". Two surveys started (RESEARCH_VOICES.md,
+RESEARCH_TRACKING.md). Meanwhile mechanisms I know and have not tried, on the front-end lab (600 strangers' single
+words; the nearest other speaker's clip is the same word; chance 0.10; the pattern in time 0.54; the best so far,
+each moment over its level and five-band smoothing, 0.75):
+`experiments/front_end_lab2.py`: **adaptation** (per-channel energy normalisation, the machine version of the
+auditory nerve's and brainstem's adaptation: each band over a running average of itself, 400 or 100 ms);
+**onset and offset channels**; **spectro-temporal modulations** (the cortical model's rates and scales: the 2D
+spectrum's magnitude, which ignores where in time and frequency a pattern sits); **the talker's long-term
+spectrum taken off**, learned from his other words (extrinsic normalisation); **elastic time** (aligning a slower
+word to a faster one).
+**What I say:** adaptation alone 0.60–0.70, with smoothing 0.70–0.78 (about the best so far: it does by
+adaptation what level division did); onsets alone 0.45–0.55, beside the best +0.00–0.03; modulations alone
+**0.35–0.50** (they discard the order of sounds, and these words differ by order as much as by content) and beside
+the best +0.00–0.04; the talker's spectrum off 0.60–0.68 (better than the clip's own mean, 0.59, by being
+steadier) and with the best 0.74–0.78; elastic time on the best **0.76–0.84**, the largest gain, since eight equal
+spans make a slow "seven" and a fast one misalign.
