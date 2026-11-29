@@ -2732,4 +2732,6 @@ Still Kris's own:
   beats shuffled and no-trace on every seed (+0.02 to +0.04 same object), for the first time; and still keeps less
   than the code it reads (0.135 against 0.143). Depth is the eye's gain; time does its part relative to controls
   only. Neither is in the brain: the deep eye changes the sight code all links are tied to (the next brain raised).
+- 2026-11-29 11:08 The words-out bench with the four-stage eye's code (`CODE=deep`), said before; coding the childhood's
+  9,000 photographs through the stack first (about 12 minutes; kept in out/bench/chunk_lab_deep_codes.npz).
 

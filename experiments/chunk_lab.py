@@ -50,6 +50,44 @@ test_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[:1000
 life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[1000:]]
 codes = np.load("out/live_raised/childhood.npz")["codes"].astype(np.float32)
 life_u = life_u[: len(codes)]
+CODE = os.environ.get("CODE", "eye")
+# (2026-11-29 11:08) CODE=deep: what the eye holds is the four-stage eye's code (experiments/eye_stack_probe.py: S1 as
+# 4 x 4, S3 as 2 x 2, S4 whole, each at unit length, together through a decorrelation settled on the childhood's
+# photographs, as the eye's relay), in place of the one-stage eye's. Worked out once and kept.
+if CODE == "deep":
+    deep_cache = "out/bench/chunk_lab_deep_codes.npz"
+    thumbs_ = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
+    rowmap = {i: r for r, i in enumerate(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
+    if os.path.exists(deep_cache):
+        zc = np.load(deep_cache)
+        deep_life, deep_of = zc["life"], dict(zip(zc["test_ids"].tolist(), zc["test"]))
+    else:
+        import importlib.util, __main__
+        spec = importlib.util.spec_from_file_location("stack", os.path.join(os.path.dirname(__file__), "eye_stack_probe.py"))
+        srcs = open(spec.origin).read().split("# --- pictures to develop on")[0]
+        SK = {"__file__": spec.origin, "__name__": "stack"}
+        exec(compile(srcs, "eye_stack_probe", "exec"), SK)
+        __main__.Stage = SK["Stage"]
+        SK["stages"][:] = pickle.load(open("out/bench/eye_stack_dev_s0.pkl", "rb"))
+
+        def gc(m, grid):
+            h, w, c = m.shape
+            gh, gw = h // grid, w // grid
+            q = m[: gh * grid, : gw * grid].reshape(grid, gh, grid, gw, c).mean(axis=(1, 3)).ravel()
+            return q / (np.linalg.norm(q) + 1e-8)
+
+        def deep(image):
+            ms = SK["maps_of"](np.asarray(thumbs_[rowmap[image]], np.float32) / 255)
+            return np.concatenate([gc(ms[0], 4), gc(ms[2], 2), gc(ms[3], 1)]).astype(np.float32)
+
+        deep_life = np.stack([deep(u["image"]) for u in life_u])
+        test_ids = sorted({u["image"] for u in test_u})
+        deep_test = np.stack([deep(i) for i in test_ids])
+        np.savez(deep_cache, life=deep_life, test=deep_test, test_ids=np.array(test_ids))
+        deep_of = dict(zip(test_ids, deep_test))
+    from organic.cortex2 import Relay
+    relay_ = Relay(0.002).settle(deep_life)
+    codes = np.stack([relay_(x) for x in deep_life]).astype(np.float32)
 clean = lambda text: " " + "".join(ch for ch in text.lower() if ch in KEYS).strip() + " "  # noqa: E731
 run = lambda s: zlib.crc32(s.encode()) % UNITS  # noqa: E731
 
@@ -139,7 +177,7 @@ for w in WORDS:
     us = [u for u in test_u if {w, w + "s"} & words_of[u["image"]]][:N]
     got = {m: [] for m in tot}
     for u in us:
-        v = cortex.whole(np.asarray(thumbs[row_of[u["image"]]]).astype(np.float32) / 255, 4).astype(np.float32) - M
+        v = (relay_(deep_of[u["image"]]) if CODE == "deep" else cortex.whole(np.asarray(thumbs[row_of[u["image"]]]).astype(np.float32) / 255, 4)).astype(np.float32) - M
         for m in tot:
             a = answer(v, m)
             got[m].append(a)

@@ -8652,3 +8652,16 @@ CORe50's held-out sessions (another room and light); the nearest frame from anot
   *relative to its controls* and does not yet add to what depth gives. Neither is in the brain. Putting the
   deep stack into the brain would change the sight code every link is tied to, so it waits for the next brain
   that is raised, and for Kris.
+
+### 2026-11-29 11:08 — Does the deeper eye help a word come out? (said before)
+
+`experiments/chunk_lab.py` with `CODE=deep`: the same benches as 09:10–09:13 (a word chosen whole by what is in
+mind; read against the noise of its uses), with what the eye holds being the four-stage eye's code (S1 4 × 4,
+S3 2 × 2, S4 whole, through a decorrelation settled on the childhood's photographs) in place of the one-stage
+eye's. With the one-stage eye: an unseen photograph named 0.12, a word of its captions 0.22; a typed question
+answered with its thing 0.40; dog photographs 1.15 times as alike as chance photographs.
+**What I say:** the unseen photograph's name **0.15–0.25** and a word of its captions 0.28–0.40; dogs 1.3–1.6 times
+chance; the typed question about the same (0.35–0.50: that path runs through the letters' link, where the eye's
+code matters less). If the name stays near 0.12, a deeper eye that sorts crops better does not yet sort the
+childhood's whole photographs by what is in them, and the eye's diet (looking at things) matters more than its
+depth.
