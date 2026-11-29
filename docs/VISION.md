@@ -8973,3 +8973,20 @@ by side, the first's sound, the speaking face left and right in turn.
 face and on the silent one about equal (each 0.25–0.35); with `SYNC=1` the speaking face **0.05–0.15 above** the
 silent one, the eye in the speaking face's half 0.55–0.65; `SYNC=3` more (0.60–0.70) unless the noisy draw makes
 the eye wander (jumps up by more than half). On the one-face exam `SYNC=1` changes little (0.66–0.72).
+
+**Added 14:36, the eye's draw from synchrony on two faces** (thirty pairs, the page's rate, the hold):
+
+| | middle on the speaking face | on the silent face | in the speaking face's half | jumps a second |
+|---|---|---|---|---|
+| no synchrony | 0.28 | 0.26 | 0.50 | 0.89 |
+| `SYNC=1` | 0.29 | 0.24 | 0.52 | 1.03 |
+| `SYNC=3` | 0.27 | 0.24 | 0.52 | 0.98 |
+| one face, `SYNC=1` | 0.65 (0.68 without) | | | 0.98 (0.84) |
+
+- Said: the speaking face 0.05–0.15 above the silent one and the half 0.55–0.65: **wrong** (0.03–0.05 above; the
+  half 0.52); `SYNC=3` no more than 1; on one face a little worse (0.65 against 0.68) and jumpier.
+- **The draw itself is right; the eye does not use it.** Read alone on the same clips (out/tmp/sync_diag.py), the
+  speaking face's column draws more than the silent one's in 0.67 of frames (τ 1 s; 0.72 at 2 or 4 s), by 0.10
+  on a scale where motion and contrast each reach 1. Tripling it changed nothing, so it is not the weight. Next,
+  where the eye's time goes (the column of each face, or straddling both), with no synchrony and with a draw ten
+  times as strong, as a diagnosis only.

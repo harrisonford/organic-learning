@@ -117,7 +117,7 @@ say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pur
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
 still_in, still_on = [], []
-on_silent, half_talk = [], []
+on_silent, half_talk, columns = [], [], np.zeros(3)
 for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
     used += 1
     used_pages.append(page)
@@ -145,6 +145,8 @@ for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
             sx, sy, sw, sh = silent[min(step // 100, len(silent) - 1)]
             hit_silent.append(bool(sx * H <= c + side / 2 < (sx + sw) * H and sy * H <= r + side / 2 < (sy + sh) * H))
             in_half.append(bool((c + side / 2 < H / 2) == (x < 0.5)))  # the window's middle is in the speaking face's half
+            col = int(np.clip(round(c / (H / 4)), 0, 2))  # the speaking face's column (0), the middle (1), the silent face's (2)
+            columns[(col if x < 0.5 else 2 - col)] += 1
         if was is not None and now != was:
             stays[was].append(run * 0.01)
             run = 0
@@ -164,6 +166,7 @@ inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_
 say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
 if TWO:
+    say(f"the eye's time by column: the speaking face's {columns[0] / columns.sum():.2f}, straddling both {columns[1] / columns.sum():.2f}, the silent face's {columns[2] / columns.sum():.2f}")
     say(f"TWO FACES, THE SOUND OF ONE: the window's middle on the speaking face {on_face.mean():.2f}, on the silent face {np.mean(on_silent):.2f}; in the speaking face's half {np.mean(half_talk):.2f} (above half in {np.mean(np.asarray(half_talk) > 0.5):.2f} of the clips)")
 say(f"A STILL EYE ON THE MIDDLE WINDOW: the face's centre inside it {np.mean(still_in):.2f}; its middle on the face {np.mean(still_on):.2f}")
 say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
