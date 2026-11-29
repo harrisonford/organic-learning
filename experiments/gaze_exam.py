@@ -80,6 +80,7 @@ b.hold = os.environ.get("HOLD", "0") != "0"
 b.template = os.environ.get("TEMPLATE", "0") != "0"
 b.template_fovea = os.environ.get("TEMPLATE", "0") == "fovea"
 b.template_draw_only = os.environ.get("TEMPLATE", "0") == "draw"
+b.hold_where_is = os.environ.get("HOLD_HERE", "0") != "0"  # (2026-11-29 13:14) the hold where the eye actually is
 b.template_fovea = b.template_fovea or b.template_draw_only
 b.template = b.template or b.template_fovea  # (2026-11-29 12:54) a template of what the eye holds (organic/stream.py)  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
 say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}; the race's rate {b.eye.rate:g}; used to what does not change over {b.habituate:g} s; a template of what it holds: {'yes' if b.template else 'no'}")

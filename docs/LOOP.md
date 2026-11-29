@@ -2774,4 +2774,6 @@ Still Kris's own:
 - 2026-11-29 13:13 **A template of what the eye holds: pursued, it hurts** (the window's middle on the face 0.46 / 0.52
   for window / fovea templates, against the hold's 0.68); as a hold only, nothing (0.68). It drifts onto the ground;
   motion keeps the eye on a talking face. Not adopted. The eye needs a sense of a thing against its ground first.
+- 2026-11-29 13:17 The hold taken where the eye actually is: no change (0.68). The eye's afternoon: of the tracking
+  survey's mechanisms tried (a template pursued or holding; the hold's place), none beats the hold alone. Report to Kris.
 

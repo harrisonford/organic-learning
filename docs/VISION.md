@@ -8898,3 +8898,12 @@ face in the window 0.82, 0.84 jumps a second, stays 1.15 s):
   has no target. Not adopted; the switches stay off. The survey's sixth (a learned kind of thing worth staying on,
   taught by the ear's synchrony and the eye's own stays) is where that lives, and a still talker's face is where the
   eye's motion anchor fails.
+
+**13:14, a small correction the survey found (its second, last clause), said before:** the hold is taken from the
+grid place the eye last jumped to, though pursuit may have carried the eye most of the way to another; now from
+the place nearest to where the eye is (`HOLD_HERE=1`). **What I say:** small: the window's middle on the face
+0.68–0.72, jumps within 0.1 of 0.84.
+**Added 13:17:** the window's middle on the face 0.68, jumps 0.78, the face in the window 0.81: **as said, small:
+no change.** (Stays with the face read 0.91–1.15 s across runs of the same eye on the same clips: the eye's cortex
+answers beside the clock in its own thread, so runs differ a little; the middle on the face does not move.) Kept
+behind its switch, off.

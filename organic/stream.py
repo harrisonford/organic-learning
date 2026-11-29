@@ -486,7 +486,12 @@ class StreamBrain:
             # hold the saccade cells down), so the eye stays while what it is on outdraws the rest; noise still lets it
             # go. Two earlier forms (dividing by the strongest of all; measuring the others outside the window) did
             # little or harm (docs/VISION.md 00:55, 01:23). Off unless asked.
-            own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
+            here = self.where
+            if getattr(self, "hold_where_is", False) and self.pursuit_tau and self.pos is not None:
+                # (2026-11-29 13:14) the hold is the drive of the place the eye is actually at after pursuit has carried
+                # it (the nearest of the nine), not of the grid place it last jumped to (docs/RESEARCH_TRACKING.md 2)
+                here = int(np.argmin([(p_[0] - self.pos[0]) ** 2 + (p_[1] - self.pos[1]) ** 2 for p_ in self.places]))
+            own = float(drive[here] / max(1 - self.ior[here], 1e-6)) if getattr(self, "hold", False) else 0.0
             if getattr(self, "template", False) and getattr(self, "hold", False):
                 # (2026-11-29 12:54) while the held thing is found again with confidence, it keeps a draw of its own (as
                 # strong as the strongest place, times the confidence), even when it stands still
