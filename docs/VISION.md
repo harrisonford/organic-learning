@@ -8991,7 +8991,7 @@ the eye wander (jumps up by more than half). On the one-face exam `SYNC=1` chang
   where the eye's time goes (the column of each face, or straddling both), with no synchrony and with a draw ten
   times as strong, as a diagnosis only.
 
-**Added 14:55, where the synchrony goes.** On the thirty pairs with a draw ten times as strong (a diagnosis):
+**Added 14:54, where the synchrony goes.** On the thirty pairs with a draw ten times as strong (a diagnosis):
 saccades land on the speaking face's column 0.41, the middle 0.27, the silent face's 0.33 (the draw's gap inside
 the eye 0.074, the bare rule's: the draw is computed right; checked on one pair, 0.221 in both); **but the eye's
 time is 0.34 / 0.36 / 0.30**: after landing, pursuit carries it into the middle, straddling both faces. Pursuit
