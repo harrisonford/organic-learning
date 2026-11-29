@@ -1,5 +1,5 @@
 """Depth with a reason to differ: a second layer of the eye that learns from video in order, with a trace.
-(2026-11-29 09:20; docs/VISION.md 09:16, 09:20; docs/RESEARCH_VISION_VIDEO.md; Földiák 1991, Wallis & Rolls 1997.)
+(2026-11-29 09:19; docs/VISION.md 09:16, 09:19; docs/RESEARCH_VISION_VIDEO.md; Földiák 1991, Wallis & Rolls 1997.)
 
 The eye's code is one layer of 256 filters on 5 x 5 windows of pixels (out/bench/cortex_ph_d_s0.pkl): it puts the
 crops of a thing together by colour and texture (zebras 14 times chance) and hardly by shape (dogs 1.6). A second

@@ -8504,7 +8504,7 @@ alone 2.01. Said: the eye 2.5–4.0, the pixels 1.8–2.5, dogs 1.5–2.5, cats 
   This is the queue's video item for the eye, now with a measure to judge it by (the crops' lift, dogs and cats
   first), and it is the next build.
 
-### 2026-11-29 09:20 — A second layer for the eye that learns from video with a trace (said before)
+### 2026-11-29 09:19 — A second layer for the eye that learns from video with a trace (said before)
 
 The eye's code is one layer of 256 filters on 5 × 5 windows of pixels. That a single layer of local filters codes
 colour and texture is what it is; a second layer developed on still photographs added almost nothing on the
