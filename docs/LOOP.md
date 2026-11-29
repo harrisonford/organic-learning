@@ -73,6 +73,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-units-own2`** (2026-11-28 21:55; about 40 minutes): each cell's own threshold with the target halved, with
+  each cell its own target, then whole lives → out/bench/units_own2_*.log. Said before: VISION.md 21:55.
+- (READ 21:54: `organic-units-own`: ranks 370 / 380 / 384 at steps 0.01 / 0.03 / 0.1; the count 338–364.)
 - **`organic-units-own`** (2026-11-28 21:35; about 10 minutes): each cell's own threshold in place of the count, three
   steps → out/bench/units_own_step*.log. Said before: VISION.md 21:35.
 - (READ 21:34: `organic-units-seeds`: full 0.085 / 0.069 / 0.082; shaped quarter 0.072 / 0.077 / 0.082.)
@@ -2449,4 +2452,8 @@ Still Kris's own:
 - 2026-11-28 21:35 **Three seeds:** the layer wired by use (a quarter of the links) 0.077 on average, the full
   reading 0.079, the prototypes 0.089: the wiring by use costs nothing, both a little under the prototypes. **Each
   cell's own threshold** in place of the count is on the bench, said before.
+- 2026-11-28 21:55 **Second survey read** (docs/RESEARCH_HOMEOSTASIS.md; VISION.md 21:37): homeostasis real, slow,
+  per cell; equal use is not biology; no reader in the brain is a flat sum over a word. **Each cell's own
+  threshold does the count's work** (ranks 370–384 against 338–364; none idle); the target turned out to set the
+  layer's sparseness. Next on the bench, said before: the target halved, each cell its own target, whole lives.
 

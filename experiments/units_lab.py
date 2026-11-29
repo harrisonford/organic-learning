@@ -43,6 +43,9 @@ BORN, TURN = float(os.environ.get("BORN", 0)), float(os.environ.get("TURN", 0))
 # stretch, in place of the count against the layer's average (HOMEO). A cell that has been active more than its
 # target becomes harder to drive, one that has been idle easier, each by its own history alone.
 OWN, TARGET = float(os.environ.get("OWN", 0)), float(os.environ.get("TARGET", 0.003))
+# (2026-11-28 21:55) TSPREAD=<sigma>: each cell's target rate is its own, log-normally spread about TARGET (cortical
+# rates span a thousandfold and each cell returns to its own: docs/RESEARCH_HOMEOSTASIS.md A). 0: one target for all.
+TSPREAD = float(os.environ.get("TSPREAD", 0))
 unit = lambda X: X / (np.linalg.norm(X, axis=-1, keepdims=True) + 1e-8)  # noqa: E731
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -99,6 +102,7 @@ class Fly:
         self.W /= np.linalg.norm(self.W, axis=1, keepdims=True)
         self.shaped, self.use, self.share = shaped, np.zeros(k), []
         self.T = np.zeros(k, np.float32)  # each unit's own threshold (OWN)
+        self.target = (TARGET * np.exp(TSPREAD * self.r.standard_normal(k) - TSPREAD ** 2 / 2)).astype(np.float32) if TSPREAD else TARGET
         self.exc = np.zeros(k, np.float32)  # each unit's own excitability: wanders slowly, a little up when it has taken part
 
     def settle(self, Dr):
@@ -133,7 +137,7 @@ class Fly:
             sd = float(d.std()) + 1e-8
             a = self.settle((d + EXC * sd * self.exc - self.T - HOMEO * (self.use / (self.use.mean() + 1e-8) - 1))[None])[0]
             if OWN:
-                self.T += OWN * (a / (a.max() + 1e-8) - TARGET)
+                self.T += OWN * (a / (a.max() + 1e-8) - self.target)
             self.share.append(float((a > 0).mean()))
             act = np.nonzero(a > 0)[0]
             if len(act):

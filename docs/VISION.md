@@ -7154,3 +7154,33 @@ it could not verify is listed at its end). Against what the bench found:
   brakes).
 - **Young cells** are excitable and broadly tuned, then refine; recruiting on mismatch remains a model, and
   adult neurogenesis in people remains contested.
+
+### 2026-11-28 21:55 — Each cell's own threshold does the count's work; next, each cell's own target (said before)
+
+The shaped quarter at 2,500 captions; the count against the layer's average gave ranks 338, 364, 347 on three
+seeds.
+
+| each cell's own threshold, step | score | median rank | units answering a stretch | half of all activity on (of 2,048) |
+|---|---|---|---|---|
+| 0.01 | 0.036 | 370 | about 5 | 975 |
+| 0.03 | 0.031 | 380 | about 6 | 987 |
+| 0.1 | 0.032 | 384 | about 7 | 986 |
+
+- Said: 0.03 the same within the noise (rank 330–380: at its edge); 0.01 worse (360–410: in range, but it is
+  the *best* of the three, so my reason, that a slow step fails at the start, was wrong); 0.1 as 0.03.
+- **A threshold that knows only its own cell's history keeps the layer in use as the count did**: none idle,
+  the same evenness. The strong early round-robin of the count was not needed.
+- It stands ten to forty places of rank behind the count, and one cause is visible: the thresholds all fell
+  (to about −0.3 to −0.8) because the target I gave, three in a thousand, is more than a stretch gives a unit
+  when three answer to different degrees; the layer made up the difference by letting five to seven answer,
+  and larger sets blur. As said before the run: the target is in the end the layer's sparseness.
+
+**Next, said before** (step 0.01):
+1. The target halved (0.0015), so that about three answer again. **Rank 345–375, a little better than 370.**
+2. The same with **each cell its own target**, spread log-normally about that mean (a spread of one natural
+   log unit: a tenfold range between the busy and the quiet tenths), as cortex's rates are spread. Then use
+   will not be equal: **half of all activity on about a quarter of the units instead of nearly half.** The
+   score: I do not know which way it goes and say so; my guess is little change, **rank within 25 of the
+   first.** Biology's unequal use stays in whatever it costs, unless the cost is large (more than 60 places),
+   in which case that is a finding to understand, not a setting to quietly drop.
+3. Whole lives of both (the count gave 0.072 / 0.077 / 0.082). **0.06–0.08.**
