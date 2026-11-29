@@ -2694,4 +2694,8 @@ Still Kris's own:
   at best, an unseen photograph named 0.12. What limits it is the eye: dog photographs are hardly more alike in its
   code than any photographs (1.15 times chance; "the"-captions 1.73). The words-out bench stops until the eye is
   better; a measure of the eye first.
+- 2026-11-29 09:16 **A measure of the eye** (`experiments/eye_lab.py`): on whole photographs its code puts things
+  together 2.19 times chance (pixels 1.70), on things looked at 3.22 (pixels 2.16); dogs 1.1 and 1.6, cats 2.1,
+  chairs 1.9, against zebras 14, aeroplanes 13. A colour-and-texture eye. Next build: the eye learning from video
+  with a trace (what stays the same while it moves), judged by the crops' lift.
 

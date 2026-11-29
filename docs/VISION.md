@@ -8459,3 +8459,47 @@ lets common ones); and then what limits naming is the eye. A typed question is a
 times in ten, and never for "where is the ...". **Not built into anything; the words-out bench stops here until
 the eye is better**, and the eye goes up the queue: a measure first (how far the eye's code tells things apart
 beyond colour and texture), then the video work the queue has had since the 27th.
+
+### 2026-11-29 09:14 — How far the eye tells things apart beyond colour and texture (said before)
+
+`experiments/eye_lab.py`: 6,000 photographs of the childhood at the eye's 64 pixels; for twenty things named in
+captions, among each photograph's ten nearest in a code, the share that are of the same thing, over chance
+("lift"; 1 = the code does not put them together). The eye's code against the pixels themselves, the pixels at
+8 × 8 (where the colours are), and a colour histogram (colours only).
+**What I say:** the eye's lift a little over the pixels' and the 8 × 8 pixels' (median **1.3–2.0** against 1.2–1.7),
+highest for things of one colour and setting (pizza, giraffe, train, elephant, sheep: 2–5), lowest for dogs,
+cats, men, women, tables (1.0–1.5); the colour histogram close behind the eye. If the eye is no better than the
+8 × 8 pixels, the prepared cortex adds nothing a child's first look at colour would not, and the eye's work
+should start from what tells things apart in moving pictures (the queue's video item), not from tuning this
+cortex.
+
+**Added 09:16, the whole photographs** (median lift over twenty things; `out/bench/eye_lab_s0.log`): the eye's code
+**2.19**, the pixels 1.70, the pixels at 8 × 8 1.70, a colour histogram 1.60 (I said the eye 1.3–2.0, the pixels
+1.2–1.7, the histogram close behind: the eye a little over). The eye does add something, and only for things
+that come with their own setting: pizza 6.6, elephants 6.5, aeroplanes 6.2, sheep 4.7, trains and giraffes 3.8.
+**For dogs 1.1 (the pixels 1.4), houses 0.8, men 1.2, women 1.3: nothing.** The eye's code of a whole photograph
+is a code of the scene; a dog is a small thing in any scene.
+**But the eye does not see whole photographs when it lives; it looks at a thing.** On the page the thing held up
+was in the eye's window 0.85 of the time. So the same measure on things as the eye has them when it looks at
+them (COCO's outlined things cut out, 64 × 64; `CROPS=1`), twenty things, 6,000 crops.
+**What I say:** everything higher, and the eye's margin over the pixels wider: **the eye's median 2.5–4.0, the
+pixels 1.8–2.5; dogs 1.5–2.5, cats 2–3.** If dogs stay near 1 even when the eye is on the dog, the cortex does not
+tell a dog from a cat or a chair at all, and the eye must learn what things are from how they move and change
+(the video work), not only where to look.
+
+**Added 09:16, the things as the eye has them when it looks at them** (6,000 COCO crops of twenty things;
+`out/bench/eye_lab_crops_s0.log`): median lift **the eye 3.22**, the pixels 2.16, the pixels at 8 × 8 2.11, colour
+alone 2.01. Said: the eye 2.5–4.0, the pixels 1.8–2.5, dogs 1.5–2.5, cats 2–3: all held (dogs at the low end).
+- **Where the eye looks matters**: on the thing, half again the lift it has on the whole photograph (3.22 against
+  2.19), and its margin over the pixels widens (1.5 times them, against 1.3). The childhood gave the eye whole
+  photographs; the page gives it a thing held up. That alone says the page is the better diet for the eye.
+- **What the eye still does not tell apart is what has a shape and no colour of its own**: dogs 1.6, chairs 1.9,
+  cats 2.1, couches 2.2; against zebras 14.2, aeroplanes 12.7, sheep 8.2, pizza 7.4, buses 6.9. Stripes, sky,
+  wool, a round red thing: colour and texture. A dog is a shape that bends; this cortex was developed on still
+  photographs by a local rule that finds what co-occurs within a patch, and a dog's parts co-occur with nothing
+  in particular.
+- **What biology and the video survey give for that:** a thing is what stays the same while it moves. Units that
+  learn with a trace of their own recent activity (Földiák 1991; slowness, temporal contiguity) come to answer the
+  same thing across its turns and bends, which is what a dog needs and what a still photograph cannot teach.
+  This is the queue's video item for the eye, now with a measure to judge it by (the crops' lift, dogs and cats
+  first), and it is the next build.
