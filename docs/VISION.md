@@ -8181,7 +8181,7 @@ the page: **a photograph filling the eye, three namings: 0.85–1.00; a picture 
 If it teaches as well as the grafted brain and reads its own voice better, it is the candidate for the page
 after Kris has tried what is there.
 
-### 2026-11-29 07:16 — The brain born with everything: it reads strangers best, and cannot be taught a name. Why, and what follows
+### 2026-11-29 07:15 — The brain born with everything: it reads strangers best, and cannot be taught a name. Why, and what follows
 
 `out/live_raised_all`: the normalising front end, sound units for runs wired by use, a layer for single stretches
 from birth, recall by each unit's own link; the hosted brain's childhood.
