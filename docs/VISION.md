@@ -8665,3 +8665,12 @@ chance; the typed question about the same (0.35–0.50: that path runs through t
 code matters less). If the name stays near 0.12, a deeper eye that sorts crops better does not yet sort the
 childhood's whole photographs by what is in them, and the eye's diet (looking at things) matters more than its
 depth.
+
+**Added 11:26, the words-out bench with the four-stage eye's code** (`out/bench/chunk_lab_deep_log`, codes kept in
+out/bench/chunk_lab_deep_codes.npz): an unseen photograph's name **0.14** (chunks used twenty times or more: **0.17**;
+the one-stage eye 0.12 and 0.13); a word of its captions 0.24 and 0.28 (0.22 and 0.27); a typed question answered
+with its thing 0.42 (0.40), with a word of the question 0.40 (0.25). Said: the name 0.15–0.25, a caption word
+0.28–0.40, the question 0.35–0.50: **at the low edge, or just under.** The deeper eye that sorts crops of things a
+third better sorts the childhood's *whole* photographs only a little better by what is in them. As I said it
+might: what the eye was given matters more than its depth. The childhood gave it whole photographs (by my design:
+live_childhood.py hands the eye the photograph whole, "as bookkeeping", where on the page it looks at a part).
