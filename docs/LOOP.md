@@ -81,6 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-gaze-template`** (2026-11-29 12:55; about 30 minutes): the eye's exam with a template of what it holds, with
+  and without the hold → out/bench/gaze_exam_template_{hold,nohold}.log. Said before: VISION.md 12:55.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2765,4 +2767,8 @@ Still Kris's own:
 - 2026-11-29 12:42 **Graded frame units in the page-like bench:** strangers' words alike (0.44) but no better on the
   exam (single words 0.19 without the diet, 0.62 with it; captions worse). The lever stays the diet. Waiting for the
   tracking survey.
+- 2026-11-29 12:55 **The tracking survey read** (docs/RESEARCH_TRACKING.md): the eye has no template of what it is on.
+  A still middle window beats the eye on "face in window" (0.84 vs 0.82): the headline measure is now the window's
+  middle on the face (eye 0.68, still middle 0.49). A template of what the eye holds built behind a switch; exam
+  running, said before.
 

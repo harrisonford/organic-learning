@@ -355,6 +355,45 @@ class StreamBrain:
             return self.view if getattr(self, "view", None) is not None else self.cortex.whole(w, 4)
         return self.cortex.whole(w, 4)
 
+    def _template_target(self):
+        """(2026-11-29 12:54) `template`: a template of what the eye holds, learned while it holds it, and pursuit of
+        where it is now (docs/RESEARCH_TRACKING.md 1-2: what every working tracker has and this eye lacked; in the
+        animal, a template held in V4/IT and priming of what was just looked at). The frame at a quarter of its size;
+        the window the eye is on there; each new frame, the place within six cells of it where the frame is most like
+        the template (normalised correlation), and how far that peak stands out from the rest (the peak-to-sidelobe
+        ratio, PSR). The template moves towards what is at the peak by an eighth a frame, a slow copy by a hundredth,
+        only while the peak stands out; a saccade starts a new template at the new place. Gives (target, confidence)."""
+        H = self.frame.shape[0]
+        f = 4
+        Hs, ws = H // f, (H // 2) // f
+        small = self.frame[: Hs * f, : Hs * f].reshape(Hs, f, Hs, f, -1).mean(axis=(1, 3))
+        r0, c0 = int(round(float(self.pos[0]) / f)), int(round(float(self.pos[1]) / f))
+        r0, c0 = min(max(r0, 0), Hs - ws), min(max(c0, 0), Hs - ws)
+
+        def patch(r, c):
+            v = small[r: r + ws, c: c + ws].ravel()
+            v = v - v.mean()
+            return v / (np.linalg.norm(v) + 1e-6)
+
+        if getattr(self, "tmpl", None) is None or getattr(self, "tmpl_where", None) != self.where:
+            self.tmpl, self.tmpl_slow, self.tmpl_where = patch(r0, c0), patch(r0, c0), self.where
+            return None, 0.0
+        R = 6
+        spots = [(r, c) for r in range(max(0, r0 - R), min(Hs - ws, r0 + R) + 1) for c in range(max(0, c0 - R), min(Hs - ws, c0 + R) + 1)]
+        P = np.stack([patch(r, c) for r, c in spots])
+        score = P @ self.tmpl
+        k = int(np.argmax(score))
+        pr, pc = spots[k]
+        far = np.array([abs(r - pr) > 1 or abs(c - pc) > 1 for r, c in spots])
+        side = score[far] if far.any() else score
+        psr = float((score[k] - side.mean()) / (side.std() + 1e-6))
+        conf = float(np.clip((psr - 3.0) / 5.0, 0.0, 1.0))
+        if conf > 0:
+            self.tmpl = self.tmpl + 0.125 * (P[k] - self.tmpl)
+            self.tmpl = self.tmpl / (np.linalg.norm(self.tmpl) + 1e-6)
+            self.tmpl_slow = self.tmpl_slow + 0.01 * (P[k] - self.tmpl_slow)
+        return np.array([pr * f, pc * f], np.float32), conf
+
     def _pursuit_target(self):
         """Where pursuit carries the eye: the fixated half centred on the centre of the motion within the eye's own
         field (the half it is on and a quarter of it around), or None when nothing there moves."""
@@ -407,6 +446,10 @@ class StreamBrain:
                     if self.pos is None:
                         self.pos = np.array(self.places[self.where][:2], np.float32)
                     self.target = self._pursuit_target()
+                    if getattr(self, "template", False):
+                        t_, self.tmpl_conf = self._template_target()
+                        if t_ is not None and self.tmpl_conf > 0:
+                            self.target = t_
             self.view = self._see()
         if self.frame is not None:
             self.ior *= np.exp(-DT / 1.0)
@@ -438,6 +481,10 @@ class StreamBrain:
             # go. Two earlier forms (dividing by the strongest of all; measuring the others outside the window) did
             # little or harm (docs/VISION.md 00:55, 01:23). Off unless asked.
             own = float(drive[self.where] / max(1 - self.ior[self.where], 1e-6)) if getattr(self, "hold", False) else 0.0
+            if getattr(self, "template", False) and getattr(self, "hold", False):
+                # (2026-11-29 12:54) while the held thing is found again with confidence, it keeps a draw of its own (as
+                # strong as the strongest place, times the confidence), even when it stands still
+                own = max(own, float(getattr(self, "tmpl_conf", 0.0)) * float(drive.max()))
             drive[self.where] = 0.0  # a saccade goes elsewhere
             k = self.eye.step(drive, hold=own) if self.blind <= 0 else None
             if k is not None:

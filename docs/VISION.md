@@ -8849,3 +8849,22 @@ diet 0.25–0.40** (now 0.19, chance 0.17); with the diet above the stretch unit
 - **So on the page's own exam, once more, what carries a stranger's word to its thing is what the word was met
   with: alone, with the thing in view.** The grain of the units is not the lever; I keep the stretch units and the
   night's single-stretch layer, and the frame units stay a bench result.
+
+### 2026-11-29 12:55 — The tracking survey; the still middle as a baseline; a template of what the eye holds (said before)
+
+`docs/RESEARCH_TRACKING.md` (an agent's; about 35 sources opened in full by its sub-agents, the rest abstracts or
+summaries, listed). **Its main finding: nothing in the eye is about the thing it is on.** Every tracker that works,
+and every account of primate pursuit, has three things the eye lacks: a template of the target learned from it, a
+velocity that outlives the motion signal, and a check after each jump. Its first advice, no mechanism: score a
+still eye on the middle window. Done, on the written list of thirty clips: **a still middle window has the face's
+centre inside it 0.84 of the time, more than the eye (0.82)**; so "face in the window" cannot see following. The
+measure that can: **the window's middle on the face: the eye with the hold 0.68, a still middle 0.49.** That is
+the headline from now on.
+**Built, behind a switch** (`template`, organic/stream.py): a template of what the eye holds (the window at a
+quarter size, zero-mean, unit length), learned while it holds it (an eighth a frame; a slow copy at a hundredth),
+only while the match stands out (peak-to-sidelobe ratio over 3; MOSSE's rule read as a Hebbian one); pursuit goes
+to where the template is found within six cells, in place of drifting towards any motion; a saccade starts a new
+template; and while the held thing is found with confidence it keeps a draw of its own in the race even when it
+stands still. Numbers from the survey (MOSSE's 0.125), the 6 cells and the 3 mine.
+**What I say** (the survey's figures, which I adopt): the window's middle on the face **0.73–0.83** (from 0.68), a
+stay with the face **1.5–2.5 s** (from 1.15), jumps 0.5–0.75 a second (from 0.84), no more clips lost.

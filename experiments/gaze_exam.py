@@ -76,10 +76,12 @@ if os.environ.get("EYE_RATE"):  # (2026-11-29 01:57) the page runs its eye at 1.
     b.eye.rate = float(os.environ["EYE_RATE"])
 b.still_draw = float(os.environ.get("STILL", 1))  # a diagnosis: how much what stands out without moving draws the eye
 b.habituate = float(os.environ.get("HABIT", 0))  # (2026-11-29 08:03) seconds for what does not change to stop drawing the eye; 0: never
-b.hold = os.environ.get("HOLD", "0") != "0"  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
-say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}; the race's rate {b.eye.rate:g}; used to what does not change over {b.habituate:g} s")
+b.hold = os.environ.get("HOLD", "0") != "0"
+b.template = os.environ.get("TEMPLATE", "0") != "0"  # (2026-11-29 12:54) a template of what the eye holds (organic/stream.py)  # (2026-11-29 00:32) the fixated place takes part in the race (organic/stream.py)
+say(f"the brain of {HOME}: {b.t / 3600:.1f} hours old; its eye: nine places, pursuit {'on' if b.pursuit_tau else 'off'}, a drive from change {'on' if getattr(b, 'motion_drive', False) else 'off'}, held by what it is on: {'yes' if b.hold else 'no'}; what stands out unmoving draws by {b.still_draw:g}; the race's rate {b.eye.rate:g}; used to what does not change over {b.habituate:g} s; a template of what it holds: {'yes' if b.template else 'no'}")
 QUIET = np.zeros(64, np.float32)
 inside, chance, on_face, stays, used, area, jumps, steps = [], [], [], {True: [], False: []}, 0, [], 0, 0
+still_in, still_on = [], []
 for v in videos:
     if used >= N:
         break
@@ -93,6 +95,7 @@ for v in videos:
     used += 1
     used_pages.append(v["page"])
     hit, hit_face, base, run, was = [], [], [], 0, None
+    mid_in, mid_on = [], []  # (2026-11-29 12:50) a still eye on the middle window, as a baseline (docs/RESEARCH_TRACKING.md)
     for step in range(min(len(rows), 5 * len(frames))):
         frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
         jumps += sum(1 for e in b.step(frame, rows[step] if SOUND else QUIET) if e[0] == "saccade")
@@ -107,12 +110,15 @@ for v in videos:
         now = bool(c <= fx < c + side and r <= fy < r + side)  # the face's centre is inside the eye's window
         hit.append(now)
         hit_face.append(bool(x * H <= c + side / 2 < (x + w) * H and y * H <= r + side / 2 < (y + h) * H))  # the window's middle is on the face
+        mid_in.append(bool(H / 4 <= fx < 3 * H / 4 and H / 4 <= fy < 3 * H / 4))
+        mid_on.append(bool(x * H <= H / 2 < (x + w) * H and y * H <= H / 2 < (y + h) * H))
         base.append(np.mean([pc <= fx < pc + side and pr <= fy < pr + side for pr, pc, _ in b.places]))
         if was is not None and now != was:
             stays[was].append(run * 0.01)
             run = 0
         run, was = run + 1, now
     inside.append(np.mean(hit)), chance.append(np.mean(base)), on_face.append(np.mean(hit_face)), area.append(float((boxes[:, 2] * boxes[:, 3]).mean()))
+    still_in.append(np.mean(mid_in)), still_on.append(np.mean(mid_on))
 live.sight.stop = True
 if not os.path.exists(CLIPS):
     json.dump(used_pages, open(CLIPS, "w"))
@@ -121,6 +127,7 @@ elif used_pages != json.load(open(CLIPS)):
 inside, chance, on_face = np.asarray(inside), np.asarray(chance), np.asarray(on_face)
 say(f"{used} clips of one person speaking to a camera, {SECONDS} s each" + ("" if SOUND else ", THE SOUND OFF") + f"; the face takes {np.mean(area):.2f} of the frame")
 say(f"the face's centre is inside the eye's window for {inside.mean():.2f} of the time (a place at chance: {chance.mean():.2f}); above chance in {np.mean(inside > chance):.2f} of the clips; quartiles over clips {np.percentile(inside, 25):.2f} / {np.median(inside):.2f} / {np.percentile(inside, 75):.2f}")
+say(f"A STILL EYE ON THE MIDDLE WINDOW: the face's centre inside it {np.mean(still_in):.2f}; its middle on the face {np.mean(still_on):.2f}")
 say(f"the middle of the eye's window is on the face itself for {on_face.mean():.2f} of the time (the face's share of the frame: {np.mean(area):.2f})")
 say(f"the eye jumps {jumps / (steps * 0.01):.2f} times a second (a fixation lasts {steps * 0.01 / max(jumps, 1):.2f} s on average)")
 say(f"a stay with the face in the window lasts {np.median(stays[True]) if stays[True] else 0:.2f} s (median; {len(stays[True])} stays); a stay without it {np.median(stays[False]) if stays[False] else 0:.2f} s ({len(stays[False])})")
