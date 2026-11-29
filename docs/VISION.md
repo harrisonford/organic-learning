@@ -7655,7 +7655,7 @@ sound off (the eye has no use for sound yet); stays with the face of 0.4–0.8 s
 half a minute of his own camera as he sits at the page, kept by his leave for the exam alone, is the only
 way to make the eye's exam the page's; nothing is stored today and I will not start storing on my own.
 
-### 2026-11-29 00:12 — Six layers on the page-like bench: none moves the last row. The diet next (said before)
+### 2026-11-29 00:11 — Six layers on the page-like bench: none moves the last row. The diet next (said before)
 
 Raised on 3,000 captions; the first five raising photographs hold the thing named (chance 0.15; for the single
 words 0.17); same word among strangers' clips (chance 0.10):
