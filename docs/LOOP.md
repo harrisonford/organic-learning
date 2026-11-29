@@ -2762,4 +2762,7 @@ Still Kris's own:
 - 2026-11-29 12:40 **The voices survey read; its cheap tests:** taking voice directions out hurts (the front end's
   errors are not the same speaker); **graded units over 10 ms frames carry a stranger's word 0.48 even pooled with no
   order, against the brain's units' 0.19.** In the page-like bench now, said before.
+- 2026-11-29 12:42 **Graded frame units in the page-like bench:** strangers' words alike (0.44) but no better on the
+  exam (single words 0.19 without the diet, 0.62 with it; captions worse). The lever stays the diet. Waiting for the
+  tracking survey.
 

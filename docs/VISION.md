@@ -8827,3 +8827,25 @@ layer of graded units over each 10 ms frame of the front end, learned by competi
 heard, each utterance a sum of soft answers, the same Hebbian link to sight. **What I say:** the raising voice's
 captions about as now (0.40–0.50); strangers' captions **0.25–0.35** (now 0.20); **strangers' single words with no
 diet 0.25–0.40** (now 0.19, chance 0.17); with the diet above the stretch units' 0.64.
+
+**Added 12:42, graded frame units in the page-like bench** (`out/bench/word_lab_frames_{one,diet6}.log`; one voice's
+3,000 captions; first five raising photographs hold the thing named):
+
+| | stretch units (the night's, seed 0) | **frame units**, 256 graded |
+|---|---|---|
+| captions, the raising voice | 0.44 | 0.32 |
+| captions, voices never heard | 0.20 | 0.22 |
+| the word alone, strangers (chance 0.17) | 0.19 | 0.19 |
+| same word among strangers' clips (chance 0.10) | 0.19 | **0.44** |
+| with the diet: captions, raising / strangers | 0.44 / 0.36 | 0.38 / 0.25 |
+| **with the diet: the word alone, strangers** | **0.70** | **0.62** |
+
+- Said: the raising voice 0.40–0.50 (**0.32, wrong**), strangers' captions 0.25–0.35 (0.22, under), strangers' single
+  words with no diet 0.25–0.40 (**0.19, wrong**), with the diet above 0.64 (0.62, under).
+- **Frame units make two strangers' words alike (0.44 against 0.19) and that does not reach the photographs.** The
+  link is taught whole captions, each a sum over fifteen words; a single word's sum overlaps a caption's only a
+  little whichever units make it. Captions themselves come out worse with frame units (a sum of soft answers over
+  three hundred frames is less particular than a few runs of syllables).
+- **So on the page's own exam, once more, what carries a stranger's word to its thing is what the word was met
+  with: alone, with the thing in view.** The grain of the units is not the lever; I keep the stretch units and the
+  night's single-stretch layer, and the frame units stay a bench result.
