@@ -9004,3 +9004,28 @@ the fovea and the selected one of two moving things (Lisberger and Westbrook 198
 **What I say:** on two faces with `SYNC=1`, straddling 0.36 → 0.20–0.28, the speaking face's column 0.38–0.45
 against the silent's 0.30–0.35, the middle on the speaking face 0.05–0.10 above the silent one; without synchrony
 the two faces still about equal. On one face, the middle on the face 0.68 → 0.68–0.75.
+
+**Added 15:08, pursuit by the fovea** (thirty pairs / clips; columns: the speaking face's, straddling, the silent's):
+
+| | columns | middle on speaking / silent | one face: middle on the face |
+|---|---|---|---|
+| the hold (pursuit by all motion in the window and a margin) | 0.34 / 0.33 / 0.33 | 0.28 / 0.26 | 0.68 |
+| + synchrony | 0.34 / 0.36 / 0.30 | 0.29 / 0.24 | 0.65 |
+| pursuit by the fovea | 0.39 / 0.22 / 0.39 | 0.30 / 0.30 | 0.64 |
+| pursuit by the fovea + synchrony | **0.41 / 0.24 / 0.35** | 0.30 / 0.27 | 0.62 |
+
+- Said: straddling 0.20–0.28 (**right**, 0.22–0.24), the speaking face's column 0.38–0.45 against 0.30–0.35 (**right**,
+  0.41 against 0.35), the middle on the speaker 0.05–0.10 above the silent (0.03, **under**), one face 0.68–0.75
+  (**wrong**, 0.64).
+- Pursuit by the fovea does what it was for (the eye no longer slides into the middle) and costs the one face
+  four points: by the fovea, pursuit follows what is in the middle of the gaze, and on one face that is often a
+  cheek or a collar; the wider field found the face's motion as a whole. The speaker's share of the two faces'
+  time is 0.54 (0.41 of 0.76); infants matching a voice to one of two faces give the matching one about 0.6–0.7 of
+  their looking (Kuhl and Meltzoff 1982; Patterson and Werker 1999; figures as I remember them, unchecked).
+- **What still keeps the eye from staying with the speaker: inhibition of return.** The place just left is shut
+  fully and opens over a second, so after a stay on the speaker the eye is pushed to the other face and kept from
+  coming back. In free viewing returns are common (about 2.7 times chance; the survey's fourth). **Built** (`IOR`,
+  how fully the place left is shut; 1 as always). **What I say**, at 0.3, with synchrony: the speaking face's column
+  0.45–0.55 against the silent's 0.25–0.32 with the fovea (0.40–0.48 against 0.28–0.33 without), the middle on the
+  speaker 0.05–0.10 above the silent; without synchrony the faces about equal; one face 0.66–0.72, jumps about
+  the same.

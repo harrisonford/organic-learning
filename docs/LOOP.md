@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-gaze-sync`** (2026-11-29 14:20; about 25 minutes): the eye's exam with two faces and one voice, with and
-  without a draw from synchrony; one face with it → out/bench/gaze_exam_{two_sync0,two_sync1,two_sync3,one_sync1}.log.
-  Said before: VISION.md 14:19.
+- **`organic-gaze-ior-a`, `organic-gaze-ior-b`** (2026-11-29 15:08; about 20 minutes): the eye's exams with a weaker
+  inhibition of return, with synchrony, with and without pursuit by the fovea → out/bench/gaze_exam_*ior3*.log.
+  Said before: VISION.md 15:08.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2787,4 +2787,8 @@ Still Kris's own:
 - 2026-11-29 14:20 **Two faces, one voice:** synchrony of a face's change with the sound picks the speaker 0.61 over a
   second (motion 0.49, control 0.38). A draw from synchrony built into the eye behind a switch (the colliculus's
   multisensory cells); the two-faces exam running, said before.
+- 2026-11-29 15:08 **The eye on two faces:** the draw from synchrony is right; saccades choose the speaker (0.41 vs 0.33)
+  and pursuit slid the eye into the middle; pursuit by the fovea mends that (straddling 0.36 → 0.22) and costs one face
+  four points (0.64). The speaker's share 0.54. Next: inhibition of return weakened (returns are common in free
+  viewing), said before, running.
 
