@@ -7483,3 +7483,45 @@ answering a stretch. Five photographs at chance: about 0.15–0.19.
   word said alone is a thin question put to a link that was never taught one word at a time. If that is what
   comes out, the next lever is not the layer: it is **what a word is tied to when it is learned**, the diet,
   which is where the page and infancy agree (a thing in view, its word said alone or stressed).
+
+### 2026-11-28 23:22 — The third survey: why the page fails, by the literature, and what it changes tonight
+
+`docs/RESEARCH_PAGE_GAP.md` (an agent's; every reference marked by how it was read, most as abstracts; its own
+inferences marked). Against what the exam and the lab found:
+
+- **The brain normalises before it categorises.** Level and contrast are adapted at every station below cortex,
+  on time scales that lengthen on the way up; a vowel is heard relative to the spectrum of the voice just
+  before it; a new talker costs about 0.6 s. (Our ear does keep each band's running mean and spread, over
+  half a second; the survey did not know that. What it lacks: two time scales, and anything about scale.)
+- **A longer or shorter vocal tract shifts the pattern along the frequency axis**: 2–3 of our 64 bands between
+  a man and a woman, 8–10 for a small child (the surveyor's arithmetic). And our low bands resolve the
+  harmonics of the voice, so an 8-band window holds a stripe pattern set by *pitch*: the hearing cortex's
+  kinds are partly kinds of voice. Its advice: give the sound units the envelope (smoothed over 4–6 bands),
+  keep the fine structure for pitch.
+- **Why thirty voices collapsed** (its inference, and it fits the exam): a competitive layer cuts its input
+  along the largest differences, which before normalisation are voices; units become cells of "voice × sound",
+  each with a thirtieth of the evidence, and a new voice lands between cells. With one voice the voice term is
+  constant, **which is exactly why my offline score did not warn of the page**.
+- **Variability across talkers helps only a learner that has something to hold constant**: it helps
+  14-month-olds learning a word *with its object*, and hurts younger infants without one. An infant's diet is
+  not thirty equal voices: about two thirds of a common word's tokens come from one person.
+- **Single words are 9% of what infants hear and matter far beyond their share**: a quarter of them said right
+  next to a sentence containing the word; how often a word is said alone predicts whether it is learned,
+  total frequency does not; year-old infants taught at home remembered words heard alone and not words heard
+  at the ends of sentences. A learner fed only read sentences "has never heard a word start from silence and
+  end in silence". That is our ear, and the exam's last row.
+- **Faces: a very small inborn bias and a large role for sound.** A talking face draws scanning; a model finds
+  the speaker from the correlation of each patch's change with the sound's energy over half a second, with no
+  face detector. **Our brain has an ear and does not use it for the eye.** That is the most organic lead yet
+  for "follow my face": on the page Kris's face is the thing that moves when the sound does.
+- **Offline and live scores diverge in every field that has checked** (the standard single-word set: 88% on
+  aligned clips, 49% on a stream, same model). Held-out speakers, the form of use, the real channel, a stream.
+
+**What it changes, in order** (its ranked five, and what I do):
+1. The page's situation as the test: done tonight offline (the exam, the bench); the real channel (a laptop
+   microphone, a stream) is still missing and needs Kris or recordings.
+2. Normalise before categorising, envelope not harmonics, tolerate a shift: **a front-end lab now** (minutes:
+   the 600 strangers' words, the cochlea's rows only), said before below.
+3. The infant's diet: one main voice, a few others, a tenth single words with the thing in view: on the bench
+   after the six designs running now.
+4. Sound and sight in synchrony as the eye's teacher: the eye's next probe, on the video with sound we hold.
