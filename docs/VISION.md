@@ -7890,3 +7890,25 @@ rate, as it is and with the hold (`organic-gaze-page-rate`), and only that readi
 goes on the page. **What I say:** as it is at the page's rate, about 1.5 jumps a second and the face in the
 window about as before (0.70–0.78); with the hold, 0.4–0.7 jumps a second and the typical clip at 0.90 or
 more.
+
+### 2026-11-29 02:11 — The diet on three seeds, the diet's speakers and the exam's strictly apart
+
+One voice's 3,000 captions, 3 units answering a stretch; with and without a word said alone after about one
+caption in ten (six words; by strangers none of whom is in the exam). First five raising photographs hold the
+thing named. Each seed: other captions, other exam items, another birth of the layer.
+
+| | seed 0 | seed 1 | seed 2 | mean | chance |
+|---|---|---|---|---|---|
+| **the word alone, strangers: with the diet** | 0.70 | 0.55 | 0.68 | **0.64** | 0.17 |
+| the word alone, strangers: without | 0.19 | 0.17 | 0.24 | 0.20 | 0.17 |
+| captions, voices never heard: with the diet | 0.36 | 0.34 | 0.47 | **0.39** | 0.15 |
+| captions, voices never heard: without | 0.20 | 0.21 | 0.20 | 0.20 | 0.15 |
+| captions, the raising voice: with the diet | 0.44 | 0.51 | 0.42 | 0.46 | 0.15 |
+| captions, the raising voice: without | 0.44 | 0.49 | 0.46 | 0.46 | 0.15 |
+
+Word by word with the diet (seeds 0 / 1 / 2): dog 0.88 / 0.60 / 0.78; cat 0.60 / 0.60 / 0.82; bird 0.80 / 0.28 /
+0.60; bed 0.68 / 0.50 / 0.55; tree 0.78 / 1.00 / 1.00; house 0.50 / 0.35 / 0.35.
+**It holds on three seeds:** a word met alone with its thing in view, a few dozen times, by strangers, makes
+other strangers' single words findable (0.20 → 0.64) and doubles what a stranger's whole sentence finds
+(0.20 → 0.39), at no cost to the raising voice. On a bench, with a frozen ear and six words; the claim is
+that and no more.
