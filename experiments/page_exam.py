@@ -87,7 +87,7 @@ finally:
     shutil.rmtree(tmp)
 live.sight.stop = True
 b, ear, C = live.brain, live.brain.kinds_ear, live.childhood[0]
-if os.environ.get("GRAFT", "0") != "0":  # (2026-11-29 02:59) the ear given a layer for single stretches, as experiments/teach_exam.py shaped it
+if os.environ.get("GRAFT", "0") != "0":  # (2026-11-29 02:58) the ear given a layer for single stretches, as experiments/teach_exam.py shaped it
     import pickle
     ear.add_singles(pickle.load(open(os.environ.get("SINGLES", "out/bench/singles_shaped_top2_n1500.pkl"), "rb")))
     ear.singles_learn = False

@@ -7962,7 +7962,7 @@ back), because it is what Kris asked for and the exam says the typical case is b
 the exam cannot: these are filmed speakers, not his room; the eye still knows nothing of faces; and whether it
 *looks* to him like an eye that follows him is his to judge in the morning.
 
-### 2026-11-29 02:59 — Through the page's own brain code: three namings, and the teacher's word is found 64 times of 64
+### 2026-11-29 02:58 — Through the page's own brain code: three namings, and the teacher's word is found 64 times of 64
 
 `experiments/teach_exam.py`: the hosted brain as it was raised; a photograph of the thing in the eye, one person
 says the word alone, three times with three photographs, six words; then that person's clips never heard, read
