@@ -2743,4 +2743,7 @@ Still Kris's own:
   to put on the page. The eye's lessons of the morning: depth helps crops; time at the top helps only against its
   controls; in still photographs it has nothing to look for. The next eye work wants video with named, moving things
   (Localized Narratives, Kris's call) or the page itself.
+- 2026-11-29 11:52 **The talk artifact for the neuroscientists updated to v20** (https://claude.ai/artifact/NLZYiDC19SLy3UHpsvRHwL):
+  six cards from the night: when a person used it; a word met alone with its thing in view; a fast memory beside a
+  slow one; sound units that come about by use (and order); the eye, depth first then time; an eye that stays.
 
