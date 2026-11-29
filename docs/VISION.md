@@ -8347,3 +8347,21 @@ All four on an idle machine, the same thirty clips (the face 0.13 of the frame),
   says so.
 - **Habituation is not adopted.** It stays behind its switch, off, with this record. The mechanism is the
   infant's and may matter in a room with a bright window behind a person; these filmed speakers do not show it.
+
+### 2026-11-29 08:47 — Why the eye's clips kept changing: the video collection grows under the exam
+
+The run that wrote the list down (the hold, an idle machine) read 0.82 and 28 clips of 30 above chance, where the
+"same" run twenty-five minutes before read 0.89 and 30 of 30. Three runs, three sets of clips (the face 0.13,
+0.12 and 0.10 of the frame). **It was never the load.** The exam drew its thirty by a fixed shuffle of the
+videos of people speaking that we hold, and the Commons video daemon adds to that collection all day: a longer
+list shuffles differently, and every run since midnight has been on its own thirty. I blamed slow decoding at
+08:11 without checking, which is the second time this morning I fitted a story to the eye's numbers.
+**So no two of the eye's readings so far are comparable except those taken within the same few minutes**, and
+not even all of those. What stands from the night is only what was true in every set: the hold halves the
+jumps (1.7–1.8 → 0.8–1.0 a second in every run), and the face is in the eye's window most of the time either
+way. Whether the hold costs or gains clips, and what habituation does, is not known.
+**Now:** the list is written (`out/bench/gaze_exam_clips_n30_s0.json`, thirty videos, since 08:24) and the exam
+keeps to it. The four readings (as it is, the hold, habituation, both) are being taken on that list, one
+after another (`organic-gaze-fixed`). **What I say, modestly:** the hold: the jumps halved, the face in the
+window within 0.04 of "as it is" either way; habituation: within 0.03 of without it. Those four are the first
+I will treat as the eye's exam.
