@@ -2594,4 +2594,8 @@ Still Kris's own:
   (five teachers), 64 of 64 through the page's own brain code with a layer for single stretches and a per-unit
   recall; as hosted before: 0.15.** The changed brain passes the page exam (nothing lost) and **is on the page
   since 03:12** (LIVE.md decision 33). Night report 2 to Kris's email.
+- 2026-11-29 03:17 **Paper draft 13 built and emailed to Kris** (13 pages; a new section "When a person uses it" and
+  Figure 7; PUBLISH.md says what is in and what is still to write). Night report 2 emailed at 03:14. Still running:
+  the two childhoods (grown layer: its page exam follows by itself; normalising front end: then its exam and the
+  stage-by-stage lab). Next when they are in: report 3; the talk artifact's numbers; then the path to words out.
 
