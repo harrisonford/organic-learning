@@ -8921,3 +8921,25 @@ most contrasting place, and a control learned with another video's sound.
 the most changed 0.40–0.55; contrast 0.25–0.40), the control near the middle place or under. If the learned pick
 is no better than the middle place, synchrony at this size teaches the eye no look worth staying on, as the 23:56
 probe suggested for patches.
+
+**Added 14:12, the synchrony-taught priority** (2,865 moments of the exam's thirty clips; of the place each way picks,
+its middle on the face / its window holding the face's centre):
+
+| | middle on the face | window holds the face |
+|---|---|---|
+| **learned from synchrony with the voice** | **0.51** | 0.62 |
+| learned with another video's sound (control) | 0.03 | 0.16 |
+| the middle place | 0.49 | 0.83 |
+| the place most changed | 0.53 | 0.68 |
+| the place that stands out most (contrast) | 0.17 | 0.37 |
+| a place at chance | 0.22 | 0.40 |
+
+- Said 0.50–0.62: at the low edge. **What synchrony teaches is real**: the same rule with the wrong video's sound
+  learns a look that points *away* from faces (0.03, under chance), the true sound one that points at them (0.51).
+  It is a look and not a position: it was learned on other videos and other framings.
+- **And it is no better than what the eye already has** on talking heads: the place most changed (0.53), and the
+  middle (0.49). On these clips the face is the thing that moves and is in the middle; synchrony would earn its
+  keep where those two fail (a still listener, a busy room, a face off centre), which this exam does not hold.
+- Kept as a measured mechanism, not put in the eye: it costs a cortex pass per frame and on this exam adds
+  nothing over motion. The exam needs clips where the face is not the obvious thing; Kris's own camera is the
+  first such clip and waits on his word.

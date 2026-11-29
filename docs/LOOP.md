@@ -2782,4 +2782,7 @@ Still Kris's own:
   raise a brain on, and his try of naming on the page.
 - 2026-11-29 14:04 Health at 14:03: the old alert only; 9.5 GB available. The page not used since 03:13. Next from the
   tracking survey: what is worth looking at, learned from synchrony with the voice (offline first), said before.
+- 2026-11-29 14:12 **Synchrony with the voice teaches a look that points at faces** (0.51 middle-on-face; with the wrong
+  video's sound 0.03), no better than the most changed place (0.53) on talking-head clips. Not put in the eye. The
+  eye's exam needs harder clips (a still face, a busy room, Kris's camera).
 
