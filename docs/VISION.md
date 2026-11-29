@@ -7030,7 +7030,7 @@ and 3, seed 0, whole lives. The prototypes there: 0.060 and 0.095. On reader 2 t
 prototypes' 0.089, four fifths. **What I say: the same share on the other readers: reader 1 0.04–0.055,
 reader 3 0.065–0.085.** If a reader falls to half or under, the bench was fitted to one voice.
 
-### 2026-11-28 21:13 — The layer in the real-time ear; a life with a second voice, said before
+### 2026-11-28 21:12 — The layer in the real-time ear; a life with a second voice, said before
 
 **Interim readings** (runs still going). Seeds of the layer's birth on the bench, over the life: the full
 reading 0.085 and 0.069 (ranks 226, 217; I said 0.075–0.095 for the second: under on the score, the rank
