@@ -7853,7 +7853,7 @@ diagnosis).
 **What I say (twelve clips):** 0.3–0.9 jumps a second; the face in the window 0.85–0.95; a stay with the face
 1.5–5 s. The same risk as before: an eye held by something that is not the face.
 
-### 2026-11-29 01:30 — The third form of the hold: a third as many jumps, and in two clips of twelve an eye held elsewhere
+### 2026-11-29 01:29 — The third form of the hold: a third as many jumps, and in two clips of twelve an eye held elsewhere
 
 Twelve clips (as it is: the face in the window 0.74, 3.17 jumps a second, a stay with the face 0.37 s):
 
