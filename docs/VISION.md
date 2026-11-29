@@ -8348,7 +8348,7 @@ All four on an idle machine, the same thirty clips (the face 0.13 of the frame),
 - **Habituation is not adopted.** It stays behind its switch, off, with this record. The mechanism is the
   infant's and may matter in a room with a bright window behind a person; these filmed speakers do not show it.
 
-### 2026-11-29 08:47 — Why the eye's clips kept changing: the video collection grows under the exam
+### 2026-11-29 08:46 — Why the eye's clips kept changing: the video collection grows under the exam
 
 The run that wrote the list down (the hold, an idle machine) read 0.82 and 28 clips of 30 above chance, where the
 "same" run twenty-five minutes before read 0.89 and 30 of 30. Three runs, three sets of clips (the face 0.13,
