@@ -81,8 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-sleep`** (2026-11-29 16:34; about 15 minutes): the teach exam with one sleep between the namings and
-  300 captions of other speech, 10 and 30 replays → out/bench/teach_after300_sleep{10,30}.log. Said before: VISION.md 16:34.
+- **`organic-teach-sleep2a`, `organic-teach-sleep2b`** (2026-11-29 16:48; about 20 minutes): sleep on two more draws of
+  teachers with their no-sleep controls, and a second sleep after the later life → out/bench/teach_after300_*_p{8,9}.log,
+  teach_after300_sleep10_twice.log. Said before: VISION.md 16:48.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2808,4 +2809,7 @@ Still Kris's own:
 - 2026-11-29 16:33 Localized Narratives read (no download): CC BY 4.0 covers the annotations; the audio's licence is not
   stated (I had told Kris "CC BY 4.0" twice; corrected by email). It gives speech with pointing (mouse traces timed
   with the words), one OGG per narrative. Kris's call, with the licence question first.
+- 2026-11-29 16:48 **Sleep hands the fast link to the slow one:** three namings found after 300 captions 0.86 (10 replays)
+  and 0.89 (30), against 0.66 without sleep; strangers 0.41 (0.25). One draw; two more and the cost of replaying a
+  whole stretch of life running, said before.
 

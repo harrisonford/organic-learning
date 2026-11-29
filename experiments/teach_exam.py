@@ -42,6 +42,7 @@ AFTER = int(os.environ.get("AFTER", 0))
 # (2026-11-29 16:34) SLEEP=n: between the namings and the later life the brain sleeps once, its fast link handed to the
 # slow one with n replays (organic/stream.py `consolidate`); 0: no sleep
 SLEEP = int(os.environ.get("SLEEP", 0))
+SLEEP_AFTER = os.environ.get("SLEEP_AFTER", "0") != "0"  # (2026-11-29 16:48) and a second sleep after the later life (it replays that life too)
 WORDS = "dog,cat,bird,bed,tree,house".split(",")
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -186,7 +187,7 @@ files = {w: {} for w in WORDS}
 for w in WORDS:
     for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*.wav"))):
         files[w].setdefault(os.path.basename(f).split("_")[0], []).append(f)
-pick = np.random.default_rng(7)
+pick = np.random.default_rng(int(os.environ.get("PICK", 7)))  # (2026-11-29 16:48) the teachers and photographs drawn; 7 as always
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
 before, after, others, chance = [], [], [], np.mean([1 - (1 - has(w).mean()) ** 5 for w in WORDS])
 for t in range(TEACHERS):
@@ -210,6 +211,8 @@ for t in range(TEACHERS):
         n_sl = b.consolidate(SLEEP)
     for c in range(6000, 6000 + AFTER):
         hear_rows(np.asarray(grams[life_u[c]["start"]: life_u[c]["start"] + life_u[c]["rows"]], np.float32), sight=codes[c])
+    if SLEEP and SLEEP_AFTER:
+        b.consolidate(SLEEP)
     after += [first_five(f, w) for w, (_, own, _) in plan.items() for f in own]
     others += [first_five(f, w) for w, (_, _, st) in plan.items() for f in st]
     b.kind_link, b.kind_time, b.sight_sum, b.sight_time = snap[0], snap[1], snap[2], snap[3]

@@ -9135,3 +9135,14 @@ more captions of other speech), with one sleep between the namings and the 300.
 link, 0.61 slow alone); with 30 replays 0.78–0.90; strangers saying the word after the namings as before (0.25)
 or a little up. If 10 replays give under 0.70, a unit's slow link has lived too long for one night of replay to move
 it, and the slow system needs a measure of how new a thing is (the survey's reserve of young units).
+
+**Added 16:48, sleep:** the teacher's word after 300 captions of other speech **0.86** with 10 replays, **0.89** with 30
+(0.66 with the fast link and no sleep, 0.61 slow alone); strangers saying the word after the namings **0.41 / 0.38**
+(0.25). Said 0.72–0.85 and 0.78–0.90: right (10 just above); strangers "as before or a little up": **wrong, much up.**
+One draw of teachers (seed 7), so not a claim yet. Two things to know before it is: (1) the same on two more draws
+of teachers and photographs, with their no-sleep controls; (2) **what sleep costs**: in a life, everything heard
+since the last sleep is tagged, not only namings; replayed ten times, the last stretch of life outweighs the rest.
+Tried as a second sleep after the 300 captions (they are replayed too). **What I say:** on the two new draws, sleep
+0.80–0.90 against no sleep 0.60–0.72; with the second sleep the teacher's word **0.70–0.82** (the 300 captions'
+moments, replayed, overwrite part of what the first sleep gave). If it falls under 0.66, replay of whatever was
+heard is interference, and what is tagged must be what mattered (a word met with its thing in view), not all use.
