@@ -7114,3 +7114,43 @@ of 2,048 units, none idle). A step of 0.01 holds a busy unit back too slowly at 
 step makes a unit match its sound far better than its unlearned neighbours: **rank 360–410**. A step of 0.1:
 as 0.03 or slightly worse. If none comes near the count, the count's strong early round-robin (every unit used
 once before any is used twice) was doing work a threshold cannot, and that is worth knowing.
+
+### 2026-11-28 21:37 — The second survey: what biology says about tonight's four findings
+
+`docs/RESEARCH_HOMEOSTASIS.md` (an agent's; 160 references, each marked full text / abstract / listing only; what
+it could not verify is listed at its end). Against what the bench found:
+
+- **Holding a busy unit back is established biology; forcing equal use is not.** A cortical cell's rate
+  returns to a set point over hours to days (in rat visual cortex down about 60% by the second day of a closed
+  eye, back by the fifth or sixth), and the set point is likely the cell's own: rates span a thousandfold and
+  each cell returns to its own. But use in cortex is never equal: 16% of the cells of auditory cortex fire half
+  of the spikes. Our layer spreads half of its activity over 46% of its units. So the earlier survey's "a
+  counter that forces equal use is the wrong shortcut" and tonight's "without homeostasis twenty units take
+  everything" are both right: the regulation is real, slow, per cell and two-way; the equality is ours.
+  **Taken:** each cell its own threshold (running now), and then each cell its own *target*, spread widely,
+  to see what an unequal layer costs or gives.
+- **Slow homeostasis cannot stop Hebbian runaway alone; a fast brake is needed beside it** (theory). Ours is
+  the inhibitory unit, at every stretch. That is the right division.
+- **Allotment by excitability is the opposite pull, on another clock:** recently active cells are *more*
+  excitable from within an hour to some days, homeostasis works over days, and inhibition fixes how many win.
+  Nobody has modelled the two together; that they coexist by time scale is the surveyor's inference. For us:
+  allotment is a short-lived bonus, homeostasis a slow correction, and my 18:07 try at allotment (inside a
+  layer that was not at rest) had neither clock right.
+- **Chance wiring that carries nothing, and larger sets that blur, are what theory predicts:** a random sparse
+  expansion amplifies noise in a dense input, and learned weights favour very sparse codes. In auditory cortex
+  under one cell in twenty fires strongly at any instant and half answer nothing tested.
+- **No reader in the brain is a flat sum over a word.** Dendrites sum nonlinearly and by order; cells
+  sensitive to combinations and to order integrate 80 to 350 ms; human auditory cortex holds the last three
+  speech sounds at once, each marked by the time since it began. **This is the weightiest line for us:** our
+  link reads a caption as a sum of its units, and the measure every design tonight was judged by is that sum.
+  It is the measured reason to build the ordered links of the sequences path next to the ear, and to stop
+  reading sound layers only through a bag.
+- **Turnover falls with age and new spines are kept by use: established, in direction.** The share of spines
+  that persist rises from about a third to about three quarters, two-week turnover falls from 13–20% to 3–5%.
+  But no curve of the survival of *new* spines from infancy to adulthood was found, and one study has three
+  quarters of new spines lost within two weeks at a month old and in adults alike. So our fall from four in
+  ten to one in a hundred agrees with biology in direction only; I must not call the size of it biological.
+  Whether a critical period can close from learning alone is contested (visual cortex also needs molecular
+  brakes).
+- **Young cells** are excitable and broadly tuned, then refine; recruiting on mismatch remains a model, and
+  adult neurogenesis in people remains contested.

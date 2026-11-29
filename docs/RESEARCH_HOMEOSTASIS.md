@@ -66,9 +66,9 @@ project.
 | Feedback and feedforward inhibition; divisive normalisation | summed activity of a pool | every cell's response, divided by a common factor (Carandini & Heeger 2012) | milliseconds [M] | established |
 | Spike-frequency adaptation (M-type and calcium-gated potassium currents, Benda & Herz 2003) | the cell's own recent spikes | its own excitability | tens of milliseconds to seconds [M] | established |
 | Heterosynaptic plasticity | strong postsynaptic activity | the cell's *other* synapses, opposite in sign | "minutes of activity" (Field et al. 2020); same time scale as Hebbian change (Chistiakova et al. 2015) | likely as the fast stabiliser |
-| Inhibitory synaptic plasticity | pre- and postsynaptic spikes at an inhibitory synapse | inhibition onto that cell | induced by minutes of pairing; in vivo inhibition drops within seconds of a paired stimulus and "slowly increased ... to rebalance" over hours (Froemke et al. 2007) | established in slices and in vivo; its role as a rate homeostat is the model of Vogels et al. 2011 (likely) |
-| BCM sliding threshold (metaplasticity) | "a slowly varying time-averaged value of the postsynaptic activity" (Bienenstock et al. 1982) | the crossover between depression and potentiation | measured: dark rearing shifts it, reversed by "as little as two days of light" (Kirkwood et al. 1996); theory needs it faster | established that the threshold moves with history; its speed and whether it is per cell are open |
-| Synaptic scaling | the cell's own firing, through somatic calcium and CaMKIV (Ibata et al. 2008; Goold & Nicoll 2010) | all its excitatory synapses, "in proportion to [their] initial strength" (Turrigiano et al. 1998) | hours to days: 48 h in culture; in rat V1, firing falls over 2 days of eye closure and returns over the next 2–3 (Hengen et al. 2013) | established |
+| Inhibitory synaptic plasticity | pre- and postsynaptic spikes at an inhibitory synapse | inhibition onto that cell | induced by minutes of pairing; in vivo inhibition drops within seconds of a paired stimulus and "slowly increased ... to rebalance" over hours (Froemke et al. 2007) | established in slices and in vivo (review: Hennequin et al. 2017); its role as a rate homeostat is the model of Vogels et al. 2011 (likely) |
+| BCM sliding threshold (metaplasticity) | "a slowly varying time-averaged value of the postsynaptic activity" (Bienenstock et al. 1982) | the crossover between depression and potentiation | measured: dark rearing shifts it, reversed by "as little as two days of light" (Kirkwood et al. 1996); theory needs it faster | established that the threshold moves with history (reviews: Cooper & Bear 2012; Abraham 2008); its speed and whether it is per cell are open |
+| Synaptic scaling | the cell's own firing, through somatic calcium and CaMKIV (Ibata et al. 2008; Goold & Nicoll 2010) | all its excitatory synapses, "in proportion to [their] initial strength" (Turrigiano et al. 1998) | hours to days: 48 h in culture; in rat V1, firing falls over 2 days of eye closure and returns over the next 2–3 (Hengen et al. 2013); after a retinal lesion activity rises again over 48 h with larger spines (Keck et al. 2013) | established (reviews: Turrigiano 2008, 2012) |
 | Homeostatic intrinsic plasticity | the cell's own activity | voltage-dependent conductances, i.e. the current-to-rate curve (Desai et al. 1999) | 2 days of silence in culture | established |
 | Homeostatic structural plasticity | the cell's own activity | number of synaptic elements | days (earlier survey, section 4) | model, some data |
 
@@ -101,8 +101,8 @@ project.
 
 - **Likely, per cell (rodent visual cortex in vivo).** Regular-spiking units recorded for days in freely
   behaving rats had mean rates "from as slow as 0.02 Hz to as fast as 20 Hz"; after eye closure firing "dropped
-  by ~60% by the end of MD2, and then returned to baseline by MD5-6", each neuron "precisely to the neuron's own
-  baseline", "a precise, cell-autonomous set-point" (Hengen et al. 2016, full text). The regulation is
+  by ~60% by the end of MD2" (the second day) and "returned to baseline by MD5-6", each neuron "precisely to the
+  neuron's own baseline", "a precise, cell-autonomous set-point" (Hengen et al. 2016, full text). The regulation is
   bidirectional "around an individual set point" (Torrado Pacheco et al. 2021). Upward correction happened in
   active wake and was suppressed in sleep (Hengen et al. 2016); downward correction happened in sleep, with
   scaling down of synapses (Torrado Pacheco et al. 2021). Both are from one laboratory.
@@ -115,11 +115,12 @@ project.
   2015, full text). In adult mouse visual cortex after enucleation "only a fraction of excitatory neurons
   homeostatically recover", the ones correlated with each other, and inhibitory neurons do not (Barnes et al.
   2015). Pairwise correlations are restored along with rates (Wu et al. 2020).
-- **Established: set points differ widely and use is not equal.** Rates are lognormally distributed; in awake
-  rat auditory cortex "about 16% of neurons ... accounted for 50% of all spikes" (Hromádka et al. 2008, full
-  text); the skew is stable across brain states and environments, "a preconfigured, highly active minority"
-  (Mizuseki & Buzsáki 2013; review: Buzsáki & Mizuseki 2014). Cells with a high set point have higher intrinsic
-  excitability and stronger recurrent excitation (Trojanowski et al. 2021). A skew follows from a Gaussian spread
+- **Established: set points differ widely and use is not equal.** Rates are lognormally distributed; in awake rat
+  auditory cortex "about 16% of neurons ... accounted for 50% of all spikes" (Hromádka et al. 2008, full text); the
+  skew is stable across brain states and environments, "a preconfigured, highly active minority" (Mizuseki & Buzsáki
+  2013; review: Buzsáki & Mizuseki 2014). Cells with a high set point have higher intrinsic excitability and
+  stronger recurrent excitation (Trojanowski et al. 2021), and recently active cells receive more excitation, less
+  inhibition and are more often connected to each other (Yassin et al. 2010). A skew follows from a Gaussian spread
   of inputs passed through an expansive current-to-rate curve (Roxin et al. 2011), so it needs no special rule.
 
 ### A.3 Is "held back in proportion to use relative to the layer average" a fair abstraction?
@@ -179,13 +180,14 @@ project.
   excitable (Pignatelli et al. 2019).
 - **Established: the time course of the excitability bonus.** In CA1 after trace eyeblink conditioning the
   reduced afterhyperpolarisation and reduced spike-frequency adaptation were "seen as early as 1 hr after
-  acquisition ..., maximal in neurons studied 24 hr later, and returned to baseline within 7 d, whereas
+  acquisition ..., was maximal in neurons studied 24 hr later, and returned to baseline within 7 d, whereas
   behavioral performance remained asymptotic for months" (Moyer et al. 1996). In piriform cortex after odour
   rule learning the afterhyperpolarisation was reduced by 43% and 36% against controls, stayed reduced "up to 3
   days", recovered by 5 days, and suspension of training for 5 days or more slowed later learning (Saar et al.
   1998). The same reduction follows water-maze learning, and only in animals that learned (Oh et al. 2003;
   review: Disterhoft & Oh 2006). Reviews: excitability "increases transiently within hours and returns to
-  baseline within days" (Chen et al. 2020, full text; Hansel & Yuste 2024: "tens of minutes to a few days").
+  baseline within days" (Chen et al. 2020, full text; Hansel & Yuste 2024: "tens of minutes to a few days";
+  also Sehgal et al. 2018; Debanne et al. 2019).
 - **The opposition is acknowledged.** "This enhancement of excitability by strong neural activity stands in
   contrast to modifications of intrinsic and synaptic conductances that are homeostatic ... CREB-dependent
   increases in excitability are nonhomeostatic" (Lisman et al. 2018, full text). Their proposal: the transient
@@ -272,6 +274,8 @@ project.
   - Marmoset A1: many neurons that ignore tones "require precise spectral and temporal combinations of two tone
     pips" (Sadagopan & Wang 2009); context acts for more than 1 s (Bartlett & Wang 2005). Macaque belt neurons
     prefer band-passed noise and particular calls, integrating across frequency (Rauschecker et al. 1995).
+    Starling auditory neurons have several distinct features each, reproduced by an unsupervised network with
+    one rule enforcing sparseness and divisive normalisation (Kozlov & Gentner 2016).
   - It can be learned: after a three-sound sequence was paired with basal forebrain stimulation, 25% of rat A1
     sites were facilitated for the second sound when preceded by the first, against 5% in controls, and not for
     the reversed order (Kilgard & Merzenich 2002); after training on a target pair, the first sound enlarged
@@ -303,7 +307,7 @@ project.
 ## D. Critical periods of wiring (additions to the earlier survey, sections 1.2, 1.3, 2.4)
 
 - **Established: turnover is high when young and falls with maturity.** Numbers, all two-photon imaging in
-  mouse cortex in vivo:
+  vivo, in mouse cortex unless said:
   - Fraction of spines persistent for at least 8 days: 35% at postnatal days 16–25, 54% at 35–80, 66% at 80–120,
     73% at 175–225 (Holtmaat et al. 2005).
   - Over two weeks, 13–20% of spines eliminated and 5–8% formed at one month of age; 3–5% eliminated and formed
@@ -328,23 +332,24 @@ project.
   training on a new task about half of the learning-induced spines survive two weeks against about a fifth in
   controls (Xu et al. 2009, figures as quoted in the earlier survey). So what is shown to fall with age is the
   *amount* of turnover and the transient fraction; a fall in the *survival probability of a new spine* from
-  infancy to adulthood was not found in what was read, and Yang et al. report no age difference between one and
-  four months. **[I]** The layer's 40% early and 1% late sit in the measured ranges for learning-stabilised
+  infancy to adulthood was not found in what was read, and Yang et al. report the same loss at one month and
+  after four months. **[I]** The layer's 40% early and 1% late sit in the measured ranges for learning-stabilised
   spines (about a half) and for unpractised new spines in adults (a few percent lasting months), but the
   biological curve for new-link survival across age is not established by these sources.
 - **Does a model close the period by learning itself?**
-  - *Yes, with Hebbian learning (likely as an account of speech).* Categories learned as Hebbian attractors
-    capture new sounds that fall near them, so a new contrast cannot be learned although plasticity is unchanged;
-    exaggerated stimuli escape the attractor (Vallabha & McClelland 2007; the original proposal is McClelland
-    et al. 1999, listing only). Kuhl's "neural commitment" is the same idea with infant data: at 7.5 months
-    better native discrimination predicts faster language growth and better non-native discrimination predicts
-    slower (Kuhl et al. 2008).
-  - *Yes, in gradient-trained networks.* Early-learned items are "entrenched" as weights commit, "a gradual
-    reduction in network plasticity" with no clock (Ellis & Lambon Ralph 2000; Zevin & Seidenberg 2002 and
-    Seidenberg & Zevin 2006, listings only). Deep networks show critical periods for a temporary deficit, tied
-    to an early rise and later fall of the information in the weights (Achille et al. 2017), and so do deep
-    linear networks, where they depend on depth and data structure (Kleinman et al. 2023). These use
-    backpropagation.
+  - *Yes, with Hebbian learning (likely as an account of speech).* A network in which "speech categories are
+    attractors implemented through interactive activation and Hebbian learning" reproduces how Japanese adults fail
+    and succeed at the English r–l contrast, including the advantage of adaptive, initially easy stimuli (Vallabha &
+    McClelland 2007). The mechanism, recalled **[M]**: a new sound near a learned category is pulled into it, and
+    Hebbian learning then strengthens the old category, so the contrast is not learned although plasticity is
+    unchanged (first proposed by McClelland et al. 1999, listing only). Kuhl's "neural commitment" is the same idea
+    with infant data: at 7.5 months better native discrimination predicts faster language growth and better
+    non-native discrimination predicts slower (Kuhl et al. 2008).
+  - *Yes, in gradient-trained networks.* Early-learned items keep an advantage because of "a gradual reduction in
+    network plasticity" as weights commit, with no clock (Ellis & Lambon Ralph 2000; Zevin & Seidenberg 2002 and
+    Seidenberg & Zevin 2006, listings only). Deep networks show critical periods for a temporary deficit, tied to an
+    early rise and later fall of the information in the weights (Achille et al. 2017), and so do deep linear
+    networks, where they depend on depth and data structure (Kleinman et al. 2023). These use backpropagation.
   - *Not always.* Language models trained on a first and then a second language showed no critical period unless
     plasticity was reduced by an added regulariser, which the authors read as support for a maturational
     mechanism (Constantinescu et al. 2024).
@@ -435,15 +440,16 @@ project.
 - The claim that isolation from a tutor keeps the songbird's sensitive period open is well known but its source
   was not located; it is not used.
 - A 2026 review of the human neurogenesis dispute turned up in a search and was not opened; it is not cited.
-- McClelland et al. 1999, Zevin & Seidenberg 2002, Seidenberg & Zevin 2006, DeSieno 1988, London & Häusser 2005
-  and Oja 1982 were opened as bibliographic records only; what is said of them is recalled.
+- McClelland et al. 1999, Zevin & Seidenberg 2002, Seidenberg & Zevin 2006, DeSieno 1988 and London & Häusser
+  2005 were opened as bibliographic records only; what is said of them is recalled.
 - The three arXiv papers were opened through a tool that returns a summary of the page; their sentences here
   are paraphrases of that summary, not quotations.
 
 ## References
 
-Europe PMC records were fetched by script with title queries; full texts through Europe PMC or PubMed Central.
-Status in bold at the end of each entry.
+Europe PMC records were fetched by script with title queries; full texts through Europe PMC or PubMed Central;
+five records through Crossref; three arXiv pages through a fetch tool. 160 entries. Status in bold at the end of
+each entry.
 
 - Abraham WC (2008). Metaplasticity: tuning synapses and networks for plasticity. *Nature reviews. Neuroscience 9:387*. doi:10.1038/nrn2356. **[abstract]**
 - Achille A, Rovere M, Soatto S (2017, revised 2019). Critical learning periods in deep neural networks. arXiv:1711.08856. https://arxiv.org/abs/1711.08856. **[arXiv page; summary of the abstract]**
@@ -464,7 +470,7 @@ Status in bold at the end of each entry.
 - Burrone J, O'Byrne M, Murthy VN (2002). Multiple forms of synaptic plasticity triggered by selective suppression of activity in individual neurons. *Nature 420:414-418*. doi:10.1038/nature01242. **[abstract]**
 - Buzsáki G, Mizuseki K (2014). The log-dynamic brain: how skewed distributions affect network operations. *Nature reviews. Neuroscience 15:264-278*. doi:10.1038/nrn3687. **[abstract]**
 - Cai DJ, Aharoni D, Shuman T et al (2016). A shared neural ensemble links distinct contextual memories encoded close in time. *Nature 534:115-118*. doi:10.1038/nature17955. **[abstract]**
-- Carandini M, Heeger DJ (2011). Normalization as a canonical neural computation. *Nature reviews. Neuroscience 13:51-62*. doi:10.1038/nrn3136. **[abstract]**
+- Carandini M, Heeger DJ (2012). Normalization as a canonical neural computation. *Nature reviews. Neuroscience 13:51-62*. doi:10.1038/nrn3136. **[abstract]**
 - Cayco-Gajic NA, Clopath C, Silver RA (2017). Sparse synaptic connectivity is required for decorrelation and pattern separation in feedforward networks. *Nature communications 8:1116*. doi:10.1038/s41467-017-01109-y. **[abstract]**
 - Chang EF, Merzenich MM (2003). Environmental noise retards auditory cortical development. *Science 300:498-502*. doi:10.1126/science.1082163. **[abstract]**
 - Chawla MK, Guzowski JF, Ramirez-Amaya V et al (2005). Sparse, environmentally selective expression of Arc RNA in the upper blade of the rodent fascia dentata by brief spatial experience. *Hippocampus 15:579-586*. doi:10.1002/hipo.20091. **[abstract]**
@@ -555,7 +561,6 @@ Status in bold at the end of each entry.
 - Norman-Haignere SV, Long LK, Devinsky O et al (2022). Multiscale temporal integration organizes hierarchical computation in human auditory cortex. *Nature human behaviour 6:455-469*. doi:10.1038/s41562-021-01261-y. **[abstract]**
 - O'Neill WE, Suga N (1979). Target range-sensitive neurons in the auditory cortex of the mustache bat. *Science 203:69-73*. doi:10.1126/science.758681. **[abstract]**
 - Oh MM, Kuo AG, Wu WW et al (2003). Watermaze learning enhances excitability of CA1 pyramidal neurons. *Journal of neurophysiology 90:2171-2179*. doi:10.1152/jn.01177.2002. **[abstract]**
-- Oja E (1982). A simplified neuron model as a principal component analyzer. *Journal of mathematical biology 15:267-273*. doi:10.1007/bf00275687. **[listing only (no abstract in the record)]**
 - Perez-Orive J, Mazor O, Turner GC et al (2002). Oscillations and sparsening of odor representations in the mushroom body. *Science 297:359-365*. doi:10.1126/science.1070502. **[abstract]**
 - Pignatelli M, Ryan TJ, Roy DS et al (2019). Engram Cell Excitability State Determines the Efficacy of Memory Retrieval. *Neuron 101:274-284.e5*. doi:10.1016/j.neuron.2018.11.029. **[abstract]**
 - Pizzorusso T, Medini P, Berardi N et al (2002). Reactivation of ocular dominance plasticity in the adult visual cortex. *Science 298:1248-1251*. doi:10.1126/science.1072699. **[abstract]**
