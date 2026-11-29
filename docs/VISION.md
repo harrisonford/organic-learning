@@ -7315,3 +7315,16 @@ probe instead of as the page's main fault.
 **And it answers nothing in words because it has no way to put a word out:** the letters go in as hashed runs
 that cannot be read back, and the mouth's shapes are not tied to what it hears. That is the sequences path
 (the ordered links of 22:30 are its first step), and it is a build, not a tuning.
+
+### 2026-11-28 22:48 — Where in the ear is another voice lost? (said before)
+
+`experiments/voice_gap_lab.py`: 600 single words (ten words, sixty strangers each) through the raised brain's
+ear, nothing learning. At each stage a clip is described and asked whether the clip most like it, among all
+the others (all other speakers), is the same word. Chance 0.10.
+**What I say:** the cochlea's bands averaged over the clip (a voice's colour): about 0.20. The cochlea's
+pattern in time (eight spans): **0.40–0.55**, a little more with each band's own mean taken off. The ear's
+learned code averaged: 0.20–0.30; in time 0.30–0.45, no better than the cochlea it came from. **The sound
+units: 0.12–0.20, near chance.** That is: the word is there across strangers in what the cochlea gives, and
+it is lost in what this brain learned from one voice, most of all in the sound units. If instead the
+cochlea's pattern in time is under 0.30, the loss is before anything we learned and the ear's front end is
+the place to work.
