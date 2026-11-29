@@ -8700,3 +8700,15 @@ faces, and at what a carer points to or holds up; the still photographs of the c
 **What follows for raising the next brain** (written here for when Kris decides): its childhood should not be
 still photographs with captions read over them; it should be video in which things move and are named, or the
 page itself.
+
+### 2026-11-29 11:32 — Motion as the teacher of where to look (said before)
+
+`experiments/gaze_learn_lab.py`: in 20,000 pairs of frames of Commons video, the eye's own first-layer code of
+each of its nine places is tied by Hebb's rule to how much moves there against the frame (the brain's own
+`motion`, which discounts the camera's). A place whose look goes with movement comes to draw the eye; nothing is
+named and nothing detects. Then on still COCO photographs: do the two places this priority ranks highest hold
+half of an outlined dog, cat, pizza, horse, bird, bed, train or giraffe? (The eye's contrast: 0.23; chance 0.21.)
+**What I say:** **0.25–0.32**: things that move in video (animals, people, vehicles) have a look that the priority
+learns, but at 64 pixels with a code of colour and texture it will learn mostly "not sky, not wall" and lift little.
+If it is under 0.24, the one-stage eye's code of a place cannot carry what makes a thing move, and the deeper eye
+(S3 sees a head) should be its input.
