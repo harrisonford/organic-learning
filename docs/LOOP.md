@@ -2800,4 +2800,7 @@ Still Kris's own:
 - 2026-11-29 15:42 Talker-relative normalisation before the units (from the talker's other words): no gain (0.61 / 0.53).
   The voices survey's first mechanism tried at both places; nothing. Next: draft 15.
 - 2026-11-29 15:45 Draft 15 built (15 pages) and sent to Kris with the afternoon's report.
+- 2026-11-29 15:52 Talk artifact v21: the eye's card corrected (a still eye scores more on "face in window"; the middle on the
+  face is the measure), two cards added (two faces, one voice; voices share a code with the word); seven references
+  checked on Crossref.
 
