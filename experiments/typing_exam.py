@@ -8,7 +8,9 @@ Nothing learns. Read: the word typed is the word heard; how long after the word 
     HOME_DIR=out/live_raised_many N=100 SHOW=0 python experiments/typing_exam.py
 
 SHOW=1: the word's photograph (its caption's, at the eye's size) is in view while it is said and after; SHOW=0: nothing
-in view (the sound alone). WAIT: the most seconds waited for a turn (40).
+in view (the sound alone). WAIT: the most seconds waited for a turn (40). AROUSAL=1: the drive with the arousal a voice
+raises (organic/stream.py, 2026-11-30 04:20). Each word comes after a quiet of 3 to 30 s (at random), the drive living
+it alone first, as on the page, where a word comes whenever it comes.
 """
 import json, os, shutil, sys, time, wave
 import numpy as np
@@ -31,6 +33,24 @@ live.sight.stop = True
 b, ear = live.brain, live.brain.kinds_ear
 wf = b.word_forms
 b.type_voice, b.voice_drive = True, dict(D=0.0, A=0.0, until=-1.0)
+AROUSAL = os.environ.get("AROUSAL", "0") == "1"
+if AROUSAL:
+    b.voice_drive["R"] = 0.0
+pre_rng = np.random.default_rng(7)
+
+
+def quiet_drive(seconds):
+    """The drive alone in the room's quiet (its own equations, organic/stream.py): where it stands when a word comes."""
+    D, until = 0.0, -1.0
+    for i in range(int(seconds * 100)):
+        t = i * 0.01
+        if until > 0 and t >= until:
+            D, until = 0.0, -1.0
+        D += 10 * 0.0003 * abs(D) + 0.5 * np.sqrt(10.0) * pre_rng.standard_normal()
+        if until < 0 and D >= 1000.0:
+            until = t + 1.5
+    return D if until < 0 else 0.0
+
 cuts = [json.loads(l) for l in open(os.path.join(D, "words", "index.jsonl"))]
 st = [c for c in cuts if c["role"] == "stranger"]
 pick = [st[i] for i in np.random.default_rng(1).permutation(len(st))[:N]]
@@ -59,7 +79,7 @@ if SHOW:
     eye = np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(done), 4096))
 else:
     b.frame = None
-right, waits, typed, t0 = [], [], {}, time.time()
+right, waits, typed, t0, overlap = [], [], {}, time.time(), 0
 for j, c in enumerate(pick):
     with wave.open(os.path.join(D, "words", c["word"], c["uttid"] + ".wav")) as f:
         x = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
@@ -67,7 +87,9 @@ for j, c in enumerate(pick):
     b.kind_trace[:] = 0
     if getattr(b, "mind_trace", None) is not None:
         b.mind_trace[:] = 0
-    b.voice_drive.update(D=0.0, A=0.0, until=-1.0)
+    b.voice_drive.update(D=quiet_drive(pre_rng.uniform(3, 30)), A=0.0, until=-1.0)
+    if AROUSAL:
+        b.voice_drive["R"] = 0.0
     b.typing = None
     big = None
     if SHOW:
@@ -81,6 +103,7 @@ for j, c in enumerate(pick):
         for e in b.step(big if j2 == 0 else None, r):
             if e[0] == "word" and word is None:
                 word = (e[1], -1.0)
+                overlap += 1  # a turn while the word was still being said: what is scored is the next, its answer
     t_end, waited = b.t, None
     k = 0
     while b.t - t_end < WAIT and waited is None:
@@ -96,5 +119,5 @@ for j, c in enumerate(pick):
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
-print(f"TYPED: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}); the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}", flush=True)
+print(f"TYPED: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}); the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
 shutil.rmtree(tmp, ignore_errors=True)

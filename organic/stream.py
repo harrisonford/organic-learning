@@ -773,17 +773,33 @@ class StreamBrain:
             calling = self.t < vd["until"]
             if vd["until"] > 0 and not calling:  # the call has ended: the drive is spent
                 vd["D"], vd["until"] = 0.0, -1.0
+            heard = 0.0
+            if is_loud and world_row is not None:
+                if getattr(self, "room", None) is not None and self.floor is not None:
+                    heard = float(np.clip((float(np.sum(world_row)) - self.floor) / (self.top - self.floor + 1e-8), 0, 1))
+                else:
+                    heard = 1.0
             if calling:
                 vd["A"] = 0.0
             else:
-                heard = 0.0
-                if is_loud and world_row is not None:
-                    if getattr(self, "room", None) is not None and self.floor is not None:
-                        heard = float(np.clip((float(np.sum(world_row)) - self.floor) / (self.top - self.floor + 1e-8), 0, 1))
-                    else:
-                        heard = 1.0
                 vd["A"] += 10 * (-0.001 * vd["A"] + 0.0002 * heard)
             vd["D"] += 10 * (0.0003 * abs(vd["D"]) - vd["A"]) + 0.5 * np.sqrt(10.0) * float(self.rng.standard_normal())
+            if "R" in vd:
+                # (2026-11-30 04:20) A heard voice also raises arousal, on a slower timescale, and arousal feeds the
+                # drive: so a voice holds the call down while it lasts and brings it on for the seconds after. Without
+                # it the drive answers only by its own clock: a parent talking twelve times a minute holds it silent for
+                # good, and after one word it calls some 25 s later (out/tmp drive simulations, docs/VISION.md 04:20).
+                # In infants of 3 to 5 months a voice brings vocalising on (a third of their sounds overlap the
+                # mother's) and they answer within about a second of her stopping (medians 0.3 to 0.9 s at 3 months,
+                # Hilbrink, Gattis and Levinson 2015; about 1 s across 26 studies, Nguyen et al. 2022); in marmosets the
+                # chance of a call stays raised until about 4.6 s after the partner's call (Grijseels et al. 2024);
+                # docs/RESEARCH_TURNS.md, candidate 2 ("a voice both holds the drive down now and raises it for the
+                # seconds after"). R' = -R / tauR + heard; D' += c R. tauR = 2 s (the marmosets' window, about two
+                # time constants); c = 500 is the one value fitted: of those tried (25 to 4,000, with tauR 1, 2, 4, 8 s),
+                # the one that answers a talking parent within a second with overlap near the infants' third (0.84 s;
+                # 0.44 of its calls begun while the parent speaks; alone it calls 3 times a minute, infants about 4).
+                vd["R"] += DT * (-vd["R"] / vd.get("tauR", 2.0) + heard)
+                vd["D"] += DT * vd.get("c", 500.0) * vd["R"]
             if not calling and vd["D"] >= 1000.0:
                 vd["until"], calling = self.t + 1.5, True
                 events.append(("call", 0))

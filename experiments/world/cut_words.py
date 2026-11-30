@@ -126,7 +126,10 @@ if __name__ == "__main__":
     idx = open(os.path.join(OUT, "index.jsonl"), "a")
     done = {json.loads(l)["uttid"] for l in open(os.path.join(OUT, "index.jsonl"))} if os.path.getsize(os.path.join(OUT, "index.jsonl")) else set()
     n, got, errors = 0, 0, 0
-    with mp.get_context("spawn").Pool(WORKERS, initializer=_init) as pool:
+    # (2026-11-30 04:30) each worker is renewed after a while (memory a long life gathers in the allocator: two workers
+    # were killed at 4.6 GB after ten minutes, three at 6.3 GB), and what is cut is written after every batch (a kill
+    # lost up to 500 captions' words)
+    with mp.get_context("spawn").Pool(WORKERS, initializer=_init, maxtasksperchild=int(os.environ.get("RENEW", 400))) as pool:
         def items():
             with tarfile.open(os.path.join(D, "SpokenCOCO.tar.gz"), "r|gz") as tar:
                 for m in tar:
@@ -156,7 +159,8 @@ if __name__ == "__main__":
                     idx.write(json.dumps(r) + "\n")
                     got += 1
                 if n % 500 == 0:
-                    idx.flush()
                     say(f"{n} captions aligned, {got} words cut, {errors} errors")
+            idx.flush()
     idx.close()
     say(f"done: {n} captions, {got} words, {errors} errors")
+    print("CUTTER DONE", flush=True)
