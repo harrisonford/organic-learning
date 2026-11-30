@@ -3097,3 +3097,6 @@ Still Kris's own:
   it takes up the child's word 0.86 of the time when it is in the picture (0.52 before); put into partner_session.py.
   Still: false recasts of words not in the picture, too few questions. Joined lives: jstretch 3 h looking 0.518; jlong
   2 h 0.533.
+- 2026-11-30 17:30 jstretch ended at 4 h (looking 0.515). Lived captions heard again point to their own photograph
+  0.489 (experiments/develop_bind_probe.py): no binding; the frozen eye's ceiling for a perfectly bound word is 0.71.
+  Probe running: outstars from area 1 and area 2 to sight (experiments/develop_outstar_probe.py, `organic-dev-outstar`).

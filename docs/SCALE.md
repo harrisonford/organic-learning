@@ -378,3 +378,20 @@ of it, a word repeated by a caregiver. This is also the infants' order (talker g
 after months of hearing words with their things). The long life tests whether time gives the joining area its
 binding; the learning rule's behaviour above area 1 is the open question for tomorrow (the survey's candidates:
 prediction or surprise as a third factor, sequence learning within an area).
+
+**17:26-17:29: the joining area binds nothing; the eye is not the limit.** The 4-hour stretch-joined life ended at
+looking while listening 0.515 (0.506, 0.525, 0.519, 0.518, 0.515 hour by hour). Two checks:
+- **Captions it lived, heard again with nothing in view** (experiments/develop_bind_probe.py): the sight its joining
+  area brings to mind points to that caption's own photograph rather than another lived one's 0.489 of the time:
+  chance. The binding itself does not form.
+- **The frozen eye's ceiling**: a word bound perfectly to the mean sight of up to 200 photographs naming it gives
+  looking while listening 0.71 over the 64 words (beach, grass, broccoli, carrot 0.90-0.93; umbrella, woman, street,
+  chair, man, dog 0.37-0.58). The eye's codes carry enough; the joining is what fails.
+- Why, by arithmetic: the joining area's input is the sound part and the picture part, each at unit length, and new
+  links are drawn in proportion to activity; the picture's lines are dense (about 4,000 at a small value each, summed
+  about 64) and the sound's sparse (about 200, summed about 14), so most links go to the picture, the units become
+  picture units, and with nothing in view the sound reaches them too weakly to choose the right ones.
+- **Probe running (`organic-dev-outstar`)**: each sound unit learns the mean of what is in view while it is active (an
+  outstar, as the old brain's sound-to-sight link did, densely), grown by replaying the 3,361 lived captions through
+  the saved sound path; then looking while listening from area 1 and area 2. Predicted (17:29): area 2 above 0.55 if
+  co-occurrence alone binds stretches to things in four hours of captions; at chance if not.
