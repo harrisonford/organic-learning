@@ -9576,3 +9576,16 @@ words; arousal on) after each stage. Trace 2.0 (as built) against 0.3. **Said be
   stays near 0.09; with 0.3 the word alone holds and the sentence **rises to 0.12–0.20**.
 If 0.3 is no better after the words alone, the quiet after a word already kept the links clean and the next thing heard
 did not matter; if it is no better after the captions, the timing is not why the sentence is lost.
+
+### 2026-11-30 08:45 — A first session with a partner, said before
+
+docs/DIALOGUE_PLAN.md, step 1: experiments/partner_session.py. The local 3B chat model as a parent looking at a
+photograph with the child (told its caption), its turns of 1–6 words spoken by Kokoro-82M (voice af_heart) and heard
+through the page's ear at the clock's pace; the brain (level 20,000, arousal on, nothing learning) takes its turns as on
+the page and types; the partner answers a typed word after a caregiver's delay (median 0.8 s) or says something new
+after 4–9 s of nothing. Two minutes of brain time, to see it run and read where the brain is. **Said before**:
+- its turns come **2–6 s** after the partner stops (median); **0.2–0.5** of them begin while the partner speaks
+  (infants: about a third overlap in the first months; children with caregivers 0.5–0.9 s);
+- the words it types are a word of the picture's caption **0.05–0.15** of the time and a word of the partner's last
+  turn **0.10–0.30** (the word just heard is what is in mind: an echo, an observation, not a target);
+- a synthetic voice is a voice it has never heard: its words may come out worse than for the strangers' cut words.
