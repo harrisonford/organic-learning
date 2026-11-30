@@ -3127,3 +3127,6 @@ Still Kris's own:
   listening with the other-word control every hour. Predicted (19:16): own sight above the control by 0.05 or more within
   two hours (the probe gave +0.06 to +0.08 from 15,000 words on a sound path that had learned from captions); if the
   sound path learning from the words alongside makes it larger, the life adds to the probe.
+- 2026-11-30 19:48 Birth control of the outstar probe: +0.043 / +0.020 (learned path +0.076 / +0.057): the sound path's
+  learning helps binding. Named life at 1 h: +0.028 / +0.041. `organic-cds-synth` had died of memory (2 GB) at 19:23
+  with 258 turns: restarted at 3 GB (resumes after its last picture).

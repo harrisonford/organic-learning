@@ -432,3 +432,12 @@ strangers' words inside their captions: own sight **0.574** (area 1) and **0.570
 0.498 and 0.513. The difference, **+0.076 and +0.057**, is the binding (standard error of each about 0.014). The 18:33
 reading stands: words heard alone with their things bind by co-occurrence; the long life on captions at eight hours is
 still at 0.527 (its joining area). Birth and captions controls still running.
+
+**19:47: the sound path's learning helps the binding.** The same outstar probe (15,000 single words with their
+photographs) on the stretch path **at birth**: own sight 0.534 / 0.525 against another word's 0.491 / 0.505, a binding
+of **+0.043 and +0.020**; on the path that had lived four hours of captions: **+0.076 and +0.057**. The chance wiring
+binds a little; the path's own learning nearly doubles it at area 1 and nearly triples it at area 2. So learning above
+the cochlea does something useful after all: not visible in ABX across voices, visible in what can be bound to things.
+The named life at one hour (703 single words heard, 258 caregiver's turns, 596 captions): own 0.518 / 0.532 against
+0.490 / 0.491 (+0.028, +0.041), rising. `organic-cds-synth` had been killed for memory at 2 GB after nine minutes
+(258 turns); restarted at 3 GB.
