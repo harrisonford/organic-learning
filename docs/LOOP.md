@@ -2976,8 +2976,8 @@ Still Kris's own:
   learning from the partner's reply against a yoked control, a fast stop gated by the predictor, backchannels last;
   data by stage with hours; the partners; what Kris must decide: sign-ups, non-commercial licences, YouTube's terms,
   synthetic voices). Sent to Kris.
-- 2026-11-30 08:45 The partner loop written (experiments/partner_session.py: the local 3B parent, Kokoro-82M voices via
+- 2026-11-30 08:43 The partner loop written (experiments/partner_session.py: the local 3B parent, Kokoro-82M voices via
   kokoro-onnx in .venv, model files in ~/datasets/tts/kokoro; note: its phonemizer is GPL-3, local use only, nothing
   distributed). **`organic-partner-smoke`** queued after the forms bench (memory): two minutes on the level-20,000 brain
-  → out/bench/partner_smoke_l20000.log and out/bench/partner_smoke_l20000.jsonl. Said before: VISION.md 08:45. Not a
+  → out/bench/partner_smoke_l20000.log and out/bench/partner_smoke_l20000.jsonl. Said before: VISION.md 08:43. Not a
   raising: nothing learns until Kris says yes to synthetic voices.

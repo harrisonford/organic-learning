@@ -9577,7 +9577,7 @@ words; arousal on) after each stage. Trace 2.0 (as built) against 0.3. **Said be
 If 0.3 is no better after the words alone, the quiet after a word already kept the links clean and the next thing heard
 did not matter; if it is no better after the captions, the timing is not why the sentence is lost.
 
-### 2026-11-30 08:45 — A first session with a partner, said before
+### 2026-11-30 08:43 — A first session with a partner, said before
 
 docs/DIALOGUE_PLAN.md, step 1: experiments/partner_session.py. The local 3B chat model as a parent looking at a
 photograph with the child (told its caption), its turns of 1–6 words spoken by Kokoro-82M (voice af_heart) and heard
