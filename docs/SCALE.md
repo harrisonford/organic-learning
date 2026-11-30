@@ -267,3 +267,14 @@ caption's sound before it (up to 1.5 s) heard first, each area's activity summed
   2012). That, the joining area (the same thing named by many voices: running), and adaptation (running, 13:31) are the
   candidates, each after its organic check. In Kris's words, a flat ladder here does not close the question of size:
   these areas have nothing yet for size to multiply.
+
+**Built 13:34: the stretch path** (organic/develop.py `StretchPath`; `PATHWAY=stretch` in experiments/develop_life.py).
+Area 1 reads the front every moment; the sound is cut at the troughs of its loudness (the old ear's constants:
+smoothed over 5 moments, the lowest within 5 either side, at least 5 moments long, not mostly quiet), which gives 4.0
+stretches a second on captions (syllables come at about 4-5 a second); area 2 reads each stretch (area 1's activity
+over its two halves), area 3 the last two stretches' area-2 activity, area 4 the last three; a pause breaks the run.
+Predicted (13:35), in context at two hours: area 2 below the front (better than 0.24) or area 3 or 4 below area 1 if
+runs of stretches carry the word; at or above 0.40 if they do not. Running: `organic-dev-stretch4096` (2 h, then its
+exams in context and at birth), beside `organic-dev-adapt4096` (traces with adaptation), `organic-dev-join4k`
+(joining area), `organic-dev-l65536` (the 65,536 rung again: its exam had asked the GPU for 1.6 GB at once; ABX is
+now computed in parts).

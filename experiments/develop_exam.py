@@ -23,7 +23,7 @@ Out: a line in out/bench/develop_exam.jsonl.
 import json, os, pickle, sys, time
 import numpy as np
 sys.path.insert(0, os.getcwd())
-from organic.develop import Joined, moment_state, put_moment_state, to_host  # noqa: E402
+from organic.develop import Joined, StretchPath, moment_state, put_moment_state, to_host  # noqa: E402
 
 E = os.environ.get
 TAG, TOKENS, N, MIN_TOK = E("TAG"), int(E("TOKENS", 1500)), int(E("ABX_N", 6000)), int(E("MIN_TOK", 8))
@@ -32,6 +32,7 @@ t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 brain = pickle.load(open(f"out/develop/{TAG}.pkl", "rb"))
 joined = isinstance(brain, Joined)
+stretch = isinstance(brain, StretchPath)  # (13:34) areas 2-4 answer once a stretch: summed over the stretches whose middle is in the word
 sp = brain.sound if joined else brain
 xp = sp.xp
 
@@ -108,7 +109,7 @@ for k, t in enumerate(toks):
     pre = 0
     if MODE == "context":  # the caption's own sound before the word, up to WARM seconds, from emptied traces
         pre = min(a - s0, int(WARM * 100)) // C * C
-    m = -(-(pre + L) // C) * C
+    m = -(-(pre + L + (20 if stretch else 0)) // C) * C  # a stretch closes some moments after it ends
     fr = np.asarray(grams[a - pre: min(a - pre + m, s0 + n)], np.float32)
     if len(fr) < m:
         fr = np.concatenate([fr, np.repeat(fr[-1:], m - len(fr), 0)])
@@ -119,9 +120,19 @@ for k, t in enumerate(toks):
             tr.now[:] = 0
             tr.ring[:] = 0
         sp.mean[:] = mean0
+        if stretch:
+            brain.reset()
     for c in range(0, m, C):
         lo, hi = max(0, pre - c), min(C, pre + L - c)  # the moments of this chunk that are the word's
         out = brain.step(fr[c: c + C], sight=None, learning=False) if joined else brain.step(fr[c: c + C], learning=False)
+        if stretch:
+            out, closed = out
+            for mm, a2, a3, a4 in closed:
+                if pre <= mm < pre + L:
+                    for i, A in ((2, a2), (3, a3), (4, a4)):
+                        if A is not None:
+                            reps[i][k] += A
+            out = [out]
         if hi <= lo:
             continue
         reps[0][k] += sp.last_front[lo:hi].sum(0)
@@ -132,10 +143,13 @@ say("represented")
 
 def abx(R, trip):
     R = R / (xp.linalg.norm(R, axis=1, keepdims=True) + 1e-8)
-    T = xp.asarray(trip)
-    dax = 1 - (R[T[:, 0]] * R[T[:, 2]]).sum(1)
-    dbx = 1 - (R[T[:, 1]] * R[T[:, 2]]).sum(1)
-    return float(to_host(xp.mean((dax > dbx) + 0.5 * (dax == dbx))))
+    T, err = xp.asarray(trip), 0.0
+    for i in range(0, len(T), 500):  # in parts: 6,000 triplets of an area of 65,536 units is 1.6 GB at once
+        t = T[i: i + 500]
+        dax = 1 - (R[t[:, 0]] * R[t[:, 2]]).sum(1)
+        dbx = 1 - (R[t[:, 1]] * R[t[:, 2]]).sum(1)
+        err += float(to_host(((dax > dbx) + 0.5 * (dax == dbx)).sum()))
+    return err / len(T)
 
 
 res = {k: {nm: round(abx(R, v), 4) for nm, R in zip(names, reps)} for k, v in TRIP.items()}

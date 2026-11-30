@@ -3061,3 +3061,7 @@ Still Kris's own:
   area (running), adaptation (`organic-dev-adapt4096`, started 13:31, ADAPT=1, two hours, then its exams in context and
   at birth). Running too: `organic-dev-join4k`, `organic-dev-ladder-next` (the 65,536 rung), `organic-dev-examc-birth`
   (the rungs at birth, in context).
+- 2026-11-30 13:36 Built `StretchPath` (syllable-like stretches cut at loudness troughs, 4.0 a second; areas for one,
+  two and three stretches) and started `organic-dev-stretch4096` (2 h). The 65,536 rung's exam ran out of GPU memory
+  (1.6 GB in one gather): ABX now in parts in all three scripts; restarted as `organic-dev-l65536` (life, then exams in
+  context and at birth). Four lives share the GPU now (join4k, adapt4096, stretch4096, l65536) with the parent's 2.4 GB.

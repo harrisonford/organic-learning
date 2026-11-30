@@ -425,3 +425,125 @@ def put_moment_state(brain, st):
         if r is not None:
             a.recent[:] = r
     sp.mean[:] = st[2]
+
+
+class StretchPath(_Portable):
+    """Frames, then syllable-like stretches, then runs of them (2026-11-30 13:34; docs/SCALE.md section 9).
+
+    The stacked trace-reading areas of SoundPath built no units for syllables or words (the in-context exam of 13:31: the
+    higher areas near chance). Cortex's theta rhythm follows the loudness of syllables and its phase is reset at their
+    edges (Giraud & Poeppel 2012; Peelle & Davis 2012; a spiking model: Hyafil et al. 2015), and the old ear cut the sound
+    at the troughs of its loudness and grew units for one, two and three stretches (organic/hear_stream.py, the same
+    constants: loudness smoothed over SMOOTH frames, a trough the lowest within HALF frames either side, a stretch of at
+    least MIN_LEN frames and not mostly quiet). Here:
+    - area 1 reads the front every moment (as in SoundPath);
+    - a stretch, when it closes, is given to area 2 as area 1's activity over its first half and over its second half;
+    - area 3 reads area 2's activity for the last two stretches, area 4 for the last three (a pause breaks the run);
+    - each learns by the rule of every area, as fast as the area it reads has settled.
+    `step` gives area 1's activity for the chunk's moments and the stretches closed in it: (middle moment, area 2's,
+    area 3's or None, area 4's or None)."""
+
+    def __init__(self, sizes=(4096, 4096, 4096, 4096), fan=128, seed=0, dt=0.01, C=10, smooth=5, half=5, min_len=5,
+                 top_tau=2.0, gate=True, xp=np, **kw):
+        self.xp, self.C, self.smooth, self.half, self.min_len = xp, C, smooth, half, min_len
+        self.frames = SoundPath(sizes=sizes[:1], fan=fan, seed=seed, C=C, gate=gate, xp=xp, **kw)
+        n1, n2 = sizes[0], sizes[1]
+        self.areas = [self.frames.areas[0],
+                      Area(n2, 2 * n1, fan=fan, seed=seed * 100 + 1, xp=xp, **kw),
+                      Area(sizes[2], 2 * n2, fan=fan, seed=seed * 100 + 2, xp=xp, **kw),
+                      Area(sizes[3], 3 * n2, fan=fan, seed=seed * 100 + 3, xp=xp, **kw)]
+        self.front, self.traces, self.gate = self.frames.front, self.frames.traces, self.frames.gate
+        self.top_k = dt / top_tau
+        self.reset()
+
+    def reset(self):
+        """A new stream (the exam's words): nothing heard yet."""
+        self.t0 = 0  # the global moment of the buffer's first row
+        self.A1, self.loud, self.env, self.quiet = [], [], [], []
+        self.cuts, self.done, self.chain, self.top, self.t = [0], 0, [], 0.0, 0
+
+    @property
+    def last_front(self):
+        return self.frames.last_front
+
+    @property
+    def mean(self):
+        return self.frames.mean
+
+    @mean.setter
+    def mean(self, v):
+        self.frames.mean = v
+
+    def _env_at(self, e):
+        h = self.smooth // 2
+        seg = self.loud[max(0, e - h): e + h + 1]
+        return sum(seg) / self.smooth
+
+    def step(self, frames, learning=True):
+        xp = self.xp
+        F = np.asarray(frames, np.float32)
+        out1 = self.frames.step(F, learning=learning)[0]
+        self.A1.append(out1)
+        self.loud.extend(float(x) for x in F.sum(1))
+        closed = []
+        n = len(self.loud)
+        h = self.smooth // 2
+        while len(self.env) < n - h:  # the smoothed loudness is known up to h moments back
+            e = len(self.env)
+            v = self._env_at(e)
+            self.top = max(v, self.top * (1 - self.top_k))
+            self.env.append(v)
+            self.quiet.append(v < 0.1 * self.top)
+            if e >= 1 and self.quiet[e] != self.quiet[e - 1]:
+                self.cuts.append(e)
+            t = e - self.half
+            if t >= 1 and self.env[t] == min(self.env[max(0, t - self.half): t + self.half + 1]):
+                self.cuts.append(t)
+            if t >= 0:
+                closed += self._close(t, learning)
+        self.t += len(F)
+        if self.done > 4000:  # let go of what is long closed
+            d = self.done - 200
+            A = xp.concatenate(self.A1)
+            self.A1 = [A[d:]]
+            self.loud, self.env, self.quiet = self.loud[d:], self.env[d:], self.quiet[d:]
+            self.cuts = [c - d for c in self.cuts if c >= d]
+            self.done -= d
+            self.t0 += d
+        return out1, closed
+
+    def _close(self, upto, learning):
+        xp, out = self.xp, []
+        cuts = sorted(set(c for c in self.cuts if c >= self.done))
+        if not cuts or cuts[0] != self.done:
+            cuts = [self.done] + cuts
+        i = 0
+        A = None
+        while i + 1 < len(cuts) and cuts[i + 1] <= upto:
+            a, b = cuts[i], cuts[i + 1]
+            if b - a < self.min_len or float(np.mean(self.quiet[a:b])) > 0.5:
+                self.chain = []
+            else:
+                if A is None:
+                    A = xp.concatenate(self.A1)
+                m = (a + b) // 2
+                x = xp.concatenate([A[a:m].mean(0), A[m:b].mean(0)])
+                x = (x / (xp.linalg.norm(x) + 1e-8))[None]
+                a2 = self.areas[1].step(x, learning=learning, plastic=self.areas[0].recent_mature if self.gate else 1.0)[0]
+                self.chain = (self.chain + [a2])[-3:]
+                p2 = self.areas[1].recent_mature if self.gate else 1.0
+                a3 = a4 = None
+                if len(self.chain) >= 2:
+                    v = xp.concatenate(self.chain[-2:])
+                    a3 = self.areas[2].step((v / (xp.linalg.norm(v) + 1e-8))[None], learning=learning, plastic=p2)[0]
+                if len(self.chain) >= 3:
+                    v = xp.concatenate(self.chain)
+                    a4 = self.areas[3].step((v / (xp.linalg.norm(v) + 1e-8))[None], learning=learning, plastic=p2)[0]
+                out.append((self.t0 + m, a2, a3, a4))
+            self.done = b
+            i += 1
+        self.cuts = [c for c in self.cuts if c >= self.done]
+        return out
+
+    def synapses(self):
+        return sum(a.synapses() for a in self.areas)

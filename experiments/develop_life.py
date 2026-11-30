@@ -19,7 +19,7 @@ Out: out/bench/develop_<TAG>.jsonl (a line at each check) and out/develop/<TAG>.
 import json, os, pickle, sys, time
 import numpy as np
 sys.path.insert(0, os.getcwd())
-from organic.develop import SoundPath, backend, to_host  # noqa: E402
+from organic.develop import SoundPath, StretchPath, backend, to_host  # noqa: E402
 
 E = os.environ.get
 SIZES = tuple(int(x) for x in E("SIZES", "4096,4096,4096,4096").split(","))
@@ -80,10 +80,13 @@ say(f"exam: {len(toks)} strangers' words ({len(set(word_of))} words, {len(set(sp
 
 def abx(R):  # on the GPU when there is one (an area of 65,536 units for 1,200 words is 315 MB)
     R = R / (xp.linalg.norm(R, axis=1, keepdims=True) + 1e-8)
-    T = xp.asarray(trip)
-    dax = 1 - (R[T[:, 0]] * R[T[:, 2]]).sum(1)
-    dbx = 1 - (R[T[:, 1]] * R[T[:, 2]]).sum(1)
-    return float(to_host(xp.mean((dax > dbx) + 0.5 * (dax == dbx))))
+    T, err = xp.asarray(trip), 0.0
+    for i in range(0, len(T), 500):  # in parts: 6,000 triplets of an area of 65,536 units is 1.6 GB at once
+        t = T[i: i + 500]
+        dax = 1 - (R[t[:, 0]] * R[t[:, 2]]).sum(1)
+        dbx = 1 - (R[t[:, 1]] * R[t[:, 2]]).sum(1)
+        err += float(to_host(((dax > dbx) + 0.5 * (dax == dbx)).sum()))
+    return err / len(T)
 
 
 def exam(path):
@@ -114,7 +117,8 @@ def exam(path):
     return [abx(R) for R in reps]
 
 
-path = SoundPath(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, xp=xp)
+PATHWAY = E("PATHWAY", "traces")  # (13:34) "stretch": organic/develop.py StretchPath (syllable-like stretches, runs of two and three)
+path = (StretchPath if PATHWAY == "stretch" else SoundPath)(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, xp=xp)
 os.makedirs("out/develop", exist_ok=True)
 out = open(f"out/bench/develop_{TAG}.jsonl", "a")
 
