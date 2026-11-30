@@ -81,8 +81,6 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-word-lab-cut`** (2026-11-29 23:57; about 20 minutes): the bench's diet from cut words against words said
-  alone, examined on both kinds of strangers → out/bench/word_lab_diet_{cut,commands5}_s0.log. Said: VISION.md 23:57.
 - **`organic-fetch-youtube`** (2026-11-29 23:07; hours): stage-1 captioned videos (first words, object names) →
   ~/datasets/youtube/stage1/ and index.jsonl (log out/monitor/fetch_youtube.log).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
@@ -2852,4 +2850,7 @@ Still Kris's own:
 - 2026-11-29 23:09 The cutter mended (fork after torch; memory three ways) and running, ~8 h; LN audio ~5 h; YouTube stage 1
   fetching. word_lab takes cut words (DIET_SRC=cut, CUT_EXAM). Next when the cut is done: the bench, cut words against
   words said alone, said before.
+- 2026-11-30 00:30 **Cut words teach as words said alone do** (strangers' words said alone 0.58–0.65 either way) and much
+  better on strangers' cut words (0.79 vs 0.50); strangers' "pizza" 0.91 (n=11). One draw; three seeds when the cutter is
+  done. Next: the curriculum childhood (cut words first, then many voices' captions with the diet).
 

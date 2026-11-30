@@ -9325,3 +9325,22 @@ Commands has none).
 (a cut word's edges run into its neighbours; fewer voices). Strangers' cut words: Speech Commands' diet 0.25–0.40,
 the cut diet **0.45–0.70** (like with like). Pizza by strangers: without it in the diet near chance, with it
 **0.50–0.80**.
+
+**Added 00:30, cut words on the bench** (one draw each; the first try crashed after its first half, a loop variable of
+mine shadowing the cache's key, and its rerun drew a different life because the pool had grown; both halves given):
+
+| | diet of words said alone (Speech Commands, 5 words) | **diet of words cut from captions (5 + pizza)** |
+|---|---|---|
+| strangers' words said alone, the 5 words (first try / rerun) | 0.64 / 0.58 | 0.65 / 0.58 |
+| strangers' cut words, the 5 words (rerun; 5–13 a word) | 0.50 | **0.79** |
+| strangers' "pizza", cut (11–12) | 0.17 (chance 0.12; not in that diet) | **0.91** |
+| captions, the raising voice / voices never heard | 0.48 / 0.37 | 0.44 / 0.32 |
+
+- Said: words said alone with the cut diet 0.45–0.65 (right), with Speech Commands 0.65–0.72 (0.58–0.64: under on the
+  rerun); strangers' cut words 0.45–0.70 with the cut diet (**0.79, over**) and 0.25–0.40 with Speech Commands' (0.50,
+  over); pizza 0.50–0.80 (**0.91, over**).
+- **A word cut out of a sentence teaches as well as a word said alone, on strangers who say it alone; and it teaches
+  far better for strangers whose word was in a sentence, which is how people speak.** Pizza, said by strangers the
+  brain never heard, finds pizza 91% of the time (eleven clips). The per-word numbers move by up to 0.3 between two
+  draws of the same bench: the claim waits for the cutter to finish (60 strangers a word) and three seeds.
+- So the most trained brain's first stage can be cut words: every thing COCO shows, hundreds of voices each.

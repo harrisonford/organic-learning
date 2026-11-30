@@ -294,11 +294,12 @@ for w in WORDS:
         tot["the word alone, strangers"] += got
         tot.setdefault("chance for the single words", []).append(1 - (1 - p) ** 5)
         say(f"   the word alone, strangers: {w:6s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; in {int(has(w).sum())} of the raising photographs" + (f"; said alone {sum(1 for f in said_alone.values() if os.sep + w + os.sep in f)} times" if DIET else "") + ")")
-for key in [k for k in clips if k.startswith("cut:")]:
+for ck in [k for k in clips if k.startswith("cut:")]:
     # (2026-11-29 23:10) words cut from captions by speakers kept apart (strangers), each word's own chance
-    w = key[4:]
+    # (2026-11-30 00:13: the loop's name had shadowed the cache's `key` and the first runs failed there)
+    w = ck[4:]
     p = float(has(w).mean())
-    got = [first_five(c, w) for c in clips[key]]
+    got = [first_five(c, w) for c in clips[ck]]
     tot.setdefault("a cut word, strangers", []).extend(got)
     tot.setdefault("chance for the cut words", []).append(1 - (1 - p) ** 5)
     say(f"   a cut word, strangers: {w:8s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; n={len(got)})")
