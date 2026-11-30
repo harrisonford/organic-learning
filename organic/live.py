@@ -224,7 +224,12 @@ class LiveBrain:
                 "cortex_heard": float(getattr(getattr(getattr(getattr(b, "kinds_ear", None), "layer", None), "circuit", None), "n", 0)) / 100,
                 "hearing": round(float(np.mean(self.sound_held)), 2) if self.sound_held else 0.0,  # share of the last second its ear held to be sound
                 # with a drive to vocalise (organic/stream.py `voice_drive`): how far it stands towards its threshold
-                "drive": (round(float(np.clip(b.voice_drive["D"] / 1000.0, 0, 1)), 2) if getattr(b, "voice_drive", None) else None)}
+                "drive": (round(float(np.clip(b.voice_drive["D"] / 1000.0, 0, 1)), 2) if getattr(b, "voice_drive", None) else None),
+                # (2026-11-30 03:40) with the voice as keys: what it has typed lately, and how far its last word stood out
+                # from the other forms when it was chosen
+                "typing": bool(getattr(b, "type_voice", False) and getattr(b, "word_forms", None) is not None),
+                "typed": getattr(self, "typed_out", ""), "typed_stand": getattr(self, "typed_stand", None),
+                "forms": len(b.word_forms.forms) if getattr(b, "word_forms", None) is not None else 0}
 
     def _recall(self, letters=False):
         """The kept view most like what the eye held with the kinds now sounding (or the letters now typed); how far it
@@ -325,6 +330,11 @@ class LiveBrain:
                     on_breath = getattr(b, "breath_voice", False)  # then a gesture is only a mark; the sound comes as it is made
                     pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if (b.said_pcm is not None and not on_breath) else b""
                     self.emit({"kind": "voice", "gesture": int(e[1]), "f1": float(f1), "f2": float(f2), "pcm": pcm})
+                elif e[0] == "word":  # (2026-11-30 03:40) a word chosen to be typed (organic/stream.py `_begin_typing`)
+                    self.count["words"] = self.count.get("words", 0) + 1
+                    self.typed_stand = round(float(e[2]), 2)
+                elif e[0] == "key":  # one of its keys, typed now: kept for the page (the state's "typed")
+                    self.typed_out = (getattr(self, "typed_out", "") + e[1])[-240:]
                 elif e[0] == "voice":  # 50 ms of the voice of one breath (no gesture: 0xFFFFFFFF)
                     self.emit({"kind": "voice", "gesture": 0xFFFFFFFF, "f1": 0.0, "f2": 0.0, "pcm": (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes()})
             # a recall is searched at most twice a second, and the last sound or letter is never left unanswered (before,

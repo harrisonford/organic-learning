@@ -1,0 +1,100 @@
+"""What the brain types on the page when a stranger names a thing (2026-11-30 03:45; LIVE.md decision 35: its voice is
+typed text). The page's own way, not the forms exam's shortcut: a stranger's cut word (experiments/world/cut_words.py,
+speakers never heard) comes in through the ear at the clock's pace, then the room's quiet; the drive to call
+(organic/stream.py `voice_drive`, held down while the voice sounds) builds until the turn comes, and in it the brain
+types the word form most excited by what is still in mind (`mind_trace`) and what the eye holds (`_begin_typing`).
+Nothing learns. Read: the word typed is the word heard; how long after the word ended the turn came.
+
+    HOME_DIR=out/live_raised_many N=100 SHOW=0 python experiments/typing_exam.py
+
+SHOW=1: the word's photograph (its caption's, at the eye's size) is in view while it is said and after; SHOW=0: nothing
+in view (the sound alone). WAIT: the most seconds waited for a turn (40).
+"""
+import json, os, shutil, sys, time, wave
+import numpy as np
+sys.path.insert(0, os.getcwd())
+from organic.live import LiveBrain, LiveEar  # noqa: E402
+
+HOME, N, SHOW, WAIT, SEED = os.environ.get("HOME_DIR", "out/live_raised_many"), int(os.environ.get("N", 100)), os.environ.get("SHOW", "0") == "1", float(os.environ.get("WAIT", 40)), int(os.environ.get("SEED", 0))
+D = os.path.expanduser("~/datasets/spokencoco")
+tmp = f"out/tmp/typing_home_{os.getpid()}"
+os.makedirs(tmp)
+try:
+    for f in os.listdir(HOME):
+        if f in (f"brain_s{SEED}.pkl", "childhood.npz", f"hearing_s{SEED}.pkl"):
+            shutil.copy(os.path.join(HOME, f), tmp)
+    live = LiveBrain(seed=SEED, home=tmp, emit=lambda e: None)
+except Exception:
+    shutil.rmtree(tmp, ignore_errors=True)
+    raise
+live.sight.stop = True
+b, ear = live.brain, live.brain.kinds_ear
+wf = b.word_forms
+b.type_voice, b.voice_drive = True, dict(D=0.0, A=0.0, until=-1.0)
+cuts = [json.loads(l) for l in open(os.path.join(D, "words", "index.jsonl"))]
+st = [c for c in cuts if c["role"] == "stranger"]
+pick = [st[i] for i in np.random.default_rng(1).permutation(len(st))[:N]]
+print(f"{len(wf.forms)} forms; {N} strangers' cut words of {len(set(c['word'] for c in pick))} words; in view: {'its photograph' if SHOW else 'nothing'}", flush=True)
+le = LiveEar()
+QUIET = np.zeros(64, np.float32)  # the room's quiet, as the childhood has it
+state = (ear.mu.copy(), ear.var.copy(), ear.top)
+ear.learning = b.kind_learn = False
+
+
+class Held:
+    """In place of the cortex beside the clock: the eye holds the photograph whole (its code from the cache)."""
+    code, seen, took, stop = None, None, [], False
+
+    def __call__(self, window):
+        pass
+
+
+held = Held()
+b.sight_later = held
+if SHOW:
+    ids = json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json")))
+    row_of = {i: r for r, i in enumerate(ids)}
+    thumbs = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
+    done = np.load(f"out/cache/eye_codes_s{SEED}.done.npy")
+    eye = np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(done), 4096))
+else:
+    b.frame = None
+right, waits, typed, t0 = [], [], {}, time.time()
+for j, c in enumerate(pick):
+    with wave.open(os.path.join(D, "words", c["word"], c["uttid"] + ".wav")) as f:
+        x = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
+    ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
+    b.kind_trace[:] = 0
+    if getattr(b, "mind_trace", None) is not None:
+        b.mind_trace[:] = 0
+    b.voice_drive.update(D=0.0, A=0.0, until=-1.0)
+    b.typing = None
+    big = None
+    if SHOW:
+        r = row_of.get(c["image"])
+        if r is None or not done[r]:
+            continue
+        held.code = np.asarray(eye[r], np.float32)
+        big = np.kron(np.asarray(thumbs[r], np.float32) / 255, np.ones((2, 2, 1), np.float32))  # for the eye's reflexes only
+    word = None
+    for j2, r in enumerate(np.asarray(le.hear(x), np.float32)):
+        for e in b.step(big if j2 == 0 else None, r):
+            if e[0] == "word" and word is None:
+                word = (e[1], -1.0)
+    t_end, waited = b.t, None
+    k = 0
+    while b.t - t_end < WAIT and waited is None:
+        ev = b.step(None, QUIET)
+        k += 1
+        for e in ev:
+            if e[0] == "word":
+                word, waited = (e[1], b.t - t_end), b.t - t_end
+    form = word[0] if word else None
+    right.append(form == c["word"])
+    waits.append(waited if waited is not None else np.nan)
+    typed[form] = typed.get(form, 0) + 1
+    if (j + 1) % 25 == 0:
+        print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
+top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
+print(f"TYPED: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}); the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}", flush=True)
+shutil.rmtree(tmp, ignore_errors=True)

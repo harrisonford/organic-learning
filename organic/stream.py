@@ -226,6 +226,27 @@ class StreamBrain:
         n = len(self.kind_trace) if getattr(self, "kind_trace", None) is not None else 0
         self.word_forms, self.run = WordForms(n, len(self.sight.x) if getattr(self.sight, "x", None) is not None else 4096, cap=cap), b""
 
+    def _begin_typing(self, events):
+        """(2026-11-30 03:40) The turn has come (the drive's call) and the voice is the keys: the word form most excited by
+        what is in mind (the sounds heard in the last seconds, `mind_trace`, and what the eye holds) is chosen whole and
+        will be played out key by key (organic/word_forms.py `choose`). Sound units under the floor that counts a trace
+        as live elsewhere (0.02) are not in mind. Its own keys are not read back (as its own voice is taken out of what
+        it hears)."""
+        mt = getattr(self, "mind_trace", None)
+        q = None if mt is None else np.where(mt > 0.02, mt, 0).astype(np.float32)
+        form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None)
+        if form is None:
+            return
+        self.typing, self.key_due = list(form) + [" "], self.t
+        events.append(("word", form, stand))
+
+    def _type_keys(self, events):
+        """One key every `key_s` seconds (0.15 s: about as fast as a person types; mine) while a word is being typed."""
+        keys = getattr(self, "typing", None)
+        while keys and self.t >= self.key_due:
+            events.append(("key", keys.pop(0)))
+            self.key_due += getattr(self, "key_s", 0.15)
+
     def type(self, byte, events=None):
         """A letter typed now. A pause of two seconds, or a new line, begins a new run (as a space does)."""
         import zlib
@@ -271,6 +292,17 @@ class StreamBrain:
                 i = ear.index(what, k)
                 self.kind_trace[i] += w[0] if w else 1.0
                 events.append(("kind", i))
+                if getattr(self, "type_voice", False):
+                    # (2026-11-30 03:40) what was heard stays in mind for some seconds (`mind_tau`), longer than the trace
+                    # that ties a sound to what the eye holds: verbal short-term memory, unrehearsed, is mostly gone in
+                    # 15 to 20 s (Peterson and Peterson 1959; an exponential through their curve: about 8 s). It is what
+                    # the word typed when the turn comes is chosen by (`_begin_typing`).
+                    mt = getattr(self, "mind_trace", None)
+                    if mt is None or len(mt) < len(self.kind_trace):
+                        mt = self.mind_trace = np.concatenate([np.zeros(0, np.float32) if mt is None else mt, np.zeros(len(self.kind_trace) - (0 if mt is None else len(mt)), np.float32)])
+                    mt[i] += w[0] if w else 1.0
+        if getattr(self, "mind_trace", None) is not None:
+            self.mind_trace *= np.float32(np.exp(-DT / getattr(self, "mind_tau", 8.0)))
         self.kind_steps += 1
         if self.kind_learn and self.kind_steps % 5 == 0 and self.frame is not None:
             idx = np.nonzero(self.kind_trace > 0.02)[0]
@@ -724,6 +756,7 @@ class StreamBrain:
                     self.habit += self.heard_habit * m / m.max()
         gate = True
         vd = getattr(self, "voice_drive", None)
+        typing_voice = getattr(self, "type_voice", False) and getattr(self, "word_forms", None) is not None
         if vd is not None:
             # (2026-11-28 12:38) In place of a mouth that is always open: a drive to vocalise that builds up, opens the
             # mouth for one call when it reaches a threshold, is spent by the call, and is held down by a heard voice.
@@ -754,7 +787,13 @@ class StreamBrain:
             if not calling and vd["D"] >= 1000.0:
                 vd["until"], calling = self.t + 1.5, True
                 events.append(("call", 0))
-            gate = calling
+                if typing_voice:
+                    self._begin_typing(events)
+            # (2026-11-30 03:40) with `type_voice` the voice is the keys (LIVE.md decision 35: "su voz es typear texto en
+            # la pantalla por ahora"): the call is the turn, the mouth stays shut, and a word is typed in it
+            gate = calling and not typing_voice
+        if typing_voice:
+            self._type_keys(events)
         u = self.mouth.step(drive) if self.saying is None and gate else None
         breath = getattr(self, "breath_voice", False) and getattr(self.tract, "kind", "") == "tube"
         if breath:
