@@ -9358,3 +9358,21 @@ for 592,187 captions). The eye's codes of every COCO train2017 photograph are be
 (`organic-eye-codes`, experiments/world/eye_codes.py, about an hour; 0.034 s each outside a life) and the childhood
 reads them from there. **The first raising waits for the cutter** (about 07:00): the words of 36,000 or so raising
 speakers' captions, then 20,000 captions of about a thousand voices: about thirteen hours of life.
+
+### 2026-11-30 01:30 — What it would type: word forms, first reading (a small life)
+
+**Built** (organic/word_forms.py; `FORMS=1` in the childhood): the brain's voice as typing (decision 35). A run of keys
+between spaces becomes a form the second time it is met; each form keeps a trace for two seconds once typed to it,
+and by Hebb's rule a link to what the eye holds and to which sound units sound; to type, the form whose own links
+best match what is in mind (the sound units' trace, what the eye holds), each less its running mean. Grown by use,
+the least used given up over a cap. No recogniser and no text for the sound: the link from sounds to a form is an
+association like any other, learned from letters typed while a word is spoken (subtitles) or a thing is shown.
+**A small life** (1,500 cut words, then 300 captions of many voices; 332 forms, 64 of them the cut words): a
+stranger's cut word heard (300, speakers never heard) chooses the word itself **0.13** first (chance among the
+forms about 0.003, among the 64 words 0.02); a photograph never seen chooses a word of its caption 0.02–0.03 (the
+eye, as before, hardly tells things apart). What it typed most: "brown", "enjoying", "stuffed", "watching": forms
+met a few times in captions, whose links are a few moments and noisy, won too often. Read again
+(out/tmp/forms_variants.py): only forms used above four times the median, 0.23 first and 0.37 among five; a form's
+match weighed by how ripe it is (1 − exp(−use / 4 × the median use)), 0.23 / 0.37–0.38. **Adopted, the ripeness** (a
+scale that is the brain's own); the 4 is mine. A word form becomes strong by repetition; one met twice should not
+outshout one met forty times.

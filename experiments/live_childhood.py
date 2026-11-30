@@ -193,6 +193,8 @@ for f in (f"brain_s{SEED}.pkl",):  # a childhood starts from birth
 live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ.get("UNITS", ""), ear_front=os.environ.get("FRONT", ""), ear_singles=os.environ.get("SINGLES", "0") != "0")  # UNITS=grown: organic/grown.py
 live.sight.stop = True
 b, held = live.brain, Held()
+if os.environ.get("FORMS", "0") != "0":
+    b.give_word_forms(int(os.environ.get("FORMS_CAP", 4096)))  # (2026-11-30 00:50) what it will type (organic/word_forms.py)
 b.sight_later = held
 ear = b.kinds_ear
 
@@ -260,6 +262,7 @@ def ranks(R, V, mean):
 def read(n, sound_n):
     """Nothing learning. Letters: a caption's letters typed at once, what they call up. Sound: the caption heard."""
     L = b.letters
+    wf_aside, b.word_forms = getattr(b, "word_forms", None), None  # the typed exam does not teach the forms
     if L.link is not None:
         kept, typed = L.trace.copy(), (b.typed, b.typed_at)
         R, none = np.zeros((len(test_u), V_test.shape[1]), np.float32), 0
@@ -275,6 +278,7 @@ def read(n, sound_n):
         L.trace[:], (b.typed, b.typed_at) = kept, typed
         r_img, r_cap = ranks(R, V_test, (L.sight_sum / L.sight_time).astype(np.float32))
         say(f"after {n} captions, typed letters: photograph -> its caption among {len(test_u)}: {rec(r_img)}; caption -> its photograph: {rec(r_cap)}; median rank {np.median(r_img) + 1:.0f} / {np.median(r_cap) + 1:.0f} (called up nothing: {none})")
+    b.word_forms = wf_aside
     for name, all_u, all_V in SOUND_TESTS:
         us, V = all_u[:sound_n], all_V[:sound_n]
         state = (ear.mu.copy(), ear.var.copy(), ear.top, b.kind_trace.copy(), b.floor, b.top)
@@ -304,6 +308,45 @@ def read(n, sound_n):
                 f" (called up nothing: {none}; sound units founded {ear.pairs.founded} + {ear.triples.founded}; babbles so far {babbles}; its ear held {held_sound / max(1, rows_heard):.2f} of the sound's rows to be sound)")
 
 
+def forms_exam(n):
+    """(2026-11-30 00:50) What it would type. Strangers' cut words (speakers never heard; experiments/world/cut_words.py):
+    the word heard, nothing learning; the form chosen by the sound units' trace is the word? And photographs never
+    seen: the form chosen by what the eye holds is one of its caption's words?"""
+    wf = getattr(b, "word_forms", None)
+    if wf is None or not wf.forms:
+        return
+    idx_path = os.path.join(DIR, "words", "index.jsonl")
+    strangers_cut = [json.loads(l) for l in open(idx_path)] if os.path.exists(idx_path) else []
+    strangers_cut = [c for c in strangers_cut if c["role"] == "stranger"]
+    pick = [strangers_cut[i] for i in np.random.default_rng(1).permutation(len(strangers_cut))[:300]]
+    state = (ear.mu.copy(), ear.var.copy(), ear.top, b.kind_trace.copy())
+    ear.learning = b.kind_learn = False
+    right, said = [], {}
+    for c in pick:
+        c = dict(c, wav=os.path.join(DIR, "words", c["word"], c["uttid"] + ".wav"), text=c["word"])
+        ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
+        b.kind_trace[:] = 0
+        total, events = np.zeros_like(b.kind_trace), []
+        for row in raw(c):
+            b._hear_kinds(row, True, events)
+            total += b.kind_trace
+        for what, k, *w in ear.pause():
+            b.kind_trace[ear.index(what, k)] += w[0] if w else 1.0
+        total += b.kind_trace * SILENCE / 2
+        form, _ = wf.choose(sound_trace=total)
+        right.append(form == c["word"])
+        said[form] = said.get(form, 0) + 1
+    ear.mu, ear.var, ear.top = state[0], state[1], state[2]
+    b.kind_trace[:] = state[3]
+    ear.learning = b.kind_learn = True
+    sight_right = []
+    for u, v in zip(test_u[:300], V_test[:300]):
+        form, _ = wf.choose(sight=v)
+        sight_right.append(form in set(u["text"].lower().split()))
+    top = sorted(said.items(), key=lambda kv: -kv[1])[:6]
+    say(f"after {n}, WHAT IT WOULD TYPE ({len(wf.forms)} forms): a stranger's cut word heard -> the word itself {np.mean(right) if right else float('nan'):.2f} (n={len(right)}; chance about {1 / max(1, len(set(c['word'] for c in pick))):.2f}); a photograph never seen -> a word of its caption {np.mean(sight_right):.2f}; typed most: {top}")
+
+
 def level(n):
     keep(f"brain_s{SEED}.pkl")
     if n in LEVELS or n == len(life_u):
@@ -327,6 +370,7 @@ for n, u in enumerate(life_u, 1):
     held_sound += u["rows"] - int(np.sum(ear.quiet[-u["rows"]:])) if len(ear.quiet) >= u["rows"] else 0
     if n in LEVELS or n == len(life_u):
         read(n, SOUND_TEST if n < len(life_u) else len(test_u))
+        forms_exam(n)
         level(n)
     elif n % 250 == 0:
         keep(f"brain_s{SEED}.pkl")

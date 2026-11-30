@@ -220,9 +220,22 @@ class StreamBrain:
     def give_letters(self, units=2048, tau=2.0):
         self.letters, self.typed, self.typed_at = TraceLink(units, tau), b" ", self.t
 
+    def give_word_forms(self, cap=4096):
+        """(2026-11-30 00:45) Word forms (organic/word_forms.py): what the brain will type (LIVE.md decision 35)."""
+        from .word_forms import WordForms
+        n = len(self.kind_trace) if getattr(self, "kind_trace", None) is not None else 0
+        self.word_forms, self.run = WordForms(n, len(self.sight.x) if getattr(self.sight, "x", None) is not None else 4096, cap=cap), b""
+
     def type(self, byte, events=None):
         """A letter typed now. A pause of two seconds, or a new line, begins a new run (as a space does)."""
         import zlib
+        if getattr(self, "word_forms", None) is not None:
+            # (2026-11-30 00:45) a run of keys between spaces (or a new line, or a pause) is met as a word form
+            if self.t - self.typed_at > 2.0 or byte in (10, 13, 32):
+                self.word_forms.met_form(self.run.decode("latin-1"))
+                self.run = b""
+            if byte not in (10, 13, 32):
+                self.run += bytes([byte]).lower()
         if self.t - self.typed_at > 2.0 or byte in (10, 13):
             self.typed = b" "
         self.typed_at = self.t
@@ -680,6 +693,8 @@ class StreamBrain:
             self._hear_kinds(world_row, is_loud, events)
         if getattr(self, "letters", None) is not None:
             self.letters.step(self.sight.x if self.frame is not None else None)
+        if getattr(self, "word_forms", None) is not None:
+            self.word_forms.step(self.sight.x if self.frame is not None else None, getattr(self, "kind_trace", None))
         if self.echo_tau and self.sound is not None:
             self.echo_strength *= np.exp(-DT / self.echo_tau)
             loud = is_loud
