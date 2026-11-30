@@ -9624,3 +9624,11 @@ the mean, as a share of the mean's size. Small words: on 1.44, of 1.52, in 1.57,
 against 4.8. But a link averaged over more meetings is flatter by itself, and corrected for how often each was met
 (times the square root of its use) the two overlap (on 38, dog 41, train 56, his 41). **Not decided**: a fair measure
 of a form's grounding needs the link's reliability across its meetings, not its size. Kept as the candidate.
+**The first session, read (09:54; out/bench/partner_smoke_l20000.jsonl).** Two minutes, 18 turns of the parent, 11 of
+the brain (5.5 a minute; 3 begun while the parent spoke, 0.27); the brain's turn came **6.2 s** after the parent
+stopped (median of 8; 1 in 8 within 1 s): said 2–6 s, **just over**; a word of the picture's caption **0.09** (said
+0.05–0.15, in), a word of the parent's last turn **0.09** (said 0.10–0.30, just under). The one exchange that worked:
+the parent "big building has a clock", the brain "clock" 8 s later, the parent "it has a bell". The rest: teddy, pizza,
+umbrella, yellow to a clock tower and a pair of scissors. The parent stays on the picture and is short (2–8 words), but
+it seldom takes up what the brain typed (to "teddy": "big tower has a clock"): its prompt must make the recast the rule
+when the word is possible. The loop runs end to end on the page's own path.

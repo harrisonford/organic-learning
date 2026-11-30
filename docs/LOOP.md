@@ -3005,3 +3005,9 @@ Still Kris's own:
   answers to sentences are "on", "of", "and" and the word alone falls 0.09–0.13. Next on it: whether a form's sight-link
   spread separates small words from things (children say concrete words first). Brains in out/tmp/forms_bench_* kept
   for that check.
+- 2026-11-30 09:55 The first partner session ran (VISION.md 09:54): 11 turns of the brain in 2 minutes, 6.2 s
+  after the parent (median), one "clock" taken up; the parent short and on the picture, seldom recasting. Fetched for
+  the childhood: the age-ordered child-directed speech text (AO-CHILDES via the BabyLM 2023 files, ungated: 3.4 M words,
+  ~/datasets/childes_text), the 46 English storybooks with per-page audio and pictures (global-asp, CC BY/BY-NC,
+  ~/datasets/storybooks); the infant-directed song and speech corpus (Hilton et al., Zenodo, 5.8 GB) fetching
+  (organic-fetch-ids-song).
