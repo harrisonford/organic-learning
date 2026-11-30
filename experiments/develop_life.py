@@ -25,6 +25,7 @@ E = os.environ.get
 SIZES = tuple(int(x) for x in E("SIZES", "4096,4096,4096,4096").split(","))
 FAN, HOURS, CHECK, SEED = int(E("FAN", 128)), float(E("HOURS", 2)), float(E("CHECK", 0.5)), int(E("SEED", 0))
 GPU, GATE, TAG = E("GPU", "1") == "1", E("GATE", "1") == "1", E("TAG", "dev")
+ADAPT, ADAPT_TAU = float(E("ADAPT", 0)), float(E("ADAPT_TAU", 1.5))  # (13:06) adaptation in every area
 TOKENS, ABX_N, MIN_TOK = int(E("TOKENS", 1200)), int(E("ABX_N", 6000)), int(E("MIN_TOK", 8))
 C = 10
 xp = backend(GPU)
@@ -113,14 +114,14 @@ def exam(path):
     return [abx(R) for R in reps]
 
 
-path = SoundPath(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, xp=xp)
+path = SoundPath(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, xp=xp)
 os.makedirs("out/develop", exist_ok=True)
 out = open(f"out/bench/develop_{TAG}.jsonl", "a")
 
 
 def check(hours, speed):
     e = exam(path)
-    rec = {"tag": TAG, "hours": round(hours, 3), "sizes": SIZES, "fan": FAN, "gate": GATE, "seed": SEED,
+    rec = {"tag": TAG, "hours": round(hours, 3), "sizes": SIZES, "fan": FAN, "gate": GATE, "seed": SEED, "adapt": ADAPT,
            "synapses": path.synapses(), "abx_front": round(e[0], 4), "abx": [round(x, 4) for x in e[1:]],
            "moments_per_s": round(speed, 1), "areas": [a.state() for a in path.areas]}
     if GPU:
@@ -131,7 +132,9 @@ def check(hours, speed):
         f"{speed / 100:.2f} x the clock; settled {[a.state()['settled share of activity'] for a in path.areas]}")
 
 
-check(0.0, 0.0)
+pickle.dump(path, open(f"out/develop/{TAG}_birth.pkl", "wb"))  # (13:31) for the offline exam of the brain at birth
+if CHECK < HOURS:
+    check(0.0, 0.0)
 moments, next_check, buf, ci = 0, CHECK, np.zeros((0, 64), np.float32), 0
 tw, mw = time.time(), 0
 while moments < HOURS * 360000:

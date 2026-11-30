@@ -3052,3 +3052,12 @@ Still Kris's own:
   when they end, then the 65,536 rung again, then its exam. The childhood's level 40,000 is saved
   (out/live_raised_many/brain_s0_level40000.pkl); its sound retrieval at 40,000 is at chance (R@10 0.030 among 300,
   chance 0.033).
+- 2026-11-30 13:32 **The first ladder at two hours, in context** (docs/SCALE.md section 9): the exam's conditions were
+  deciding the numbers (emptied traces, or 1.5 s of quiet that moved the front from 0.34 to 0.23), so one protocol is fixed
+  for the ladder: the word inside its own caption (experiments/develop_exam.py MODE=context, the default; the word pool
+  fixed to the index's first 24,016 lines). Result: the first area equals the front (0.23-0.24), the higher areas are near
+  chance for the word (0.47) and for the voice (0.43-0.47): the voice reading of 12:35 is wrong; 16,384 equals 4,096.
+  Stacked trace-reading areas build no syllable or word units. Candidates: syllable-paced chunking (theta), the joining
+  area (running), adaptation (`organic-dev-adapt4096`, started 13:31, ADAPT=1, two hours, then its exams in context and
+  at birth). Running too: `organic-dev-join4k`, `organic-dev-ladder-next` (the 65,536 rung), `organic-dev-examc-birth`
+  (the rungs at birth, in context).

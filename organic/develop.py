@@ -120,9 +120,16 @@ extern "C" __global__ void drive(const float* w, const int* idx, const float* XT
 
 
 class Area(_Portable):
+    adapt = 0.0  # brains saved before adaptation existed have none
     def __init__(self, n, dim, fan=128, birth=0.35, peak=1.5, turn=0.25, gain=5000.0, homeo=0.3, use_half=5.0,
-                 mature_k=0.01, seed=0, xp=np):
+                 mature_k=0.01, adapt=0.0, adapt_tau=1.5, dt=0.01, seed=0, xp=np):
         self.xp, self.n, self.dim = xp, n, dim
+        # (2026-11-30 13:06) adaptation: a unit that has been active lately is less excitable (spike-frequency adaptation,
+        # stimulus-specific adaptation in auditory cortex: Ulanovsky et al. 2003), by ADAPT standard deviations of the
+        # moment's drives times its recent share of activity (a leaky integral over ADAPT_TAU). What stays the same over
+        # an utterance (the voice) is passed on less, what changes (the sounds) more. Off unless asked, until measured.
+        self.adapt, self.adapt_k = adapt, min(1.0, 10 * dt / adapt_tau)  # applied once a chunk of ten moments
+        self.recent = xp.zeros(n, xp.float32)
         self.fan, self.peak, self.turn, self.gain, self.homeo, self.use_half, self.mature_k = fan, peak, turn, gain, homeo, use_half, mature_k
         self.T = max(1, int(round(turn * fan)))  # links tried each time a unit takes part
         born_links = min(dim, max(1, int(round(birth * fan))))
@@ -177,7 +184,12 @@ class Area(_Portable):
         D = self.drive(X)
         if self.homeo:
             D = D - self.homeo * (self.use / (self.use.mean() + 1e-8) - 1)
+        if self.adapt:
+            D = D - self.adapt * D.std(axis=1, keepdims=True) * self.recent[None, :]
         A = self.settle(D)
+        if self.adapt:
+            G = A / (A.max(axis=1, keepdims=True) + 1e-8)
+            self.recent += self.adapt_k * (G.mean(0) - self.recent)
         cc, ii = xp.nonzero(A > 0)
         self.moments += len(X)
         self.share.append(float(cc.size) / A.size)
@@ -392,3 +404,24 @@ class Joined(_Portable):
 
     def synapses(self):
         return self.sound.synapses() + self.join.synapses()
+
+
+def moment_state(brain):
+    """Everything that carries over from one moment to the next but is not learned (traces, rings, adaptation):
+    taken, to be put back, so that every word of an exam is heard after the same quiet."""
+    sp = brain.sound if isinstance(brain, Joined) else brain
+    trs = [sp.front] + sp.traces + ([brain.top_trace] if isinstance(brain, Joined) else [])
+    areas = sp.areas + ([brain.join] if isinstance(brain, Joined) else [])
+    return ([(t.now.copy(), t.ring.copy(), t.t) for t in trs], [a.recent.copy() if a.adapt else None for a in areas], sp.mean.copy())
+
+
+def put_moment_state(brain, st):
+    sp = brain.sound if isinstance(brain, Joined) else brain
+    trs = [sp.front] + sp.traces + ([brain.top_trace] if isinstance(brain, Joined) else [])
+    areas = sp.areas + ([brain.join] if isinstance(brain, Joined) else [])
+    for t, (now, ring, tt) in zip(trs, st[0]):
+        t.now[:], t.ring[:], t.t = now, ring, tt
+    for a, r in zip(areas, st[1]):
+        if r is not None:
+            a.recent[:] = r
+    sp.mean[:] = st[2]

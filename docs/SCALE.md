@@ -241,3 +241,29 @@ Kris's answer, not the end of the question.
   the word. Test: experiments/develop_exam.py adds a speaker ABX (two words by one stranger against a third by
   another) on the saved brains at two hours (queued: out/tmp/ladder_next.sh, then the 65,536 rung again, which ran out
   of memory in its exam at 3 GB; the exam's representations now stay on the GPU).
+
+**The first ladder at two hours, examined again (13:14-13:31; experiments/develop_exam.py; seed 0; ABX error, chance
+0.5).** The in-life checks emptied every trace before each word, a state the higher areas never live (their inputs
+reach 0.6 and 1.2 s back). A word after 1.5 s of the room's quiet was tried and moved the front itself from 0.34 to 0.23
+(the quiet moves the bands' running mean): the exam's own conditions were deciding the numbers. So one protocol is fixed
+for the whole ladder from now on, the one that is how words come in the life: **the word inside its own caption**, the
+caption's sound before it (up to 1.5 s) heard first, each area's activity summed over the word's moments.
+
+| In context | word across voices: front | area 1 | area 2 | area 3 | area 4 | speaker: front | area 1 | area 2 | area 3 | area 4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4,096 after 2 h | 0.238 | 0.240 | 0.373 | 0.470 | 0.466 | 0.347 | 0.304 | 0.338 | 0.445 | 0.469 |
+| 16,384 after 2 h | 0.238 | 0.234 | 0.368 | 0.467 | 0.470 | 0.347 | 0.302 | 0.336 | 0.425 | 0.449 |
+
+- **Inside a sentence, the first area is as good as the cochlea's front and no better; the higher areas are near chance
+  for the word.** Over a word's moments they carry what came before it (their windows reach a second back), not the
+  word.
+- **They do not code the voice either** (speaker ABX 0.43-0.47): the reading of 12:35 (the slow areas learn the voice)
+  is **wrong**.
+- **Size makes no difference** after learning (16,384 against 4,096: 0.000 to 0.006 in every area).
+- What this says about the design, not about size: stacking areas that read leaky traces of the one below, with the
+  same competition, does not build units for syllables or words. The old ear did have such units, because it cut the
+  sound into stretches at the troughs of its loudness and grew units for one, two and three stretches in a row. Cortex
+  does something like it: its theta rhythm follows the syllables' loudness (Giraud & Poeppel 2012; Peelle & Davis
+  2012). That, the joining area (the same thing named by many voices: running), and adaptation (running, 13:31) are the
+  candidates, each after its organic check. In Kris's words, a flat ladder here does not close the question of size:
+  these areas have nothing yet for size to multiply.
