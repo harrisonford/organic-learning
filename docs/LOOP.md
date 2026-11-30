@@ -2912,3 +2912,7 @@ Still Kris's own:
   (organic-typing-fm-s{0,1} → out/bench/typing_many_now_formmind_sent{0,1}.log); the comparison that counts is on the
   level-20,000 brain beside the exam as built (organic-typing-fm-20000 → out/bench/typing_many_fm_20000.log).
   Childhood at 15,250 (level 20,000 about 06:20); cutter 17,598 (about 1,000 an hour, as said at 04:35).
+- 2026-11-30 05:40 Words held as heard, smoke on the brain at ~15,500 (not the fair comparison): the sentence 0.05 (any
+  word of it 0.07), the word alone 0.38; typed to sentences still bicycle, motorcycle, laughter, laptop. A diagnostic
+  running (does the word heard win any moment of the sentence? its rank among the words held) →
+  out/bench/typing_many_now_formmind_diag.log.

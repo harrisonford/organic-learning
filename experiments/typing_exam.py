@@ -78,6 +78,7 @@ if SENTENCE:
     grams = np.memmap(os.path.join(D, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
     pick = [c for c in pick if c["uttid"] in caption]
 lenient = []
+won, rank, held_n = [], [], []  # FORM_MIND: the word heard won some moment of it; its rank among the words held
 print(f"{len(wf.forms)} forms; {N} strangers' cut words of {len(set(c['word'] for c in pick))} words; in view: {'its photograph' if SHOW else 'nothing'}", flush=True)
 le = LiveEar()
 QUIET = np.zeros(64, np.float32)  # the room's quiet, as the childhood has it
@@ -134,6 +135,11 @@ for j, c in enumerate(pick):
             if e[0] == "word" and word is None:
                 word = (e[1], -1.0)
                 overlap += 1  # a turn while the word was still being said: what is scored is the next, its answer
+    if FORM_MIND:
+        fm = b.form_mind
+        won.append(c["word"] in fm)
+        held_n.append(len(fm))
+        rank.append(1 + sorted(fm, key=fm.get, reverse=True).index(c["word"]) if c["word"] in fm else np.nan)
     t_end, waited = b.t, None
     k = 0
     while b.t - t_end < WAIT and waited is None:
@@ -150,5 +156,5 @@ for j, c in enumerate(pick):
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
-print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard)' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
+print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard)' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}" + (f"; the word heard won a moment {np.mean(won):.2f}, its rank among the words held when it ended {np.nanmedian(rank) if np.any(~np.isnan(rank)) else float('nan'):.0f} (median), {np.median(held_n):.0f} words held (median)" if FORM_MIND else ""), flush=True)
 shutil.rmtree(tmp, ignore_errors=True)
