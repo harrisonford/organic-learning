@@ -19,6 +19,7 @@ E = os.environ.get
 SIZES = tuple(int(x) for x in E("SIZES", "4096,4096,4096,4096").split(","))
 FAN, HOURS, CHECK, SEED, HOLD = int(E("FAN", 128)), float(E("HOURS", 8)), float(E("CHECK", 1)), int(E("SEED", 0)), int(E("HOLD", 3000))
 GAIN_UP, MIX, TAG, TOKENS = float(E("GAIN_UP", 150)) or None, float(E("MIX", 0.75)), E("TAG", "named"), int(E("TOKENS", 1200))
+GATE_LINKS = E("GATE_LINKS", "0") == "1"  # (20:56) sight links weighted by the sound area's maturity
 WORDS = float(E("WORDS", 0.0))  # (19:15) share of utterances that are a raising speaker's single word, heard alone with its photograph
 C = 10
 xp = backend(E("GPU", "1") == "1")
@@ -176,9 +177,9 @@ while moments < HOURS * 360000:
         fr = fr[: len(fr) - len(fr) % C]
         for c in range(0, len(fr), C):
             A1, closed = brain.step(fr[c: c + C])
-            links[0].learn(A1.sum(0), v)
+            links[0].learn(A1.sum(0), v, plastic=brain.areas[0].recent_mature if GATE_LINKS else 1.0)
             for ev in closed:
-                links[1].learn(ev[1], v)
+                links[1].learn(ev[1], v, plastic=brain.areas[1].recent_mature if GATE_LINKS else 1.0)
         moments += len(fr)
     if moments >= next_check * 360000:
         check(moments / 360000, (moments - mw) / (time.time() - tw), dict(heard))

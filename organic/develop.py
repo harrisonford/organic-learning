@@ -623,12 +623,16 @@ class SightLinks(_Portable):
         self.mean = xp.zeros(dim, xp.float32)
         self.seen = 0.0
 
-    def learn(self, a, v):
+    def learn(self, a, v, plastic=1.0):
+        """(20:56) `plastic`: as every area learns as fast as what it reads has settled, the sight bound to a sound
+        unit is weighted by how settled the sound area is (its recent maturity): what a unit stood for while it was
+        still changing counts less. Without it (the named life, 20:56) the binding came and went (+0.04 at three
+        hours, 0.00 at four) while the sound codes moved under the averages."""
         xp = self.xp
         i = xp.nonzero(a > 0)[0]
-        if i.size:
-            self.S[i] += a[i][:, None] * v[None, :]
-            self.c[i] += a[i]
+        if i.size and plastic > 0:
+            self.S[i] += plastic * a[i][:, None] * v[None, :]
+            self.c[i] += plastic * a[i]
         self.seen += 1.0
         self.mean += (v - self.mean) / self.seen
 

@@ -448,3 +448,14 @@ with the control. The named life at two hours (1,407 single words, 258 caregiver
 0.535 against 0.508 / 0.513 (**+0.037, +0.022**; at one hour +0.028, +0.041): a binding of about +0.03 so far, under
 the probe's +0.06 to +0.08 from 15,000 words (it has heard a tenth of them). Prediction of 19:16 (+0.05 within two
 hours): **not yet**. The long life (captions only) at ten hours: 0.527 (no control in its exam).
+
+**20:56: the named life's binding comes and goes.** Own sight against another word's, by the hour: +0.028 / +0.041,
++0.037 / +0.022, +0.024 / +0.040, then **+0.001 / −0.002 at four hours** (2,748 single words heard). Each check's
+difference has a standard error of about 0.02, so one check proves little, but the fall at four hours fits a cause: the
+outstars average what each sound unit was paired with over its whole life, while the sound units are still changing what
+they stand for, so old pairings no longer match new codes (the probe that gave +0.06 to +0.08 grew its outstars on a
+frozen sound path). The principle already used between areas, that an area learns as fast as what it reads has settled,
+is now applied to the sight links: each pairing is weighted by the sound area's recent maturity
+(`SightLinks.learn(plastic=)`). Started `organic-dev-namedg` (the same life with the gate, 2,000 exam words for less
+noise). Predicted (20:56): with the gate, the binding stays at +0.04 or more from the third hour on; without it, it
+wanders about zero to +0.04.

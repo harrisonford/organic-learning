@@ -3133,3 +3133,7 @@ Still Kris's own:
 - 2026-11-30 20:26 Captions give no binding with the control (+0.010, −0.030). Named life at 2 h: +0.037 / +0.022.
   `organic-cds-synth` was killed for memory again at 3 GB: the voice model leaks 5-7 MB a turn (measured: the ear does
   not); now it leaves after 250 turns and a loop in its unit starts it again (resumable) until CDS SYNTH DONE.
+- 2026-11-30 20:57 Named life: binding +0.03 to +0.04 for three hours, then 0.00 at four (sound codes moving under the
+  outstars' life-long averages). Sight links now weighted by the sound area's maturity (the inter-area gate, applied to
+  the association); started `organic-dev-namedg` (gated, 2,000 exam words). `organic-cds-synth` restarting every 250
+  turns as designed: 2,220 turns. jlong at 12 h: 0.526.
