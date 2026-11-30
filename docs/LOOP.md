@@ -2959,3 +2959,13 @@ Still Kris's own:
   (Apache-2.0) for the household voices on CPU, Piper's LibriTTS-R (904 speakers, research use) for strangers; three
   personas (primary ~60%, 3–6 household, a stranger a session); ~5-minute sessions through the page's own entry points;
   the yoked (non-contingent) replay as the control. Waiting for the other two before the plan.
+- 2026-11-30 08:34 Survey 1 of decision 36 READ: docs/RESEARCH_DIALOGUE_DATA.md. About 8,500 h of real two-person
+  dialogue obtainable: Open Yap 1K (1,000 h, friends/family, a track per speaker, word times; free on request, a data-use
+  agreement: no passing on), CHILDES caregiver-child audio (Brent ~100 h at 9–15 months, Providence 364 h; CC BY-NC-SA
+  4.0, "cannot be included in models" of a company: a brain raised on it stays non-commercial; free registration),
+  CANDOR (850 h video calls; commercial allowed, no "voiceprints"), Seamless Interaction (4,000+ h face to face, CC BY-NC,
+  27 TB), Fisher (1,960 h, LDC fee, 8 kHz). Full-duplex models used ~2,000 h of real dialogue (Fisher) plus pretraining.
+  A toddler hears ~12,300 adult words and 270–550 turns a day (~550 h of dense conversation a year); turns predict
+  language better than words heard. **YouTube's Terms forbid downloading without permission** (our stage-1 videos
+  included); the published sets keep to Creative Commons videos (YODAS) or podcast RSS feeds (DuplexChat). For Kris:
+  the sign-ups (his to make), non-commercial licences against Franky, YouTube. Waiting for survey 2.
