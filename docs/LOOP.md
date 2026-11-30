@@ -2951,3 +2951,11 @@ Still Kris's own:
   the cutter 2.6, each bench arm 1.2). What decision 36 builds on: organic/parent.py (the local 3B parent of the text
   lives' leisure talk, docs/LEISURE.md: contingent replies, recasts), no text-to-speech installed yet. Childhood at
   25,250; cutter 20,879.
+- 2026-11-30 08:34 Survey 3 of decision 36 READ: docs/RESEARCH_LLM_CAREGIVER.md. Teachers help mostly the skill they
+  give feedback on (BabyLM 2025 interaction track: teacher scores rarely moved general tests; demonstrations after the
+  learner's own try sped early word learning ~7x, then faded); recasts that reuse the child's words help most; small chat
+  models talk unlike caregivers (replies twice as long, less tied to the scene; few-shot fixes length only); infants hear
+  ~6 people a day, the top talker ~64%. Stack: the existing 3B parent, A/B a 2B model that sees the picture; Kokoro-82M
+  (Apache-2.0) for the household voices on CPU, Piper's LibriTTS-R (904 speakers, research use) for strangers; three
+  personas (primary ~60%, 3–6 household, a stranger a session); ~5-minute sessions through the page's own entry points;
+  the yoked (non-contingent) replay as the control. Waiting for the other two before the plan.
