@@ -2932,3 +2932,7 @@ Still Kris's own:
   built; the word wins more moments, 0.27 → 0.42, and others win more still). The forms' links are the limit (VISION.md
   07:13). Switches stay off. Next: watch the caption half (level 60,000) for broad links and function words typed;
   a bench for when a form's links are made (the form's trace of 2 s takes the next words in a caption).
+- 2026-11-30 07:17 **`organic-forms-bench-t{20,03}`** (MemoryMax 2500M each; out/tmp/forms_bench.sh; about 2 h then four
+  exams each): fresh word forms with a trace of 2.0 s (as built) and 0.3 s on the level-20,000 brain, 6,000 cut words
+  then 2,000 captions, the typing exam after each → out/bench/forms_bench_t{20,03}.log (BENCH EXAMS DONE). Said before:
+  VISION.md 07:17. Brains in out/tmp/forms_bench_*/ (delete after).

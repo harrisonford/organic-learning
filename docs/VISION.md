@@ -9559,3 +9559,20 @@ test of the design as it stands. **A worry for that half, from reading the code*
 over the sound (as subtitles would), a form is met when its letters end, and its links then take what sounds over the
 next ~2 s (the form's trace) through the 1 s sound trace: the word itself fading and the two or three words after it.
 Links made in sentences will be broader still. None of the three is adopted; the switches stay off.
+
+### 2026-11-30 07:17 — When a form's links are made: a bench, said before
+
+A form is met when its letters end, and Hebb's rule then ties it to what sounds over its trace of 2 s (as built). After a
+word alone that is the word fading, half a second of quiet and the start of the next thing heard; in a caption, the two
+or three words after it. With a trace of 0.3 s the form takes what is in the sound trace when it is met (the last
+second: the word) and little after, as an eligibility trace with a plateau would (behavioural-timescale plasticity
+reaches seconds back from the plateau more than forward: Bittner et al. 2017). experiments/forms_timing_bench.py: on
+the level-20,000 brain (its ear and links as they are, nothing else learning), fresh forms hear 6,000 cut words of the
+raising voices, then 2,000 of their captions, as the childhood gives them; the typing exam (the same 100 strangers'
+words; arousal on) after each stage. Trace 2.0 (as built) against 0.3. **Said before:**
+- after the words: trace 0.3 types the word alone **0.05–0.15 better** than 2.0 (2.0 near the life's 0.39, a little under
+  with fewer words); the sentence **+0.02–0.08**;
+- after the captions: with 2.0 the word alone **falls 0.05–0.10** (links broadened by the words after) and the sentence
+  stays near 0.09; with 0.3 the word alone holds and the sentence **rises to 0.12–0.20**.
+If 0.3 is no better after the words alone, the quiet after a word already kept the links clean and the next thing heard
+did not matter; if it is no better after the captions, the timing is not why the sentence is lost.
