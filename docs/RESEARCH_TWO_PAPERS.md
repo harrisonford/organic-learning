@@ -62,3 +62,35 @@ et al. 2021; microglia), Zador 2019.
 
 Both papers share an author (P. E. Maldonado) and cite the same energy homeostasis paper: one research circle, not two
 independent sources.
+
+## 3. The groups' papers with models (read 12:20 at Kris's question "did they build any model?")
+
+Read by an agent, mostly through page summaries; the Jaras 2021 preprint's methods and results read directly.
+- **Ramírez-Ruiz, Grytskyy, Mastrogiuseppe, Habib & Moreno-Bote 2024**, Nat Commun 15:6368 (doi:10.1038/s41467-024-49711-1).
+  Real modelling, of agents, not neurons: MOP agents planned by value iteration on a known model (grid world with
+  food, predator and prey, cartpole, an agent with a pet and a fence) and a MuJoCo quadruped trained by soft
+  actor-critic with no reward. They explore the four rooms where a reward agent stays by one food source and a random
+  walker dies; empowerment agents shuttle between two places; expected-free-energy agents collapse to fixed policies
+  (proved). Mostly plots, no benchmark. Global: planning or backpropagation.
+- **Vergara et al. 2019**, Front Comput Neurosci 13:49 (doi:10.3389/fncom.2019.00049): the energy homeostasis
+  principle as hypothesis and theory; conceptual equations, a proposed culture experiment not run; no simulation, no
+  data.
+- **Jaras, Harada, Orchard, Maldonado & Vergara 2021**, Eur J Neurosci 54:5249 (doi:10.1111/ejn.15326): one
+  energy-dependent leaky integrate-and-fire neuron (an ATP pool with production and costs per second and per spike;
+  reset voltage a function of ATP), fitted to one recorded pyramidal cell: spike coincidence 0.61 against 0.55 for a
+  plain LIF; ATP moved only about 0.4% at 36 Hz; lowering the ATP set point (an ALS proxy) raised firing from about 17
+  to 31-43 Hz.
+- **Jaras, Orchard, Maldonado & Vergara 2025**, PLoS Comput Biol 21:e1013148 (doi:10.1371/journal.pcbi.1013148): 500
+  such neurons, all-to-all (NEST), additive STDP whose potentiation is multiplied by the postsynaptic neuron's own
+  energy, exp(−η(A_H − A)/A_H). The equilibrium energy is A_H(1 + ln α/η), independent of production; without the
+  coupling rates go to the ceiling and weights saturate; with it rates and weights fall; under impaired production
+  subpopulations fall silent, then the network oscillates. No task, no learning measured, no data to compare, no
+  pruning, one size. **Local**: a three-factor rule with the neuron's own energy as the third factor.
+- **Vicencio-Jiménez, Villalobos, Maldonado & Vergara 2022**, Front Syst Neurosci 15:782781: theory (energy against
+  free energy); predicts that synaptic scaling depends on glucose; no model or data.
+
+**What we can take**: the 2025 rule, potentiation gated by the neuron's own energy store, is local, costs one number a
+unit, and gives a closed-form operating point: a candidate for setting each unit's link budget and activity by an
+energy limit instead of the hand-set fan (docs/SCALE.md section 7 point 3), after its organic check. Cautions from
+their own results: the energy signal is weak unless η is large, and under scarcity whole subpopulations go silent (a
+failure to watch for at scale). None of their papers tests pruning, growth or sparse links.
