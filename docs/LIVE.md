@@ -359,7 +359,7 @@ from the network so we start with single words but keep in mind the curriculum w
   four. **The wait is the drive's** (constants from marmosets): to be read against infants' answering gaps before the
   page has it.
 
-### Decision 36 (Kris, 2026-11-30 about 07:25): raise it in conversation, with dialogue at scale and live partners
+### Decision 36 (Kris, 2026-11-30 about 08:00): raise it in conversation, with dialogue at scale and live partners
 
 Kris, after the level-20,000 report (a word alone typed back 0.39, inside a sentence 0.09): *"yo creo que hay que darle
 dataset de dialogos si queremos que dialogue la cantidad de dialogo tiene que ser grande igual que single words e
@@ -377,7 +377,7 @@ estos mechanisms"*. As I read it:
   speech, on the world's side, like a parent), reading what it types and answering, so that it learns when to wait for
   the end of a turn and when to speak; several partners, a bit of everything, all measured.
 - **Training like use**: on the clock, as on the page, where a person talks to it live.
-- **Research first**, then structure: three surveys started 07:25 by agents (docs/RESEARCH_DIALOGUE_DATA.md,
+- **Research first**, then structure: three surveys started 08:05 by agents (docs/RESEARCH_DIALOGUE_DATA.md,
   docs/RESEARCH_DIALOGUE_LEARNING.md, docs/RESEARCH_LLM_CAREGIVER.md), building on docs/RESEARCH_TURNS.md. What is
   already here: a local chat model as a parent (`organic-parent`, a 3B model on the GPU, :8791, local only), the drive
   to call with arousal (decision 24; VISION.md 03:22), the typed voice (decision 35).

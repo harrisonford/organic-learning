@@ -625,11 +625,11 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
-**NOW (Kris, 2026-11-30 about 07:25; LIVE.md decision 36): raise it in conversation.** Dialogue at scale (YouTube
+**NOW (Kris, 2026-11-30 about 08:00; LIVE.md decision 36): raise it in conversation.** Dialogue at scale (YouTube
 conversations and corpora, as much as the single words and pictures), and live partners (lightweight open-weight LLMs
 talking to it as a stream, through voices on the world's side, answering what it types), so that it learns when to
 wait for a turn's end and when to speak; training like use; everything measured (gaps, overlaps, waits, against
-infants and adults). Order: (1) the three surveys (running since 07:25; docs/RESEARCH_DIALOGUE_DATA.md,
+infants and adults). Order: (1) the three surveys (running since 08:05; docs/RESEARCH_DIALOGUE_DATA.md,
 RESEARCH_DIALOGUE_LEARNING.md, RESEARCH_LLM_CAREGIVER.md) and their organic check; (2) the plan, structured by them,
 to Kris; (3) the first dialogue data and a first live partner session on the level brain, measured; (4) dialogue in
 the full-cut-set childhood's curriculum (after the sentences).
@@ -2945,4 +2945,4 @@ Still Kris's own:
   then 2,000 captions, the typing exam after each → out/bench/forms_bench_t{20,03}.log (BENCH EXAMS DONE). Said before:
   VISION.md 07:17. Brains in out/tmp/forms_bench_*/ (delete after).
 - 2026-11-30 07:20 Report to Kris by email (rule 12): level 20,000, the sentence negatives, the tags flaw, the cutter's real pace, the bench running.
-- 2026-11-30 07:27 Kris's decision 36 (LIVE.md): raise it in conversation, dialogue at scale and live LLM partners. Three surveys by agents started (data; learning to take turns, machines and biology; LLM caregivers and the local stack).
+- 2026-11-30 08:09 Kris's decision 36 (LIVE.md): raise it in conversation, dialogue at scale and live LLM partners. Three surveys by agents started (data; learning to take turns, machines and biology; LLM caregivers and the local stack).
