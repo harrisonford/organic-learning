@@ -629,7 +629,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 conversations and corpora, as much as the single words and pictures), and live partners (lightweight open-weight LLMs
 talking to it as a stream, through voices on the world's side, answering what it types), so that it learns when to
 wait for a turn's end and when to speak; training like use; everything measured (gaps, overlaps, waits, against
-infants and adults). Order: (1) DONE 08:45, the three surveys (docs/RESEARCH_DIALOGUE_DATA.md,
+infants and adults). Order: (1) DONE 08:35, the three surveys (docs/RESEARCH_DIALOGUE_DATA.md,
 RESEARCH_DIALOGUE_LEARNING.md, RESEARCH_LLM_CAREGIVER.md); (2) DONE, the plan (docs/DIALOGUE_PLAN.md), sent to Kris
 with his four decisions (sign-ups, non-commercial licences, YouTube's terms, synthetic voices); (3) the first dialogue data and a first live partner session on the level brain, measured; (4) dialogue in
 the full-cut-set childhood's curriculum (after the sentences).
@@ -2969,7 +2969,7 @@ Still Kris's own:
   language better than words heard. **YouTube's Terms forbid downloading without permission** (our stage-1 videos
   included); the published sets keep to Creative Commons videos (YODAS) or podcast RSS feeds (DuplexChat). For Kris:
   the sign-ups (his to make), non-commercial licences against any commercial use of the brain, YouTube. Waiting for survey 2.
-- 2026-11-30 08:45 Survey 2 of decision 36 READ: docs/RESEARCH_DIALOGUE_LEARNING.md (every working machine turn-taker
+- 2026-11-30 08:35 Survey 2 of decision 36 READ: docs/RESEARCH_DIALOGUE_LEARNING.md (every working machine turn-taker
   predicts the partner's next 0–2 s, VAP most cleanly; people plan early and launch late, gaps 0–200 ms; children slow
   for years, 867 ms at 1;8; infants learn from contingent partners, not yoked ones). **The plan written:
   docs/DIALOGUE_PLAN.md** (mechanisms in order: the partner predictor by TD, its hold/go into the drive, three-factor
