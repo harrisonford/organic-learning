@@ -81,9 +81,6 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-teach-rest3-a`, `organic-teach-rest3-b`** (2026-11-29 18:51; about 20 minutes): draws 8 and 9, no rests and
-  rests every 50 with budget 716, with reading → out/bench/teach_rest_none_p{8,9}.log, teach_rest50_budget_p{8,9}.log.
-  Said: VISION.md 18:51.
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -602,6 +599,15 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**NOW (Kris, 2026-11-29 about 22:00; LIVE.md decision 35).** The most trained brain possible, its voice typed text:
+1. **Data, many voices, by complexity**: single words with their things first (Speech Commands; words cut from
+   SpokenCOCO by an aligner outside the brain), then phrases and sentences (SpokenCOCO, all speakers), narratives
+   with pointing (Localized Narratives, audio fetched politely), captioned video (YouTube, chosen for diversity).
+   Kept on this machine; nothing published.
+2. **The curriculum**: single words with the thing in view → short phrases → sentences → narratives with pointing →
+   video with speech; each step examined on the page exam before the next.
+3. **Words out as typing**: the brain types the word it has in mind (letters, chosen whole, order playing it out).
+4. **On the page, after Kris says yes**: the fast link and the rests (three draws: a name kept 0.91 vs 0.61).
 **NOW (2026-11-29 05:54, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
 What the night settled, and the order it leaves:
 1. **Kris's try at naming** on the page (LIVE.md decision 33) and at the eye's hold (decision 32). Whatever fails
@@ -2829,4 +2835,7 @@ Still Kris's own:
 - 2026-11-29 18:51 **The trade-off:** rests every 50 captions with a fixed budget keep the name 0.88 (no rests 0.58) with
   reading within 0.01 (0.120 vs 0.114); the cost is set by how much of recent life is replayed against what was lived.
   Draws 8 and 9 running.
+- 2026-11-29 22:04 Rests on three draws: a name kept 0.91 vs 0.61, reading cost 0.009. **Kris's decision 35**: voice =
+  typed text for now; the most trained brain possible on Speech Commands, SpokenCOCO word cuts, Localized Narratives,
+  YouTube captioned video; single words first, by curriculum.
 

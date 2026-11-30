@@ -332,3 +332,18 @@ Until then the voice switch on the dock silences the loudspeaker (the brain goes
     Kris's first try changes one thing; it also changes what a sound brings up on the page. To turn on: the
     service's environment `FAST=1`, restart the brain then the bridge, run the page test.
 
+
+### Decision 35 (Kris, 2026-11-29 about 22:00): the brain's voice is typed text for now; raise the most trained brain possible
+
+Kris, after the page still babbled ("eeee eeie euee") and did not hear him: *"quiero un cerebro lo más entrenado
+posible si me dices que me lo entregas con dataset de 10k muy poco pues dame algo bien entrenado y quizás dejemos el
+balbuceo de la voz de lado y su voz es typear texto en la pantalla por ahora ya que se puso muy complex imitar voz
+pero a futuro lo retomaremos"*. And on data, every source offered: Speech Commands, single words cut from SpokenCOCO
+(aligned by a recogniser outside the brain, for data preparation only), Localized Narratives (its audio included),
+and *"youtube videos with captions too i want a lot of diversity we need to be structured in the complexity we expect
+from the network so we start with single words but keep in mind the curriculum we are also building"*.
+- **The mouth's babble is set aside**; the brain answers by typing text on the page. Imitation of speech is kept for
+  later.
+- **A new brain raised on far more**: many voices, single words first, then the curriculum's steps (phrases,
+  sentences, narratives with pointing, captioned video). Data stays on this machine; no voice of anyone is published.
+- His question on the fast link and the rests was not clear to him: to be explained plainly and asked again.

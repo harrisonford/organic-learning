@@ -9269,3 +9269,18 @@ three with the reading measure, so comparable among themselves):
   about 1.5 reinstatements a day against 50 for old ones: replay of the new is a small share of a night.
 - One draw. **Next: draws 8 and 9** for no rests and rests every 50 with budget 716, said before: the word 0.80–0.95
   against 0.55–0.75, reading within 0.015 of no rests on both.
+
+**Added 22:04, rests on three draws** (rests every 50 captions, budget 716, a rest right after the namings; with reading):
+
+| draw | no rests: word / strangers / reading rank | **rests: word / strangers / reading rank** |
+|---|---|---|
+| 7 | 0.58 / 0.24 / 0.114 | **0.88 / 0.40 / 0.120** |
+| 8 | 0.52 / 0.22 / 0.115 | **0.87 / 0.32 / 0.125** |
+| 9 | 0.73 / 0.23 / 0.114 | **0.97 / 0.38 / 0.123** |
+| mean | 0.61 / 0.23 / 0.114 | **0.91 / 0.37 / 0.123** |
+
+- Said: 0.80–0.95 against 0.55–0.75, reading within 0.015: **right on every draw.** **Rests that replay what was just
+  learned, with a fixed small budget, keep a name through a life (0.91 against 0.61, three draws) and carry it to
+  strangers' voices (0.37 against 0.23), at a cost to what the brain knew of 0.009 in rank** (its childhood's captions'
+  photographs, against 0.5 for chance). The first organic mechanism of the day that does what it was built for on
+  three draws. The budget (716 a rest, about ninety seconds of speech's worth) and the rest's spacing are mine.
