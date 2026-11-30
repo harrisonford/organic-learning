@@ -85,8 +85,6 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   12,556 cut words (a third of the plan: the cutter had not finished) and 32,604 video words first, then 20,000 captions of
   1,165 voices with the diet, word forms on; 66,628 captions in all (34.3 hours of speech) → out/live_raised_many/, log
   out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16 (made for the whole cut set; this life has a third).
-- **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
-  (log out/monitor/fetch_ln_audio.log; resumable).
 - **`organic-childhood-full`** (queued 2026-11-30 03:25; out/tmp/childhood_full.sh): waits for CUTTER DONE and for
   organic-childhood-many to end, then the same curriculum with every cut word (levels at 20,000 to 80,000) →
   out/live_raised_full/, log out/bench/live_childhood_full_s0.log. The two lives differ in the cut words alone.
@@ -94,7 +92,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; about ten hours
   more; resumable; prints CUTTER DONE at the end): single words cut from SpokenCOCO by
   many voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50.
-- (Done: `organic-fetch-youtube` stage 1, 192 videos, 02:07; `organic-youtube-words`, 176 videos, 58,246 words, 10,115
+- (Done: `organic-fetch-ln-audio`, Localized Narratives' COCO audio, 142,713 of 142,845, 34 GB, ended about 03:25 → ~/datasets/localized_narratives/audio; `organic-fetch-youtube` stage 1, 192 videos, 02:07; `organic-youtube-words`, 176 videos, 58,246 words, 10,115
   said alone.)
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
