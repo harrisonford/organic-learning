@@ -3031,3 +3031,15 @@ Still Kris's own:
   the front (0.29 vs 0.32 ABX error) within 3 minutes. Running: the ladder's first two rungs. Kris also asked for a
   reading of two papers by possible future colleagues (an agent is reading them) and for a count of the papers
   digested (docs/paper/BIBLIOGRAPHY.md: 3,523 works this morning, plus about 130 in the scale survey).
+- 2026-11-30 12:01 **Built the joining area** (organic/develop.py `Joined`: the top sound area's trace and the picture in
+  view, sparse and grown like every area; a heard word brings a sight to mind through its units' own links) and
+  experiments/develop_joined.py (captions with their photographs, 3,000 photographs held out; looking while listening:
+  a stranger's word, two held-out photographs, the eye to the nearer; ABX as before). The sight code is still the frozen
+  old eye's, written beside every result. Smoke (four areas of 1,024, joining 4,096, 2.4 minutes): looking 0.52, 0.50,
+  0.52 (chance; expected that early). Queued: `organic-dev-join4k` (four areas of 4,096, joining 16,384, two hours;
+  starts when organic-dev-4096 ends). Predicted (12:01): looking while listening above 0.55 at two hours if the joining
+  area binds words to things; at chance otherwise. `organic-dev-65536` started 11:53 (the third rung).
+  **Two papers read for Kris** (docs/RESEARCH_TWO_PAPERS.md): Moreno-Bote et al. 2026 (intrinsic motivation as
+  keeping the future varied, MOP; a written global objective, not adoptable as it is; the action-surprise third factor
+  and the "noisy TV" point are useful) and Devia et al. 2024 (the canonical microcircuit against AI; agrees with our
+  stance; the useful thread is the authors' energy homeostasis principle, for the links' budget at scale).

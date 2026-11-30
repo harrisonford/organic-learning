@@ -341,3 +341,54 @@ class SoundPath(_Portable):
 
     def synapses(self):
         return sum(a.synapses() for a in self.areas)
+
+
+class Joined(_Portable):
+    """The sound path and an area that joins it with what is in view (docs/SCALE.md section 9, step 5).
+
+    The joining area reads, sparsely, the top sound area's trace (now and one time constant back, SOUND_TAU) and the
+    picture in view (a code of SIGHT_DIM, given as on and off lines), each part at unit length. It learns by the same
+    rule as every area. What a heard word brings to mind of sight is read off its own links: each active unit's links to
+    the sight lines, weighted by its activity (`expected_sight`). Until the eye develops in the same life, the sight
+    code is the frozen eye's (out/cache/eye_codes_s0.f16): written beside every result."""
+
+    def __init__(self, sizes=(4096, 4096, 4096, 4096), join=16384, fan=128, sight_dim=4096, sound_tau=0.6, seed=0,
+                 C=10, xp=np, **kw):
+        self.xp, self.C, self.sight_dim = xp, C, sight_dim
+        self.sound = SoundPath(sizes=sizes, fan=fan, seed=seed, C=C, xp=xp, **kw)
+        top = sizes[-1]
+        self.top_trace = Trace(top, sound_tau, self.sound.dt, (0, 1), C, xp)
+        self.off = 2 * top  # sight lines start here
+        self.join = Area(join, self.off + 2 * sight_dim, fan=fan, seed=seed * 100 + 50, xp=xp)
+        self.no_sight = xp.zeros(2 * sight_dim, xp.float32)
+
+    def step(self, frames, sight=None, learning=True):
+        xp = self.xp
+        out = self.sound.step(frames, learning=learning)
+        Ts = self.top_trace(out[-1])
+        if sight is None:
+            V = self.no_sight
+        else:
+            v = xp.asarray(sight, xp.float32)
+            V = xp.concatenate([xp.maximum(v, 0), xp.maximum(-v, 0)])
+            V = V / (xp.linalg.norm(V) + 1e-8)
+        X = xp.concatenate([Ts, xp.broadcast_to(V, (len(Ts), len(V)))], axis=1)
+        plastic = self.sound.areas[-1].recent_mature if self.sound.gate else 1.0
+        J = self.join.step(X, learning=learning, plastic=plastic)
+        return out + [J]
+
+    def expected_sight(self, a):
+        """What the joining area's activity `a` (n,) brings to mind of sight, through its units' own links."""
+        xp, ar = self.xp, self.join
+        u = xp.nonzero(a > 0)[0]
+        E = xp.zeros(2 * self.sight_dim, xp.float32)
+        if not u.size:
+            return E
+        lines, w, live = ar.idx[:, u], ar.w[:, u], ar.live[:, u]
+        on = live & (lines >= self.off)
+        val = (w * a[u][None, :])[on]
+        _scatter_add(xp, E, (lines[on] - self.off).astype(xp.int64), val.astype(xp.float32))
+        return E
+
+    def synapses(self):
+        return self.sound.synapses() + self.join.synapses()
