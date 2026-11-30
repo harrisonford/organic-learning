@@ -420,3 +420,11 @@ arquitectura please suena que a veces perdemos el bigger picture"*.
 - **Scale is now an open question, asked by Kris** (rule 7 had put size last): how big the brain is when the baby
   stage starts, and how a learner could be massive and let its connections form and emerge slowly.
 - The analysis, with our brain counted and the plan: docs/SCALE.md; the brain's numbers: docs/RESEARCH_SCALE.md.
+- **Kris's answer (11:25): go, on every point of docs/SCALE.md.** *"me parece bien, estruja lo que puedas este hardware
+  por ahora y buscaré opciones para armar una máquina con capacidad de tener a escala nuestro modelo incluso si el 1 10
+  100 1000 veces no ve cambios podría ser que a escala masiva si ocurre algo entonces aunque no se vea algo no
+  descartemos la masividad right away estoy de acuerdo con todos tus puntos demosle"*. So: squeeze this machine now
+  (my reading: the GPU too, freed of the judge when the brain needs it, since he agreed with every point including
+  that one); he is looking into a machine that can hold the model at scale; and **a flat ladder (1, 10, 100, 1,000
+  times) does not rule out massiveness**: if nothing changes up to what fits, the question stays open for the bigger
+  machine, written as such.

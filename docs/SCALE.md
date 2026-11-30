@@ -35,9 +35,40 @@ Two things stand out before any comparison:
   captions and none was ever added or lost (LEDGER L579). "Growth" since then is turnover inside a full pool, not
   the overproduction and then pruning of development.
 
-## 2. Against brains
+## 2. Against brains (docs/RESEARCH_SCALE.md; grades there)
 
-(Filled from docs/RESEARCH_SCALE.md when it is in.)
+| | Neurons | Synapses | What it does with sound and words |
+|---|---|---|---|
+| *C. elegans* | 302 | 7,000 | |
+| **our brain** | **about 25,000 units** | **about 5.4 × 10^7** | types a stranger's single word back 0.35-0.44 of the time; a word inside a sentence 0.09 |
+| fruit fly | 139,255 | 5.45 × 10^7 | learns odours and visual patterns |
+| honeybee | about 960,000 | about 10^9 | visual categories, numbers |
+| mouse | 71 million (cortex 14 million) | neocortex about 8 × 10^10 | learns consonant categories and generalises them to new speakers |
+| zebra finch | 131 million (pallium 55 million) | | learns its tutor's song; sorts words by vowel across speakers |
+| dog | cortex 430-630 million | | ordinary dogs do **not** learn two toy names in 3 months; rare "gifted" dogs learn up to 12 in a week |
+| grey parrot | pallium 850 million | | about 50 object labels, colours, shapes, numbers |
+| human newborn | **neocortex 20.7 billion: already the adult number** | not counted; about 0.5 × 10^14 estimated (about 2,500 a neuron) | prefers the mother's voice and the native melody, learned before birth |
+| human at 2 years | the same neurons | about 2 × 10^14 estimated (about 10,000 a neuron): the peak | |
+| human adult | 86 billion (cortex 16, cerebellum 69) | neocortex 1.5 × 10^14 (about 7,000 a neuron) | |
+
+What this says:
+- **In synapses we are a fruit fly; in units, a twentieth of one.** Every animal shown to sort speech sounds into
+  categories has at least 10^7 neurons; every one shown to map words to things has 10^8-10^9 in the forebrain, and
+  even then only rare individuals. We are three to five orders of magnitude under all of them.
+- **A baby is not a small brain that grows neurons.** At birth the cortex has all its neurons and few synapses
+  (about a third of the adult number); in the first two years synapses are made by use until they overshoot the adult
+  number by about half, and are then pruned, the auditory cortex first (peak near 3 months), the prefrontal last
+  (after 15 months). The baby stage is many neurons, sparsely connected, wiring themselves.
+- **Neuron number goes with ability, but is not a law**: across birds and primates, more pallial or cortical neurons
+  go with more flexible behaviour; pilot whales and elephants do not fit; insects do much with under a million
+  neurons. A bracket, not a recipe.
+- **For local learners, width helps with diminishing returns** (Coates et al. 2011; Illing et al. 2019: past about
+  1,000 units, learned features barely beat fixed random ones; our L268 said the same of the eye), **depth helps only
+  if each stage is wider than the one below** (SoftHebb, Journé et al. 2023), and **association memories store almost
+  linearly more with more units if the codes are sparse**. No one has published a scaling law for learners with local
+  rules only: our ladder would be among the first.
+- **Growing from small to large has never been shown to end better than starting large**; what biology grows at the
+  baby stage is connections, not neurons.
 
 ## 3. How long it has lived
 
@@ -107,9 +138,10 @@ frozen apart, the missing nights and the life's length.
 2. **Sparse everywhere, grown by use.** Every connection (also between sound, sight and letters) is made where
    activity meets and kept if used; the dense all-to-all matrices go. This is what lets a brain be big: memory
    follows the synapses that exist, not every pair that could.
-3. **Overproduce, then prune, area by area.** Each area starts with more units and synapses than it will keep (the
-   infant peak, about half again the adult number) and prunes as it settles; no hand-set capacity; the budget is an
-   energy limit per area.
+3. **All the units from birth, few links, then overshoot and prune, area by area** (RESEARCH_SCALE.md 1.4, 5.4).
+   Each area has its units from the start, each unit born with about a third of its adult links; links grow by use
+   until they overshoot the adult number by about half, and are pruned as the unit settles, so an area that settles
+   early (the sensory ones) peaks and prunes early. The overshoot follows each unit's own maturity, not a clock.
 4. **Levels that grow on top of the settled ones.** When an area settles, a new one can grow above it, reading it
    sparsely: the "connect and emerge slowly" of Kris's message, decided by each area's own settling, not by our
    curriculum.
@@ -139,3 +171,46 @@ The rungs up to about 10^9 fit this machine with sparse storage; the learner run
 "its fine then use cpu"), and today's 5 x 10^7 synapses already run at about 1.6 times the clock. Going to the GPU
 means moving the two chat models (the judge could go to OpenRouter within its budget; the parent to a smaller model
 or the processor). Renting is Kris's decision.
+
+## 9. Building it (from 11:30)
+
+Kris's answer (11:25, LIVE.md decision 38): go on every point; squeeze this machine; he is looking into a machine that
+can hold the model at scale; **a ladder that stays flat up to what fits does not rule out massiveness**: if nothing
+changes at 1, 10, 100 or 1,000 times, the question stays open for the bigger machine, and is written so.
+
+Order of work:
+1. **The sparse developing area on the GPU** (organic/develop.py; done 11:30-11:50). GrownLayer's rule kept; the
+   wiring stored as each unit's list of input lines; new links at the lines active now; born with a third of the adult
+   links, a budget that falls from half again the adult number to the adult number as the unit settles; activity every
+   10 ms, link changes summed over 100 ms; one CUDA kernel for the drive (cupy, in the project's environment). The
+   judge's server was stopped to free the GPU (health.py treats it as on demand); 5.3 GB are the brain's.
+2. **The sound path**: cochlea front (on and off lines a band, now and 20/40/80 ms before) and four stacked areas with
+   time constants 20, 60, 200 and 600 ms, each reading the one below now and one and two of its time constants before;
+   an area learns as fast as the one below has settled.
+3. **The measure**: ABX across speakers on the strangers' cut words (experiments/develop_life.py): A and X the same
+   word by two strangers, B another word by A's speaker; chance 0.5; asked of the front and of every area, at birth and
+   along the life. No read-out is learned for it.
+4. **The first ladder** (running from 11:50): four areas of 4,096 and of 16,384 units, two hours of speech each, seed
+   0; then 1,024 and 65,536; then three seeds on the rungs that differ; then two life lengths.
+5. Then: sight as areas of the same kind (from the eye's pixels, developed in the same life), letters, the areas that
+   join them; the prenatal time; nights; the childhood's days (docs/CHILDHOOD_DATA.md) as the life.
+
+How fast it runs (seed 0, 100 moments a second is the clock; four areas):
+
+| Units an area | Synapses (after the first minute) | GPU | Processor (4 threads) |
+|---|---|---|---|
+| 1,024 (fan 64) | 0.3 million | 2.9 x the clock | 7.3 x |
+| 4,096 (fan 128) | 2.1 million | 1.9 x | |
+| 131,072 (fan 128) | 79 million (1.5 times today's whole brain) | 0.87 x | |
+
+The small sizes are held back by the cost of launching work on the GPU, not by the synapses; 79 million synapses run
+almost at the clock. Before the kernel (with the library's sparse product) the 131,072 path ran at 0.05 x.
+
+Smoke (11:48, four areas of 1,024, 3 minutes of speech, 300 words, 2,000 triplets): ABX error front 0.32; areas at
+birth 0.31, 0.36, 0.40, 0.39; after 3 minutes 0.29, 0.34, 0.37, 0.37. The first area learns to beat the front
+quickly; the higher ones start worse than the front (a sparse code averaged over a short word) and are coming down.
+
+Predictions for the first ladder, written before reading it (11:51): at two hours the first area beats the front by
+0.03 or more at both sizes; the fourth area stays worse than the front at 4,096; the larger path is better than the
+smaller one by 0.02 or more in at least one area. If none of the areas differs between sizes, that is the "flat" of
+Kris's answer, not the end of the question.

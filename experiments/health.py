@@ -22,6 +22,9 @@ import time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SERVICES = ["organic-text", "organic-photo", "organic-curriculum", "organic-judge", "kid-a"]
+# (2026-11-30, LIVE.md decision 38) the judge runs on demand: its GPU memory goes to the developing brain; started
+# by its unit name before an exam that judges, stopped after. Inactive is not an alert; failed still is.
+ON_DEMAND = {"organic-judge"}
 DATA = {"organic-text": "data/world/text_qa.jsonl", "organic-photo": "data/world/coco_qa.jsonl", "organic-curriculum": "data/world/curriculum.jsonl"}
 DATA_HOURS, LIFE_HOURS = 30, 3  # the daemons share a daily request budget: a quiet night is normal, a quiet day is not
 now = time.time()
@@ -36,7 +39,7 @@ def show(unit, *props):
 for u in SERVICES:
     d = show(u, "ActiveState", "NRestarts", "ExecMainStartTimestampMonotonic")
     facts[u] = {"state": d.get("ActiveState"), "restarts": int(d.get("NRestarts") or 0)}
-    if d.get("ActiveState") != "active":
+    if d.get("ActiveState") != "active" and not (u in ON_DEMAND and d.get("ActiveState") == "inactive"):
         alerts.append(f"{u} is {d.get('ActiveState')}")
     if facts[u]["restarts"] > 5:
         alerts.append(f"{u} has restarted {facts[u]['restarts']} times (a crash loop?)")

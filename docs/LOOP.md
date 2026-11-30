@@ -81,6 +81,12 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-dev-4096`, `organic-dev-16384`** (2026-11-30 11:50; MemoryMax 3G each; GPU; about 1-2 hours): the first
+  rungs of the size ladder of docs/SCALE.md section 9: the developing sound path (organic/develop.py), four areas of
+  4,096 or 16,384 units, fan 128, two hours of SpokenCOCO captions (every speaker but the strangers), ABX across
+  speakers on 1,200 strangers' words every quarter hour → out/bench/develop_ladder_{4096,16384}_s0.{log,jsonl}, the
+  brains in out/develop/. Said before: SCALE.md section 9 (11:51). **The judge's server is stopped** (on demand now;
+  start `organic-judge` by name before an exam that judges, stop it after): its 5.2 GB of the GPU are the brain's.
 - **`organic-childhood-many`** (started 2026-11-30 02:51, when the cutter died; MemoryMax 5.5G): the curriculum life,
   12,556 cut words (a third of the plan: the cutter had not finished) and 32,604 video words first, then 20,000 captions of
   1,165 voices with the diet, word forms on; 66,628 captions in all (34.3 hours of speech) → out/live_raised_many/, log
@@ -3011,3 +3017,17 @@ Still Kris's own:
   ~/datasets/childes_text), the 46 English storybooks with per-page audio and pictures (global-asp, CC BY/BY-NC,
   ~/datasets/storybooks); the infant-directed song and speech corpus (Hilton et al., Zenodo, 5.8 GB) fetching
   (organic-fetch-ids-song).
+- 2026-11-30 11:52 **Decision 38 (Kris, 11:05 and 11:25): the bigger picture.** Organic mechanisms stay even when
+  null now (they may pay at scale); scale is an open question; he agreed to every point of the analysis (docs/SCALE.md:
+  our brain counted, about 25,000 units and 54 million synapses, a fruit fly's, 92% of them dense all-to-all; the
+  organs trained apart and frozen; the three earlier size tests only widened one flat part), said to squeeze this
+  machine and is looking into a bigger one; a flat ladder does not rule out massiveness. Survey by an agent:
+  docs/RESEARCH_SCALE.md (a newborn's neocortex already has its 20.7 billion neurons and about a third of the adult
+  synapses; synapses overshoot by half and are pruned, auditory cortex first; width helps local learners with
+  diminishing returns; nobody has a scaling law for local-rule learners). Built: organic/develop.py (sparse grown
+  areas, one CUDA kernel, stacked by time constants, born sparse, overshoot and prune by each unit's maturity) and
+  experiments/develop_life.py (ABX across strangers' voices per area). cupy installed in .venv; the judge stopped
+  (health.py: on demand). Speed: 79 million synapses in four areas at 0.87 x the clock. Smoke: the first area beats
+  the front (0.29 vs 0.32 ABX error) within 3 minutes. Running: the ladder's first two rungs. Kris also asked for a
+  reading of two papers by possible future colleagues (an agent is reading them) and for a count of the papers
+  digested (docs/paper/BIBLIOGRAPHY.md: 3,523 works this morning, plus about 130 in the scale survey).
