@@ -19,6 +19,7 @@ from organic.develop import JoinedStretch, to_host  # noqa: E402
 E = os.environ.get
 TAG, NCAP, SEED, HOLD = E("TAG", "jstretch_4096_s0"), int(E("CAPTIONS", 1500)), int(E("SEED", 0)), int(E("HOLD", 3000))
 TOKENS = int(E("TOKENS", 1200))
+SOURCE = E("SOURCE", "captions")  # (18:02) "words": the raising speakers' single words cut from their captions, each heard alone with its photograph
 C = 10
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -55,11 +56,25 @@ S2 = xp.zeros((n2, 8192), xp.float32)
 c1, c2 = xp.zeros(n1, xp.float32), xp.zeros(n2, xp.float32)
 mean_sight = np.zeros(8192, np.float32)
 mean0 = sp.mean.copy()
-for k in range(NCAP):  # the life's own first captions, with their photographs
-    s0, n, r = caps[k]
+if SOURCE == "words":  # single words alone (the caregivers' naming moments), each with its caption's photograph
+    starts = {}
+    for l in open(os.path.join(D, "cochlea.jsonl")):
+        if '"uttid"' in l:
+            u = json.loads(l)
+            starts[u["uttid"]] = u["start"]
+    alone = [w for w in words if w["role"] == "train" and w["uttid"] in starts and w["image"] in row_of and w["image"] not in held]
+    alone = [alone[i] for i in np.random.default_rng(4).permutation(len(alone))[:NCAP]]
+    quiet = np.repeat(np.asarray(grams[starts[alone[0]["uttid"]]: starts[alone[0]["uttid"]] + 1], np.float32), 30, 0)
+    feed = []
+    for w in alone:
+        a = starts[w["uttid"]] + int(round(w["start"] * 100))
+        b = starts[w["uttid"]] + int(round(w["end"] * 100))
+        feed.append((np.concatenate([quiet, np.asarray(grams[a:b], np.float32), quiet]), row_of[w["image"]]))
+else:
+    feed = ((np.asarray(grams[s0: s0 + -(-int(n) // C) * C], np.float32), r) for s0, n, r in caps[:NCAP])
+for fr, r in feed:  # the life's own first captions (or single words), with their photographs
     v = xp.asarray(onoff(np.asarray(eye[r], np.float32)))
     mean_sight += to_host(v) / NCAP
-    fr = np.asarray(grams[s0: s0 + -(-int(n) // C) * C], np.float32)
     sp.front.now[:] = 0
     sp.front.ring[:] = 0
     sp.mean[:] = mean0
@@ -72,7 +87,7 @@ for k in range(NCAP):  # the life's own first captions, with their photographs
         for ev in closed:
             S2 += ev[1][:, None] * v[None, :]
             c2 += ev[1]
-say(f"outstars grown from {NCAP} lived captions; units of area 1 ever active {float(to_host((c1 > 0).mean())):.2f}, of area 2 {float(to_host((c2 > 0).mean())):.2f}")
+say(f"outstars grown from {NCAP} {'single words' if SOURCE == 'words' else 'lived captions'}; units of area 1 ever active {float(to_host((c1 > 0).mean())):.2f}, of area 2 {float(to_host((c2 > 0).mean())):.2f}")
 M1 = S1 / (c1[:, None] + 1e-6)
 M2 = S2 / (c2[:, None] + 1e-6)
 ms = xp.asarray(mean_sight)

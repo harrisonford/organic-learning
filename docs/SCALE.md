@@ -395,3 +395,14 @@ looking while listening 0.515 (0.506, 0.525, 0.519, 0.518, 0.515 hour by hour). 
   outstar, as the old brain's sound-to-sight link did, densely), grown by replaying the 3,361 lived captions through
   the saved sound path; then looking while listening from area 1 and area 2. Predicted (17:29): area 2 above 0.55 if
   co-occurrence alone binds stretches to things in four hours of captions; at chance if not.
+
+**18:02: outstars from four hours of captions bind nothing either**: looking while listening from area 1's outstars
+0.522, from area 2's 0.505 (1,200 strangers' words; the eye's ceiling 0.71). The long life at four hours: 0.522
+(0.506, 0.533, 0.522). Two local ways of binding, the joining area and outstars, both at chance after four hours of
+captions, where each word comes inside a sentence of ten with one photograph, about a hundred times for a common noun.
+The old brain reached its words only after a diet of single words with their things (LIVE.md decision 35); the
+childhood's naming moments (CHILDHOOD_DATA.md: about 9% of the talk to a child is single words, and at 12-18 months a
+named thing is in view about half the time) are that diet. **Probe running (`organic-dev-outstarw`)**: the same outstars
+grown from 15,000 single words cut from the raising speakers' captions, each heard alone with its photograph.
+Predicted (18:02): area 1 or 2 above 0.55 if words heard alone with their things are what binding needs; at chance if
+the sound codes themselves do not hold a word across voices well enough to bind.

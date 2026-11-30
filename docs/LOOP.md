@@ -3100,3 +3100,5 @@ Still Kris's own:
 - 2026-11-30 17:30 jstretch ended at 4 h (looking 0.515). Lived captions heard again point to their own photograph
   0.489 (experiments/develop_bind_probe.py): no binding; the frozen eye's ceiling for a perfectly bound word is 0.71.
   Probe running: outstars from area 1 and area 2 to sight (experiments/develop_outstar_probe.py, `organic-dev-outstar`).
+- 2026-11-30 18:03 Outstars from 4 h of captions: looking 0.522 (area 1), 0.505 (area 2): chance; the long life at 4 h
+  0.522. Probe running: outstars from 15,000 single words heard alone with their photographs (`organic-dev-outstarw`).
