@@ -20,6 +20,7 @@ sys.path.insert(0, os.getcwd())
 
 E = os.environ.get
 PICTURES, SEED, HOLD = int(E("PICTURES", 8000)), int(E("SEED", 0)), int(E("HOLD", 3000))
+MAX_TURNS = int(E("MAX_TURNS", 0))  # (20:25) the voice model leaks 5-7 MB a turn (measured): leave after this many; resumable
 URL = E("PARENT_URL", "http://127.0.0.1:8791/v1/chat/completions")
 OUT = os.path.expanduser("~/datasets/cds_synth")
 os.makedirs(OUT, exist_ok=True)
@@ -71,7 +72,14 @@ from kokoro_onnx import Kokoro  # noqa: E402
 from scipy.signal import resample_poly  # noqa: E402
 from organic.live import LiveEar  # noqa: E402
 K = os.path.expanduser("~/datasets/tts/kokoro")
-tts = Kokoro(os.path.join(K, "kokoro-v1.0.onnx"), os.path.join(K, "voices-v1.0.bin"))
+# (20:19) killed at 2 GB after nine minutes and at 3 GB after twelve; the arena is off, but the leak is the voice
+# model's own, 5-7 MB a turn (20:25): see MAX_TURNS.
+import onnxruntime as ort  # noqa: E402
+_so = ort.SessionOptions()
+_so.enable_cpu_mem_arena = False
+_so.enable_mem_pattern = False
+_so.intra_op_num_threads = int(E("OMP_NUM_THREADS", 3))
+tts = Kokoro.from_session(ort.InferenceSession(os.path.join(K, "kokoro-v1.0.onnx"), _so, providers=["CPUExecutionProvider"]), os.path.join(K, "voices-v1.0.bin"))
 OCCASIONAL = [v for v in tts.get_voices() if v[:2] in ("af", "am", "bf", "bm") and v not in ("af_heart", "am_adam")]
 le = LiveEar()
 
@@ -110,6 +118,9 @@ for k, pic in enumerate(pics):
         secs += len(frames) / 100
     fo.flush()
     fi.flush()
+    if MAX_TURNS and n_turns >= MAX_TURNS:
+        say(f"leaving after {n_turns} turns (memory); {k + 1} pictures looked at")
+        sys.exit(0)
     if (k + 1) % 50 == 0:
         say(f"{k + 1} pictures, {n_turns} turns, {secs / 60:.0f} minutes of speech; last: {recent}")
 say(f"CDS SYNTH DONE: {n_turns} turns, {secs / 3600:.2f} hours")

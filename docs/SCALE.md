@@ -441,3 +441,10 @@ the cochlea does something useful after all: not visible in ABX across voices, v
 The named life at one hour (703 single words heard, 258 caregiver's turns, 596 captions): own 0.518 / 0.532 against
 0.490 / 0.491 (+0.028, +0.041), rising. `organic-cds-synth` had been killed for memory at 2 GB after nine minutes
 (258 turns); restarted at 3 GB.
+
+**20:18: captions control and the named life at two hours.** Outstars from the 3,361 lived captions, with the control:
+own sight 0.522 / 0.505 against another word's 0.512 / 0.535: **no binding** (+0.010, −0.030), as read at 18:02, now
+with the control. The named life at two hours (1,407 single words, 258 caregiver's turns, 1,267 captions): own 0.545 /
+0.535 against 0.508 / 0.513 (**+0.037, +0.022**; at one hour +0.028, +0.041): a binding of about +0.03 so far, under
+the probe's +0.06 to +0.08 from 15,000 words (it has heard a tenth of them). Prediction of 19:16 (+0.05 within two
+hours): **not yet**. The long life (captions only) at ten hours: 0.527 (no control in its exam).

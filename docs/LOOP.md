@@ -3130,3 +3130,6 @@ Still Kris's own:
 - 2026-11-30 19:48 Birth control of the outstar probe: +0.043 / +0.020 (learned path +0.076 / +0.057): the sound path's
   learning helps binding. Named life at 1 h: +0.028 / +0.041. `organic-cds-synth` had died of memory (2 GB) at 19:23
   with 258 turns: restarted at 3 GB (resumes after its last picture).
+- 2026-11-30 20:26 Captions give no binding with the control (+0.010, −0.030). Named life at 2 h: +0.037 / +0.022.
+  `organic-cds-synth` was killed for memory again at 3 GB: the voice model leaks 5-7 MB a turn (measured: the ear does
+  not); now it leaves after 250 turns and a loop in its unit starts it again (resumable) until CDS SYNTH DONE.
