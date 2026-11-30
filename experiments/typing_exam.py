@@ -43,6 +43,10 @@ if AROUSAL:
 # FORM_MIND=1 (2026-11-30 05:31): words recognised as they are heard and held (organic/stream.py `_hold_forms`), not
 # chosen at the turn from all that was heard
 FORM_MIND = os.environ.get("FORM_MIND", "0") == "1"
+# RECOG_TAU (s): the window a moment's competition reads (organic/stream.py `recog_tau`); FORM_ADAPT (s): a form that
+# has just won is less excitable for this long (`form_adapt`). Both 2026-11-30 06:20, with FORM_MIND only.
+b.recog_tau = float(os.environ.get("RECOG_TAU", 0)) or None
+b.form_adapt = float(os.environ.get("FORM_ADAPT", 0)) or None
 pre_rng = np.random.default_rng(7)
 
 
@@ -117,7 +121,9 @@ for j, c in enumerate(pick):
     if getattr(b, "mind_trace", None) is not None:
         b.mind_trace[:] = 0
     if FORM_MIND:
-        b.form_mind = {}
+        b.form_mind, b.form_fatigue = {}, {}
+        if getattr(b, "now_trace", None) is not None:
+            b.now_trace[:] = 0
     b.voice_drive.update(D=quiet_drive(pre_rng.uniform(3, 30)), A=0.0, until=-1.0)
     if AROUSAL:
         b.voice_drive["R"] = 0.0
@@ -156,5 +162,5 @@ for j, c in enumerate(pick):
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
-print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard)' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}" + (f"; the word heard won a moment {np.mean(won):.2f}, its rank among the words held when it ended {np.nanmedian(rank) if np.any(~np.isnan(rank)) else float('nan'):.0f} (median), {np.median(held_n):.0f} words held (median)" if FORM_MIND else ""), flush=True)
+print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard' + (f', window {b.recog_tau} s' if b.recog_tau else '') + (f', adapting {b.form_adapt} s' if b.form_adapt else '') + ')' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}" + (f"; the word heard won a moment {np.mean(won):.2f}, its rank among the words held when it ended {np.nanmedian(rank) if np.any(~np.isnan(rank)) else float('nan'):.0f} (median), {np.median(held_n):.0f} words held (median)" if FORM_MIND else ""), flush=True)
 shutil.rmtree(tmp, ignore_errors=True)

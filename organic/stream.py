@@ -260,12 +260,30 @@ class StreamBrain:
             fm[f] *= k
             if fm[f] < 1e-3:
                 del fm[f]
-        q = np.where(self.kind_trace > 0.02, self.kind_trace, 0).astype(np.float32)
+        # (2026-11-30 06:20) `recog_tau` (None: the 1 s trace that ties sound to sight): the window a moment's competition
+        # reads. In running speech 1 s spans about three words; auditory cortex integrates over 50-400 ms, longer away
+        # from the primary field (Norman-Haignere et al. 2022), a syllable's 150-300 ms in Poeppel's account (2003).
+        nt = getattr(self, "now_trace", None) if getattr(self, "recog_tau", None) else None
+        q = np.where((self.kind_trace if nt is None else nt) > 0.02, self.kind_trace if nt is None else nt, 0).astype(np.float32)
         if not np.any(q):
             return
-        form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None)
+        # (2026-11-30 06:20) `form_adapt` (None: off): a form that has just won is less excitable for a while (adaptation,
+        # its time `form_adapt` s), so that one broad form cannot hold every moment of a sentence (VISION.md 05:43)
+        ad = getattr(self, "form_adapt", None)
+        damp = None
+        if ad:
+            fa = self.__dict__.setdefault("form_fatigue", {})
+            ka = float(np.exp(-10 * DT / ad))
+            for f in list(fa):
+                fa[f] *= ka
+                if fa[f] < 1e-3:
+                    del fa[f]
+            damp = fa
+        form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None, damp=damp)
         if form is not None and stand > 0:
             fm[form] = fm.get(form, 0.0) + stand * 10 * DT
+            if ad:
+                damp[form] = damp.get(form, 0.0) + 1.0
 
     def _type_keys(self, events):
         """One key every `key_s` seconds (0.15 s: about as fast as a person types; mine) while a word is being typed."""
@@ -328,8 +346,15 @@ class StreamBrain:
                     if mt is None or len(mt) < len(self.kind_trace):
                         mt = self.mind_trace = np.concatenate([np.zeros(0, np.float32) if mt is None else mt, np.zeros(len(self.kind_trace) - (0 if mt is None else len(mt)), np.float32)])
                     mt[i] += w[0] if w else 1.0
+                    if getattr(self, "recog_tau", None):
+                        nt = getattr(self, "now_trace", None)
+                        if nt is None or len(nt) < len(self.kind_trace):
+                            nt = self.now_trace = np.concatenate([np.zeros(0, np.float32) if nt is None else nt, np.zeros(len(self.kind_trace) - (0 if nt is None else len(nt)), np.float32)])
+                        nt[i] += w[0] if w else 1.0
         if getattr(self, "mind_trace", None) is not None:
             self.mind_trace *= np.float32(np.exp(-DT / getattr(self, "mind_tau", 8.0)))
+        if getattr(self, "recog_tau", None) and getattr(self, "now_trace", None) is not None:
+            self.now_trace *= np.float32(np.exp(-DT / self.recog_tau))
         self.kind_steps += 1
         if self.kind_steps % 10 == 0 and isinstance(getattr(self, "form_mind", None), dict) and getattr(self, "word_forms", None) is not None:
             self._hold_forms()

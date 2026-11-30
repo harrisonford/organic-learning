@@ -86,7 +86,7 @@ class WordForms:
         self.time[idx] += w
         self.total += float(w.sum())
 
-    def choose(self, sound_trace=None, sight=None, min_use=0.0):
+    def choose(self, sound_trace=None, sight=None, min_use=0.0, damp=None):
         """The form most excited by what is in mind, and how far it stands out (its excitement less the others' mean,
         over their spread); None when no form is formed yet. Each link is read over the form's own use, less the
         running mean; the sound and the sight each count by their own match (cosine), added."""
@@ -111,6 +111,15 @@ class WordForms:
         # brain's own (its forms' median use); the 4 mine.
         ripe = 1 - np.exp(-self.time[ok] / (4 * max(float(np.median(self.time[ok])), 1e-6)))
         score = score * ripe.astype(np.float32)
+        if damp:
+            # (2026-11-30 06:20) a form that has just won is less excitable (organic/stream.py `form_adapt`): its fatigue f
+            # lowers its score by f times the scores' spread
+            pos = {f: j for j, f in enumerate(self.forms[i] for i in ok)}
+            sd = float(score.std()) + 1e-8
+            for f, a in damp.items():
+                j = pos.get(f)
+                if j is not None:
+                    score[j] -= a * sd
         k = int(np.argmax(score))
         stand = float((score[k] - score.mean()) / (score.std() + 1e-8))
         return self.forms[ok[k]], stand

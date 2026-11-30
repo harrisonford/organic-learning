@@ -9499,3 +9499,20 @@ childhood is what may teach it. Two things to try after the level-20,000 reading
 a form that has just won (a recognised word's unit is less excitable for a moment, so one broad form cannot hold every
 moment), and its long counterpart, each form's own threshold rising with how often it wins (homeostasis, as the
 sound units have).
+
+### 2026-11-30 06:20 — The window a moment reads, and a word that has just won tiring
+
+Two more, both behind switches (organic/stream.py `recog_tau`, `form_adapt`; organic/word_forms.py `choose(damp=)`):
+- **a short window**: a moment's competition reads the sound units' firings over 0.3 s, not the 1 s trace that ties
+  sound to sight (which in running speech spans about three words). Auditory cortex integrates over 50–400 ms, longer
+  away from the primary field (Norman-Haignere et al. 2022); a syllable's 150–300 ms (Poeppel 2003).
+- **adaptation**: a form that has just won is less excitable for about a second (its score lowered by its fatigue times
+  the scores' spread; each win adds 1), so one broad form cannot win every moment.
+A smoke of 6 sentences on the latest brain, both on, was seen before this was written: the word heard won a moment in
+5 of 6 (0.22 without), typed 2 of 6. **Said before** for the level-20,000 brain (100 sentences, arousal on):
+- window alone: won a moment **0.40–0.70**; the word typed **0.08–0.20**;
+- adaptation alone: won **0.30–0.50**; typed **0.06–0.12**;
+- both: won **0.60–0.90**; typed **0.10–0.25** (any word of the sentence 0.20–0.40);
+- the word alone with both: within ±0.05 of as built.
+If the moment is won but the word is not typed, what is held is not what is typed: the holding (stand-out times
+0.1 s, fading over 8 s) favours forms that win many weak moments over one that wins a few strong ones.
