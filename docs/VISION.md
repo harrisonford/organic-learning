@@ -9419,3 +9419,22 @@ until the turn). On the childhood's brain when it reaches 20,000 captions and at
 - the turn about 15–20 s after the word, from rest (the smoke: 17 s); with no turn within 60 s in under one trial in five.
 If the word is right with the photograph but not without it, the forms are tied to what is seen more than to what is
 heard, and the diet of words met alone has to reach the forms' sound links too.
+
+### 2026-11-30 04:20 — The turn: a voice should bring the answer on, not only hold it down
+
+The typed voice answers in the turns of the drive to call (decision 24: Choi, Takahashi and Ghazanfar's marmoset model,
+a heard voice only inhibits). The drive alone, simulated (scratch: drive_sim.py, drive_r.py): in silence 2.6 calls a
+minute (infants alone about 4); after a word, the first call **25 s** later (quartiles 16–32); with a parent talking
+1.5 s in every 5 (twelve a minute), **no call at all in ten minutes**. Infants of 3 to 5 months answer within about a
+second of the mother stopping (medians 0.3–0.9 s at 3 months, Hilbrink, Gattis and Levinson 2015; about 1 s across 26
+studies, Nguyen et al. 2022) and a third of their sounds overlap hers; docs/RESEARCH_TURNS.md had said what is missing
+(candidate 2: a voice "both holds the drive down now and raises it for the seconds after"). Added, behind a switch
+(`voice_drive["R"]`): arousal raised by the heard voice, fading over 2 s (the marmosets' raised window, Grijseels et al.
+2024), feeding the drive. Of gains 25–4,000 and fades 1–8 s, c = 500 with 2 s answers the talking parent in 0.84 s
+(median) with 0.44 of its calls overlapping, 14 a minute with the parent, 3.0 alone (more than infants with a parent:
+their rate hardly changes with infant-directed talk, Oller 2019, Iyer 2016; the gain that answers within a second is
+also the one that calls too much: a trade I leave as found). Weaker gains answer at chance in the pause.
+**On the typing exam** (20 strangers' cut words, the childhood's brain at about 4,500 captions, 365 forms; each word
+after a random 3–30 s of quiet): the word typed is the word heard **0.20** either way (chance 0.06; 4 of 20); the turn
+13.7 s after the word without arousal, **8.2 s** with it. A single word of half a second raises arousal little: the
+answer comes within a second after talk, not after one word from silence.

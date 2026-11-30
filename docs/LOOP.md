@@ -87,8 +87,9 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16 (made for the whole cut set; this life has a third).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
   (log out/monitor/fetch_ln_audio.log; resumable).
-- **`organic-cut-words`** (restarted 2026-11-30 03:15 with two workers, MemoryMax 4.8G, MALLOC_ARENA_MAX=2; three
-  workers were killed for memory at 02:50 at 6.3 GB; about eight hours more; resumable): single words cut from SpokenCOCO by
+- **`organic-cut-words`** (restarted 2026-11-30 04:33 with one worker, eight threads, renewed every 400 tasks, writing
+  every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; about ten hours
+  more; resumable; prints CUTTER DONE at the end): single words cut from SpokenCOCO by
   many voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50.
 - (Done: `organic-fetch-youtube` stage 1, 192 videos, 02:07; `organic-youtube-words`, 176 videos, 58,246 words, 10,115
   said alone.)
@@ -2875,3 +2876,8 @@ Still Kris's own:
 - 2026-11-30 03:46 **The typed voice built** (the drive's turn types the word form most excited by what was heard in
   the last seconds and what is in view; organic/stream.py `type_voice`; the page shows it, committed in kid-a, not built
   or hosted). Smoke on the young childhood brain: 0 of 10, the turn 17 s after the word. Exam at the childhood's levels.
+- 2026-11-30 04:35 **The drive answers by its own clock**: after a word, 25 s; with a parent talking, never. Infants
+  answer within ~1 s (Hilbrink 2015). Arousal raised by a heard voice added behind a switch (`voice_drive["R"]`, c 500,
+  2 s): a talking parent answered in 0.84 s. Typing exam on the young childhood brain: the word heard typed 0.20 (chance
+  0.06), the turn 8 s after a word with arousal, 14 without. The cutter killed again (two workers, 4.6 GB at 03:23):
+  now one worker, renewed every 400 tasks, writing every batch (MemoryMax 3.5G).
