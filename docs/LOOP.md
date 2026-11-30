@@ -2990,3 +2990,4 @@ Still Kris's own:
   → out/bench/partner_smoke_l20000.log and out/bench/partner_smoke_l20000.jsonl. Said before: VISION.md 08:43. Not a
   raising: nothing learns until Kris says yes to synthetic voices.
 - 2026-11-30 08:54 Kris's decision 37 (LIVE.md): no sign-ups, NC fine, YouTube and podcasts fine, synthetic voices yes; the data shaped as a child is raised; keep every reference and failure. Three agents: a child's input month by month (docs/RESEARCH_CHILDHOOD_INPUT.md), the bibliography consolidated (docs/paper/BIBLIOGRAPHY.md, bibliography.bib), a ledger of all experiments (docs/LEDGER.md).
+- 2026-11-30 09:19 docs/LEDGER.md written (by an agent): 736 rows, 2026-10-09 to 2026-11-30 08:43, complete; 162 worked, 371 failed/negative/null, 118 mixed, 41 not read, 20 abandoned, 24 reverted; 126 corrections linked; failures grouped by area; claims withdrawn. For the paper's 'what did not work' and its table of wrong assumptions.
