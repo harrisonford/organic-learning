@@ -404,3 +404,19 @@ final si es gigante pero está bien mantener un paper por ahora de ahí vemos si
   does on the page must follow from a childhood, since the training is organic. So the curriculum of decisions 35 and 36
   (single words, then captions, then dialogue) is to be redone from the ecology of a child's input, month by month.
 - **The bibliography, all of it, and every failure, are to be kept**: one paper for now, perhaps several later.
+
+### Decision 38 (Kris, 2026-11-30 about 11:05): keep what is organic even when it does not help yet; think at the brain's scale
+
+Kris, after the partner session and the timing bench: *"aunque no ayude a primeras hay que seguir en caso de que a gran
+escala sirva ese es el punto si se siente orgánico se hace aunque no suba el performance, es bueno ver las implicancias
+en la estructura de este proceso se parece al cerebro humano? qué tal si solo la masividad del cerebro humano
+simplemente no es replicado con este modelo scope, en el sentido de que cuántas conexiones tiene el cerebro y neuraronas
+cuando empieza este baby stage quizás tenemos que encontrar una manera de llegar a una escala masiva de entrenamiento de
+neuronas y hacer que conecten y emergan lentamente analiza bien nuestra dinámica y filosofía de entrenamiento y
+arquitectura please suena que a veces perdemos el bigger picture"*.
+- **An organic mechanism stays in when it moves no number yet**, because it may serve at scale (rule 8, strengthened):
+  the biological switches of the typed voice (form_adapt, recog_tau, form_mind) go on by default in the new childhood;
+  the null but biological entries of LEDGER.md are to be measured again at scale.
+- **Scale is now an open question, asked by Kris** (rule 7 had put size last): how big the brain is when the baby
+  stage starts, and how a learner could be massive and let its connections form and emerge slowly.
+- The analysis, with our brain counted and the plan: docs/SCALE.md; the brain's numbers: docs/RESEARCH_SCALE.md.
