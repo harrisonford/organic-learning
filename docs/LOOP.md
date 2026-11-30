@@ -3121,3 +3121,9 @@ Still Kris's own:
 - 2026-11-30 19:15 **Confirmed with the control**: outstars from single words with their things, own sight 0.574 /
   0.570 against another word's 0.498 / 0.513 (+0.076, +0.057). `organic-cds-synth` runs slower than estimated (about
   0.57 seconds of speech a second: 258 turns in 40 minutes), about 7 hours of speech by morning. jlong at 8 h: 0.527.
+- 2026-11-30 19:16 Started `organic-dev-named` (experiments/develop_named_life.py; StretchPath 4,096 x 4, 3% above area 1,
+  outstars from areas 1 and 2): half of its utterances single words of the raising speakers heard alone with their
+  photographs, the rest the caregiver's synthetic turns (while they last) and captions; 8 hours of speech; looking while
+  listening with the other-word control every hour. Predicted (19:16): own sight above the control by 0.05 or more within
+  two hours (the probe gave +0.06 to +0.08 from 15,000 words on a sound path that had learned from captions); if the
+  sound path learning from the words alongside makes it larger, the life adds to the probe.

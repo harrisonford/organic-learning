@@ -19,6 +19,7 @@ E = os.environ.get
 SIZES = tuple(int(x) for x in E("SIZES", "4096,4096,4096,4096").split(","))
 FAN, HOURS, CHECK, SEED, HOLD = int(E("FAN", 128)), float(E("HOURS", 8)), float(E("CHECK", 1)), int(E("SEED", 0)), int(E("HOLD", 3000))
 GAIN_UP, MIX, TAG, TOKENS = float(E("GAIN_UP", 150)) or None, float(E("MIX", 0.75)), E("TAG", "named"), int(E("TOKENS", 1200))
+WORDS = float(E("WORDS", 0.0))  # (19:15) share of utterances that are a raising speaker's single word, heard alone with its photograph
 C = 10
 xp = backend(E("GPU", "1") == "1")
 t0 = time.time()
@@ -55,6 +56,15 @@ for t in turns:
         episodes[-1].append(t)
     else:
         episodes.append([t])
+starts = {}
+for l in open(os.path.join(D, "cochlea.jsonl")):
+    if '"uttid"' in l:
+        u = json.loads(l)
+        starts[u["uttid"]] = u["start"]
+alone = [w for w in words if w["role"] == "train" and w["uttid"] in starts and w["image"] in row_of and w["image"] not in held]
+alone = [alone[i] for i in np.random.default_rng(SEED + 4).permutation(len(alone))]
+QUIET = np.zeros((30, 64), np.float32) + np.asarray(grams[starts[alone[0]["uttid"]]], np.float32)  # 0.3 s of a caption's first frame
+say(f"{len(alone):,} single words of the raising speakers; WORDS {WORDS}")
 say(f"{len(caps):,} captions; {len(turns):,} caregiver's turns in {len(episodes):,} episodes ({sum(t['rows'] for t in turns) / 360000:.1f} hours); "
     f"MIX {MIX}; sizes {SIZES}; gain up {GAIN_UP}")
 onoff = lambda v: (lambda x: x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-8))(np.concatenate([np.maximum(v, 0), np.maximum(-v, 0)], -1))  # noqa: E731
@@ -140,11 +150,19 @@ def check(hours, speed, heard):
 
 check(0.0, 0.0, {})
 moments, next_check, ci, ei = 0, CHECK, 0, 0
-heard = {"caregiver_turns": 0, "captions": 0}
+heard = {"caregiver_turns": 0, "captions": 0, "single_words": 0}
+wi = 0
 tw, mw = time.time(), 0
 pick = np.random.default_rng(SEED + 1)
 while moments < HOURS * 360000:
-    if ei < len(episodes) and pick.random() < MIX:
+    roll = pick.random()
+    if roll < WORDS and wi < len(alone):
+        w = alone[wi]
+        wi += 1
+        a, b = starts[w["uttid"]] + int(round(w["start"] * 100)), starts[w["uttid"]] + int(round(w["end"] * 100))
+        utts = [(np.concatenate([QUIET, np.asarray(grams[a:b], np.float32), QUIET]), row_of[w["image"]])]
+        heard["single_words"] += 1
+    elif ei < len(episodes) and roll < WORDS + MIX * (1 - WORDS):
         utts = [(np.asarray(cds_rows[t["start"]: t["start"] + t["rows"]], np.float32), t["eye_row"]) for t in episodes[ei]]
         ei += 1
         heard["caregiver_turns"] += len(utts)
