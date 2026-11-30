@@ -441,3 +441,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
   widened. Eleven references added to REFERENCES.md, all from memory, none opened. Still open: the three surveys of
   the 28th's citations; a figure for the eye or the voices if Kris wants one.
 
+
+- **2026-11-30 05:35, for draft 16** (not yet written in; draft 15 is the latest sent): Kris's decision 35 (the most
+  trained brain; its voice typed text; data by complexity from single words). For a section "Raised on many voices,
+  answering in keys":
+  1. The curriculum's data and its world-side tools (an aligner cutting single words from SpokenCOCO; captioned video;
+     Localized Narratives fetched), kept on this machine, nothing published; the subtitles' sound tags ("[Music]") taken
+     for words said alone, found by what the brain typed (VISION.md 04:47): a row for the table of wrong assumptions.
+  2. The typed voice: the turn from the drive to call, the word chosen whole by what is in mind. A stranger's word alone
+     typed back 0.34 (chance 0.02) on the brain at 10,000 single words; inside the stranger's sentence 0.06, as infants
+     find a known word in a sentence months after they know it alone (Keren-Portnoy et al. 2019; Bortfeld et al. 2005).
+     [Level 20,000 and the end, pending; words recognised as heard (cohort/TRACE), pending.]
+  3. The answering gap: the marmoset drive answered a word in 25 s and a talking parent never; arousal raised by the
+     voice (2 s) answers in under a second, at the price of more calls and overlap (VISION.md 03:22). Hilbrink et al.
+     2015, Nguyen et al. 2022, Grijseels et al. 2024 to REFERENCES.md, none opened.
