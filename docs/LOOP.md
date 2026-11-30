@@ -3065,3 +3065,8 @@ Still Kris's own:
   two and three stretches) and started `organic-dev-stretch4096` (2 h). The 65,536 rung's exam ran out of GPU memory
   (1.6 GB in one gather): ABX now in parts in all three scripts; restarted as `organic-dev-l65536` (life, then exams in
   context and at birth). Four lives share the GPU now (join4k, adapt4096, stretch4096, l65536) with the parent's 2.4 GB.
+- 2026-11-30 14:09 Joined life at 0.5 h: looking while listening 0.526 (birth 0.508; chance 0.5). The birth exams'
+  unit had failed (systemd took `${N}` for its own variable): now out/tmp/birth_exams.sh, after the joined life ends,
+  with the joined brain's exam in context. Memory at 2.5 GB with five GPU lives: nothing new started. PUBLISH.md:
+  the scale section's items. Survey by an agent: docs/RESEARCH_WORD_UNITS.md (how cortex and models build syllable
+  and word units across voices; why stacked Hebbian trace areas fail; ranked candidates).
