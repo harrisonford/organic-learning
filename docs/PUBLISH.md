@@ -455,3 +455,19 @@ organic learner behaves and what each part does, measured honestly, not a score.
   3. The answering gap: the marmoset drive answered a word in 25 s and a talking parent never; arousal raised by the
      voice (2 s) answers in under a second, at the price of more calls and overlap (VISION.md 03:22). Hilbrink et al.
      2015, Nguyen et al. 2022, Grijseels et al. 2024 to REFERENCES.md, none opened.
+
+- **2026-11-30 14:08, for draft 16 or a second paper** (Kris, decisions 37 and 38: one paper for now, maybe several
+  later; keep every failure). A section "How big, how long, how grown" (docs/SCALE.md):
+  1. The brain counted: about 25,000 units and 54 million synapses, a fruit fly's in synapses, 92% of them dense
+     all-to-all; against a newborn's 20.7 billion neocortical neurons and about a third of the adult synapses
+     (docs/RESEARCH_SCALE.md, graded). The three earlier "bigger" tests widened one flat part (L569, L581, L588).
+  2. The developing brain (organic/develop.py): sparse grown areas on one GPU, born with a third of the adult links,
+     overshooting and pruned by each unit's maturity, stacked by time constants; 79 million synapses at 0.87 times the
+     clock. A size ladder with one fixed exam (ABX across strangers' voices, the word inside its caption).
+  3. Its first result, a negative: the first area equals the cochlea's front; stacked trace-reading areas build no
+     syllable or word units and code neither word nor voice; size changes nothing after learning (better only at
+     birth). A row for the table of wrong assumptions: "the slow areas learn the voice" (12:35, wrong by 13:31); and
+     one for method: the exam's own conditions moved the numbers by 0.1. [Stretch path, adaptation, joining area,
+     65,536: pending.]
+  4. Two papers read for Kris (docs/RESEARCH_TWO_PAPERS.md): MOP and the energy homeostasis line; the
+     energy-gated plasticity rule of Jaras et al. 2025 as a candidate for the links' budget.
