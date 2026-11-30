@@ -383,3 +383,24 @@ estos mechanisms"*. As I read it:
   to call with arousal (decision 24; VISION.md 03:22), the typed voice (decision 35).
 - To be said to Kris before it is built: a partner's voice from text-to-speech is a synthetic voice on the world's side
   (not the brain's mouth); real conversations from video must stay in the mix so that it understands real people.
+
+### Decision 37 (Kris, 2026-11-30 about 08:50): his four answers, and the childhood's data shaped as a child is raised
+
+Kris, on the four questions of docs/DIALOGUE_PLAN.md: *"1 no quiero inscribirme en datasets que piden inscripción,
+2 da igual es mi passion project esto, 3 está bien usar la youtube api con subtitles y todo para tener buenos datasets
+sacar quizás podcasts y cosas así, 4 si está bien te doy libertad para decidir, da igual lo del nombre de mi empresa
+etc o te preocupes solo yo veo este repo quiero que estructures qué será el dataset de entrenamiento según cómo se cria
+un niño más que el target de lo que queremos que kid a live haga, the latter tiene que ser una consecuencia de lo
+primero dado que estamos entrenando organicamente también puedo prguntar si tenemos guardado toda la bibliografía que
+estamos ocupando para esto? todo incluso lo que falla es importante puede que esto tenga que ser más de un paper al
+final si es gigante pero está bien mantener un paper por ahora de ahí vemos si lo modularizamos más adelante"*.
+- **No dataset that needs a sign-up** (no TalkBank, Open Yap, CANDOR; nothing gated).
+- **Non-commercial licences are fine**: a passion project.
+- **YouTube is fine** (videos with their subtitles, podcasts and the like), to build good datasets; he has read that
+  its Terms forbid downloading without permission. Kept on this machine, nothing published.
+- **Synthetic voices for the partners: yes**, and the choices are mine.
+- His company's name in this repository does not matter (he says only he reads it).
+- **The training data is to be structured by how a child is raised, not by what the page should do**: what the brain
+  does on the page must follow from a childhood, since the training is organic. So the curriculum of decisions 35 and 36
+  (single words, then captions, then dialogue) is to be redone from the ecology of a child's input, month by month.
+- **The bibliography, all of it, and every failure, are to be kept**: one paper for now, perhaps several later.
