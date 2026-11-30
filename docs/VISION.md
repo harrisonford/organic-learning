@@ -9454,3 +9454,21 @@ it is in mind):
 If the sentence is as good as the word alone already at 20,000, the sound units do not need the sentence's training to
 find a word in it, and the diet of words alone matters less than I think. If it does not rise after the captions, the
 captions are not teaching what the single words taught (each caption's photograph is linked to every word in it).
+
+### 2026-11-30 04:47 — Typed: a word alone 0.34, the same word in a sentence 0.06; and "music" was never a word
+
+The typing exam (100 strangers' cut words, the same 100 for every brain from now on) on the many-voice childhood's brain
+at about 10,000 things heard (all single words so far; 636 forms), nothing in view:
+- **the word alone**: typed back **0.35** with arousal, **0.34** without (chance about 0.02); the turn 6.8 s after the word
+  with arousal, 13.7 s without; none missed in 60 s. Already in the range said for level 20,000 (0.30–0.50).
+- **the same word inside the stranger's whole caption**: **0.06 / 0.05** (a word of the sentence at all: 0.07 / 0.06). Under
+  the 04:30 range for the lenient score (0.15–0.30): a word known alone is hardly found inside a sentence yet, as in
+  infants before about 12 months. With arousal the turn began while the sentence was still being said in 53 of 100
+  (21 without): on the page it would type over a long sentence half the time (the drive's simulation: 0.44).
+- **What it typed to sentences**: bicycle, motorcycle, refrigerator, laptop, laughter, airplane, music. Not the words in
+  them. **A flaw of the data, found here**: the videos' automatic subtitles mark sounds as "[Music]", "[Applause]",
+  "[Laughter]", "[Foreign]", and the word cutter took them for words said alone: 3,412 of the 10,115 "said alone" (music
+  2,999). The brain was taught that music is called "music" (not wrong in itself, a sound named on a screen), but a third
+  of its single words from video were not speech, and "music" became a form many voices reach. Future childhoods drop
+  them (experiments/live_childhood.py TAGS=0, the default; the life running keeps them). So the full-cut-set childhood
+  differs from the running one in the cut words **and** in these tags: if it types better, both may be why.

@@ -136,6 +136,12 @@ elif READER == "many":
         # and the words that are said alone somewhere (the names of things) wherever they are said; each with the frame
         # on screen; mixed at chance among the cut words
         yt = [json.loads(l) for l in open(os.path.expanduser("~/datasets/youtube/words/index.jsonl"))]
+        # (2026-11-30 04:47) TAGS=0 (the default): the automatic subtitles' sound tags ("[Music]", "[Applause]",
+        # "[Laughter]", "[Foreign]", alone on their line) are not words said; they were 3,412 of the 10,115 "said alone"
+        # (music 2,999), and on the typing exam "music" was typed to strangers' voices (docs/VISION.md 04:47). TAGS=1: as
+        # the life organic-childhood-many had them.
+        if os.environ.get("TAGS", "0") == "0":
+            yt = [y for y in yt if not (y["alone"] and y["word"] in ("music", "applause", "laughter", "foreign"))]
         alone = {}
         for y in yt:
             if y["alone"]:
