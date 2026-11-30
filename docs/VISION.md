@@ -9301,3 +9301,14 @@ three with the reading measure, so comparable among themselves):
 - A word cut from a sentence is not a word said alone (its edges run into its neighbours, its pitch is a
   sentence's); whether it teaches as Speech Commands' words did on the bench is the first thing to examine,
   before any brain is raised on it.
+
+**Added 23:12, the data, running.** (1) **Single words from SpokenCOCO**: the cutter first hung (a pool forked after
+torch had started its threads), then was killed twice for memory (the whole corpus listed in memory; a pool reading the
+archive ahead without bound; three aligners loading at once, each holding its weights twice); mended (the corpus read
+as a stream, batches of 48, workers spawned and loading one at a time); now about 1.4 words a second, so about eight
+hours for the 41,629. (2) **Localized Narratives' audio**: 15,600 of 142,845 in the first half hour, about five hours
+in all. (3) **Captioned YouTube, stage 1** (experiments/world/fetch_youtube.py, `organic-fetch-youtube`): videos that
+show a thing and say its name (first words, object names, animals, food, vehicles; twenty searches of twelve), 360p,
+English subtitles (automatic ones time each word), one at a time with pauses; later stages listed, fetched only when
+asked. (4) The bench takes cut words now (`DIET_SRC=cut`, `CUT_EXAM=pizza,...` in experiments/word_lab.py): the first
+reading, when the cutter is done, is whether a cut word teaches as a word said alone does.

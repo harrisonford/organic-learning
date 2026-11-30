@@ -27,16 +27,21 @@ say = lambda *a: print(f"[{time.time() - t0:7.0f}s]", *a, flush=True)  # noqa: E
 
 def select():
     rng = random.Random(0)
-    utts = [json.loads(l) for l in open(os.path.join(D, "cochlea.jsonl"))]
-    speakers = sorted({u["speaker"] for u in utts})
+    # (2026-11-29 22:52) read as a stream, keeping only what is needed (the whole list took 2.5 GB and, with the
+    # workers' models, the unit was killed for memory)
+    speakers, by = set(), {w: {} for w in WORDS}
+    wset = set(WORDS)
+    for l in open(os.path.join(D, "cochlea.jsonl")):
+        u = json.loads(l)
+        speakers.add(u["speaker"])
+        hit = wset & set(u["text"].lower().split())
+        if hit:
+            keep = {k: u[k] for k in ("uttid", "speaker", "image", "split", "text")}
+            for w in hit:
+                by[w].setdefault(u["speaker"], []).append(keep)
+    speakers = sorted(speakers)
     rng.shuffle(speakers)
     strangers = set(speakers[: len(speakers) // 10])
-    by = {w: {} for w in WORDS}
-    for u in utts:
-        toks = set(u["text"].lower().split())
-        for w in WORDS:
-            if w in toks:
-                by[w].setdefault(u["speaker"], []).append(u)
     plan = {}
     for w in WORDS:
         sp = sorted(by[w])
@@ -63,7 +68,15 @@ def _init():
     import torch, torchaudio
     torch.set_num_threads(int(os.environ.get("THREADS", 4)))
     b = torchaudio.pipelines.MMS_FA
-    _model, _tok, _align = b.get_model(with_star=False).eval(), b.get_tokenizer(), b.get_aligner()
+    import fcntl
+    # (2026-11-29 23:02) one worker loads at a time: loading holds the weights twice (about 2.4 GB), and three at once
+    # were killed for memory
+    with open(os.path.join(OUT, ".load.lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        _model, _tok, _align = b.get_model(with_star=False).eval(), b.get_tokenizer(), b.get_aligner()
+        import gc
+        gc.collect()
+        fcntl.flock(lk, fcntl.LOCK_UN)
 
 
 def work(item):
@@ -108,11 +121,12 @@ if __name__ == "__main__":
     plan, strangers = select()
     say(f"{len(plan)} captions to take from, {sum(len(v) for v in plan.values())} words; {len(strangers)} speakers kept apart as strangers")
     os.makedirs(OUT, exist_ok=True)
-    _init()  # the model's weights fetched once before the workers start
+    # (2026-11-29 22:50) no model in the parent: torch's threads do not survive a fork (the first run hung there); the
+    # workers are spawned and each loads the model (its weights already in the cache)
     idx = open(os.path.join(OUT, "index.jsonl"), "a")
     done = {json.loads(l)["uttid"] for l in open(os.path.join(OUT, "index.jsonl"))} if os.path.getsize(os.path.join(OUT, "index.jsonl")) else set()
     n, got, errors = 0, 0, 0
-    with mp.get_context("fork").Pool(WORKERS, initializer=_init) as pool:
+    with mp.get_context("spawn").Pool(WORKERS, initializer=_init) as pool:
         def items():
             with tarfile.open(os.path.join(D, "SpokenCOCO.tar.gz"), "r|gz") as tar:
                 for m in tar:
@@ -121,16 +135,28 @@ if __name__ == "__main__":
                     uid = os.path.basename(m.name)[:-4]
                     if uid in plan and uid not in done:
                         yield uid, tar.extractfile(m).read(), plan[uid]
-        for res in pool.imap_unordered(work, items(), chunksize=4):
-            n += 1
-            for r in res:
-                if "error" in r:
-                    errors += 1
-                    continue
-                idx.write(json.dumps(r) + "\n")
-                got += 1
-            if n % 500 == 0:
-                idx.flush()
-                say(f"{n} captions aligned, {got} words cut, {errors} errors")
+        # (2026-11-29 22:58) in bounded batches: a pool's imap reads its whole input ahead, and the archive's recordings
+        # piled up in memory until the unit was killed
+        def batches(it, k=48):
+            buf = []
+            for x in it:
+                buf.append(x)
+                if len(buf) == k:
+                    yield buf
+                    buf = []
+            if buf:
+                yield buf
+        for batch in batches(items()):
+            for res in pool.map(work, batch, chunksize=2):
+                n += 1
+                for r in res:
+                    if "error" in r:
+                        errors += 1
+                        continue
+                    idx.write(json.dumps(r) + "\n")
+                    got += 1
+                if n % 500 == 0:
+                    idx.flush()
+                    say(f"{n} captions aligned, {got} words cut, {errors} errors")
     idx.close()
     say(f"done: {n} captions, {got} words, {errors} errors")

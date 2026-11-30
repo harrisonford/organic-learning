@@ -75,6 +75,17 @@ def with_word(w, speakers, n):
 
 exam = {w: (with_word(w, set(voices), PER), with_word(w, strangers, PER)) for w in WORDS}
 clips = {w: [sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav")))[i] for i in rng.permutation(len(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav"))))[:PER]] for w in SINGLE}
+# (2026-11-29 23:10) words cut out of SpokenCOCO's captions by many voices (experiments/world/cut_words.py; LIVE.md
+# decision 35). CUT_EXAM=w1,w2: the exam's single words also from the cut words of the speakers kept apart as strangers
+# (role "stranger"; never in any raising); DIET_SRC=cut: the diet's words from the cut words of raising speakers
+# (role "train"), never the raising voice's own
+CUT_DIR = os.path.join(DIR, "words")
+CUT = [json.loads(l) for l in open(os.path.join(CUT_DIR, "index.jsonl"))] if os.path.exists(os.path.join(CUT_DIR, "index.jsonl")) else []
+cut_path = lambda r: os.path.join(CUT_DIR, r["word"], r["uttid"] + ".wav")  # noqa: E731
+for w in [w for w in os.environ.get("CUT_EXAM", "").split(",") if w]:
+    cs = [cut_path(r) for r in CUT if r["word"] == w and r["role"] == "stranger"]
+    clips["cut:" + w] = [cs[i] for i in rng.permutation(len(cs))[:PER]]
+DIET_SRC = os.environ.get("DIET_SRC", "commands")
 
 # --- the ear as it is: every utterance's single stretches, worked out once and kept
 grams = np.memmap(os.path.join(DIR, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
@@ -123,6 +134,9 @@ if DIET:
     # (2026-11-29 00:38) no speaker of the exam's clips, of any word, says a word of the diet (before: only not the same clip)
     examined = {os.path.basename(f).split("_")[0] for cs in clips.values() for f in cs}
     pool = {w: [f for f in sorted(glob.glob(os.path.join(WORDS_DIR, w, "*_nohash_0.wav"))) if os.path.basename(f).split("_")[0] not in examined] for w in DIET}
+    if DIET_SRC == "cut":
+        pool = {w: [cut_path(r) for r in CUT if r["word"] == w and r["role"] == "train" and r["speaker"] not in set(voices)] for w in DIET}
+        say(f"the diet's words cut from captions: " + ", ".join(f"{w} {len(pool[w])}" for w in DIET))
     k, taught = 0, {}
     if TEACH:
         rt = np.random.default_rng(1000 + TSEED)
@@ -280,6 +294,14 @@ for w in WORDS:
         tot["the word alone, strangers"] += got
         tot.setdefault("chance for the single words", []).append(1 - (1 - p) ** 5)
         say(f"   the word alone, strangers: {w:6s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; in {int(has(w).sum())} of the raising photographs" + (f"; said alone {sum(1 for f in said_alone.values() if os.sep + w + os.sep in f)} times" if DIET else "") + ")")
+for key in [k for k in clips if k.startswith("cut:")]:
+    # (2026-11-29 23:10) words cut from captions by speakers kept apart (strangers), each word's own chance
+    w = key[4:]
+    p = float(has(w).mean())
+    got = [first_five(c, w) for c in clips[key]]
+    tot.setdefault("a cut word, strangers", []).extend(got)
+    tot.setdefault("chance for the cut words", []).append(1 - (1 - p) ** 5)
+    say(f"   a cut word, strangers: {w:8s} {np.mean([x for x in got if x is not None]):.2f} (five at chance {1 - (1 - p) ** 5:.2f}; n={len(got)})")
 if DIET and TEACH:
     tot["the word alone, the one who taught it"] = [first_five(f, w) for w, fs in taught.items() for f in fs]
 share = lambda v: f"{np.mean([x for x in v if x is not None]):.2f} (n={len(v)}" + (f", {sum(x is None for x in v)} called up nothing)" if any(x is None for x in v) else ")")  # noqa: E731
