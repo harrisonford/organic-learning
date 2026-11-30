@@ -3079,3 +3079,7 @@ Still Kris's own:
   no word) and started `organic-dev-jstretch` (JoinedStretch: the joining area reads area 1 over the last two stretches
   with the picture; 3% answering; 4 h, a check an hour). The rungs' birth exams requeued alone (`organic-dev-examc-birth`).
   Running: adapt4096, l65536, stretchg150, jstretch, examc-birth.
+- 2026-11-30 15:21 The trace path at birth, in context (SCALE.md): two hours of learning moved area 1 by under 0.02 and
+  made areas 2-3 slightly worse; the chance wiring gives nearly all of it. Built experiments/world/day.py (a child's day
+  by age band, CHILDHOOD_DATA.md section 5). Memory at 2.0 GB with four GPU lives (adapt4096 in its exams, l65536,
+  stretchg150, jstretch at its birth check: looking 0.506, joining area's ABX 0.271): nothing started.
