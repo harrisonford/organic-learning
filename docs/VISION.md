@@ -9302,7 +9302,7 @@ three with the reading measure, so comparable among themselves):
   sentence's); whether it teaches as Speech Commands' words did on the bench is the first thing to examine,
   before any brain is raised on it.
 
-**Added 23:12, the data, running.** (1) **Single words from SpokenCOCO**: the cutter first hung (a pool forked after
+**Added 23:09, the data, running.** (1) **Single words from SpokenCOCO**: the cutter first hung (a pool forked after
 torch had started its threads), then was killed twice for memory (the whole corpus listed in memory; a pool reading the
 archive ahead without bound; three aligners loading at once, each holding its weights twice); mended (the corpus read
 as a stream, batches of 48, workers spawned and loading one at a time); now about 1.4 words a second, so about eight

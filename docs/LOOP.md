@@ -2847,7 +2847,7 @@ Still Kris's own:
 - 2026-11-29 22:22 Data for decision 35 being prepared: Localized Narratives' annotations fetched and audio fetching;
   41,629 single words being cut from SpokenCOCO (2,352 voices; 235 kept apart as strangers). torch/torchaudio (CPU) and
   yt-dlp installed in .venv. Next: the bench on cut words before any raising; the curriculum in live_childhood.py.
-- 2026-11-29 23:12 The cutter mended (fork after torch; memory three ways) and running, ~8 h; LN audio ~5 h; YouTube stage 1
+- 2026-11-29 23:09 The cutter mended (fork after torch; memory three ways) and running, ~8 h; LN audio ~5 h; YouTube stage 1
   fetching. word_lab takes cut words (DIET_SRC=cut, CUT_EXAM). Next when the cut is done: the bench, cut words against
   words said alone, said before.
 
