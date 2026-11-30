@@ -2928,3 +2928,7 @@ Still Kris's own:
 - 2026-11-30 07:02 **Level 20,000** (VISION.md 07:02): a stranger's word alone typed back 0.39 (arousal on; 0.35 off),
   with its photograph 0.43; in the stranger's sentence 0.09 (0.11 any word of it); forms exam 0.29; captions and
   photographs at chance (no caption heard yet). Held-word variants running (fm, then var).
+- 2026-11-30 07:13 Held words, a 0.3 s window, adaptation: none moves the word in a sentence (0.07–0.10 against 0.09 as
+  built; the word wins more moments, 0.27 → 0.42, and others win more still). The forms' links are the limit (VISION.md
+  07:13). Switches stay off. Next: watch the caption half (level 60,000) for broad links and function words typed;
+  a bench for when a form's links are made (the form's trace of 2 s takes the next words in a caption).

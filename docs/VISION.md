@@ -9533,3 +9533,29 @@ The many-voice childhood's brain at 20,000 things heard (7.1 hours old, 820 word
 - Captions and photographs (typed letters among 1,000: R@10 0.043; sound among 300: R@10 0.040, chance 0.033): nothing
   yet, as expected before any caption has been heard.
 "music" is still the word most typed after silence with arousal off (7 of 100): the tags this life keeps (04:47).
+
+### 2026-11-30 07:13 — None of the three moves the word in a sentence: the links are the limit
+
+The level-20,000 brain, the same 100 strangers' sentences, arousal on. Strict (the cut word typed) / any word of the
+sentence / the word heard won some moment / its rank among the words held when the sentence ended:
+
+| | strict | any word | won a moment | rank |
+|---|---|---|---|---|
+| as built (the turn reads all heard over 8 s) | 0.09 | 0.11 | — | — |
+| held as heard (05:31) | 0.09 | 0.12 | 0.27 | 3 of 7 |
+| held, a 0.3 s window | 0.10 | 0.14 | 0.34 | 2 of 11 |
+| held, adaptation 1 s | 0.10 | 0.13 | 0.37 | 3 of 14 |
+| held, both | 0.07 | 0.11 | 0.42 | 5 of 17 |
+
+Against what was said (05:31, 06:20): held as heard 0.10–0.25 strict, **under**; the window won 0.40–0.70, **under**
+(0.34), typed 0.08–0.20, **in** at its floor; adaptation won 0.30–0.50 and typed 0.06–0.12, **in**; both won 0.60–0.90
+and typed 0.10–0.25, **both under** (the smoke's 5 of 6 was luck). The word alone is unharmed (as built 0.39; held 0.41;
+held with both 0.38). Every difference is within one standard error (about 0.03 at n = 100).
+**Reading**: how the moments are read and held is not what loses the word. The window and adaptation let the word win
+more moments (0.27 → 0.42), but other forms win more still, so it is not the one held most: in running speech the forms'
+sound links answer to many things that are not their word. The links were made from words alone (and from video words
+cut from running speech, the broad ones). So the lever is how the links are made, and the childhood's caption half is the
+test of the design as it stands. **A worry for that half, from reading the code**: in a caption the letters come spread
+over the sound (as subtitles would), a form is met when its letters end, and its links then take what sounds over the
+next ~2 s (the form's trace) through the 1 s sound trace: the word itself fading and the two or three words after it.
+Links made in sentences will be broader still. None of the three is adopted; the switches stay off.
