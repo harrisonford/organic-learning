@@ -9313,7 +9313,7 @@ English subtitles (automatic ones time each word), one at a time with pauses; la
 asked. (4) The bench takes cut words now (`DIET_SRC=cut`, `CUT_EXAM=pizza,...` in experiments/word_lab.py): the first
 reading, when the cutter is done, is whether a cut word teaches as a word said alone does.
 
-### 2026-11-29 23:58 — Do words cut from sentences teach as words said alone do? (said before)
+### 2026-11-29 23:57 — Do words cut from sentences teach as words said alone do? (said before)
 
 The bench of 00:38 (`word_lab.py`: one raising voice's 3,000 captions; the page exam's reading; seed 0), its diet
 from two sources: Speech Commands' words said alone (as at 00:38) and words cut out of SpokenCOCO captions by other
