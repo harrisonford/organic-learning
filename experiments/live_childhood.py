@@ -37,7 +37,8 @@ t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 
 rng = np.random.default_rng(SEED)
-utts = [u for u in map(json.loads, open(os.path.join(DIR, "cochlea.jsonl"))) if u["split"] == "train" and u["rows"] >= 50]
+# (2026-11-30 00:40) only the fields used here (the whole records of 600,000 captions took gigabytes)
+utts = [{k: u[k] for k in ("speaker", "image", "start", "rows", "text", "split")} for u in map(json.loads, open(os.path.join(DIR, "cochlea.jsonl"))) if u["split"] == "train" and u["rows"] >= 50]
 count = {}
 for u in utts:
     count[u["speaker"]] = count.get(u["speaker"], 0) + 1
@@ -68,6 +69,81 @@ if READER == "house":
     test_strange = [u for sp in strangers for u in pick(sp, per)][:TEST]
     lives = {sp: pick(sp, EACH) for sp in house}
     life_u = [u for r in range(EACH // BLOCK) for sp in rng.permutation(house) for u in lives[sp][r * BLOCK: (r + 1) * BLOCK]][: MAXU or None]
+elif READER == "many":
+    # (2026-11-30 00:35; LIVE.md decision 35: "the most trained brain possible ... we start with single words") Many
+    # voices and a curriculum. Every speaker of SpokenCOCO but the tenth kept apart as strangers (the same 235 as
+    # experiments/world/cut_words.py, never heard in raising); CAPTIONS of their captions (no photograph twice), in turns
+    # of BLOCK a voice. Before them, if WORDS_FIRST: the words cut out of the raising speakers' captions
+    # (~/datasets/spokencoco/words, role "train"), each heard alone with the photograph its caption describes. And among
+    # the captions, the diet: after one caption in DIET_EVERY whose photograph holds a word cut, that word said alone by
+    # another raising voice, the photograph still in view. Read at each level on photographs never seen: captions of
+    # raising voices and of the strangers.
+    import random as _random
+    CAPTIONS, BLOCK = int(os.environ.get("CAPTIONS", 20000)), int(os.environ.get("BLOCK", 20))
+    WORDS_FIRST, DIET_EVERY = os.environ.get("WORDS_FIRST", "1") != "0", int(os.environ.get("DIET_EVERY", 10))
+    all_sp = sorted({u["speaker"] for u in map(json.loads, open(os.path.join(DIR, "cochlea.jsonl")))})
+    _random.Random(0).shuffle(all_sp)
+    stranger_set = set(all_sp[: len(all_sp) // 10])
+    row_of0 = set(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))
+    cuts = [json.loads(l) for l in open(os.path.join(DIR, "words", "index.jsonl"))]
+    cuts = [c for c in cuts if c["role"] == "train" and c["image"] in row_of0]
+    for c in cuts:
+        c["wav"], c["text"] = os.path.join(DIR, "words", c["word"], c["uttid"] + ".wav"), c["word"]
+    used = {c["image"] for c in cuts}
+    by_speaker = {}
+    for u in utts:
+        if u["image"] in row_of0:
+            by_speaker.setdefault(u["speaker"], []).append(u)
+    taken = set()
+
+    def pick_from(sps, n, avoid):
+        out = []
+        for sp in sps:
+            for i in rng.permutation(len(by_speaker.get(sp, []))):
+                u = by_speaker[sp][i]
+                if u["image"] not in taken and u["image"] not in avoid:
+                    taken.add(u["image"])
+                    out.append(u)
+                    break
+            if len(out) == n:
+                break
+        return out
+
+    raisers = [sp for sp in by_speaker if sp not in stranger_set]
+    strangers_l = [sp for sp in by_speaker if sp in stranger_set]
+    test_u = pick_from([raisers[i] for i in rng.permutation(len(raisers))] * 3, TEST, used)
+    test_strange = pick_from([strangers_l[i] for i in rng.permutation(len(strangers_l))] * 5, TEST, used)
+    caps = []
+    order_sp = [raisers[i] for i in rng.permutation(len(raisers))]
+    while len(caps) < CAPTIONS:
+        before = len(caps)
+        for sp in order_sp:
+            got = [u for i in rng.permutation(len(by_speaker[sp])) for u in [by_speaker[sp][i]] if u["image"] not in taken][:BLOCK]
+            for u in got:
+                taken.add(u["image"])
+            caps += got
+            if len(caps) >= CAPTIONS:
+                break
+        if len(caps) == before:
+            break
+    caps = caps[:CAPTIONS]
+    words_of_img = {}
+    for c in cuts:
+        words_of_img.setdefault(c["word"], []).append(c)
+    life_u = [cuts[i] for i in rng.permutation(len(cuts))][: int(os.environ.get("WORDS_MAX", 0)) or None] if WORDS_FIRST else []
+    n_diet = 0
+    for k, u in enumerate(caps):
+        life_u.append(u)
+        toks = set(u["text"].lower().split()) & set(words_of_img)
+        if toks and k % DIET_EVERY == 0:
+            w = sorted(toks)[int(rng.integers(len(toks)))]
+            pool = [c for c in words_of_img[w] if c["speaker"] != u["speaker"]]
+            if pool:
+                c = dict(pool[int(rng.integers(len(pool)))])
+                c["image"] = u["image"]  # said alone, the caption's photograph still in view
+                life_u.append(c)
+                n_diet += 1
+    say(f"many voices: {len(set(u['speaker'] for u in caps))} raising voices, {len(caps)} captions; {len(cuts) if WORDS_FIRST else 0} cut words first; {n_diet} words said alone among the captions; {len(stranger_set)} strangers kept apart")
 else:
     who = order[int(READER[3:] or 1) - 1]
     by_image = {}
@@ -80,11 +156,26 @@ else:
     life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]][: MAXU or None]
     test_strange = []
 grams = np.memmap(os.path.join(DIR, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
-raw = lambda u: np.asarray(grams[u["start"]: u["start"] + u["rows"]], np.float32)  # noqa: E731
+def raw(u):
+    """A caption's cochlea rows from the store; a cut word's from its own recording (LIVE.md decision 35)."""
+    if "wav" in u:
+        import wave as _wave
+        with _wave.open(u["wav"], "rb") as f:
+            x = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
+        if _ear0[0] is None:
+            from organic.live import LiveEar as _LE
+            _ear0[0] = _LE()
+        r = np.asarray(_ear0[0].hear(x), np.float32)
+        u["rows"] = len(r)
+        return r
+    return np.asarray(grams[u["start"]: u["start"] + u["rows"]], np.float32)
+
+
+_ear0 = [None]
 row_of = {i: r for r, i in enumerate(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
 thumbs = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
 thumb = lambda u: np.asarray(thumbs[row_of[u["image"]]])  # noqa: E731
-say(f"reader {READER}: a childhood of {len(life_u)} captions ({sum(u['rows'] for u in life_u) / 360000:.1f} hours of speech), each once with its photograph; {len(test_u)} held out")
+say(f"reader {READER}: a childhood of {len(life_u)} captions ({sum(u.get('rows', 60) for u in life_u) / 360000:.1f} hours of speech), each once with its photograph; {len(test_u)} held out")
 
 
 class Held:
@@ -106,8 +197,23 @@ b.sight_later = held
 ear = b.kinds_ear
 
 
+_cache = None
+if os.path.exists(f"out/cache/eye_codes_s{SEED}.done.npy"):
+    # (2026-11-30 00:45) the eye's codes worked out once for every photograph (experiments/world/eye_codes.py); the same
+    # cortex and the same call, so the same codes; any not yet done are worked out here
+    _done = np.load(f"out/cache/eye_codes_s{SEED}.done.npy")
+    _cache = (np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(_done), 4096)), _done)
+
+
 def codes(us):
-    return np.stack([live.cortex.whole(thumb(u).astype(np.float32) / 255, 4) for u in us]).astype(np.float32)
+    out = []
+    for u in us:
+        r = row_of[u["image"]]
+        if _cache is not None and _cache[1][r]:
+            out.append(np.asarray(_cache[0][r], np.float32))
+        else:
+            out.append(np.asarray(live.cortex.whole(thumb(u).astype(np.float32) / 255, 4), np.float32))
+    return np.stack(out).astype(np.float32)
 
 
 V_life, V_test = codes(life_u), codes(test_u)

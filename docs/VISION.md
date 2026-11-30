@@ -9344,3 +9344,17 @@ mine shadowing the cache's key, and its rerun drew a different life because the 
   brain never heard, finds pizza 91% of the time (eleven clips). The per-word numbers move by up to 0.3 between two
   draws of the same bench: the claim waits for the cutter to finish (60 strangers a word) and three seeds.
 - So the most trained brain's first stage can be cut words: every thing COCO shows, hundreds of voices each.
+
+### 2026-11-30 00:47 — The curriculum childhood, built and smoke-tested
+
+`READER=many` in experiments/live_childhood.py (LIVE.md decision 35): every SpokenCOCO speaker but the 235 kept apart
+as strangers (the same as the cutter's); first the words cut from the raising speakers' captions, each heard alone
+with its caption's photograph (`WORDS_FIRST`; its letters typed as it is said, as captions' letters are); then
+`CAPTIONS` captions in turns of `BLOCK` a voice, no photograph twice; among them the diet, one caption in
+`DIET_EVERY` whose photograph holds a cut word followed by that word said alone by another raising voice, the
+photograph still in view. Read at each level on photographs never seen, in raising voices and strangers' voices.
+A tiny life (40 words, 40 captions) ran through to its levels. The corpus is held with only the fields used (344 MB
+for 592,187 captions). The eye's codes of every COCO train2017 photograph are being worked out once
+(`organic-eye-codes`, experiments/world/eye_codes.py, about an hour; 0.034 s each outside a life) and the childhood
+reads them from there. **The first raising waits for the cutter** (about 07:00): the words of 36,000 or so raising
+speakers' captions, then 20,000 captions of about a thousand voices: about thirteen hours of life.
