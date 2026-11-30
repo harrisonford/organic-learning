@@ -81,6 +81,10 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
+  (log out/monitor/fetch_ln_audio.log; resumable).
+- **`organic-cut-words`** (2026-11-29 22:20; about four hours, MemoryMax 6G): single words cut from SpokenCOCO by many
+  voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log).
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2838,4 +2842,7 @@ Still Kris's own:
 - 2026-11-29 22:04 Rests on three draws: a name kept 0.91 vs 0.61, reading cost 0.009. **Kris's decision 35**: voice =
   typed text for now; the most trained brain possible on Speech Commands, SpokenCOCO word cuts, Localized Narratives,
   YouTube captioned video; single words first, by curriculum.
+- 2026-11-29 22:22 Data for decision 35 being prepared: Localized Narratives' annotations fetched and audio fetching;
+  41,629 single words being cut from SpokenCOCO (2,352 voices; 235 kept apart as strangers). torch/torchaudio (CPU) and
+  yt-dlp installed in .venv. Next: the bench on cut words before any raising; the curriculum in live_childhood.py.
 

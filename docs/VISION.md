@@ -9284,3 +9284,20 @@ three with the reading measure, so comparable among themselves):
   strangers' voices (0.37 against 0.23), at a cost to what the brain knew of 0.009 in rank** (its childhood's captions'
   photographs, against 0.5 for chance). The first organic mechanism of the day that does what it was built for on
   three draws. The budget (716 a rest, about ninety seconds of speech's worth) and the rest's spacing are mine.
+
+### 2026-11-29 22:22 — The data for the most trained brain (decision 35), being prepared
+
+- **Localized Narratives**: the five COCO annotation files fetched (142,845 narratives by **108 voices**, 951 hours of
+  timed speech, each word with its time and the speaker's mouse trace); the audio, one OGG per narrative, fetching
+  politely in `organic-fetch-ln-audio` (12 at once, a 60 GB disk floor; about a day at two a second;
+  experiments/world/fetch_ln_audio.py).
+- **Single words cut from SpokenCOCO** (`organic-cut-words`, experiments/world/cut_words.py): SpokenCOCO is already on
+  disk whole (617,222 spoken captions by **2,352 voices**, 741 hours; the hosted brain was raised on 1.4% of it, one
+  voice). For 64 words of things COCO shows ("pizza" is said by 1,450 voices), one caption per speaker, up to 600
+  raising speakers and 60 strangers a word (a tenth of all speakers, 235, kept apart for exams), each aligned to its
+  transcript by torchaudio's MMS forced aligner (a CTC model, used only to find where the word is; the brain never
+  sees text from it) and the word cut with 40 ms either side: 41,629 words from 38,965 captions, each with the
+  photograph its caption describes. About four hours.
+- A word cut from a sentence is not a word said alone (its edges run into its neighbours, its pitch is a
+  sentence's); whether it teaches as Speech Commands' words did on the bench is the first thing to examine,
+  before any brain is raised on it.
