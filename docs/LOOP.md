@@ -1883,7 +1883,7 @@ Still Kris's own:
   paper against 257–282 here. SAILnet native: 197 / 201 / 192 different filters; seed 2's unit-length stream
   running. Photo stream: ph_r coded, ph_d in work, then the streams and the backprop tuning.
   **Beside the loop (private, not in this repository):** Kris asked about ANID's Startup CTCI 2027 and a pilot
-  of the learner in his startup; notes are in ~/franky-anid/NOTES.md, to be taken up when he says.
+  of the learner in his startup; notes are kept outside this repository, to be taken up when he says.
   Next: photo streams (first numbers about 23:00) and backprop_photos_tune_s0.log's first line; sailn seed 2 →
   three-seed row in VISION and, if it holds, a sentence in the paper; softbase2's rows (about 03:00); photo
   daemon's log after midnight; draft 10 when the photo stream has its table.
@@ -2968,4 +2968,4 @@ Still Kris's own:
   A toddler hears ~12,300 adult words and 270–550 turns a day (~550 h of dense conversation a year); turns predict
   language better than words heard. **YouTube's Terms forbid downloading without permission** (our stage-1 videos
   included); the published sets keep to Creative Commons videos (YODAS) or podcast RSS feeds (DuplexChat). For Kris:
-  the sign-ups (his to make), non-commercial licences against Franky, YouTube. Waiting for survey 2.
+  the sign-ups (his to make), non-commercial licences against any commercial use of the brain, YouTube. Waiting for survey 2.
