@@ -2925,3 +2925,6 @@ Still Kris's own:
   and/or adaptation for held words, `recog_tau`, `form_adapt`, said before in VISION.md 06:20) after fm →
   out/bench/typing_many_var_20000.log. Smoke of 6 sentences with both: the word won a moment 5 of 6 (0.22 without).
   Childhood at 19,500.
+- 2026-11-30 07:02 **Level 20,000** (VISION.md 07:02): a stranger's word alone typed back 0.39 (arousal on; 0.35 off),
+  with its photograph 0.43; in the stranger's sentence 0.09 (0.11 any word of it); forms exam 0.29; captions and
+  photographs at chance (no caption heard yet). Held-word variants running (fm, then var).

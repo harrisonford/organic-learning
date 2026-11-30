@@ -9516,3 +9516,20 @@ A smoke of 6 sentences on the latest brain, both on, was seen before this was wr
 - the word alone with both: within ±0.05 of as built.
 If the moment is won but the word is not typed, what is held is not what is typed: the holding (stand-out times
 0.1 s, fading over 8 s) favours forms that win many weak moments over one that wins a few strong ones.
+
+### 2026-11-30 07:02 — Level 20,000 (all the cut words, 7,444 video words; nothing but single words yet)
+
+The many-voice childhood's brain at 20,000 things heard (7.1 hours old, 820 word forms). Against what was said before
+(03:19 and 04:30):
+- **A stranger's word alone, typed back**: 0.35 (arousal off) / **0.39** (on); said 0.30–0.50, **in**. Run twice (the
+  sentence unit read it again): the same numbers to the trial (the exam is deterministic for a brain and a seed).
+- **With its photograph in view** (87 of the 100 have the photograph's code): 0.38 / **0.43**; said 0.40–0.65, at the
+  floor. The photograph adds 0.03–0.04: the forms are tied to what is heard far more than to what is seen.
+- **The turn**: 13.2 s after the word from rest (said 15–20 s; a little sooner), 7.0 s with arousal; never none in 60 s.
+- **The word inside the stranger's sentence**, as built: **0.09** strict, 0.11 any word of it (arousal on); 0.04 / 0.07
+  off. Said 0.05–0.15 strict, **in**; 0.15–0.30 lenient, **under**. From about 0.06 at 10,000.
+- The childhood's own forms exam (the shortcut, no drive, 300 strangers' words): **0.29** (said 0.35–0.55 for the
+  whole cut set; this life has a third: under the range); a photograph never seen → a word of its caption 0.07.
+- Captions and photographs (typed letters among 1,000: R@10 0.043; sound among 300: R@10 0.040, chance 0.033): nothing
+  yet, as expected before any caption has been heard.
+"music" is still the word most typed after silence with arousal off (7 of 100): the tags this life keeps (04:47).
