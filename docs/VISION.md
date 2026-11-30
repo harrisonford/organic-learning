@@ -9396,3 +9396,13 @@ strangers are never heard.
   strangers' cut words 0.55–0.80, "pizza" by strangers 0.60–0.90.
 If what it types from a stranger's word is under 0.30, the word forms' links are drowned by the captions' (each form's
 link is mostly sentences it was typed in), and the forms need what the diet gave the sight links: to be met alone.
+
+### 2026-11-30 03:16 — The childhood started early, with a third of the cut words
+
+The cutter was killed for memory at 02:50 and the childhood, waiting for the cutter's unit to stop, took that as its end:
+it lives 12,556 cut words of the raising voices (about 200 voices a word, a third of the plan), all 32,604 video words
+and the 20,000 captions. I keep it: it tells whether the curriculum works hours sooner, and voices a word are still many.
+**The predictions of 02:16 stand as written**; with a third of the cut words I expect the strangers' numbers toward their
+low ends (typed word 0.35–0.45, the page's cut words 0.55–0.65). A childhood on the whole cut set follows when the cutter
+ends (restarted with two workers). The queue's wait was wrong (a failed unit is not active): the next waits for the
+cutter's "done" line.

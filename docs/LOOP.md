@@ -81,17 +81,17 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-childhood-many`** (2026-11-30 02:16; waits for the cutter, then about fifteen hours; MemoryMax 5.5G): the
-  curriculum life, cut words and video words first, then 20,000 captions of ~1,000 voices with the diet, word forms on →
-  out/live_raised_many/, log out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16.
-- **`organic-youtube-words`** (2026-11-30 02:06): words said alone in the stage-1 videos with their frames →
-  ~/datasets/youtube/words/ (log out/monitor/youtube_words.log).
-- **`organic-fetch-youtube`** (2026-11-29 23:07; hours): stage-1 captioned videos (first words, object names) →
-  ~/datasets/youtube/stage1/ and index.jsonl (log out/monitor/fetch_youtube.log).
+- **`organic-childhood-many`** (started 2026-11-30 02:51, when the cutter died; MemoryMax 5.5G): the curriculum life,
+  12,556 cut words (a third of the plan: the cutter had not finished) and 32,604 video words first, then 20,000 captions of
+  1,165 voices with the diet, word forms on; 66,628 captions in all (34.3 hours of speech) → out/live_raised_many/, log
+  out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16 (made for the whole cut set; this life has a third).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
   (log out/monitor/fetch_ln_audio.log; resumable).
-- **`organic-cut-words`** (2026-11-29 23:02, restarted after three failures; about eight hours, MemoryMax 4.6G): single words cut from SpokenCOCO by many
-  voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log).
+- **`organic-cut-words`** (restarted 2026-11-30 03:15 with two workers, MemoryMax 4.8G, MALLOC_ARENA_MAX=2; three
+  workers were killed for memory at 02:50 at 6.3 GB; about eight hours more; resumable): single words cut from SpokenCOCO by
+  many voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50.
+- (Done: `organic-fetch-youtube` stage 1, 192 videos, 02:07; `organic-youtube-words`, 176 videos, 58,246 words, 10,115
+  said alone.)
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
   and with the diet → out/bench/word_lab_frames_{one,diet6}.log. Said before: VISION.md 12:40.
 - (READ 12:38: the voices survey, docs/RESEARCH_VOICES.md; its cheap tests: voices_lab.log.)
@@ -2865,4 +2865,7 @@ Still Kris's own:
 - 2026-11-30 02:16 Eye codes done (checked against the cortex: identical). Cutter restarted with three workers. Video words
   extracted (words said alone with their frames). The most trained brain's childhood queued to start after the cutter,
   said before.
-
+- 2026-11-30 03:16 The cutter (three workers) was killed for memory at 02:50 with 15,510 words cut, and the queued
+  childhood took that as the cutter's end and started with a third of the cut words (12,556 of the raising voices') and all
+  the video words (32,604; 10,115 said alone): 66,628 captions in all. Kept running (it answers whether the curriculum
+  works, sooner); the cutter restarted with two workers beside it; a childhood on the whole cut set follows when it is done.
