@@ -1882,7 +1882,7 @@ Still Kris's own:
   comparison corrected to 0.689 against 0.649; abstract qualified; 21 pages). Open: 658 near-copy pairs in the
   paper against 257–282 here. SAILnet native: 197 / 201 / 192 different filters; seed 2's unit-length stream
   running. Photo stream: ph_r coded, ph_d in work, then the streams and the backprop tuning.
-  **Beside the loop (private, not in this repository):** Kris asked about ANID's Startup CTCI 2027 and a pilot
+  **Beside the loop (private, not in this repository):** Kris asked about a funding application and a pilot
   of the learner in his startup; notes are kept outside this repository, to be taken up when he says.
   Next: photo streams (first numbers about 23:00) and backprop_photos_tune_s0.log's first line; sailn seed 2 →
   three-seed row in VISION and, if it holds, a sentence in the paper; softbase2's rows (about 03:00); photo
