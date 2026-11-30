@@ -2936,3 +2936,4 @@ Still Kris's own:
   exams each): fresh word forms with a trace of 2.0 s (as built) and 0.3 s on the level-20,000 brain, 6,000 cut words
   then 2,000 captions, the typing exam after each → out/bench/forms_bench_t{20,03}.log (BENCH EXAMS DONE). Said before:
   VISION.md 07:17. Brains in out/tmp/forms_bench_*/ (delete after).
+- 2026-11-30 07:20 Report to Kris by email (rule 12): level 20,000, the sentence negatives, the tags flaw, the cutter's real pace, the bench running.
