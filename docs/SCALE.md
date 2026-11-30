@@ -362,3 +362,19 @@ for these brains, the bands' mean as each life left it):**
   computing), a check every two hours: the first long life, the "emerge slowly" of Kris's message. Predicted: if time
   is what the joining and the runs of stretches lack, looking while listening rises above 0.55 and areas 3-4 below
   0.40 somewhere along the 24 hours; if both stay flat, the rule is the limit, not the time.
+
+**16:22: what learning does, read across the day.** The 65,536 rung at birth: area 2 0.293 for words (after two hours:
+0.326) and areas 3-4 0.28-0.30 for the voice (after: 0.40-0.41). The stretch-joined area: 0.271 at birth, 0.304 at
+one hour, 0.336 at two (looking while listening 0.506, 0.525, 0.519). In every design so far **learning makes the
+codes above area 1 worse than the chance wiring they are born with**, for the word and for the voice. Links do not
+pile onto a few busy lines (the top 1% of input lines hold 2-5% of the links), so it is not rich-get-richer wiring.
+The reading: a chance sparse wiring with competition keeps likeness the way a random hash does; learning by
+competition with homeostasis turns each unit into a prototype of the inputs it wins and spreads the units over where
+the inputs are most often, which in speech is voices and contexts, the variation that matters least for the word.
+Learning alone, from sound alone, covers the input; it does not make the same word by two voices alike. What groups
+them must come from something that goes with the word and not with the voice: the thing seen while it is named (the
+joining area, which in two hours of captions has seen about sixty dogs, each photograph once), the child's own saying
+of it, a word repeated by a caregiver. This is also the infants' order (talker generalisation late in the first year,
+after months of hearing words with their things). The long life tests whether time gives the joining area its
+binding; the learning rule's behaviour above area 1 is the open question for tomorrow (the survey's candidates:
+prediction or surprise as a third factor, sequence learning within an area).

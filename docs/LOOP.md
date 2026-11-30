@@ -3087,3 +3087,8 @@ Still Kris's own:
   worse than area 1); adaptation changes nothing (kept, rule 8); the 65,536 rung keeps more at area 2 (about 0.03 better
   than 4,096 with the fronts matched), areas 3-4 at chance; stretch-joined at 1 h: looking 0.525. Started
   `organic-dev-jlong` (JoinedStretch, 24 hours of speech, a check every 2 hours): the first long life.
+- 2026-11-30 16:23 In every design, learning makes the codes above area 1 worse than their chance wiring at birth
+  (65,536 area 2: 0.293 at birth, 0.326 after; the joining area 0.271 → 0.336 over two hours); not hub wiring (checked).
+  Reading in SCALE.md: competitive learning from sound alone covers voices and contexts; what groups a word across
+  voices must come from what goes with the word (the thing seen, the child's own saying, repetition). The long life
+  (`organic-dev-jlong`, 24 h) runs overnight; the 4-hour `organic-dev-jstretch` ends near 17:00.
