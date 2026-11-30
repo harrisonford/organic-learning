@@ -9376,3 +9376,23 @@ met a few times in captions, whose links are a few moments and noisy, won too of
 match weighed by how ripe it is (1 − exp(−use / 4 × the median use)), 0.23 / 0.37–0.38. **Adopted, the ripeness** (a
 scale that is the brain's own); the 4 is mine. A word form becomes strong by repetition; one met twice should not
 outshout one met forty times.
+
+### 2026-11-30 02:19 — The most trained brain so far: its childhood, said before
+
+`organic-childhood-many` (starts by itself when the cutter and the video-word extractor are done, about 06:00–07:00;
+about fifteen hours; out/live_raised_many/): **first** every word cut from the raising speakers' captions (about
+37,000, hundreds of voices a word) and the words of the stage-1 videos (the words said alone and the names of things
+wherever said, each with its frame), mixed at chance, each heard alone with its photograph or frame while its letters
+are typed; **then** 20,000 captions of about a thousand voices (twenty each in turn), one caption in ten whose
+photograph holds a cut word followed by that word said alone by another voice. The candidate brain's parts: the
+normalising front end, grown sound units, the single-stretch layer, and word forms (what it would type). The 235
+strangers are never heard.
+**What I say, at the end:**
+- what it would type: a stranger's cut word heard chooses the word itself **0.35–0.55** (the small life of 1,500 words:
+  0.23); a photograph never seen chooses a word of its caption 0.05–0.15;
+- reading captions among 1,000 (R@10): raising voices 0.03–0.06, strangers 0.03–0.06 (many voices make the two alike;
+  the hosted brain read its one reader at 0.054–0.076);
+- the page exam afterwards: strangers' single words (Speech Commands) 0.35–0.60 (the hosted brain 0.18–0.28),
+  strangers' cut words 0.55–0.80, "pizza" by strangers 0.60–0.90.
+If what it types from a stranger's word is under 0.30, the word forms' links are drowned by the captions' (each form's
+link is mostly sentences it was typed in), and the forms need what the diet gave the sight links: to be met alone.

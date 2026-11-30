@@ -131,6 +131,21 @@ elif READER == "many":
     for c in cuts:
         words_of_img.setdefault(c["word"], []).append(c)
     life_u = [cuts[i] for i in rng.permutation(len(cuts))][: int(os.environ.get("WORDS_MAX", 0)) or None] if WORDS_FIRST else []
+    if os.environ.get("YT_WORDS", "0") != "0":
+        # (2026-11-30 02:12) and words from captioned videos (experiments/world/youtube_words.py): every word said alone,
+        # and the words that are said alone somewhere (the names of things) wherever they are said; each with the frame
+        # on screen; mixed at chance among the cut words
+        yt = [json.loads(l) for l in open(os.path.expanduser("~/datasets/youtube/words/index.jsonl"))]
+        alone = {}
+        for y in yt:
+            if y["alone"]:
+                alone[y["word"]] = alone.get(y["word"], 0) + 1
+        names = {w for w, k in alone.items() if k >= 2 and len(w) >= 2}
+        yt = [dict(y, yt=True, text=y["word"]) for y in yt if y["alone"] or y["word"] in names]
+        yt = [yt[i] for i in rng.permutation(len(yt))][: int(os.environ.get("YT_MAX", 0)) or None]
+        life_u = life_u + yt
+        life_u = [life_u[i] for i in rng.permutation(len(life_u))]
+        say(f"words from captioned videos: {len(yt)} ({sum(y['alone'] for y in yt)} said alone; {len(names)} names)")
     n_diet = 0
     for k, u in enumerate(caps):
         life_u.append(u)
@@ -156,8 +171,30 @@ else:
     life_u = [by_image[i][int(rng.integers(len(by_image[i])))] for i in images[TEST:]][: MAXU or None]
     test_strange = []
 grams = np.memmap(os.path.join(DIR, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
+_yt_cache = {}
+
+
+def _yt(vid):
+    if vid not in _yt_cache:
+        if len(_yt_cache) > 6:
+            _yt_cache.pop(next(iter(_yt_cache)))
+        z = np.load(os.path.expanduser(f"~/datasets/youtube/words/{vid}.npz"))
+        _yt_cache[vid] = (z["pcm"], z["offsets"], z["frames"])
+    return _yt_cache[vid]
+
+
 def raw(u):
-    """A caption's cochlea rows from the store; a cut word's from its own recording (LIVE.md decision 35)."""
+    """A caption's cochlea rows from the store; a cut word's from its own recording (LIVE.md decision 35); a video's word
+    from its cut of the video's sound."""
+    if "yt" in u:
+        pcm, off, _ = _yt(u["video"])
+        x = pcm[off[u["k"]]: off[u["k"] + 1]].astype(np.float32) / 32768
+        if _ear0[0] is None:
+            from organic.live import LiveEar as _LE
+            _ear0[0] = _LE()
+        r = np.asarray(_ear0[0].hear(x), np.float32)
+        u["rows"] = len(r)
+        return r
     if "wav" in u:
         import wave as _wave
         with _wave.open(u["wav"], "rb") as f:
@@ -174,7 +211,11 @@ def raw(u):
 _ear0 = [None]
 row_of = {i: r for r, i in enumerate(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))}
 thumbs = np.load(os.path.expanduser("~/datasets/coco_thumbs/train2017_64.npy"), mmap_mode="r")
-thumb = lambda u: np.asarray(thumbs[row_of[u["image"]]])  # noqa: E731
+def thumb(u):
+    """The photograph at the eye's size; a video's word: the frame on screen when it was said."""
+    if "yt" in u:
+        return np.asarray(_yt(u["video"])[2][u["k"]])
+    return np.asarray(thumbs[row_of[u["image"]]])
 say(f"reader {READER}: a childhood of {len(life_u)} captions ({sum(u.get('rows', 60) for u in life_u) / 360000:.1f} hours of speech), each once with its photograph; {len(test_u)} held out")
 
 
@@ -207,18 +248,19 @@ if os.path.exists(f"out/cache/eye_codes_s{SEED}.done.npy"):
     _cache = (np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(_done), 4096)), _done)
 
 
-def codes(us):
-    out = []
-    for u in us:
-        r = row_of[u["image"]]
-        if _cache is not None and _cache[1][r]:
-            out.append(np.asarray(_cache[0][r], np.float32))
+def codes(us, dtype=np.float32):
+    """(2026-11-30 02:17: into one array of `dtype`; the many-voice life's 80,000 codes in float32 were 1.3 GB)"""
+    out = np.zeros((len(us), 4096), dtype)
+    for j, u in enumerate(us):
+        r = row_of[u["image"]] if "yt" not in u else None
+        if r is not None and _cache is not None and _cache[1][r]:
+            out[j] = _cache[0][r]
         else:
-            out.append(np.asarray(live.cortex.whole(thumb(u).astype(np.float32) / 255, 4), np.float32))
-    return np.stack(out).astype(np.float32)
+            out[j] = np.asarray(live.cortex.whole(thumb(u).astype(np.float32) / 255, 4), np.float32)
+    return out
 
 
-V_life, V_test = codes(life_u), codes(test_u)
+V_life, V_test = codes(life_u, np.float16 if READER == "many" else np.float32), codes(test_u)
 SOUND_TESTS = [("the household's voices" if READER == "house" else "the sound", test_u, V_test)] + ([("voices never heard", test_strange, codes(test_strange))] if test_strange else [])
 say("the photographs' codes")
 QUIET = np.zeros(64, np.float32)
@@ -227,7 +269,7 @@ QUIET = np.zeros(64, np.float32)
 def hear(u, v):
     """A caption on the clock with its photograph in view and its letters arriving as it is spoken; then silence."""
     G, text, events = raw(u), u["text"].lower().encode(), []
-    held.code = v
+    held.code = np.asarray(v, np.float32)
     at = {int(k * len(G) / max(1, len(text))): k for k in range(len(text))}
     big = np.kron(thumb(u).astype(np.float32) / 255, np.ones((2, 2, 1), np.float32))  # for the eye's reflexes only
     for j, row in enumerate(G):
