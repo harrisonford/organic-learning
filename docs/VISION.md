@@ -9618,3 +9618,9 @@ floor (+0.02, within noise); after the captions 2.0 falls 0.05–0.10, **a littl
    check first: the forms' sight-link spread for "on", "of", "the" against "dog", "pizza".
 This matters for the childhood of decision 37: child-directed speech is full of small words, and the typed voice would
 say them.
+**The check, 09:55** (scratch sight_spread.py on the bench's captions brain, trace 0.3): each form's link to sight, less
+the mean, as a share of the mean's size. Small words: on 1.44, of 1.52, in 1.57, with 1.74, the 1.88, and 1.96 (each met
+470–700 times); things: dog 3.35, cat 3.93, train 4.44, bed 4.43, pizza 5.59, zebra 6.65 (100–160 times); median 2.4
+against 4.8. But a link averaged over more meetings is flatter by itself, and corrected for how often each was met
+(times the square root of its use) the two overlap (on 38, dog 41, train 56, his 41). **Not decided**: a fair measure
+of a form's grounding needs the link's reliability across its meetings, not its size. Kept as the candidate.
