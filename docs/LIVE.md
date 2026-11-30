@@ -347,3 +347,14 @@ from the network so we start with single words but keep in mind the curriculum w
 - **A new brain raised on far more**: many voices, single words first, then the curriculum's steps (phrases,
   sentences, narratives with pointing, captioned video). Data stays on this machine; no voice of anyone is published.
 - His question on the fast link and the rests was not clear to him: to be explained plainly and asked again.
+- **(2026-11-30 03:45) The typed voice, built, not hosted.** The turn is the call it had (the drive to vocalise of
+  decision 24, held down while someone speaks); in it the mouth stays shut and it types, a key every 0.15 s, the word
+  form (organic/word_forms.py) most excited by what it heard in the last seconds (`mind_trace`: the sound units' firings
+  fading over 8 s, verbal short-term memory after Peterson and Peterson 1959) and what its eye holds. Its own keys are
+  not read back. organic/stream.py `type_voice`, `_begin_typing`, `_type_keys`; on the page's service `TYPE=1` (only a
+  brain with word forms types: the hosted one has none and babbles as before); the page shows the last words typed in
+  place of the vowels it says, the last with a caret, and "words it knows" in the numbers (committed in kid-a, not
+  built). Exam: experiments/typing_exam.py (a stranger's cut word, the room's quiet, the turn, the word typed). On the
+  childhood's brain at 3,250 captions (325 forms): 0 of 10, the turn 17 s after the word (median), none within 30 s in
+  four. **The wait is the drive's** (constants from marmosets): to be read against infants' answering gaps before the
+  page has it.

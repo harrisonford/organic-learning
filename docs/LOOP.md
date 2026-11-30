@@ -618,6 +618,9 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 2. **The curriculum**: single words with the thing in view → short phrases → sentences → narratives with pointing →
    video with speech; each step examined on the page exam before the next.
 3. **Words out as typing**: the brain types the word it has in mind (letters, chosen whole, order playing it out).
+   Built 03:45 (LIVE.md decision 35, last item; experiments/typing_exam.py): read it on the childhood's brain at its
+   levels (SHOW=0 and SHOW=1, N=100, WAIT=60), said before in VISION.md 03:45. Then: infants' answering gaps against the
+   drive's 17 s (literature), before the page has it.
 4. **On the page, after Kris says yes**: the fast link and the rests (three draws: a name kept 0.91 vs 0.61).
 **NOW (2026-11-29 05:54, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
 What the night settled, and the order it leaves:
@@ -2869,3 +2872,6 @@ Still Kris's own:
   childhood took that as the cutter's end and started with a third of the cut words (12,556 of the raising voices') and all
   the video words (32,604; 10,115 said alone): 66,628 captions in all. Kept running (it answers whether the curriculum
   works, sooner); the cutter restarted with two workers beside it; a childhood on the whole cut set follows when it is done.
+- 2026-11-30 03:46 **The typed voice built** (the drive's turn types the word form most excited by what was heard in
+  the last seconds and what is in view; organic/stream.py `type_voice`; the page shows it, committed in kid-a, not built
+  or hosted). Smoke on the young childhood brain: 0 of 10, the turn 17 s after the word. Exam at the childhood's levels.

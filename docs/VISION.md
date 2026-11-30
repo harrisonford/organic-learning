@@ -9406,3 +9406,16 @@ and the 20,000 captions. I keep it: it tells whether the curriculum works hours 
 low ends (typed word 0.35–0.45, the page's cut words 0.55–0.65). A childhood on the whole cut set follows when the cutter
 ends (restarted with two workers). The queue's wait was wrong (a failed unit is not active): the next waits for the
 cutter's "done" line.
+
+### 2026-11-30 03:45 — The typed voice, and what I say it will type
+
+On the page the brain answers by keys (LIVE.md decision 35): when its turn comes it types the word form that what it
+heard in the last seconds and what it sees bring up most. Built (organic/stream.py `type_voice`), examined by
+experiments/typing_exam.py on the page's own path (the word through the ear at the clock's pace, then the room's quiet
+until the turn). On the childhood's brain when it reaches 20,000 captions and at its end, **said before**:
+- a stranger's cut word with nothing in view: the word typed is the word heard **0.30–0.50** (a little under the forms
+  exam's, since by the turn the word has faded against what the ear's pause units add);
+- with the word's photograph in view: **0.40–0.65** (the sight's link to the form adds the thing);
+- the turn about 15–20 s after the word, from rest (the smoke: 17 s); with no turn within 60 s in under one trial in five.
+If the word is right with the photograph but not without it, the forms are tied to what is seen more than to what is
+heard, and the diet of words met alone has to reach the forms' sound links too.
