@@ -3092,3 +3092,8 @@ Still Kris's own:
   Reading in SCALE.md: competitive learning from sound alone covers voices and contexts; what groups a word across
   voices must come from what goes with the word (the thing seen, the child's own saying, repetition). The long life
   (`organic-dev-jlong`, 24 h) runs overnight; the 4-hour `organic-dev-jstretch` ends near 17:00.
+- 2026-11-30 16:56 The partner's talk measured against real child-directed speech (experiments/partner_prompt_lab.py;
+  DIALOGUE_PLAN.md last section): with the child's word as the message it answers and four real AO-CHILDES utterances,
+  it takes up the child's word 0.86 of the time when it is in the picture (0.52 before); put into partner_session.py.
+  Still: false recasts of words not in the picture, too few questions. Joined lives: jstretch 3 h looking 0.518; jlong
+  2 h 0.533.

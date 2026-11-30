@@ -88,18 +88,30 @@ def speak(text):
     return np.asarray(le.hear(x), np.float32)
 
 
-# ---- the partner's mind (world side; docs/RESEARCH_LLM_CAREGIVER.md 4.4: short turns, take up the child's word)
-PERSONA = ("You are a warm parent looking at a picture with your baby (about 15 months old). The picture shows: {scene}. "
-           "Speak the way parents talk to babies: one short turn, 1 to 6 words, sometimes just a word or 'look!'. "
-           "{child} Talk about what is in the picture. Lower case, no quotes, no emojis, no stage directions.")
-TAKE_UP = "Your baby just typed the word '{w}'. If it fits the picture, take it up happily and add a little (yes, a dog! a big dog). If not, gently name something in the picture."
-NOTHING = "Your baby has not said anything yet. Say something new about the picture."
+# ---- the partner's mind (world side; docs/RESEARCH_LLM_CAREGIVER.md 4.4: short turns, take up the child's word).
+# (2026-11-30 16:55) Instructions from experiments/partner_prompt_lab.py's "new3": the child's word as the message the
+# partner answers, four utterances of real talk to young children (AO-CHILDES, its youngest part) drawn afresh every
+# turn, no literal phrases to copy. Measured on 30 pictures (out/bench/partner_prompt_lab_new3.log): the child's word
+# taken up when it is in the picture 0.86 (the 09:53 instructions: 0.52); 2.7 words a turn (real 3.4), single words
+# 0.14, questions 0.10 (real 0.28: still too few). Known fault of the 3B model: it takes up a word that is not in the
+# picture too ("we have a bear" beside a bus), a false recast; written beside every result.
+import random as _random, re as _re  # noqa: E402
+_young = " ".join(l.strip() for i, l in enumerate(open(os.path.expanduser("~/datasets/childes_text/aochildes_100M.txt"))) if i < 15000)
+REAL = [u.strip() for u in _re.split(r"(?<=[.?!])\s+", _young) if 1 <= len(u.split()) <= 12]
+_pick = _random.Random(int(E("RNG", 1)))
+PERSONA = ("You are the main caregiver of a baby of about 15 months. You are looking at a picture together; it shows: {scene}. "
+           "You talk the way parents talk to babies: one short turn, usually 2 to 5 words, sometimes one word, sometimes a "
+           "question. When the baby says a word for something in the picture, you say that word back and add a little "
+           "(baby: dog. you: a dog! a big dog.). When the baby says something that is not there, you name what is there "
+           "(baby: cat. you: that's a horse.). When the baby is quiet, you show it one thing that is in this picture, or ask "
+           "about one. A few things real parents said to babies this age: {examples}. You said just before: {recent}. "
+           "Lower case. Only your words: no quotes, no emojis, no actions.")
 
 
 def partner_says(scene, child_word, recent):
-    sys_p = PERSONA.format(scene=scene, child=TAKE_UP.format(w=child_word) if child_word else NOTHING)
-    body = {"messages": [{"role": "system", "content": sys_p}, {"role": "user", "content": "you said before: " + (" / ".join(recent[-3:]) or "-") + ". say your next turn now"}],
-            "max_tokens": 20, "temperature": 0.9}
+    sys_p = PERSONA.format(scene=scene, examples=" / ".join(_pick.sample(REAL, 4)), recent=" / ".join(recent[-2:]) or "nothing")
+    user = f"baby: {child_word}." if child_word else "(the baby is quiet, looking at the picture)"
+    body = {"messages": [{"role": "system", "content": sys_p}, {"role": "user", "content": user}], "max_tokens": 24, "temperature": 0.9}
     try:
         req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
         text = json.load(urllib.request.urlopen(req, timeout=10))["choices"][0]["message"]["content"]

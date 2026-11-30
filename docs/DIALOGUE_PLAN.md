@@ -99,3 +99,18 @@ predictor's teaching of "the other voice" and for measuring; the learner hears t
    The published datasets keep to Creative Commons videos or to podcasts' public feeds. Which way from now on?
 4. **Synthetic voices as the partners' voices** (world side, not its mouth): yes, with real conversation always in
    the mix?
+
+## The partner's talk measured (2026-11-30 16:55; experiments/partner_prompt_lab.py)
+
+World side only. On 30 pictures, three cases (the child's word in the picture, not in it, nothing), against the
+youngest part of AO-CHILDES (3.4 words an utterance, about a quarter single words and a quarter questions by sentence):
+
+| instructions | words a turn | single | questions | child's word taken up when in the picture |
+|---|---|---|---|---|
+| 09:53 (the first session's) | 2.7 | 0.28 | 0.00 | 0.52 |
+| twelve real examples in the instructions | 3.2 | 0.05 | 0.91 | 0.05 (it copied the examples' questions) |
+| the child's word as the message answered, four real examples (new2) | 3.1 | 0.01 | 0.16 | 0.81 |
+| the same without literal phrases to copy (new3, now in partner_session.py) | 2.7 | 0.14 | 0.10 | **0.86** |
+
+Faults that remain with the 3B model: it takes up the child's word also when it is not in the picture (a false recast),
+and asks too few questions. A larger partner model is the obvious next step when the GPU allows.
