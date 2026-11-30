@@ -87,6 +87,9 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16 (made for the whole cut set; this life has a third).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
   (log out/monitor/fetch_ln_audio.log; resumable).
+- **`organic-childhood-full`** (queued 2026-11-30 04:40; out/tmp/childhood_full.sh): waits for CUTTER DONE and for
+  organic-childhood-many to end, then the same curriculum with every cut word (levels at 20,000 to 80,000) →
+  out/live_raised_full/, log out/bench/live_childhood_full_s0.log. The two lives differ in the cut words alone.
 - **`organic-cut-words`** (restarted 2026-11-30 04:33 with one worker, eight threads, renewed every 400 tasks, writing
   every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; about ten hours
   more; resumable; prints CUTTER DONE at the end): single words cut from SpokenCOCO by
