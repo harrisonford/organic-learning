@@ -2920,3 +2920,8 @@ Still Kris's own:
   ranked 2nd among ~7 held when it did; typed 0.07. The forms' links mostly do not answer to the word in running speech;
   broad video forms hold the moments. Next, after level 20,000: adaptation of a form that has just won (short) and a
   threshold per form rising with its wins (long), each said before.
+- 2026-11-30 06:20 The level exams staggered two at a time for memory (each ~0.9 GB): show0 and show1 first;
+  organic-typing-sent-20000 after show0, organic-typing-fm-20000 after show1, organic-typing-var-20000 (a 0.3 s window
+  and/or adaptation for held words, `recog_tau`, `form_adapt`, said before in VISION.md 06:20) after fm →
+  out/bench/typing_many_var_20000.log. Smoke of 6 sentences with both: the word won a moment 5 of 6 (0.22 without).
+  Childhood at 19,500.
