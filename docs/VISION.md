@@ -9312,3 +9312,16 @@ show a thing and say its name (first words, object names, animals, food, vehicle
 English subtitles (automatic ones time each word), one at a time with pauses; later stages listed, fetched only when
 asked. (4) The bench takes cut words now (`DIET_SRC=cut`, `CUT_EXAM=pizza,...` in experiments/word_lab.py): the first
 reading, when the cutter is done, is whether a cut word teaches as a word said alone does.
+
+### 2026-11-29 23:58 — Do words cut from sentences teach as words said alone do? (said before)
+
+The bench of 00:38 (`word_lab.py`: one raising voice's 3,000 captions; the page exam's reading; seed 0), its diet
+from two sources: Speech Commands' words said alone (as at 00:38) and words cut out of SpokenCOCO captions by other
+raising speakers (`DIET_SRC=cut`; about 65 voices a word so far, the cutter still running). Examined on both kinds
+of strangers: Speech Commands' (said alone) and SpokenCOCO's speakers kept apart (cut words, `CUT_EXAM`; about ten a
+word so far, so per word only a hint). Words: dog, cat, bird, bed, tree; the cut diet also has pizza (Speech
+Commands has none).
+**What I say:** strangers' words said alone: Speech Commands' diet 0.65–0.72 (as at 00:38), the cut diet **0.45–0.65**
+(a cut word's edges run into its neighbours; fewer voices). Strangers' cut words: Speech Commands' diet 0.25–0.40,
+the cut diet **0.45–0.70** (like with like). Pizza by strangers: without it in the diet near chance, with it
+**0.50–0.80**.

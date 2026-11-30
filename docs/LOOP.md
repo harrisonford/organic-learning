@@ -81,6 +81,8 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
+- **`organic-word-lab-cut`** (2026-11-29 23:58; about 20 minutes): the bench's diet from cut words against words said
+  alone, examined on both kinds of strangers → out/bench/word_lab_diet_{cut,commands5}_s0.log. Said: VISION.md 23:58.
 - **`organic-fetch-youtube`** (2026-11-29 23:07; hours): stage-1 captioned videos (first words, object names) →
   ~/datasets/youtube/stage1/ and index.jsonl (log out/monitor/fetch_youtube.log).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
