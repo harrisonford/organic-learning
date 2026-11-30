@@ -2916,3 +2916,7 @@ Still Kris's own:
   word of it 0.07), the word alone 0.38; typed to sentences still bicycle, motorcycle, laughter, laptop. A diagnostic
   running (does the word heard win any moment of the sentence? its rank among the words held) →
   out/bench/typing_many_now_formmind_diag.log.
+- 2026-11-30 05:44 Diagnostic of held words (VISION.md 05:31, end): the word heard won some moment of its sentence in 0.22,
+  ranked 2nd among ~7 held when it did; typed 0.07. The forms' links mostly do not answer to the word in running speech;
+  broad video forms hold the moments. Next, after level 20,000: adaptation of a form that has just won (short) and a
+  threshold per form rising with its wins (long), each said before.

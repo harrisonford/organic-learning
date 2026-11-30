@@ -9488,3 +9488,14 @@ the word held most is typed. **Said before** (level 20,000, arousal on, against 
 - the word alone: within ±0.05 of as built (a word alone is one moment's competition either way).
 If the sentence does not rise, the forms' sound links themselves do not pick a word out of running speech (they were
 made from words alone), and the sentences of the childhood's second half are what must teach it.
+**Smoke and diagnostic, 05:43** (the latest brain, ~15,500–16,000 heard, arousal on; not yet the fair comparison, which
+is at level 20,000): words held as heard type the word in a stranger's sentence **0.05 and 0.07** in two runs (any word
+of it 0.07, 0.10), the word alone 0.38: no gain. The diagnostic says where it is lost: the word heard **won any moment of
+its sentence in 0.22** of them, and when it did it ranked second (median) among the ~7 words held. So mostly the
+forms' sound links do not answer to the word inside running speech at all, and where they do, a broad form (bicycle,
+laptop, motorcycle: the video words cut from running speech, which match many moments) holds more. The 05:31 "if not"
+reading stands so far: links made from words alone do not pick a word out of a sentence; the caption half of the
+childhood is what may teach it. Two things to try after the level-20,000 reading, both biology's: short adaptation of
+a form that has just won (a recognised word's unit is less excitable for a moment, so one broad form cannot hold every
+moment), and its long counterpart, each form's own threshold rising with how often it wins (homeostasis, as the
+sound units have).
