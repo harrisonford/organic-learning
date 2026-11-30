@@ -3083,3 +3083,7 @@ Still Kris's own:
   made areas 2-3 slightly worse; the chance wiring gives nearly all of it. Built experiments/world/day.py (a child's day
   by age band, CHILDHOOD_DATA.md section 5). Memory at 2.0 GB with four GPU lives (adapt4096 in its exams, l65536,
   stretchg150, jstretch at its birth check: looking 0.506, joining area's ABX 0.271): nothing started.
+- 2026-11-30 15:52 Read (SCALE.md): 3% answering carries area 2's learning up (0.46 → 0.33; areas 3-4 0.44-0.45, still
+  worse than area 1); adaptation changes nothing (kept, rule 8); the 65,536 rung keeps more at area 2 (about 0.03 better
+  than 4,096 with the fronts matched), areas 3-4 at chance; stretch-joined at 1 h: looking 0.525. Started
+  `organic-dev-jlong` (JoinedStretch, 24 hours of speech, a check every 2 hours): the first long life.

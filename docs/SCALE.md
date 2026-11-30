@@ -337,3 +337,28 @@ area 1 are still too far from a word for 4 hours of captions to bind.
 Two hours of learning moved area 1 by under 0.02 and made areas 2 and 3 slightly worse for words; at birth the chance
 wiring of the higher areas keeps some of the voice (0.33-0.40), and learning loses it. So far the life adds next to
 nothing to what the chance wiring gives: the first area's learning is the only gain, and a small one.
+
+**15:51: the 3% stretch life, adaptation, and the 65,536 rung (in context; 1,500 words; ABX error; the front is 0.217
+for these brains, the bands' mean as each life left it):**
+
+| word across voices (speaker) | front | area 1 | area 2 | area 3 | area 4 |
+|---|---|---|---|---|---|
+| stretch path, 3% answering above area 1 | 0.217 (0.366) | 0.220 (0.315) | **0.332** (0.397) | 0.436 (0.434) | 0.446 (0.432) |
+| its drives | | 0.323 | 0.302 | 0.450 | 0.459 |
+| trace path with adaptation, 4,096 | 0.217 (0.366) | 0.218 (0.324) | 0.354 (0.346) | 0.484 (0.434) | 0.489 (0.448) |
+| the same at birth | 0.231 (0.382) | 0.248 (0.345) | 0.350 (0.367) | 0.451 (0.384) | 0.483 (0.400) |
+| trace path, 65,536 an area | 0.217 (0.366) | 0.216 (0.314) | 0.326 (0.313) | 0.482 (0.404) | 0.482 (0.412) |
+
+- **More units answering carried area 2's learning up**: its answering units now tell words apart (0.33, from 0.46)
+  about as well as its drive (0.30). Predictions (14:45): area 2 near its drive: **right**; areas 3 and 4 under 0.45:
+  **right, barely** (0.436, 0.446). Still all of them worse than area 1 and the front.
+- **Adaptation changed nothing** (area 1 at the front, areas 3-4 at chance). Kept on biology's ground (rule 8), measured
+  again at scale and in long lives.
+- **The 65,536 rung**: area 2 0.326 against 0.373 at 4,096 (the larger better by about 0.03 once the fronts are
+  matched), areas 3-4 at chance. Larger areas keep more at area 2, as they did at birth.
+- The stretch-joined life at one hour: looking while listening 0.525 (birth 0.506); the joining area's ABX 0.304
+  (birth 0.271).
+- **Started 15:51: `organic-dev-jlong`**, the stretch-joined brain for 24 hours of speech (about half a day of
+  computing), a check every two hours: the first long life, the "emerge slowly" of Kris's message. Predicted: if time
+  is what the joining and the runs of stretches lack, looking while listening rises above 0.55 and areas 3-4 below
+  0.40 somewhere along the 24 hours; if both stay flat, the rule is the limit, not the time.
