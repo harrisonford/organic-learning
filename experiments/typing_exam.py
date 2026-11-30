@@ -40,6 +40,9 @@ b.type_voice, b.voice_drive = True, dict(D=0.0, A=0.0, until=-1.0)
 AROUSAL = os.environ.get("AROUSAL", "0") == "1"
 if AROUSAL:
     b.voice_drive["R"] = 0.0
+# FORM_MIND=1 (2026-11-30 05:31): words recognised as they are heard and held (organic/stream.py `_hold_forms`), not
+# chosen at the turn from all that was heard
+FORM_MIND = os.environ.get("FORM_MIND", "0") == "1"
 pre_rng = np.random.default_rng(7)
 
 
@@ -112,6 +115,8 @@ for j, c in enumerate(pick):
     b.kind_trace[:] = 0
     if getattr(b, "mind_trace", None) is not None:
         b.mind_trace[:] = 0
+    if FORM_MIND:
+        b.form_mind = {}
     b.voice_drive.update(D=quiet_drive(pre_rng.uniform(3, 30)), A=0.0, until=-1.0)
     if AROUSAL:
         b.voice_drive["R"] = 0.0
@@ -145,5 +150,5 @@ for j, c in enumerate(pick):
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
-print(f"TYPED{' (in a sentence)' if SENTENCE else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
+print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard)' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
 shutil.rmtree(tmp, ignore_errors=True)

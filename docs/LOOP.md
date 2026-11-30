@@ -2907,3 +2907,8 @@ Still Kris's own:
   0.07), and with arousal the turn began during the sentence in 53 of 100. The videos' subtitle tags ("[Music]" etc.)
   were taken as words said alone (3,412 of 10,115; music 2,999): dropped in future childhoods (TAGS=0 default) and at
   the source (youtube_words.py); the full-cut-set life will differ in both.
+- 2026-11-30 05:32 Words recognised as they are heard (organic/stream.py `_hold_forms`, `form_mind`, off unless set; the
+  cohort and TRACE: VISION.md 05:31, said before). Smoke on the latest brain (~15,500 heard) running
+  (organic-typing-fm-s{0,1} → out/bench/typing_many_now_formmind_sent{0,1}.log); the comparison that counts is on the
+  level-20,000 brain beside the exam as built (organic-typing-fm-20000 → out/bench/typing_many_fm_20000.log).
+  Childhood at 15,250 (level 20,000 about 06:20); cutter 17,598 (about 1,000 an hour, as said at 04:35).

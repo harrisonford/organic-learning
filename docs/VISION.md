@@ -9472,3 +9472,19 @@ at about 10,000 things heard (all single words so far; 636 forms), nothing in vi
   of its single words from video were not speech, and "music" became a form many voices reach. Future childhoods drop
   them (experiments/live_childhood.py TAGS=0, the default; the life running keeps them). So the full-cut-set childhood
   differs from the running one in the cut words **and** in these tags: if it types better, both may be why.
+
+### 2026-11-30 05:31 — Words recognised as they are heard
+
+Why a word known alone is lost in a sentence (04:47): the turn's choice reads everything heard in the last seconds at
+once (`mind_trace`, the sound units' firings over 8 s), and the sentence's other words dilute the one known; the forms
+whose links are broad (video words cut from running speech: motorcycle, bicycle, refrigerator) match a mixture best.
+People recognise spoken words as they come, the candidates competing moment by moment (the cohort, Marslen-Wilson 1987;
+TRACE, McClelland and Elman 1986; the eyes go to the named thing within 200–400 ms of the word's start, Allopenna,
+Magnuson and Tanenhaus 1998), and short-term memory holds what was recognised. Built behind a switch
+(organic/stream.py `_hold_forms`, `form_mind`): every 100 ms with a sound in the short trace, the forms compete for what
+sounds now; the one that stands out wins the moment and is held by how far it stood out, fading over 8 s; at the turn
+the word held most is typed. **Said before** (level 20,000, arousal on, against the same exam as built):
+- a word in a stranger's sentence: strict **0.10–0.25** (from about 0.06), any word of the sentence **0.20–0.40**;
+- the word alone: within ±0.05 of as built (a word alone is one moment's competition either way).
+If the sentence does not rise, the forms' sound links themselves do not pick a word out of running speech (they were
+made from words alone), and the sentences of the childhood's second half are what must teach it.

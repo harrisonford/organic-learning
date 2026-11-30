@@ -232,13 +232,40 @@ class StreamBrain:
         will be played out key by key (organic/word_forms.py `choose`). Sound units under the floor that counts a trace
         as live elsewhere (0.02) are not in mind. Its own keys are not read back (as its own voice is taken out of what
         it hears)."""
-        mt = getattr(self, "mind_trace", None)
-        q = None if mt is None else np.where(mt > 0.02, mt, 0).astype(np.float32)
-        form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None)
+        fm = getattr(self, "form_mind", None)
+        if fm:
+            form = max(fm, key=fm.get)  # the word held most in mind of those heard (`_hold_forms`)
+            stand = fm[form]
+        else:
+            mt = getattr(self, "mind_trace", None)
+            q = None if mt is None else np.where(mt > 0.02, mt, 0).astype(np.float32)
+            form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None)
         if form is None:
             return
         self.typing, self.key_due = list(form) + [" "], self.t
         events.append(("word", form, stand))
+
+    def _hold_forms(self):
+        """(2026-11-30 05:31; off unless `form_mind` is a dict) Words are recognised as they are heard, not from the
+        whole of what was heard: each 100 ms with a sound live in the short trace, the word forms compete for what sounds
+        now (and what the eye holds), and the one that stands out wins the moment and is held in mind by how far it
+        stood out, fading as `mind_trace` does (8 s). Spoken words are recognised incrementally, the candidates competing
+        as the sound comes in (Marslen-Wilson's cohort, 1987; McClelland and Elman's TRACE, 1986; the eyes follow it
+        within 200-400 ms of a word's start, Allopenna, Magnuson and Tanenhaus 1998), and what was recognised is what
+        short-term memory holds. At the turn the word held most is typed (`_begin_typing`); with none held, as before.
+        Mine: the 100 ms (about a syllable's quarter), and a moment counts only when the winner stands out at all."""
+        fm = self.form_mind
+        k = float(np.exp(-10 * DT / getattr(self, "mind_tau", 8.0)))
+        for f in list(fm):
+            fm[f] *= k
+            if fm[f] < 1e-3:
+                del fm[f]
+        q = np.where(self.kind_trace > 0.02, self.kind_trace, 0).astype(np.float32)
+        if not np.any(q):
+            return
+        form, stand = self.word_forms.choose(sound_trace=q, sight=self.sight.x if self.frame is not None else None)
+        if form is not None and stand > 0:
+            fm[form] = fm.get(form, 0.0) + stand * 10 * DT
 
     def _type_keys(self, events):
         """One key every `key_s` seconds (0.15 s: about as fast as a person types; mine) while a word is being typed."""
@@ -304,6 +331,8 @@ class StreamBrain:
         if getattr(self, "mind_trace", None) is not None:
             self.mind_trace *= np.float32(np.exp(-DT / getattr(self, "mind_tau", 8.0)))
         self.kind_steps += 1
+        if self.kind_steps % 10 == 0 and isinstance(getattr(self, "form_mind", None), dict) and getattr(self, "word_forms", None) is not None:
+            self._hold_forms()
         if self.kind_learn and self.kind_steps % 5 == 0 and self.frame is not None:
             idx = np.nonzero(self.kind_trace > 0.02)[0]
             if len(idx):
