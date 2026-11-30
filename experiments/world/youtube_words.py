@@ -33,7 +33,8 @@ for mp4 in sorted(glob.glob(os.path.join(ROOT, "stage1", "*.mp4"))):
     words = []  # (word, start s, end s, alone)
     for e in ev:
         segs = [(s.get("utf8", ""), e["tStartMs"] + s.get("tOffsetMs", 0)) for s in e["segs"]]
-        segs = [(re.sub(r"[^a-z']", "", w.lower()), t) for w, t in segs if w.strip()]
+        # (2026-11-30 04:47) not the subtitles' sound tags ("[Music]", "[Applause]"): sounds named, not words said
+        segs = [(re.sub(r"[^a-z']", "", w.lower()), t) for w, t in segs if w.strip() and not w.strip().startswith("[")]
         segs = [(w, t) for w, t in segs if w]
         end_e = e["tStartMs"] + e.get("dDurationMs", 1000)
         for j, (w, t) in enumerate(segs):

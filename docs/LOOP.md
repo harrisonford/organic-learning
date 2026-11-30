@@ -2902,3 +2902,8 @@ Still Kris's own:
   than alone: VISION.md 04:30, said before); its words are fixed to the index's first 16,531 lines. Smoke on the brain at
   10,000: the word alone 3 of 4, in a sentence 0 of 4 (n too small to read). Exams queued on the level-20,000 brain
   (organic-typing-l20k-show{0,1}, organic-typing-sent-20000) and run now on the latest (organic-typing-sent-now).
+- 2026-11-30 04:47 **Typed on the brain at ~10,000 heard** (VISION.md 04:47): the word alone 0.35 / 0.34 (arousal on /
+  off; chance 0.02), the turn 6.8 / 13.7 s after; the same word in the stranger's sentence 0.06 / 0.05 (any word of it
+  0.07), and with arousal the turn began during the sentence in 53 of 100. The videos' subtitle tags ("[Music]" etc.)
+  were taken as words said alone (3,412 of 10,115; music 2,999): dropped in future childhoods (TAGS=0 default) and at
+  the source (youtube_words.py); the full-cut-set life will differ in both.
