@@ -2991,7 +2991,7 @@ Still Kris's own:
   raising: nothing learns until Kris says yes to synthetic voices.
 - 2026-11-30 08:54 Kris's decision 37 (LIVE.md): no sign-ups, NC fine, YouTube and podcasts fine, synthetic voices yes; the data shaped as a child is raised; keep every reference and failure. Three agents: a child's input month by month (docs/RESEARCH_CHILDHOOD_INPUT.md), the bibliography consolidated (docs/paper/BIBLIOGRAPHY.md, bibliography.bib), a ledger of all experiments (docs/LEDGER.md).
 - 2026-11-30 09:19 docs/LEDGER.md written (by an agent): 736 rows, 2026-10-09 to 2026-11-30 08:43, complete; 162 worked, 371 failed/negative/null, 118 mixed, 41 not read, 20 abandoned, 24 reverted; 126 corrections linked; failures grouped by area; claims withdrawn. For the paper's 'what did not work' and its table of wrong assumptions.
-- 2026-11-30 09:25 Survey READ: docs/RESEARCH_CHILDHOOD_INPUT.md (a child's input month by month, 0–36 months: sleep,
+- 2026-11-30 09:23 Survey READ: docs/RESEARCH_CHILDHOOD_INPUT.md (a child's input month by month, 0–36 months: sleep,
   words heard ~12,000–15,000 a day, 40–70% to the child, one main voice 60–80%, ~270–550 turns, ~9% single words,
   a third questions, faces then hands and objects, activities, books, songs, screens; what is causal: contingent
   replies, turns, live talk; open sources mapped; honest gaps: no open real home audio or real infant-directed speech
