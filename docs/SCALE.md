@@ -214,3 +214,30 @@ Predictions for the first ladder, written before reading it (11:51): at two hour
 0.03 or more at both sizes; the fourth area stays worse than the front at 4,096; the larger path is better than the
 smaller one by 0.02 or more in at least one area. If none of the areas differs between sizes, that is the "flat" of
 Kris's answer, not the end of the question.
+
+**The first ladder at three quarters of an hour (12:31; seed 0; ABX error across strangers' voices, chance 0.5):**
+
+| | front | area 1 (20 ms) | area 2 (60 ms) | area 3 (200 ms) | area 4 (600 ms) |
+|---|---|---|---|---|---|
+| 4,096 at birth | 0.346 | 0.289 | 0.316 | 0.364 | 0.396 |
+| 4,096 after 0.75 h | 0.346 | **0.261** | 0.323 | 0.376 | 0.394 |
+| 16,384 at birth | 0.346 | 0.282 | 0.304 | 0.333 | 0.367 |
+| 16,384 after 0.75 h | 0.346 | **0.258** | 0.323 | 0.409 | 0.404 |
+
+- **The first area learns** (0.29 → 0.26, both sizes): it tells words apart across voices better than the cochlea
+  (0.35) and better than its own chance wiring.
+- **The higher areas get worse as they learn**, and the larger path's more (area 3 at 16,384: 0.33 at birth, 0.41
+  after). At birth the larger path is better in every area (a wider chance expansion separates more: Illing et al.
+  2019); after learning it is no better.
+- Predictions (11:51): the first area beats the front by 0.03 or more: **right** (0.08). The fourth area stays worse
+  than the front at 4,096: **right**. The larger path better by 0.02 in some area: **wrong** after learning (right only
+  at birth).
+- **A reading, to be tested**: an area that reads a slow trace of the one below learns what stays the same over a
+  few hundred milliseconds, and in speech what stays the same over an utterance is the voice, not the word (the
+  slowness principle finds the speaker). If so, the higher areas tell voices apart better as they get worse at words.
+  Infants show the same stage: at 7.5 months they fail to recognise a word said by a voice of the other sex, and at
+  10.5 months they succeed (Houston & Jusczyk 2000). What would bring words across voices, in biology, is not the
+  auditory hierarchy alone: the same thing named by many voices (the joining area), and the child's own saying of
+  the word. Test: experiments/develop_exam.py adds a speaker ABX (two words by one stranger against a third by
+  another) on the saved brains at two hours (queued: out/tmp/ladder_next.sh, then the 65,536 rung again, which ran out
+  of memory in its exam at 3 GB; the exam's representations now stay on the GPU).

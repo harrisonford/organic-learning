@@ -98,16 +98,17 @@ say(f"exam: {len(toks)} strangers' words ({len(set(word_of))} words, {len(set(sp
     f"{len(pairs)} looking-while-listening pairs")
 
 
-def abx(R):
-    R = R / (np.linalg.norm(R, axis=1, keepdims=True) + 1e-8)
-    dax = 1 - (R[trip[:, 0]] * R[trip[:, 2]]).sum(1)
-    dbx = 1 - (R[trip[:, 1]] * R[trip[:, 2]]).sum(1)
-    return float(np.mean((dax > dbx) + 0.5 * (dax == dbx)))
+def abx(R):  # on the GPU when there is one (an area of 65,536 units for 1,200 words is 315 MB)
+    R = R / (xp.linalg.norm(R, axis=1, keepdims=True) + 1e-8)
+    T = xp.asarray(trip)
+    dax = 1 - (R[T[:, 0]] * R[T[:, 2]]).sum(1)
+    dbx = 1 - (R[T[:, 1]] * R[T[:, 2]]).sum(1)
+    return float(to_host(xp.mean((dax > dbx) + 0.5 * (dax == dbx))))
 
 
 def exam(brain):
     sp = brain.sound
-    reps = [np.zeros((len(toks), sp.front.ring.shape[1] * len(sp.front.lags)), np.float32)] + [np.zeros((len(toks), a.n), np.float32) for a in sp.areas]
+    reps = [xp.zeros((len(toks), sp.front.ring.shape[1] * len(sp.front.lags)), xp.float32)] + [xp.zeros((len(toks), a.n), xp.float32) for a in sp.areas]
     seen = np.zeros((len(toks), 2 * brain.sight_dim), np.float32)
     keep = sp.front.ring.copy(), sp.front.t
     for k, (a, b, end) in enumerate(spans):
@@ -129,7 +130,7 @@ def exam(brain):
             for i, A in enumerate(out):
                 sums[i + 1] = sums[i + 1] + A[:valid].sum(0)
         for i in range(len(sp.areas) + 1):
-            reps[i][k] = to_host(sums[i])
+            reps[i][k] = sums[i]
         seen[k] = to_host(brain.expected_sight(sums[-1]))
     sp.front.ring[:], sp.front.t = keep
     look = []

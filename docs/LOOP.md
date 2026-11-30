@@ -3043,3 +3043,12 @@ Still Kris's own:
   keeping the future varied, MOP; a written global objective, not adoptable as it is; the action-surprise third factor
   and the "noisy TV" point are useful) and Devia et al. 2024 (the canonical microcircuit against AI; agrees with our
   stance; the useful thread is the authors' energy homeostasis principle, for the links' budget at scale).
+- 2026-11-30 12:35 **The ladder at 0.75 h** (docs/SCALE.md section 9 table): the first area learns (ABX 0.29 → 0.26 at
+  4,096 and 16,384; front 0.35); the higher areas get worse as they learn (16,384 area 3: 0.33 → 0.41); the larger
+  path is better only at birth. Reading to test: slow areas learn the voice (the slowness principle), as infants of 7.5
+  months fail across voices (Houston & Jusczyk 2000). Built experiments/develop_exam.py (word ABX across speakers and
+  speaker ABX, on a saved brain, on the GPU). `organic-dev-65536` died of memory in its first exam (3 GB); the exams'
+  representations now stay on the GPU. Queued `organic-dev-ladder-next` (out/tmp/ladder_next.sh): the two rungs' exams
+  when they end, then the 65,536 rung again, then its exam. The childhood's level 40,000 is saved
+  (out/live_raised_many/brain_s0_level40000.pkl); its sound retrieval at 40,000 is at chance (R@10 0.030 among 300,
+  chance 0.033).
