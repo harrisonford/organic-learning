@@ -2946,3 +2946,8 @@ Still Kris's own:
   VISION.md 07:17. Brains in out/tmp/forms_bench_*/ (delete after).
 - 2026-11-30 07:20 Report to Kris by email (rule 12): level 20,000, the sentence negatives, the tags flaw, the cutter's real pace, the bench running.
 - 2026-11-30 08:09 Kris's decision 36 (LIVE.md): raise it in conversation, dialogue at scale and live LLM partners. Three surveys by agents started (data; learning to take turns, machines and biology; LLM caregivers and the local stack).
+- 2026-11-30 08:20 Waiting: the forms bench (both arms made their 64 forms from 6,000 cut words at 2,853 s; captions
+  at ~2.4 s each, exams after: about 09:55); the three surveys of decision 36. Memory 2.8 GB free (the childhood 4.1 GB,
+  the cutter 2.6, each bench arm 1.2). What decision 36 builds on: organic/parent.py (the local 3B parent of the text
+  lives' leisure talk, docs/LEISURE.md: contingent replies, recasts), no text-to-speech installed yet. Childhood at
+  25,250; cutter 20,879.
