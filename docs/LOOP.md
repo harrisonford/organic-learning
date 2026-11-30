@@ -89,9 +89,22 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   organic-childhood-many to end, then the same curriculum with every cut word (levels at 20,000 to 80,000) →
   out/live_raised_full/, log out/bench/live_childhood_full_s0.log. The two lives differ in the cut words alone.
 - **`organic-cut-words`** (restarted 2026-11-30 03:24 with one worker, eight threads, renewed every 400 tasks, writing
-  every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; about ten hours
-  more; resumable; prints CUTTER DONE at the end): single words cut from SpokenCOCO by
-  many voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50.
+  every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; resumable; prints
+  CUTTER DONE at the end): single words cut from SpokenCOCO by many voices → ~/datasets/spokencoco/words/ and
+  words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50; 16,531 at 04:26 (15,051 to raise, 64 words,
+  109–266 voices a word, median 239; 1,480 strangers'). **The "ten hours" of 03:24 was wrong**: one worker beside the
+  childhood cuts about 1,000 words an hour (4.8 of the 16 cores; the load is 22), and the plan is 41,629: about 25 hours
+  at this pace, less once the childhood ends. When `organic-childhood-many` ends: restart it (by its unit name) with
+  two workers and MemoryMax 5G if 7 GB are free then.
+- **`organic-typing-l20k-show{0,1}`** (2026-11-30 04:30; MemoryMax 2500M each; out/tmp/typing_level.sh): wait for
+  out/live_raised_many/brain_s0_level20000.pkl (about 06:00), then the typing exam on it, N=100, WAIT=60, arousal off
+  then on, with nothing in view (show0) and with the word's photograph (show1) → out/bench/typing_many_l20000_show{0,1}.log
+  (TYPING DONE at the end). Said before: VISION.md 03:19 (level 20,000 is all the cut words and 7,444 of the video words:
+  the counter counts every thing heard, single words first).
+- **`organic-typing-sent-{now,20000}`** (2026-11-30 04:33; MemoryMax 2000M; out/tmp/typing_sentence.sh): the typing
+  exam with the stranger's whole sentence (SENTENCE=1) and with the word alone, arousal on and off, nothing in view, on
+  the latest brain at once (about 10,000 heard) and at level 20,000 → out/bench/typing_many_sent_{now,20000}.log.
+  Said before: VISION.md 04:30. The words come from the index's first 16,531 lines (POOL), the same for every brain.
 - (Done: `organic-fetch-ln-audio`, Localized Narratives' COCO audio, 142,713 of 142,845, 34 GB, ended about 03:25 → ~/datasets/localized_narratives/audio; `organic-fetch-youtube` stage 1, 192 videos, 02:07; `organic-youtube-words`, 176 videos, 58,246 words, 10,115
   said alone.)
 - **`organic-word-lab-frames`** (2026-11-29 12:40; about 20 minutes): graded frame units in the page-like bench, no diet
@@ -2882,3 +2895,10 @@ Still Kris's own:
   2 s): a talking parent answered in 0.84 s. Typing exam on the young childhood brain: the word heard typed 0.20 (chance
   0.06), the turn 8 s after a word with arousal, 14 without. The cutter killed again (two workers, 4.6 GB at 03:23):
   now one worker, renewed every 400 tasks, writing every batch (MemoryMax 3.5G).
+- 2026-11-30 04:35 The cutter is slower than said: about 1,000 words an hour beside the childhood (16,531 of 41,629 at
+  04:26), so about 25 hours, not ten (LOOP Running corrected; two workers once the childhood ends). The childhood at
+  10,000 of 66,628 (0.58 s each; its counter counts the single words first: level 20,000 about 06:05). The typing exam
+  reads a kept level (LEVEL) and a stranger's whole sentence (SENTENCE=1; infants find a known word in a sentence later
+  than alone: VISION.md 04:30, said before); its words are fixed to the index's first 16,531 lines. Smoke on the brain at
+  10,000: the word alone 3 of 4, in a sentence 0 of 4 (n too small to read). Exams queued on the level-20,000 brain
+  (organic-typing-l20k-show{0,1}, organic-typing-sent-20000) and run now on the latest (organic-typing-sent-now).

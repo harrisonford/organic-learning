@@ -6,13 +6,14 @@ types the word form most excited by what is still in mind (`mind_trace`) and wha
 Nothing learns. Read: the word typed is the word heard; how long after the word ended the turn came.
 
     HOME_DIR=out/live_raised_many N=100 SHOW=0 python experiments/typing_exam.py
+    HOME_DIR=out/live_raised_many LEVEL=20000 N=100 SHOW=1 AROUSAL=1 python experiments/typing_exam.py
 
 SHOW=1: the word's photograph (its caption's, at the eye's size) is in view while it is said and after; SHOW=0: nothing
 in view (the sound alone). WAIT: the most seconds waited for a turn (40). AROUSAL=1: the drive with the arousal a voice
 raises (organic/stream.py, 2026-11-30 03:22). Each word comes after a quiet of 3 to 30 s (at random), the drive living
 it alone first, as on the page, where a word comes whenever it comes.
 """
-import json, os, shutil, sys, time, wave
+import json, os, re, shutil, sys, time, wave
 import numpy as np
 sys.path.insert(0, os.getcwd())
 from organic.live import LiveBrain, LiveEar  # noqa: E402
@@ -21,10 +22,13 @@ HOME, N, SHOW, WAIT, SEED = os.environ.get("HOME_DIR", "out/live_raised_many"), 
 D = os.path.expanduser("~/datasets/spokencoco")
 tmp = f"out/tmp/typing_home_{os.getpid()}"
 os.makedirs(tmp)
+LEVEL = os.environ.get("LEVEL")  # read the brain kept at this level (brain_s{SEED}_level{LEVEL}.pkl), not the latest
 try:
     for f in os.listdir(HOME):
-        if f in (f"brain_s{SEED}.pkl", "childhood.npz", f"hearing_s{SEED}.pkl"):
+        if f in ("childhood.npz", f"hearing_s{SEED}.pkl") or (f == f"brain_s{SEED}.pkl" and not LEVEL):
             shutil.copy(os.path.join(HOME, f), tmp)
+    if LEVEL:
+        shutil.copy(os.path.join(HOME, f"brain_s{SEED}_level{LEVEL}.pkl"), os.path.join(tmp, f"brain_s{SEED}.pkl"))
     live = LiveBrain(seed=SEED, home=tmp, emit=lambda e: None)
 except Exception:
     shutil.rmtree(tmp, ignore_errors=True)
@@ -51,9 +55,26 @@ def quiet_drive(seconds):
             until = t + 1.5
     return D if until < 0 else 0.0
 
-cuts = [json.loads(l) for l in open(os.path.join(D, "words", "index.jsonl"))]
+# the strangers' words are taken from the index's first POOL lines (16,531 at 2026-11-30 04:26), so that exams of
+# different brains read the same words while the cutter goes on adding to it
+cuts = [json.loads(l) for l, _ in zip(open(os.path.join(D, "words", "index.jsonl")), range(int(os.environ.get("POOL", 16531))))]
 st = [c for c in cuts if c["role"] == "stranger"]
 pick = [st[i] for i in np.random.default_rng(1).permutation(len(st))[:N]]
+# SENTENCE=1 (2026-11-30 04:40): the stranger's whole caption the word was cut from, not the word alone: is a word known
+# alone found inside a stranger's sentence? (Infants recognise a familiar word in a sentence later than alone: about 12
+# months, Journal of Child Language; 12-month-olds taught words in isolation recognised them, taught them sentence-final
+# did not, Keren-Portnoy et al. 2019.) Scored as before (the word typed is the cut word) and leniently (any word of it).
+SENTENCE = os.environ.get("SENTENCE", "0") == "1"
+if SENTENCE:
+    want = {c["uttid"] for c in pick}
+    caption = {}
+    for l in open(os.path.join(D, "cochlea.jsonl")):
+        if l[11: l.find('"', 11)] in want:  # each line begins {"uttid": "<id>"
+            u = json.loads(l)
+            caption[u["uttid"]] = u
+    grams = np.memmap(os.path.join(D, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
+    pick = [c for c in pick if c["uttid"] in caption]
+lenient = []
 print(f"{len(wf.forms)} forms; {N} strangers' cut words of {len(set(c['word'] for c in pick))} words; in view: {'its photograph' if SHOW else 'nothing'}", flush=True)
 le = LiveEar()
 QUIET = np.zeros(64, np.float32)  # the room's quiet, as the childhood has it
@@ -81,8 +102,12 @@ else:
     b.frame = None
 right, waits, typed, t0, overlap = [], [], {}, time.time(), 0
 for j, c in enumerate(pick):
-    with wave.open(os.path.join(D, "words", c["word"], c["uttid"] + ".wav")) as f:
-        x = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
+    if SENTENCE:
+        u = caption[c["uttid"]]
+        heard_rows = np.asarray(grams[u["start"]: u["start"] + u["rows"]], np.float32)
+    else:
+        with wave.open(os.path.join(D, "words", c["word"], c["uttid"] + ".wav")) as f:
+            heard_rows = np.asarray(le.hear(np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768), np.float32)
     ear.mu, ear.var, ear.top = state[0].copy(), state[1].copy(), state[2]
     b.kind_trace[:] = 0
     if getattr(b, "mind_trace", None) is not None:
@@ -99,7 +124,7 @@ for j, c in enumerate(pick):
         held.code = np.asarray(eye[r], np.float32)
         big = np.kron(np.asarray(thumbs[r], np.float32) / 255, np.ones((2, 2, 1), np.float32))  # for the eye's reflexes only
     word = None
-    for j2, r in enumerate(np.asarray(le.hear(x), np.float32)):
+    for j2, r in enumerate(heard_rows):
         for e in b.step(big if j2 == 0 else None, r):
             if e[0] == "word" and word is None:
                 word = (e[1], -1.0)
@@ -114,10 +139,11 @@ for j, c in enumerate(pick):
                 word, waited = (e[1], b.t - t_end), b.t - t_end
     form = word[0] if word else None
     right.append(form == c["word"])
+    lenient.append(form is not None and form in set(re.sub(r"[^a-z' ]", "", caption[c["uttid"]]["text"].lower()).split()) if SENTENCE else form == c["word"])
     waits.append(waited if waited is not None else np.nan)
     typed[form] = typed.get(form, 0) + 1
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
-print(f"TYPED: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}); the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
+print(f"TYPED{' (in a sentence)' if SENTENCE else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}", flush=True)
 shutil.rmtree(tmp, ignore_errors=True)

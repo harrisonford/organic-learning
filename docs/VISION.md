@@ -9438,3 +9438,19 @@ also the one that calls too much: a trade I leave as found). Weaker gains answer
 after a random 3–30 s of quiet): the word typed is the word heard **0.20** either way (chance 0.06; 4 of 20); the turn
 13.7 s after the word without arousal, **8.2 s** with it. A single word of half a second raises arousal little: the
 answer comes within a second after talk, not after one word from silence.
+
+### 2026-11-30 04:30 — A word known alone, inside a stranger's sentence
+
+The curriculum gives single words first and sentences after. Infants recognise a familiar word inside a sentence
+later than alone: from about 12 months (Journal of Child Language, "When do infants begin recognizing familiar words in
+sentences?"); 12-month-olds taught words in isolation recognised them, taught them only sentence-final did not
+(Keren-Portnoy et al. 2019); and a word known alone helps find the word next to it (Bortfeld et al. 2005, 6 months).
+The typing exam has a second form for it (experiments/typing_exam.py SENTENCE=1): the stranger's whole caption that
+the cut word was cut from, then the quiet until the turn. Scored strictly (the word typed is the cut word) and
+leniently (it is any word of the sentence). **Said before**, with arousal on (the turn soon after the sentence, while
+it is in mind):
+- at level 20,000 (single words only so far): strict **0.05–0.15**, lenient **0.15–0.30**, well under the word alone;
+- at the childhood's end (20,000 captions after): strict **0.15–0.30**, lenient **0.30–0.50**.
+If the sentence is as good as the word alone already at 20,000, the sound units do not need the sentence's training to
+find a word in it, and the diet of words alone matters less than I think. If it does not rise after the captions, the
+captions are not teaching what the single words taught (each caption's photograph is linked to every word in it).
