@@ -132,7 +132,7 @@ elif READER == "many":
         words_of_img.setdefault(c["word"], []).append(c)
     life_u = [cuts[i] for i in rng.permutation(len(cuts))][: int(os.environ.get("WORDS_MAX", 0)) or None] if WORDS_FIRST else []
     if os.environ.get("YT_WORDS", "0") != "0":
-        # (2026-11-30 02:12) and words from captioned videos (experiments/world/youtube_words.py): every word said alone,
+        # (2026-11-30 02:05) and words from captioned videos (experiments/world/youtube_words.py): every word said alone,
         # and the words that are said alone somewhere (the names of things) wherever they are said; each with the frame
         # on screen; mixed at chance among the cut words
         yt = [json.loads(l) for l in open(os.path.expanduser("~/datasets/youtube/words/index.jsonl"))]
@@ -249,7 +249,7 @@ if os.path.exists(f"out/cache/eye_codes_s{SEED}.done.npy"):
 
 
 def codes(us, dtype=np.float32):
-    """(2026-11-30 02:17: into one array of `dtype`; the many-voice life's 80,000 codes in float32 were 1.3 GB)"""
+    """(2026-11-30 02:14: into one array of `dtype`; the many-voice life's 80,000 codes in float32 were 1.3 GB)"""
     out = np.zeros((len(us), 4096), dtype)
     for j, u in enumerate(us):
         r = row_of[u["image"]] if "yt" not in u else None

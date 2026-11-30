@@ -1,4 +1,4 @@
-"""Words said alone in captioned videos, each with the frame on screen when it is said (2026-11-30 02:10; LIVE.md
+"""Words said alone in captioned videos, each with the frame on screen when it is said (2026-11-30 02:03; LIVE.md
 decision 35: "youtube videos with captions ... we start with single words").
 
 From each stage-1 video (~/datasets/youtube/stage1: first words, object names) and its automatic English subtitles

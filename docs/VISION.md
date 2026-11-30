@@ -9377,7 +9377,7 @@ match weighed by how ripe it is (1 − exp(−use / 4 × the median use)), 0.23 
 scale that is the brain's own); the 4 is mine. A word form becomes strong by repetition; one met twice should not
 outshout one met forty times.
 
-### 2026-11-30 02:19 — The most trained brain so far: its childhood, said before
+### 2026-11-30 02:16 — The most trained brain so far: its childhood, said before
 
 `organic-childhood-many` (starts by itself when the cutter and the video-word extractor are done, about 06:00–07:00;
 about fifteen hours; out/live_raised_many/): **first** every word cut from the raising speakers' captions (about

@@ -81,9 +81,9 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-childhood-many`** (2026-11-30 02:19; waits for the cutter, then about fifteen hours; MemoryMax 5.5G): the
+- **`organic-childhood-many`** (2026-11-30 02:16; waits for the cutter, then about fifteen hours; MemoryMax 5.5G): the
   curriculum life, cut words and video words first, then 20,000 captions of ~1,000 voices with the diet, word forms on →
-  out/live_raised_many/, log out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:19.
+  out/live_raised_many/, log out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16.
 - **`organic-youtube-words`** (2026-11-30 02:06): words said alone in the stage-1 videos with their frames →
   ~/datasets/youtube/words/ (log out/monitor/youtube_words.log).
 - **`organic-fetch-youtube`** (2026-11-29 23:07; hours): stage-1 captioned videos (first words, object names) →
@@ -2862,7 +2862,7 @@ Still Kris's own:
   and smoke-tested; eye codes cached for all photographs. The first raising starts when the cutter ends (~07:00).
 - 2026-11-30 01:14 **Word forms (the brain's typing) built and read on a small life:** a stranger's cut word heard chooses
   itself 0.13 (0.23 with forms weighed by ripeness, adopted); photographs 0.02. The big curriculum life will have them.
-- 2026-11-30 02:19 Eye codes done (checked against the cortex: identical). Cutter restarted with three workers. Video words
+- 2026-11-30 02:16 Eye codes done (checked against the cortex: identical). Cutter restarted with three workers. Video words
   extracted (words said alone with their frames). The most trained brain's childhood queued to start after the cutter,
   said before.
 
