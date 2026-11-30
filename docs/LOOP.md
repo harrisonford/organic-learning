@@ -625,7 +625,15 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
-**NOW (Kris, 2026-11-30 about 08:00; LIVE.md decision 36): raise it in conversation.** Dialogue at scale (YouTube
+**NOW (Kris, 2026-11-30 about 08:50; LIVE.md decision 37): the childhood's data shaped as a child is raised.** No
+dataset that needs a sign-up; non-commercial licences fine; YouTube (with subtitles) and podcasts fine; synthetic voices
+for partners yes, mine to choose. What the page does must follow from the childhood, not be its target. Order: (1) the
+survey of a child's input month by month (running since 08:53; docs/RESEARCH_CHILDHOOD_INPUT.md), then the data
+specification from it (docs/CHILDHOOD_DATA.md: the simulated day by age, mapped to open sources), and the exams that
+read the brain as a child is read (comprehension and vocabulary norms) beside the page's; (2) the whole bibliography in
+one place (docs/paper/BIBLIOGRAPHY.md, bibliography.bib; running) and a ledger of every experiment, failures first
+(docs/LEDGER.md; running); one paper for now; (3) decision 36's partners and dialogue, inside that childhood.
+**Before (Kris, 2026-11-30 about 08:00; LIVE.md decision 36): raise it in conversation.** Dialogue at scale (YouTube
 conversations and corpora, as much as the single words and pictures), and live partners (lightweight open-weight LLMs
 talking to it as a stream, through voices on the world's side, answering what it types), so that it learns when to
 wait for a turn's end and when to speak; training like use; everything measured (gaps, overlaps, waits, against
@@ -2981,3 +2989,4 @@ Still Kris's own:
   distributed). **`organic-partner-smoke`** queued after the forms bench (memory): two minutes on the level-20,000 brain
   → out/bench/partner_smoke_l20000.log and out/bench/partner_smoke_l20000.jsonl. Said before: VISION.md 08:43. Not a
   raising: nothing learns until Kris says yes to synthetic voices.
+- 2026-11-30 08:54 Kris's decision 37 (LIVE.md): no sign-ups, NC fine, YouTube and podcasts fine, synthetic voices yes; the data shaped as a child is raised; keep every reference and failure. Three agents: a child's input month by month (docs/RESEARCH_CHILDHOOD_INPUT.md), the bibliography consolidated (docs/paper/BIBLIOGRAPHY.md, bibliography.bib), a ledger of all experiments (docs/LEDGER.md).
