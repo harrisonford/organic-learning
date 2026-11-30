@@ -324,3 +324,16 @@ view; the stretches' areas and the joining area at about 3% answering; four hour
 listening and the joining area's ABX, words heard inside their captions). Predicted (14:48): looking while listening
 above 0.55 by four hours if seeing the thing while its name is said binds them here; at chance if two stretches of
 area 1 are still too far from a word for 4 hours of captions to bind.
+
+**The trace path at birth, in context (15:19; the control for the two hours of learning):**
+
+| word across voices (speaker) | front | area 1 | area 2 | area 3 | area 4 |
+|---|---|---|---|---|---|
+| 4,096 at birth | 0.231 (0.382) | 0.247 (0.343) | 0.350 (0.361) | 0.449 (0.381) | 0.476 (0.401) |
+| 4,096 after 2 h | 0.238 (0.347) | 0.240 (0.304) | 0.373 (0.338) | 0.470 (0.445) | 0.466 (0.469) |
+| 16,384 at birth | 0.231 (0.382) | 0.249 (0.339) | 0.340 (0.326) | 0.459 (0.328) | 0.477 (0.338) |
+| 16,384 after 2 h | 0.238 (0.347) | 0.234 (0.302) | 0.368 (0.336) | 0.467 (0.425) | 0.470 (0.449) |
+
+Two hours of learning moved area 1 by under 0.02 and made areas 2 and 3 slightly worse for words; at birth the chance
+wiring of the higher areas keeps some of the voice (0.33-0.40), and learning loses it. So far the life adds next to
+nothing to what the chance wiring gives: the first area's learning is the only gain, and a small one.

@@ -98,3 +98,13 @@ Never fed back into the days (RESEARCH_CHILDHOOD_INPUT.md 8.6):
   the looking-while-listening exam.
 - Turn-taking mechanisms (docs/DIALOGUE_PLAN.md) are built inside this childhood: the partner predictor learns from the
   overheard adults and the caregivers; the drive's learning from the caregiver's contingent replies.
+
+## 5. Built
+
+- **experiments/world/day.py** (2026-11-30 15:20): one day's plan for an age band from the table of 1.1 (the middle
+  of each range): awake blocks of play, meals, outings, bath, a book, screens and adults talking nearby, with naps after
+  the densest blocks and a night of ten hours; each block's words to the child and overheard, utterances, turns, quiet
+  share, songs and what is in view. A 12-18-month day, seed 0: 11.4 hours awake in 33 blocks, two naps, 8,438 words to
+  the child and 5,063 overheard, 397 turns (the table: 13,500 words, 60-65% to the child, 400 turns). Not yet: the
+  screen's speech is counted with the talk to the child (it should be the programme's own, non-contingent); the living
+  of a plan (experiments/childhood.py) is next.
