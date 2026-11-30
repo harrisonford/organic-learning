@@ -358,3 +358,28 @@ from the network so we start with single words but keep in mind the curriculum w
   childhood's brain at 3,250 captions (325 forms): 0 of 10, the turn 17 s after the word (median), none within 30 s in
   four. **The wait is the drive's** (constants from marmosets): to be read against infants' answering gaps before the
   page has it.
+
+### Decision 36 (Kris, 2026-11-30 about 07:25): raise it in conversation, with dialogue at scale and live partners
+
+Kris, after the level-20,000 report (a word alone typed back 0.39, inside a sentence 0.09): *"yo creo que hay que darle
+dataset de dialogos si queremos que dialogue la cantidad de dialogo tiene que ser grande igual que single words e
+imagenes deberíamos buscar dialogos en youtube entrenarlo, si lo entrenamos palabra sueltas solamente se pierde la
+capacidad de entender cuando parar de hablar por ejemplo entonces no pueden ser solo frases, y aaprte de eso
+necesitamos un modelo que hable con nuestro modelo iterativamentey lo "crie" quizás más de uno hacer de todo un poco y
+medirlos modelos llm liteweight openweight ya son super buenos para ahablar deber´pimamos aprovechar feedear como
+stream las palabras del modelo y ver cuándo nuestro modelo espera a terminar y cuando no etc y que vaya aprendiendo
+como conversar que el entrenamiento se parezca como lo usamos en la vida real porque en los humanos es así itera y
+desarrolla research estos ramblings los estructuras según lo que diga el research y si hay modelos que aprovechan
+estos mechanisms"*. As I read it:
+- **Dialogue at scale**, as much as the single words and the pictures: conversations from YouTube and corpora, so it
+  hears turns, their ends, overlaps, answers. Not single words only, not sentences only.
+- **Live partners that raise it**: one or more lightweight open-weight LLMs talking to it as a stream (their words as
+  speech, on the world's side, like a parent), reading what it types and answering, so that it learns when to wait for
+  the end of a turn and when to speak; several partners, a bit of everything, all measured.
+- **Training like use**: on the clock, as on the page, where a person talks to it live.
+- **Research first**, then structure: three surveys started 07:25 by agents (docs/RESEARCH_DIALOGUE_DATA.md,
+  docs/RESEARCH_DIALOGUE_LEARNING.md, docs/RESEARCH_LLM_CAREGIVER.md), building on docs/RESEARCH_TURNS.md. What is
+  already here: a local chat model as a parent (`organic-parent`, a 3B model on the GPU, :8791, local only), the drive
+  to call with arousal (decision 24; VISION.md 03:22), the typed voice (decision 35).
+- To be said to Kris before it is built: a partner's voice from text-to-speech is a synthetic voice on the world's side
+  (not the brain's mouth); real conversations from video must stay in the mix so that it understands real people.
