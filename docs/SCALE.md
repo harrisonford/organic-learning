@@ -426,3 +426,9 @@ each word's own result, the same with another word's brought-to-mind sight; the 
 the new life (two minutes, 200 words) showed why: area 1 0.580 against 0.510 with another word's sight. The 18:33
 numbers (0.574, 0.570) are rerun with the control (`organic-dev-outstarc`: learned and birth sound paths, single
 words; and captions), and stand unconfirmed until then.
+
+**19:14: the binding holds with the control.** Outstars from 15,000 single words with their photographs, 1,200
+strangers' words inside their captions: own sight **0.574** (area 1) and **0.570** (area 2); another word's sight
+0.498 and 0.513. The difference, **+0.076 and +0.057**, is the binding (standard error of each about 0.014). The 18:33
+reading stands: words heard alone with their things bind by co-occurrence; the long life on captions at eight hours is
+still at 0.527 (its joining area). Birth and captions controls still running.

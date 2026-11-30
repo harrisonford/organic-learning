@@ -3118,3 +3118,6 @@ Still Kris's own:
   is unconfirmed until its rerun). Memory fell to 1.5 GB: stopped the uncontrolled birth probe and **paused
   `organic-cut-words`** (resumable; 31,255 index lines, 15,497 words cut in this run); `organic-dev-outstarc` runs the
   controlled probes (learned and birth, single words; captions).
+- 2026-11-30 19:15 **Confirmed with the control**: outstars from single words with their things, own sight 0.574 /
+  0.570 against another word's 0.498 / 0.513 (+0.076, +0.057). `organic-cds-synth` runs slower than estimated (about
+  0.57 seconds of speech a second: 258 turns in 40 minutes), about 7 hours of speech by morning. jlong at 8 h: 0.527.
