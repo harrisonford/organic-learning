@@ -81,7 +81,7 @@ herdr (v0.9.5, installed for the user on 2026-11-24 at Kris's request, from its 
 the same as tmux with its server on the desktop: `herdr` starts or reattaches, Ctrl-b q detaches.
 
 ## Running
-- **`organic-eye-codes`** (2026-11-30 00:44; about an hour): the eye's code of every COCO train2017 photograph →
+- **`organic-eye-codes`** (2026-11-30 00:37; about an hour): the eye's code of every COCO train2017 photograph →
   out/cache/eye_codes_s0.f16 (log out/monitor/eye_codes.log; resumable).
 - **`organic-fetch-youtube`** (2026-11-29 23:07; hours): stage-1 captioned videos (first words, object names) →
   ~/datasets/youtube/stage1/ and index.jsonl (log out/monitor/fetch_youtube.log).
@@ -2855,6 +2855,6 @@ Still Kris's own:
 - 2026-11-30 00:30 **Cut words teach as words said alone do** (strangers' words said alone 0.58–0.65 either way) and much
   better on strangers' cut words (0.79 vs 0.50); strangers' "pizza" 0.91 (n=11). One draw; three seeds when the cutter is
   done. Next: the curriculum childhood (cut words first, then many voices' captions with the diet).
-- 2026-11-30 00:47 The curriculum childhood (READER=many: cut words first, then many voices' captions with the diet) built
+- 2026-11-30 00:38 The curriculum childhood (READER=many: cut words first, then many voices' captions with the diet) built
   and smoke-tested; eye codes cached for all photographs. The first raising starts when the cutter ends (~07:00).
 

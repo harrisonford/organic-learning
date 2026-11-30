@@ -9345,7 +9345,7 @@ mine shadowing the cache's key, and its rerun drew a different life because the 
   draws of the same bench: the claim waits for the cutter to finish (60 strangers a word) and three seeds.
 - So the most trained brain's first stage can be cut words: every thing COCO shows, hundreds of voices each.
 
-### 2026-11-30 00:47 — The curriculum childhood, built and smoke-tested
+### 2026-11-30 00:38 — The curriculum childhood, built and smoke-tested
 
 `READER=many` in experiments/live_childhood.py (LIVE.md decision 35): every SpokenCOCO speaker but the 235 kept apart
 as strangers (the same as the cutter's); first the words cut from the raising speakers' captions, each heard alone

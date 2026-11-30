@@ -37,7 +37,7 @@ t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 
 rng = np.random.default_rng(SEED)
-# (2026-11-30 00:40) only the fields used here (the whole records of 600,000 captions took gigabytes)
+# (2026-11-30 00:33) only the fields used here (the whole records of 600,000 captions took gigabytes)
 utts = [{k: u[k] for k in ("speaker", "image", "start", "rows", "text", "split")} for u in map(json.loads, open(os.path.join(DIR, "cochlea.jsonl"))) if u["split"] == "train" and u["rows"] >= 50]
 count = {}
 for u in utts:
@@ -70,7 +70,7 @@ if READER == "house":
     lives = {sp: pick(sp, EACH) for sp in house}
     life_u = [u for r in range(EACH // BLOCK) for sp in rng.permutation(house) for u in lives[sp][r * BLOCK: (r + 1) * BLOCK]][: MAXU or None]
 elif READER == "many":
-    # (2026-11-30 00:35; LIVE.md decision 35: "the most trained brain possible ... we start with single words") Many
+    # (2026-11-30 00:31; LIVE.md decision 35: "the most trained brain possible ... we start with single words") Many
     # voices and a curriculum. Every speaker of SpokenCOCO but the tenth kept apart as strangers (the same 235 as
     # experiments/world/cut_words.py, never heard in raising); CAPTIONS of their captions (no photograph twice), in turns
     # of BLOCK a voice. Before them, if WORDS_FIRST: the words cut out of the raising speakers' captions
@@ -199,7 +199,7 @@ ear = b.kinds_ear
 
 _cache = None
 if os.path.exists(f"out/cache/eye_codes_s{SEED}.done.npy"):
-    # (2026-11-30 00:45) the eye's codes worked out once for every photograph (experiments/world/eye_codes.py); the same
+    # (2026-11-30 00:37) the eye's codes worked out once for every photograph (experiments/world/eye_codes.py); the same
     # cortex and the same call, so the same codes; any not yet done are worked out here
     _done = np.load(f"out/cache/eye_codes_s{SEED}.done.npy")
     _cache = (np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(_done), 4096)), _done)

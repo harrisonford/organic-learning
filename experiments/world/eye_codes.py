@@ -1,4 +1,4 @@
-"""The eye's code of every COCO train2017 photograph at the eye's size, worked out once (2026-11-30 00:45; for the
+"""The eye's code of every COCO train2017 photograph at the eye's size, worked out once (2026-11-30 00:37; for the
 many-voice childhood of LIVE.md decision 35: its photographs' codes took 0.27 s each inside the childhood, about four
 hours for 60,000; the cortex is fixed during a life, so the code of a photograph is the same in every childhood).
 
