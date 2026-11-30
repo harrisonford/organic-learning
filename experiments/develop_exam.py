@@ -131,7 +131,7 @@ for k, t in enumerate(toks):
         out = brain.step(fr[c: c + C], sight=None, learning=False) if joined else brain.step(fr[c: c + C], learning=False)
         if stretch:
             out, closed = out
-            for mm, a2, a3, a4, *drives in closed:
+            for mm, a2, a3, a4, _x, *drives in closed:
                 if pre <= mm < pre + L:
                     for i, A in ((2, a2), (3, a3), (4, a4)):
                         if DRIVE and drives:

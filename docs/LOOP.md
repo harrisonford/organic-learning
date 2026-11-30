@@ -3075,3 +3075,7 @@ Still Kris's own:
   nothing in either design. Started `organic-dev-stretchg150` (the stretches' areas at about 3% answering, from cortex's
   few percent). Survey in: docs/RESEARCH_WORD_UNITS.md (leaky traces mix context; reset at edges; grounding; adaptation;
   local surprise). Joined life at 1 h: 0.518 (reads the top area, at chance: to be redone reading the stretch level).
+- 2026-11-30 14:49 Stopped `organic-dev-join4k` at 1.5 h (at chance throughout: it read the top area, which carries
+  no word) and started `organic-dev-jstretch` (JoinedStretch: the joining area reads area 1 over the last two stretches
+  with the picture; 3% answering; 4 h, a check an hour). The rungs' birth exams requeued alone (`organic-dev-examc-birth`).
+  Running: adapt4096, l65536, stretchg150, jstretch, examc-birth.

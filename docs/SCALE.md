@@ -314,3 +314,13 @@ not, the competition throws away what the area learned.
   Poulet 2012), area 1 as before; two hours; exams in context, activity and drive. Predicted (14:45): area 2's activity
   near its drive (0.33 or better); areas 3 and 4 under 0.45 if area 2's units now carry the word up; at chance if
   their own learning is the limit.
+
+**The first joined life, stopped at 1.5 h (14:48)**: looking while listening 0.508 at birth, 0.526, 0.518, 0.503 at
+0.5, 1 and 1.5 h: at chance throughout. It read the top trace area, which carries no word (drives at chance), so there
+was nothing to bind; kept as the record of that design fault. **Built and started 14:48: `JoinedStretch`**
+(organic/develop.py; experiments/develop_joined_stretch.py): the joining area reads, at each stretch, area 1 over the
+halves of the last two stretches (the input that holds the word: area 1 is at the front's 0.22), with the picture in
+view; the stretches' areas and the joining area at about 3% answering; four hours, a check every hour (looking while
+listening and the joining area's ABX, words heard inside their captions). Predicted (14:48): looking while listening
+above 0.55 by four hours if seeing the thing while its name is said binds them here; at chance if two stretches of
+area 1 are still too far from a word for 4 hours of captions to bind.

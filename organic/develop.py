@@ -547,10 +547,10 @@ class StretchPath(_Portable):
                     v = xp.concatenate(self.chain)
                     a4 = self.areas[3].step((v / (xp.linalg.norm(v) + 1e-8))[None], learning=learning, plastic=p2)[0]
                 if getattr(self.areas[1], "keep_drive", False):  # exams only: the drives before the competition
-                    out.append((self.t0 + m, a2, a3, a4, (self.areas[1].last_drive[0], self.areas[2].last_drive[0] if a3 is not None else None,
-                                                          self.areas[3].last_drive[0] if a4 is not None else None)))
+                    out.append((self.t0 + m, a2, a3, a4, x[0], (self.areas[1].last_drive[0], self.areas[2].last_drive[0] if a3 is not None else None,
+                                                                self.areas[3].last_drive[0] if a4 is not None else None)))
                 else:
-                    out.append((self.t0 + m, a2, a3, a4))
+                    out.append((self.t0 + m, a2, a3, a4, x[0]))
             self.done = b
             i += 1
         self.cuts = [c for c in self.cuts if c >= self.done]
@@ -558,3 +558,51 @@ class StretchPath(_Portable):
 
     def synapses(self):
         return sum(a.synapses() for a in self.areas)
+
+
+
+class JoinedStretch(_Portable):
+    """The stretch path and an area that joins it with what is in view (2026-11-30 14:46; docs/SCALE.md section 9).
+
+    The first joining area (Joined) read the top trace area, which turned out to carry no word (chance in its drive and
+    its activity), so it had nothing to bind. This one reads, at each stretch, what the stretch areas are given: area 1's
+    activity over the halves of the last two stretches (a pause leaves one), with the picture in view as on and off
+    lines, each part at unit length (docs/RESEARCH_WORD_UNITS.md: grounding in what is seen is what brings word units in
+    speech models). Same rule as every area; GAIN_UP as the stretch areas'. `expected_sight` as Joined's."""
+
+    def __init__(self, sizes=(4096, 4096, 4096, 4096), join=16384, fan=128, sight_dim=4096, gain_up=None, seed=0, C=10,
+                 xp=np, **kw):
+        self.xp, self.C, self.sight_dim = xp, C, sight_dim
+        self.sound = StretchPath(sizes=sizes, fan=fan, seed=seed, C=C, gain_up=gain_up, xp=xp, **kw)
+        self.off = 4 * sizes[0]  # two stretches of two halves of area 1
+        up = {k: v for k, v in kw.items() if k not in ("gate",)}
+        if gain_up:
+            up["gain"] = gain_up
+        self.join = Area(join, self.off + 2 * sight_dim, fan=fan, seed=seed * 100 + 50, xp=xp, **up)
+        self.run = []
+
+    def step(self, frames, sight=None, learning=True):
+        xp = self.xp
+        out1, closed = self.sound.step(frames, learning=learning)
+        if sight is None:
+            V = xp.zeros(2 * self.sight_dim, xp.float32)
+        else:
+            v = xp.asarray(sight, xp.float32)
+            V = xp.concatenate([xp.maximum(v, 0), xp.maximum(-v, 0)])
+            V = V / (xp.linalg.norm(V) + 1e-8)
+        joined = []
+        for ev in closed:
+            x = ev[4]
+            self.run = ([] if len(self.sound.chain) <= 1 else self.run[-1:]) + [x]
+            R = xp.concatenate(([xp.zeros_like(x)] if len(self.run) < 2 else []) + self.run)
+            R = R / (xp.linalg.norm(R) + 1e-8)
+            J = self.join.step(xp.concatenate([R, V])[None], learning=learning,
+                               plastic=self.sound.areas[0].recent_mature if self.sound.gate else 1.0)[0]
+            joined.append((ev[0], J))
+        return out1, closed, joined
+
+    def expected_sight(self, a):
+        return Joined.expected_sight(self, a)
+
+    def synapses(self):
+        return self.sound.synapses() + self.join.synapses()
