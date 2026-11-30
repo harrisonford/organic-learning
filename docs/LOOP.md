@@ -87,10 +87,10 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   out/bench/live_childhood_many_s0.log. Said before: VISION.md 02:16 (made for the whole cut set; this life has a third).
 - **`organic-fetch-ln-audio`** (2026-11-29 22:12; about a day): Localized Narratives' COCO audio → ~/datasets/localized_narratives/audio
   (log out/monitor/fetch_ln_audio.log; resumable).
-- **`organic-childhood-full`** (queued 2026-11-30 04:40; out/tmp/childhood_full.sh): waits for CUTTER DONE and for
+- **`organic-childhood-full`** (queued 2026-11-30 03:25; out/tmp/childhood_full.sh): waits for CUTTER DONE and for
   organic-childhood-many to end, then the same curriculum with every cut word (levels at 20,000 to 80,000) →
   out/live_raised_full/, log out/bench/live_childhood_full_s0.log. The two lives differ in the cut words alone.
-- **`organic-cut-words`** (restarted 2026-11-30 04:33 with one worker, eight threads, renewed every 400 tasks, writing
+- **`organic-cut-words`** (restarted 2026-11-30 03:24 with one worker, eight threads, renewed every 400 tasks, writing
   every batch, MemoryMax 3.5G; three workers were killed at 6.3 GB at 02:50, two at 4.6 GB at 03:23; about ten hours
   more; resumable; prints CUTTER DONE at the end): single words cut from SpokenCOCO by
   many voices → ~/datasets/spokencoco/words/ and words/index.jsonl (log out/monitor/cut_words.log). 15,510 cut by 02:50.
@@ -371,7 +371,7 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 - (READ 04:30: A 0.031 / 0.061, B 0.031 / 0.055.) **`organic-stream-relay-learns`, `-born`** (2026-11-28 03:45; MemoryMax 2600M each; about 40 minutes): the organ
   inside the stream brain with the relay a circuit learning on the clock, kept from the all-live probe (A) or born
   random with the brain (B) → out/bench/stream_kinds_top2_relay_learns_s0.log, ..._relay_born_s0.log. Said before:
-  VISION.md 03:45 (A 0.034-0.040 and 0.052-0.062; B within a tenth of A). If B holds, the circuit goes on the page.
+  VISION.md 03:19 (A 0.034-0.040 and 0.052-0.062; B within a tenth of A). If B holds, the circuit goes on the page.
 - (READ 03:24: 0.079.) **`organic-online-all-live`** (2026-11-28 02:26; MemoryMax 2600M; about 50 minutes): the second reader's ear with
   bands fading over 0.5 s and the relay a circuit, the circuit's evenness at every checkpoint →
   out/bench/grounded_online_top2_live0.5_circuit_s0.log. Said before: VISION.md 02:26 (0.074-0.084).
@@ -622,8 +622,8 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
 2. **The curriculum**: single words with the thing in view → short phrases → sentences → narratives with pointing →
    video with speech; each step examined on the page exam before the next.
 3. **Words out as typing**: the brain types the word it has in mind (letters, chosen whole, order playing it out).
-   Built 03:45 (LIVE.md decision 35, last item; experiments/typing_exam.py): read it on the childhood's brain at its
-   levels (SHOW=0 and SHOW=1, N=100, WAIT=60), said before in VISION.md 03:45. Then: infants' answering gaps against the
+   Built 03:19 (LIVE.md decision 35, last item; experiments/typing_exam.py): read it on the childhood's brain at its
+   levels (SHOW=0 and SHOW=1, N=100, WAIT=60), said before in VISION.md 03:19. Then: infants' answering gaps against the
    drive's 17 s (literature), before the page has it.
 4. **On the page, after Kris says yes**: the fast link and the rests (three draws: a name kept 0.91 vs 0.61).
 **NOW (2026-11-29 05:54, after Kris's page test of the 28th at 22:40 and the night's work; rules 11 and 12).**
@@ -2314,7 +2314,7 @@ Still Kris's own:
 - 2026-11-28 03:46 Health at 03:22: all healthy (8.0 GB available; tagb_s1 at 100,000). **Every piece live at
   once: 0.079 against 0.090** (said 0.074-0.084; VISION.md 03:24; memoize); the circuit's evenness flat at 222-225
   from the first checkpoint, so "still settling" was wrong. **How much sound the circuit needs**
-  (`experiments/relay_circuit_settle_check.py`; VISION.md 03:45; memoize): at rest after three minutes; on a new
+  (`experiments/relay_circuit_settle_check.py`; VISION.md 03:19; memoize): at rest after three minutes; on a new
   voice 79% at once and level within a minute; 76% kept on the voice it left (I said 90%). LIVE.md decision 14
   corrected. `organic/hear_stream.py`: a circuit relay can learn on the clock (`relay_learns`) and beside it
   (`relay_later`); a row through the circuit 0.06 ms. Two stream runs started (above). `relay_learns="sound"`: the circuit
@@ -2872,14 +2872,14 @@ Still Kris's own:
 - 2026-11-30 02:16 Eye codes done (checked against the cortex: identical). Cutter restarted with three workers. Video words
   extracted (words said alone with their frames). The most trained brain's childhood queued to start after the cutter,
   said before.
-- 2026-11-30 03:16 The cutter (three workers) was killed for memory at 02:50 with 15,510 words cut, and the queued
+- 2026-11-30 03:13 The cutter (three workers) was killed for memory at 02:50 with 15,510 words cut, and the queued
   childhood took that as the cutter's end and started with a third of the cut words (12,556 of the raising voices') and all
   the video words (32,604; 10,115 said alone): 66,628 captions in all. Kept running (it answers whether the curriculum
   works, sooner); the cutter restarted with two workers beside it; a childhood on the whole cut set follows when it is done.
-- 2026-11-30 03:46 **The typed voice built** (the drive's turn types the word form most excited by what was heard in
+- 2026-11-30 03:19 **The typed voice built** (the drive's turn types the word form most excited by what was heard in
   the last seconds and what is in view; organic/stream.py `type_voice`; the page shows it, committed in kid-a, not built
   or hosted). Smoke on the young childhood brain: 0 of 10, the turn 17 s after the word. Exam at the childhood's levels.
-- 2026-11-30 04:35 **The drive answers by its own clock**: after a word, 25 s; with a parent talking, never. Infants
+- 2026-11-30 03:25 **The drive answers by its own clock**: after a word, 25 s; with a parent talking, never. Infants
   answer within ~1 s (Hilbrink 2015). Arousal raised by a heard voice added behind a switch (`voice_drive["R"]`, c 500,
   2 s): a talking parent answered in 0.84 s. Typing exam on the young childhood brain: the word heard typed 0.20 (chance
   0.06), the turn 8 s after a word with arousal, 14 without. The cutter killed again (two workers, 4.6 GB at 03:23):

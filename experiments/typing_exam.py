@@ -1,4 +1,4 @@
-"""What the brain types on the page when a stranger names a thing (2026-11-30 03:45; LIVE.md decision 35: its voice is
+"""What the brain types on the page when a stranger names a thing (2026-11-30 03:19; LIVE.md decision 35: its voice is
 typed text). The page's own way, not the forms exam's shortcut: a stranger's cut word (experiments/world/cut_words.py,
 speakers never heard) comes in through the ear at the clock's pace, then the room's quiet; the drive to call
 (organic/stream.py `voice_drive`, held down while the voice sounds) builds until the turn comes, and in it the brain
@@ -9,7 +9,7 @@ Nothing learns. Read: the word typed is the word heard; how long after the word 
 
 SHOW=1: the word's photograph (its caption's, at the eye's size) is in view while it is said and after; SHOW=0: nothing
 in view (the sound alone). WAIT: the most seconds waited for a turn (40). AROUSAL=1: the drive with the arousal a voice
-raises (organic/stream.py, 2026-11-30 04:20). Each word comes after a quiet of 3 to 30 s (at random), the drive living
+raises (organic/stream.py, 2026-11-30 03:22). Each word comes after a quiet of 3 to 30 s (at random), the drive living
 it alone first, as on the page, where a word comes whenever it comes.
 """
 import json, os, shutil, sys, time, wave

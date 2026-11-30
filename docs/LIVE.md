@@ -117,7 +117,7 @@ More decisions:
     to the speaker (it gives 0.082 against 0.090 on the benchmark) but needs hours of sound to settle; not on the
     page yet. **Corrected 2026-11-28 03:45:** "hours" was a guess and is wrong. Measured: born random, the circuit
     is at rest after three minutes of sound, and on a new voice it is level with that voice's own circuit within
-    a minute (VISION.md 03:45). It also forgets the voice it left as fast. What is not known yet is whether the
+    a minute (VISION.md 03:19). It also forgets the voice it left as fast. What is not known yet is whether the
     sound kinds, founded on the relay's code, follow a relay that moves; two runs are measuring that, and the
     circuit goes on the page when they are read (`relay_learns`, `relay_later` in `organic/hear_stream.py` are
     built for it).
@@ -347,7 +347,7 @@ from the network so we start with single words but keep in mind the curriculum w
 - **A new brain raised on far more**: many voices, single words first, then the curriculum's steps (phrases,
   sentences, narratives with pointing, captioned video). Data stays on this machine; no voice of anyone is published.
 - His question on the fast link and the rests was not clear to him: to be explained plainly and asked again.
-- **(2026-11-30 03:45) The typed voice, built, not hosted.** The turn is the call it had (the drive to vocalise of
+- **(2026-11-30 03:19) The typed voice, built, not hosted.** The turn is the call it had (the drive to vocalise of
   decision 24, held down while someone speaks); in it the mouth stays shut and it types, a key every 0.15 s, the word
   form (organic/word_forms.py) most excited by what it heard in the last seconds (`mind_trace`: the sound units' firings
   fading over 8 s, verbal short-term memory after Peterson and Peterson 1959) and what its eye holds. Its own keys are

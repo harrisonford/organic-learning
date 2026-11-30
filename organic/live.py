@@ -225,7 +225,7 @@ class LiveBrain:
                 "hearing": round(float(np.mean(self.sound_held)), 2) if self.sound_held else 0.0,  # share of the last second its ear held to be sound
                 # with a drive to vocalise (organic/stream.py `voice_drive`): how far it stands towards its threshold
                 "drive": (round(float(np.clip(b.voice_drive["D"] / 1000.0, 0, 1)), 2) if getattr(b, "voice_drive", None) else None),
-                # (2026-11-30 03:40) with the voice as keys: what it has typed lately, and how far its last word stood out
+                # (2026-11-30 03:17) with the voice as keys: what it has typed lately, and how far its last word stood out
                 # from the other forms when it was chosen
                 "typing": bool(getattr(b, "type_voice", False) and getattr(b, "word_forms", None) is not None),
                 "typed": getattr(self, "typed_out", ""), "typed_stand": getattr(self, "typed_stand", None),
@@ -330,7 +330,7 @@ class LiveBrain:
                     on_breath = getattr(b, "breath_voice", False)  # then a gesture is only a mark; the sound comes as it is made
                     pcm = (np.clip(b.said_pcm, -1, 1) * 32767).astype("<i2").tobytes() if (b.said_pcm is not None and not on_breath) else b""
                     self.emit({"kind": "voice", "gesture": int(e[1]), "f1": float(f1), "f2": float(f2), "pcm": pcm})
-                elif e[0] == "word":  # (2026-11-30 03:40) a word chosen to be typed (organic/stream.py `_begin_typing`)
+                elif e[0] == "word":  # (2026-11-30 03:17) a word chosen to be typed (organic/stream.py `_begin_typing`)
                     self.count["words"] = self.count.get("words", 0) + 1
                     self.typed_stand = round(float(e[2]), 2)
                 elif e[0] == "key":  # one of its keys, typed now: kept for the page (the state's "typed")

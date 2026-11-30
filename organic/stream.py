@@ -227,7 +227,7 @@ class StreamBrain:
         self.word_forms, self.run = WordForms(n, len(self.sight.x) if getattr(self.sight, "x", None) is not None else 4096, cap=cap), b""
 
     def _begin_typing(self, events):
-        """(2026-11-30 03:40) The turn has come (the drive's call) and the voice is the keys: the word form most excited by
+        """(2026-11-30 03:17) The turn has come (the drive's call) and the voice is the keys: the word form most excited by
         what is in mind (the sounds heard in the last seconds, `mind_trace`, and what the eye holds) is chosen whole and
         will be played out key by key (organic/word_forms.py `choose`). Sound units under the floor that counts a trace
         as live elsewhere (0.02) are not in mind. Its own keys are not read back (as its own voice is taken out of what
@@ -293,7 +293,7 @@ class StreamBrain:
                 self.kind_trace[i] += w[0] if w else 1.0
                 events.append(("kind", i))
                 if getattr(self, "type_voice", False):
-                    # (2026-11-30 03:40) what was heard stays in mind for some seconds (`mind_tau`), longer than the trace
+                    # (2026-11-30 03:17) what was heard stays in mind for some seconds (`mind_tau`), longer than the trace
                     # that ties a sound to what the eye holds: verbal short-term memory, unrehearsed, is mostly gone in
                     # 15 to 20 s (Peterson and Peterson 1959; an exponential through their curve: about 8 s). It is what
                     # the word typed when the turn comes is chosen by (`_begin_typing`).
@@ -785,10 +785,10 @@ class StreamBrain:
                 vd["A"] += 10 * (-0.001 * vd["A"] + 0.0002 * heard)
             vd["D"] += 10 * (0.0003 * abs(vd["D"]) - vd["A"]) + 0.5 * np.sqrt(10.0) * float(self.rng.standard_normal())
             if "R" in vd:
-                # (2026-11-30 04:20) A heard voice also raises arousal, on a slower timescale, and arousal feeds the
+                # (2026-11-30 03:22) A heard voice also raises arousal, on a slower timescale, and arousal feeds the
                 # drive: so a voice holds the call down while it lasts and brings it on for the seconds after. Without
                 # it the drive answers only by its own clock: a parent talking twelve times a minute holds it silent for
-                # good, and after one word it calls some 25 s later (out/tmp drive simulations, docs/VISION.md 04:20).
+                # good, and after one word it calls some 25 s later (out/tmp drive simulations, docs/VISION.md 03:22).
                 # In infants of 3 to 5 months a voice brings vocalising on (a third of their sounds overlap the
                 # mother's) and they answer within about a second of her stopping (medians 0.3 to 0.9 s at 3 months,
                 # Hilbrink, Gattis and Levinson 2015; about 1 s across 26 studies, Nguyen et al. 2022); in marmosets the
@@ -805,7 +805,7 @@ class StreamBrain:
                 events.append(("call", 0))
                 if typing_voice:
                     self._begin_typing(events)
-            # (2026-11-30 03:40) with `type_voice` the voice is the keys (LIVE.md decision 35: "su voz es typear texto en
+            # (2026-11-30 03:17) with `type_voice` the voice is the keys (LIVE.md decision 35: "su voz es typear texto en
             # la pantalla por ahora"): the call is the turn, the mouth stays shut, and a word is typed in it
             gate = calling and not typing_voice
         if typing_voice:
