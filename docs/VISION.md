@@ -9589,3 +9589,32 @@ after 4–9 s of nothing. Two minutes of brain time, to see it run and read wher
 - the words it types are a word of the picture's caption **0.05–0.15** of the time and a word of the partner's last
   turn **0.10–0.30** (the word just heard is what is in mind: an echo, an observation, not a target);
 - a synthetic voice is a voice it has never heard: its words may come out worse than for the strangers' cut words.
+
+### 2026-11-30 09:53 — The forms' timing bench: timing hardly matters; captions bring "on", "of", "and"
+
+experiments/forms_timing_bench.py (VISION.md 07:17, said before): fresh word forms on the level-20,000 brain (its ear
+and links frozen), 6,000 cut words of the raising voices, then 2,000 of their captions; the typing exam after each
+(the same 100 strangers' words, arousal on). Strict / any word of the sentence:
+
+| | after the words: alone | in a sentence | after the captions: alone | in a sentence | forms |
+|---|---|---|---|---|---|
+| trace 2.0 s (as built) | 0.44 | 0.12 / 0.12 | 0.31 | 0.00 / 0.24 | 64 → 1,089 |
+| trace 0.3 s | 0.44 | 0.14 / 0.15 | 0.35 | 0.00 / 0.28 | 64 → 1,089 |
+| the life's own forms (level 20,000) | 0.39 | 0.09 / 0.11 | | | 820 |
+
+Against what was said: 0.3 better on the word alone by 0.05–0.15, **no** (equal); on the sentence +0.02–0.08, at the
+floor (+0.02, within noise); after the captions 2.0 falls 0.05–0.10, **a little more** (0.13); 0.3 holds, **no** (falls
+0.09); the sentence rises to 0.12–0.20 with 0.3, **no** (0.00 strict). **Readings:**
+1. When a form's links are made matters little here: 0.3 s is ahead by 0.02–0.04 everywhere, inside the noise.
+2. **Forms made from the cut words alone beat the life's forms** (0.44 against 0.39 alone; 0.12–0.14 against 0.09 in a
+   sentence) though they met only 6,000 words: the life's forms also met 32,604 video words (the sound tags among them,
+   04:47) and these did not help.
+3. **The captions teach the small words**: after 2,000 captions the word typed for a stranger's sentence is "on", "of",
+   "and", "in", "with", "the", "sitting" (strictly 0.00; "any word of the sentence" 0.24–0.28 only because those words are
+   in every sentence), and the word alone falls by 0.09–0.13. The forms do recognise what is in the sentence; what they
+   recognise is what is said most. Children say such words late although they hear them most: how early a word is said
+   follows how concrete it is more than how frequent (age of acquisition norms, e.g. Braginsky et al. on Wordbank). A
+   form that stands for nothing seen (its link to sight no different from the mean) is heard but not said. A cheap
+   check first: the forms' sight-link spread for "on", "of", "the" against "dog", "pizza".
+This matters for the childhood of decision 37: child-directed speech is full of small words, and the typed voice would
+say them.

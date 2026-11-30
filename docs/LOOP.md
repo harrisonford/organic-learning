@@ -3000,3 +3000,8 @@ Still Kris's own:
   non-child part, for the typed voice; read as a child is: looking while listening, CDI vocabulary, turn gaps).
   `organic-childhood-full` (the queued old-design life) stopped by its unit name: replaced by this childhood.
 - 2026-11-30 09:24 The bibliography consolidated (by an agent): docs/paper/BIBLIOGRAPHY.md and bibliography.bib: 3,523 distinct works from 4,989 citations in 131 files (code comments included); read in full 598, abstract 2,208, listed only 426, from memory 74, not stated 217; 88 on the paper's checklist; 28 with disagreeing details, 968 unverified in the .bib; 708 without a title in any source. Kept whole for the paper(s).
+- 2026-11-30 09:53 Forms timing bench READ (VISION.md 09:53): trace 0.3 vs 2.0 s within noise; forms from cut
+  words alone 0.44 alone / 0.12–0.14 in a sentence (better than the life's 0.39 / 0.09); after 2,000 captions the
+  answers to sentences are "on", "of", "and" and the word alone falls 0.09–0.13. Next on it: whether a form's sight-link
+  spread separates small words from things (children say concrete words first). Brains in out/tmp/forms_bench_* kept
+  for that check.
