@@ -3102,3 +3102,8 @@ Still Kris's own:
   Probe running: outstars from area 1 and area 2 to sight (experiments/develop_outstar_probe.py, `organic-dev-outstar`).
 - 2026-11-30 18:03 Outstars from 4 h of captions: looking 0.522 (area 1), 0.505 (area 2): chance; the long life at 4 h
   0.522. Probe running: outstars from 15,000 single words heard alone with their photographs (`organic-dev-outstarw`).
+- 2026-11-30 18:34 **Words alone with their things bind**: outstars from 15,000 single words with their photographs give
+  looking while listening 0.574 (area 1) / 0.570 (area 2) on strangers' words in their captions (captions alone: 0.52 /
+  0.505; the eye's ceiling 0.71). Control running: the same at birth (`organic-dev-outstarwb`). Next: the sound-to-sight
+  outstar as a part of the developing brain (sparse: each sound unit keeps its strongest sight lines), and a life in the
+  childhood's proportions (single words and naming moments among sentences).

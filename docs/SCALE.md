@@ -406,3 +406,15 @@ named thing is in view about half the time) are that diet. **Probe running (`org
 grown from 15,000 single words cut from the raising speakers' captions, each heard alone with its photograph.
 Predicted (18:02): area 1 or 2 above 0.55 if words heard alone with their things are what binding needs; at chance if
 the sound codes themselves do not hold a word across voices well enough to bind.
+
+**18:33: words heard alone with their things bind.** Outstars grown from 15,000 single words of the raising
+speakers, each heard alone (0.3 s of quiet either side) with its caption's photograph, on the 4-hour stretch-joined
+brain's sound path: looking while listening on strangers' words inside their own captions **0.574 from area 1, 0.570
+from area 2** (1,200 words; chance 0.5, the standard error about 0.014; the eye's ceiling 0.71); best skis 0.93,
+broccoli 0.81, sheep 0.80, sandwich 0.77; worst bench, dog, elephant, cake 0.33-0.35. From 3,361 captions (four hours,
+about 33,000 words heard but each inside a sentence of ten with one photograph): 0.522 and 0.505. Prediction (18:02):
+**right**. The same rule binds when the words come as a caregiver's naming does (alone, with the thing in view), and
+not when they come inside sentences: what the childhood's days give (about 9% single words in the talk to a child; the
+named thing in view about half the time at 12-18 months) is what binding needs, as infants show (words learned from
+naming moments first). The long life at six hours: 0.525. Control running: the same probe on the brain at birth (is
+the sound path's learning needed for it, or does its chance wiring do?).
