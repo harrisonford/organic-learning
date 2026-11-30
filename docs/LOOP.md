@@ -2857,6 +2857,6 @@ Still Kris's own:
   done. Next: the curriculum childhood (cut words first, then many voices' captions with the diet).
 - 2026-11-30 00:38 The curriculum childhood (READER=many: cut words first, then many voices' captions with the diet) built
   and smoke-tested; eye codes cached for all photographs. The first raising starts when the cutter ends (~07:00).
-- 2026-11-30 01:30 **Word forms (the brain's typing) built and read on a small life:** a stranger's cut word heard chooses
+- 2026-11-30 01:14 **Word forms (the brain's typing) built and read on a small life:** a stranger's cut word heard chooses
   itself 0.13 (0.23 with forms weighed by ripeness, adopted); photographs 0.02. The big curriculum life will have them.
 

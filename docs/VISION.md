@@ -9359,7 +9359,7 @@ for 592,187 captions). The eye's codes of every COCO train2017 photograph are be
 reads them from there. **The first raising waits for the cutter** (about 07:00): the words of 36,000 or so raising
 speakers' captions, then 20,000 captions of about a thousand voices: about thirteen hours of life.
 
-### 2026-11-30 01:30 — What it would type: word forms, first reading (a small life)
+### 2026-11-30 01:14 — What it would type: word forms, first reading (a small life)
 
 **Built** (organic/word_forms.py; `FORMS=1` in the childhood): the brain's voice as typing (decision 35). A run of keys
 between spaces becomes a form the second time it is met; each form keeps a trace for two seconds once typed to it,

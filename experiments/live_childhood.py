@@ -194,7 +194,7 @@ live = LiveBrain(seed=SEED, home=HOME, emit=lambda e: None, ear_units=os.environ
 live.sight.stop = True
 b, held = live.brain, Held()
 if os.environ.get("FORMS", "0") != "0":
-    b.give_word_forms(int(os.environ.get("FORMS_CAP", 4096)))  # (2026-11-30 00:50) what it will type (organic/word_forms.py)
+    b.give_word_forms(int(os.environ.get("FORMS_CAP", 4096)))  # (2026-11-30 00:42) what it will type (organic/word_forms.py)
 b.sight_later = held
 ear = b.kinds_ear
 
@@ -309,7 +309,7 @@ def read(n, sound_n):
 
 
 def forms_exam(n):
-    """(2026-11-30 00:50) What it would type. Strangers' cut words (speakers never heard; experiments/world/cut_words.py):
+    """(2026-11-30 00:42) What it would type. Strangers' cut words (speakers never heard; experiments/world/cut_words.py):
     the word heard, nothing learning; the form chosen by the sound units' trace is the word? And photographs never
     seen: the form chosen by what the eye holds is one of its caption's words?"""
     wf = getattr(b, "word_forms", None)

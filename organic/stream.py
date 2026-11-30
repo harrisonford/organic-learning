@@ -221,7 +221,7 @@ class StreamBrain:
         self.letters, self.typed, self.typed_at = TraceLink(units, tau), b" ", self.t
 
     def give_word_forms(self, cap=4096):
-        """(2026-11-30 00:45) Word forms (organic/word_forms.py): what the brain will type (LIVE.md decision 35)."""
+        """(2026-11-30 00:41) Word forms (organic/word_forms.py): what the brain will type (LIVE.md decision 35)."""
         from .word_forms import WordForms
         n = len(self.kind_trace) if getattr(self, "kind_trace", None) is not None else 0
         self.word_forms, self.run = WordForms(n, len(self.sight.x) if getattr(self.sight, "x", None) is not None else 4096, cap=cap), b""
@@ -230,7 +230,7 @@ class StreamBrain:
         """A letter typed now. A pause of two seconds, or a new line, begins a new run (as a space does)."""
         import zlib
         if getattr(self, "word_forms", None) is not None:
-            # (2026-11-30 00:45) a run of keys between spaces (or a new line, or a pause) is met as a word form
+            # (2026-11-30 00:41) a run of keys between spaces (or a new line, or a pause) is met as a word form
             if self.t - self.typed_at > 2.0 or byte in (10, 13, 32):
                 self.word_forms.met_form(self.run.decode("latin-1"))
                 self.run = b""

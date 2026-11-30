@@ -1,4 +1,4 @@
-"""Word forms: what the brain types (2026-11-30 00:45; LIVE.md decision 35: "su voz es typear texto en la pantalla por
+"""Word forms: what the brain types (2026-11-30 00:41; LIVE.md decision 35: "su voz es typear texto en la pantalla por
 ahora").
 
 A word as one unit chosen whole, then played out key by key (docs/RESEARCH_SEQUENCES.md: chunks and competitive
@@ -105,9 +105,9 @@ class WordForms:
             v = np.asarray(sight, np.float32) - (self.sight_sum / self.total).astype(np.float32)
             L = self.sight[ok] / t - (self.sight_sum / self.total).astype(np.float32)[None, :]
             score += (L @ v) / (np.linalg.norm(L, axis=1) * np.linalg.norm(v) + 1e-8)
-        # (2026-11-30 01:30) a form counts by how ripe it is: 1 - exp(-use / (4 x the median form's use)). A form met a
+        # (2026-11-30 01:13) a form counts by how ripe it is: 1 - exp(-use / (4 x the median form's use)). A form met a
         # few times has a link of a few moments, noisy, and as built such forms won too often (a small life: the heard
-        # word first 0.13 as built, 0.23 with ripeness; out/tmp/forms_variants.py, VISION.md 01:30). The scale is the
+        # word first 0.13 as built, 0.23 with ripeness; out/tmp/forms_variants.py, VISION.md 01:14). The scale is the
         # brain's own (its forms' median use); the 4 mine.
         ripe = 1 - np.exp(-self.time[ok] / (4 * max(float(np.median(self.time[ok])), 1e-6)))
         score = score * ripe.astype(np.float32)
