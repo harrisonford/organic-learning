@@ -418,3 +418,11 @@ not when they come inside sentences: what the childhood's days give (about 9% si
 named thing in view about half the time at 12-18 months) is what binding needs, as infants show (words learned from
 naming moments first). The long life at six hours: 0.525. Control running: the same probe on the brain at birth (is
 the sound path's learning needed for it, or does its chance wiring do?).
+
+**18:42: a control the 18:33 reading lacked.** A sight brought to mind that is much the same whatever is heard can
+still favour the photographs that name things over the distractors (photographs of named things are alike), so
+"looking while listening above 0.5" can be a bias, not a binding. Every looking-while-listening exam now gives, beside
+each word's own result, the same with another word's brought-to-mind sight; the binding is the difference. A smoke of
+the new life (two minutes, 200 words) showed why: area 1 0.580 against 0.510 with another word's sight. The 18:33
+numbers (0.574, 0.570) are rerun with the control (`organic-dev-outstarc`: learned and birth sound paths, single
+words; and captions), and stand unconfirmed until then.

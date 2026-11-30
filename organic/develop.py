@@ -606,3 +606,36 @@ class JoinedStretch(_Portable):
 
     def synapses(self):
         return self.sound.synapses() + self.join.synapses()
+
+
+class SightLinks(_Portable):
+    """Each unit of a sound area learns the mean of what is in view while it is active: an outstar (Grossberg), grown
+    by co-occurrence (2026-11-30 18:39; docs/SCALE.md 18:33: from words heard alone with their things it binds, looking
+    while listening 0.57, where the joining area bound nothing). What a heard sound brings to mind of sight is the
+    active units' mean sights weighted by their activity, less the mean of all sight (`expected`). Each unit's mean is a
+    running average (its rate falls with its use, as every area's). Stored densely here (units x sight lines: 134 MB at
+    4,096 units); a sparse form (each unit keeping its strongest sight lines) is the next step for larger areas."""
+
+    def __init__(self, n, dim=8192, xp=np):
+        self.xp, self.n, self.dim = xp, n, dim
+        self.S = xp.zeros((n, dim), xp.float32)
+        self.c = xp.zeros(n, xp.float32)
+        self.mean = xp.zeros(dim, xp.float32)
+        self.seen = 0.0
+
+    def learn(self, a, v):
+        xp = self.xp
+        i = xp.nonzero(a > 0)[0]
+        if i.size:
+            self.S[i] += a[i][:, None] * v[None, :]
+            self.c[i] += a[i]
+        self.seen += 1.0
+        self.mean += (v - self.mean) / self.seen
+
+    def expected(self, a):
+        xp = self.xp
+        i = xp.nonzero(a > 0)[0]
+        if not i.size:
+            return xp.zeros(self.dim, xp.float32)
+        M = self.S[i] / (self.c[i][:, None] + 1e-6)
+        return a[i] @ M - a[i].sum() * self.mean

@@ -101,7 +101,7 @@ toks = [t for ws in by_word.values() if len(ws) >= 8 for t in ws]
 toks = [toks[i] for i in sorted(np.random.default_rng(0).choice(len(toks), min(TOKENS, len(toks)), replace=False))]
 r2 = np.random.default_rng(1)
 hits = {1: [], 2: []}
-per = {}
+per, items = {}, []
 for t in toks:
     w = t["word"]
     yes = [i for i in held if w in said[i]]
@@ -131,12 +131,21 @@ for t in toks:
             if pre <= ev[0] < pre + L:
                 a2s += ev[1]
     tv, dv = onoff(np.asarray(eye[tgt], np.float32)) - mean_sight, onoff(np.asarray(eye[dis], np.float32)) - mean_sight
-    for lvl, (aa, M) in ((1, (a1s, M1)), (2, (a2s, M2))):
-        e = to_host(aa @ M - aa.sum() * ms)
-        x, y = float(e @ tv), float(e @ dv)
-        hits[lvl].append(1.0 if x > y else 0.5 if x == y else 0.0)
+    es = [to_host(aa @ M - aa.sum() * ms) for aa, M in ((a1s, M1), (a2s, M2))]
+    items.append((w, tv, dv, es))
+# (18:42) each word's own sight, and as the control another word's: a sight that is the same whatever is heard can still
+# favour the photographs that name things; the difference is the binding
+shuf = {1: [], 2: []}
+perm = np.random.default_rng(5).permutation(len(items))
+for k, (w, tv, dv, es) in enumerate(items):
+    j = next((int(x) for x in perm[k:].tolist() + perm[:k].tolist() if items[x][0] != w), k)
+    for lvl in (1, 2):
+        for store, e in ((hits, es[lvl - 1]), (shuf, items[j][3][lvl - 1])):
+            x, y = float(e @ tv), float(e @ dv)
+            store[lvl].append(1.0 if x > y else 0.5 if x == y else 0.0)
     per.setdefault(w, []).append(hits[2][-1])
-say(f"{TAG}: looking while listening by outstars, strangers' words in their captions: area 1 {np.mean(hits[1]):.3f}, area 2 {np.mean(hits[2]):.3f} "
+say(f"{TAG}: looking while listening by outstars, strangers' words in their captions: area 1 {np.mean(hits[1]):.3f}, area 2 {np.mean(hits[2]):.3f}; "
+    f"with another word's sight (the control) {np.mean(shuf[1]):.3f}, {np.mean(shuf[2]):.3f} "
     f"(chance 0.5; the frozen eye's ceiling for a perfectly bound word 0.71; {len(hits[1])} words)")
 best = sorted(((w, np.mean(v)) for w, v in per.items()), key=lambda kv: -kv[1])
 say("area 2 best", [(w, round(v, 2)) for w, v in best[:6]], "worst", [(w, round(v, 2)) for w, v in best[-4:]])

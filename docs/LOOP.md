@@ -3111,3 +3111,10 @@ Still Kris's own:
   by the local caregiver model in the household's synthetic voices, as cochlea frames, overnight (about 24,000 turns at
   ~0.4 a second). The partner restricted to the things in the picture after a fifth of the first turns named things not
   there. Next: the sound-to-sight outstar inside the developing brain, and a life on this talk with its pictures.
+- 2026-11-30 18:43 Built `SightLinks` (organic/develop.py: outstars, dense for now) and experiments/develop_named_life.py
+  (StretchPath raised on the caregiver's synthetic talk and captions, each with its picture; looking while listening
+  from outstars every hour). Found a missing control: a brought-to-mind sight that is the same for every word can still
+  favour named photographs; every looking-while-listening exam now also scores another word's sight (the 18:33 result
+  is unconfirmed until its rerun). Memory fell to 1.5 GB: stopped the uncontrolled birth probe and **paused
+  `organic-cut-words`** (resumable; 31,255 index lines, 15,497 words cut in this run); `organic-dev-outstarc` runs the
+  controlled probes (learned and birth, single words; captions).
