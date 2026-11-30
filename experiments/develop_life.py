@@ -118,7 +118,9 @@ def exam(path):
 
 
 PATHWAY = E("PATHWAY", "traces")  # (13:34) "stretch": organic/develop.py StretchPath (syllable-like stretches, runs of two and three)
-path = (StretchPath if PATHWAY == "stretch" else SoundPath)(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, xp=xp)
+GAIN_UP = float(E("GAIN_UP", 0)) or None  # (14:45) the stretch areas' inhibition (StretchPath gain_up)
+path = (StretchPath(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, gain_up=GAIN_UP, xp=xp) if PATHWAY == "stretch"
+        else SoundPath(sizes=SIZES, fan=FAN, seed=SEED, gate=GATE, adapt=ADAPT, adapt_tau=ADAPT_TAU, xp=xp))
 os.makedirs("out/develop", exist_ok=True)
 out = open(f"out/bench/develop_{TAG}.jsonl", "a")
 

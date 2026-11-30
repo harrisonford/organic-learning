@@ -98,6 +98,10 @@ if QUIET:
     for c in range(15):
         brain.step(np.repeat(quiet[None], C, 0), learning=False) if not joined else brain.step(np.repeat(quiet[None], C, 0), sight=None, learning=False)
     after_quiet = moment_state(brain)
+DRIVE = E("DRIVE", "0") == "1"  # (14:31) read each area's drive before the competition instead of its activity
+if DRIVE:
+    for a in sp.areas + ([brain.join] if joined else []):
+        a.keep_drive = True
 names = ["front"] + [f"area{i + 1}" for i in range(len(sp.areas))] + (["join"] if joined else [])
 dims = [sp.front.ring.shape[1] * len(sp.front.lags)] + [a.n for a in sp.areas] + ([brain.join.n] if joined else [])
 reps = [xp.zeros((len(toks), d), xp.float32) for d in dims]
@@ -127,15 +131,19 @@ for k, t in enumerate(toks):
         out = brain.step(fr[c: c + C], sight=None, learning=False) if joined else brain.step(fr[c: c + C], learning=False)
         if stretch:
             out, closed = out
-            for mm, a2, a3, a4 in closed:
+            for mm, a2, a3, a4, *drives in closed:
                 if pre <= mm < pre + L:
                     for i, A in ((2, a2), (3, a3), (4, a4)):
+                        if DRIVE and drives:
+                            A = drives[0][i - 2]
                         if A is not None:
                             reps[i][k] += A
-            out = [out]
+            out = [sp.areas[0].last_drive if DRIVE else out]
         if hi <= lo:
             continue
         reps[0][k] += sp.last_front[lo:hi].sum(0)
+        if DRIVE and not stretch:
+            out = [a.last_drive for a in sp.areas] + ([brain.join.last_drive] if joined else [])
         for i, A in enumerate(out):
             reps[i + 1][k] += A[lo:hi].sum(0)
 say("represented")
@@ -153,7 +161,7 @@ def abx(R, trip):
 
 
 res = {k: {nm: round(abx(R, v), 4) for nm, R in zip(names, reps)} for k, v in TRIP.items()}
-rec = {"tag": TAG, "mode": MODE, "moments": int(sp.areas[0].moments), "synapses": int(brain.synapses()), **res}
+rec = {"tag": TAG, "mode": MODE, "drive": DRIVE, "moments": int(sp.areas[0].moments), "synapses": int(brain.synapses()), **res}
 open("out/bench/develop_exam.jsonl", "a").write(json.dumps(rec) + "\n")
 for k, v in res.items():
     say(f"{k:12s} " + "  ".join(f"{nm} {x:.3f}" for nm, x in v.items()))

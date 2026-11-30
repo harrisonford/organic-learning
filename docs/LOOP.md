@@ -3070,3 +3070,8 @@ Still Kris's own:
   with the joined brain's exam in context. Memory at 2.5 GB with five GPU lives: nothing new started. PUBLISH.md:
   the scale section's items. Survey by an agent: docs/RESEARCH_WORD_UNITS.md (how cortex and models build syllable
   and word units across voices; why stacked Hebbian trace areas fail; ranked candidates).
+- 2026-11-30 14:46 Stretch path at 2 h in context: areas 2-4 at chance (prediction wrong). Drives: area 2's drive tells
+  words apart (0.31) while its answering units do not (0.46): too few answer (three in a thousand). Areas 3-4 learned
+  nothing in either design. Started `organic-dev-stretchg150` (the stretches' areas at about 3% answering, from cortex's
+  few percent). Survey in: docs/RESEARCH_WORD_UNITS.md (leaky traces mix context; reset at edges; grounding; adaptation;
+  local surprise). Joined life at 1 h: 0.518 (reads the top area, at chance: to be redone reading the stretch level).

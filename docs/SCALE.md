@@ -278,3 +278,39 @@ runs of stretches carry the word; at or above 0.40 if they do not. Running: `org
 exams in context and at birth), beside `organic-dev-adapt4096` (traces with adaptation), `organic-dev-join4k`
 (joining area), `organic-dev-l65536` (the 65,536 rung again: its exam had asked the GPU for 1.6 GB at once; ABX is
 now computed in parts).
+
+**The stretch path at two hours, in context (14:30; seed 0; four areas of 4,096):** word across voices: front 0.217,
+area 1 0.220, area 2 (one stretch) 0.459, area 3 (two) 0.489, area 4 (three) 0.491; speaker: 0.366, 0.319, 0.466,
+0.489, 0.489. Prediction (13:35): **wrong**; the stretches' areas are at chance like the trace areas. The joining life
+at one hour: looking while listening 0.518 (birth 0.508): nothing yet, and it reads the top trace area, which is at
+chance (a fault of the design: the survey's second point).
+
+**The survey** (docs/RESEARCH_WORD_UNITS.md, 14:25): the leaky traces mix in what came before (over a 300 ms word the
+word supplies about 60% of area 2's input, 18% of area 3's, 7% of area 4's: the measured order); cortex resets its
+theta at sound edges and keeps a few phonemes with how long ago each began; grounding in what is seen is what makes
+word segments appear in speech models; adaptation; local surprise. But the stretch path already resets at each
+stretch, and its areas are at chance too, so mixing is not the whole story. **A second reading (14:31), being tested:
+the code is too sparse to carry likeness.** About three units in a thousand answer (the inhibitory unit's gain of
+5,000, kept from the ear's bench); two voices saying one word bring different winners, which share nothing, so the
+cosine of A and X is as low as of B and X. The cochlea's dense frames keep likeness. Test running: the same exams
+read each area's drive before the competition (`DRIVE=1`): if the drive tells words apart and the answering units do
+not, the competition throws away what the area learned.
+
+**The drives (14:41-14:44; 800 words; DRIVE=1):** what each area's units are driven to before the competition.
+
+| | front | area 1 | area 2 | area 3 | area 4 |
+|---|---|---|---|---|---|
+| stretch path, word across voices: drive (activity) | 0.228 | 0.345 (0.220) | **0.313 (0.459)** | 0.473 (0.489) | 0.485 (0.491) |
+| trace path, word across voices: drive (activity) | 0.248 | 0.355 (0.240) | 0.344 (0.373) | 0.473 (0.470) | 0.478 (0.466) |
+
+- In the stretch path, **area 2's drive tells words apart (0.31) and its answering units do not (0.46)**: the competition
+  at three in a thousand throws away what the area learned. The 14:31 reading holds for area 2.
+- Areas 3 and 4 are at chance in their drives too, in both designs: what reaches them carries no word, and they have
+  learned none.
+- Area 1 is the other way round (its few answering units carry more than its drive, whose likeness is mostly shared
+  by all sounds).
+- Started 14:45: `organic-dev-stretchg150`, the stretch path with the stretches' areas' inhibition at 150 (about 3%
+  answering, measured 14:43; cortex answers a sound with a few percent of its neurons: Hromádka et al. 2008, Barth &
+  Poulet 2012), area 1 as before; two hours; exams in context, activity and drive. Predicted (14:45): area 2's activity
+  near its drive (0.33 or better); areas 3 and 4 under 0.45 if area 2's units now carry the word up; at chance if
+  their own learning is the limit.

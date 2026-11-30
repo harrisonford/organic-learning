@@ -186,6 +186,8 @@ class Area(_Portable):
             D = D - self.homeo * (self.use / (self.use.mean() + 1e-8) - 1)
         if self.adapt:
             D = D - self.adapt * D.std(axis=1, keepdims=True) * self.recent[None, :]
+        if getattr(self, "keep_drive", False):  # (14:31) for exams only: the drive before the competition
+            self.last_drive = D
         A = self.settle(D)
         if self.adapt:
             G = A / (A.max(axis=1, keepdims=True) + 1e-8)
@@ -444,14 +446,19 @@ class StretchPath(_Portable):
     area 3's or None, area 4's or None)."""
 
     def __init__(self, sizes=(4096, 4096, 4096, 4096), fan=128, seed=0, dt=0.01, C=10, smooth=5, half=5, min_len=5,
-                 top_tau=2.0, gate=True, xp=np, **kw):
+                 top_tau=2.0, gate=True, gain_up=None, xp=np, **kw):
         self.xp, self.C, self.smooth, self.half, self.min_len = xp, C, smooth, half, min_len
         self.frames = SoundPath(sizes=sizes[:1], fan=fan, seed=seed, C=C, gate=gate, xp=xp, **kw)
         n1, n2 = sizes[0], sizes[1]
+        # (14:45) GAIN_UP: the inhibition of the stretches' areas. At the bench's 5,000 about three units in a thousand
+        # answer a stretch; two voices saying one word then bring different winners that share nothing (area 2's drive
+        # told words apart at 0.31, its answering units at 0.46). Cortex answers a sound with a few percent of its
+        # neurons (Hromádka et al. 2008; Barth & Poulet 2012): 150 gives about 3% here (measured 14:43).
+        up = dict(kw, gain=gain_up) if gain_up else kw
         self.areas = [self.frames.areas[0],
-                      Area(n2, 2 * n1, fan=fan, seed=seed * 100 + 1, xp=xp, **kw),
-                      Area(sizes[2], 2 * n2, fan=fan, seed=seed * 100 + 2, xp=xp, **kw),
-                      Area(sizes[3], 3 * n2, fan=fan, seed=seed * 100 + 3, xp=xp, **kw)]
+                      Area(n2, 2 * n1, fan=fan, seed=seed * 100 + 1, xp=xp, **up),
+                      Area(sizes[2], 2 * n2, fan=fan, seed=seed * 100 + 2, xp=xp, **up),
+                      Area(sizes[3], 3 * n2, fan=fan, seed=seed * 100 + 3, xp=xp, **up)]
         self.front, self.traces, self.gate = self.frames.front, self.frames.traces, self.frames.gate
         self.top_k = dt / top_tau
         self.reset()
@@ -539,7 +546,11 @@ class StretchPath(_Portable):
                 if len(self.chain) >= 3:
                     v = xp.concatenate(self.chain)
                     a4 = self.areas[3].step((v / (xp.linalg.norm(v) + 1e-8))[None], learning=learning, plastic=p2)[0]
-                out.append((self.t0 + m, a2, a3, a4))
+                if getattr(self.areas[1], "keep_drive", False):  # exams only: the drives before the competition
+                    out.append((self.t0 + m, a2, a3, a4, (self.areas[1].last_drive[0], self.areas[2].last_drive[0] if a3 is not None else None,
+                                                          self.areas[3].last_drive[0] if a4 is not None else None)))
+                else:
+                    out.append((self.t0 + m, a2, a3, a4))
             self.done = b
             i += 1
         self.cuts = [c for c in self.cuts if c >= self.done]
