@@ -3107,3 +3107,7 @@ Still Kris's own:
   0.505; the eye's ceiling 0.71). Control running: the same at birth (`organic-dev-outstarwb`). Next: the sound-to-sight
   outstar as a part of the developing brain (sparse: each sound unit keeps its strongest sight lines), and a life in the
   childhood's proportions (single words and naming moments among sentences).
+- 2026-11-30 18:37 Started `organic-cds-synth` (experiments/world/cds_synth.py): talk to the child about 8,000 photographs
+  by the local caregiver model in the household's synthetic voices, as cochlea frames, overnight (about 24,000 turns at
+  ~0.4 a second). The partner restricted to the things in the picture after a fifth of the first turns named things not
+  there. Next: the sound-to-sight outstar inside the developing brain, and a life on this talk with its pictures.

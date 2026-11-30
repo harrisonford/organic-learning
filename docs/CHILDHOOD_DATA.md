@@ -108,3 +108,12 @@ Never fed back into the days (RESEARCH_CHILDHOOD_INPUT.md 8.6):
   the child and 5,063 overheard, 397 turns (the table: 13,500 words, 60-65% to the child, 400 turns). Not yet: the
   screen's speech is counted with the talk to the child (it should be the programme's own, non-contingent); the living
   of a plan (experiments/childhood.py) is next.
+- **experiments/world/cds_synth.py** (2026-11-30 18:36; running as `organic-cds-synth`, overnight): the talk to the child
+  about pictures, as the childhood will have it, prepared ahead because the synthetic voice runs at about 0.7 times the
+  clock on the processor. For 8,000 COCO photographs (none of the exams' 3,000), the local chat model as the main
+  caregiver says an episode of three turns (a naming or a question while the child is quiet, an answer to a noun of the
+  picture "said" by the child, one more); voices: af_heart 70%, am_adam 20%, others 10%; rate 0.9; heard through the
+  page's ear front → ~/datasets/cds_synth/ (cochlea frames and index). The first 50 pictures named things that were not
+  there about one turn in five ("is that a horse?" beside a bear): restarted with the picture's own words listed as the
+  only things it may name; after that, mostly single names and short recasts of things in view ("bear", "a big bear.",
+  "a clock!", "a sandwich!"). This is the material the binding result of docs/SCALE.md (18:33) says is needed.
