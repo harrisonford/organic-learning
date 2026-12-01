@@ -708,3 +708,16 @@ same hour yoked, the offset weight learning in both.
   forms timed; "laptop" 0.60 s (was 1.05 s at the fixed pace), "skateboard" 0.69 s (1.65), "pizza" 0.52 s (0.90), "dog"
   0.57 s (0.60), "the" 0.43 s (0.60). Hosted (drop-in pace.conf); QA through the page: the word typed back 8/20. From
   now on every key typed to it on the page teaches the pace too (it will drift towards Kris's typing: imitation).
+- **The page-like exam (19:40; experiments/page_like_exam.py; ROADMAP.md near 3; the hosted brain's level 40,000, not
+  learning; 120 strangers' single words, of the 987 forms)**:
+
+  | | the word typed right (chance 0.001) | recall: of its six nearest childhood photographs, share that held the word | chance |
+  |---|---|---|---|
+  | clean, as the exams give them | 0.22 | 0.008 | 0.010 |
+  | as the page hears them (a room of RT60 0.5 s, a laptop microphone, faint noise, a fan at 10 dB one word in three) | **0.12** | 0.004 | 0.010 |
+
+  Two plain answers to Kris's "random photos" and "train and page differ": (1) **the photographs a heard word calls up
+  are at chance**, clean or not (and 99% of them would stand out by two spreads, so standing out does not tell a
+  meaningful recall from noise); the calm-recall change only makes the noise quieter; (2) **the page's hearing halves the
+  typing** (0.22 → 0.12). Running: the same on the raising voices' words (to tell voices from binding) and each part of the
+  page's hearing alone (room, microphone, fan).

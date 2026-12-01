@@ -127,7 +127,8 @@ fan = 0.06 * coloured(30 * SR, 2)
 forms = set(b.word_forms.forms)
 idx = [json.loads(l) for l in open(os.path.expanduser("~/datasets/spokencoco/words/index.jsonl"))]
 path = lambda w: os.path.expanduser(f"~/datasets/spokencoco/words/{w['word']}/{w['uttid']}.wav")  # noqa: E731
-pool = [w for w in idx if w["role"] == "stranger" and w["word"] in forms and os.path.exists(path(w))]
+ROLE = E("ROLE", "stranger")  # (19:41) "train": the raising voices' words (heard in childhood or not), to tell voices from binding
+pool = [w for w in idx if w["role"] == ROLE and w["word"] in forms and os.path.exists(path(w))]
 ws = [pool[i] for i in r.choice(len(pool), min(WORDS, len(pool)), replace=False)]
 base = {w: np.mean([holds(m, w) for m in life]) for w in {x["word"] for x in ws}}
 rows = []
@@ -135,12 +136,14 @@ for k, w in enumerate(ws):
     x = 0.3 * wav(path(w))
     for how in ("clean", "page"):
         if how == "page":
-            y = np.convolve(x, room_ir())[: len(x) + int(0.3 * SR)].astype(np.float32)
+            # (19:43) ROOM, FAN, MIC (each 1 by default): which part of the page's hearing costs what
+            y = np.convolve(x, room_ir())[: len(x) + int(0.3 * SR)].astype(np.float32) if E("ROOM", "1") == "1" else np.concatenate([x, np.zeros(int(0.3 * SR), np.float32)])
             y = y * (np.abs(x).max() / (np.abs(y).max() + 1e-9))
-            if k % 3 == 0:
+            if k % 3 == 0 and E("FAN", "1") == "1":
                 a = int(r.integers(0, len(fan) - len(y)))
                 y = y + fan[a: a + len(y)] * (np.sqrt(np.mean(y ** 2)) / (np.sqrt(np.mean(fan[a: a + len(y)] ** 2)) + 1e-9)) * 10 ** (-10 / 20)
-            y = laptop(y + 0.01 * coloured(len(y), 1))
+            y = y + 0.01 * coloured(len(y), 1)
+            y = laptop(y) if E("MIC", "1") == "1" else y
         else:
             y = x
         if getattr(b, "mind_trace", None) is not None:
@@ -159,7 +162,7 @@ for k, w in enumerate(ws):
     if (k + 1) % 20 == 0:
         print(f"{k + 1} words", flush=True)
 
-out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms)}
+out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms), "role": ROLE, "room": E("ROOM", "1"), "fan": E("FAN", "1"), "mic": E("MIC", "1")}
 for how in ("clean", "page"):
     R = [x for x in rows if x["how"] == how]
     M = [x for x in R if x["match"] is not None]
