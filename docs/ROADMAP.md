@@ -45,7 +45,9 @@ full about 630; by abstract about 2,250.
 - **"Applause", "music", "laughter"**: words the brain met as subtitles' sound tags in its YouTube videos ("[Applause]");
   a data fault, fixed for future childhoods (2026-11-30), still in this brain's 987 forms.
 - **Food it gets somewhat**: food words were named with their photographs often (COCO).
-- **Slow typing**: a key every 0.15 s, set by hand; whole words chosen, not typed by a learned hand.
+- **Slow typing**: a key every 0.15 s, set by hand; whole words chosen, not typed by a learned hand. *(19:03: the pace
+  is now learned from the keys it met while the words were spoken; a word is typed in about the time it is said, 0.4-0.7
+  s; LIVE.md.)*
 - **Train and page differ**: the exams use clean recorded speech and photographs; the page has a laptop microphone, a
   room, Kris's voice, a webcam's views and typed text.
 
@@ -53,10 +55,14 @@ full about 630; by abstract about 2,250.
 
 Near (days), on the page's brain, each measured before it goes on the page:
 1. **Calm recalls**: a recall shown only when it stands out and held until another clearly wins (build-up and dwell of
-   auditory objects; serial dependence: docs/RESEARCH_ATTENTION_CHANNELS.md candidate 5).
-2. **The learned rhythm**: three seeds, its control, a bound (synapses saturate), learning live from Kris.
+   auditory objects; serial dependence: docs/RESEARCH_ATTENTION_CHANNELS.md candidate 5). *Hosted 16:48: 29 → 5 recalls
+   over 20 words.*
+2. **The learned rhythm**: three seeds, its control, a bound (synapses saturate), learning live from Kris. *Learned in
+   4/4 contingent pairs, flat in 4/4 yoked; the predictor keeps it out of pauses; the covariance rule (to settle) finds
+   the contingency but is slow; hosted from nothing 16:09.*
 3. **Exams like the page**: the typing and binding exams through the page's own entry points with room acoustics, a
-   laptop microphone and webcam-like views, so that what is measured is what is felt.
+   laptop microphone and webcam-like views, so that what is measured is what is felt. *Running: experiments/
+   page_like_exam.py (sound side; webcam views next).*
 4. **One channel at a time**: a gain per channel set by its own surprise, shared across channels (candidate 1).
 
 Middle (weeks), the developing brain, which is to replace the page's brain when it beats it on the page's exams:
