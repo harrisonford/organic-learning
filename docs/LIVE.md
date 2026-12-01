@@ -656,3 +656,9 @@ same hour yoked, the offset weight learning in both.
   0.00-0.01): the faint 0.03 of half an hour went. A negative: the evidence floor is measured against the drive the
   units get with their input, so the loop's own drive, weaker, never clears it; the floor and the loop need their own
   measure before the area can hold anything.
+- **With the end-or-pause predictor (16:08; `turnp1`, contingent hour)**: gap median 1.26 → 2.05 → 2.08 → **0.98** →
+  0.41 → 0.15 s by 10-minute blocks; begun while the caregiver spoke **0.21 → 0.06-0.13** (it learned from 1,299 stops:
+  595 pauses, 704 ends). **The replication without it (`turnr2`, another partner seed)**: gap 1.78 → 0.79 → 0.68 → 0.39 →
+  0.28 → 0.23 s; begun while she spoke 0.24 → **0.57-0.66**. So the rhythm is learned again from a contingent partner
+  (second seed), and with the predictor it answers soon without jumping into her pauses (overlap about a tenth, where
+  without it about two thirds). Yoked halves running; a third seed with the predictor (`turnp2`) started.
