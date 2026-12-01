@@ -3232,3 +3232,8 @@ Still Kris's own:
 - 2026-12-01 14:01 Turn learning hour one failed its control (W grew with the yoked partner too; no gap moved). The reply
   is now credited against the base rate of voice onsets (organic/stream.py, contingency detection); queued
   `organic-turnb-learning` (contingent then yoked, fresh W) after the running yoked hour. Holding probes at 0.68 h.
+- 2026-12-01 15:37 The turn learned from contingency works (LIVE.md 15:03, one seed): gap 1.8 → 1.0 s in 25 min with the
+  contingent caregiver, flat with the yoked; overshoots and jumps into pauses. Built the end-or-pause predictor
+  (organic/stream.py: at each stop, the sound units' trace predicts by a delta rule whether the voice returns within
+  0.5 s; the offset's push is weighed by 1 - p). Running: `organic-turnp1` (the predictor, contingent then yoked) and
+  `organic-turnr2` (no predictor, another partner seed: replication). The word cutter finished (CUTTER DONE).

@@ -279,11 +279,36 @@ class StreamBrain:
         win = vd.get("win", 1.5)
         recent = 1.0 if self.t - vd.get("last_onset", -1e9) <= win else 0.0
         vd["p_on"] = vd.get("p_on", 0.5) + (DT / 60.0) * (recent - vd.get("p_on", 0.5))
+        # (2026-12-01 15:35; DIALOGUE_PLAN.md mechanism 1, minimal) which stop is the end of the partner's turn: at each
+        # offset, what the ear has been hearing (the sound units' trace) predicts whether the voice comes back within
+        # 0.5 s (a pause inside the turn) or not (its end), by a delta rule on that outcome (an error-driven synapse, as
+        # the cerebellum's; turn ends are predicted from prosody and words in people: de Ruiter et al. 2006, Bögels &
+        # Torreira 2015; the voice-activity projection models learn the same from the audio alone: Ekstedt & Skantze
+        # 2022). The offset's push on the drive is weighed by how much the stop is expected to be an end (1 - p). Off
+        # unless the drive has a "P" (the predictor's weights). Without it the learned turn jumped into the caregiver's
+        # pauses (0.59 of its turns begun while she spoke: LIVE.md 15:03).
+        pred = "P" in vd
+        if pred and vd.get("pending_off") is not None:
+            t_off, c_off, p_off = vd["pending_off"]
+            back = on and vd.get("voiced", 0.0) + DT >= 0.05
+            if back or self.t - t_off > 0.5:
+                y = 1.0 if back else 0.0
+                vd["P"] += vd.get("eta_p", 0.5) * (y - p_off) * c_off
+                vd["Pb"] = vd.get("Pb", 0.0) + vd.get("eta_p", 0.5) * 0.1 * (y - p_off)
+                vd["pending_off"] = None
+                events.append(("stop_was", "pause" if back else "end"))
         if on:
             vd["voiced"] = vd.get("voiced", 0.0) + DT
         else:
             if vd.get("voiced", 0.0) >= 0.2 and not calling:  # a voice of 0.2 s or more has just ended
                 vd["O"], vd["E"] = 1.0, 1.0
+                if pred:
+                    kt = self.kind_trace
+                    if len(vd["P"]) != len(kt):
+                        vd["P"] = np.concatenate([vd["P"], np.zeros(len(kt) - len(vd["P"]), np.float32)]) if len(kt) > len(vd["P"]) else vd["P"][: len(kt)]
+                    c = kt / (float(np.linalg.norm(kt)) + 1e-8)
+                    p = float(1 / (1 + np.exp(-(float(vd["P"] @ c) + vd.get("Pb", 0.0)))))
+                    vd["pending_off"], vd["O"] = (self.t, c.astype(np.float32), p), 1.0 - p
                 events.append(("offset", 0))
             vd["voiced"] = 0.0
         vd["D"] += DT * vd["W"] * vd["O"]

@@ -52,6 +52,9 @@ if AROUSAL:
 if TURN_LEARN:
     st0 = json.load(open(TURN_STATE)) if TURN_STATE and os.path.exists(TURN_STATE) else {}
     b.voice_drive["W"], b.voice_drive["rbar"] = float(st0.get("W", 0.0)), float(st0.get("rbar", 0.5))
+    if E("TURN_PREDICT", "0") == "1":  # (15:35) the stop's end-or-pause predictor (organic/stream.py `_turn_learning`)
+        b.voice_drive["P"] = np.asarray(st0.get("P", np.zeros(len(b.kind_trace))), np.float32)
+        b.voice_drive["Pb"] = float(st0.get("Pb", 0.0))
 if not LEARN:
     ear.learning = b.kind_learn = False
 
@@ -206,6 +209,8 @@ while b.t - start < SESSION:
                     next_turn_at = b.t + float(np.exp(np.log(REPLY_MEDIAN) + 0.5 * rng.standard_normal()))
             else:
                 typed += e[1]
+        elif e[0] == "stop_was":  # (15:35) the predictor's outcome for a stop: a pause inside the turn, or its end
+            note(ev="stop_was", what=e[1])
         elif e[0] == "reply":  # (11:32) its own ear's verdict on its last turn: a voice began within 3 s after it, or not
             note(ev="reply", r=e[1], W=round(float(b.voice_drive.get("W", 0.0)), 1))
     frame = None
@@ -223,7 +228,8 @@ say(f"SESSION {SESSION:.0f} s, voice {VOICE}{' (yoked)' if YOKED else ''}: partn
     f"median {np.median(gaps) if gaps else float('nan'):.1f} s (n={len(gaps)}; within 1 s {np.mean(np.array(gaps) <= 1) if gaps else 0:.2f}, "
     f"2 s {np.mean(np.array(gaps) <= 2) if gaps else 0:.2f}); a word of the picture's caption {in_scene:.2f}, of the partner's last turn {in_partner:.2f}; words typed {sorted(said.items(), key=lambda kv: -kv[1])[:8]}")
 if TURN_LEARN and TURN_STATE:
-    json.dump({"W": b.voice_drive.get("W", 0.0), "rbar": b.voice_drive.get("rbar", 0.5)}, open(TURN_STATE, "w"))
+    json.dump({"W": b.voice_drive.get("W", 0.0), "rbar": b.voice_drive.get("rbar", 0.5),
+               **({"P": [round(float(v), 5) for v in b.voice_drive["P"]], "Pb": b.voice_drive.get("Pb", 0.0)} if "P" in b.voice_drive else {})}, open(TURN_STATE, "w"))
     say(f"turn learning: W {b.voice_drive.get('W', 0.0):.1f}, usual reply rate {b.voice_drive.get('rbar', 0.5):.2f}")
 out.close()
 shutil.rmtree(tmp, ignore_errors=True)
