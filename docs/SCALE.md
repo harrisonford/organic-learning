@@ -459,3 +459,10 @@ is now applied to the sight links: each pairing is weighted by the sound area's 
 (`SightLinks.learn(plastic=)`). Started `organic-dev-namedg` (the same life with the gate, 2,000 exam words for less
 noise). Predicted (20:56): with the gate, the binding stays at +0.04 or more from the third hour on; without it, it
 wanders about zero to +0.04.
+
+**22:29: the ungated named life ends with no binding**: at eight hours (5,394 single words, 5,416 captions, 258
+caregiver's turns) own sight 0.512 / 0.512 against another word's 0.508 / 0.523 (+0.004, −0.011); hour by hour +0.03
+to +0.04 for three hours, then about zero. The gated life at three hours: +0.030 / +0.017 (at two, +0.033 / +0.026).
+Probe running (`organic-dev-outstarn`): fresh outstars from 15,000 single words on the ungated life's final sound path,
+frozen. If they bind as on the 4-hour caption path (+0.06 to +0.08), the life's loss was its outstars averaging over
+moving codes, not its sound path.

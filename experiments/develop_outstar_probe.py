@@ -24,6 +24,7 @@ C = 10
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 brain = pickle.load(open(f"out/develop/{TAG}.pkl", "rb"))
+brain = brain[0] if isinstance(brain, tuple) else brain  # (22:29) a named life saves (brain, sight links)
 sp = brain.sound if isinstance(brain, JoinedStretch) else brain
 xp = sp.xp
 rng = np.random.default_rng(SEED)
