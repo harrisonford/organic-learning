@@ -243,6 +243,11 @@ class StreamBrain:
         if form is None:
             return
         self.typing, self.key_due = list(form) + [" "], self.t
+        # (2026-12-01 19:03) its keys at the pace it met them: the form's own learned duration spread over its letters,
+        # else the pace of the keys it has met, else (a brain that has met none) `key_s`
+        secs = self.word_forms.seconds(form) if getattr(self, "learned_pace", False) else None
+        kp = getattr(self, "key_pace", None) if getattr(self, "learned_pace", False) else None
+        self.key_every = secs / max(1, len(form)) if secs else (float(np.exp(kp)) if kp is not None else getattr(self, "key_s", 0.15))
         events.append(("word", form, stand))
 
     def _turn_learning(self, vd, heard, calling, events):
@@ -378,11 +383,12 @@ class StreamBrain:
                 damp[form] = damp.get(form, 0.0) + 1.0
 
     def _type_keys(self, events):
-        """One key every `key_s` seconds (0.15 s: about as fast as a person types; mine) while a word is being typed."""
+        """One key every `key_every` seconds while a word is being typed: learned, if `learned_pace` (2026-12-01 19:03, the
+        pace it met keys at: `type` and `_begin_typing`); else `key_s` (0.15 s, about as fast as a person types; mine)."""
         keys = getattr(self, "typing", None)
         while keys and self.t >= self.key_due:
             events.append(("key", keys.pop(0)))
-            self.key_due += getattr(self, "key_s", 0.15)
+            self.key_due += getattr(self, "key_every", None) or getattr(self, "key_s", 0.15)
             vd = getattr(self, "voice_drive", None)
             if not keys and vd is not None and "W" in vd and vd.get("turn_end") is not None:
                 vd["turn_end"] = self.t  # (14:32) the turn ends with its last key, not with the call's 1.5 s
@@ -390,12 +396,25 @@ class StreamBrain:
     def type(self, byte, events=None):
         """A letter typed now. A pause of two seconds, or a new line, begins a new run (as a space does)."""
         import zlib
+        # (2026-12-01 19:03; Kris: "lo de escribir una tecla cada 0.15 s me parece muy fixed, que escriba a la velocidad
+        # que los subtítulos hablan las personas... emergente y orgánico") the pace of the keys it meets, a running mean
+        # of the log interval between keys inside a run (over about 2,000 keys): in childhood its keys came as the
+        # caption was spoken, so this is the pace of speech; on the page, of whoever types to it
+        paused = self.t - self.typed_at > 2.0
+        if self.run and not paused and self.t > self.typed_at:
+            li = float(np.log(self.t - self.typed_at))
+            self.key_pace = li if getattr(self, "key_pace", None) is None else self.key_pace + 0.0005 * (li - self.key_pace)
         if getattr(self, "word_forms", None) is not None:
             # (2026-11-30 00:41) a run of keys between spaces (or a new line, or a pause) is met as a word form
-            if self.t - self.typed_at > 2.0 or byte in (10, 13, 32):
-                self.word_forms.met_form(self.run.decode("latin-1"))
+            if paused or byte in (10, 13, 32):
+                t0 = getattr(self, "run_t0", None)
+                # how long its keys took: to this key, or, after a pause, to its last key and one interval more
+                secs = None if t0 is None or not self.run else ((self.typed_at - t0 + float(np.exp(self.key_pace))) if paused and getattr(self, "key_pace", None) is not None else (None if paused else self.t - t0))
+                self.word_forms.met_form(self.run.decode("latin-1"), secs)
                 self.run = b""
             if byte not in (10, 13, 32):
+                if not self.run:
+                    self.run_t0 = self.t
                 self.run += bytes([byte]).lower()
         if self.t - self.typed_at > 2.0 or byte in (10, 13):
             self.typed = b" "

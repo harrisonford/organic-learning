@@ -242,7 +242,9 @@ if os.environ.get("DUMP_INDEX"):
     # page-like exam (experiments/page_like_exam.py: whether the recall the page shows holds the word's thing); no brain
     with open(os.environ["DUMP_INDEX"], "w") as f:
         for u in life_u:
-            f.write(json.dumps({"image": u.get("image"), "text": u.get("text"), "word": u.get("word"), "yt": bool(u.get("yt"))}) + "\n")
+            # secs: how long it was heard (a caption's rows; a cut word's or a video word's cut, from its index)
+            secs = (u["end"] - u["start"]) if ("wav" in u or "yt" in u) else u["rows"] / 100
+            f.write(json.dumps({"image": u.get("image"), "text": u.get("text"), "word": u.get("word"), "yt": bool(u.get("yt")), "secs": round(float(secs), 3)}) + "\n")
     say(f"life index written: {len(life_u)} moments")
     sys.exit(0)
 for f in (f"brain_s{SEED}.pkl",):  # a childhood starts from birth

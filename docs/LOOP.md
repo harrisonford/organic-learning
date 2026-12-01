@@ -3255,3 +3255,9 @@ Still Kris's own:
   nearest childhood photographs hold the word, against chance) and `DUMP_INDEX`/`CUTS_MAX` in live_childhood.py to rebuild
   the hosted brain's childhood order (CUTS_MAX=12556, TAGS=1). (I first wrote it over experiments/page_exam.py, the
   2026-11-28 page exam, by mistake; restored from git at once.) Runs when the yoked halves free the memory.
+- 2026-12-01 19:08 Kris: the fixed key pace should be learned from how people speak in the subtitles. Done and hosted:
+  the pace of keys met and each form's duration (organic/stream.py `type`, organic/word_forms.py `keep_time`), the
+  hosted brain's childhood walked by the same rules (experiments/retime_forms.py; the childhood index rebuilt and
+  checked against the life's log). Covariance rule: contingent W 770-1,020 against yoked 8-33 (contingency found, three
+  seeds) but the gap had not moved in an hour; two seeds continued for two hours (`organic-turncont1/2`). The page-like
+  exam is running (`organic-pagelike`, 40 of 120 words at 19:08).

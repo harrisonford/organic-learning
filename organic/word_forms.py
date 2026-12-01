@@ -37,8 +37,37 @@ class WordForms:
             self.sound = np.concatenate([self.sound, np.zeros((len(self.sound), more), np.float32)], axis=1)
             self.sound_sum = np.concatenate([self.sound_sum, np.zeros(more)])
 
-    def met_form(self, form):
-        """A run of keys has ended (a space, a new line or a pause): the second meeting makes it a unit."""
+    def _ensure_dur(self):
+        if getattr(self, "dur", None) is None or len(self.dur) != len(self.forms):
+            old = getattr(self, "dur", None)
+            d, n = np.zeros(len(self.forms), np.float32), np.zeros(len(self.forms), np.float32)
+            if old is not None:
+                m = min(len(old), len(d))
+                d[:m], n[:m] = old[:m], self.dur_n[:m]
+            self.dur, self.dur_n = d, n
+
+    def keep_time(self, k, secs):
+        """(2026-12-01 19:03; Kris: "que escriba a la velocidad que los subtítulos hablan las personas... emergente y
+        orgánico el tiempo de escritura") How long the form's keys took when it was met, kept with the form: the mean of
+        its first 50 meetings, then a running mean over about 50. A word is produced with the duration it is heard with
+        (word-specific durations in speech: Gahl 2008; infants' babbling takes the timing of the language around them:
+        Levitt & Wang 1991), so the brain types a word at the pace its keys came while the word was said."""
+        self._ensure_dur()
+        if secs is None or not (0.02 < secs < 6.0):
+            return
+        self.dur_n[k] += 1
+        self.dur[k] += (secs - self.dur[k]) / min(self.dur_n[k], 50.0)
+
+    def seconds(self, form):
+        """The learned duration of a form's keys, or None while it has none."""
+        k = self.index.get(form)
+        if k is None or getattr(self, "dur", None) is None or k >= len(self.dur) or self.dur_n[k] == 0:
+            return None
+        return float(self.dur[k])
+
+    def met_form(self, form, secs=None):
+        """A run of keys has ended (a space, a new line or a pause): the second meeting makes it a unit. `secs`: how long
+        its keys took (2026-12-01 19:03)."""
         if not form or len(form) < 2 or len(form) > 24:
             return
         k = self.index.get(form)
@@ -60,7 +89,10 @@ class WordForms:
                 self.sight = np.concatenate([self.sight, np.zeros((1, self.sight.shape[1]), np.float32)])
                 self.sound = np.concatenate([self.sound, np.zeros((1, self.sound.shape[1]), np.float32)])
             self.index[form] = k
+            self._ensure_dur()
+            self.dur[k], self.dur_n[k] = 0.0, 0.0
         self.trace[k] += 1.0
+        self.keep_time(k, secs)
 
     def step(self, sight, sound_trace):
         """10 ms: the traces fade; every 50 ms Hebb's rule with what the eye holds and what sounds."""

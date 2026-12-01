@@ -695,3 +695,16 @@ same hour yoked, the offset weight learning in both.
   running: the covariance rule (organic/stream.py, `rule="cov"`: W moves by (r - mean r)(trace - mean trace), the
   contingency itself, which stops once neither varies: the matching law, Loewenstein & Seung 2006), with the predictor,
   three seeds, each contingent then yoked (`organic-turncov1..3`).
+- **Its keys at the pace it met them (19:03; Kris: "lo de escribir una tecla cada 0.15 s me parece muy fixed, que
+  escriba a la velocidad que los subtítulos hablan las personas que sea entrenado emergente y orgánico el tiempo de
+  escritura")**: the fixed 0.15 s a key is gone where `learned_pace` is on. `type` keeps the pace of the keys it meets (a
+  running mean of the log interval inside a run) and each word form keeps how long its keys took when it was met
+  (organic/word_forms.py `keep_time`: the mean of the first 50 meetings, then a running mean). In childhood its letters
+  came spread over the caption as it was spoken, so what it keeps is the pace of speech: a word is typed in about the time
+  it was heard (word-specific durations in speech: Gahl 2008; babbling takes the ambient language's timing: Levitt &
+  Wang 1991). The hosted brain was raised before this was kept, so its childhood (rebuilt: `DUMP_INDEX`, its numbers
+  match the life's log: 12,556 cut words, 32,604 video words, 1,468 words alone among the captions, 66,628 moments) was
+  walked with the same rules (experiments/retime_forms.py, the first 40,000 moments): keys met at 0.128 s; all 987
+  forms timed; "laptop" 0.60 s (was 1.05 s at the fixed pace), "skateboard" 0.69 s (1.65), "pizza" 0.52 s (0.90), "dog"
+  0.57 s (0.60), "the" 0.43 s (0.60). Hosted (drop-in pace.conf); QA through the page: the word typed back 8/20. From
+  now on every key typed to it on the page teaches the pace too (it will drift towards Kris's typing: imitation).
