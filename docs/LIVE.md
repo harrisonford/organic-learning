@@ -597,3 +597,10 @@ same hour yoked, the offset weight learning in both.
   by fatigue (a held pattern tires and activity moves to a linked one). Inner speech last, after talking aloud to itself.
 - Turn learning restarted 12:04 after two memory deaths (the voice model leaks 5-7 MB a call; making it again in the
   same process freed nothing): it now speaks from a worker process renewed every 40 calls; memory flat at ~0.8 GB.
+- **The holding probe (13:16; experiments/hold_probe.py; 2,048 units, half an hour of 16 nouns)**: 0.5-2 s after a
+  word ends, with recurrence a familiar word leaves activity in 3% of moments, a novel one in none, and without
+  recurrence nothing is held (0.00); what is held does not tell the word (ABX 0.498). Prediction (12:46): held more for
+  familiar and with recurrence, **right** (faintly); telling the word, **wrong**. A start: the loop holds a little of
+  what it knows after half an hour; more life and a stronger loop are the next readings.
+- The turn sessions had hung (a forked voice worker deadlocks when it is replaced; a spawned one re-ran the session
+  script): the voice is now its own process (experiments/tts_worker.py), restarted every 40 calls; restarted 13:27.

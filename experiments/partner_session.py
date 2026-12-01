@@ -82,29 +82,29 @@ QUIET = np.zeros(64, np.float32)
 
 # ---- the partner's voice
 from scipy.signal import resample_poly  # noqa: E402
-import multiprocessing as _mp  # noqa: E402
-K = os.path.expanduser("~/datasets/tts/kokoro")
-_tts = None
+import subprocess as _sp  # noqa: E402
+# (2026-12-01 12:03; 13:17; 13:26) the voice model leaks 5-7 MB a call and making it again in the same process frees
+# nothing: it speaks from its own process (experiments/tts_worker.py), started again after 40 calls
+_voice = {"p": None, "n": 0}
 
 
-def _tts_init():
-    global _tts
-    from kokoro_onnx import Kokoro
-    _tts = Kokoro(os.path.join(K, "kokoro-v1.0.onnx"), os.path.join(K, "voices-v1.0.bin"))
-
-
-def _tts_say(text, voice, speed):
-    x, sr = _tts.create(text, voice=voice, speed=speed, lang="en-us")
-    return np.asarray(x, np.float32), sr
-
-
-# (2026-12-01 12:03) the voice model leaks 5-7 MB a call and making it again in the same process frees nothing (an hour's
-# session grew 350 MB a minute): it speaks from a worker process that is replaced after 40 calls, its memory with it
-_pool = _mp.get_context("fork").Pool(1, initializer=_tts_init, maxtasksperchild=40)  # fork: the script is not run again in the worker
+def _voice_say(text, voice, speed):
+    if _voice["p"] is None or _voice["n"] >= 40:
+        if _voice["p"] is not None:
+            _voice["p"].stdin.close()
+            _voice["p"].wait(timeout=30)
+        _voice["p"] = _sp.Popen([sys.executable, "-u", "experiments/tts_worker.py"], stdin=_sp.PIPE, stdout=_sp.PIPE, stderr=_sp.DEVNULL)
+        _voice["n"] = 0
+    _voice["n"] += 1
+    p = _voice["p"]
+    p.stdin.write((json.dumps({"text": text, "voice": voice, "speed": speed}) + "\n").encode())
+    p.stdin.flush()
+    n, sr = (int(v) for v in p.stdout.readline().split())
+    return np.frombuffer(p.stdout.read(4 * n), np.float32), sr
 
 
 def speak(text):
-    x, sr = _pool.apply(_tts_say, (text, VOICE, float(E("SPEED", 1.0))))
+    x, sr = _voice_say(text, VOICE, float(E("SPEED", 1.0)))
     x = resample_poly(np.asarray(x, np.float64), 16000, sr).astype(np.float32)
     x = x / (np.abs(x).max() + 1e-6) * 0.3
     return np.asarray(le.hear(x), np.float32)
@@ -152,6 +152,7 @@ def note(**kw):
     kw["t"] = round(b.t - start, 2)
     log.append(kw)
     out.write(json.dumps(kw) + "\n")
+    out.flush()  # (13:27) readable while it runs
 
 
 yoked = [json.loads(l) for l in open(YOKED)] if YOKED else None
