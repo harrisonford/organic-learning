@@ -495,3 +495,13 @@ sight minus another word's: 1 h −0.008 / +0.028, 2 h +0.039 / +0.020, 3 h +0.0
 hourly numbers wander by ±0.03 in every life; with one other word drawn per item the control itself is noisy, so from
 the next life on the control is the mean over five other words. So far no life holds the binding a fresh pairing on its
 own path gives.
+
+**03:30: nights do not help; a different suspect.** The nights life, own minus another word's: 5 h +0.010 / +0.019,
+6 h +0.001 / −0.002. No life holds what a fresh pairing on its own path gives. What differs between the probe and a life
+is not only the moving code: the probe paired sight with single words only, while a life pairs it with everything it
+hears with a picture in view, and by time most of that is captions (about 4,700 of four seconds against 5,400 single
+words of 0.4 s), in which the photograph goes with one word of ten. The probe from captions alone bound nothing. So the
+captions may be drowning the naming moments. Probe running (`organic-dev-mixprobe`, the 4-hour caption path frozen):
+outstars from 5,400 single words alone, and from the same 5,400 words mixed with 4,700 captions. If the mix falls to
+about zero, the cause is what a life pairs, and the question becomes how a child's brain tells a naming moment (a thing
+held or looked at together while it is named: joint attention) from talk overheard.

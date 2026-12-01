@@ -73,6 +73,10 @@ if SOURCE == "words":  # single words alone (the caregivers' naming moments), ea
         feed.append((np.concatenate([quiet, np.asarray(grams[a:b], np.float32), quiet]), row_of[w["image"]]))
 else:
     feed = ((np.asarray(grams[s0: s0 + -(-int(n) // C) * C], np.float32), r) for s0, n, r in caps[:NCAP])
+if SOURCE == "words" and int(E("WITH_CAPTIONS", 0)):  # (03:30) the life's mix: the single words and WITH_CAPTIONS captions, shuffled
+    mixed = feed + [(np.asarray(grams[s0: s0 + -(-int(n) // C) * C], np.float32), r) for s0, n, r in caps[: int(E("WITH_CAPTIONS"))]]
+    feed = [mixed[i] for i in np.random.default_rng(6).permutation(len(mixed))]
+    NCAP = len(feed)
 for fr, r in feed:  # the life's own first captions (or single words), with their photographs
     v = xp.asarray(onoff(np.asarray(eye[r], np.float32)))
     mean_sight += to_host(v) / NCAP

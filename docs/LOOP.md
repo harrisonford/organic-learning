@@ -3170,3 +3170,5 @@ Still Kris's own:
 - 2026-12-01 02:33 Fresh pairing on the gated life's path +0.068 / +0.051. Nights life at 2-4 h: +0.039/+0.020,
   +0.053/+0.011, −0.001/−0.016 (noisy; no clear gain yet). The named life's control is now the mean over five other
   words. Childhood-many at 60,750 of 66,628 (ends about 04:50).
+- 2026-12-01 03:31 Nights life at 5-6 h: +0.010/+0.019, +0.001/−0.002 (nights do not help). Suspect: captions drown the
+  naming moments in what a life pairs. Probe `organic-dev-mixprobe`: 5,400 words alone, and with 4,700 captions.
