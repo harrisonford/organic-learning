@@ -662,3 +662,10 @@ same hour yoked, the offset weight learning in both.
   0.28 → 0.23 s; begun while she spoke 0.24 → **0.57-0.66**. So the rhythm is learned again from a contingent partner
   (second seed), and with the predictor it answers soon without jumping into her pauses (overlap about a tenth, where
   without it about two thirds). Yoked halves running; a third seed with the predictor (`turnp2`) started.
+- **Hosted 16:09 at Kris's ask ("algo nuevo que probar en kid a live?"), with his standing OK**: the turn learned from
+  replies with the end-or-pause predictor (`TURN_LEARN=1`, drop-in turn.conf), **from nothing** (W 0): at first it
+  behaves as before; it should come to answer sooner after Kris stops, and not into his pauses, as he answers its words
+  by voice within about 1.5 s. Its weight and predictor live in the brain and are kept between sessions. The controls
+  (yoked halves, a third seed) are still running; this is the mechanism learning from him, not a trained state.
+  What is new on the page since his first try: arousal (every word answered, 11:04), the ear adapted to its background
+  (noise should no longer make the recalls dance; words heard better over noise, 11:14), and this.
