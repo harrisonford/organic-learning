@@ -121,6 +121,9 @@ extern "C" __global__ void drive(const float* w, const int* idx, const float* XT
 
 class Area(_Portable):
     adapt = 0.0  # brains saved before adaptation existed have none
+    # (2026-12-01 12:40) the evidence floor of organic/grown.py, here too: a winner stays active only if its drive stands
+    # `floor_k` spreads above its own usual level (kept from every input it gets); off unless set
+    floor_k, floor_rate = None, 0.01
     def __init__(self, n, dim, fan=128, birth=0.35, peak=1.5, turn=0.25, gain=5000.0, homeo=0.3, use_half=5.0,
                  mature_k=0.01, adapt=0.0, adapt_tau=1.5, dt=0.01, seed=0, xp=np):
         self.xp, self.n, self.dim = xp, n, dim
@@ -189,6 +192,13 @@ class Area(_Portable):
         if getattr(self, "keep_drive", False):  # (14:31) for exams only: the drive before the competition
             self.last_drive = D
         A = self.settle(D)
+        if self.floor_k is not None:
+            if getattr(self, "dmu", None) is None:
+                self.dmu, self.dvar = D.mean(0), D.var(0) + 1e-6
+            A = xp.where(D <= self.dmu[None, :] + self.floor_k * xp.sqrt(self.dvar)[None, :], 0, A)
+            m = D.mean(0)
+            self.dmu += self.floor_rate * (m - self.dmu)
+            self.dvar += self.floor_rate * (((D - self.dmu[None, :]) ** 2).mean(0) - self.dvar)
         if self.adapt:
             G = A / (A.max(axis=1, keepdims=True) + 1e-8)
             self.recent += self.adapt_k * (G.mean(0) - self.recent)
@@ -643,3 +653,42 @@ class SightLinks(_Portable):
             return xp.zeros(self.dim, xp.float32)
         M = self.S[i] / (self.c[i][:, None] + 1e-6)
         return a[i] @ M - a[i].sum() * self.mean
+
+
+
+class RecurrentArea(_Portable):
+    """An area that also reads itself (2026-12-01 12:40; docs/RESEARCH_INNER_THOUGHT.md candidate 1; LIVE.md, Kris: "we may
+    be missing depth").
+
+    Its units read, besides what comes in, the area's own activity as a slow trace (`rec_tau`, 0.1 s: the slow, NMDA-like
+    recurrence that lets a pattern hold itself after its input stops: Wang 2001; Compte et al. 2000), through the same
+    sparse links grown by use as every input: so links form between units active together, and a pattern heard often comes
+    to hold itself and to settle out of noise (an attractor: Hopfield 1982; Amit & Brunel 1997), while a new one fades.
+    What comes in is given with its presence (0 to 1, how far it stands above its background), not at unit length, so a
+    pause leaves only what the area holds; the evidence floor (`floor_k`) keeps anything else from answering. `step`
+    takes the C moments of the input, (C, dim), and their presence, (C,)."""
+
+    def __init__(self, n, dim, fan=128, rec_tau=0.1, rec_gain=1.0, floor_k=2.5, dt=0.01, seed=0, xp=np, **kw):
+        self.xp, self.n, self.dim, self.rec_gain = xp, n, dim, rec_gain
+        self.area = Area(n, dim + n, fan=fan, seed=seed, xp=xp, **kw)
+        self.area.floor_k = floor_k
+        self.k = min(1.0, dt / rec_tau)
+        self.rtrace = xp.zeros(n, xp.float32)
+        self.a = xp.zeros(n, xp.float32)
+
+    def step(self, X, presence, learning=True, plastic=1.0):
+        xp = self.xp
+        C = len(X)
+        P = xp.asarray(presence, xp.float32)[:, None]
+        out = xp.zeros((C, self.n), xp.float32)
+        for c in range(C):  # moment by moment: what the area holds now is read at the next moment
+            r = self.rtrace * self.rec_gain
+            x = xp.concatenate([X[c] * P[c], r])[None]
+            A = self.area.step(x, learning=learning, plastic=plastic)
+            out[c] = A[0]
+            self.rtrace += self.k * (A[0] - self.rtrace)
+        self.a = out[-1]
+        return out
+
+    def synapses(self):
+        return self.area.synapses()

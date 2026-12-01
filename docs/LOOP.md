@@ -3221,3 +3221,9 @@ Still Kris's own:
   from replies (offset unit, three-factor; organic/stream.py `_turn_learning`); `organic-turn-learning` running (an hour
   contingent, then an hour yoked), after the voice model's leak was isolated in a renewed worker. Waiting for Kris: typing
   learned as speech is (babbled keys) or not. Next to build: recurrent links within an area (inner thought candidate 1).
+- 2026-12-01 12:46 Built `RecurrentArea` (organic/develop.py: an area that reads its own activity as a 0.1 s trace through
+  the same grown sparse links; input given with its presence; the evidence floor on) and experiments/hold_probe.py (does a
+  familiar word stay held 0.5-2 s after it ends, and does what is held tell the word, against novel words and against no
+  recurrence). Running: `organic-hold-g1`, `organic-hold-g0` (2,048 units, half an hour of 16 familiar nouns by many
+  voices). Predicted (12:46): with recurrence, familiar words held in more moments than novel ones and than without
+  recurrence, and what is held tells the word (ABX under 0.45); without recurrence, nothing held (0.00) after 0.5 s.
