@@ -669,3 +669,13 @@ same hour yoked, the offset weight learning in both.
   (yoked halves, a third seed) are still running; this is the mechanism learning from him, not a trained state.
   What is new on the page since his first try: arousal (every word answered, 11:04), the ear adapted to its background
   (noise should no longer make the recalls dance; words heard better over noise, 11:14), and this.
+- **Calm recalls (16:39-16:48; Kris: "todavía se siente random las fotos que muestra en ear y super rapido"; ROADMAP.md
+  near 1)**: organic/live.py `_settles`, page switch `STABLE_RECALL=1`. A recall (its six nearest views) is shown only
+  when it has built up (two searches in a row bring the same one) and stands out more than recalls usually do, or when
+  one search stands out clearly (two spreads above the running mean); a recall like the one shown keeps it; another
+  replaces it only by standing out more, or after the shown one has held 3 s (build-up and dwell of auditory objects:
+  Micheyl et al. 2005, Pressnitzer & Hupé 2006; serial dependence: Fischer & Whitney 2014). Through the page (20
+  strangers' words, 10 s apart, the QA client): **recalls shown 29 as hosted, 0 with the build-up alone (a word heard
+  once gives one or two searches, never two alike), 5 with the clear-standing exception**; the word typed back 6/20,
+  4/20, 6/20 (unchanged within noise). Hosted (drop-in recall.conf). What it does not fix: whether the picture that
+  comes up is the right one; that is the binding, which is weak (ROADMAP.md).

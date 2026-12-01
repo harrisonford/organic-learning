@@ -3237,3 +3237,8 @@ Still Kris's own:
   (organic/stream.py: at each stop, the sound units' trace predicts by a delta rule whether the voice returns within
   0.5 s; the offset's push is weighed by 1 - p). Running: `organic-turnp1` (the predictor, contingent then yoked) and
   `organic-turnr2` (no predictor, another partner seed: replication). The word cutter finished (CUTTER DONE).
+- 2026-12-01 16:48 Kris tried the page again (recalls random and fast, "applause", slow typing; wants train and page to
+  agree): status and roadmap in docs/ROADMAP.md. Hosted: the learned turn from nothing (16:09) and calm recalls (29 → 5
+  recalls over 20 words). Turn controls so far: the yoked halves stay flat (W 33 and 9); the third predictor seed
+  (`turnp2`) is slower (gap 2.5 s at 40 min, W 1,540). Next: collect turnp2 and its yoked half, then near 3 (exams like
+  the page).

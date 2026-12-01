@@ -254,6 +254,9 @@ class LiveBrain:
                     pictures += [v[1] for v in views]
                 like = np.concatenate(like)
                 best = int(np.argmax(like))
+                stand = float((like[best] - like.mean()) / (like.std() + 1e-8))
+                if getattr(self, "stable_recall", False) and not self._settles(set(np.argsort(-like)[:6].tolist()), stand):
+                    return
                 # (2026-11-28 16:24, after docs/RESEARCH_RECALL.md) What is shown is the page's reading of a code, not a
                 # picture the brain keeps: the code a word brings up is an average over many moments, a kind and not a
                 # moment, so it is shown as a blend of the six kept views nearest to it (each weighed by how far it
@@ -271,6 +274,35 @@ class LiveBrain:
                 self._recalling = False
 
         threading.Thread(target=search, daemon=True).start()
+
+    def _settles(self, top, stand):
+        """(2026-12-01 16:39; docs/RESEARCH_ATTENTION_CHANNELS.md candidate 5; Kris: "se siente random las fotos... super
+        rapido") Whether a recall is shown. Off unless `stable_recall`. An auditory object builds up before it is heard
+        as one and then holds (build-up over seconds and dwell in streaming: Micheyl et al. 2005; Pressnitzer & Hupé
+        2006), and what was seen biases what is seen next when they are close (serial dependence: Fischer & Whitney
+        2014). So: a recall (its six nearest views) is shown only when two searches in a row bring the same one (half
+        of the six shared), when it stands out more than recalls usually do (a running mean of how far they stand out),
+        and, if another is shown, when it stands out more than that one does now or that one has been held 3 s; a
+        recall like the one shown keeps it."""
+        now = time.monotonic()
+        st = self.__dict__.setdefault("_recall_state", {"shown": None, "cand": None, "mean": stand, "n": 0})
+        st.setdefault("var", 1.0)
+        clear = stand >= st["mean"] + 2.0 * float(np.sqrt(st["var"]))  # (16:47) one search is enough when it stands out clearly
+        st["var"] += 0.05 * ((stand - st["mean"]) ** 2 - st["var"])
+        st["mean"] += 0.05 * (stand - st["mean"])
+        shown = st["shown"]
+        if shown is not None and len(top & shown[0]) >= 3:
+            st["shown"] = (shown[0], max(stand, shown[1] * 0.9), shown[2])
+            st["cand"] = None
+            return False
+        cand = st["cand"]
+        st["cand"] = (top, (cand[1] + 1) if cand is not None and len(top & cand[0]) >= 3 else 1)
+        if not clear and (st["cand"][1] < 2 or stand < st["mean"]):  # (16:47) a word heard once gives one or two searches
+            return False
+        if shown is not None and stand <= shown[1] and now - shown[2] < 3.0:
+            return False
+        st["shown"], st["cand"] = (top, stand, now), None
+        return True
 
     def _keep_view(self):
         import io
