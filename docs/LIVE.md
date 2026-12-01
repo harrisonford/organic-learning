@@ -500,3 +500,16 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
   the floor does not cost the words. Ready on the page behind two switches of ~/kid-a/live/brain_service.py, off until
   Kris says: `FLOOR_K=2.5` (the evidence floor) and `AROUSAL=1` (the turn sooner). To turn them on:
   `systemctl --user set-property kid-a-live-brain Environment="FLOOR_K=2.5 AROUSAL=1 ..."` (or a drop-in) and a restart.
+- **Kris (2026-12-01 about 11:05): "hmm ok pero no quiero hacky fixes recuerda, cómo emerge el control de ruido en el
+  ser humano está bien agregarlo a la arquitectura pero no quick fixes recuerda te dejo el OK para que decidas tú"**.
+  Taken as: the page's noise problem is answered by the auditory pathway's own mechanisms, added to the architecture and
+  measured, not by a switch that patches a symptom. Human noise control has three parts: fast adaptation to the
+  background in brainstem, midbrain and cortex (each band less and divided by its recent level, about 0.1 s; there at
+  birth); each neuron's firing threshold over its own adapted baseline (stimulus-specific adaptation: the evidence floor
+  built at 10:23 is this); and, with experience, representations that become noise-invariant (infants are worse in noise
+  and improve with age). So the floor is **not** hosted alone: the front's adaptation (candidate 3) is built and the two
+  are tested together (the noise bench, the typing exam with babble) before they go on the page. Arousal, an existing
+  mechanism the exams already ran with, is turned on (11:07; drop-in arousal.conf): the page now behaves as examined
+  (the turn about 7 s after a word, not 10-20); it does not fix the wait. The turn's urgency will be learned from the
+  partner's replies (DIALOGUE_PLAN.md mechanism 3), not set by hand. The turn-evidence probe of 11:02 measured nothing (the
+  forms read `mind_trace`, which is kept only when the voice is the keys; it was off there): discarded.
