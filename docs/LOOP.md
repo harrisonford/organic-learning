@@ -3157,3 +3157,6 @@ Still Kris's own:
   confirmed: the path is good, the life-long averages were not). Gated life at 6 h: +0.033 / +0.029, steady. Next
   candidate: nights that replay the day's word-and-thing episodes through the current code into the sight links.
   Childhood-many at 57,000 of 66,628 captions (ends about 03:00).
+- 2026-11-30 23:33 Queued `organic-host-night` (out/tmp/host_night.sh): when `organic-childhood-many` ends, the typing
+  exam (single word and inside the sentence; 100 strangers' words; arousal on) on its last brain and its levels 40,000
+  and 60,000 → out/bench/host_night_exams.log; then (by hand in a loop wake) host the best with TYPE=1 (decision 39).
