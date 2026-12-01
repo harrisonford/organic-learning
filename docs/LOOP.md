@@ -3199,3 +3199,5 @@ Still Kris's own:
 - 2026-12-01 08:24 Seeds 1 and 2 ended: at 8 h +0.051 / +0.029 and +0.045 / +0.010 (seed 0 +0.023 / +0.036): the
   per-view life binds above the control in all three seeds, area 1 about +0.04. Seed probes running (s0 words alone
   +0.046 / +0.052). Page: no use yet.
+- 2026-12-01 09:24 Seed probes: s0 words +0.046/+0.052, mix +0.009/+0.010, per view +0.031/+0.024; s1 words +0.033/+0.019,
+  mix +0.024/−0.003. Started `organic-dev-namedv16k` (the per-view life at 16,384 units an area): size asked of binding.

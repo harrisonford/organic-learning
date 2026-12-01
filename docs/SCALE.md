@@ -538,3 +538,12 @@ area 2: seed 0 +0.023 / +0.036, seed 1 **+0.051 / +0.029**, seed 2 **+0.045 / +0
 +0.027 (4 h), +0.040 / +0.032 (6 h), seed 2 +0.045 / +0.035, +0.046 / +0.020. **In every seed the life binds above the
 control**, area 1 about +0.04 on average (+0.023 to +0.051), area 2 about +0.025: small, but there in all three. The
 probes on the seeds' final paths are running (seed 0, words alone: +0.046 / +0.052).
+
+**09:23: the seed probes so far, and the size ladder on what now works.** On each seed's final per-view path (own
+sight minus the mean over another word's): seed 0, words alone +0.046 / +0.052, mixed with captions +0.009 / +0.010,
+mixed per view +0.031 / +0.024; seed 1, words alone +0.033 / +0.019, mixed +0.024 / −0.003 (per view pending). The order
+words alone > mixed per view > mixed holds. Now that something binds in a life, Kris's question of size can be asked of
+it: **started `organic-dev-namedv16k`**, the per-view life with four areas of 16,384 units (four times the units, the
+sight links four times larger), seed 0, eight hours. Predicted (09:24): if size helps binding, area 1's binding above
++0.05 by the end (the three 4,096 seeds: +0.023, +0.051, +0.045); if it is the same, the 4,096 areas are not what limits
+it here (the ladder's flat reading is kept open for larger sizes, as Kris asked).
