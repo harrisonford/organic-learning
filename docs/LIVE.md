@@ -428,3 +428,13 @@ arquitectura please suena que a veces perdemos el bigger picture"*.
   that one); he is looking into a machine that can hold the model at scale; and **a flat ladder (1, 10, 100, 1,000
   times) does not rule out massiveness**: if nothing changes up to what fits, the question stays open for the bigger
   machine, written as such.
+
+### Decision 39 (Kris, 2026-11-30 about 23:05): the typed-voice brain on the page by tomorrow
+
+Kris, after hearing that the page has not changed since 2026-11-29 and that today's developing brain is not ready for it:
+*"puedo esperar a que subas el nuevo modelo hasta mañana voy a dormir ahora"*. My reading: a go to host the offered
+brain, the most trained one of the many-voice childhood with the typed voice (TYPE=1 in ~/kid-a/live/brain_service.py,
+built but never hosted), by the morning. Plan: when `organic-childhood-many` ends (about 02:30), the typing exam (single
+words and words in sentences, strangers' voices) on its last brain and on level 40,000; the better one hosted with the
+typed voice through ~/kid-a/live/host_level.sh; the page built and checked as Kris would use it; a note to him with what
+to try and what to expect.

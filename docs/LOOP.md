@@ -3150,3 +3150,6 @@ Still Kris's own:
   Probe: fresh outstars on the ungated life's final sound path (`organic-dev-outstarn`).
 - 2026-11-30 23:00 Gated named life at 4 h: +0.028 / +0.029 (the ungated was at 0.00 at four hours): it holds, though
   under the +0.04 predicted at 20:56. Fresh-outstar probe on the ungated path still running. Memory 2.1 GB: nothing new.
+- 2026-11-30 23:06 **Decision 39** (LIVE.md): Kris gave the go to host the typed-voice brain by tomorrow. Queue for the
+  night: when `organic-childhood-many` ends (~02:30), the typing exam on its last brain and on level 40,000; host the
+  better with TYPE=1; check the page; a note to Kris in the morning.
