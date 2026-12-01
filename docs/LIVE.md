@@ -471,3 +471,16 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
 - Vision: the fixation does its job better.
 - Survey started (an agent): docs/RESEARCH_ATTENTION_CHANNELS.md (selecting a channel; noise invariance and recall gated
   by evidence; fast turns).
+- **Survey in (2026-12-01 10:10; docs/RESEARCH_ATTENTION_CHANNELS.md, 70 references)**, read against the code: every
+  channel feeds the association equally; the ear normalises each band by its running mean and spread, so steady noise
+  looks as active as a word; any stretch above 1.25 times the room's floor gets winners, which learn and drive the
+  recall; the recall's display threshold comes after the code has fired; the 7-20 s wait is the drive's marmoset
+  constants. Biology: the unused modality is turned down ahead (thalamic reticular nucleus, alpha); without a cue,
+  change and surprise take attention; cortex adapts to background noise in 0.1-0.4 s, and what keeps noise from
+  becoming a percept is a second, ignition-like threshold; infants call on their own about every 15 s but answer about
+  1 s after the adult stops, a separate fast response to the offset. **Plan, each a switch, tested through the page's
+  entry points before it goes on the page:** (2) an evidence floor on the code (a unit keeps winning only if its drive
+  stands out from its own usual level: noise gives no winner, no learning, no recall) and (5) a shown recall that must
+  hold before it appears and changes only when another clearly wins: the dancing; (4) urgency from the partner's offset
+  for the turn (rising over about 1 s, multiplying the best word's evidence): the wait; (1) a gain per channel set by its
+  own surprise, shared across channels: the still view and the typed letters. Asked Kris whether to turn arousal on now.
