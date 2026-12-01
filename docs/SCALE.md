@@ -547,3 +547,19 @@ it: **started `organic-dev-namedv16k`**, the per-view life with four areas of 16
 sight links four times larger), seed 0, eight hours. Predicted (09:24): if size helps binding, area 1's binding above
 +0.05 by the end (the three 4,096 seeds: +0.023, +0.051, +0.045); if it is the same, the 4,096 areas are not what limits
 it here (the ladder's flat reading is kept open for larger sizes, as Kris asked).
+
+**10:59: the three-seed binding probes, complete** (on each seed's final per-view path; own sight minus the mean over
+five other words', area 1 / area 2):
+
+| seed | words alone | words mixed with captions | the mix, one unit per view |
+|---|---|---|---|
+| 0 | +0.046 / +0.052 | +0.009 / +0.010 | +0.031 / +0.024 |
+| 1 | +0.033 / +0.019 | +0.024 / −0.003 | +0.014 / +0.017 |
+| 2 | +0.045 / +0.048 | +0.022 / +0.015 | +0.027 / +0.024 |
+| mean | **+0.041 / +0.040** | **+0.018 / +0.007** | **+0.024 / +0.022** |
+
+Three seeds: words heard alone with their things bind best; captions mixed in drown it (area 2 to about zero); one unit
+of plasticity per view gives back part of it, at area 2 in every seed (+0.024 against +0.010, +0.017 against −0.003,
++0.024 against +0.015), at area 1 in two of three. The 16,384 life (seed 0) at 6 and 8 h: +0.064 / +0.036 and +0.050 /
++0.029, against the three 4,096 seeds' +0.023 to +0.051 / +0.010 to +0.036 at 8 h: within their spread, perhaps a little
+above at area 1; one seed, so no claim on size yet.

@@ -3207,3 +3207,7 @@ Still Kris's own:
   page switches FLOOR_K and AROUSAL ready, off until Kris says. Seed probes (s0, s1, s2): words alone +0.046/+0.052,
   +0.033/+0.019, +0.045/+0.048; mixed +0.009/+0.010, +0.024/−0.003, +0.022/+0.015; per view +0.031/+0.024, +0.014/+0.017
   (s2 pending). 16,384 life at 4 h: +0.036 / +0.020 (as the 4,096 seeds).
+- 2026-12-01 11:00 Seed probes complete (SCALE.md table): words alone +0.041/+0.040, mixed +0.018/+0.007, per view
+  +0.024/+0.022 (means of three seeds). 16,384 life ended at +0.050 / +0.029 (within the 4,096 seeds' spread). Page
+  switches still waiting for Kris. Next: the urgency for the turn (candidate 4) behind a switch, tested by the typing
+  exam's turn gap.
