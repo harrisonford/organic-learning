@@ -452,3 +452,22 @@ to try and what to expect.
   each word, the word typed back **8 of 19** (bear, airplane, dog, tennis, frisbee, clock, elephant, laptop); wrong 5 (apple
   → "in", cup → "apple", car → "toy", elephant → "frisbee", man → "banana"); no turn within 20 s 6. With 10 s of quiet only
   2 of 19 (its turn comes about 7 s after a word). As expected from the exams.
+
+### Kris's first try of the typed voice (2026-12-01 about 09:30)
+
+*"why is it taking 7s so long thats weird, ok probando kid a live, se siente que a veces no entiende que un solo canal
+de stimuli realmente trae la información para actuar, si escribo y la pantalla no cambia debería ser capaz de dirigir su
+atencion plena a lo escrito y viceversa lo mismo con sonido, investigar deep sobre mecanismos biilogicos sobre stimuli
+channel, la vista se ve mejor fixation hace mejor su trabajo, todavía escuchar no lo hace muy bien también el hearing
+cuando es solo noise hace bailar sus fotos que muestra el ruido no debería hacer eso no? investigar mecanismos igual
+sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
+- **The wait**: the turn comes from the drive to call (organic/stream.py `voice_drive`), which builds while no one speaks
+  and is held down by a voice; it is hand-timed, not learned. On the page arousal (the "R" that a heard voice raises and
+  that feeds the drive, VISION.md 2026-11-30 03:22) is **off** (brain_service.py sets the drive without it); the
+  exams ran with it on (7 s median). The organic answer is the learned turn-taking of DIALOGUE_PLAN.md (mechanisms 1-3).
+- **One channel carries the information**: the brain takes every channel the same way; nothing turns it towards the one
+  that is changing (typed letters while the view is still, or the reverse).
+- **Noise makes the shown recalls dance**: its competitive code always picks winners, so noise brings up pictures.
+- Vision: the fixation does its job better.
+- Survey started (an agent): docs/RESEARCH_ATTENTION_CHANNELS.md (selecting a channel; noise invariance and recall gated
+  by evidence; fast turns).
