@@ -3216,3 +3216,8 @@ Still Kris's own:
   0.12 → 0.20 clean and 0.12 → 0.25 over a fan (n=40). Hosted on the page with Kris's OK (BG_K, FLOOR_K, AROUSAL); QA 9/20,
   every word answered. Next: the channel gain by surprise (candidate 1) and the learned turn (mechanism 3), with the
   same care.
+- 2026-12-01 12:09 Surveys: docs/RESEARCH_ATTENTION_CHANNELS.md (09:56) and docs/RESEARCH_INNER_THOUGHT.md (12:08), both
+  for Kris's tests of the page. Built and hosted: the ear adapted to its background at two stages. Built: the turn learned
+  from replies (offset unit, three-factor; organic/stream.py `_turn_learning`); `organic-turn-learning` running (an hour
+  contingent, then an hour yoked), after the voice model's leak was isolated in a renewed worker. Waiting for Kris: typing
+  learned as speech is (babbled keys) or not. Next to build: recurrent links within an area (inner thought candidate 1).

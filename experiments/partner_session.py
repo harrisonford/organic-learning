@@ -39,7 +39,7 @@ say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E
 # ---- the brain, as on the page
 tmp = f"out/tmp/partner_home_{os.getpid()}"
 os.makedirs(tmp)
-for f in ("childhood.npz", f"hearing_s{SEED}.pkl"):
+for f in ((f"hearing_s{SEED}.pkl",) if E("NO_CHILDHOOD", "1") == "1" else ("childhood.npz", f"hearing_s{SEED}.pkl")):  # (11:57) the childhood's photographs (667 MB) are only for showing recalls
     if os.path.exists(os.path.join(HOME, f)):
         shutil.copy(os.path.join(HOME, f), tmp)
 shutil.copy(os.path.join(HOME, f"brain_s{SEED}_level{LEVEL}.pkl" if LEVEL else f"brain_s{SEED}.pkl"), os.path.join(tmp, f"brain_s{SEED}.pkl"))
@@ -81,14 +81,30 @@ le = LiveEar()
 QUIET = np.zeros(64, np.float32)
 
 # ---- the partner's voice
-from kokoro_onnx import Kokoro  # noqa: E402
 from scipy.signal import resample_poly  # noqa: E402
+import multiprocessing as _mp  # noqa: E402
 K = os.path.expanduser("~/datasets/tts/kokoro")
-tts = Kokoro(os.path.join(K, "kokoro-v1.0.onnx"), os.path.join(K, "voices-v1.0.bin"))
+_tts = None
+
+
+def _tts_init():
+    global _tts
+    from kokoro_onnx import Kokoro
+    _tts = Kokoro(os.path.join(K, "kokoro-v1.0.onnx"), os.path.join(K, "voices-v1.0.bin"))
+
+
+def _tts_say(text, voice, speed):
+    x, sr = _tts.create(text, voice=voice, speed=speed, lang="en-us")
+    return np.asarray(x, np.float32), sr
+
+
+# (2026-12-01 12:03) the voice model leaks 5-7 MB a call and making it again in the same process frees nothing (an hour's
+# session grew 350 MB a minute): it speaks from a worker process that is replaced after 40 calls, its memory with it
+_pool = _mp.get_context("fork").Pool(1, initializer=_tts_init, maxtasksperchild=40)  # fork: the script is not run again in the worker
 
 
 def speak(text):
-    x, sr = tts.create(text, voice=VOICE, speed=float(E("SPEED", 1.0)), lang="en-us")
+    x, sr = _pool.apply(_tts_say, (text, VOICE, float(E("SPEED", 1.0))))
     x = resample_poly(np.asarray(x, np.float64), 16000, sr).astype(np.float32)
     x = x / (np.abs(x).max() + 1e-6) * 0.3
     return np.asarray(le.hear(x), np.float32)

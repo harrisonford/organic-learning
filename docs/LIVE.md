@@ -579,3 +579,21 @@ and the default mode network; what generates thought: attractors, sequences and 
 ganglia, imagery and inner speech; its development; local-rule models; what recurrence gives that a stack does not).
 Started meanwhile: `organic-turn-learning` (out/tmp/turn_learning.sh), an hour with the contingent caregiver, then the
 same hour yoked, the offset weight learning in both.
+- **The inner-thought survey (12:08; docs/RESEARCH_INNER_THOUGHT.md, 702 lines).** "Deep in thought" is a measurable
+  state in which the senses are turned down (people are off task in 46.9% of random samples; evoked responses shrink
+  while the mind wanders; relay regions go quiet during internal replay); but turning the senses down helps only once
+  something inside is running, and this learner has nothing inside yet. What generates thought is recurrence: a pattern
+  that holds itself after the input stops, switched by ~100 ms inputs, robust only with a slow (~100 ms) loop, settling
+  into a few stable states. At the infant stage depth is not the adult default network (primitive at 2 weeks, still loose
+  at 7-9 years; inner speech only at 5-7): it is spontaneous activity, long active sleep, and holding a pattern for
+  seconds. Recurrence gives depth in time with the same synapses (hard images are solved ~30 ms later in cortex; very
+  deep or recurrent networks fit that late response); a loop alone will not make the missing word units: it needs a
+  top-down, predictive term. **Ranked, in order to build**: (1) recurrent links within an area, learned by Hebb, with a
+  ~100 ms slow trace (a familiar word stays active 1-2 s after it ends and settles cleanly out of noise; a new one does
+  not); (2) a gate that lowers the senses while that activity runs, broken by a sudden change in any channel (also Kris's
+  "one channel at a time"); (3) the heard word's units reactivated in pauses while awake (while the trace still exists:
+  why sleep replay came too late); (4) top-down links into the sensory codes learned by the wake-sleep local delta rule
+  (a generated code accepted as real only when input agrees; the predictive term the stacked areas lacked); (5) chaining
+  by fatigue (a held pattern tires and activity moves to a linked one). Inner speech last, after talking aloud to itself.
+- Turn learning restarted 12:04 after two memory deaths (the voice model leaks 5-7 MB a call; making it again in the
+  same process freed nothing): it now speaks from a worker process renewed every 40 calls; memory flat at ~0.8 GB.
