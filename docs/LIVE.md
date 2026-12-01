@@ -734,3 +734,11 @@ same hour yoked, the offset weight learning in both.
   leaves dry speech alone (0.0945 → 0.0947) and helps a little in rooms (RT60 0.5 s: 0.243 → 0.238) but learns rooms too
   small (0.25 s for 0.5 s: the direct sound's fall is fast in any room). Running (`organic-pagelike4`): the page-like
   exam with the room given (0.5 s: the most the inhibition can do) and learned, before the estimate is worked on.
+- **The covariance rule over three hours (20:45; two seeds, an hour then two more with the contingent caregiver)**: gap
+  median by 10-minute block in the last hour, seed 1: 0.72, 0.98, 0.54, 0.80, 0.98, 0.42 s; seed 2: 0.56, 0.79, 0.54,
+  0.89, 0.40, 0.45 s; begun while she spoke 0.01-0.11; W 2,550 and 2,680, growing more slowly (seed 2: +1,000 in the
+  second hour, +550 in the third). Slower than the base-rate rule (about 2 h to 1 s, against 25 min) and so far it holds
+  around half a second where the base-rate rule went on to 0.1 s; whether it stops needs longer. Third seed continued
+  (`organic-turncont3`).
+- **Which part of the page's hearing costs (20:45; strangers' words, 120)**: the room alone (RT60 0.5 s) typed 0.20 →
+  0.13; the laptop microphone alone 0.22 → 0.23 (nothing); the fan alone: running. The room is the cost.

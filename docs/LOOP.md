@@ -3270,3 +3270,6 @@ Still Kris's own:
   (Mesgarani et al. 2014, PNAS 111:6792). Candidates once the parts are known: a delayed inhibition in the ear's front
   that adapts to the room, and a childhood heard in rooms (both for the developing brain; the hosted brain's units were
   learned without them).
+- 2026-12-01 20:45 The room is what costs on the page (typed 0.20 → 0.13 with the room alone; the microphone costs
+  nothing; the fan running). Covariance rule after three hours: holds around 0.4-1.0 s, W growth slowing (two seeds);
+  third seed continued (`organic-turncont3`). Queued `organic-pagelike4`: the room adaptation given and learned.
