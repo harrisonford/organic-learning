@@ -632,3 +632,27 @@ same hour yoked, the offset weight learning in both.
   were missed. Now: the turn ends with its last key, and both the reply and the base rate are counted within 1.5 s
   (caregivers answer infants within about 1 s). `organic-turnc-learning` (contingent then yoked, fresh W) started
   14:32; the base-rate run's yoked hour was stopped at 35 min (its answer already clear).
+- **The rhythm learned, with its control (15:03; the reply and the base rate within 1.5 s of the last key)**:
+
+  | 10-minute block | contingent caregiver: gap median (within 1 s), W | yoked: gap median (within 1 s), W |
+  |---|---|---|
+  | 0-10 | 1.81 s (0.29), 465 | 1.73 s (0.33), 7 |
+  | 10-20 | 1.68 s (0.20), 1,108 | 2.00 s (0.35), 0 |
+  | 20-30 | **0.97 s (0.51)**, 2,351 | 1.35 s (0.37), 6 |
+  | 30-40 | 0.35 s (0.98), 3,376 | 1.67 s (0.35), 15 |
+  | 40-50 | 0.20 s (1.00), 3,800 | 1.83 s (0.32), 9 |
+  | 50-60 | 0.11 s (0.99), 4,597 | 1.73 s (0.24), 0 |
+
+  **With a caregiver who answers it, the brain learns to answer soon after she stops: the gap falls from 1.8 s to about 1 s
+  in 25 minutes and on to 0.1-0.4 s; with the same talk replayed whatever it does, the weight stays at zero and the gap at
+  1.7 s.** The offset unit's weight grew only where its turns brought replies more often than voices come anyway: the
+  contingency, not the amount of talk. Two things to say plainly: (1) it overshoots, past the infants' ~1 s and the
+  adults' ~0.2 s, because nothing bounds the weight; (2) it now begins its turn while the caregiver is still speaking in
+  0.59 of its turns (0.18 at the start): every pause inside her sentence fires the offset unit, and it jumps in (its word
+  lands after she ends, so she still answers). That is what the missing piece predicts: knowing which stop is the end of
+  her turn (DIALOGUE_PLAN.md mechanism 1, a predictor of the partner's voice). **Not hosted yet**: on the page it would
+  type into Kris's pauses. One seed so far.
+- **The holding probe at two hours (15:03)**: nothing held after a word at either loop gain (familiar 0.00, novel
+  0.00-0.01): the faint 0.03 of half an hour went. A negative: the evidence floor is measured against the drive the
+  units get with their input, so the loop's own drive, weaker, never clears it; the floor and the loop need their own
+  measure before the area can hold anything.
