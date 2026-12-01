@@ -3227,3 +3227,5 @@ Still Kris's own:
   recurrence). Running: `organic-hold-g1`, `organic-hold-g0` (2,048 units, half an hour of 16 familiar nouns by many
   voices). Predicted (12:46): with recurrence, familiar words held in more moments than novel ones and than without
   recurrence, and what is held tells the word (ABX under 0.45); without recurrence, nothing held (0.00) after 0.5 s.
+- 2026-12-01 13:29 Running: `organic-turn-learning` (contingent hour, then yoked; W 107 after 228 s of brain time),
+  `organic-hold2-g1` and `-g2` (the holding probe with two hours of life, loop gain 1 and 2).
