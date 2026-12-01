@@ -604,3 +604,23 @@ same hour yoked, the offset weight learning in both.
   what it knows after half an hour; more life and a stronger loop are the next readings.
 - The turn sessions had hung (a forked voice worker deadlocks when it is replaced; a spawned one re-ran the session
   script): the voice is now its own process (experiments/tts_worker.py), restarted every 40 calls; restarted 13:27.
+- **The turn learned from replies, first hour (13:59; out/bench/partner_turn_{contingent,yoked}_s0.jsonl; the
+  level-40,000 brain with arousal; the caregiver patience 2-5 s, answering only in its slot)**:
+
+  | 10-minute block | contingent: gap median (within 1 s), W | yoked: gap median (within 1 s), W |
+  |---|---|---|
+  | 0-10 | 1.49 s (0.37), 225 | 2.06 s (0.25), 216 |
+  | 10-20 | 2.46 s (0.25), 277 | 1.94 s (0.26), 345 |
+  | 20-30 | 2.15 s (0.17), 404 | 2.03 s (0.25), 546 |
+  | 30-40 | 2.49 s (0.12), 363 | 1.83 s (0.23), 553 |
+  | 40-50 | 2.19 s (0.14), 446 | 1.88 s (0.20), 685 |
+  | 50-60 | 2.24 s (0.14), 552 | (running) |
+
+  Two failures, read plainly. **The weight grows with the yoked partner too** (faster, even): its reward ("a voice began
+  within 3 s after my turn") is met by a talkative partner whatever the brain does, and a turn soon after the partner
+  stops is more often followed by the partner's next turn by its own rhythm: the rule cannot tell contingency from
+  chance. **And the weight, at 550, moves the gap nowhere**: its push (W times the 0.3 s burst, about 165 of the 1,000 the
+  drive needs) is small beside the drive's own course. The fix the biology points to for the first: an infant detects
+  contingency against how often the partner speaks anyway (Watson's contingency detection; Gergely & Watson 1999): the
+  third factor is the reply less the brain's own running estimate of how often a voice begins in any 3 s, not less the
+  usual reply after its turns. Next: that baseline, contingent against yoked again.
