@@ -3193,3 +3193,6 @@ Still Kris's own:
   `organic-cds-synth` done: 21,895 turns (~/datasets/cds_synth). Started `organic-dev-namedv-s1` and `-s2` (seeds 1 and
   2 of the per-view life; the frozen eye and the exam photographs fixed across seeds) for the three-seed probes on their
   final paths. Page: the bridge has carried one text and ~16,800 sound chunks since hosting (the QA's); Kris not yet on.
+- 2026-12-01 07:25 Seeds 1 and 2 at 2 h: +0.008 / +0.016 and +0.036 / +0.011. Queued `organic-dev-seedprobes`
+  (out/tmp/seed_probes.sh): on each seed's final path (0 now, 1 and 2 when they end), the three binding probes (words
+  alone, mixed with captions, the mix per view). Page: no use since the QA.
