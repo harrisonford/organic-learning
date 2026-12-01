@@ -59,3 +59,50 @@ class RoomAdapt:
             self.k = (self.k + 1) % self.d
             out.append((y ** EXP).astype(np.float32))
         return out
+
+
+class RoomHomeo:
+    """(2026-12-01 20:50) The room's inhibition set by homeostasis instead of a decay estimate: the fast-end estimate of
+    RoomAdapt learned rooms too small (the direct sound falls fast in any room), the slow end took dry speech for a room.
+    Here the ear keeps how alike its bands are to themselves 50 ms before (a running correlation of each band's power now
+    with its power DELAY ago, over the moments with sound), the one statistic a room changes most, and the inhibition's
+    strength g moves until that likeness is back at what the ear is used to (`target`: what it was in the hearing it
+    learned on). Neurons adapt their tuning to keep their input's statistics where they were (adaptation to stimulus
+    statistics: Dean et al. 2005; homeostasis of the inputs' statistics: Turrigiano 2008), and the cortex's delayed
+    inhibition grows with the room (Ivanov et al. 2022). In the hearing it learned on, g stays near 0 and nothing changes.
+    Mine: DELAY 50 ms, the pace (about 5 s of sound), the floor 0.1.
+    Measured (20:52, 150 words a room): it does not work as written. The likeness (of the bands' pattern now and 50 ms
+    before, centred across bands) is about the same in every room (0.40-0.44; dry 0.437), so g wanders (0.35 dry, 0.01 at
+    0.5 s). Kept as the record; not used."""
+
+    def __init__(self, target, bands=64, delay=0.05, floor=0.1, tau=5.0, eta=0.02):
+        self.target, self.d, self.floor = float(target), int(round(delay / DT)), floor
+        self.k_avg, self.eta = DT / tau, eta
+        self.past = np.zeros((self.d, bands), np.float32)
+        self.k, self.g = 0, 0.0
+        self.sxy, self.sxx, self.syy = 0.0, 1e-6, 1e-6
+        self.level = None
+
+    def likeness(self):
+        return float(self.sxy / np.sqrt(self.sxx * self.syy))
+
+    def __call__(self, rows):
+        out = []
+        for r in rows:
+            p = np.maximum(np.asarray(r, np.float32), 0) ** (1 / EXP)
+            old = self.past[self.k]
+            y = np.maximum(p - self.g * old, self.floor * p)
+            lv = float(np.log(p.sum() + 1e-9))
+            self.level = lv if self.level is None else self.level + 0.001 * (lv - self.level)
+            if lv > self.level + 1.0 and old.any():  # a moment with sound (above the running level)
+                a, c = y - y.mean(), old - old.mean()
+                k = self.k_avg
+                self.sxy += k * (float(a @ c) - self.sxy)
+                self.sxx += k * (float(a @ a) - self.sxx)
+                self.syy += k * (float(c @ c) - self.syy)
+                self.g = float(np.clip(self.g + self.eta * (self.likeness() - self.target), 0.0, 0.95))
+            self.past[self.k] = p
+            self.k = (self.k + 1) % self.d
+            out.append((y ** EXP).astype(np.float32))
+        return out
+
