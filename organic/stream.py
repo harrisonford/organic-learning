@@ -265,7 +265,7 @@ class StreamBrain:
         on = heard > 0.1
         k_o, k_e = float(np.exp(-DT / 0.3)), float(np.exp(-DT / 2.0))
         vd["O"], vd["E"] = vd.get("O", 0.0) * k_o, vd.get("E", 0.0) * k_e
-        # (2026-12-01 14:01) how often a voice begins anyway: the share of moments with a voice's onset in the last 3 s,
+        # (2026-12-01 14:00) how often a voice begins anyway: the share of moments with a voice's onset in the last 3 s,
         # a running mean over a minute. A reply counts only by how much more often it comes after its own turn than at
         # any time: contingency against the base rate (Watson's contingency detection in infants; Gergely & Watson
         # 1999). Without it a talkative partner rewarded early turns whatever the brain did (the yoked control grew W
