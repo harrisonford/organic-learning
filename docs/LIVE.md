@@ -624,3 +624,11 @@ same hour yoked, the offset weight learning in both.
   contingency against how often the partner speaks anyway (Watson's contingency detection; Gergely & Watson 1999): the
   third factor is the reply less the brain's own running estimate of how often a voice begins in any 3 s, not less the
   usual reply after its turns. Next: that baseline, contingent against yoked again.
+- **Turn learning against the base rate (14:32)**: still wrong. Contingent hour: W 10 → 123, gaps 1.5-2.2 s; yoked (to
+  35 min): W 168 → 289, gaps 1.6-2.1 s: the yoked partner still grows the weight more. The base rate was measured over 3
+  s, and the partner's own regular rhythm (in the contingent session it answered 0.8 s after each word, so its talk
+  replayed has short regular gaps) still puts a voice soon after an early turn whatever the brain does. And the turn's
+  end was the call's fixed 1.5 s, not its last key, so some real replies (0.8 s after the last key) began before it and
+  were missed. Now: the turn ends with its last key, and both the reply and the base rate are counted within 1.5 s
+  (caregivers answer infants within about 1 s). `organic-turnc-learning` (contingent then yoked, fresh W) started
+  14:32; the base-rate run's yoked hour was stopped at 35 min (its answer already clear).

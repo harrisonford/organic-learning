@@ -272,7 +272,12 @@ class StreamBrain:
         # as fast as the contingent one: LIVE.md 13:59).
         if on and vd.get("voiced", 0.0) + DT >= 0.2 > vd.get("voiced", 0.0):
             vd["last_onset"] = self.t
-        recent = 1.0 if self.t - vd.get("last_onset", -1e9) <= 3.0 else 0.0
+        # (14:32) the window is the contingent reply's, 1.5 s after the turn ends (caregivers answer infants within about
+        # 1 s: Hilbrink et al. 2015; Goldstein & Schwade 2008 had mothers answer at once), and the base rate is taken
+        # over the same window: with 3 s, a talkative partner's own rhythm put a voice after early turns whatever the
+        # brain did (the yoked control grew W more than the contingent one: LIVE.md 14:32)
+        win = vd.get("win", 1.5)
+        recent = 1.0 if self.t - vd.get("last_onset", -1e9) <= win else 0.0
         vd["p_on"] = vd.get("p_on", 0.5) + (DT / 60.0) * (recent - vd.get("p_on", 0.5))
         if on:
             vd["voiced"] = vd.get("voiced", 0.0) + DT
@@ -285,7 +290,7 @@ class StreamBrain:
         if vd.get("turn_end") is not None and self.t > vd["turn_end"]:
             if on and vd.get("voiced", 0.0) >= 0.2 and self.t - vd["voiced"] >= vd["turn_end"]:  # a voice begun after its turn
                 r = 1.0
-            elif self.t > vd["turn_end"] + 3.0:
+            elif self.t > vd["turn_end"] + vd.get("win", 1.5):
                 r = 0.0
             else:
                 return
@@ -341,6 +346,9 @@ class StreamBrain:
         while keys and self.t >= self.key_due:
             events.append(("key", keys.pop(0)))
             self.key_due += getattr(self, "key_s", 0.15)
+            vd = getattr(self, "voice_drive", None)
+            if not keys and vd is not None and "W" in vd and vd.get("turn_end") is not None:
+                vd["turn_end"] = self.t  # (14:32) the turn ends with its last key, not with the call's 1.5 s
 
     def type(self, byte, events=None):
         """A letter typed now. A pause of two seconds, or a new line, begins a new run (as a space does)."""
