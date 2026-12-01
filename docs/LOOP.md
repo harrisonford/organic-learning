@@ -3148,3 +3148,5 @@ Still Kris's own:
   word.
 - 2026-11-30 22:30 Named life (ungated) ended at 8 h with no binding (+0.004 / −0.011). Gated at 3 h +0.030 / +0.017.
   Probe: fresh outstars on the ungated life's final sound path (`organic-dev-outstarn`).
+- 2026-11-30 23:00 Gated named life at 4 h: +0.028 / +0.029 (the ungated was at 0.00 at four hours): it holds, though
+  under the +0.04 predicted at 20:56. Fresh-outstar probe on the ungated path still running. Memory 2.1 GB: nothing new.
