@@ -3185,3 +3185,4 @@ Still Kris's own:
   database with real strangers' words: 8 of 19 typed back with 20 s of quiet (2 of 19 with 10 s). Night exams: the last
   brains of the childhood type single words worse (0.13-0.19) than levels 20,000-40,000 (0.37-0.39): its later captions
   drowned the words. Per-view named life (`organic-dev-namedv`) running.
+- 2026-12-01 06:08 Email to Kris (rule 12): the typed-voice brain on the page, how to try it, what to expect.
