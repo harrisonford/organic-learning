@@ -553,7 +553,7 @@ brings an answer; (3) later, predicting the partner's end. Plan: (1) and (2) in 
 (the local caregiver with its voice), contingent against yoked, three seeds; the gap should fall towards 1 s with the
 contingent partner only.
 
-### Kris (2026-12-01 about 11:40): "how is he writing fully words? ... or are we cheating on the kid a live?"
+### Kris (2026-12-01 about 11:33): "how is he writing fully words? ... or are we cheating on the kid a live?"
 
 Answered plainly. Not cheating on the exam (no recogniser, no text for the sound, nobody gives the answer; choosing the
 word is its own learned association: 0.37 against 0.02). But it never learned to write: in its childhood the talk to it
@@ -567,3 +567,15 @@ kept meanwhile as the page's read-out; waiting for his word.
 Turn learning smoke (11:33, 120 s with the caregiver, partner patience 2-5 s, answering only in the slot): the offset
 weight rose 0 → 50; the gap after the partner's end median 1.6 s (0.82 within 2 s), from arousal under frequent talk; the
 7 s is what a single word in silence gives.
+
+### Kris (2026-12-01 about 11:34): inner thought
+
+*"we may be missing from the stimuli channels something that generates inner thought for example humans can go deep in
+thought and block ear sound vision etc we need to research this architecture we may be missing depth"*. True of the
+brain as it is: everything it does is driven by what comes in; nothing it has holds, chains or generates activity of its
+own (no recurrence that sustains a thought, no awake replay, no top-down generation, no inner speech), and nothing turns
+the senses down while it is busy inside. Survey started (an agent): docs/RESEARCH_INNER_THOUGHT.md (perceptual decoupling
+and the default mode network; what generates thought: attractors, sequences and replay, loops gated by the basal
+ganglia, imagery and inner speech; its development; local-rule models; what recurrence gives that a stack does not).
+Started meanwhile: `organic-turn-learning` (out/tmp/turn_learning.sh), an hour with the contingent caregiver, then the
+same hour yoked, the offset weight learning in both.
