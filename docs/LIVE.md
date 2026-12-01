@@ -471,7 +471,7 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
 - Vision: the fixation does its job better.
 - Survey started (an agent): docs/RESEARCH_ATTENTION_CHANNELS.md (selecting a channel; noise invariance and recall gated
   by evidence; fast turns).
-- **Survey in (2026-12-01 10:10; docs/RESEARCH_ATTENTION_CHANNELS.md, 70 references)**, read against the code: every
+- **Survey in (2026-12-01 09:56; docs/RESEARCH_ATTENTION_CHANNELS.md, 70 references)**, read against the code: every
   channel feeds the association equally; the ear normalises each band by its running mean and spread, so steady noise
   looks as active as a word; any stretch above 1.25 times the room's floor gets winners, which learn and drive the
   recall; the recall's display threshold comes after the code has fired; the 7-20 s wait is the drive's marmoset
