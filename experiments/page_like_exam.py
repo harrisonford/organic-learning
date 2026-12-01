@@ -83,6 +83,13 @@ for name in ("singles", "pairs", "triples"):
     if layer is not None and hasattr(layer, "one"):
         layer.floor_k = fk
 le = LiveEar()
+# (20:16) ROOM_ADAPT: the ear's adaptation to the room (organic/room.py) on the page's hearing only (its own ear front, as
+# the page is one room): "learn" (the room learned from what is heard), or a number (the room's RT60 given: the upper
+# bound of what the inhibition can do); unset: none
+le_page, room = LiveEar(), None
+if E("ROOM_ADAPT"):
+    from organic.room import RoomAdapt
+    room = RoomAdapt() if E("ROOM_ADAPT") == "learn" else RoomAdapt(start_rate=float(np.log(1e6)) / float(E("ROOM_ADAPT")), learn=False)
 
 
 def coloured(n, power):
@@ -118,8 +125,11 @@ def wav(path):
     return x / (np.abs(x).max() + 1e-6)
 
 
-def hear(x):
-    for row in le.hear(x):
+def hear(x, page=False):
+    rows = le_page.hear(x) if page else le.hear(x)
+    if page and room is not None:
+        rows = room(rows)
+    for row in rows:
         b.step(None, np.asarray(row, np.float32))
 
 
@@ -148,8 +158,8 @@ for k, w in enumerate(ws):
             y = x
         if getattr(b, "mind_trace", None) is not None:
             b.mind_trace[:] = 0
-        hear(0.01 * coloured(SR // 2, 1))
-        hear(np.concatenate([y, 0.01 * coloured(SR // 2, 1)]))
+        hear(0.01 * coloured(SR // 2, 1), how == "page")
+        hear(np.concatenate([y, 0.01 * coloured(SR // 2, 1)]), how == "page")
         mt = getattr(b, "mind_trace", None)
         q = None if mt is None else np.where(mt > 0.02, mt, 0).astype(np.float32)
         typed = b.word_forms.choose(sound_trace=q, sight=None)[0]
@@ -162,7 +172,7 @@ for k, w in enumerate(ws):
     if (k + 1) % 20 == 0:
         print(f"{k + 1} words", flush=True)
 
-out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms), "role": ROLE, "room": E("ROOM", "1"), "fan": E("FAN", "1"), "mic": E("MIC", "1")}
+out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms), "role": ROLE, "room": E("ROOM", "1"), "fan": E("FAN", "1"), "mic": E("MIC", "1"), "room_adapt": E("ROOM_ADAPT"), "room_learned_rt60": room.rt60() if room is not None else None}
 for how in ("clean", "page"):
     R = [x for x in rows if x["how"] == how]
     M = [x for x in R if x["match"] is not None]

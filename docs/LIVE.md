@@ -721,3 +721,16 @@ same hour yoked, the offset weight learning in both.
   meaningful recall from noise); the calm-recall change only makes the noise quieter; (2) **the page's hearing halves the
   typing** (0.22 → 0.12). Running: the same on the raising voices' words (to tell voices from binding) and each part of the
   page's hearing alone (room, microphone, fan).
+- **The page-like exam on the raising voices' words (20:12; role "train": some of these very recordings were heard in
+  childhood)**: typed 0.33 clean → **0.13** as the page hears; recall's six nearest hold the word 0.028 clean (chance
+  0.009: three times chance) → 0.011 as the page hears (chance). So the binding from sound to picture exists, weakly,
+  for familiar voices and recordings, is at chance for strangers, and the page's hearing undoes it; the typing falls by
+  more than half for both.
+- **The ear's adaptation to the room (20:15; organic/room.py `RoomAdapt`, off unless asked)**: a delayed inhibition on
+  the cochlea's bands, each band less what the room gives back of its power 50 ms before (Ivanov et al. 2022: cortical
+  inhibition comes later in a larger room; Lebart et al. 2001 the arithmetic), with the room learned from how fast energy
+  falls when sounds stop. On 150 words (distance of the bands from the dry ones): the room learned from the slow end of
+  the falls took dry speech for a 0.5 s room (speech fades slowly by itself) and harmed dry speech; from the fast end it
+  leaves dry speech alone (0.0945 → 0.0947) and helps a little in rooms (RT60 0.5 s: 0.243 → 0.238) but learns rooms too
+  small (0.25 s for 0.5 s: the direct sound's fall is fast in any room). Running (`organic-pagelike4`): the page-like
+  exam with the room given (0.5 s: the most the inhibition can do) and learned, before the estimate is worked on.
