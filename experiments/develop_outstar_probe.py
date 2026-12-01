@@ -19,7 +19,8 @@ from organic.develop import JoinedStretch, to_host  # noqa: E402
 E = os.environ.get
 TAG, NCAP, SEED, HOLD = E("TAG", "jstretch_4096_s0"), int(E("CAPTIONS", 1500)), int(E("SEED", 0)), int(E("HOLD", 3000))
 TOKENS = int(E("TOKENS", 1200))
-SOURCE = E("SOURCE", "captions")  # (18:02) "words": the raising speakers' single words cut from their captions, each heard alone with its photograph
+SOURCE = E("SOURCE", "captions")
+NORM = E("NORM", "0") == "1"  # (04:28) each view's pairings normalised to one unit, however long the talk during it  # (18:02) "words": the raising speakers' single words cut from their captions, each heard alone with its photograph
 C = 10
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
@@ -84,14 +85,18 @@ for fr, r in feed:  # the life's own first captions (or single words), with thei
     sp.front.ring[:] = 0
     sp.mean[:] = mean0
     sp.reset()
+    u1, u2 = xp.zeros(n1, xp.float32), xp.zeros(n2, xp.float32)
     for c in range(0, len(fr) - len(fr) % C, C):
         A1, closed = sp.step(fr[c: c + C], learning=False)
-        a1 = A1.sum(0)
-        S1 += a1[:, None] * v[None, :]
-        c1 += a1
+        u1 += A1.sum(0)
         for ev in closed:
-            S2 += ev[1][:, None] * v[None, :]
-            c2 += ev[1]
+            u2 += ev[1]
+    if NORM:  # (04:28) one view, one unit of plasticity, shared by the sounds heard while it lasts
+        u1, u2 = u1 / (u1.sum() + 1e-8), u2 / (u2.sum() + 1e-8)
+    S1 += u1[:, None] * v[None, :]
+    c1 += u1
+    S2 += u2[:, None] * v[None, :]
+    c2 += u2
 say(f"outstars grown from {NCAP} {'single words' if SOURCE == 'words' else 'lived captions'}; units of area 1 ever active {float(to_host((c1 > 0).mean())):.2f}, of area 2 {float(to_host((c2 > 0).mean())):.2f}")
 M1 = S1 / (c1[:, None] + 1e-6)
 M2 = S2 / (c2[:, None] + 1e-6)

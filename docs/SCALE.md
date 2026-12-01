@@ -505,3 +505,14 @@ captions may be drowning the naming moments. Probe running (`organic-dev-mixprob
 outstars from 5,400 single words alone, and from the same 5,400 words mixed with 4,700 captions. If the mix falls to
 about zero, the cause is what a life pairs, and the question becomes how a child's brain tells a naming moment (a thing
 held or looked at together while it is named: joint attention) from talk overheard.
+
+**04:27: the captions drown the naming moments (confirmed on a frozen path).** Outstars on the 4-hour caption path,
+own sight minus the mean over another word's: from **5,400 single words alone +0.053 / +0.053**; from the **same
+words mixed with 4,700 captions +0.033 / +0.003**. With a frozen path, the mix gives about what the lives gave
+(+0.02 to +0.03); so the lives' weak binding is mostly what they pair (a photograph paired with every sound of a
+ten-word sentence), less the moving code. How does a child's brain keep naming moments from being drowned? Talk to a
+child about a thing is short and comes as the thing comes into view; a sentence overheard goes on for seconds about a
+scene. Probe running (`organic-dev-normprobe`): **one view, one unit of plasticity**, shared by the sounds heard while it
+lasts (each utterance's pairings normalised to sum to one), on the same mix and on the words alone. The biological
+reading: the arrival of a new thing in view brings a burst of plasticity of fixed size (a neuromodulator released at a
+salient onset), spent over what is heard while it lasts; a word alone takes it all, a word in a sentence a tenth.

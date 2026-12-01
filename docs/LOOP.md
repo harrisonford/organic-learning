@@ -3172,3 +3172,6 @@ Still Kris's own:
   words. Childhood-many at 60,750 of 66,628 (ends about 04:50).
 - 2026-12-01 03:31 Nights life at 5-6 h: +0.010/+0.019, +0.001/−0.002 (nights do not help). Suspect: captions drown the
   naming moments in what a life pairs. Probe `organic-dev-mixprobe`: 5,400 words alone, and with 4,700 captions.
+- 2026-12-01 04:29 Confirmed: captions dilute the binding (5,400 words alone +0.053 / +0.053; with 4,700 captions
+  +0.033 / +0.003). Probe `organic-dev-normprobe`: each view's pairings normalised to one unit (a fixed plasticity
+  burst per new thing in view). Childhood-many at 63,500 of 66,628 (ends about 05:35).
