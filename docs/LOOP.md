@@ -3245,3 +3245,7 @@ Still Kris's own:
 - 2026-12-01 17:25 Turn pairs done: learned in 4 of 4 contingent runs, flat in 4 of 4 yoked; the predictor keeps
   overlap at 0.10-0.13 (0.59-0.65 without). Running `organic-turncov1..3`: the covariance rule (to settle instead of
   overshooting), predictor on, 3 seeds. Memory at the floor (2.5 GB available) while they run: nothing else starts.
+- 2026-12-01 17:56 Covariance rule at 40 min (three seeds, contingent): W 290-830 (the base-rate rule had 1,500-3,500 by
+  then), gap still 2.1-2.5 s: slower, maybe settling too early; wait for the hour and the yoked halves. Memory at the
+  floor (2.4 GB). Next when memory frees: the page-like exam (ROADMAP near 3); the recall's match needs the childhood
+  pictures' captions, which childhood.npz does not keep (life_u must be rebuilt from experiments/live_childhood.py).
