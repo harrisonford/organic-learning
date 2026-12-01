@@ -438,3 +438,17 @@ built but never hosted), by the morning. Plan: when `organic-childhood-many` end
 words and words in sentences, strangers' voices) on its last brain and on level 40,000; the better one hosted with the
 typed voice through ~/kid-a/live/host_level.sh; the page built and checked as Kris would use it; a note to him with what
 to try and what to expect.
+- **Hosted (2026-12-01 05:49): the many-voice childhood's brain at level 40,000, with the typed voice.** Chosen by the
+  night's typing exams (strangers' single words, arousal on, nothing in view, n=100): level 20,000 0.39 (earlier), level
+  40,000 **0.37**, level 60,000 0.19, the last brain (66,628 captions) 0.13; inside the stranger's sentence 0.02-0.06
+  (the last brains type "on", "sitting", "of"; level 40,000 types nouns, "bicycle", "motorcycle"): the captions of the
+  childhood's later part drowned its single words, as in the developing brain (SCALE.md 04:27). The page rebuilt
+  (`npm run build` in ~/kid-a/live: the typed words in place of the vowels); `host_level.sh` with KEEP=1 (the brain of
+  2026-11-29 kept as out/live/brain_s0.before-1201-054800.pkl). The brain service's memory cap raised from 2 to 4 GB
+  (`systemctl --user set-property kid-a-live-brain MemoryMax=4G`): the childhood's photographs (childhood.npz, 667 MB,
+  for showing recalls) did not fit in 2 GB.
+- **QA on the page (06:05; ~/kid-a/live/test/words_client.ts: real strangers' words sent through the database as the
+  page sends a microphone, each alone, then quiet; what it types read from the page's state)**: with 20 s of quiet after
+  each word, the word typed back **8 of 19** (bear, airplane, dog, tennis, frisbee, clock, elephant, laptop); wrong 5 (apple
+  → "in", cup → "apple", car → "toy", elephant → "frisbee", man → "banana"); no turn within 20 s 6. With 10 s of quiet only
+  2 of 19 (its turn comes about 7 s after a word). As expected from the exams.

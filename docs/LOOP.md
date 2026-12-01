@@ -3181,3 +3181,7 @@ Still Kris's own:
   host_level.sh with the chosen brain (it restarts the brain and the bridge). Childhood-many at 66,250 of 66,628.
 - 2026-12-01 05:11 Started `organic-dev-namedv` (named life with per-view plasticity in the sight links, gated; 8 h; the
   control over five other words). Predicted (05:11): the binding holds at +0.04 or more at both areas from the second hour.
+- 2026-12-01 06:06 **Decision 39 done**: the level-40,000 brain hosted with the typed voice (LIVE.md); QA through the
+  database with real strangers' words: 8 of 19 typed back with 20 s of quiet (2 of 19 with 10 s). Night exams: the last
+  brains of the childhood type single words worse (0.13-0.19) than levels 20,000-40,000 (0.37-0.39): its later captions
+  drowned the words. Per-view named life (`organic-dev-namedv`) running.
