@@ -742,7 +742,7 @@ same hour yoked, the offset weight learning in both.
   (`organic-turncont3`).
 - **Which part of the page's hearing costs (20:45; strangers' words, 120)**: the room alone (RT60 0.5 s) typed 0.20 →
   0.13; the laptop microphone alone 0.22 → 0.23 (nothing); the fan alone: running. The room is the cost.
-- **A homeostatic room inhibition (20:52; organic/room.py `RoomHomeo`)**: the inhibition's strength moved until the
+- **A homeostatic room inhibition (20:46; organic/room.py `RoomHomeo`)**: the inhibition's strength moved until the
   bands' likeness to themselves 50 ms before is back at the dry hearing's. It does not work as written: that likeness is
   about the same in every room (0.40-0.44, dry 0.437), so the strength wanders (0.35 dry, 0.01 at 0.5 s). Not used.
   Before more work on learning the room: the page-like exam with the room given tells whether the inhibition helps the

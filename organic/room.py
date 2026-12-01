@@ -62,7 +62,7 @@ class RoomAdapt:
 
 
 class RoomHomeo:
-    """(2026-12-01 20:50) The room's inhibition set by homeostasis instead of a decay estimate: the fast-end estimate of
+    """(2026-12-01 20:46) The room's inhibition set by homeostasis instead of a decay estimate: the fast-end estimate of
     RoomAdapt learned rooms too small (the direct sound falls fast in any room), the slow end took dry speech for a room.
     Here the ear keeps how alike its bands are to themselves 50 ms before (a running correlation of each band's power now
     with its power DELAY ago, over the moments with sound), the one statistic a room changes most, and the inhibition's
@@ -71,7 +71,7 @@ class RoomHomeo:
     statistics: Dean et al. 2005; homeostasis of the inputs' statistics: Turrigiano 2008), and the cortex's delayed
     inhibition grows with the room (Ivanov et al. 2022). In the hearing it learned on, g stays near 0 and nothing changes.
     Mine: DELAY 50 ms, the pace (about 5 s of sound), the floor 0.1.
-    Measured (20:52, 150 words a room): it does not work as written. The likeness (of the bands' pattern now and 50 ms
+    Measured (20:46, 150 words a room): it does not work as written. The likeness (of the bands' pattern now and 50 ms
     before, centred across bands) is about the same in every room (0.40-0.44; dry 0.437), so g wanders (0.35 dry, 0.01 at
     0.5 s). Kept as the record; not used."""
 
