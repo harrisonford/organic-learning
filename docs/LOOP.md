@@ -3261,3 +3261,12 @@ Still Kris's own:
   checked against the life's log). Covariance rule: contingent W 770-1,020 against yoked 8-33 (contingency found, three
   seeds) but the gap had not moved in an hour; two seeds continued for two hours (`organic-turncont1/2`). The page-like
   exam is running (`organic-pagelike`, 40 of 120 words at 19:08).
+- 2026-12-01 19:45 Page-like exam (strangers, 120 words): typed 0.22 clean → 0.12 as the page hears; recall from a heard
+  word at chance (0.008 and 0.004 against 0.010). Running `organic-pagelike2` (raising voices' words) then
+  `organic-pagelike3` (room, microphone, fan each alone). Covariance continuation: seed 2 gap 0.55 s at 70 min more (W
+  2,120; overlap 0.00), seed 1 1.31 s; slower than the base-rate rule, still falling. Read for the room's cost: cortical
+  neurons' inhibition comes later in a larger room, consistent with dereverberation (Ivanov et al. 2022, eLife 11:e75090);
+  synaptic depression with feedback gain normalization accounts for A1's robustness to noise and reverberation
+  (Mesgarani et al. 2014, PNAS 111:6792). Candidates once the parts are known: a delayed inhibition in the ear's front
+  that adapts to the room, and a childhood heard in rooms (both for the developing brain; the hosted brain's units were
+  learned without them).
