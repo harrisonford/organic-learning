@@ -3189,3 +3189,7 @@ Still Kris's own:
 - 2026-12-01 06:10 Per-view named life at 1-4 h: +0.023/+0.022, +0.024/+0.029, +0.036/+0.029, +0.024/+0.020 (about the
   gated life's; the frozen-path probe gave +0.039/+0.040 from twice the words). `organic-cut-words` resumed (one worker,
   3.5 GB) now that the childhood has ended: more single words of many voices are the naming moments the lives need.
+- 2026-12-01 06:40 Per-view life ended (8 h): +0.023 / +0.036 at the end, about +0.03 throughout (prediction wrong).
+  `organic-cds-synth` done: 21,895 turns (~/datasets/cds_synth). Started `organic-dev-namedv-s1` and `-s2` (seeds 1 and
+  2 of the per-view life; the frozen eye and the exam photographs fixed across seeds) for the three-seed probes on their
+  final paths. Page: the bridge has carried one text and ~16,800 sound chunks since hosting (the QA's); Kris not yet on.

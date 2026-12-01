@@ -38,11 +38,11 @@ D = os.path.expanduser("~/datasets/spokencoco")
 grams = np.memmap(os.path.join(D, "cochlea_64.f16"), np.float16, "r").reshape(-1, 64)
 ids = json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json")))
 row_of = {i: r for r, i in enumerate(ids)}
-eye = np.memmap(f"out/cache/eye_codes_s{SEED}.f16", np.float16, "r", shape=(len(ids), 4096))
+eye = np.memmap(f"out/cache/eye_codes_s{int(E('EYE_SEED', 0))}.f16", np.float16, "r", shape=(len(ids), 4096))  # (06:37) the frozen eye is seed 0's for every brain
 words = [json.loads(l) for i, l in enumerate(open(os.path.join(D, "words", "index.jsonl"))) if i < 24016]
 strangers = {w["speaker"] for w in words if w["role"] == "stranger"}
 need = {w["uttid"] for w in words if w["role"] == "stranger"}
-held = set(int(i) for i in rng.choice(ids, HOLD, replace=False))
+held = set(int(i) for i in np.random.default_rng(0).choice(ids, HOLD, replace=False))  # (06:37) the same exam photographs for every seed (the caregiver's talk avoided them)
 caps, at, said = [], {}, {}
 for l in open(os.path.join(D, "cochlea.jsonl")):
     u = json.loads(l)

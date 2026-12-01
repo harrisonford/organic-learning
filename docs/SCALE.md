@@ -523,3 +523,12 @@ captions, each utterance's pairings normalised to one unit: own sight minus anot
 what the captions drowned, area 2 above all. The nights life ended at eight hours at +0.018 / +0.014. Next: a life with
 per-view plasticity in its sight links (each picture's arrival a fixed burst shared by what is heard while it is in view),
 gated by maturity, three seeds once one seed shows it.
+
+**06:37: the per-view life at eight hours; three seeds started.** Own sight minus the mean over five other words', hour
+by hour: +0.023 / +0.022, +0.024 / +0.029, +0.036 / +0.029, +0.024 / +0.020, …, 7 h +0.049 / +0.027, 8 h +0.023 /
++0.036 (7,748 caregiver's turns, 5,578 single words, 2,833 captions). Prediction of 05:11 (+0.04 or more from the second
+hour): **wrong** (+0.02 to +0.05, about +0.03 on average, little above the gated life's). In a life the binding stays near
++0.03 whatever the design so far; on a settled path, fresh pairings from words alone give +0.05 to +0.09 and per-view
+normalisation keeps +0.04 against captions. For the three seeds the claims need, `organic-dev-namedv-s1` and `-s2` run
+(the frozen eye and the exam's photographs the same for every seed); then on each seed's final path the three probes
+(words alone; mixed with captions; mixed, per view). `organic-cds-synth` finished: 21,895 caregiver's turns.
