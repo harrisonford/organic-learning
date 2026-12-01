@@ -3139,3 +3139,10 @@ Still Kris's own:
   turns as designed: 2,220 turns. jlong at 12 h: 0.526.
 - 2026-11-30 21:28 Named life at 5 h: +0.011 / +0.020 (wandering low). Gated life at its first check. PUBLISH.md: the
   binding results (items 5-8). Memory 2.5 GB: nothing new. cds-synth 3,475 turns.
+- 2026-11-30 21:59 Named life (ungated) at 6 and 7 h: +0.030 / −0.008, +0.003 / +0.002: the binding has faded to about
+  zero. Gated at 1 and 2 h: +0.006 / +0.011, +0.033 / +0.026 (the early pairings count little by design). Kris asked
+  (21:35) whether kid-a live's behaviour has changed: no; the page still serves the brain of 2026-11-29 (last used and
+  saved 19:06 that day), with no typed voice; today's developing brain is not connected to the page and is not ready to
+  be (no voice, the frozen old eye, a weak binding). Offered: the level-40,000 brain of the many-voice childhood with
+  the typed voice (built behind TYPE=1, never hosted), after a typing exam to choose it or level 20,000; waiting for his
+  word.
