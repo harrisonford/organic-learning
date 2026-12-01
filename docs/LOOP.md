@@ -3163,3 +3163,7 @@ Still Kris's own:
 - 2026-12-01 00:33 Gated named life ended (8 h): area 1 holds +0.03, area 2 fades to 0.00. Started `organic-dev-namedn`
   (nights every hour: downscaling by 0.82 and replay of the hour's episodes through the current code). cds-synth 11,187
   turns. Childhood-many at 58,500 of 66,628 (ends about 03:30); `organic-host-night` waits for it.
+- 2026-12-01 01:33 `organic-dev-jlong` ended (24 h of captions, its joining area): looking while listening 0.525 at the
+  end (no control in its exam; 0.506 at birth, 0.52-0.53 throughout): time alone did not bring the binding the joining
+  area lacked. Nights life at 1 h: −0.008 / +0.028. Probe: fresh outstars on the gated life's final path
+  (`organic-dev-outstarg`), a second brain for the fresh-pairing number.
