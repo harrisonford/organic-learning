@@ -535,3 +535,20 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
   strangers' words, 20 s of quiet each): 9 of 20 typed back (bear, airplane, dog, tennis, frisbee, clock, elephant,
   bicycle, laptop), every word now brings a turn (before: 8 of 19, 6 with no turn in 20 s). The one shared constant (2.5
   spreads) is provisional: written as such.
+
+### Kris (2026-12-01 about 11:30): "pq no emerge... no está aprendiendo el ritmo de conversación"
+
+*"ok está super que no fixed 7s window y emerga pero pq no emerge no está aprendiendo el ritmo de conversación quizás
+7s me parece demasiado algo pasa en el aprendizaje o le falta a la arquitectura biologica para que funcione así"*.
+The answer: nothing in the architecture can learn the rhythm. The turn is the marmoset drive with fixed constants (its
+own rise, about 14 s from rest; held down by a voice; a word's arousal gives it about 45% of the way; the rest takes 3-7
+s), and no learning signal is tied to how a turn went; nor did the childhood hold any contingent conversation to learn
+from. What biology has and the brain lacks: (1) a fast response to the partner's stopping, separate from the slow drive
+(infants call on their own about every 15 s but answer about 1 s after the adult stops; auditory offset neurons: Scholl
+et al. 2010; Kopp-Scheinpflug et al. 2018); (2) learning from the partner's reply, the three-factor rule of
+DIALOGUE_PLAN.md mechanism 3 (Goldstein & Schwade 2008; marmoset vocal development shaped by parental feedback,
+Takahashi et al. 2015): an eligibility trace of how soon after the offset it answered, a reward when a voice follows its
+turn (detected by its own ear: nobody labels anything), and the offset-to-drive synapse strengthened when answering soon
+brings an answer; (3) later, predicting the partner's end. Plan: (1) and (2) in the page brain, then many partner sessions
+(the local caregiver with its voice), contingent against yoked, three seeds; the gap should fall towards 1 s with the
+contingent partner only.
