@@ -21,6 +21,7 @@ from organic.live import LiveBrain, LiveEar  # noqa: E402
 E = os.environ.get
 BRAIN = E("BRAIN", "out/live_raised_many/brain_s0_level40000.pkl")
 FLOOR_K = float(E("FLOOR_K")) if E("FLOOR_K") else None
+BG_K = float(E("BG_K")) if E("BG_K") else None  # (11:06) the front's adaptation to its background's statistics (organic/stream.py `bg_k`)
 WORDS, SEC = int(E("WORDS", 30)), float(E("SEC", 60))
 r = np.random.default_rng(3)
 
@@ -36,7 +37,9 @@ for name in ("singles", "pairs", "triples"):
     layer = getattr(b.kinds_ear, name, None)
     if layer is not None and hasattr(layer, "one"):
         layer.floor_k = FLOOR_K
-b.type_voice = False  # only the ear and its kinds are counted here
+b.type_voice = True  # (11:11) its mind_trace is kept (what a turn would type is read from it); no turns: no drive
+b.voice_drive = None
+b.bg_k = BG_K
 le = LiveEar()
 SR = 16000
 
@@ -87,7 +90,7 @@ def hear(x):
     return events
 
 
-out = {"floor_k": FLOOR_K}
+out = {"floor_k": FLOOR_K, "bg_k": BG_K}
 for name, x in (("room", room), ("fan", fan), ("keys", keys), ("babble", babble)):
     hear(0.01 * coloured(SR, 1))  # a second of the room between backgrounds
     ev = hear(x)
@@ -99,7 +102,29 @@ for w in [st[i] for i in r.choice(len(st), WORDS, replace=False)]:
     said += 1
     heard += "kind" in ev
 out["words_with_a_kind"] = round(heard / max(1, said), 2)
-print(f"FLOOR_K {FLOOR_K}: kind events a minute: room {out['room']}, fan {out['fan']}, keys {out['keys']}, babble {out['babble']}; "
-      f"strangers' words that bring a kind {out['words_with_a_kind']} (n={said})", flush=True)
+
+
+def recognised(x):
+    """What it would type after hearing x (the word forms on what is in mind, nothing in view), from a clear mind."""
+    if getattr(b, "mind_trace", None) is not None:
+        b.mind_trace[:] = 0
+    hear(np.concatenate([x, 0.01 * coloured(SR // 2, 1)]))
+    mt = getattr(b, "mind_trace", None)
+    q = None if mt is None else np.where(mt > 0.02, mt, 0).astype(np.float32)
+    return b.word_forms.choose(sound_trace=q, sight=None)[0]
+
+
+# (11:11) words over noise: the same strangers' words, clean and over the fan at about 10 dB, and what it would type
+ws = [st[i] for i in np.random.default_rng(9).choice(len(st), WORDS, replace=False)]
+clean = over = 0
+for w in ws:
+    x = 0.3 * wav(path(w))
+    a = int(r.integers(0, len(fan) - len(x)))
+    nz = fan[a: a + len(x)] * (np.sqrt(np.mean(x ** 2)) / (np.sqrt(np.mean(fan[a: a + len(x)] ** 2)) + 1e-9)) * 10 ** (-10 / 20)
+    clean += recognised(x) == w["word"]
+    over += recognised(x + nz) == w["word"]
+out["typed_clean"], out["typed_over_fan_10db"] = round(clean / len(ws), 2), round(over / len(ws), 2)
+print(f"FLOOR_K {FLOOR_K} BG_K {BG_K}: kind events a minute: room {out['room']}, fan {out['fan']}, keys {out['keys']}, babble {out['babble']}; "
+      f"strangers' words that bring a kind {out['words_with_a_kind']} (n={said}); would type the word: clean {out['typed_clean']}, over the fan at 10 dB {out['typed_over_fan_10db']}", flush=True)
 open("out/bench/page_noise_bench.jsonl", "a").write(json.dumps(out) + "\n")
 shutil.rmtree(tmp, ignore_errors=True)

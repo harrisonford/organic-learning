@@ -3211,3 +3211,8 @@ Still Kris's own:
   +0.024/+0.022 (means of three seeds). 16,384 life ended at +0.050 / +0.029 (within the 4,096 seeds' spread). Page
   switches still waiting for Kris. Next: the urgency for the turn (candidate 4) behind a switch, tested by the typing
   exam's turn gap.
+- 2026-12-01 11:22 Built the front's adaptation to its background's statistics (organic/stream.py `bg_k`), the units'
+  floor's rule one stage down; with both, room noise 1,136 → 0 kind events a minute, fan 2,288 → 7, words recognised
+  0.12 → 0.20 clean and 0.12 → 0.25 over a fan (n=40). Hosted on the page with Kris's OK (BG_K, FLOOR_K, AROUSAL); QA 9/20,
+  every word answered. Next: the channel gain by surprise (candidate 1) and the learned turn (mechanism 3), with the
+  same care.

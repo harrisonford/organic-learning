@@ -333,6 +333,25 @@ class StreamBrain:
                 # the loudest moment is one voice's peak): a sound is what stands clear of the background the ear has
                 # adapted to, by `room_clear` (set by hand, provisional: docs/LIVE.md)
                 quiet = getattr(self, "room_clear", 1.25) * self.floor
+            if getattr(self, "bg_k", None) is not None:
+                # (2026-12-01 11:06; LIVE.md, Kris: noise control as the auditory pathway does it) the ear adapts to its
+                # background's statistics, not to its quietest moment: the log level's usual value and spread, kept from
+                # the moments that belong to the background (within three spreads of it; it sinks at once when the room
+                # gets quieter), over `bg_tau` seconds; a sound is what stands `bg_k` spreads above it. Neurons of the
+                # auditory midbrain and cortex shift their range to the mean level of the recent sound and their gain to
+                # its spread (Dean, Harper & McAlpine 2005; Wen et al. 2009; Rabinowitz et al. 2013): steady noise, however
+                # loud, becomes the background, and what departs from it is heard. The units' evidence floor
+                # (organic/grown.py `floor_k`) is the same rule one stage up.
+                lv = float(np.log(max(float(np.sum(row)), 1e-6)))
+                if getattr(self, "bg_m", None) is None:
+                    self.bg_m, self.bg_s = lv, 0.1
+                a = DT / getattr(self, "bg_tau", 2.0)
+                if lv < self.bg_m:  # a quieter room is taken at once (as the floor sinks)
+                    self.bg_m += 5 * a * (lv - self.bg_m)
+                if lv < self.bg_m + 3 * self.bg_s:
+                    self.bg_m += a * (lv - self.bg_m)
+                    self.bg_s += a * (abs(lv - self.bg_m) * 1.2533 - self.bg_s)  # mean |dev| times sqrt(pi/2): a spread
+                quiet = float(np.exp(self.bg_m + self.bg_k * self.bg_s))
             for what, k, *w in ear.step(row, quiet=quiet):  # (a grown layer's unit comes with how much it answered)
                 i = ear.index(what, k)
                 self.kind_trace[i] += w[0] if w else 1.0

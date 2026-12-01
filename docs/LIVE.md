@@ -509,7 +509,29 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
   built at 10:23 is this); and, with experience, representations that become noise-invariant (infants are worse in noise
   and improve with age). So the floor is **not** hosted alone: the front's adaptation (candidate 3) is built and the two
   are tested together (the noise bench, the typing exam with babble) before they go on the page. Arousal, an existing
-  mechanism the exams already ran with, is turned on (11:07; drop-in arousal.conf): the page now behaves as examined
+  mechanism the exams already ran with, is turned on (about 11:04; drop-in arousal.conf): the page now behaves as examined
   (the turn about 7 s after a word, not 10-20); it does not fix the wait. The turn's urgency will be learned from the
   partner's replies (DIALOGUE_PLAN.md mechanism 3), not set by hand. The turn-evidence probe of 11:02 measured nothing (the
   forms read `mind_trace`, which is kept only when the voice is the keys; it was off there): discarded.
+- **The ear adapted to its background, at two stages (11:06-11:21)**. The front (organic/stream.py `bg_k`): the log
+  level's usual value and spread are kept from the moments that belong to the background (sinking at once when the room
+  is quieter), and a sound is what stands 2.5 spreads above them (adaptation to stimulus statistics: Dean, Harper &
+  McAlpine 2005; Wen et al. 2009; Rabinowitz et al. 2013), in place of "1.25 times the quietest moment", which every
+  fluctuation of a noise passed. The units (organic/grown.py `floor_k`, 10:23): the same rule one stage up. The noise
+  bench (out/bench/page_noise_bench3.log; 40 strangers' words; "would type": the word forms on what is in mind half a
+  second after the word, nothing in view):
+
+  | stages | room | fan | keys | babble | words bringing a kind | would type the word: clean | over a fan, 10 dB |
+  |---|---|---|---|---|---|---|---|
+  | neither (as hosted) | 1,136 | 2,288 | 812 | 1,904 | 1.00 | 0.12 | 0.12 |
+  | units' floor | 5 | 31 | 82 | 1,642 | 1.00 | 0.17 | 0.15 |
+  | front | 0 | 159 | 813 | 1,220 | 0.97 | 0.20 | 0.25 |
+  | **both** | **0** | **7** | 61 | 718 | 0.97 | **0.20** | **0.25** |
+
+  Steady noise becomes the background; clicks are heard as brief sounds; speech is still heard; and the words are
+  recognised better, most over noise (n=40: indicative, 2 standard errors). The typing exam (clean words, the turn's own
+  read-out): 0.35 with both (0.37 without; the exam's silences are digital zeros, so the front does not change it).
+  **Hosted 11:14** (drop-in hearing.conf: BG_K=2.5, FLOOR_K=2.5; with arousal). QA through the page (11:21, the same 20
+  strangers' words, 20 s of quiet each): 9 of 20 typed back (bear, airplane, dog, tennis, frisbee, clock, elephant,
+  bicycle, laptop), every word now brings a turn (before: 8 of 19, 6 with no turn in 20 s). The one shared constant (2.5
+  spreads) is provisional: written as such.

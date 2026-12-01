@@ -88,6 +88,8 @@ le = LiveEar()
 QUIET = np.zeros(64, np.float32)  # the room's quiet, as the childhood has it
 state = (ear.mu.copy(), ear.var.copy(), ear.top)
 ear.learning = b.kind_learn = False
+if os.environ.get("BG_K"):  # (2026-12-01 11:09) the front's adaptation to its background's statistics (organic/stream.py)
+    b.bg_k = float(os.environ["BG_K"])
 if os.environ.get("FLOOR_K"):  # (2026-12-01 10:25) the evidence floor on the ear's grown layers (organic/grown.py)
     for _name in ("singles", "pairs", "triples"):
         _layer = getattr(ear, _name, None)
