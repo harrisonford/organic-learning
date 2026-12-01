@@ -3186,3 +3186,6 @@ Still Kris's own:
   brains of the childhood type single words worse (0.13-0.19) than levels 20,000-40,000 (0.37-0.39): its later captions
   drowned the words. Per-view named life (`organic-dev-namedv`) running.
 - 2026-12-01 06:08 Email to Kris (rule 12): the typed-voice brain on the page, how to try it, what to expect.
+- 2026-12-01 06:10 Per-view named life at 1-4 h: +0.023/+0.022, +0.024/+0.029, +0.036/+0.029, +0.024/+0.020 (about the
+  gated life's; the frozen-path probe gave +0.039/+0.040 from twice the words). `organic-cut-words` resumed (one worker,
+  3.5 GB) now that the childhood has ended: more single words of many voices are the naming moments the lives need.
