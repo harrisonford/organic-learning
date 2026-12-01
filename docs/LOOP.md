@@ -3153,3 +3153,7 @@ Still Kris's own:
 - 2026-11-30 23:06 **Decision 39** (LIVE.md): Kris gave the go to host the typed-voice brain by tomorrow. Queue for the
   night: when `organic-childhood-many` ends (~02:30), the typing exam on its last brain and on level 40,000; host the
   better with TYPE=1; check the page; a note to Kris in the morning.
+- 2026-11-30 23:32 Fresh outstars on the ungated named life's final path: +0.064 / +0.093 (drift explanation
+  confirmed: the path is good, the life-long averages were not). Gated life at 6 h: +0.033 / +0.029, steady. Next
+  candidate: nights that replay the day's word-and-thing episodes through the current code into the sight links.
+  Childhood-many at 57,000 of 66,628 captions (ends about 03:00).

@@ -466,3 +466,13 @@ to +0.04 for three hours, then about zero. The gated life at three hours: +0.030
 Probe running (`organic-dev-outstarn`): fresh outstars from 15,000 single words on the ungated life's final sound path,
 frozen. If they bind as on the 4-hour caption path (+0.06 to +0.08), the life's loss was its outstars averaging over
 moving codes, not its sound path.
+
+**23:31: the drift explanation confirmed.** Fresh outstars from 15,000 single words on the ungated named life's final
+sound path, frozen: own sight **0.566 / 0.584** against another word's 0.502 / 0.491, a binding of **+0.064 and
++0.093** (area 2's the largest yet). The life's own outstars had fallen to zero on this same path. So the sound path
+the life built is good for binding; what the life lost was its life-long averages over codes that kept moving. The gated
+life (sight links weighted by the sound area's maturity) holds at about +0.03 (6 h: +0.033 / +0.029): it no longer
+fades, but stays under what fresh pairings on the settled code give. Biology has a way to re-pair with the code as it is
+now: nights, when the day's episodes are replayed through the present code (systems consolidation). Candidate for
+tomorrow: a night after each few hours of life, replaying that stretch's word-and-thing episodes through the current
+sound path into the sight links.
