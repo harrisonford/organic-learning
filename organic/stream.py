@@ -245,6 +245,47 @@ class StreamBrain:
         self.typing, self.key_due = list(form) + [" "], self.t
         events.append(("word", form, stand))
 
+    def _turn_learning(self, vd, heard, calling, events):
+        """(2026-12-01 11:31; LIVE.md, Kris: "pq no emerge... no está aprendiendo el ritmo de conversación") A fast answer to
+        the partner's stopping, learned from the partner's replies; off unless the drive has a "W".
+
+        - **An offset unit**: when a voice that lasted 0.2 s or more ends, a unit fires a burst that fades over 0.3 s
+          (auditory cortex and brainstem have neurons that answer the end of a sound: Scholl, Gao & Wehr 2010;
+          Kopp-Scheinpflug, Sinclair & Linden 2018). Its synapse onto the drive has a weight W, 0 at birth: the drive
+          gets W times the burst. Its trace for learning fades over 2 s (eligibility for dopamine in the striatum lasts
+          about 0.3-2 s: Yagishita et al. 2014).
+        - **A reply as the third factor**: when its turn is taken, the offset's trace at that moment is kept; if a voice
+          starts (0.2 s or more) within 3 s after its turn ends, the turn was answered (r = 1), else not (r = 0). W moves by
+          the rate times (r less the usual r) times the kept trace: answering soon after the partner stops strengthens the
+          offset's push when that brings replies, and nothing changes when replies come whatever its timing (the yoked
+          control). Infants learn from contingent replies (Goldstein & Schwade 2008), and marmoset infants' calling is
+          shaped by their parents' replies (Takahashi et al. 2015). Nobody labels anything: the reply is a voice its own
+          ear hears after its own turn. Mine: the 0.2 s, 0.3 s, 2 s and 3 s from the sources above, the rate (40) and
+          the usual r's pace (0.05)."""
+        on = heard > 0.1
+        k_o, k_e = float(np.exp(-DT / 0.3)), float(np.exp(-DT / 2.0))
+        vd["O"], vd["E"] = vd.get("O", 0.0) * k_o, vd.get("E", 0.0) * k_e
+        if on:
+            vd["voiced"] = vd.get("voiced", 0.0) + DT
+        else:
+            if vd.get("voiced", 0.0) >= 0.2 and not calling:  # a voice of 0.2 s or more has just ended
+                vd["O"], vd["E"] = 1.0, 1.0
+                events.append(("offset", 0))
+            vd["voiced"] = 0.0
+        vd["D"] += DT * vd["W"] * vd["O"]
+        if vd.get("turn_end") is not None and self.t > vd["turn_end"]:
+            if on and vd.get("voiced", 0.0) >= 0.2 and self.t - vd["voiced"] >= vd["turn_end"]:  # a voice begun after its turn
+                r = 1.0
+            elif self.t > vd["turn_end"] + 3.0:
+                r = 0.0
+            else:
+                return
+            rbar = vd.get("rbar", 0.5)
+            vd["W"] = max(0.0, vd["W"] + vd.get("eta", 40.0) * (r - rbar) * vd.get("elig", 0.0))
+            vd["rbar"] = rbar + 0.05 * (r - rbar)
+            vd["turn_end"] = None
+            events.append(("reply", r))
+
     def _hold_forms(self):
         """(2026-11-30 05:31; off unless `form_mind` is a dict) Words are recognised as they are heard, not from the
         whole of what was heard: each 100 ms with a sound live in the short trace, the word forms compete for what sounds
@@ -873,9 +914,13 @@ class StreamBrain:
                 # 0.44 of its calls begun while the parent speaks; alone it calls 3 times a minute, infants about 4).
                 vd["R"] += DT * (-vd["R"] / vd.get("tauR", 2.0) + heard)
                 vd["D"] += DT * vd.get("c", 500.0) * vd["R"]
+            if "W" in vd:
+                self._turn_learning(vd, heard, calling, events)
             if not calling and vd["D"] >= 1000.0:
                 vd["until"], calling = self.t + 1.5, True
                 events.append(("call", 0))
+                if "W" in vd:  # the offset's trace when the turn is taken: what a reply after it will credit
+                    vd["elig"], vd["turn_end"], vd["replied"] = vd.get("E", 0.0), vd["until"], None
                 if typing_voice:
                     self._begin_typing(events)
             # (2026-11-30 03:17) with `type_voice` the voice is the keys (LIVE.md decision 35: "su voz es typear texto en

@@ -26,6 +26,9 @@ E = os.environ.get
 HOME, LEVEL, SEED = E("HOME_DIR", "out/live_raised_many"), E("LEVEL"), int(E("SEED", 0))
 SESSION, VOICE, TAG = float(E("SESSION", 120)), E("VOICE", "af_heart"), E("TAG", "smoke")
 LEARN, AROUSAL, YOKED = E("LEARN", "0") == "1", E("AROUSAL", "1") == "1", E("YOKED")
+# (2026-12-01 11:32) TURN_LEARN=1: the drive's offset unit and its reply-learned weight (organic/stream.py `_turn_learning`),
+# kept between sessions in TURN_STATE (a json: W and the usual reply rate)
+TURN_LEARN, TURN_STATE = E("TURN_LEARN", "0") == "1", E("TURN_STATE")
 REPLY_MEDIAN, PATIENCE = float(E("REPLY_MEDIAN", 0.8)), (float(E("PATIENCE_MIN", 4)), float(E("PATIENCE_MAX", 9)))
 URL = E("PARENT_URL", "http://127.0.0.1:8791/v1/chat/completions")
 DT = 0.01
@@ -46,6 +49,9 @@ b, ear = live.brain, live.brain.kinds_ear
 b.type_voice, b.voice_drive = True, dict(D=0.0, A=0.0, until=-1.0)
 if AROUSAL:
     b.voice_drive["R"] = 0.0
+if TURN_LEARN:
+    st0 = json.load(open(TURN_STATE)) if TURN_STATE and os.path.exists(TURN_STATE) else {}
+    b.voice_drive["W"], b.voice_drive["rbar"] = float(st0.get("W", 0.0)), float(st0.get("rbar", 0.5))
 if not LEARN:
     ear.learning = b.kind_learn = False
 
@@ -175,12 +181,16 @@ while b.t - start < SESSION:
             typed = ""
         elif e[0] == "key":
             if e[1] == " ":
-                note(ev="child_word", word=typed)
-                if yoked is None:
+                note(ev="child_word", word=typed, in_slot=not talk)
+                # (11:32) a caregiver answers a word said in the turn's slot (while she is silent); a word that comes
+                # while she is speaking (she has gone on before it came) is not answered
+                if yoked is None and not talk:
                     child_word = typed
                     next_turn_at = b.t + float(np.exp(np.log(REPLY_MEDIAN) + 0.5 * rng.standard_normal()))
             else:
                 typed += e[1]
+        elif e[0] == "reply":  # (11:32) its own ear's verdict on its last turn: a voice began within 3 s after it, or not
+            note(ev="reply", r=e[1], W=round(float(b.voice_drive.get("W", 0.0)), 1))
     frame = None
 
 turns = [e for e in log if e["ev"] == "child_turn"]
@@ -195,5 +205,8 @@ say(f"SESSION {SESSION:.0f} s, voice {VOICE}{' (yoked)' if YOKED else ''}: partn
     f"({len(turns) / SESSION * 60:.1f} a minute; {during} begun while the partner spoke); gap after the partner's end "
     f"median {np.median(gaps) if gaps else float('nan'):.1f} s (n={len(gaps)}; within 1 s {np.mean(np.array(gaps) <= 1) if gaps else 0:.2f}, "
     f"2 s {np.mean(np.array(gaps) <= 2) if gaps else 0:.2f}); a word of the picture's caption {in_scene:.2f}, of the partner's last turn {in_partner:.2f}; words typed {sorted(said.items(), key=lambda kv: -kv[1])[:8]}")
+if TURN_LEARN and TURN_STATE:
+    json.dump({"W": b.voice_drive.get("W", 0.0), "rbar": b.voice_drive.get("rbar", 0.5)}, open(TURN_STATE, "w"))
+    say(f"turn learning: W {b.voice_drive.get('W', 0.0):.1f}, usual reply rate {b.voice_drive.get('rbar', 0.5):.2f}")
 out.close()
 shutil.rmtree(tmp, ignore_errors=True)

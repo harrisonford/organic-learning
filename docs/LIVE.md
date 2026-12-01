@@ -552,3 +552,18 @@ turn (detected by its own ear: nobody labels anything), and the offset-to-drive 
 brings an answer; (3) later, predicting the partner's end. Plan: (1) and (2) in the page brain, then many partner sessions
 (the local caregiver with its voice), contingent against yoked, three seeds; the gap should fall towards 1 s with the
 contingent partner only.
+
+### Kris (2026-12-01 about 11:40): "how is he writing fully words? ... or are we cheating on the kid a live?"
+
+Answered plainly. Not cheating on the exam (no recogniser, no text for the sound, nobody gives the answer; choosing the
+word is its own learned association: 0.37 against 0.02). But it never learned to write: in its childhood the talk to it
+came with its letters (subtitles: the stand-in of decisions 35 and 37, "letters with the talk to it", the one part of the
+day that is not a child's); any run of letters between spaces met twice was kept whole as a form (organic/word_forms.py;
+987 of them); at its turn it chooses one whole form and plays its stored letters in order. Like a child pointing at one
+of a thousand word cards it has seen while hearing the word, not a child who has learned to spell. Not learned: spelling,
+the key sequence, composing a word never seen written. Offered: typing learned as speech is (letters as motor units,
+babbled keys shaped by imitation of what is seen typed and by replies), in the developing brain, the whole-form choice
+kept meanwhile as the page's read-out; waiting for his word.
+Turn learning smoke (11:33, 120 s with the caregiver, partner patience 2-5 s, answering only in the slot): the offset
+weight rose 0 → 50; the gap after the partner's end median 1.6 s (0.82 within 2 s), from arousal under frequent talk; the
+7 s is what a single word in silence gives.
