@@ -3196,3 +3196,6 @@ Still Kris's own:
 - 2026-12-01 07:25 Seeds 1 and 2 at 2 h: +0.008 / +0.016 and +0.036 / +0.011. Queued `organic-dev-seedprobes`
   (out/tmp/seed_probes.sh): on each seed's final path (0 now, 1 and 2 when they end), the three binding probes (words
   alone, mixed with captions, the mix per view). Page: no use since the QA.
+- 2026-12-01 08:24 Seeds 1 and 2 ended: at 8 h +0.051 / +0.029 and +0.045 / +0.010 (seed 0 +0.023 / +0.036): the
+  per-view life binds above the control in all three seeds, area 1 about +0.04. Seed probes running (s0 words alone
+  +0.046 / +0.052). Page: no use yet.

@@ -532,3 +532,9 @@ hour): **wrong** (+0.02 to +0.05, about +0.03 on average, little above the gated
 normalisation keeps +0.04 against captions. For the three seeds the claims need, `organic-dev-namedv-s1` and `-s2` run
 (the frozen eye and the exam's photographs the same for every seed); then on each seed's final path the three probes
 (words alone; mixed with captions; mixed, per view). `organic-cds-synth` finished: 21,895 caregiver's turns.
+
+**08:23: three seeds of the per-view life.** Own sight minus the mean over five other words', at eight hours, area 1 /
+area 2: seed 0 +0.023 / +0.036, seed 1 **+0.051 / +0.029**, seed 2 **+0.045 / +0.010**; along the way seed 1 +0.036 /
++0.027 (4 h), +0.040 / +0.032 (6 h), seed 2 +0.045 / +0.035, +0.046 / +0.020. **In every seed the life binds above the
+control**, area 1 about +0.04 on average (+0.023 to +0.051), area 2 about +0.025: small, but there in all three. The
+probes on the seeds' final paths are running (seed 0, words alone: +0.046 / +0.052).
