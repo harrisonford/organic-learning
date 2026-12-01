@@ -124,15 +124,21 @@ def exam():
     # (18:42) each word's own sight brought to mind, and, as the control, another word's (a sight that is the same
     # whatever is heard can still favour the photographs that name things over the distractors: the difference is the
     # binding)
-    shuf, perm = {1: [], 2: []}, np.random.default_rng(5).permutation(len(exam_items))
+    shuf = {1: [], 2: []}
+    perms = [np.random.default_rng(5 + q).permutation(len(exam_items)) for q in range(5)]  # (02:32) five other words, averaged
     for k, (t, tgt, dis) in enumerate(exam_items):
         tv, dv = onoff(np.asarray(eye[tgt], np.float32)), onoff(np.asarray(eye[dis], np.float32))
-        j = next((int(x) for x in perm[k:].tolist() + perm[:k].tolist() if exam_items[x][0]["word"] != t["word"]), k)
         for lvl, Es in ((1, E1), (2, E2)):
             mv = to_host(links[lvl - 1].mean)
-            for store, e in ((hits, Es[k]), (shuf, Es[j])):
-                x, y = float(e @ (tv - mv)), float(e @ (dv - mv))
-                store[lvl].append(1.0 if x > y else 0.5 if x == y else 0.0)
+            e = Es[k]
+            x, y = float(e @ (tv - mv)), float(e @ (dv - mv))
+            hits[lvl].append(1.0 if x > y else 0.5 if x == y else 0.0)
+            cs = []
+            for perm in perms:
+                j = next((int(z) for z in perm[k:].tolist() + perm[:k].tolist() if exam_items[z][0]["word"] != t["word"]), k)
+                x, y = float(Es[j] @ (tv - mv)), float(Es[j] @ (dv - mv))
+                cs.append(1.0 if x > y else 0.5 if x == y else 0.0)
+            shuf[lvl].append(float(np.mean(cs)))
         per.setdefault(t["word"], []).append(hits[2][-1])
     brain.mean[:] = mean0
     brain.reset()

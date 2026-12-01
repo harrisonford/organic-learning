@@ -487,3 +487,11 @@ al. 2017) and the hour's episodes with a picture replayed through the sound path
 again. Predicted (00:32): with nights the binding climbs towards what fresh pairings give on a settled path (+0.06 to
 +0.09) and holds at both areas; if it stays at +0.03, the replayed hour is too little to outweigh the scaled-down
 past.
+
+**02:31: fresh pairings again, and the nights so far.** Fresh outstars from 15,000 single words on the gated life's
+final path: +0.068 / +0.051 (on the ungated life's path +0.064 / +0.093; on the 4-hour caption path +0.076 / +0.057):
+a settled path binds by about +0.05 to +0.09 whichever life made it. The nights life (gate, a night every hour), own
+sight minus another word's: 1 h −0.008 / +0.028, 2 h +0.039 / +0.020, 3 h +0.053 / +0.011, 4 h −0.001 / −0.016. The
+hourly numbers wander by ±0.03 in every life; with one other word drawn per item the control itself is noisy, so from
+the next life on the control is the mean over five other words. So far no life holds the binding a fresh pairing on its
+own path gives.
