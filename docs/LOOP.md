@@ -3175,3 +3175,7 @@ Still Kris's own:
 - 2026-12-01 04:29 Confirmed: captions dilute the binding (5,400 words alone +0.053 / +0.053; with 4,700 captions
   +0.033 / +0.003). Probe `organic-dev-normprobe`: each view's pairings normalised to one unit (a fixed plasticity
   burst per new thing in view). Childhood-many at 63,500 of 66,628 (ends about 05:35).
+- 2026-12-01 05:10 Per-view normalisation recovers the binding the captions drowned (mix: +0.039 / +0.040, from +0.033 /
+  +0.003). Nights life ended at 8 h: +0.018 / +0.014. Page hosting checked: the typed-voice commit touched only
+  live/brain_service.py and live/web/src/App.svelte (no module change): `npm run build` in ~/kid-a/live, then
+  host_level.sh with the chosen brain (it restarts the brain and the bridge). Childhood-many at 66,250 of 66,628.

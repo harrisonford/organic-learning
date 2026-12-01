@@ -516,3 +516,10 @@ scene. Probe running (`organic-dev-normprobe`): **one view, one unit of plastici
 lasts (each utterance's pairings normalised to sum to one), on the same mix and on the words alone. The biological
 reading: the arrival of a new thing in view brings a burst of plasticity of fixed size (a neuromodulator released at a
 salient onset), spent over what is heard while it lasts; a word alone takes it all, a word in a sentence a tenth.
+
+**05:09: one view, one unit of plasticity.** On the frozen 4-hour caption path, the 5,400 words mixed with 4,700
+captions, each utterance's pairings normalised to one unit: own sight minus another word's **+0.039 / +0.040**
+(unnormalised +0.033 / +0.003; the words alone, unnormalised, +0.053 / +0.053). Normalising per view gives back most of
+what the captions drowned, area 2 above all. The nights life ended at eight hours at +0.018 / +0.014. Next: a life with
+per-view plasticity in its sight links (each picture's arrival a fixed burst shared by what is heard while it is in view),
+gated by maturity, three seeds once one seed shows it.
