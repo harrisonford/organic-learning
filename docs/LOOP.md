@@ -3137,3 +3137,5 @@ Still Kris's own:
   outstars' life-long averages). Sight links now weighted by the sound area's maturity (the inter-area gate, applied to
   the association); started `organic-dev-namedg` (gated, 2,000 exam words). `organic-cds-synth` restarting every 250
   turns as designed: 2,220 turns. jlong at 12 h: 0.526.
+- 2026-11-30 21:28 Named life at 5 h: +0.011 / +0.020 (wandering low). Gated life at its first check. PUBLISH.md: the
+  binding results (items 5-8). Memory 2.5 GB: nothing new. cds-synth 3,475 turns.

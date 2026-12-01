@@ -471,3 +471,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
      65,536: pending.]
   4. Two papers read for Kris (docs/RESEARCH_TWO_PAPERS.md): MOP and the energy homeostasis line; the
      energy-gated plasticity rule of Jaras et al. 2025 as a candidate for the links' budget.
+- **2026-11-30 21:28, the binding results, for the same section** (docs/SCALE.md 17:26-21:27):
+  5. The eye is not the limit: a word bound perfectly to the mean sight of its photographs would look right 0.71 of the
+     time with the frozen eye's codes.
+  6. Two local ways of binding sound to sight, a joining area and outstars, bind nothing from four hours of captions
+     (each word inside a sentence of ten, one photograph); a joining area fed both senses becomes a picture area (the
+     dense picture lines take most new links): a row for the wrong assumptions.
+  7. Words heard alone with their things bind: outstars from 15,000 single words with their photographs, +0.076 and
+     +0.057 over the other-word control on strangers' words inside their captions; on the same path at birth +0.043 and
+     +0.020 (the sound path's own learning helps); from captions +0.010 and −0.030. The childhood's naming moments are
+     the input that binding needs, as in infants. A method row: looking while listening needs the other-word control (a
+     sight that is the same for every word favours named photographs).
+  8. In a life, the binding comes and goes (+0.03 to +0.04 for three hours, 0.00 at four, +0.02 at five) as the sound
+     codes move under the outstars; the maturity gate on the association [pending].
