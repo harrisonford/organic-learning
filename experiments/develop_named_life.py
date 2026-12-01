@@ -24,7 +24,10 @@ GATE_LINKS = E("GATE_LINKS", "0") == "1"
 # about 18% smaller after sleep, de Vivo et al. 2017; Tononi & Cirelli 2014) and the stretch's episodes with a picture
 # are replayed through the sound path as it is now (no learning in it), their pairings added again (systems
 # consolidation by replay). Without it the life-long averages fell to zero as the sound codes moved (SCALE.md 23:31).
-NIGHT, DOWN = float(E("NIGHT", 0)), float(E("DOWN", 0.82))  # (20:56) sight links weighted by the sound area's maturity
+NIGHT, DOWN = float(E("NIGHT", 0)), float(E("DOWN", 0.82))
+# (05:09) PER_VIEW: one view, one unit of plasticity (SCALE.md 05:09): the pairings made while a picture is in view (a
+# caregiver's episode, a caption, a word alone) are summed and normalised to one unit before they are added
+PER_VIEW = E("PER_VIEW", "0") == "1"  # (20:56) sight links weighted by the sound area's maturity
 WORDS = float(E("WORDS", 0.0))  # (19:15) share of utterances that are a raising speaker's single word, heard alone with its photograph
 C = 10
 xp = backend(E("GPU", "1") == "1")
@@ -186,15 +189,24 @@ while moments < HOURS * 360000:
         heard["captions"] += 1
     if NIGHT:
         day += [(fr, r) for fr, r in utts]
+    u1, u2 = xp.zeros(SIZES[0], xp.float32), xp.zeros(SIZES[1], xp.float32)
     for fr, r in utts:
         v = xp.asarray(onoff(np.asarray(eye[r], np.float32)))
         fr = fr[: len(fr) - len(fr) % C]
         for c in range(0, len(fr), C):
             A1, closed = brain.step(fr[c: c + C])
+            if PER_VIEW:
+                u1 += A1.sum(0)
+                for ev in closed:
+                    u2 += ev[1]
+                continue
             links[0].learn(A1.sum(0), v, plastic=brain.areas[0].recent_mature if GATE_LINKS else 1.0)
             for ev in closed:
                 links[1].learn(ev[1], v, plastic=brain.areas[1].recent_mature if GATE_LINKS else 1.0)
         moments += len(fr)
+    if PER_VIEW:  # one picture in view for the whole episode: its one unit, shared by what was heard
+        links[0].learn(u1 / (u1.sum() + 1e-8), v, plastic=brain.areas[0].recent_mature if GATE_LINKS else 1.0)
+        links[1].learn(u2 / (u2.sum() + 1e-8), v, plastic=brain.areas[1].recent_mature if GATE_LINKS else 1.0)
     if NIGHT and moments >= next_night * 360000:  # a night: downscale, then replay the day through today's code
         for L in links:
             L.S *= DOWN

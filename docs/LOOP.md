@@ -3179,3 +3179,5 @@ Still Kris's own:
   +0.003). Nights life ended at 8 h: +0.018 / +0.014. Page hosting checked: the typed-voice commit touched only
   live/brain_service.py and live/web/src/App.svelte (no module change): `npm run build` in ~/kid-a/live, then
   host_level.sh with the chosen brain (it restarts the brain and the bridge). Childhood-many at 66,250 of 66,628.
+- 2026-12-01 05:11 Started `organic-dev-namedv` (named life with per-view plasticity in the sight links, gated; 8 h; the
+  control over five other words). Predicted (05:11): the binding holds at +0.04 or more at both areas from the second hour.
