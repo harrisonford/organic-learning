@@ -87,6 +87,9 @@ elif READER == "many":
     row_of0 = set(json.load(open(os.path.expanduser("~/datasets/coco_thumbs/train2017_ids.json"))))
     cuts = [json.loads(l) for l in open(os.path.join(DIR, "words", "index.jsonl"))]
     cuts = [c for c in cuts if c["role"] == "train" and c["image"] in row_of0]
+    # (2026-12-01 18:30) CUTS_MAX: only the first N, as many as were cut when a life began (the index grows while the
+    # cutter runs; the hosted brain's life had 12,556: LOOP.md 2026-11-30), to rebuild that life's order (DUMP_INDEX)
+    cuts = cuts[: int(os.environ.get("CUTS_MAX", 0)) or None]
     for c in cuts:
         c["wav"], c["text"] = os.path.join(DIR, "words", c["word"], c["uttid"] + ".wav"), c["word"]
     used = {c["image"] for c in cuts}
@@ -234,6 +237,14 @@ class Held:
 
 
 os.makedirs(HOME, exist_ok=True)
+if os.environ.get("DUMP_INDEX"):
+    # (2026-12-01 18:30) only the life's order, one line a moment (what was said and the photograph in view), for the
+    # page-like exam (experiments/page_like_exam.py: whether the recall the page shows holds the word's thing); no brain
+    with open(os.environ["DUMP_INDEX"], "w") as f:
+        for u in life_u:
+            f.write(json.dumps({"image": u.get("image"), "text": u.get("text"), "word": u.get("word"), "yt": bool(u.get("yt"))}) + "\n")
+    say(f"life index written: {len(life_u)} moments")
+    sys.exit(0)
 for f in (f"brain_s{SEED}.pkl",):  # a childhood starts from birth
     if os.path.exists(os.path.join(HOME, f)):
         os.remove(os.path.join(HOME, f))

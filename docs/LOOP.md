@@ -3249,3 +3249,9 @@ Still Kris's own:
   then), gap still 2.1-2.5 s: slower, maybe settling too early; wait for the hour and the yoked halves. Memory at the
   floor (2.4 GB). Next when memory frees: the page-like exam (ROADMAP near 3); the recall's match needs the childhood
   pictures' captions, which childhood.npz does not keep (life_u must be rebuilt from experiments/live_childhood.py).
+- 2026-12-01 18:27 Covariance rule, contingent hour done (3 seeds): W 770-1,020, gap 2.0-2.2 s at the end: slower than
+  the base-rate rule (no change in the gap within the hour); yoked halves running. Wrote experiments/page_like_exam.py
+  (strangers' words clean and through a room, a laptop microphone and noise; typed right, and whether the recall's six
+  nearest childhood photographs hold the word, against chance) and `DUMP_INDEX`/`CUTS_MAX` in live_childhood.py to rebuild
+  the hosted brain's childhood order (CUTS_MAX=12556, TAGS=1). (I first wrote it over experiments/page_exam.py, the
+  2026-11-28 page exam, by mistake; restored from git at once.) Runs when the yoked halves free the memory.
