@@ -496,3 +496,7 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
   As hosted, the faint room alone brings a kind every 50 ms: the dancing. With a winner kept only when its drive stands
   2.5 spreads above its own usual level, steady noise brings almost none, speech still does, and every word still
   brings a kind. Running: the typing exam with the floor (it must not lose the 0.37).
+- **Typing with the floor (10:27; level 40,000, n=100, arousal on)**: floor 2.5 **0.35**, floor 1.5 0.38 (none: 0.37):
+  the floor does not cost the words. Ready on the page behind two switches of ~/kid-a/live/brain_service.py, off until
+  Kris says: `FLOOR_K=2.5` (the evidence floor) and `AROUSAL=1` (the turn sooner). To turn them on:
+  `systemctl --user set-property kid-a-live-brain Environment="FLOOR_K=2.5 AROUSAL=1 ..."` (or a drop-in) and a restart.

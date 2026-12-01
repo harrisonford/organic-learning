@@ -3201,3 +3201,9 @@ Still Kris's own:
   +0.046 / +0.052). Page: no use yet.
 - 2026-12-01 09:24 Seed probes: s0 words +0.046/+0.052, mix +0.009/+0.010, per view +0.031/+0.024; s1 words +0.033/+0.019,
   mix +0.024/−0.003. Started `organic-dev-namedv16k` (the per-view life at 16,384 units an area): size asked of binding.
+- 2026-12-01 10:29 Kris tried the page (45 typed texts, 425 recalls by 10:22) and reported the slow turn, no attention to
+  the channel carrying information, and recalls dancing with noise. Survey (RESEARCH_ATTENTION_CHANNELS.md); built the
+  evidence floor (organic/grown.py `floor_k`): room noise 1,136 → 5 kind events a minute, words kept, typing 0.35 vs 0.37;
+  page switches FLOOR_K and AROUSAL ready, off until Kris says. Seed probes (s0, s1, s2): words alone +0.046/+0.052,
+  +0.033/+0.019, +0.045/+0.048; mixed +0.009/+0.010, +0.024/−0.003, +0.022/+0.015; per view +0.031/+0.024, +0.014/+0.017
+  (s2 pending). 16,384 life at 4 h: +0.036 / +0.020 (as the 4,096 seeds).
