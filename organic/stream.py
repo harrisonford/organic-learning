@@ -319,8 +319,20 @@ class StreamBrain:
                 r = 0.0
             else:
                 return
-            rbar = vd.get("p_on", 0.5) if vd.get("base", True) else vd.get("rbar", 0.5)
-            vd["W"] = max(0.0, vd["W"] + vd.get("eta", 40.0) * (r - rbar) * vd.get("elig", 0.0))
+            if vd.get("rule") == "cov":
+                # (2026-12-01 17:25) the covariance rule: W moves by how the reply goes with the trace kept at its turn,
+                # both against their own running means: (r - mean r) (trace - mean trace). It is the contingency itself
+                # (zero when replies do not depend on its timing, the yoked control, with no base rate to measure), and it
+                # stops by itself: once its answers come soon after every stop and are answered, neither varies and W
+                # stays. Reward-modulated covariance rules give the matching law of operant behaviour, which settles
+                # instead of growing (Loewenstein & Seung 2006; the covariance rule: Sejnowski 1977). Without it W grew
+                # through the hour and the gap went below an adult's, to 0.1 s (LIVE.md 15:03, 16:08).
+                e = vd.get("elig", 0.0)
+                vd["W"] = max(0.0, vd["W"] + vd.get("eta", 40.0) * (r - vd.get("rbar", 0.5)) * (e - vd.get("ebar", e)))
+                vd["ebar"] = vd.get("ebar", e) + 0.05 * (e - vd.get("ebar", e))
+            else:
+                rbar = vd.get("p_on", 0.5) if vd.get("base", True) else vd.get("rbar", 0.5)
+                vd["W"] = max(0.0, vd["W"] + vd.get("eta", 40.0) * (r - rbar) * vd.get("elig", 0.0))
             vd["rbar"] = vd.get("rbar", 0.5) + 0.05 * (r - vd.get("rbar", 0.5))
             vd["turn_end"] = None
             events.append(("reply", r))

@@ -3242,3 +3242,6 @@ Still Kris's own:
   recalls over 20 words). Turn controls so far: the yoked halves stay flat (W 33 and 9); the third predictor seed
   (`turnp2`) is slower (gap 2.5 s at 40 min, W 1,540). Next: collect turnp2 and its yoked half, then near 3 (exams like
   the page).
+- 2026-12-01 17:25 Turn pairs done: learned in 4 of 4 contingent runs, flat in 4 of 4 yoked; the predictor keeps
+  overlap at 0.10-0.13 (0.59-0.65 without). Running `organic-turncov1..3`: the covariance rule (to settle instead of
+  overshooting), predictor on, 3 seeds. Memory at the floor (2.5 GB available) while they run: nothing else starts.

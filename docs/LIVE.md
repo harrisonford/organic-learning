@@ -679,3 +679,19 @@ same hour yoked, the offset weight learning in both.
   once gives one or two searches, never two alike), 5 with the clear-standing exception**; the word typed back 6/20,
   4/20, 6/20 (unchanged within noise). Hosted (drop-in recall.conf). What it does not fix: whether the picture that
   comes up is the right one; that is the binding, which is weak (ROADMAP.md).
+- **The turn learned, all pairs (17:23)**: the contingent hour against its yoked replay, last 10 minutes (gap median;
+  begun while the caregiver spoke):
+
+  | run | contingent | yoked |
+  |---|---|---|
+  | seed 0, no predictor (`turnc`) | 0.11 s; 0.59 (20-min block) | 1.73 s; 0.29 |
+  | seed 2, no predictor (`turnr2`) | 0.23 s; 0.65 | 2.02 s; 0.19 |
+  | seed 1, predictor (`turnp1`) | 0.15 s; 0.13 | 1.95 s; 0.30 |
+  | seed 2, predictor (`turnp2`) | 0.39 s; 0.10 | 1.80 s; 0.32 |
+
+  **Four pairs of four: learned with the contingent caregiver (from 1.3-1.8 s to 0.1-0.4 s), not with the yoked one (W
+  stays 0-33, gap 1.7-2.0 s).** The predictor keeps it out of the caregiver's pauses (0.10-0.13 against 0.59-0.65, two
+  seeds each). Left: the overshoot (every contingent run ends below an adult's 0.2 s or near it, still falling). Next,
+  running: the covariance rule (organic/stream.py, `rule="cov"`: W moves by (r - mean r)(trace - mean trace), the
+  contingency itself, which stops once neither varies: the matching law, Loewenstein & Seung 2006), with the predictor,
+  three seeds, each contingent then yoked (`organic-turncov1..3`).

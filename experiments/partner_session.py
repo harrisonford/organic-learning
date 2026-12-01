@@ -52,6 +52,11 @@ if AROUSAL:
 if TURN_LEARN:
     st0 = json.load(open(TURN_STATE)) if TURN_STATE and os.path.exists(TURN_STATE) else {}
     b.voice_drive["W"], b.voice_drive["rbar"] = float(st0.get("W", 0.0)), float(st0.get("rbar", 0.5))
+    if E("TURN_RULE"):  # (17:25) "cov": the covariance rule (organic/stream.py `_turn_learning`)
+        b.voice_drive["rule"] = E("TURN_RULE")
+        b.voice_drive["eta"] = float(E("TURN_ETA", 40))
+        if "ebar" in st0:
+            b.voice_drive["ebar"] = float(st0["ebar"])
     if E("TURN_PREDICT", "0") == "1":  # (15:35) the stop's end-or-pause predictor (organic/stream.py `_turn_learning`)
         b.voice_drive["P"] = np.asarray(st0.get("P", np.zeros(len(b.kind_trace))), np.float32)
         b.voice_drive["Pb"] = float(st0.get("Pb", 0.0))
@@ -228,7 +233,7 @@ say(f"SESSION {SESSION:.0f} s, voice {VOICE}{' (yoked)' if YOKED else ''}: partn
     f"median {np.median(gaps) if gaps else float('nan'):.1f} s (n={len(gaps)}; within 1 s {np.mean(np.array(gaps) <= 1) if gaps else 0:.2f}, "
     f"2 s {np.mean(np.array(gaps) <= 2) if gaps else 0:.2f}); a word of the picture's caption {in_scene:.2f}, of the partner's last turn {in_partner:.2f}; words typed {sorted(said.items(), key=lambda kv: -kv[1])[:8]}")
 if TURN_LEARN and TURN_STATE:
-    json.dump({"W": b.voice_drive.get("W", 0.0), "rbar": b.voice_drive.get("rbar", 0.5),
+    json.dump({"W": b.voice_drive.get("W", 0.0), "rbar": b.voice_drive.get("rbar", 0.5), "ebar": b.voice_drive.get("ebar", 0.0),
                **({"P": [round(float(v), 5) for v in b.voice_drive["P"]], "Pb": b.voice_drive.get("Pb", 0.0)} if "P" in b.voice_drive else {})}, open(TURN_STATE, "w"))
     say(f"turn learning: W {b.voice_drive.get('W', 0.0):.1f}, usual reply rate {b.voice_drive.get('rbar', 0.5):.2f}")
 out.close()
