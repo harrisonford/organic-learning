@@ -476,3 +476,14 @@ fades, but stays under what fresh pairings on the settled code give. Biology has
 now: nights, when the day's episodes are replayed through the present code (systems consolidation). Candidate for
 tomorrow: a night after each few hours of life, replaying that stretch's word-and-thing episodes through the current
 sound path into the sight links.
+
+**00:31: the gated life at eight hours, and nights.** Gated named life, hour by hour (own sight minus another word's,
+area 1 / area 2): 1 h +0.006 / +0.011, 2 h +0.033 / +0.026, 3 h +0.030 / +0.017, 4 h +0.028 / +0.029, 6 h +0.033 /
++0.029, 7 h +0.034 / +0.010, 8 h +0.034 / −0.003 (2,245 caregiver's turns, 5,445 single words, 4,738 captions). Area 1
+holds about +0.03 to the end; area 2 fades in the last hours. Prediction of 20:56 (+0.04 or more from the third hour):
+**wrong** in size, right that the gate stops the fall at area 1. **Started 00:32: `organic-dev-namedn`**, the same life
+with a night every hour of life: the sight links scaled down by 0.82 (synapses about 18% smaller after sleep: de Vivo et
+al. 2017) and the hour's episodes with a picture replayed through the sound path as it is then, their pairings added
+again. Predicted (00:32): with nights the binding climbs towards what fresh pairings give on a settled path (+0.06 to
++0.09) and holds at both areas; if it stays at +0.03, the replayed hour is too little to outweigh the scaled-down
+past.

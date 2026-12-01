@@ -3160,3 +3160,6 @@ Still Kris's own:
 - 2026-11-30 23:33 Queued `organic-host-night` (out/tmp/host_night.sh): when `organic-childhood-many` ends, the typing
   exam (single word and inside the sentence; 100 strangers' words; arousal on) on its last brain and its levels 40,000
   and 60,000 → out/bench/host_night_exams.log; then (by hand in a loop wake) host the best with TYPE=1 (decision 39).
+- 2026-12-01 00:33 Gated named life ended (8 h): area 1 holds +0.03, area 2 fades to 0.00. Started `organic-dev-namedn`
+  (nights every hour: downscaling by 0.82 and replay of the hour's episodes through the current code). cds-synth 11,187
+  turns. Childhood-many at 58,500 of 66,628 (ends about 03:30); `organic-host-night` waits for it.
