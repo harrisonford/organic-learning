@@ -70,10 +70,25 @@ class GrownLayer:
             out[act] += w
         return out
 
+    # (2026-12-01 10:23; docs/RESEARCH_ATTENTION_CHANNELS.md candidate 2) an evidence floor, off unless `floor_k` is set:
+    # each unit keeps the running mean and spread of its own drive; a winner of the competition stays active only if its
+    # drive stands `floor_k` spreads above its own usual level. Noise, which drives every unit a little, then brings no
+    # winner, nothing learns from it and nothing is recalled by it (a second, ignition-like threshold above sensory
+    # competition: van Vugt et al. 2018). `floor_rate`: how fast the usual level follows (per input).
+    floor_k, floor_rate = None, 0.01
+
     def one(self, s, learning):
         """One input: the units that answer and how much each (their activity at unit length). Learns if asked."""
         s = np.asarray(s, np.float32)
-        a = self.settle((self.W @ s - self.held_back())[None])[0]
+        D = self.W @ s - self.held_back()
+        a = self.settle(D[None])[0]
+        if self.floor_k is not None:
+            if getattr(self, "dmu", None) is None or len(self.dmu) != len(D):
+                self.dmu, self.dvar = D.astype(np.float64).copy(), np.full(len(D), float(np.var(D)) + 1e-6)
+            weak = D <= self.dmu + self.floor_k * np.sqrt(self.dvar)
+            a = np.where(weak, 0.0, a).astype(np.float32)
+            self.dmu += self.floor_rate * (D - self.dmu)
+            self.dvar += self.floor_rate * ((D - self.dmu) ** 2 - self.dvar)
         self.share.append(float((a > 0).mean()))
         act = np.nonzero(a > 0)[0]
         how = a[act] / (np.linalg.norm(a) + 1e-8)

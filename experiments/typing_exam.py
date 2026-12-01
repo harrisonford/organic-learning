@@ -88,6 +88,11 @@ le = LiveEar()
 QUIET = np.zeros(64, np.float32)  # the room's quiet, as the childhood has it
 state = (ear.mu.copy(), ear.var.copy(), ear.top)
 ear.learning = b.kind_learn = False
+if os.environ.get("FLOOR_K"):  # (2026-12-01 10:25) the evidence floor on the ear's grown layers (organic/grown.py)
+    for _name in ("singles", "pairs", "triples"):
+        _layer = getattr(ear, _name, None)
+        if _layer is not None and hasattr(_layer, "one"):
+            _layer.floor_k = float(os.environ["FLOOR_K"])
 
 
 class Held:

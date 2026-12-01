@@ -484,3 +484,15 @@ sobre estabilidad de sonido ruido atencion etc sigue con lo tuyo igual"*.
   hold before it appears and changes only when another clearly wins: the dancing; (4) urgency from the partner's offset
   for the turn (rising over about 1 s, multiplying the best word's evidence): the wait; (1) a gain per channel set by its
   own surprise, shared across channels: the still view and the typed letters. Asked Kris whether to turn arousal on now.
+- **The noise bench (10:24; experiments/page_noise_bench.py; the hosted level-40,000 brain, not learning; 60 s of each
+  background made here, then 30 strangers' words)**: the ear's "kind" events a minute (each asks the page for a recall):
+
+  | evidence floor (organic/grown.py `floor_k`) | room | fan | keys | babble (speech) | strangers' words that bring a kind |
+  |---|---|---|---|---|---|
+  | none (as hosted) | 1,136 | 2,288 | 812 | 1,904 | 1.00 |
+  | 1.5 spreads | 118 | 518 | 240 | 1,853 | 1.00 |
+  | **2.5 spreads** | **5** | **31** | **82** | 1,642 | **1.00** |
+
+  As hosted, the faint room alone brings a kind every 50 ms: the dancing. With a winner kept only when its drive stands
+  2.5 spreads above its own usual level, steady noise brings almost none, speech still does, and every word still
+  brings a kind. Running: the typing exam with the floor (it must not lose the 0.37).
