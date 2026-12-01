@@ -265,6 +265,15 @@ class StreamBrain:
         on = heard > 0.1
         k_o, k_e = float(np.exp(-DT / 0.3)), float(np.exp(-DT / 2.0))
         vd["O"], vd["E"] = vd.get("O", 0.0) * k_o, vd.get("E", 0.0) * k_e
+        # (2026-12-01 14:01) how often a voice begins anyway: the share of moments with a voice's onset in the last 3 s,
+        # a running mean over a minute. A reply counts only by how much more often it comes after its own turn than at
+        # any time: contingency against the base rate (Watson's contingency detection in infants; Gergely & Watson
+        # 1999). Without it a talkative partner rewarded early turns whatever the brain did (the yoked control grew W
+        # as fast as the contingent one: LIVE.md 13:59).
+        if on and vd.get("voiced", 0.0) + DT >= 0.2 > vd.get("voiced", 0.0):
+            vd["last_onset"] = self.t
+        recent = 1.0 if self.t - vd.get("last_onset", -1e9) <= 3.0 else 0.0
+        vd["p_on"] = vd.get("p_on", 0.5) + (DT / 60.0) * (recent - vd.get("p_on", 0.5))
         if on:
             vd["voiced"] = vd.get("voiced", 0.0) + DT
         else:
@@ -280,9 +289,9 @@ class StreamBrain:
                 r = 0.0
             else:
                 return
-            rbar = vd.get("rbar", 0.5)
+            rbar = vd.get("p_on", 0.5) if vd.get("base", True) else vd.get("rbar", 0.5)
             vd["W"] = max(0.0, vd["W"] + vd.get("eta", 40.0) * (r - rbar) * vd.get("elig", 0.0))
-            vd["rbar"] = rbar + 0.05 * (r - rbar)
+            vd["rbar"] = vd.get("rbar", 0.5) + 0.05 * (r - vd.get("rbar", 0.5))
             vd["turn_end"] = None
             events.append(("reply", r))
 
