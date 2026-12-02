@@ -140,6 +140,42 @@ path = lambda w: os.path.expanduser(f"~/datasets/spokencoco/words/{w['word']}/{w
 ROLE = E("ROLE", "stranger")  # (19:41) "train": the raising voices' words (heard in childhood or not), to tell voices from binding
 pool = [w for w in idx if w["role"] == ROLE and w["word"] in forms and os.path.exists(path(w))]
 ws = [pool[i] for i in r.choice(len(pool), min(WORDS, len(pool)), replace=False)]
+
+# (21:18) EXPOSE minutes: before the exam, the brain (learning as in its childhood: its ear's units and the forms) hears
+# the raising voices' single words again, each with its letters arriving as it is said (experiments/live_childhood.py
+# `hear`), through rooms (RT60 0.3-0.8 s) if EXPOSE_ROOM=1, dry if 0 (the control: as much more childhood, no room).
+# Hearing improves with experience of a room (Brandewie & Zahorik 2010); a child hears its words in rooms.
+EXPOSE, EXPOSE_ROOM = float(E("EXPOSE", 0)), E("EXPOSE_ROOM", "1") == "1"
+if EXPOSE:
+    import time as _time
+    t_start, heard, n_words = _time.time(), 0.0, 0
+    raise_pool = [w for w in idx if w["role"] == "train" and w["word"] in forms and os.path.exists(path(w))]
+    le_x = LiveEar()
+    b.kinds_ear.learning = b.kind_learn = True
+    while heard < EXPOSE * 60:
+        w = raise_pool[int(r.integers(len(raise_pool)))]
+        x = 0.3 * wav(path(w))
+        if EXPOSE_ROOM:
+            keep, RT60 = RT60, float(r.uniform(0.3, 0.8))
+            y = np.convolve(x, room_ir())[: len(x) + int(0.3 * SR)].astype(np.float32)
+            RT60 = keep
+            y = y * (np.abs(x).max() / (np.abs(y).max() + 1e-9))
+        else:
+            y = np.concatenate([x, np.zeros(int(0.3 * SR), np.float32)])
+        rows = le_x.hear(np.concatenate([y + 0.01 * coloured(len(y), 1), 0.01 * coloured(SR // 2, 1)]))
+        text = w["word"].lower().encode()
+        n_sound = len(rows) - 50
+        at = {int(k * n_sound / max(1, len(text))): k for k in range(len(text))}
+        for j, row in enumerate(rows):
+            e = b.step(None, np.asarray(row, np.float32))
+            if j in at:
+                b.type(text[at[j]], e)
+            if j == n_sound:
+                b.type(10, e)
+        heard += len(rows) / 100
+        n_words += 1
+    b.kinds_ear.learning = b.kind_learn = False
+    print(f"exposed {EXPOSE} min ({n_words} words, {'in rooms' if EXPOSE_ROOM else 'dry'}) in {_time.time() - t_start:.0f} s", flush=True)
 base = {w: np.mean([holds(m, w) for m in life]) for w in {x["word"] for x in ws}}
 rows = []
 for k, w in enumerate(ws):
@@ -172,7 +208,7 @@ for k, w in enumerate(ws):
     if (k + 1) % 20 == 0:
         print(f"{k + 1} words", flush=True)
 
-out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms), "role": ROLE, "room": E("ROOM", "1"), "fan": E("FAN", "1"), "mic": E("MIC", "1"), "room_adapt": E("ROOM_ADAPT"), "room_learned_rt60": room.rt60() if room is not None else None}
+out = {"brain": BRAIN, "words": len(ws), "rt60": RT60, "forms": len(forms), "role": ROLE, "room": E("ROOM", "1"), "fan": E("FAN", "1"), "mic": E("MIC", "1"), "room_adapt": E("ROOM_ADAPT"), "expose": EXPOSE, "expose_room": EXPOSE_ROOM, "room_learned_rt60": room.rt60() if room is not None else None}
 for how in ("clean", "page"):
     R = [x for x in rows if x["how"] == how]
     M = [x for x in R if x["match"] is not None]

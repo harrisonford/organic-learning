@@ -3273,3 +3273,6 @@ Still Kris's own:
 - 2026-12-01 20:45 The room is what costs on the page (typed 0.20 → 0.13 with the room alone; the microphone costs
   nothing; the fan running). Covariance rule after three hours: holds around 0.4-1.0 s, W growth slowing (two seeds);
   third seed continued (`organic-turncont3`). Queued `organic-pagelike4`: the room adaptation given and learned.
+- 2026-12-01 21:17 The room's delayed inhibition does not help the brain's typing in rooms (given: 0.10; learned: 0.13;
+  none: 0.13). Running: 30 minutes of its childhood's words heard again in rooms against 30 minutes dry, then the
+  page-like exam (`organic-pagelike-x1`, `-x0`). Third covariance seed continuing.

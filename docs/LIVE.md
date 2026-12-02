@@ -747,3 +747,10 @@ same hour yoked, the offset weight learning in both.
   about the same in every room (0.40-0.44, dry 0.437), so the strength wanders (0.35 dry, 0.01 at 0.5 s). Not used.
   Before more work on learning the room: the page-like exam with the room given tells whether the inhibition helps the
   brain at all (`organic-pagelike4`).
+- **The room's inhibition does not help the brain (21:17; raising voices' words, 120, as the page hears them)**: typed
+  0.133 with no inhibition (20:12), **0.100 with the room given** (RT60 0.5 s, the most the inhibition can do), 0.133 with
+  the room learned (it learned 0.22 s); the recall stays at chance. The fan alone costs a little (strangers 0.23 → 0.21);
+  the room alone is the cost (0.20 → 0.13). So taking the room's tail off the bands does not give back to the ear's
+  learned units what they knew: they learned on dry recordings. Next (running): the brain hears its raising voices' words
+  again, learning as in childhood, for 30 minutes through rooms (`organic-pagelike-x1`) and, the control, 30 minutes dry
+  (`organic-pagelike-x0`), then the page-like exam on strangers: does experience of rooms make it hear in rooms?
