@@ -484,3 +484,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
      sight that is the same for every word favours named photographs).
   8. In a life, the binding comes and goes (+0.03 to +0.04 for three hours, 0.00 at four, +0.02 at five) as the sound
      codes move under the outstars; the maturity gate on the association [pending].
+- **2026-12-01 22:00, for the same section or a part on the page (docs/LIVE.md 11:04-21:17)**:
+  9. The turn's rhythm learned from contingent replies: an offset unit's push on the drive, learned by a three-factor
+     rule (a reply within 1.5 s of its last key against the base rate of voice onsets). With a contingent LLM caregiver
+     the gap falls from about 1.8 s to about 1 s in 25 minutes; with a yoked replay of the same talk it does not (4 of 4
+     pairs, both). It overshoots (0.1-0.4 s) and jumps into the caregiver's pauses (0.6 of its turns) until a learned
+     end-or-pause predictor weighs the offset (0.10-0.13, two seeds). A covariance rule finds the contingency too (W
+     30-100 times the yoked) and holds near half a second after three hours, but learns in hours, not minutes.
+  10. The page-like exam (method row): the hosted brain heard as the page hears it (a room, a laptop microphone, noise)
+     types strangers' words 0.12 against 0.22 clean, the raising voices' 0.13 against 0.33; the room is the cost; the
+     recall a heard word calls up is three times chance for familiar voices and at chance for strangers or in a room.
+     A delayed inhibition that takes the room's tail off the bands (as the cortex's: Ivanov et al. 2022) does not help
+     even with the room given: a negative, and the reason the exams and the page disagreed.
+  11. Its keys at the pace it met them: each word form keeps how long its keys took when it was met (in childhood, while
+     the word was said), and types it in that time (0.4-0.7 s a word, not a fixed pace a key).
