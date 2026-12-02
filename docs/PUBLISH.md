@@ -484,7 +484,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
      sight that is the same for every word favours named photographs).
   8. In a life, the binding comes and goes (+0.03 to +0.04 for three hours, 0.00 at four, +0.02 at five) as the sound
      codes move under the outstars; the maturity gate on the association [pending].
-- **2026-12-01 22:00, for the same section or a part on the page (docs/LIVE.md 11:04-21:17)**:
+- **2026-12-01 21:58, for the same section or a part on the page (docs/LIVE.md 11:04-21:17)**:
   9. The turn's rhythm learned from contingent replies: an offset unit's push on the drive, learned by a three-factor
      rule (a reply within 1.5 s of its last key against the base rate of voice onsets). With a contingent LLM caregiver
      the gap falls from about 1.8 s to about 1 s in 25 minutes; with a yoked replay of the same talk it does not (4 of 4
