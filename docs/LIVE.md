@@ -761,3 +761,8 @@ same hour yoked, the offset weight learning in both.
   room (0.10 against 0.12 before and 0.075 after dry; differences within about 0.03 of noise at n=120). The recall stays
   at chance. A negative at half an hour: whether a childhood in rooms from the start would differ is the open question
   (the ear's units are formed early and the 30 minutes reshape few of them).
+- **The covariance rule, third seed (23:05)**: its third hour, gap median 1.51, 0.80, 0.51, 0.50, 0.86 s by 10-minute
+  block, begun while she spoke 0.01-0.18, W 2,078 → 2,221 over the last 40 minutes. **Three of three seeds settle
+  between about 0.4 and 0.9 s in their third hour, without jumping into pauses, with W growing ever more slowly**: the
+  matching-law settling the rule predicts, where the base-rate rule went on to 0.1 s. It costs time: about two hours to
+  reach 1 s, against 25 minutes.
