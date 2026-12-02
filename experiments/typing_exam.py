@@ -25,7 +25,7 @@ os.makedirs(tmp)
 LEVEL = os.environ.get("LEVEL")  # read the brain kept at this level (brain_s{SEED}_level{LEVEL}.pkl), not the latest
 try:
     for f in os.listdir(HOME):
-        if f in ("childhood.npz", f"hearing_s{SEED}.pkl") or (f == f"brain_s{SEED}.pkl" and not LEVEL):
+        if (f == "childhood.npz" and os.environ.get("NO_CHILDHOOD", "0") != "1") or f == f"hearing_s{SEED}.pkl" or (f == f"brain_s{SEED}.pkl" and not LEVEL):
             shutil.copy(os.path.join(HOME, f), tmp)
     if LEVEL:
         shutil.copy(os.path.join(HOME, f"brain_s{SEED}_level{LEVEL}.pkl"), os.path.join(tmp, f"brain_s{SEED}.pkl"))
@@ -90,6 +90,17 @@ state = (ear.mu.copy(), ear.var.copy(), ear.top)
 ear.learning = b.kind_learn = False
 if os.environ.get("BG_K"):  # (2026-12-01 11:09) the front's adaptation to its background's statistics (organic/stream.py)
     b.bg_k = float(os.environ["BG_K"])
+if os.environ.get("BG_Q"):  # (2026-12-02 00:23) the background as a running low quantile (organic/stream.py `bg_q`)
+    b.bg_q = float(os.environ["BG_Q"])
+# (2026-12-02 00:23) CHANNELS=1: the word typed from the channels weighed by their surprise (organic/stream.py
+# `_choose_by_channels`); INPUT: how the word comes: "heard" (its recording, as before), "read" (its letters typed to it,
+# a key every 0.2 s, then a space, nothing said), "seen" (its photograph comes into view, nothing said or typed; needs SHOW=1)
+b.channel_gain = os.environ.get("CHANNELS", "0") == "1"
+if os.environ.get("HAND"):  # (2026-12-02 00:35) the hand that types key by key (organic/hand.py), grown by reading the childhood
+    import pickle as _pickle
+    b.byte_hand = _pickle.load(open(os.environ["HAND"], "rb"))
+    b.channel_gain = True
+INPUT = os.environ.get("INPUT", "heard")
 if os.environ.get("FLOOR_K"):  # (2026-12-01 10:25) the evidence floor on the ear's grown layers (organic/grown.py)
     for _name in ("singles", "pairs", "triples"):
         _layer = getattr(ear, _name, None)
@@ -127,6 +138,7 @@ for j, c in enumerate(pick):
     b.kind_trace[:] = 0
     if getattr(b, "mind_trace", None) is not None:
         b.mind_trace[:] = 0
+    b.read_mind = {}
     if FORM_MIND:
         b.form_mind, b.form_fatigue = {}, {}
         if getattr(b, "now_trace", None) is not None:
@@ -143,8 +155,19 @@ for j, c in enumerate(pick):
         held.code = np.asarray(eye[r], np.float32)
         big = np.kron(np.asarray(thumbs[r], np.float32) / 255, np.ones((2, 2, 1), np.float32))  # for the eye's reflexes only
     word = None
+    if INPUT == "read":  # its letters, typed to it, in the room's quiet
+        heard_rows = np.repeat(QUIET[None], 20 * (len(c["word"]) + 1) + 50, 0)
+        keys = {50 + 20 * i: ch for i, ch in enumerate(c["word"].encode() + b" ")}
+    elif INPUT == "seen":  # the photograph alone, in the room's quiet
+        heard_rows = np.repeat(QUIET[None], 100, 0)
+        keys = {}
+    else:
+        keys = {}
     for j2, r in enumerate(heard_rows):
-        for e in b.step(big if j2 == 0 else None, r):
+        ev_now = b.step(big if j2 == 0 else None, r)
+        if j2 in keys:
+            b.type(keys[j2], ev_now)
+        for e in ev_now:
             if e[0] == "word" and word is None:
                 word = (e[1], -1.0)
                 overlap += 1  # a turn while the word was still being said: what is scored is the next, its answer
@@ -169,5 +192,6 @@ for j, c in enumerate(pick):
     if (j + 1) % 25 == 0:
         print(f"[{time.time() - t0:5.0f}s] {j + 1}: typed the word heard {np.mean(right):.2f}; the turn came {np.nanmedian(waits):.1f} s after (median; none in {WAIT:.0f} s: {int(np.isnan(waits).sum())})", flush=True)
 top = sorted(typed.items(), key=lambda kv: -kv[1])[:8]
+print(f"INPUT {INPUT} CHANNELS {int(b.channel_gain)} BG_Q {getattr(b, 'bg_q', None)}: ", end="")
 print(f"TYPED{' (in a sentence)' if SENTENCE else ''}{' (held as heard' + (f', window {b.recog_tau} s' if b.recog_tau else '') + (f', adapting {b.form_adapt} s' if b.form_adapt else '') + ')' if FORM_MIND else ''}: the word heard {np.mean(right):.2f} (n={len(right)}; chance about {1 / len(set(c['word'] for c in pick)):.2f}){f'; a word of the sentence {np.mean(lenient):.2f}' if SENTENCE else ''}; the turn {np.nanmedian(waits):.1f} s after the word (median), none in {WAIT:.0f} s {int(np.isnan(waits).sum())}; typed most: {top}; turns begun while the word was said {overlap}" + (f"; the word heard won a moment {np.mean(won):.2f}, its rank among the words held when it ended {np.nanmedian(rank) if np.any(~np.isnan(rank)) else float('nan'):.0f} (median), {np.median(held_n):.0f} words held (median)" if FORM_MIND else ""), flush=True)
 shutil.rmtree(tmp, ignore_errors=True)

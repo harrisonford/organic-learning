@@ -20,6 +20,28 @@ import numpy as np
 DT = 0.010  # seconds a step
 
 
+
+SPACE_BYTE = 32
+
+
+class _HandKeys:
+    """(2026-12-02 00:33) The keys of a turn typed by the hand (organic/hand.py), one asked for at a time: its keys while
+    it has a plan, then one space; empty after it."""
+
+    def __init__(self, hand):
+        self.hand, self.done = hand, False
+
+    def __bool__(self):
+        return not self.done
+
+    def pop(self, i=0):
+        k = self.hand.next_key()
+        if k is None:
+            self.done = True
+            return " "
+        return chr(k)
+
+
 class Leaky:
     """A population's state: it follows its input with time constant tau (seconds); `changed` says whether it moved
     enough to be worth sending on (change-only propagation)."""
@@ -233,7 +255,12 @@ class StreamBrain:
         as live elsewhere (0.02) are not in mind. Its own keys are not read back (as its own voice is taken out of what
         it hears)."""
         fm = getattr(self, "form_mind", None)
-        if fm:
+        if getattr(self, "byte_hand", None) is not None:
+            self._begin_hand(events)
+            return
+        if getattr(self, "channel_gain", False):
+            form, stand = self._choose_by_channels()
+        elif fm:
             form = max(fm, key=fm.get)  # the word held most in mind of those heard (`_hold_forms`)
             stand = fm[form]
         else:
@@ -249,6 +276,130 @@ class StreamBrain:
         kp = getattr(self, "key_pace", None) if getattr(self, "learned_pace", False) else None
         self.key_every = secs / max(1, len(form)) if secs else (float(np.exp(kp)) if kp is not None else getattr(self, "key_s", 0.15))
         events.append(("word", form, stand))
+
+    def _begin_hand(self, events):
+        """(2026-12-02 00:33; organic/hand.py; docs/RESEARCH_KEYS.md) The turn, typed key by key: the forms in mind (the
+        channels' scores, `_channel_scores`: the few within one spread of the best, each by how far it stands) and the run
+        just read (if read within `mind_tau`) load one plan, weighed by their channels' surprise; the hand types it out one
+        key at a time (`_type_keys`), and the word is told when its last key is typed."""
+        hand, wf = self.byte_hand, self.word_forms
+        score, g = self._channel_scores()
+        forms = {}
+        if score is not None and np.any(score):
+            z = (score - score.mean()) / (score.std() + 1e-8)
+            top = np.argsort(-z)[:3]
+            forms = {int(k): float(np.exp(z[k] - z[top[0]])) for k in top if z[k] > 0 and z[top[0]] - z[k] < 1.0}
+        read = getattr(self, "read_last", b"") if self.t - getattr(self, "read_last_t", -1e9) < getattr(self, "mind_tau", 8.0) else b""
+        g_read = g.get("read", 0.0) if g else 0.0
+        g_forms = (g.get("heard", 0.0) + g.get("seen", 0.0)) if g else 1.0
+        if read and g_read == 0.0 and g_forms == 0.0:
+            g_read = 1.0
+        hand.begin(forms=forms, read_bytes=read, weights={"forms": g_forms if forms else 0.0, "read": g_read if read else 0.0})
+        self.typing, self.key_due, self.hand_word = _HandKeys(hand), self.t, ""
+        best = max(forms, key=forms.get) if forms else None
+        secs = wf.seconds(wf.forms[best]) if (best is not None and getattr(self, "learned_pace", False)) else None
+        kp = getattr(self, "key_pace", None) if getattr(self, "learned_pace", False) else None
+        self.key_every = secs / max(1, len(wf.forms[best])) if secs else (float(np.exp(kp)) if kp is not None else getattr(self, "key_s", 0.15))
+        self.hand_stand = float(score.max()) if score is not None and np.any(score) else 0.0
+
+    def _channel_scores(self):
+        """The channels' scores over the forms, weighed by their surprise (as `_choose_by_channels`), and the gains."""
+        wf = self.word_forms
+        n = len(wf.forms)
+        if n == 0:
+            return None, {}
+        z = {}
+        for c, store in (("heard", getattr(self, "form_mind", None)), ("read", getattr(self, "read_mind", None))):
+            v = np.zeros(n, np.float32)
+            for f, h in (store or {}).items():
+                k = wf.index.get(f)
+                if k is not None:
+                    v[k] = h
+            z[c] = v
+        x = getattr(self.sight, "x", None) if self.frame is not None else None
+        z["seen"] = wf.sight_scores(x) if x is not None else np.zeros(n, np.float32)
+        a, cm = self._channel_activity(), self.__dict__.get("channel_mean", {})
+        s = {c: max(0.0, a[c] - cm.get(c, 0.0)) / (cm.get(c, 0.0) + 1e-3) for c in z}
+        tot = sum(s.values())
+        g = {c: (s[c] / (1.0 + tot)) if tot > 0 else 1.0 for c in z}
+        score = np.zeros(n, np.float32)
+        for c, v in z.items():
+            if np.any(v):
+                score += g[c] * (v - v.mean()) / (v.std() + 1e-8)
+        self.channel_gains = {c: round(float(g[c]), 3) for c in g}
+        return score, g
+
+    def _channel_activity(self):
+        """(2026-12-02 00:23) How active each channel is now: the words held as heard (their summed hold), the words held as
+        read, and how far the eye's view departs from the view it has been seeing (1 - cosine with its running mean)."""
+        a = {"heard": float(sum((getattr(self, "form_mind", None) or {}).values())),
+             "read": float(sum((getattr(self, "read_mind", None) or {}).values()))}
+        x = getattr(self.sight, "x", None) if self.frame is not None else None
+        if x is not None:
+            m = self.__dict__.get("view_mean")
+            if m is None or len(m) != len(x):
+                m = self.view_mean = np.asarray(x, np.float32).copy()
+            a["seen"] = float(1 - np.dot(x, m) / (np.linalg.norm(x) * np.linalg.norm(m) + 1e-8))
+        else:
+            a["seen"] = 0.0
+        return a
+
+    def _channel_tick(self):
+        """Every 100 ms: read words fade as heard ones do (`mind_tau`); each channel's running mean activity (about 30 s)
+        and the eye's running mean view (about 10 s) move."""
+        k = float(np.exp(-10 * DT / getattr(self, "mind_tau", 8.0)))
+        rm = getattr(self, "read_mind", None)
+        if rm:
+            for f in list(rm):
+                rm[f] *= k
+                if rm[f] < 1e-3:
+                    del rm[f]
+        a = self._channel_activity()
+        cm = self.__dict__.setdefault("channel_mean", dict(a))
+        for c, v in a.items():
+            cm[c] = cm.get(c, v) + (10 * DT / 30.0) * (v - cm.get(c, v))
+        x = getattr(self.sight, "x", None) if self.frame is not None else None
+        if x is not None and self.__dict__.get("view_mean") is not None and len(self.view_mean) == len(x):
+            self.view_mean += (10 * DT / 10.0) * (np.asarray(x, np.float32) - self.view_mean)
+
+    def _choose_by_channels(self):
+        """(2026-12-02 00:23; docs/RESEARCH_ATTENTION_CHANNELS.md candidate 1; Kris: "si escribo y la pantalla no cambia
+        debería ser capaz de dirigir su atención plena a lo escrito y viceversa") The word typed at the turn, from three
+        channels: the words held as heard (`form_mind`), the words held as read (`read_mind`) and what the eye holds (each
+        form's link to sight). Each channel's scores over the forms are put on one scale (less their mean, over their
+        spread), and weighed by that channel's surprise: how far its activity now stands above its own usual level,
+        relative to it, over the sum of the three and one (divisive normalisation: Ohshiro, Angelaki & DeAngelis 2011;
+        unattended or unchanging inputs are turned down in thalamus and cortex: Wimmer et al. 2015; Nakajima, Schmitt &
+        Halassa 2019; the unchanging adapts away, the change is attended: stimulus-specific adaptation and the mismatch
+        response). A still view gives the eye no weight and the words typed or said take the turn; a new view with no
+        words gives it to the eye. With no surprise anywhere, the three count alike."""
+        wf = self.word_forms
+        n = len(wf.forms)
+        if n == 0:
+            return None, 0.0
+        z = {}
+        for c, store in (("heard", getattr(self, "form_mind", None)), ("read", getattr(self, "read_mind", None))):
+            v = np.zeros(n, np.float32)
+            for f, h in (store or {}).items():
+                k = wf.index.get(f)
+                if k is not None:
+                    v[k] = h
+            z[c] = v
+        x = getattr(self.sight, "x", None) if self.frame is not None else None
+        z["seen"] = wf.sight_scores(x) if x is not None else np.zeros(n, np.float32)
+        a, cm = self._channel_activity(), self.__dict__.get("channel_mean", {})
+        s = {c: max(0.0, a[c] - cm.get(c, 0.0)) / (cm.get(c, 0.0) + 1e-3) for c in z}
+        tot = sum(s.values())
+        g = {c: (s[c] / (1.0 + tot)) if tot > 0 else 1.0 for c in z}
+        score = np.zeros(n, np.float32)
+        for c, v in z.items():
+            if np.any(v):
+                score += g[c] * (v - v.mean()) / (v.std() + 1e-8)
+        self.channel_gains = {c: round(float(g[c]), 3) for c in g}
+        if not np.any(score):
+            return None, 0.0
+        k = int(np.argmax(score))
+        return wf.forms[k], float((score[k] - score.mean()) / (score.std() + 1e-8))
 
     def _turn_learning(self, vd, heard, calling, events):
         """(2026-12-01 11:31; LIVE.md, Kris: "pq no emerge... no está aprendiendo el ritmo de conversación") A fast answer to
@@ -387,7 +538,13 @@ class StreamBrain:
         pace it met keys at: `type` and `_begin_typing`); else `key_s` (0.15 s, about as fast as a person types; mine)."""
         keys = getattr(self, "typing", None)
         while keys and self.t >= self.key_due:
-            events.append(("key", keys.pop(0)))
+            key = keys.pop(0)
+            events.append(("key", key))
+            if isinstance(keys, _HandKeys):
+                if key == " ":
+                    events.append(("word", self.hand_word, getattr(self, "hand_stand", 0.0)))
+                else:
+                    self.hand_word += key
             self.key_due += getattr(self, "key_every", None) or getattr(self, "key_s", 0.15)
             vd = getattr(self, "voice_drive", None)
             if not keys and vd is not None and "W" in vd and vd.get("turn_end") is not None:
@@ -401,16 +558,37 @@ class StreamBrain:
         # of the log interval between keys inside a run (over about 2,000 keys): in childhood its keys came as the
         # caption was spoken, so this is the pace of speech; on the page, of whoever types to it
         paused = self.t - self.typed_at > 2.0
+        hand = getattr(self, "byte_hand", None)
+        if hand is not None:
+            # (2026-12-02 00:33; organic/hand.py) every key read teaches the hand's chain; a run read is kept a while as
+            # what was just typed to it (the mirror's plan at its turn, `_begin_typing`)
+            if paused:
+                hand.read(SPACE_BYTE)
+            hand.read(byte)
+            if byte in (10, 13, 32) or paused:
+                if self.run:
+                    self.read_last, self.read_last_t = self.run, self.t
         if self.run and not paused and self.t > self.typed_at:
             li = float(np.log(self.t - self.typed_at))
             self.key_pace = li if getattr(self, "key_pace", None) is None else self.key_pace + 0.0005 * (li - self.key_pace)
         if getattr(self, "word_forms", None) is not None:
             # (2026-11-30 00:41) a run of keys between spaces (or a new line, or a pause) is met as a word form
             if paused or byte in (10, 13, 32):
+                if getattr(self, "channel_gain", False) and self.run and self.run.decode("latin-1") in self.word_forms.index:
+                    # (2026-12-02 00:23; Kris: "no pesca lo que escribo en teclado para nada") a word read is recognised
+                    # and held in mind as a word heard is (`form_mind`): the visual word form reaches the same lexical
+                    # entry and verbal short-term memory (Dehaene & Cohen 2011; Baddeley 2003); it fades over `mind_tau`
+                    rm = self.__dict__.setdefault("read_mind", {})
+                    w = self.run.decode("latin-1")
+                    rm[w] = rm.get(w, 0.0) + 1.0
                 t0 = getattr(self, "run_t0", None)
                 # how long its keys took: to this key, or, after a pause, to its last key and one interval more
                 secs = None if t0 is None or not self.run else ((self.typed_at - t0 + float(np.exp(self.key_pace))) if paused and getattr(self, "key_pace", None) is not None else (None if paused else self.t - t0))
                 self.word_forms.met_form(self.run.decode("latin-1"), secs)
+                if hand is not None and self.run:
+                    k = self.word_forms.index.get(self.run.decode("latin-1"))
+                    if k is not None:
+                        hand.word_read(k, self.run.decode("latin-1"))
                 self.run = b""
             if byte not in (10, 13, 32):
                 if not self.run:
@@ -460,11 +638,29 @@ class StreamBrain:
                 if getattr(self, "bg_m", None) is None:
                     self.bg_m, self.bg_s = lv, 0.1
                 a = DT / getattr(self, "bg_tau", 2.0)
-                if lv < self.bg_m:  # a quieter room is taken at once (as the floor sinks)
-                    self.bg_m += 5 * a * (lv - self.bg_m)
-                if lv < self.bg_m + 3 * self.bg_s:
-                    self.bg_m += a * (lv - self.bg_m)
-                    self.bg_s += a * (abs(lv - self.bg_m) * 1.2533 - self.bg_s)  # mean |dev| times sqrt(pi/2): a spread
+                q = getattr(self, "bg_q", None)
+                if q is not None:
+                    # (2026-12-02 00:20; Kris on the page: "dice banana todo el rato", its state "hearing 1.0" with nobody
+                    # speaking) the background's level as a running low quantile of the log level, moved every moment
+                    # whatever it is: down by (1 - q) steps when below it, up by q steps when above, so it settles where
+                    # a share q of moments are quieter, falls fast when the room gets quieter and rises in about
+                    # `bg_rise` seconds a nat when it gets louder. As written before, it moved only on moments within
+                    # three spreads of it: once the room got louder than that for good (a microphone's gain, a new
+                    # noise, a stretch of digital silence first), it never moved again and every moment was a sound.
+                    # Adaptation to the level's statistics follows increases as well as decreases, within a second or
+                    # so (Dean, Robinson, Harper & McAlpine 2008; Wen et al. 2009 in the auditory nerve); the low
+                    # quantile is how a background is told from speech that comes and goes (the minimum statistics of
+                    # noise estimation: Martin 2001).
+                    eta = DT / (q * getattr(self, "bg_rise", 3.0))
+                    self.bg_m += eta * (q - (1.0 if lv < self.bg_m else 0.0))
+                    if lv < self.bg_m + 3 * self.bg_s:
+                        self.bg_s += a * (abs(lv - self.bg_m) * 1.2533 - self.bg_s)
+                else:
+                    if lv < self.bg_m:  # a quieter room is taken at once (as the floor sinks)
+                        self.bg_m += 5 * a * (lv - self.bg_m)
+                    if lv < self.bg_m + 3 * self.bg_s:
+                        self.bg_m += a * (lv - self.bg_m)
+                        self.bg_s += a * (abs(lv - self.bg_m) * 1.2533 - self.bg_s)  # mean |dev| times sqrt(pi/2): a spread
                 quiet = float(np.exp(self.bg_m + self.bg_k * self.bg_s))
             for what, k, *w in ear.step(row, quiet=quiet):  # (a grown layer's unit comes with how much it answered)
                 i = ear.index(what, k)
@@ -489,6 +685,8 @@ class StreamBrain:
         if getattr(self, "recog_tau", None) and getattr(self, "now_trace", None) is not None:
             self.now_trace *= np.float32(np.exp(-DT / self.recog_tau))
         self.kind_steps += 1
+        if self.kind_steps % 10 == 0 and getattr(self, "channel_gain", False):
+            self._channel_tick()
         if self.kind_steps % 10 == 0 and isinstance(getattr(self, "form_mind", None), dict) and getattr(self, "word_forms", None) is not None:
             self._hold_forms()
         if self.kind_learn and self.kind_steps % 5 == 0 and self.frame is not None:

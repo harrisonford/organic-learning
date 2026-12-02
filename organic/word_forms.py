@@ -118,6 +118,21 @@ class WordForms:
         self.time[idx] += w
         self.total += float(w.sum())
 
+    def sight_scores(self, sight):
+        """(2026-12-02 00:23) Each form's match to what the eye holds (its sight link read over its use, less the running
+        mean, cosine), times its ripeness, as `choose` reads it; 0 for forms not yet used."""
+        out = np.zeros(len(self.forms), np.float32)
+        ok = np.nonzero(self.time > 0)[0]
+        if not len(ok) or self.total <= 0 or sight is None:
+            return out
+        t = self.time[ok].astype(np.float32)[:, None]
+        v = np.asarray(sight, np.float32) - (self.sight_sum / self.total).astype(np.float32)
+        L = self.sight[ok] / t - (self.sight_sum / self.total).astype(np.float32)[None, :]
+        sc = (L @ v) / (np.linalg.norm(L, axis=1) * np.linalg.norm(v) + 1e-8)
+        ripe = 1 - np.exp(-self.time[ok] / (4 * max(float(np.median(self.time[ok])), 1e-6)))
+        out[ok] = sc * ripe
+        return out
+
     def choose(self, sound_trace=None, sight=None, min_use=0.0, damp=None):
         """The form most excited by what is in mind, and how far it stands out (its excitement less the others' mean,
         over their spread); None when no form is formed yet. Each link is read over the form's own use, less the

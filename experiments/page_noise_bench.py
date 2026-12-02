@@ -22,6 +22,7 @@ E = os.environ.get
 BRAIN = E("BRAIN", "out/live_raised_many/brain_s0_level40000.pkl")
 FLOOR_K = float(E("FLOOR_K")) if E("FLOOR_K") else None
 BG_K = float(E("BG_K")) if E("BG_K") else None  # (11:06) the front's adaptation to its background's statistics (organic/stream.py `bg_k`)
+BG_Q = float(E("BG_Q")) if E("BG_Q") else None  # (2026-12-02 00:20) the background as a running low quantile (organic/stream.py `bg_q`)
 WORDS, SEC = int(E("WORDS", 30)), float(E("SEC", 60))
 r = np.random.default_rng(3)
 
@@ -40,6 +41,7 @@ for name in ("singles", "pairs", "triples"):
 b.type_voice = True  # (11:11) its mind_trace is kept (what a turn would type is read from it); no turns: no drive
 b.voice_drive = None
 b.bg_k = BG_K
+b.bg_q = BG_Q
 le = LiveEar()
 SR = 16000
 
@@ -90,11 +92,26 @@ def hear(x):
     return events
 
 
-out = {"floor_k": FLOOR_K, "bg_k": BG_K}
+out = {"floor_k": FLOOR_K, "bg_k": BG_K, "bg_q": BG_Q}
 for name, x in (("room", room), ("fan", fan), ("keys", keys), ("babble", babble)):
     hear(0.01 * coloured(SR, 1))  # a second of the room between backgrounds
     ev = hear(x)
     out[name] = round(ev.count("kind") / (SEC / 60), 1)
+# (00:20) steps of the room, as a page meets them: ten seconds of near digital silence (a microphone muted or just
+# opened), then the fan for 40 s; and the faint room, then the same room ten times louder (a gain turned up) for 40 s.
+# Counted: kind events a minute in the last 30 s of the louder part (0 when the ear has made it its background).
+def step(before, after):
+    hear(before)
+    ev = []
+    for a in range(0, len(after), SR):
+        ev.append(hear(after[a: a + SR]))
+    late = [e for chunk in ev[-30:] for e in chunk]
+    return round(late.count("kind") / 0.5, 1)
+
+
+out["step_silence_to_fan"] = step(1e-5 * coloured(10 * SR, 1), fan[: 40 * SR] if len(fan) >= 40 * SR else np.tile(fan, 2)[: 40 * SR])
+out["step_room_x10"] = step(room[: 10 * SR], 10 * (room[: 40 * SR] if len(room) >= 40 * SR else np.tile(room, 2)[: 40 * SR]))
+hear(0.01 * coloured(5 * SR, 1))
 said, heard = 0, 0
 st = [w for w in strangers if os.path.exists(path(w))]
 for w in [st[i] for i in r.choice(len(st), WORDS, replace=False)]:
@@ -124,7 +141,7 @@ for w in ws:
     clean += recognised(x) == w["word"]
     over += recognised(x + nz) == w["word"]
 out["typed_clean"], out["typed_over_fan_10db"] = round(clean / len(ws), 2), round(over / len(ws), 2)
-print(f"FLOOR_K {FLOOR_K} BG_K {BG_K}: kind events a minute: room {out['room']}, fan {out['fan']}, keys {out['keys']}, babble {out['babble']}; "
+print(f"FLOOR_K {FLOOR_K} BG_K {BG_K} BG_Q {BG_Q}: kind events a minute: room {out['room']}, fan {out['fan']}, keys {out['keys']}, babble {out['babble']}; after a step: silence to fan {out['step_silence_to_fan']}, room x10 {out['step_room_x10']}; "
       f"strangers' words that bring a kind {out['words_with_a_kind']} (n={said}); would type the word: clean {out['typed_clean']}, over the fan at 10 dB {out['typed_over_fan_10db']}", flush=True)
 open("out/bench/page_noise_bench.jsonl", "a").write(json.dumps(out) + "\n")
 shutil.rmtree(tmp, ignore_errors=True)
