@@ -3276,3 +3276,11 @@ Still Kris's own:
 - 2026-12-01 21:17 The room's delayed inhibition does not help the brain's typing in rooms (given: 0.10; learned: 0.13;
   none: 0.13). Running: 30 minutes of its childhood's words heard again in rooms against 30 minutes dry, then the
   page-like exam (`organic-pagelike-x1`, `-x0`). Third covariance seed continuing.
+- 2026-12-01 22:29 Room exposure: the 30 minutes took 65 minutes (1,458 words in rooms); both exams running. Read for
+  candidate 1 of RESEARCH_ATTENTION_CHANNELS.md (a gain per channel by its own surprise): typed letters do not enter
+  the word choice at all (organic/word_forms.py `choose` adds sound and sight by cosine; letters only call up a recall),
+  so "if I type and the view is still it should attend to what is typed" has no path yet. Design to try next: a form
+  met in the typed stream is excited by being read (the form's own trace, as reading activates the word's entry), and
+  each channel's term in `choose` (sound, sight, read forms) is weighed by that channel's surprise over the sum of the
+  three (divisive normalisation). Test through the page (still view and a typed word, then a new view and no keys),
+  gains on against off, three seeds.
