@@ -754,3 +754,10 @@ same hour yoked, the offset weight learning in both.
   learned units what they knew: they learned on dry recordings. Next (running): the brain hears its raising voices' words
   again, learning as in childhood, for 30 minutes through rooms (`organic-pagelike-x1`) and, the control, 30 minutes dry
   (`organic-pagelike-x0`), then the page-like exam on strangers: does experience of rooms make it hear in rooms?
+- **Thirty minutes in rooms (23:05; strangers' words, 120; `organic-pagelike-x1` and `-x0`)**: after 30 minutes of its
+  raising voices' words heard again with their letters, learning on, **in rooms** (RT60 0.3-0.8 s): typed 0.29 clean,
+  **0.10 as the page hears**; the control, the same 30 minutes **dry**: 0.26 clean, 0.075 as the page hears; no exposure
+  (19:40): 0.22 and 0.12. More childhood helps the clean words (0.22 → 0.26-0.29); the rooms did not make it hear in a
+  room (0.10 against 0.12 before and 0.075 after dry; differences within about 0.03 of noise at n=120). The recall stays
+  at chance. A negative at half an hour: whether a childhood in rooms from the start would differ is the open question
+  (the ear's units are formed early and the 30 minutes reshape few of them).
