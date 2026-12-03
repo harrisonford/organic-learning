@@ -3284,3 +3284,10 @@ Still Kris's own:
   each channel's term in `choose` (sound, sight, read forms) is weighed by that channel's surprise over the sum of the
   three (divisive normalisation). Test through the page (still view and a typed word, then a new view and no keys),
   gains on against off, three seeds.
+- 2026-12-02 21:05 Night and day: the ear's background follows the room both ways (banana fixed), words read held in
+  mind with the channels weighed by surprise, the hand that types key by key; all measured and hosted (LIVE.md). After
+  the first meeting with the robotics and neuroscience colleagues: the orienting experiment planned
+  (docs/EXPERIMENT_ORIENTING.md), the architecture written down (docs/ARCHITECTURE.md), the docs mapped
+  (docs/INDEX.md), the paper retitled, and the scale-and-capabilities chart made (artifact; docs/scale_capabilities.html;
+  data and sources in docs/RESEARCH_SCALE_CAPABILITIES.md). The bibliography is being brought up to date by an agent.
+  Next: orienting stage 0 (a virtual neck on the page's camera, learned by babbling and an intrinsic signal).

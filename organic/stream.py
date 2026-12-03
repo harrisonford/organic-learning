@@ -308,16 +308,7 @@ class StreamBrain:
         n = len(wf.forms)
         if n == 0:
             return None, {}
-        z = {}
-        for c, store in (("heard", getattr(self, "form_mind", None)), ("read", getattr(self, "read_mind", None))):
-            v = np.zeros(n, np.float32)
-            for f, h in (store or {}).items():
-                k = wf.index.get(f)
-                if k is not None:
-                    v[k] = h
-            z[c] = v
-        x = getattr(self.sight, "x", None) if self.frame is not None else None
-        z["seen"] = wf.sight_scores(x) if x is not None else np.zeros(n, np.float32)
+        z = self._channel_vectors()
         a, cm = self._channel_activity(), self.__dict__.get("channel_mean", {})
         s = {c: max(0.0, a[c] - cm.get(c, 0.0)) / (cm.get(c, 0.0) + 1e-3) for c in z}
         tot = sum(s.values())
@@ -329,11 +320,36 @@ class StreamBrain:
         self.channel_gains = {c: round(float(g[c]), 3) for c in g}
         return score, g
 
+    def _channel_vectors(self):
+        """Each channel's scores over the forms: held as heard (`form_mind`; without it, the forms' match to the sounds
+        in mind, `mind_trace`), held as read (`read_mind`), and the forms' match to what the eye holds."""
+        wf = self.word_forms
+        n = len(wf.forms)
+        z = {}
+        for c, store in (("heard", getattr(self, "form_mind", None)), ("read", getattr(self, "read_mind", None))):
+            v = np.zeros(n, np.float32)
+            for f, h in (store or {}).items():
+                k = wf.index.get(f)
+                if k is not None:
+                    v[k] = h
+            z[c] = v
+        if not isinstance(getattr(self, "form_mind", None), dict):
+            mt = getattr(self, "mind_trace", None)
+            z["heard"] = wf.sound_scores(np.where(mt > 0.02, mt, 0).astype(np.float32)) if mt is not None else z["heard"]
+        x = getattr(self.sight, "x", None) if self.frame is not None else None
+        z["seen"] = wf.sight_scores(x) if x is not None else np.zeros(n, np.float32)
+        return z
+
     def _channel_activity(self):
         """(2026-12-02 00:23) How active each channel is now: the words held as heard (their summed hold), the words held as
         read, and how far the eye's view departs from the view it has been seeing (1 - cosine with its running mean)."""
-        a = {"heard": float(sum((getattr(self, "form_mind", None) or {}).values())),
-             "read": float(sum((getattr(self, "read_mind", None) or {}).values()))}
+        fm = getattr(self, "form_mind", None)
+        if isinstance(fm, dict):
+            heard = float(sum(fm.values()))
+        else:  # (20:56) without held forms (as the page runs), how much of what was heard is still in mind
+            mt = getattr(self, "mind_trace", None)
+            heard = float(np.sum(np.where(mt > 0.02, mt, 0))) if mt is not None else 0.0
+        a = {"heard": heard, "read": float(sum((getattr(self, "read_mind", None) or {}).values()))}
         x = getattr(self.sight, "x", None) if self.frame is not None else None
         if x is not None:
             m = self.__dict__.get("view_mean")
@@ -377,16 +393,7 @@ class StreamBrain:
         n = len(wf.forms)
         if n == 0:
             return None, 0.0
-        z = {}
-        for c, store in (("heard", getattr(self, "form_mind", None)), ("read", getattr(self, "read_mind", None))):
-            v = np.zeros(n, np.float32)
-            for f, h in (store or {}).items():
-                k = wf.index.get(f)
-                if k is not None:
-                    v[k] = h
-            z[c] = v
-        x = getattr(self.sight, "x", None) if self.frame is not None else None
-        z["seen"] = wf.sight_scores(x) if x is not None else np.zeros(n, np.float32)
+        z = self._channel_vectors()
         a, cm = self._channel_activity(), self.__dict__.get("channel_mean", {})
         s = {c: max(0.0, a[c] - cm.get(c, 0.0)) / (cm.get(c, 0.0) + 1e-3) for c in z}
         tot = sum(s.values())

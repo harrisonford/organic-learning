@@ -133,6 +133,23 @@ class WordForms:
         out[ok] = sc * ripe
         return out
 
+    def sound_scores(self, sound_trace):
+        """(2026-12-02 20:56) Each form's match to the sounds in mind (its sound link read over its use, less the running
+        mean, cosine), times its ripeness, as `choose` reads it; 0 for forms not yet used."""
+        out = np.zeros(len(self.forms), np.float32)
+        ok = np.nonzero(self.time > 0)[0]
+        if not len(ok) or self.total <= 0 or sound_trace is None or not np.any(sound_trace):
+            return out
+        self._grow_sound(len(sound_trace))
+        q = np.zeros(self.sound.shape[1], np.float32)
+        q[: len(sound_trace)] = sound_trace
+        t = self.time[ok].astype(np.float32)[:, None]
+        L = self.sound[ok] / t - (self.sound_sum / self.total).astype(np.float32)[None, :]
+        sc = (L @ q) / (np.linalg.norm(L, axis=1) * np.linalg.norm(q) + 1e-8)
+        ripe = 1 - np.exp(-self.time[ok] / (4 * max(float(np.median(self.time[ok])), 1e-6)))
+        out[ok] = sc * ripe
+        return out
+
     def choose(self, sound_trace=None, sight=None, min_use=0.0, damp=None):
         """The form most excited by what is in mind, and how far it stands out (its excitement less the others' mean,
         over their spread); None when no form is formed yet. Each link is read over the form's own use, less the

@@ -766,3 +766,29 @@ same hour yoked, the offset weight learning in both.
   between about 0.4 and 0.9 s in their third hour, without jumping into pauses, with W growing ever more slowly**: the
   matching-law settling the rule predicts, where the base-rate rule went on to 0.1 s. It costs time: about two hours to
   reach 1 s, against 25 minutes.
+- **Kris's night notes (2026-12-02 00:15): "dice banana todo el rato... no pesca lo que escribo en teclado para nada no
+  sale nada... espero que no sea bag of words con extra steps, deja que escriba bytes out"**. Three findings and three
+  changes, measured, hosted 21:05:
+  1. *Banana*: its state said "hearing 1.0" with nobody speaking. The ear's background (2026-12-01 11:14) moved only on
+     moments within three spreads of it, so once the room got louder for good (a microphone's gain, or digital silence
+     first) it never moved again: every moment was a sound, the noise's kinds filled its mind, and the drive, held down
+     while it hears, rarely let it answer what was typed. Now the background is a running low quantile that follows the
+     room both ways (organic/stream.py `bg_q` 0.2; Dean et al. 2008; Martin 2001). Noise bench (40 strangers' words):
+     after a step from silence to a fan, and from a room to the same room ten times louder, kind events a minute in the
+     last 30 s **16 and 16 → 0 and 0**; babble 718 → 97; the word typed back **0.10 → 0.33 clean, 0.05 → 0.38 over the
+     fan** (the old rule's numbers are after the steps had left it stuck).
+  2. *Typed words did not reach the answer*: letters only called up pictures. Now a word read is held in mind as a word
+     heard is (`read_mind`), and the turn weighs the heard, read and seen channels by their surprise over their sum
+     (`_choose_by_channels`; RESEARCH_ATTENTION_CHANNELS.md candidate 1). Typing exam, 40 words each: read **0.00 →
+     0.90**; heard 0.30 → 0.33; seen 0.09 → 0.09.
+  3. *Bytes out*: a hand that types key by key (organic/hand.py; docs/RESEARCH_KEYS.md): a mirror map learned by
+     babbling, a chain of key transitions learned from everything read, plans from the word forms (now templates) and
+     from the bytes just read, competitive queuing with the word's end as part of its plan, and practice in which the
+     order's strength is moved by how each attempt went (node perturbation). Grown from the childhood's reading
+     (experiments/hand_from_childhood.py): its own words typed right 0.64 before practice, 1.00 after; strings never read
+     as words copied ("hola", "perro", "kris", "quaxe"); babble when nothing is in mind ("mumb", "basel", "boaig"). In the
+     page's own conditions: heard 0.30, read 0.75 (no turn in 30 s for 8 of 40). The first hosting typed "frisbeea" and
+     "oheat" (the page holds no forms, so its heard channel was empty; a longer form's tail went on after the word) —
+     fixed (the heard channel reads the sounds in mind; the word's end is in its plan), and through the page: 7/20,
+     "hearing" 0.0 in silence. Honest note: the forms still hold each word's spelling as a template; what changed is that
+     production is key by key, can copy what it never read, can blend and slip, and babbles.

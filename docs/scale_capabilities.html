@@ -1,0 +1,225 @@
+<title>Scale and capabilities</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+/* layout: one wide chart (log neurons across, capability rows down), our brains as two vertical lines, a table under it */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --fg: #f2f4f9;
+  --muted: #a9b0bd;
+  --faint: #24272c;
+  --ink: #c3c2b7;      /* animals: documented */
+  --ours: #3987e5;     /* our brains: measured */
+  --plan: #d95926;     /* our brains: next stages */
+  --card: #15171a;
+  --font: 'Inter', Arial, sans-serif;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font); margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 34px; font-weight: 800; margin: 0; letter-spacing: -0.5px; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 70ch; margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.chart-box { overflow-x: auto; }
+svg text { font-family: var(--font); }
+.tip { position: fixed; pointer-events: none; background: var(--card); border: 1px solid var(--faint); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; max-width: 320px; color: var(--fg); box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+.tip b { font-weight: 600; }
+.tip .src { color: var(--muted); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.note { min-width: 0; }
+.note h2 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: var(--fg); }
+.note p { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; }
+details { border-top: 1px solid var(--faint); padding-top: 16px; }
+summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--ours); outline-offset: 4px; }
+.table-box { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 760px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.ours td { color: var(--fg); }
+tr.ours td:first-child { color: var(--ours); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <h1>Scale and capabilities</h1>
+  <p class="sub">Animals placed by how many neurons they have, and the capabilities documented for each. The leftmost dot in a row is the smallest brain known to show that capability. The two blue lines are our brains: what they show now, and in orange what the next stages are built to make emerge.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--ink)"></i>Documented in the animal</span>
+    <span><i class="sw" style="background:var(--ours)"></i>Ours, measured</span>
+    <span><i class="sw" style="border:2px solid var(--plan);box-sizing:border-box"></i>Ours, next stages</span>
+    <span>✕ Documented absence</span>
+  </div>
+  <div class="chart-box"><svg id="chart" role="img" aria-label="Capabilities by brain size: simple learning and orienting appear at a few hundred to tens of thousands of neurons; concepts at about a million; names and tools at hundreds of millions to billions; language only in humans. Our brains sit at the scale of a sea slug and a fruit fly."></svg></div>
+  <div class="notes">
+    <div class="note"><h2>At our scale</h2><p>A fruit fly (about 140,000 neurons and 54 million synapses, the same number of synapses as the page's brain) learns by association, learns places, keeps track of where it has walked, localises sound, recovers its gait after losing a leg and learns from other flies. The larval zebrafish and ants, at the same size, track prey, adapt to changed visual feedback and navigate by counting steps. Concepts such as same and different first appear in bees, at about a million neurons.</p></div>
+    <div class="note"><h2>What this says for us</h2><p>Everything in the movement and senses rows is shown by animals no bigger than our brains. That is why movement comes first: orienting to who speaks or moves, joining sound to sight, and adapting when a sense or the body changes. Names for things and language need brains thousands of times larger in animals; ours show a little of them because they were raised on words.</p></div>
+    <div class="note"><h2>How to read it</h2><p>Counts are whole brains or nervous systems unless the table says otherwise; counts for insects and birds can differ about twofold between labs. A missing dot usually means not tested, not absent. Our units are model neurons, not cells: a rough guide, not an equivalence.</p></div>
+  </div>
+  <details>
+    <summary>Table: every point, with its sources</summary>
+    <div class="table-box"><table id="table"><thead><tr><th>Organism</th><th>Neurons</th><th>Synapses</th><th>Capabilities, with sources</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const ROWS = [
+  ['band', 'Learning'],
+  ['hab', 'Habituation'],
+  ['assoc', 'Associative learning'],
+  ['social', 'Learning from others'],
+  ['band', 'Movement and senses'],
+  ['orient', 'Orienting to stimuli'],
+  ['track', 'Visual tracking'],
+  ['sound', 'Sound localisation'],
+  ['multi', 'Joining the senses'],
+  ['body', 'Adapting to a changed body'],
+  ['nav', 'Navigation'],
+  ['band', 'Communication'],
+  ['vocal', 'Vocal imitation'],
+  ['names', 'Names for things'],
+  ['symb', 'Symbols'],
+  ['lang', 'Language'],
+  ['band', 'World knowledge'],
+  ['concept', 'Concepts and number'],
+  ['tools', 'Tools and causes'],
+  ['plan', 'Planning ahead'],
+];
+// [name, neurons, synapses (text), what was counted, {row: source}]
+const ANIMALS = [
+  ['C. elegans (nematode)', 302, '~7,000', 'whole nervous system; White et al. 1986; Cook et al. 2019', {orient: 'Chemotaxis: Ward 1973, PNAS', hab: 'Short- and long-term habituation: Rankin, Beck & Chiba 1990', assoc: 'Salt and starvation learning: Saeki et al. 2001, J Exp Biol'}],
+  ['Fly larva', 3016, '548,000', 'brain; Winding et al. 2023, Science', {orient: 'Chemotaxis: Louis et al. 2008, Nat Neurosci', assoc: 'Olfactory learning: Scherer, Stocker & Gerber 2003, Learn Mem'}],
+  ['Fairy wasp (Megaphragma)', 7400, '', 'whole nervous system; Polilov 2012', {orient: 'Flies and finds hosts with ~7,400 neurons: Polilov 2012'}],
+  ['Leech', 10000, '', 'whole nervous system; after Kuffler & Potter 1964', {hab: 'Habituation and sensitisation: Boulis & Sahley 1988, J Neurosci', assoc: 'Classical conditioning: Sahley & Ready 1988', multi: 'Locates prey from water waves and vision: Harley, Cienfuegos & Wagenaar 2011, J Exp Biol'}],
+  ['Box jellyfish', 14000, '', 'about 1,000 in each of 4 rhopalia plus the rest; Skogh et al. 2006; Garm et al. 2007', {orient: 'Visual obstacle avoidance: Garm et al. 2007, J Exp Biol', nav: 'Steers by the mangrove canopy: Garm, Oskarsson & Nilsson 2011, Curr Biol', assoc: 'Associative learning: Bielecki et al. 2023, Curr Biol'}],
+  ['Aplysia (sea slug)', 20000, '', 'whole nervous system; Carew, Walters & Kandel 1981', {hab: 'Habituation: Pinsker et al. 1970, Science', assoc: 'Classical conditioning: Carew, Walters & Kandel 1981; operant: Brembs et al. 2002, Science'}],
+  ['Zebrafish larva', 90000, '', 'brain, 78,000 to 100,000', {track: 'Tracks prey with both eyes: Bianco, Kampff & Engert 2011', body: 'Adapts its swimming to changed visual feedback: Ahrens et al. 2012, Nature', hab: 'Startle habituation: Wolman et al. 2011, PNAS', assoc: 'Learns that its actions are futile: Mu et al. 2019, Cell'}],
+  ['Ant', 100000, '', 'brain cells, 70,000 to 250,000; Godfrey et al. 2021', {nav: 'Path integration by counting steps: Wittlinger, Wehner & Wolf 2006, Science', body: 'Odometer allows for changed leg length: Wittlinger et al. 2007', social: 'Teaching by tandem running: Franks & Richardson 2006, Nature'}],
+  ['Fruit fly', 139255, '54.5 million', 'brain; Dorkenwald et al. 2024, Nature (FlyWire)', {assoc: 'Classical conditioning: Tully & Quinn 1985', nav: 'Place learning: Ofstad, Zuker & Reiser 2011, Nature; path integration: Kim & Dickinson 2017, Curr Biol', sound: 'Sound localisation with the antennae: Batchelor & Wilson 2019, J Exp Biol', body: 'Recovers walking after losing a leg: Isakov et al. 2016, J Exp Biol', social: 'Conformist social learning of mate choice: Danchin et al. 2018, Science'}],
+  ['Honeybee', 960000, '~10⁹ (rough)', 'brain; Menzel & Giurfa 2001', {concept: 'Same and different: Giurfa et al. 2001, Nature; zero: Howard et al. 2018, Science', nav: 'Map-like navigation: Menzel et al. 2005, PNAS', symb: 'The waggle dance: von Frisch 1967', multi: 'Bumblebees recognise objects across senses: Solvi et al. 2020, Science', social: 'Bumblebees learn a two-step task by watching: Bridges et al. 2024, Nature'}],
+  ['Frog', 1.6e7, '', 'brain; Kemali & Braitenberg 1969', {track: 'Prey orienting: Lettvin et al. 1959', sound: 'Phonotaxis: Rheinlaender et al. 1979', body: 'ABSENT: never corrects its strike after an eye is rotated: Sperry 1943'}],
+  ['Mouse', 7.1e7, '8×10¹⁰ (neocortex)', 'brain; Herculano-Houzel, Mota & Lent 2006, PNAS', {track: 'Tracks and catches prey: Hoy et al. 2016, Curr Biol', body: 'Adapts to a split treadmill: Darmohray et al. 2019, Neuron', nav: 'Rapid maze learning: Rosenberg et al. 2021, eLife'}],
+  ['Zebra finch', 1.36e8, '', 'brain; Olkowicz et al. 2016, PNAS', {vocal: 'Imitates its tutor’s song: Tchernichovski et al. 2001, Science'}],
+  ['Rat', 2.0e8, '', 'brain; Herculano-Houzel & Lent 2005', {nav: 'Place cells: O’Keefe & Dostrovsky 1971; water maze: Morris 1981', tools: 'Causal reasoning: Blaisdell et al. 2006, Science'}],
+  ['Budgerigar', 3.2e8, '', 'brain; Olkowicz et al. 2016', {vocal: 'Vocal learning: Farabaugh, Linzenbold & Dooling 1994'}],
+  ['Octopus', 5e8, '', 'whole nervous system, two thirds in the arms; Young 1963', {nav: 'Landmark navigation: Mather 1991', tools: 'Carries coconut shells as shelter: Finn, Tregenza & Norman 2009, Curr Biol', social: 'Observational learning (contested): Fiorito & Scotto 1992, Science'}],
+  ['Barn owl', 6.9e8, '', 'brain; Olkowicz et al. 2016', {sound: 'Sound localisation: Knudsen & Konishi 1979', multi: 'Vision calibrates its map of sound space: Knudsen & Knudsen 1989', body: 'Adapts to prisms and an ear plug: Knudsen & Knudsen 1989; Knudsen, Esterly & Knudsen 1984'}],
+  ['Cat', 1.2e9, '', 'brain; Jardim-Messeder et al. 2017', {track: 'Visuomotor development needs its own movement: Held & Hein 1963', sound: 'Sound localisation: Populin & Yin 1998', multi: 'Multisensory superior colliculus: Stein & Meredith 1993'}],
+  ['African grey parrot', 1.57e9, '', 'brain; Olkowicz et al. 2016', {names: 'Labels for objects: Pepperberg 1999 (Alex)', vocal: 'Vocal mimicry: Pepperberg 1999', concept: 'Same and different: Pepperberg 1987; a zero-like concept: Pepperberg & Gordon 2005'}],
+  ['Raven and crows', 2.17e9, '', 'raven brain; Olkowicz et al. 2016 (corvid counts differ about twofold between labs)', {tools: 'Hook tools: Hunt 1996, Nature; bending wire: Weir, Chappell & Kacelnik 2002, Science; meta-tools: Taylor et al. 2007', plan: 'Ravens plan for the future: Kabadayi & Osvath 2017, Science', concept: 'Same and different rules: Veit & Nieder 2013; zero: Kirschhock, Ditz & Nieder 2021; planned call counts: Liao et al. 2024, Science'}],
+  ['Dog', 2.25e9, '', 'brain; Jardim-Messeder et al. 2017', {names: 'About 200 object names: Kaminski, Call & Fischer 2004, Science; 1,022: Pilley & Reid 2011', social: 'Follows human pointing: Hare et al. 2002, Science'}],
+  ['Macaque', 6.38e9, '', 'brain; Herculano-Houzel et al. 2007, PNAS', {concept: 'Number neurons: Nieder, Freedman & Miller 2002, Science; abstract rules: Wallis, Anderson & Miller 2001, Nature', tools: 'Uses a rake after training: Iriki, Tanaka & Iwamura 1996', body: 'Prism adaptation: Kurata & Hoshi 1999'}],
+  ['Chimpanzee', 2.8e10, '', 'brain, a scaling estimate; measured neocortex 7.4×10⁹ (Collins et al. 2016)', {tools: 'Termite fishing: Goodall 1964, Nature', concept: 'Numerals: Matsuzawa 1985, Nature', plan: 'Future planning: Osvath 2009, Curr Biol', symb: 'Signs and lexigrams: Gardner & Gardner 1969; Savage-Rumbaugh et al. 1993'}],
+  ['Human', 8.6e10, '~1.5×10¹⁴ (neocortex)', 'adult brain; Azevedo et al. 2009. A newborn already has the adult neocortex count, ~2.1×10¹⁰ (Kjær et al. 2017)', {orient: 'Newborns turn to a sound: Wertheimer 1961, Science', track: 'Newborns track faces: Johnson et al. 1991, Cognition', sound: 'Relearns localisation with new ear shapes: Hofman et al. 1998, Nat Neurosci', body: 'Prism adaptation: Harris 1965', names: 'Words for things from about 12 months', vocal: 'Learns to speak by imitation', symb: 'Writing and numerals', lang: 'Language', concept: 'Abstract number in newborns: Izard et al. 2009, PNAS', tools: 'Tools', plan: 'Planning', nav: 'Navigation', assoc: 'Associative learning', hab: 'Habituation', multi: 'Joins the senses', social: 'Learns from others'}],
+];
+const OURS = [
+  ['kid-a, the page’s brain', 25000, '54 million (as many as a fly)', 'about 25,000 model units, 220 MB; raised on 66,628 moments of open data',
+    {hab: 'MEASURED: steady room noise no longer answered (1,136 events a minute to 0) and recovered after a change of room',
+     assoc: 'MEASURED: a heard word calls up pictures of its thing at three times chance for familiar voices; learns when to answer from who replies (4 of 4 against a yoked control)',
+     names: 'MEASURED: types back the name of a stranger’s spoken word 22 to 37% of the time (chance 0.1 to 2%); a word typed to it 90%',
+     social: 'MEASURED: copies strings typed to it key by key, words it never read included (the hand, 2026-12-02)',
+     orient: 'NEXT, stage 0: a virtual neck on the page’s camera, learned by babbling (docs/EXPERIMENT_ORIENTING.md)',
+     track: 'NEXT, stage 0: turning to follow who moves',
+     sound: 'NEXT, stage 0: two microphones, direction learned and calibrated by sight',
+     multi: 'NEXT, stage 0: sound added to sight; then sight taken away',
+     body: 'NEXT, stages 0 to 2: ears swapped, motor gain changed, then a real neck with its heat and effort as senses'}],
+  ['The developing brain', 262144, '2 to 79 million (sparse, grown)', 'up to 262,144 model units on the GPU, born with a third of its links, grown and pruned',
+    {assoc: 'MEASURED: binds a heard word to its thing above an other-word control (+0.04, three seeds)',
+     body: 'NEXT, stages 1 and 2: a simulated neck, then the real one',
+     nav: 'NEXT, later: moving through a room'}],
+];
+
+const W = 1100, LEFT = 210, RIGHT = 24, TOP = 70, ROWH = 30, BANDH = 30;
+const xmin = 2, xmax = 11.2;
+const X = n => LEFT + (Math.log10(n) - xmin) / (xmax - xmin) * (W - LEFT - RIGHT);
+const ns = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('chart');
+const el = (tag, attrs, parent, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; (parent || svg).appendChild(e); return e; };
+const rowY = {};
+let y = TOP;
+for (const [key, label] of ROWS) {
+  if (key === 'band') { y += BANDH * 0.6; el('text', {x: 0, y: y + 4, fill: 'var(--fg)', 'font-size': 12, 'font-weight': 600, 'letter-spacing': 1.5}, null, label.toUpperCase()); y += BANDH * 0.4; continue; }
+  y += ROWH / 2;
+  rowY[key] = y;
+  el('line', {x1: LEFT, x2: W - RIGHT, y1: y, y2: y, stroke: 'var(--faint)', 'stroke-width': 1});
+  el('text', {x: 12, y: y + 4, fill: 'var(--muted)', 'font-size': 13}, null, label);
+  y += ROWH / 2;
+}
+const H = y + 56;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.setAttribute('width', W);
+svg.style.maxWidth = '100%';
+svg.style.minWidth = '880px';
+svg.style.height = 'auto';
+// axis: neurons, log scale
+const ticks = [[1e2, '100'], [1e3, '1,000'], [1e4, '10,000'], [1e5, '100,000'], [1e6, '1 million'], [1e7, '10 million'], [1e8, '100 million'], [1e9, '1 billion'], [1e10, '10 billion'], [1e11, '100 billion']];
+for (const [v, t] of ticks) {
+  el('line', {x1: X(v), x2: X(v), y1: TOP - 6, y2: H - 46, stroke: 'var(--faint)', 'stroke-width': 1, 'stroke-dasharray': '2 4'});
+  el('text', {x: X(v), y: H - 28, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, null, t);
+}
+el('text', {x: LEFT, y: H - 6, fill: 'var(--muted)', 'font-size': 12}, null, 'Neurons (log scale) →');
+// our brains: vertical lines with labels on top
+OURS.forEach(([name, n], i) => {
+  el('line', {x1: X(n), x2: X(n), y1: TOP - 14, y2: H - 46, stroke: 'var(--ours)', 'stroke-width': 2, opacity: 0.55});
+  el('text', {x: X(n), y: TOP - 22 - i * 16, fill: 'var(--fg)', 'font-size': 12, 'font-weight': 600, 'text-anchor': 'middle'}, null, i === 0 ? 'kid-a' : 'developing brain');
+});
+const tip = document.getElementById('tip');
+function hover(target, html) {
+  const show = ev => { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect(); let lx = ev.clientX + 14, ly = ev.clientY + 14; if (lx + r.width > innerWidth - 8) lx = ev.clientX - r.width - 14; if (ly + r.height > innerHeight - 8) ly = ev.clientY - r.height - 14; tip.style.left = lx + 'px'; tip.style.top = ly + 'px'; };
+  target.addEventListener('mousemove', show);
+  target.addEventListener('mouseleave', () => { tip.hidden = true; });
+  target.addEventListener('focus', ev => { const b = target.getBoundingClientRect(); show({clientX: b.right, clientY: b.bottom}); });
+  target.addEventListener('blur', () => { tip.hidden = true; });
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, '') + ' million' : n.toLocaleString('en-US');
+// first (smallest) brain per row, to label it
+const first = {};
+for (const [name, n, , , caps] of ANIMALS) for (const k in caps) if (!caps[k].startsWith('ABSENT') && (!first[k] || n < first[k][1])) first[k] = [name, n];
+for (const [name, n, syn, what, caps] of ANIMALS) {
+  for (const k in caps) {
+    if (!(k in rowY)) continue;
+    const cx = X(n), cy = rowY[k];
+    const absent = caps[k].startsWith('ABSENT');
+    const g = el('g', {tabindex: 0, role: 'img', 'aria-label': `${name}: ${caps[k]}`});
+    if (absent) {
+      el('text', {x: cx, y: cy + 5, fill: 'var(--muted)', 'font-size': 15, 'text-anchor': 'middle'}, g, '✕');
+    } else {
+      el('circle', {cx, cy, r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2}, g);
+    }
+    el('circle', {cx, cy, r: 11, fill: 'transparent'}, g);
+    hover(g, `<b>${esc(name)}</b> · ${fmt(n)} neurons<br>${esc(caps[k].replace(/^ABSENT: /, 'Absent: '))}`);
+    if (first[k] && first[k][0] === name) {
+      // the label goes to the dot's left when one of our lines is close on its right
+      const left = OURS.some(o => X(o[1]) > cx && X(o[1]) - cx < 130);
+      el('text', {x: left ? cx - 9 : cx + 9, y: cy - 7, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': left ? 'end' : 'start'}, null, name.replace(/ \(.*\)/, ''));
+    }
+  }
+}
+for (const [name, n, syn, what, caps] of OURS) {
+  for (const k in caps) {
+    if (!(k in rowY)) continue;
+    const cx = X(n), cy = rowY[k];
+    const next = caps[k].startsWith('NEXT');
+    const g = el('g', {tabindex: 0, role: 'img', 'aria-label': `${name}: ${caps[k]}`});
+    if (next) el('circle', {cx, cy, r: 6, fill: 'var(--bg)', stroke: 'var(--plan)', 'stroke-width': 2.5}, g);
+    else el('circle', {cx, cy, r: 6.5, fill: 'var(--ours)', stroke: 'var(--bg)', 'stroke-width': 2}, g);
+    el('circle', {cx, cy, r: 12, fill: 'transparent'}, g);
+    hover(g, `<b>${esc(name)}</b> · ${fmt(n)} model units<br>${esc(caps[k].replace(/^MEASURED: /, 'Measured: ').replace(/^NEXT, /, 'Next, '))}`);
+  }
+}
+// table
+const tb = document.querySelector('#table tbody');
+const label = Object.fromEntries(ROWS.filter(r => r[0] !== 'band'));
+const all = [...ANIMALS.map(a => [...a, false]), ...OURS.map(o => [...o, true])].sort((a, b) => a[1] - b[1]);
+for (const [name, n, syn, what, caps, ours] of all) {
+  const tr = document.createElement('tr');
+  if (ours) tr.className = 'ours';
+  const list = Object.entries(caps).map(([k, v]) => `<b>${label[k]}</b>: ${esc(v.replace(/^MEASURED: /, 'measured, ').replace(/^NEXT, /, 'next, ').replace(/^ABSENT: /, 'absent, '))}`).join('<br>');
+  tr.innerHTML = `<td>${esc(name)}</td><td class="n">${fmt(n)}<br><span style="color:var(--muted)">${esc(what)}</span></td><td class="n">${esc(syn || '–')}</td><td>${list}</td>`;
+  tb.appendChild(tr);
+}
+</script>

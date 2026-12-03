@@ -69,8 +69,10 @@ class ByteHand:
             more = k + 1 - len(self.P)
             self.P = np.concatenate([self.P, np.zeros((more, PLACES, 256), np.float32)])
             self.Pn = np.concatenate([self.Pn, np.zeros(more, np.float32)])
-        for i, ch in enumerate(word.encode("latin-1", "ignore")[:PLACES]):
+        w = word.encode("latin-1", "ignore")[: PLACES - 1]
+        for i, ch in enumerate(w):
             self.P[k, i, ch] += 1.0
+        self.P[k, len(w), SPACE] += 1.0  # (20:56) the word's end is part of its plan: the space after its last key
         self.Pn[k] += 1.0
 
     def forget_form(self, k):
@@ -102,6 +104,7 @@ class ByteHand:
                     rp[i, key] += 1.0
                     i += 1
             if rp.sum() > 0:
+                rp[min(i, PLACES - 1), SPACE] += 1.0  # the end of what was read
                 parts.append((weights.get("read", 1.0), rp))
         plan = np.zeros((PLACES, 256), np.float32)
         gt = sum(g for g, _ in parts)
@@ -122,12 +125,13 @@ class ByteHand:
         if self.plan is None:
             return None
         pc = self.chain(self.out_prev2, self.out_prev)
-        pc[[SPACE, 10, 13]] = 0.0  # within a word; the plan's end ends it
+        pc[[10, 13]] = 0.0
         if self.babble:
             if self.typed >= self.babble:
                 self.plan = None
                 return None
             pc = pc * self.M.any(axis=0)  # only the keys it has found on its keyboard
+            pc[SPACE] = 0.0
             k = int(self.rng.choice(256, p=pc / pc.sum()))
         else:
             live = self.plan > 0.15
@@ -139,6 +143,9 @@ class ByteHand:
             i, k = np.unravel_index(int(np.argmax(score)), score.shape)
             k = int(k)
             self.plan[i] = 0.0  # the item is spent, and its place with it
+            if k == SPACE:  # (20:56) the plan's end won: the word is done (a blend of a longer form's tail cannot go on)
+                self.plan = None
+                return None
         self.out_prev2, self.out_prev = self.out_prev, k
         self.typed += 1
         return k
