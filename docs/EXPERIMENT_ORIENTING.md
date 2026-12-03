@@ -309,3 +309,21 @@ the auditory pathway runs on many time scales at once, from a fraction of a seco
 2004), and the coding of spatial cues adapts to their statistics too (Dahmen et al. 2010); the single five-second scale
 was my choice, not biology's (a fast and a slow scale together is the next form to try). Next: the page's whole head (turns and holds, the fixation zone, the 50 s mean) in real rooms and on
 the five synthetic questions (running), so that one head answers in every world.
+
+**08:22 — the page's whole head (turns and holds, the fixation zone, the 50 s mean) on the five synthetic questions,
+against the first head (00:06); s0 / s1 / s2:**
+
+| question | first head | the page's head |
+|---|---|---|
+| eyes only: born → after 30 min (reflex) | 0.14 / 0.18 / 0.16 → 0.41 / 0.39 / 0.40 (0.36 / 0.42 / 0.37) | 0.16 / 0.16 / 0.16 → 0.27 / 0.30 / 0.27 (0.37 / 0.40 / 0.33) |
+| eyes and ears, turned to within 3 s | 0.47 / 0.58 / 0.57 | 0.43 / 0.64 / 0.63 |
+| camera dark: ears learned / never paired / sound that matches nothing | 0.42 / 0.38 / 0.41 ; 0.21 / 0.32 / 0.22 ; 0.29 / 0.24 / 0.25 | **0.36 / 0.45 / 0.57** ; 0.12 / 0.18 / 0.19 ; 0.22 / 0.20 / 0.22 |
+| ears swapped: at once → after 15 min | 0.11 → 0.48 / 0.18 → 0.32 / 0.17 → 0.40 | 0.13 → 0.31 / 0.12 → 0.43 / 0.14 → 0.31 |
+| neck twice as strong: at once → after 15 min | 0.45 → 0.45 / 0.53 → 0.47 / 0.56 → 0.50 | 0.50 → 0.36 / 0.50 → 0.51 / 0.47 → 0.30 |
+
+The answers about the senses all hold (hearing taken in, used alone above both controls by a wider margin, swapped
+ears realigned). What the page's head gives up is sight alone in this world: it now holds a wandering, ever-flickering
+target less than the reflex does (its first five minutes 0.46, then 0.26-0.31: the hold grows as its map sharpens),
+and the stronger neck is not recovered in two seeds. On the page (a face that speaks and pauses) the same hold took it
+from 0.69 to 0.80. The world decides what a mechanism is worth; recorded, not tuned away. Real rooms with this head:
+running.
