@@ -3385,3 +3385,7 @@ Still Kris's own:
   after the ears' life. Cause: the tilt's stop taught the map (as the flat camera's edges did, mended 03:03). The head
   now has proprioception at its own stop (`proprio`); running in both worlds (`organic-starss-p0..2` with PROPRIO,
   `organic-orient-lab-pr0..2`).
+- 2026-12-03 10:12 Correction: the page's head's real-room gain is mostly innate (born 0.31 / 0.34 / 0.25); passes of
+  nearly the same head differ by up to 0.2. The real-room test now starts each recording from three directions
+  (STARSS `STARTS=3`) and keeps the heads (`TAG`). Proprioception at the tilt's stop: neutral in the synthetic world.
+  Next: the first head and the page's head (both with the 50 s mean and proprioception) through the three-start test.
