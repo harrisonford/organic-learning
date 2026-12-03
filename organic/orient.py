@@ -100,3 +100,162 @@ class OrientingHead:
         self.W += self.rate * (d / (np.sqrt(self.r_var) + 1e-6)) * self.E
         n = np.linalg.norm(self.W, axis=1, keepdims=True)
         self.W *= np.minimum(1.0, 3.0 / (n + 1e-9))  # each unit's synapses share a budget
+
+
+class CollicularHead:
+    """(2026-12-02 22:20; the second design, after the reward-only motor learning above did not learn) Orienting the way
+    the superior colliculus is thought to work and to be calibrated.
+
+    - **A retinotopic map** of sites over the field of view (the periphery's cells). Each site holds a motor vector: the
+      command that turns the head so that what is at that site lands in the fovea (the colliculus's motor map:
+      Robinson 1972; Sparks 1986). At birth the vectors are small and random: the map is not yet calibrated.
+    - **Calibration by reafference, from every movement, with no reward**: after the head has moved, what is now in the
+      fovea was, before the movement, at some site; that site's motor vector moves toward the command that was issued (a
+      Hebbian, delta-like association between the site's trace and the efference copy, gated by how alike the site's
+      old content is to the fovea's new one). Movement made at random (spontaneous babbling) is enough; any scene with
+      structure teaches. It is how saccades are kept calibrated when the eye or its muscles change (saccadic
+      adaptation: McLaughlin 1967; Hopp & Fuchs 2004) and how infants' first reaches and looks are calibrated by
+      babbling (von Hofsten 1982; Rolf, Steil & Gienger 2010).
+    - **Orienting**: what changes by itself in the field (independent motion: the efference copy explains the rest)
+      excites its sites; the command is the map's vectors averaged by that excitation (the population vector of the
+      colliculus: Lee, Rohrer & Sparks 1988). The drive to look at what changes is innate, as a newborn's orienting is
+      (Wertheimer 1961; Johnson 1991); where to move to do it is what the map learns.
+    - **Sound joins the map**: direction cells (tuned at random on the ears' level differences) are tied by Hebb to the
+      sites where something is seen while it sounds, with a slow decay, so that a sound alone comes to excite the site
+      of its source (the owl's auditory map aligned by vision: Knudsen & Knudsen 1989; Knudsen 2002); a sound that never
+      goes with anything seen ties to nothing.
+    Cut or changed for the tests: `vision`, `hearing`, `swap_ears`, `gain` (the neck's strength).
+    Mine: the field and grid (as above), the content patches (3 x 3), the rates (map 0.05, sound 0.02, decay 0.0005),
+    the babble (a random command every 0.4 s, 40 degrees a second), the readout's threshold.
+    """
+    T_REF = 0.3  # (22:40) the time a site's command is held to bring it to the fovea: a saccade's
+
+    def __init__(self, n_bands=16, n_dir=32, seed=0, field=(120.0, 80.0), grid=(16, 10), fovea=15.0, dt=0.05,
+                 map_rate=0.05, sound_rate=0.02, sound_decay=0.0005, babble=40.0, max_speed=120.0, born_gain=0.33):
+        self.rng = np.random.default_rng(seed)
+        self.field, self.grid, self.fovea, self.dt = field, grid, fovea, dt
+        gx, gy = grid
+        xs = (np.arange(gx) + 0.5) / gx * field[0] - field[0] / 2
+        ys = (np.arange(gy) + 0.5) / gy * field[1] - field[1] / 2
+        self.cell_dx, self.cell_dy = np.meshgrid(xs, ys)
+        self.n = gx * gy
+        # (22:35) each site's command (in units of 60 degrees a second, held for T_REF: 0.3 s, a saccade's time; 1.5 s
+        # at first made the turns three times slower than the reflex's and the head lagged every moving target). At birth a rough topography with a
+        # third of the gain and noise: the colliculus's map is laid out before birth by molecular gradients and refined
+        # by activity (Triplett & Feldheim 2012), and infants' first saccades fall short, in steps (Aslin & Salapatek
+        # 1975). Without it the outer sites, which babbling seldom brings to the centre, were never calibrated.
+        topo = np.stack([self.cell_dx.ravel(), self.cell_dy.ravel()], 1) / (60.0 * self.T_REF)
+        self.M = (topo * born_gain + self.rng.normal(0, 0.05, (self.n, 2))).astype(np.float32)
+        self.Wd = self.rng.normal(0, 1, (n_dir, n_bands)).astype(np.float32) / np.sqrt(n_bands)
+        self.bd = self.rng.normal(0, 0.3, n_dir).astype(np.float32)
+        self.A = np.zeros((n_dir, self.n), np.float32)  # direction cells -> sites
+        self.map_rate, self.sound_rate, self.sound_decay, self.babble = map_rate, sound_rate, sound_decay, babble
+        self.yaw, self.pitch, self.v = 0.0, 0.0, np.zeros(2, np.float32)
+        self.max_speed, self.gain = max_speed, 1.0
+        self.vision, self.hearing, self.swap_ears, self.learning = True, True, False, True
+        self.cmd_hist, self.patch_hist = [], []
+        self.babble_cmd, self.babble_left = np.zeros(2, np.float32), 0.0
+
+    def dir_cells(self, ild):
+        if not self.hearing or ild is None:
+            return None
+        d = np.asarray(ild, np.float32)
+        if self.swap_ears:
+            d = -d
+        s = np.maximum(self.Wd @ d + self.bd, 0)
+        return s / (np.linalg.norm(s) + 1e-6)
+
+    def salience(self, change_map, ild):
+        """Excitation of the sites: independent change seen there, and what the sound in the ears calls up there."""
+        sal = change_map.ravel().astype(np.float32).copy() if self.vision else np.zeros(self.n, np.float32)
+        s = self.dir_cells(ild)
+        if s is not None:
+            # (22:45) the direction cells as departures from their usual activity: what every sound shares maps nowhere
+            if getattr(self, "s_mean", None) is None:
+                self.s_mean = s.copy()
+            self.s_mean += 0.01 * (s - self.s_mean)
+            s = s - self.s_mean
+        snd = np.maximum(s @ self.A, 0) if s is not None else np.zeros(self.n, np.float32)
+        return sal, snd, s
+
+    def act(self, sal, snd, threshold=0.15):
+        """The command: the map's vectors averaged by the sites' excitation (when anything stands out), else babble."""
+        e = sal + snd
+        # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
+        # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
+        # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
+        if e.max() > 4 * np.median(e) + 0.05:
+            w = (e / e.max()) ** 8
+            cmd = (w[:, None] * self.M).sum(0) / w.sum()
+        else:
+            self.babble_left -= self.dt
+            if self.babble_left <= 0:
+                ang = self.rng.uniform(0, 2 * np.pi)
+                self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
+                self.babble_left = 0.4
+            cmd = self.babble_cmd
+        cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
+        self.v = 0.7 * self.v + 0.3 * cmd * 60.0 * self.gain
+        sp = float(np.linalg.norm(self.v))
+        if sp > self.max_speed:
+            self.v *= self.max_speed / sp
+        self.yaw = (self.yaw + self.v[0] * self.dt + 180.0) % 360.0 - 180.0
+        self.pitch = float(np.clip(self.pitch + self.v[1] * self.dt, -60.0, 60.0))
+        return cmd
+
+    def calibrate(self, patches, cmd, window=60, spans=(10, 30)):
+        """Reafference: the fovea's content now against each site's content some steps ago (several spans, so that far
+        sites are reached by longer turns); the site where it clearly was moves its command toward the command that
+        brought it, scaled to the map's T_REF."""
+        if not self.vision:
+            return
+        self.cmd_hist.append(np.asarray(cmd, np.float32))
+        self.patch_hist.append(patches)
+        if len(self.cmd_hist) > window:
+            self.cmd_hist.pop(0)
+            self.patch_hist.pop(0)
+        if not self.learning:
+            return
+        for span in spans:
+            if len(self.patch_hist) > span:
+                self._calibrate_span(patches, span)
+
+    def _calibrate_span(self, patches, span):
+        """(22:50) How far the whole view has moved since `span` steps ago, from all its sites at once (the shift that best
+        lines up the old view with the new: the global flow by which a brain reads its own movement; a single patch at
+        the fovea matched the wrong site four times in five, so that the map learned turns a quarter of their size), then
+        the site at that offset from the fovea moves its command toward the command that moved the view."""
+        gx, gy = self.grid
+        old = self.patch_hist[-1 - span].reshape(gy, gx, -1)
+        new = patches.reshape(gy, gx, -1)
+        best, bs = -1.0, None
+        for sy in range(-4, 5):
+            for sx in range(-6, 7):
+                o = old[max(sy, 0): gy + min(sy, 0), max(sx, 0): gx + min(sx, 0)]
+                nw = new[max(-sy, 0): gy + min(-sy, 0), max(-sx, 0): gx + min(-sx, 0)]
+                if o.shape[0] * o.shape[1] < 20:
+                    continue
+                m = float(np.mean(np.sum(o * nw, -1)))
+                if m > best:
+                    best, bs = m, (sx, sy)
+        if bs is None or best < 0.7:
+            return
+        flat = np.argmin(self.cell_dx.ravel() ** 2 + self.cell_dy.ravel() ** 2)
+        y0, x0 = divmod(int(flat), gx)
+        y, x = y0 + bs[1], x0 + bs[0]
+        if not (0 <= y < gy and 0 <= x < gx):
+            return
+        k = y * gx + x
+        # the mean command since then, as the command that would bring it in the map's T_REF
+        C = np.sum(self.cmd_hist[-span:], axis=0) / span * (span * self.dt / self.T_REF)
+        self.M[k] += self.map_rate * (C - self.M[k])
+
+    def bind_sound(self, sal, s):
+        """Direction cells tied to the sites where something is seen while it sounds; everything decays slowly."""
+        if not self.learning or s is None or not self.vision:
+            return
+        if sal.max() <= 4 * np.median(sal) + 0.05:  # (22:45) nothing stands out in view: nothing to tie the sound to
+            return
+        v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise
+        v = v / (np.linalg.norm(v) + 1e-6)
+        self.A += self.sound_rate * np.outer(s, v) - self.sound_decay * self.A
