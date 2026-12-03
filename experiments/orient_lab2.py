@@ -27,7 +27,14 @@ on target, and the first turn's direction (toward the target's side or away).
 import json, os, sys, time
 import numpy as np
 sys.path.insert(0, os.getcwd())
-from organic.orient import CollicularHead as OrientingHead  # noqa: E402
+from organic.orient import CollicularHead as _Head  # noqa: E402
+
+
+def OrientingHead(*a, **k):
+    """(2026-12-03 04:14) BABBLE_SACCADES=1: babbling as turns and holds (organic/orient.py)"""
+    h = _Head(*a, **k)
+    h.babble_saccades = os.environ.get("BABBLE_SACCADES", "0") == "1"
+    return h
 
 E = os.environ.get
 SEED = int(E("SEED", 0))
@@ -182,7 +189,7 @@ def summary(recs):
 
 
 test_min = TEST * 6 / 60  # about TEST targets (6 s each)
-out = {"seed": SEED}
+out = {"seed": SEED, "babble_saccades": os.environ.get("BABBLE_SACCADES", "0") == "1"}
 
 
 def test(name, head, sound, vision=True, sound_random=False):

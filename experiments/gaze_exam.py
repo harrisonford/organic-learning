@@ -96,6 +96,8 @@ if os.environ.get("ORIENT"):
     _src = os.environ["ORIENT"]
     _head = _pickle.load(open(_src, "rb")) if _src != "1" else CollicularHead(n_bands=16, seed=SEED, babble=120.0)
     _head.hearing, _head.learning = False, True
+    if os.environ.get("BABBLE_SACCADES"):
+        _head.babble_saccades = os.environ["BABBLE_SACCADES"] == "1"  # (04:14) babbling as turns and holds
     b.orient_neck = CameraNeck(_head, fov=float(os.environ.get("ORIENT_FOV", 60.0)))
 
 

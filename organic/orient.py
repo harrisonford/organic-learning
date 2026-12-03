@@ -199,6 +199,21 @@ class CollicularHead:
         if e.max() > 4 * np.median(e) + 0.05:
             w = (e / e.max()) ** 8
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
+        elif getattr(self, "babble_saccades", False):
+            # (2026-12-03 04:14) babbling as the eyes babble: a spontaneous turn (a burst of T_REF in a random direction,
+            # of random size) and then a hold, a fixation of about 0.6 s (exponential), as an infant's spontaneous
+            # saccades and fixations (about 1.6 a second at ten weeks; organic/stream.py's eye rate); the earlier babble
+            # was a command renewed every 0.4 s and never held, so that with nothing standing out the head swept without
+            # rest, and on the page's small frame it lay against the frame's edges (the face in the window 0.48 of the
+            # time against the page's eye's 0.82)
+            self.babble_left -= self.dt
+            if self.babble_left <= 0:
+                ang = self.rng.uniform(0, 2 * np.pi)
+                self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
+                self.babble_burst = self.T_REF
+                self.babble_left = self.T_REF + float(self.rng.exponential(0.6))
+            self.babble_burst = getattr(self, "babble_burst", 0.0) - self.dt
+            cmd = self.babble_cmd if self.babble_burst > -1e-9 else np.zeros(2, np.float32)
         else:
             self.babble_left -= self.dt
             if self.babble_left <= 0:
