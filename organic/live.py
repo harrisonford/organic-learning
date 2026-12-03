@@ -97,7 +97,7 @@ class LaterSight:
 
 
 class LiveBrain:
-    def __init__(self, seed=0, home="out/live", emit=None, view=64, cortex_path=None, keep_every=300.0, settings=None, sleep_after=3.0, ear_units="", ear_front="", ear_singles=False):
+    def __init__(self, seed=0, home="out/live", emit=None, view=64, cortex_path=None, keep_every=300.0, settings=None, sleep_after=3.0, ear_units="", ear_front="", ear_singles=False, imagery=False):
         os.makedirs(home, exist_ok=True)
         self.home, self.seed, self.emit, self.keep_every = home, seed, emit or (lambda e: None), keep_every
         self.cortex = pickle.load(open(cortex_path or f"out/bench/cortex_ph_d_s{seed}.pkl", "rb"))
@@ -146,7 +146,10 @@ class LiveBrain:
         # photographs of its childhood: a recall is searched among them too, so the page can show which one a sound or
         # typed letters call up. Each code less the childhood's average, at unit length; never changed.
         self.childhood, cp = None, os.path.join(home, "childhood.npz")
-        if os.path.exists(cp):
+        # (2026-12-03 18:57) `imagery`: what a sound or letters call up is drawn by the brain's own feedback
+        # (organic/imagery.py); no pictures are kept, neither the childhood's nor the page's
+        self.imagery_on = bool(imagery)
+        if os.path.exists(cp) and not self.imagery_on:
             z = np.load(cp)
             ends, codes, jpeg = z["ends"], z["codes"].astype(np.float32), z["jpeg"]  # each read once (an .npz reads an array anew every time it is asked for)
             mean = codes.mean(0)
@@ -219,7 +222,7 @@ class LiveBrain:
                 "link_size": round(float(np.abs(b.link_sum[::8, ::8]).mean() / max(b.n_assoc, 1)), 6) if b.link_sum is not None else 0.0,
                 "floor": round(float(b.floor), 2) if b.floor is not None else None, "top": round(float(b.top), 2) if b.top is not None else None,
                 "kinds_founded": (b.kinds_ear.pairs.founded + b.kinds_ear.triples.founded) if getattr(b, "kinds_ear", None) is not None else 0,
-                "kinds_heard": n["kinds"], "views_kept": len(self.views), "gestures": gestures,
+                "kinds_heard": n["kinds"], "views_kept": len(self.views), "imagery_views": int(getattr(getattr(b, "imagery", None), "n", 0)) if self.imagery_on else 0, "gestures": gestures,
                 "relay_heard": float(getattr(getattr(getattr(b, "kinds_ear", None), "relay", None), "n", 0)) / 100,
                 "cortex_heard": float(getattr(getattr(getattr(getattr(b, "kinds_ear", None), "layer", None), "circuit", None), "n", 0)) / 100,
                 "hearing": round(float(np.mean(self.sound_held)), 2) if self.sound_held else 0.0,  # share of the last second its ear held to be sound
@@ -235,6 +238,8 @@ class LiveBrain:
         """The kept view most like what the eye held with the kinds now sounding (or the letters now typed); how far it
         stands out among them."""
         b = self.brain
+        if self.imagery_on and getattr(b, "imagery", None) is not None:
+            return self._imagine(letters)
         r = b.letters.recall() if letters else b.recall()
         before = (self.letters_since if letters else time.monotonic() - 2 * b.kind_tau) - 0.5
         views = [v for v in self.views if v[2] < before]
@@ -304,10 +309,48 @@ class LiveBrain:
         st["shown"], st["cand"] = (top, stand, now), None
         return True
 
+    def _imagine(self, letters=False):
+        """(2026-12-03 18:57) What a sound (or letters) calls up, drawn back through the brain's own visual feedback
+        (organic/imagery.py): the code the ties bring up, less the usual code, sent down the feedback synapses learned
+        while seeing. How far it stands out: the size of what the feedback draws against the sizes it usually draws
+        (a running mean and spread), shown on the page's scale (two spreads above the usual is "clear")."""
+        b = self.brain
+        r = b.letters.recall() if letters else b.recall()
+        if r is None or self._recalling:
+            return
+        self._recalling = True
+
+        def draw():
+            try:
+                import io
+                from PIL import Image
+                y = b.imagery.feedback(r)
+                size = float(np.linalg.norm(y))
+                st = self.__dict__.setdefault("_imagine_stats", {"m": size, "v": max((0.5 * size) ** 2, 1e-8)})
+                stand = (size - st["m"]) / float(np.sqrt(st["v"]) + 1e-8)
+                st["v"] += 0.05 * ((size - st["m"]) ** 2 - st["v"])
+                st["m"] += 0.05 * (size - st["m"])
+                top = set(np.argsort(-np.abs(r))[:6].tolist())  # the code units most changed: "the same evocation" if they are shared
+                if getattr(self, "stable_recall", False) and not self._settles(top, stand):
+                    return
+                pic = b.imagery.draw(r)
+                out = io.BytesIO()
+                Image.fromarray((pic * 255).astype(np.uint8)).resize((64, 64), Image.BILINEAR).save(out, "JPEG", quality=85)
+                self.emit({"kind": "recall", "jpeg": out.getvalue(), "likeness": size, "stands_out": 2.0 + stand, "letters": letters})
+            finally:
+                self._recalling = False
+
+        threading.Thread(target=draw, daemon=True).start()
+
     def _keep_view(self):
         import io
         from PIL import Image
         w, code = self.sight.seen
+        if self.imagery_on and getattr(self.brain, "imagery", None) is not None:
+            # (18:57) seeing teaches the feedback synapses; no picture is kept
+            self.brain.imagery.learn(w, code)
+            self.imagery_views = getattr(self, "imagery_views", 0) + 1
+            return
         out = io.BytesIO()
         Image.fromarray((np.clip(w, 0, 1) * 255).astype(np.uint8)).save(out, "JPEG", quality=70)
         self.views.append((code, out.getvalue(), time.monotonic()))

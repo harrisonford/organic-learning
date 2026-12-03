@@ -18,9 +18,57 @@ form is learned as any other association is, from a person typing while speaking
 import numpy as np
 
 DT = 0.01
+PLACES, SPACE = 16, 32
+
+
+class _Recognizer:
+    """(2026-12-03 19:00) What `index` was (a table from spellings to units), now asked of the units themselves:
+    `get(run)` is the formed unit that recognises the run, or None."""
+
+    def __init__(self, wf):
+        self.wf = wf
+
+    def get(self, run, default=None):
+        k = self.wf.recognize(run)
+        return default if k is None else k
+
+    def __contains__(self, run):
+        return self.wf.recognize(run) is not None
+
+    def __getitem__(self, run):
+        k = self.wf.recognize(run)
+        if k is None:
+            raise KeyError(run)
+        return k
+
+    def items(self):
+        return [(self.wf.spelling(k), k) for k in range(len(self.wf.qn)) if self.wf.qn[k] >= 2]
 
 
 class WordForms:
+    # (2026-12-03 19:00; Kris 15:10 and 18:40: no word kept as a fixed string, memory in synapses) In the perceptual
+    # mode (`to_perceptual`), a form unit holds no spelling: its synapses from key-at-place cells (Q[unit, place, key])
+    # are what it knows of the word, learned as runs are read (the running mean of the runs it recognised); a run read
+    # is recognised by the unit whose synapses it matches best (cosine) if the match is close; a run no unit knows
+    # recruits a weak unit, which becomes a form the second time it recognises a run (as "met once is nothing yet"
+    # did, now in synapses rather than a table of strings). Its spelling, where code or page want one, is read out of
+    # its synapses (the strongest key at each place), so it can blur, slip and be relearned. Letter-position coding
+    # of written words: Dehaene et al. 2005 (the local combination detector model), Grainger & van Heuven 2003.
+    forms = property(lambda self: self._forms_get(), lambda self, v: self.__dict__.__setitem__("_forms_list", v))
+    index = property(lambda self: self._index_get(), lambda self, v: self.__dict__.__setitem__("_index_dict", v))
+
+    def _forms_get(self):
+        if getattr(self, "perceptual", False):
+            return [self.spelling(k) for k in range(len(self.qn))]
+        d = self.__dict__
+        return d["_forms_list"] if "_forms_list" in d else d.get("forms", [])
+
+    def _index_get(self):
+        if getattr(self, "perceptual", False):
+            return _Recognizer(self)
+        d = self.__dict__
+        return d["_index_dict"] if "_index_dict" in d else d.get("index", {})
+
     def __init__(self, n_sound, dim_sight, cap=4096, tau=2.0):
         self.cap, self.tau = cap, tau
         self.forms, self.index, self.met = [], {}, {}
@@ -60,14 +108,128 @@ class WordForms:
 
     def seconds(self, form):
         """The learned duration of a form's keys, or None while it has none."""
-        k = self.index.get(form)
+        k = form if isinstance(form, (int, np.integer)) else self.index.get(form)
         if k is None or getattr(self, "dur", None) is None or k >= len(self.dur) or self.dur_n[k] == 0:
             return None
         return float(self.dur[k])
 
+    # ------------------------------------------------------------------ the perceptual mode (2026-12-03 19:00)
+    def _onehot(self, run):
+        b = run.encode("latin-1", "ignore")[: PLACES - 1] if isinstance(run, str) else bytes(run)[: PLACES - 1]
+        return list(b) + [SPACE]  # the word's end is part of it: the space after its last key
+
+    def _match(self, items):
+        """Each unit's match (cosine) to a run given as its keys by place."""
+        n = len(self.qn)
+        if not n:
+            return np.zeros(0, np.float32)
+        got = np.zeros(n, np.float32)
+        for i, key in enumerate(items):
+            got += self.Q[:, i, key].astype(np.float32)
+        return got / (self.qnorm * np.sqrt(len(items)) + 1e-8)
+
+    def recognize(self, run, theta=None):
+        """The formed unit whose synapses the run matches closely enough, or None."""
+        if not getattr(self, "perceptual", False):
+            return self.__dict__.get("_index_dict", self.__dict__.get("index", {})).get(run)
+        if not run or len(self.qn) == 0:
+            return None
+        m = self._match(self._onehot(run))
+        m[self.qn < 2] = -1.0
+        k = int(np.argmax(m))
+        return k if m[k] >= (theta or self.theta) else None
+
+    def spelling(self, k):
+        """The unit's word as its synapses hold it: the strongest key at each place, up to the end."""
+        c = self._spell_cache
+        if k < len(c) and c[k] is not None:
+            return c[k]
+        out = []
+        for i in range(PLACES):
+            row = self.Q[k, i].astype(np.float32)
+            j = int(np.argmax(row))
+            if j == SPACE or row[j] < 0.3:
+                break
+            out.append(j)
+        w = bytes(out).decode("latin-1")
+        while len(c) <= k:
+            c.append(None)
+        c[k] = w
+        return w
+
+    def to_perceptual(self, theta=0.9):
+        """Turn a brain's forms into the perceptual mode: each form's spelling becomes its synapses (as if learned from
+        the runs it was met as), and the strings are given up."""
+        if getattr(self, "perceptual", False):
+            return self
+        words = list(self._forms_get())
+        self._ensure_dur()
+        n = len(words)
+        self.Q = np.zeros((n, PLACES, 256), np.float16)
+        for k, w in enumerate(words):
+            for i, key in enumerate(self._onehot(w)):
+                self.Q[k, i, key] = 1.0
+        self.qn = np.maximum(self.dur_n.astype(np.float32), 2.0)
+        self.qnorm = np.linalg.norm(self.Q.reshape(n, -1).astype(np.float32), axis=1) if n else np.zeros(0, np.float32)
+        self.born = np.zeros(n, np.int64)
+        self.theta, self.reads, self._spell_cache = theta, 0, []
+        for key in ("forms", "index", "met", "_forms_list", "_index_dict"):
+            self.__dict__.pop(key, None)
+        self.met = {}
+        self.perceptual = True
+        return self
+
+    def _grow_unit(self):
+        k = len(self.qn)
+        self.Q = np.concatenate([self.Q, np.zeros((1, PLACES, 256), np.float16)])
+        self.qn = np.append(self.qn, np.float32(0))
+        self.qnorm = np.append(self.qnorm, np.float32(0))
+        self.born = np.append(self.born, self.reads)
+        self.trace = np.append(self.trace, np.float32(0))
+        self.time = np.append(self.time, 0.0)
+        self.sight = np.concatenate([self.sight, np.zeros((1, self.sight.shape[1]), np.float32)])
+        self.sound = np.concatenate([self.sound, np.zeros((1, self.sound.shape[1]), np.float32)])
+        self._ensure_dur()
+        return k
+
+    def _met_perceptual(self, form, secs):
+        items = self._onehot(form)
+        self.reads += 1
+        m = self._match(items)
+        k = int(np.argmax(m)) if len(m) else -1
+        if k < 0 or m[k] < self.theta:
+            # no unit knows it: a weak unit is recruited (over the cap, the oldest weak one, else the least used form)
+            if len(self.qn) >= self.cap:
+                weak = np.nonzero(self.qn < 2)[0]
+                k = int(weak[np.argmin(self.born[weak])]) if len(weak) else int(np.argmin(self.time))
+                self.Q[k], self.qn[k], self.born[k] = 0, 0.0, self.reads
+                self.time[k], self.trace[k], self.sight[k], self.sound[k] = 0.0, 0.0, 0.0, 0.0
+                self.dur[k], self.dur_n[k] = 0.0, 0.0
+            else:
+                k = self._grow_unit()
+        # its synapses move toward the run (the running mean of the runs it recognised, over about fifty)
+        x = np.zeros((PLACES, 256), np.float32)
+        x[np.arange(len(items)), items] = 1.0
+        self.qn[k] += 1.0
+        q = self.Q[k].astype(np.float32)
+        q += (x - q) / min(self.qn[k], 50.0)
+        self.Q[k] = q.astype(np.float16)
+        self.qnorm[k] = float(np.linalg.norm(q))
+        if k < len(self._spell_cache):
+            self._spell_cache[k] = None
+        if self.qn[k] < 2:
+            return None  # met once: not a form yet
+        self.trace[k] += 1.0
+        self.keep_time(k, secs)
+        return k
+
     def met_form(self, form, secs=None):
         """A run of keys has ended (a space, a new line or a pause): the second meeting makes it a unit. `secs`: how long
         its keys took (2026-12-01 19:03)."""
+        if getattr(self, "perceptual", False):
+            if not form or len(form) < 2 or len(form) > 24:
+                return None
+            return self._met_perceptual(form, secs)
         if not form or len(form) < 2 or len(form) > 24:
             return
         k = self.index.get(form)

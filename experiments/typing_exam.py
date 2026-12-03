@@ -96,6 +96,9 @@ if os.environ.get("BG_Q"):  # (2026-12-02 00:23) the background as a running low
 # `_choose_by_channels`); INPUT: how the word comes: "heard" (its recording, as before), "read" (its letters typed to it,
 # a key every 0.2 s, then a space, nothing said), "seen" (its photograph comes into view, nothing said or typed; needs SHOW=1)
 b.channel_gain = os.environ.get("CHANNELS", "0") == "1"
+if os.environ.get("WORDS_PERCEPTUAL") == "1":  # (2026-12-03 19:03) word forms without stored spellings (organic/word_forms.py)
+    b.word_forms.to_perceptual()
+    print("word forms in the perceptual mode: spellings held as synapses", flush=True)
 if os.environ.get("HAND"):  # (2026-12-02 00:35) the hand that types key by key (organic/hand.py), grown by reading the childhood
     import pickle as _pickle
     b.byte_hand = _pickle.load(open(os.environ["HAND"], "rb"))
