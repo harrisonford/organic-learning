@@ -469,3 +469,19 @@ through scaled weights) and running on fresh lives (`organic-starss-sc0..2`, hea
 synthetic questions (`organic-orient-lab-sc0..2`). Note: the map's reading and the head's orienting in the dark do not
 rank the heads alike (a map at r -0.16 still turned to the speaker three times as often as its control): in a closed
 loop only the sign of the turn near the middle has to be right.
+
+**14:03 — synaptic scaling on the five synthetic questions (whole head, sound turns the neck only → with scaling):**
+
+| measure | without | with scaling |
+|---|---|---|
+| eyes and ears: turned to within 3 s | 0.58 / 0.53 / 0.52 | **0.72 / 0.74 / 0.80** |
+| eyes and ears: time on target | 0.41 / 0.43 / 0.44 | **0.51 / 0.54 / 0.56** |
+| camera dark: ears learned | 0.28 / 0.52 / 0.39 | **0.66 / 0.71 / 0.51** |
+| controls: ears never paired / sound that matches nothing | 0.23 / 0.17 / 0.16 ; 0.17 / 0.13 / 0.15 | 0.23 / 0.35 / 0.22 ; 0.23 / 0.27 / 0.19 |
+| ears swapped: at once → after 15 min | 0.08 → 0.36 / 0.15 → 0.61 / 0.15 → 0.30 | 0.20 → 0.24 / 0.10 → 0.34 / 0.13 → 0.25 |
+| neck twice as strong: after 15 min | 0.34 / 0.47 / 0.42 | 0.54 / 0.53 / 0.50 |
+
+Beyond this lab's 0.1 spread: the senses joined are clearly better (in the dark more than twice the controls on all
+three seeds; with both senses the target is acquired within 3 s three times in four). What it costs: swapped ears are
+realigned more slowly (in 15 minutes two seeds of three recover part of the way, one hardly), because a map whose sites
+are held to one norm moves its direction, not its size, and must turn further. Real rooms running.
