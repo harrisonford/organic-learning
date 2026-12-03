@@ -185,7 +185,19 @@ class CollicularHead:
             # height alike; as a full map its strongest site sat at the top or bottom by chance and pulled the head's
             # tilt to its end (on target 0.01-0.03 after the sound phase in two seeds of three)
             gx, gy = self.grid
-            snd = np.repeat(snd.reshape(gy, gx).mean(0, keepdims=True), gy, 0).ravel()
+            if getattr(self, "sound_horizon", False):
+                # (2026-12-03 08:53) a sound with no height heard is placed at the head's own level: the two rows about
+                # the horizontal meridian, not every row alike (without pinna cues listeners put a sound near the
+                # horizontal plane: Middlebrooks & Green 1991). Spread over a whole column, the sound's pull was the
+                # column's mean tilt command, and once the real room's map was calibrated unevenly in height the tilt ran
+                # to its stop while anything sounded (the page's head in real rooms, 08:53: on target in azimuth and
+                # height 0.00 in the dark, and one seed lost entirely with both senses)
+                row = snd.reshape(gy, gx).mean(0)
+                snd = np.zeros((gy, gx), np.float32)
+                snd[gy // 2 - 1: gy // 2 + 1] = row
+                snd = snd.ravel()
+            else:
+                snd = np.repeat(snd.reshape(gy, gx).mean(0, keepdims=True), gy, 0).ravel()
         return sal, snd, s
 
     def act(self, sal, snd, threshold=0.15):

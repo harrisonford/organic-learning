@@ -155,6 +155,8 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
             if vision:
                 head.calibrate(room.patches(t, head), cmd)
             head.bind_sound(sal, sc, level if ild is not None or hearing else None)
+        if getattr(live, "pitches", None) is not None and not learn:
+            live.pitches.append(head.pitch)  # (08:53) where the tilt sits during the tests
         src_all = room.sources(t)
         if src_all:  # (03:48) any labelled sound, of any class: the head turns to a knock or a phone as to a voice
             live.any_n += 1
@@ -181,13 +183,16 @@ if __name__ == "__main__":
     def test(name, head, wrong_ears=False, **kw):
         tot = [0, 0, 0]
         live.any_n = live.any_on = 0
+        live.pitches = []
         for st in test_stems:
             r = Room(st)
             other = Room(test_stems[(test_stems.index(st) + 1) % len(test_stems)]) if wrong_ears else None
             res = live(head, r, learn=False, other=other, **kw)
             tot = [a + b for a, b in zip(tot, res)]
         out = {"speech_steps": tot[0], "on_yaw": round(tot[1] / max(1, tot[0]), 3), "on_yaw_pitch": round(tot[2] / max(1, tot[0]), 3),
-               "any_on_yaw": round(live.any_on / max(1, live.any_n), 3)}
+               "any_on_yaw": round(live.any_on / max(1, live.any_n), 3),
+               "pitch_mean_abs": round(float(np.mean(np.abs(live.pitches))), 1) if live.pitches else None,
+               "pitch_at_stop": round(float(np.mean(np.abs(live.pitches) > 55)), 3) if live.pitches else None}
         say(name, out)
         return out
 
@@ -199,6 +204,8 @@ if __name__ == "__main__":
     h.babble_saccades = E("BABBLE_SACCADES", "0") == "1"  # (07:29) the page's head: turns and holds,
     h.fixation_hold = E("FIXATION", "0") == "1"  # and the fixation zone's hold
     res["babble_saccades"], res["fixation"] = h.babble_saccades, h.fixation_hold
+    h.sound_horizon = E("SOUND_HORIZON", "0") == "1"  # (08:53) a sound with no height placed at the head's level
+    res["sound_horizon"] = h.sound_horizon
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
     for st in train_stems:

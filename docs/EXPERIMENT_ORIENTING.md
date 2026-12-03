@@ -327,3 +327,21 @@ target less than the reflex does (its first five minutes 0.46, then 0.26-0.31: t
 and the stronger neck is not recovered in two seeds. On the page (a face that speaks and pauses) the same hold took it
 from 0.69 to 0.80. The world decides what a mechanism is worth; recorded, not tuned away. Real rooms with this head:
 running.
+
+**08:53 — the page's whole head in real rooms; s0 / s1 / s2, a speaker within +-15 degrees in azimuth (and in
+azimuth and height):**
+
+| | first head, 50 s mean (08:00) | the page's head |
+|---|---|---|
+| lived with eyes only, tested with eyes | 0.17 / 0.13 / 0.19 (0.05 / 0.04 / 0.07) | **0.44 / 0.16 / 0.33 (0.34 / 0.13 / 0.24)** |
+| lived with eyes and ears, tested with both | 0.18 / 0.16 / 0.17 (0.04 / 0.04 / 0.06) | 0.44 / 0.15 / **0.02** (0.06 / 0.01 / 0.00) |
+| same, camera dark | 0.19 / 0.21 / 0.19 | 0.18 / 0.12 / 0.07 (height 0.00) |
+| control: camera dark, ears from another recording | 0.10 / 0.09 / 0.10 | 0.06 / 0.13 / 0.00 |
+
+With its eyes, the page's head (turns and holds, the fixation zone) is far better in real rooms than the first head:
+a speaker in its fovea in both azimuth and height 0.13-0.34 of the time against 0.04-0.07; real rooms, like the page,
+have people who speak and pause. With its ears it breaks: the height of its gaze leaves every speaker (0.00-0.06) and
+one seed is lost. The sound's map has no height and was spread over a whole column, so its pull was that column's mean
+tilt; once the map was calibrated unevenly in height, the tilt ran while anything sounded. Running: the sound placed at
+the head's own level (`sound_horizon`), in real rooms and the synthetic world, three seeds each; the tests now report
+where the tilt sits.
