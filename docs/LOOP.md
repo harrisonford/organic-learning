@@ -3366,3 +3366,7 @@ Still Kris's own:
   zone's hold (`organic-gaze-raised-b2`, `organic-orient-lab-fx0..2`) and the synchrony runs (`organic-starss-y0..2`).
 - 2026-12-03 05:36 Binding by synchrony in real rooms: no gain (dark = control); fixation hold: worse in the synthetic
   world; page exam with it running (`organic-gaze-raised-b2`). Next: read the real-room sound map directly.
+- 2026-12-03 06:57 **The learned head matches the page's eye on the gaze exam, three seeds (0.80 / 0.81 / 0.81 against
+  0.82; median clip 0.95-0.97 against 0.92), and moves kid-a live's eye since 06:57** (drop-in orient.conf; checked
+  with 5 s of test frames: gaze flows, no errors). Sound map with a 50 s mean for the cells: side right 0.71 of moments
+  from 0.63; next the full real-room test with it. Load note: gaze exams take 7 cores each; cap threads next time.

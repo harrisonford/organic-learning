@@ -263,3 +263,30 @@ r 0.54, on the same side 0.75, within 15 degrees 0.60. The direction cells carry
 held out: r 0.44 with the sound's sine; the mean level difference alone 0.59). But the map learned points on the
 right side 0.54 of the time (r 0.18). Suspect: the cells are read as departures from their mean over the last 5 s, so a
 sound that goes on from one side stops counting after a moment. Being read with means of 50 s and 250 s.
+
+**06:57 — three seeds on the page's exam (heads raised 30 min in the synthetic world with turns and holds and the
+fixation zone's hold, carried to the page's camera; same thirty clips):**
+
+| eye | face's centre in the window | quartiles over clips | window's middle on the face |
+|---|---|---|---|
+| the page's eye (hand-built: race of nine places, pursuit, hold) | 0.82 | 0.76 / 0.92 / 0.94 | 0.68 |
+| learned head, seed 0 | 0.80 | 0.74 / 0.95 / 0.99 | 0.63 |
+| learned head, seed 1 | 0.81 | 0.72 / 0.96 / 0.99 | 0.63 |
+| learned head, seed 2 | 0.81 | 0.75 / 0.97 / 1.00 | 0.67 |
+
+**The learned head matches the hand-built eye on three seeds, its typical clip better.** Nothing in it is a rule about
+faces: it turns to what changes by itself, its map was calibrated by its own movements in another world (360 degrees,
+another field of view), and the fovea holds what it has been watching. **On kid-a live since 06:57** (`ORIENT`, the
+seed 0 head, out/live/orient_head.pkl; it keeps calibrating to the page's camera as it lives). The race and pursuit
+still run beside it but no longer place the window. Back: remove the drop-in orient.conf and restart.
+
+**06:57 — the sound map with the cells' usual activity averaged over longer (seed 0, 20 recordings lived):**
+
+| mean over | teacher: same side / r | map, sounds within +-60: same side / r | map, all sounds: same side |
+|---|---|---|---|
+| 5 s (as before) | 0.75 / 0.54 | 0.54 / 0.18 | 0.63 |
+| 50 s | 0.81 / 0.76 | 0.60 / 0.36 | 0.71 |
+| 250 s | 0.75 / 0.52 | 0.61 / 0.25 | 0.76 |
+
+Better (the map's side right 0.71-0.76 of all moments from 0.63), still far from its teacher. To be run through the
+whole real-room test (orienting in the dark against the control) with the 50 s mean.
