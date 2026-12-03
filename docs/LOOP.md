@@ -3439,3 +3439,5 @@ Still Kris's own:
 - 2026-12-03 20:50 External review (Codex) read: infusion claim withdrawn (no own-baseline control); modality/age
   confound noted; priorities analysed for Kris (developmental curves and retention, active/passive control, what
   teaches the ear, transfer with fixed rules, learned cancellation of self-motion, cue-conflict scenes).
+- 2026-12-03 20:55 Running: the stage 1 sim with the senses read on one adult (`organic-orient-sim-mod0..2`); the
+  body's replayed/yoked/occlusion controls (`organic-orient-bodyctl-s0..2`); next, the infusion against dose zero.
