@@ -172,6 +172,7 @@ def run(head, world, minutes, learn=True, reflex=False, shuffle=False, vision_vi
             cur["acq_yaw"] = cur["t"]
         if cur["first"] is None and abs(head.v[0]) > 10:
             cur["first"] = float(np.sign(head.v[0]) == cur["side"])
+            cur["rt"] = cur["t"]  # (14:10) the latency of the first turn after a new target appears
     return recs
 
 
@@ -191,7 +192,8 @@ def summary(recs):
     first = [r["first"] for r in recs if r["first"] is not None]
     acq_yaw = [r.get("acq_yaw") is not None and r["acq_yaw"] <= 3.0 for r in recs]
     return {"targets": len(recs), "acquired_3s": round(float(np.mean(acq)), 3), "turned_to_3s": round(float(np.mean(acq_yaw)), 3), "median_time": round(float(np.median(times)), 2) if times else None,
-            "on_target": round(float(np.mean([r["on"] / max(1, r["n"]) for r in recs])), 3), "first_turn_toward": round(float(np.mean(first)), 3) if first else None}
+            "on_target": round(float(np.mean([r["on"] / max(1, r["n"]) for r in recs])), 3), "first_turn_toward": round(float(np.mean(first)), 3) if first else None,
+            "median_rt": round(float(np.median([r["rt"] for r in recs if r.get("rt") is not None and r["first"]])), 2) if any(r.get("rt") is not None and r["first"] for r in recs) else None}
 
 
 test_min = TEST * 6 / 60  # about TEST targets (6 s each)

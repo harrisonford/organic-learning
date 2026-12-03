@@ -803,3 +803,10 @@ same hour yoked, the offset weight learning in both.
 - 2026-12-03 14:00: the page's trail now marks the learned head's turns (a turn begins when its speed crosses 30 degrees a
   second, the usual saccade threshold: Salvucci & Goldberg 2000), not the old race's jumps, which no longer move the
   window. Kris (14:00): he tries the vision first; stereo hearing waits until he has a two-channel microphone.
+- 2026-12-03 14:15 (Kris, 14:05: show the real saccades with a smoother blob; the brain's parts down the left with their
+  firing, all shown even when quiet; one evoked memory on the right): the page now has its parts in a column on the
+  left (head turns, sight, ear, hearing, sounds, keys, letters, memory, urge, hand), each with its firing over the last
+  eight seconds; on the right one memory called up (by a sound or by letters, whichever stood out last; the icon says
+  which) above what you typed. The head's turns are marked from when it starts to move after resting (speed above 10
+  degrees a second from below 5; organic/stream.py), up to eight lines held 2.2 s; the blob glides a little more
+  smoothly. The old map's "mouth" was dark because it types now; the "hand" takes its place.

@@ -3399,3 +3399,8 @@ Still Kris's own:
 - 2026-12-03 13:32 Fresh lives with the whole head: tilt kept; sound map unreliable across lives (dark beats control
   2/3; one map points the wrong way). Synaptic scaling of the sound map, read offline: no map left wrong-way; put in the
   head (`sound_scaling`), fresh lives and synthetic lab running.
+- 2026-12-03 14:15 Page reworked at Kris's request (LIVE.md 14:15). Reaction to a new target in the synthetic world,
+  the page's whole head: in the fovea after a median 1.3 / 0.65 / 0.8 s learned, 2.15 / 1.6 / 1.98 s born, the
+  hand-written reflex 1.0 / 0.78 / 1.2 s. Running: the page exam's turn rate with the new turn marks
+  (`organic-gaze-turns`), the synthetic lab with scaling and reaction times (`organic-orient-lab-rt0..2`), real rooms
+  with scaling (`organic-starss-sc0..2`).

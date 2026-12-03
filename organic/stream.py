@@ -1078,12 +1078,16 @@ class StreamBrain:
                 if frame is not None:
                     g = self.frame.mean(axis=2) if self.frame.ndim == 3 else self.frame
                     cx, cy = neck.step(g)
-                    # (2026-12-03 14:00) a turn begins when the head's speed crosses 30 degrees a second, the usual
-                    # threshold for telling a saccade from a fixation (Salvucci & Goldberg 2000); the page marks these
+                    # (2026-12-03 14:00, 14:10) a turn begins when the head starts to move after resting: its speed
+                    # rises above 10 degrees a second from below 5 (a velocity threshold with hysteresis, as saccades are
+                    # told from fixations in eye tracking: Salvucci & Goldberg 2000; 30 degrees a second, the usual one for
+                    # eyes, missed the head's smaller turns on a frame 30 degrees across); the page marks these
                     sp = float(np.linalg.norm(neck.head.v))
-                    if sp >= 30.0 and getattr(self, "neck_speed", 0.0) < 30.0:
+                    if sp >= 10.0 and getattr(self, "neck_resting", True):
                         events.append(("turn",))
-                    self.neck_speed = sp
+                        self.neck_resting = False
+                    elif sp < 5.0:
+                        self.neck_resting = True
                     side = self.frame.shape[0] // 2
                     H, W = self.frame.shape[:2]
                     self.neck_pos = np.array([np.clip(cy - side / 2, 0, H - side), np.clip(cx - side / 2, 0, W - side)], np.float32)

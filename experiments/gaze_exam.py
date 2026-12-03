@@ -144,7 +144,7 @@ for page, frames, rows, boxes, silent in (two_faces() if TWO else source()):
     for step in range(min(len(rows), 5 * len(frames))):
         frame = frames[step // 5].astype(np.float32) / 255 if step % 5 == 0 else None
         evs = b.step(frame, rows[step] if SOUND else QUIET)
-        jumps += sum(1 for e in evs if e[0] == "saccade")
+        jumps += sum(1 for e in evs if e[0] == ("turn" if getattr(b, "orient_neck", None) is not None else "saccade"))  # (14:10) the head's turns when it moves the window
         if silent is not None:
             for e in evs:
                 if e[0] == "saccade":  # where saccades land: the speaking face's column, the middle, the silent face's
