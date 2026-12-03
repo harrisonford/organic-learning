@@ -3315,3 +3315,8 @@ Still Kris's own:
   0.46-0.55 for the uninformative-sound control; ears swapped: first turn toward 0.41-0.47 at once (wrong side), 0.61
   after 15 minutes with vision (realigned). Running now with the global-shift calibration: `organic-orient-s0..2`.
   STARSS23 (360-degree video, Ambisonic sound) downloading for the real-world stage.
+- 2026-12-02 23:45 Orienting: the global-shift calibration makes the map calibrate by itself to the reflex's level (on
+  target 0.14-0.18 born → 0.39-0.41 after 30 min, three seeds; reflex 0.36-0.42; EXPERIMENT_ORIENTING.md). The sound
+  phase still collapses in two seeds of three even with sound joined as enhancement (0.01-0.03 on target): the sound map
+  spanned heights it cannot know, and its strongest site, at the top or bottom by chance, pulled the tilt to its end.
+  Sound now an azimuth row spread over every height; rerunning (`organic-orient-s0..2`).

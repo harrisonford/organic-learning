@@ -176,6 +176,12 @@ class CollicularHead:
             self.s_mean += 0.01 * (s - self.s_mean)
             s = s - self.s_mean
         snd = np.maximum(s @ self.A, 0) if s is not None else np.zeros(self.n, np.float32)
+        if s is not None:
+            # (23:45) two ears without pinnae tell only the side: the sound's map is one row of azimuths, spread over every
+            # height alike; as a full map its strongest site sat at the top or bottom by chance and pulled the head's
+            # tilt to its end (on target 0.01-0.03 after the sound phase in two seeds of three)
+            gx, gy = self.grid
+            snd = np.repeat(snd.reshape(gy, gx).mean(0, keepdims=True), gy, 0).ravel()
         return sal, snd, s
 
     def act(self, sal, snd, threshold=0.15):
