@@ -43,8 +43,8 @@ class NeckBody:
     CH = ("effort", "fatigue", "ache", "hot")
 
     def __init__(self, seed=0, dt=0.05, learn=True, brake=True, consequences=True, severed=False,
-                 tau_M=40.0, k_M=0.15, tau_A=3.0, tau_c=4.0, tau_h=360.0, heat_k=2.5, limit_h=1.0, cool_s=60.0,
-                 F=0.01, R=0.004, theta_f=0.35, theta_a=0.9, theta_h=0.75, valence=1.0,
+                 tau_M=40.0, k_M=0.15, tau_A=3.0, tau_c=4.0, tau_h=360.0, heat_k=5.5, limit_h=1.0, cool_s=60.0,
+                 F=0.01, R=0.004, theta_f=0.2, theta_a=0.8, theta_h=0.75, valence=1.0,
                  sigma=0.15, noise_tau=10.0, elig_tau=3.0, horizon=120.0, rate_actor=0.05, rate_critic=0.02):
         self.rng = np.random.default_rng(seed)
         self.dt, self.learn, self.brake, self.consequences, self.severed = dt, learn, brake, consequences, severed
