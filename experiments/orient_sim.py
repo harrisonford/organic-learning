@@ -97,6 +97,7 @@ if __name__ == "__main__":
     test("lived with eyes, tested with eyes", h, res, hearing=False)
     live(h, SimRoom(seed=SEED + 1), EARS_MIN, learn=True)
     test("lived with eyes and ears, tested with both", h, res)
+    test("the same adult, ears off (vision only)", h, res, hearing=False)  # (20:50) the senses read on one adult, same scenes
     test("camera dark", h, res, vision=False)
     test("control: camera dark, ears in another room", h, res, vision=False, wrong_ears=True)
     # the body changed, as a robot's would be

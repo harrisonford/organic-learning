@@ -91,14 +91,20 @@ if __name__ == "__main__":
             grown = (hc, body)
     if grown is not None:
         hc, body = grown
-        # infusion: the fatigue channel driven while the motors are cool, against a newborn body's vigor
-        for who, b in (("grown", copy.deepcopy(body)), ("newborn", NeckBody(seed=SEED, learn=False))):
-            b.M[:], b.Th[:], b.Tc[:], b.MF[:], b.A_long[:] = 0, 0, 0, 0, 0
-            b.learn = False
-            b.infuse[:] = 0.9
-            rec = life(copy.deepcopy(hc), b, TEST_MIN, SEED + 6, learn_head=False)
-            res[f"infusion, {who}"] = {"vigor": round(float(np.mean([r[5] for r in rec])), 3)}
-            say(f"infusion, {who}", res[f"infusion, {who}"])
+        # infusion (20:50, after the external review): at each age, from identical copies in the same state and the
+        # same room, the fatigue channel driven (0.9) against dose zero; the difference is compared between ages
+        for who, b0 in (("grown", body), ("newborn", NeckBody(seed=SEED, learn=False))):
+            out = {}
+            for dose in (0.0, 0.9):
+                b = copy.deepcopy(b0)
+                b.M[:], b.Th[:], b.Tc[:], b.MF[:], b.A_long[:], b.A[:] = 0, 0, 0, 0, 0, 0
+                b.learn = False
+                b.infuse[:] = dose
+                rec = life(copy.deepcopy(hc), b, TEST_MIN, SEED + 6, learn_head=False)
+                out[f"vigor_dose_{dose:g}"] = round(float(np.mean([r[5] for r in rec])), 3)
+            out["difference"] = round(out["vigor_dose_0.9"] - out["vigor_dose_0"], 3)
+            res[f"infusion, {who}"] = out
+            say(f"infusion, {who}", out)
         # block: the afferents cut after learning
         b = copy.deepcopy(body)
         b.severed, b.learn = True, False
