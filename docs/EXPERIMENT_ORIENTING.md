@@ -423,3 +423,13 @@ worse in the third, whose sound map is weak (0.09 in the dark). Synthetic questi
 keeps its sign (camera dark 0.28 / 0.52 / 0.39 against controls 0.13-0.23; swapped ears 0.08 → 0.36 / 0.15 → 0.61 /
 0.15 → 0.30; within the lab's 0.1 spread otherwise). Fresh lives with the whole head running (`organic-starss-final0..2`,
 heads kept as out/bench/heads/final_*).
+
+**12:39 — references checked (abstracts or citing papers, docs/paper/bibliography.bib):** Dahmen et al. 2010 (Neuron
+66: 937-948) found that inferior colliculus neurons shift their preferred level difference to the mean of the recent
+distribution and that listeners' left-right judgments shift with it: the auditory pathway codes space relative to its
+recent statistics, at a cost to absolute position, which is the trade the 5 s mean made too strongly (08:00).
+Ulanovsky et al. 2004 (J Neurosci 24: 10440): adaptation with several time scales at once, hundreds of ms to tens of s.
+Munoz & Wurtz 1993 (J Neurophysiol 70: 559): rostral colliculus cells that fire through fixation and pause before
+saccades; their role is debated (a microsaccade account competes), which the fixation hold here does not settle.
+Middlebrooks & Green 1991 (Annu Rev Psychol 42: 135): interaural differences give azimuth, the pinnae's spectral cues
+give elevation (read through citing papers).
