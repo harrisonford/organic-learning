@@ -3291,3 +3291,7 @@ Still Kris's own:
   (docs/INDEX.md), the paper retitled, and the scale-and-capabilities chart made (artifact; docs/scale_capabilities.html;
   data and sources in docs/RESEARCH_SCALE_CAPABILITIES.md). The bibliography is being brought up to date by an agent.
   Next: orienting stage 0 (a virtual neck on the page's camera, learned by babbling and an intrinsic signal).
+- 2026-12-02 21:20 Kris: shelve language; focus on the head and eyes turning with hearing (orienting stage 0), and what
+  happens when a sense is severed, introduced or changed. The scale chart is now six animals with what each does with
+  its senses (steers to food, eyes track prey, turns to sounds, re-aims after prisms, joins sight and sound, relearns
+  with new ears) and kid-a as a line. **Queue, first: orienting stage 0** (docs/EXPERIMENT_ORIENTING.md).

@@ -95,3 +95,11 @@ Next, in order:
 3. Orienting, stage 1: a simulated room (MuJoCo and pyroomacoustics), body signals (heat, effort) as senses.
 4. Orienting, stage 2: the real neck with the robotics lab.
 5. Finer neurons, measured like any mechanism (docs/ARCHITECTURE.md, "Iterating the neuron itself").
+
+## 2026-12-02 (later): language shelved, eyes and hearing first (Kris)
+*"movement and eye movement in our case paired with hearing comes before we add language; we should shelve language for
+now and focus on movement of the eyes with hearing... check what happens when we change things around or sever a sense
+or introduce a new sense (hearing and vision), and we'll bring back all our language findings later."* The work now is
+docs/EXPERIMENT_ORIENTING.md stage 0: a head (the virtual neck) that turns its eyes to what moves and to what sounds,
+learned, with three tests: a sense severed, a sense introduced, a sense changed. The language results (hearing words,
+binding, typing, turns, the hand) stay recorded and hosted as they are, untouched, to be taken up again after.

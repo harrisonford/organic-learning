@@ -28,30 +28,29 @@ svg text { font-family: var(--font); }
 <div class="wrap">
   <h1>Scale and capabilities</h1>
   <div class="legend">
-    <span><i style="background:var(--learn)"></i>Learning</span>
-    <span><i style="background:var(--move)"></i>Movement and senses</span>
-    <span><i style="background:var(--comm)"></i>Communication</span>
-    <span><i style="background:var(--world)"></i>World knowledge</span>
+    <span><i style="background:var(--move)"></i>Orienting</span>
+    <span><i style="background:var(--world)"></i>Joining the senses</span>
+    <span><i style="background:var(--comm)"></i>Adapting to a changed sense</span>
   </div>
-  <div class="box"><svg id="chart" role="img" aria-label="Six animals by neuron count, each with its defining capability: the worm learns, the fruit fly navigates, the bee forms concepts, the mouse maps space, the raven makes tools, humans have language. kid-a sits between the worm and the fly; the next milestone is the fly."></svg></div>
+  <div class="box"><svg id="chart" role="img" aria-label="Six animals by neuron count, each with what it does with its senses: the worm steers to food, the larval zebrafish tracks prey with its eyes, the fruit fly turns to sounds, the barn owl re-aims after prisms, the cat joins sight and sound, humans relearn with new ears. kid-a sits between the worm and the zebrafish."></svg></div>
 </div>
 
 <script>
 const ANIMALS = [
-  ['C. elegans', 302, 'learn', 'learns'],
+  ['C. elegans', 302, 'move', 'steers to food', false, 'above'],
   ['kid-a', 25000, null, null, true],
-  ['Fruit fly', 139255, 'move', 'navigates'],
-  ['Honeybee', 960000, 'world', 'concepts'],
-  ['Mouse', 7.1e7, 'move', 'maps space'],
-  ['Raven', 2.17e9, 'world', 'makes tools'],
-  ['Human', 8.6e10, 'comm', 'language'],
+  ['Zebrafish larva', 90000, 'move', 'eyes track prey', false, 'below'],
+  ['Fruit fly', 139255, 'move', 'turns to sounds', false, 'above'],
+  ['Barn owl', 6.9e8, 'comm', 're-aims after prisms', false, 'below'],
+  ['Cat', 1.2e9, 'world', 'joins sight and sound', false, 'above'],
+  ['Human', 8.6e10, 'comm', 'relearns with new ears', false, 'above'],
 ];
-const NEXT = 'Fruit fly';
-const W = 1140, H = 620, LEFT = 120, RIGHT = 150, TOP = 50, BOTTOM = 70;
+const NEXT = null;
+const W = 1140, H = 620, LEFT = 120, RIGHT = 60, TOP = 60, BOTTOM = 70;
 const ymin = 2, ymax = 11.5;
 const Y = n => TOP + (H - TOP - BOTTOM) * (1 - (Math.log10(n) - ymin) / (ymax - ymin));
 const step = (W - LEFT - RIGHT) / ANIMALS.length;
-const X = i => LEFT + step * (i + 0.25);
+const X = i => LEFT + step * (i + 0.5);
 const ns = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('chart');
 const el = (tag, a, text) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
@@ -63,7 +62,7 @@ for (const [p, t] of [[2, '100'], [5, '100k'], [8, '100M'], [11, '100B']]) {
   el('text', {x: LEFT - 14, y: Y(10 ** p) + 6, fill: 'var(--muted)', 'font-size': 18, 'text-anchor': 'end'}, t);
 }
 el('text', {x: 26, y: (TOP + H - BOTTOM) / 2, fill: 'var(--muted)', 'font-size': 18, 'text-anchor': 'middle', transform: `rotate(-90 26 ${(TOP + H - BOTTOM) / 2})`}, 'neurons');
-ANIMALS.forEach(([name, n, cat, label, ours], i) => {
+ANIMALS.forEach(([name, n, cat, label, ours, pos], i) => {
   const x = X(i), y0 = Y(n);
   if (ours || name === NEXT) {
     el('line', {x1: x, x2: x, y1: TOP - 10, y2: H - BOTTOM, stroke: ours ? 'var(--fg)' : 'var(--muted)', 'stroke-width': ours ? 2 : 1.5, 'stroke-dasharray': ours ? '' : '6 6', opacity: 0.8});
@@ -71,7 +70,8 @@ ANIMALS.forEach(([name, n, cat, label, ours], i) => {
   }
   if (cat) {
     el('circle', {cx: x, cy: y0, r: 12, fill: `var(--${cat})`});
-    el('text', {x: x + 22, y: y0 + 6, fill: 'var(--fg)', 'font-size': 19, 'font-weight': 600}, label);
+    const at = pos === 'right' ? {x: x + 22, y: y0 + 6} : pos === 'below' ? {x, y: y0 + 40, 'text-anchor': 'middle'} : {x, y: y0 - 24, 'text-anchor': 'middle'};
+    el('text', {...at, fill: 'var(--fg)', 'font-size': 19, 'font-weight': 600}, label);
   }
   el('text', {x, y: H - BOTTOM + 36, fill: ours ? 'var(--fg)' : 'var(--muted)', 'font-size': 18, 'font-weight': ours ? 800 : 600, 'text-anchor': 'middle'}, name);
 });
