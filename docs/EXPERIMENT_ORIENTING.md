@@ -595,3 +595,11 @@ Nothing was learned in an hour: the vigor's noise changed every 50 ms while the 
 perturbation lasted long enough to be credited with what it did to the warmth. The fixed reflex keeps the motors at
 the limit and costs a third of the orienting. Running: the same with slow exploration (the vigor's variability held
 for about 10 s, as motor variability is structured in time: Olveczky et al. 2005) and a 30 s credit window.
+
+**18:55 — body signals, slow exploration (vigor's variability held about 10 s, credit over 30 s, rate 0.3):** the
+link learned the wrong way (-2.3 / -1.3 / -1.9: more vigor when warm), the motors too warm all the time, the talker in
+front 0.27 / 0.33 / 0.28. Read: the motors are warm all life long (the warmth's afferent hardly varies), so there is
+no contrast between warm and cool moments to learn a link from, and the reward of looking wins over the slow drive.
+Kris (18:40): the motors' warmth should be felt as lactate and the body's other processes are. Next: two signals, a
+fast one like muscle lactate and acidity (rises within seconds of effort, cleared in tens of seconds) and a slow
+temperature; the fast one gives the contrast that learning needs.
