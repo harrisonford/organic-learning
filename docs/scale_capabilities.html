@@ -29,21 +29,21 @@ svg text { font-family: var(--font); }
   <h1>Scale and capabilities</h1>
   <div class="legend">
     <span><i style="background:var(--move)"></i>Orienting</span>
-    <span><i style="background:var(--world)"></i>Joining the senses</span>
-    <span><i style="background:var(--comm)"></i>Adapting to a changed sense</span>
+    <span><i style="background:var(--world)"></i>Joining senses</span>
+    <span><i style="background:var(--comm)"></i>Adapting</span>
   </div>
   <div class="box"><svg id="chart" role="img" aria-label="Six animals by neuron count, each with what it does with its senses: the worm steers to food, the larval zebrafish tracks prey with its eyes, the fruit fly turns to sounds, the barn owl re-aims after prisms, the cat joins sight and sound, humans relearn with new ears. kid-a sits between the worm and the zebrafish."></svg></div>
 </div>
 
 <script>
 const ANIMALS = [
-  ['C. elegans', 302, 'move', 'steers to food', false, 'above'],
+  ['C. elegans', 302, 'move', 'primal movement', false, 'above'],
   ['kid-a', 25000, null, null, true],
-  ['Zebrafish larva', 90000, 'move', 'eyes track prey', false, 'below'],
-  ['Fruit fly', 139255, 'move', 'turns to sounds', false, 'above'],
-  ['Barn owl', 6.9e8, 'comm', 're-aims after prisms', false, 'below'],
-  ['Cat', 1.2e9, 'world', 'joins sight and sound', false, 'above'],
-  ['Human', 8.6e10, 'comm', 'relearns with new ears', false, 'above'],
+  ['Zebrafish larva', 90000, 'move', 'eye tracking', false, 'below'],
+  ['Fruit fly', 139255, 'move', 'sound tracking', false, 'above'],
+  ['Barn owl', 6.9e8, 'comm', 'sense calibration', false, 'below'],
+  ['Cat', 1.2e9, 'world', 'sight + sound', false, 'above'],
+  ['Human', 8.6e10, 'comm', 'sense relearning', false, 'above'],
 ];
 const NEXT = null;
 const W = 1140, H = 620, LEFT = 120, RIGHT = 60, TOP = 60, BOTTOM = 70;
