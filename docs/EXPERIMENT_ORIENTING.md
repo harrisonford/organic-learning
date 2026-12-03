@@ -515,3 +515,16 @@ quarter above the noise keeps a bump; of two distant places only the stronger su
 the bump and the turn lands between them, as the colliculus's averaging saccades do for near targets (Ottes et al.
 1984). Running: the five synthetic questions, real rooms (fresh lives, three directions) and the page's exam, three
 seeds where it applies.
+
+**15:28 — the circuit's first readings (whole head with `ei_map`, against the same head with the formula):**
+- *The page's exam* (head raised 30 min in the synthetic world): the face in the window **0.81** (0.80 with the
+  formula), quartiles 0.73 / 0.94 / 0.99; 1.10 turns a second; stays with the face shorter (0.70 s against 1.12 s).
+  Equal on what the page needs.
+- *Synthetic questions*: sight alone about the same (time on target 0.27 / 0.30 / 0.33 against 0.32 / 0.22 / 0.38;
+  median time to the fovea 0.73 / 1.25 / 0.80 s). **Sound much worse**: in the dark 0.33 / 0.09 / 0.25 against 0.66 /
+  0.71 / 0.51 (seed 1 below its control); with both senses turned-to within 3 s 0.40-0.54 against 0.72-0.80. The cause
+  is plain in the circuit: the sound's map is broad (many columns answer a little), so divided by the map's mean it
+  rarely stands three means above it, and no bump forms; the formula picked its peak whatever its width. Auditory
+  fields in the colliculus are broad too, so a circuit that is to carry sound needs another reading of "stands out"
+  (or sight and sound in separate layers that meet, as the colliculus's superficial and deep layers do). Not adopted;
+  real rooms still running for the record.
