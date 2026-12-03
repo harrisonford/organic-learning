@@ -3364,3 +3364,5 @@ Still Kris's own:
 - 2026-12-03 05:09 Page's gaze exam with heads raised in the synthetic world: 0.62 (continuous babble), 0.69 (turns and
   holds), against 0.48 born on the page and the page's eye 0.82 (EXPERIMENT_ORIENTING.md). Running: the fixation
   zone's hold (`organic-gaze-raised-b2`, `organic-orient-lab-fx0..2`) and the synchrony runs (`organic-starss-y0..2`).
+- 2026-12-03 05:36 Binding by synchrony in real rooms: no gain (dark = control); fixation hold: worse in the synthetic
+  world; page exam with it running (`organic-gaze-raised-b2`). Next: read the real-room sound map directly.

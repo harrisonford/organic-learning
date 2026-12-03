@@ -228,3 +228,24 @@ nothing standing out at a moment it leaves the face. Next (running): the collicu
 the fovea's pool and the rest of the map inhibit each other, and the fovea holds the gaze while it has been the more
 active over the last second; Munoz & Wurtz 1993), on the five synthetic questions and the page's exam. The page keeps
 its own eye (`ORIENT` off) until the learned head matches it.
+
+**05:36 — binding by synchrony in real rooms (`BIND=sync`), against the strongest-change binding (02:07); speech
+within +-15 degrees, s0 / s1 / s2:**
+
+| | strongest change | synchrony |
+|---|---|---|
+| lived with eyes and ears, tested with both | 0.10 / 0.13 / 0.15 | 0.11 / 0.15 / 0.10 |
+| same, camera dark | 0.09 / 0.11 / 0.16 | 0.06 / 0.10 / 0.09 |
+| control: camera dark, ears from another recording | 0.13 / 0.09 / 0.09 | 0.09 / 0.09 / 0.08 |
+| any labelled sound, camera dark / control | | 0.08 / 0.16 / 0.13 ; 0.11 / 0.14 / 0.13 |
+
+No gain: in the dark the head is at its control's level for any sound as for speech. With the precedence effect, two
+mechanisms from biology for the real room's sound have now failed, while the cue itself is good (03:47). The map
+learned from sight in a room is the open question; next it is read directly (where the sound map points for a lone
+sound against where the sound is) before anything more is added.
+
+**05:36 — the fixation zone's hold, synthetic questions (turns and holds → with the hold):** eyes-only time on target
+0.34 / 0.37 / 0.31 → 0.27 / 0.30 / 0.31; eyes and ears turned-to within 3 s 0.43 / 0.53 / 0.55 → 0.48 / 0.50 / 0.68;
+camera dark 0.41 / 0.43 / 0.49 → 0.30 / 0.42 / 0.45, its control 0.20 / 0.27 / 0.20 → 0.31 / 0.30 / 0.30; neck twice
+as strong after 15 min 0.45 / 0.46 / 0.46 → 0.35 / 0.32 / 0.46. Worse in the synthetic world (it holds on a place
+whose activity was only noise). The page's exam with it is running.
