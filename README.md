@@ -1,6 +1,8 @@
 # organic-learning
 
-**Picking this up? Start with [docs/STATUS.md](docs/STATUS.md).**
+**Picking this up? Start with [docs/INDEX.md](docs/INDEX.md)** (the map), then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+(the neurons and parts as they are now) and [docs/ROADMAP.md](docs/ROADMAP.md). The diagram below is the first brain
+(October-November 2026), kept for its history.
 
 An experiment in learning **without backpropagation**. A brain made of
 growing populations of neurons looks at a scene, hears a question as raw

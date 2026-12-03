@@ -1,0 +1,79 @@
+# Orienting: the first emergent capability (plan, 2026-12-02 21:00)
+
+From the first meeting with the robotics and neuroscience colleagues (Kris, 2026-12-02): the simplest robotic
+experiment possible, a neck with two axes (pan and tilt), a camera and two microphones, joined to the learner, to see
+whether **turning to look at whoever speaks or moves in the room emerges from the network**, with no training signal
+and no controller written by hand. Then: does it **take in a new sense** (sound added to sight) and control better, and
+does it **keep doing the task when a sense is taken away** or the body changes (a camera moved, a motor swapped)?
+Robot learners in production fail at what wears the body (motors that tire or overheat), so the body's own signals
+(heat, effort, the "lactate" of a muscle) come in as senses too. Movement first, as in animals; language and world
+knowledge after.
+
+## Why orienting, and what biology says it is built from
+
+- Newborns turn toward a sound within seconds of birth, crudely, and the response changes over the first months
+  (Muir & Field 1979; Clifton et al. 1981). Turning to a face or a moving thing is the first skill of the eyes.
+- The superior colliculus holds aligned maps of visual, auditory and body space and drives orienting; its auditory map
+  is **calibrated by vision during development**: owls raised with prisms shift their auditory map to match what they
+  see (Knudsen & Knudsen 1989; Knudsen 2002), and ferrets with an ear plugged relearn to localise sound with training
+  (Kacelnik et al. 2006). Blind animals and people still orient to sound, often better (cross-modal plasticity).
+  Exactly Sergio's three tests: a sense added, a sense removed, a body changed.
+- The motor side is learned by babbling and its consequences: a movement made, what the senses then report
+  (sensorimotor contingencies, O'Regan & Noë 2001; reafference and efference copy, von Holst & Mittelstaedt 1950); an
+  inverse model forms from motor exploration by Hebbian association (Hanuschkin et al. 2013; Rolf, Steil & Gienger
+  2010 goal babbling). What makes a movement worth repeating is intrinsic: what lands in the fovea is new or
+  informative (curiosity and learning progress: Oudeyer & Kaplan 2007; the colleagues' maximum occupancy principle,
+  Moreno-Bote et al. 2026: an agent that keeps its future options open moves to see).
+- The body's state: muscle metabolites (lactate, H+, ATP) excite group III/IV afferents that signal fatigue and pain
+  and turn down the central motor drive (Amann et al. 2011); homeostatic reinforcement learning makes the reduction of
+  such a drive the reward (Keramati & Gutkin 2014). A motor that heats up becomes a body signal that the learner
+  learns to avoid, not a rule.
+
+## Stages
+
+### Stage 0 — now, kid-a live with the PC's camera (and a two-microphone headset if one is at hand)
+- **A virtual neck**: the brain sees only a window of the camera's wide frame (its field of view) and has a pan/tilt
+  "motor" that moves the window with inertia and a speed limit; the rest of the frame reaches it only as a coarse,
+  low-resolution periphery (the magnocellular glance the eye already has). Moving the window is an action like typing
+  a key.
+- **Sound direction**: with two microphones, the level and timing differences between them (ILD/ITD), as a population
+  code of direction cells (no formula of direction given: the cells are tuned at random and the map is calibrated by
+  what vision finds, as in the owl).
+- **No orienting rule**: the motor units start with random links; the window moves by babbling; what is learned is
+  which motor command, from which state of the periphery and the ears, brings something new to the centre of view
+  (a three-factor rule: Hebbian eligibility between sensory state and motor command, times an intrinsic signal: the
+  rise in what the fovea reports as new). The existing hard-wired saliency saccade stays as the innate reflex it is,
+  and is measured as the baseline to beat, then taken away.
+- **Tests** (each against a random-movement control and the innate reflex, three seeds): a person who speaks or moves at
+  a place in the frame; the share of time they are in the window, the time to turn, the angle error. Conditions: sight
+  only; sound only (the camera dark); both. Adaptation: the two microphone channels swapped (the owl's prism for the
+  ear), the window's motor gain doubled (a new motor), the camera covered after learning with both.
+- Text keeps coming in as before; the focus moves to movement.
+
+### Stage 1 — a simulated room
+- A pan-tilt head with a camera in a simulated room, people (or moving textured shapes) that talk and walk, sound
+  rendered to two ears with the room's echo. **MuJoCo** (runs on this machine's CPU and GPU, open source, pip) with
+  **pyroomacoustics** for the room sound is the light choice now; **NVIDIA Isaac Sim** gives photorealism but wants a
+  bigger GPU than the RTX 3070 (8 GB), so it waits for the bigger machine. Both raise the learner much faster than the
+  clock and cannot break a motor.
+- Body signals simulated: each motor's temperature rising with effort and falling at rest, its current, its position
+  error; sent in as senses.
+- The same tests, plus: a motor made weaker or slower mid-life; the camera's mount moved.
+
+### Stage 2 — the real neck
+- Two smart servos with temperature, current and position feedback (for example Dynamixel XL330 or XC330 on a U2D2
+  adapter), a USB camera, two microphones at ear distance. Under 300 USD. Sergio's lab for the build.
+- The learner raised in simulation goes on the neck: does it adapt to the real body (a body change it has never met)?
+  Then the same three tests in the real room; the servos' heat and effort as senses.
+
+## What counts as emergence (decided before measuring)
+- Orienting that the controls do not show (random movement; a learner with the learning switched off), that grows over
+  its life, and that **generalises**: to people and voices never seen, to places in the room never used, after a sense
+  is added or removed, after the body changes. Every one with three seeds and its control. Observations are recorded as
+  they are; none is a gate or a target.
+
+## Order of work
+1. Stage 0 offline first: recorded webcam video with a person moving and speaking (and synthetic sources), the virtual
+   neck, the learner; the tests above. Then on the page.
+2. Stage 1 when stage 0 shows orienting emerging (MuJoCo + pyroomacoustics in .venv).
+3. Stage 2 with the colleagues.
