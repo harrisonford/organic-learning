@@ -20,7 +20,7 @@ the wrong recording (control).
 
     python experiments/orient_starss.py            # after the data is in ~/datasets/starss23
 """
-import csv, glob, json, os, subprocess, sys, time, wave
+import copy, csv, glob, json, os, pickle, subprocess, sys, time, wave
 import numpy as np
 sys.path.insert(0, os.getcwd())
 from organic.orient import CollicularHead  # noqa: E402
@@ -184,11 +184,20 @@ if __name__ == "__main__":
         tot = [0, 0, 0]
         live.any_n = live.any_on = 0
         live.pitches = []
+        starts = [0.0, 120.0, 240.0][: int(E("STARTS", 1))]
         for st in test_stems:
-            r = Room(st)
+            r0 = Room(st)
             other = Room(test_stems[(test_stems.index(st) + 1) % len(test_stems)]) if wrong_ears else None
-            res = live(head, r, learn=False, other=other, **kw)
-            tot = [a + b for a, b in zip(tot, res)]
+            for y0 in starts:
+                # (10:12) STARTS=3: each recording from three directions, each from the same head, so that one chaotic
+                # trajectory does not decide the reading (two passes of nearly the same head differed by up to 0.2)
+                hd = copy.deepcopy(head) if len(starts) > 1 else head
+                if len(starts) > 1:
+                    hd.yaw, hd.pitch, hd.v = y0, 0.0, np.zeros(2, np.float32)
+                r = copy.copy(r0)
+                r.level_floor = None
+                res = live(hd, r, learn=False, other=other, **kw)
+                tot = [a + b for a, b in zip(tot, res)]
         out = {"speech_steps": tot[0], "on_yaw": round(tot[1] / max(1, tot[0]), 3), "on_yaw_pitch": round(tot[2] / max(1, tot[0]), 3),
                "any_on_yaw": round(live.any_on / max(1, live.any_n), 3),
                "pitch_mean_abs": round(float(np.mean(np.abs(live.pitches))), 1) if live.pitches else None,
@@ -196,8 +205,7 @@ if __name__ == "__main__":
         say(name, out)
         return out
 
-    import copy
-    res = {"seed": SEED, "precedence": PRECEDENCE, "bind": BIND}
+    res = {"seed": SEED, "precedence": PRECEDENCE, "bind": BIND, "starts": int(E("STARTS", 1))}
     h = CollicularHead(n_bands=NB, seed=SEED, babble=120.0)
     h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))  # (06:57) the direction cells' usual activity over 5 s (0.01) or longer
     res["s_mean_rate"] = h.s_mean_rate
@@ -212,10 +220,16 @@ if __name__ == "__main__":
     hv = copy.deepcopy(h)
     for st in train_stems:
         live(hv, Room(st), learn=True, hearing=False)
+    tag = E("TAG", "")
+    if tag:  # (10:12) the heads kept, so that their tests can be read again without living again
+        os.makedirs("out/bench/heads", exist_ok=True)
+        pickle.dump(hv, open(f"out/bench/heads/{tag}_s{SEED}_eyes.pkl", "wb"))
     res["eyes_trained_eyes"] = test("lived with eyes only; tested with eyes", copy.deepcopy(hv), hearing=False)
     hb = copy.deepcopy(hv)
     for st in train_stems:
         live(hb, Room(st), learn=True)
+    if tag:
+        pickle.dump(hb, open(f"out/bench/heads/{tag}_s{SEED}_both.pkl", "wb"))
     res["both_trained_both"] = test("lived with eyes and ears; tested with both", copy.deepcopy(hb))
     res["both_trained_ears_only"] = test("lived with eyes and ears; tested with the camera dark", copy.deepcopy(hb), vision=False)
     res["ctl_ears_only_wrong"] = test("control: camera dark, ears from another recording", copy.deepcopy(hb), vision=False, wrong_ears=True)
