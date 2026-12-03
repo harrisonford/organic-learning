@@ -196,6 +196,9 @@ if __name__ == "__main__":
     h = CollicularHead(n_bands=NB, seed=SEED, babble=120.0)
     h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))  # (06:57) the direction cells' usual activity over 5 s (0.01) or longer
     res["s_mean_rate"] = h.s_mean_rate
+    h.babble_saccades = E("BABBLE_SACCADES", "0") == "1"  # (07:29) the page's head: turns and holds,
+    h.fixation_hold = E("FIXATION", "0") == "1"  # and the fixation zone's hold
+    res["babble_saccades"], res["fixation"] = h.babble_saccades, h.fixation_hold
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
     for st in train_stems:
