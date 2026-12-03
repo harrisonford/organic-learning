@@ -188,3 +188,11 @@ a turn moves nothing. The page's own exam (one person speaking to a laptop camer
 the face's centre inside the window 0.82 (a still window in the middle: 0.84; one of the nine places at chance:
 0.41); the window's middle on the face 0.68 (still middle: 0.49); 0.84 jumps a second; a stay with the face 1.15 s.
 The learned head, born on the page, is being read on the same thirty.
+
+**04:13 — the learned head on the page's exam, born there (living through the thirty clips, 10 minutes):** the face's
+centre inside the window **0.48** (the page's eye 0.82, a still middle window 0.84, a place at chance 0.41); the
+window's middle on the face 0.27 (0.68). Far below the page's eye. Two causes seen: the babble never rests (a command
+renewed every 0.4 s, so with nothing standing out the window sweeps, and on a frame 30 degrees across it lies against
+the edges), and a head born on the page has had ten minutes to calibrate. Next: babbling as turns and holds
+(`babble_saccades`: a burst of 0.3 s, then a fixation of about 0.6 s, as an infant's spontaneous saccades), checked on
+the five synthetic questions (three seeds), and heads raised 30 minutes in the synthetic world carried to the page.

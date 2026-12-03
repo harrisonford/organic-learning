@@ -3357,3 +3357,7 @@ Still Kris's own:
   quality in real rooms (experiments/orient_cue.py, `organic-orient-cue`), and the page's gaze exam (30 clips of one
   person speaking to a camera) with the page's eye and with the learned head moving the window, born on the page
   (`organic-gaze-base`, `organic-gaze-born`). The neck now holds the window between frames too (organic/stream.py).
+- 2026-12-03 04:14 Page's gaze exam: the page's eye 0.82 (still middle 0.84, chance 0.41); the learned head born on the
+  page 0.48. Running: real rooms with binding by synchrony (`organic-starss-y0..2`); the synthetic lab with babbling as
+  turns and holds (`organic-orient-lab-bs0..2`); two heads raised 30 min in the synthetic world (continuous babble and
+  turns-and-holds; experiments/orient_raise.py) to carry to the page's exam next.
