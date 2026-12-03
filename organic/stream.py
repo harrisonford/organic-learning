@@ -1070,16 +1070,20 @@ class StreamBrain:
                 self.pos += (DT / self.pursuit_tau) * (self.target - self.pos)
                 drifted = np.abs(self.pos - self.pos_seen).max() >= 2 if self.pos_seen is not None else True
             neck = getattr(self, "orient_neck", None)
-            if neck is not None and frame is not None and self.pursuit_tau:
+            if neck is not None and self.pursuit_tau:
                 # (2026-12-03 03:01; docs/EXPERIMENT_ORIENTING.md stage 0) the window placed by the learned head
                 # (organic/orient.py CameraNeck: a map calibrated by its own movements) over the race and pursuit, which
-                # stay as they were but no longer decide where the eye is; off unless `orient_neck` is set
-                g = self.frame.mean(axis=2) if self.frame.ndim == 3 else self.frame
-                cx, cy = neck.step(g)
-                side = self.frame.shape[0] // 2
-                H, W = self.frame.shape[:2]
-                self.pos = np.array([np.clip(cy - side / 2, 0, H - side), np.clip(cx - side / 2, 0, W - side)], np.float32)
-                drifted = True
+                # stay as they were but no longer decide where the eye is (between frames too); off unless `orient_neck`
+                # is set
+                if frame is not None:
+                    g = self.frame.mean(axis=2) if self.frame.ndim == 3 else self.frame
+                    cx, cy = neck.step(g)
+                    side = self.frame.shape[0] // 2
+                    H, W = self.frame.shape[:2]
+                    self.neck_pos = np.array([np.clip(cy - side / 2, 0, H - side), np.clip(cx - side / 2, 0, W - side)], np.float32)
+                if getattr(self, "neck_pos", None) is not None:
+                    self.pos = self.neck_pos.copy()
+                    drifted = self.pos_seen is None or bool(np.abs(self.pos - self.pos_seen).max() >= 2)
             later = getattr(self, "sight_later", None)
             if self.blind <= 0 and (k is not None or drifted or (frame is not None and later is None)):
                 self.view = self._see()
