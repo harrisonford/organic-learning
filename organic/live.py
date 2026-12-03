@@ -349,6 +349,12 @@ class LiveBrain:
                 self.sound_held.append(bool(q) and not q[-1])
             for e in events:
                 if e[0] == "saccade":
+                    # (2026-12-03 14:00) with the learned head moving the window, the race's jumps no longer move it:
+                    # the page marks the head's turns instead
+                    if getattr(b, "orient_neck", None) is None:
+                        jumped = True
+                        self.count["saccades"] += 1
+                elif e[0] == "turn":
                     jumped = True
                     self.count["saccades"] += 1
                 elif e[0] == "kind":

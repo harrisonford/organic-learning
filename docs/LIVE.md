@@ -800,3 +800,6 @@ same hour yoked, the offset weight learning in both.
   hand-built eye on three seeds: the face in the window 0.80 / 0.81 / 0.81 against 0.82, the typical clip 0.95-0.97
   against 0.92. Switch: drop-in orient.conf (`ORIENT`); the race of nine places and pursuit still run but do not place
   the window. Hearing does not move it yet (the page sends one channel; a two-microphone headset would give the side).
+- 2026-12-03 14:00: the page's trail now marks the learned head's turns (a turn begins when its speed crosses 30 degrees a
+  second, the usual saccade threshold: Salvucci & Goldberg 2000), not the old race's jumps, which no longer move the
+  window. Kris (14:00): he tries the vision first; stereo hearing waits until he has a two-channel microphone.
