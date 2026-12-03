@@ -196,3 +196,18 @@ renewed every 0.4 s, so with nothing standing out the window sweeps, and on a fr
 the edges), and a head born on the page has had ten minutes to calibrate. Next: babbling as turns and holds
 (`babble_saccades`: a burst of 0.3 s, then a fixation of about 0.6 s, as an infant's spontaneous saccades), checked on
 the five synthetic questions (three seeds), and heads raised 30 minutes in the synthetic world carried to the page.
+
+**04:32 — the five synthetic questions with babbling as turns and holds (`BABBLE_SACCADES=1`), against the
+continuous babble (00:06 table); s0 / s1 / s2:**
+
+| measure | continuous | turns and holds |
+|---|---|---|
+| time on target after 30 min, eyes only (reflex) | 0.41 / 0.39 / 0.40 (0.36 / 0.42 / 0.37) | 0.34 / 0.37 / 0.31 (0.37 / 0.40 / 0.33) |
+| camera dark, turned to the speaker within 3 s: ears learned | 0.42 / 0.38 / 0.41 | 0.41 / 0.43 / 0.49 |
+| the same, ears never paired with sight / sound that matches nothing | 0.21 / 0.32 / 0.22 ; 0.29 / 0.24 / 0.25 | 0.17 / 0.21 / 0.24 ; 0.20 / 0.27 / 0.20 |
+| ears swapped: at once → after 15 min | 0.11 → 0.48 / 0.18 → 0.32 / 0.17 → 0.40 | 0.10 → 0.33 / 0.23 → 0.38 / 0.12 → 0.33 |
+| neck twice as strong: at once → after 15 min | 0.45 → 0.45 / 0.53 → 0.47 / 0.56 → 0.50 | 0.43 → 0.45 / 0.54 → 0.46 / 0.58 → 0.46 |
+
+Every answer keeps its sign: orienting emerges, the ears are taken in and work in the dark above both controls (a
+wider margin now), swapped ears are realigned. Sight alone holds the target a little less (a head that rests explores
+less of a world where the target is often behind it).
