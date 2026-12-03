@@ -284,6 +284,8 @@ class CollicularHead:
                 self.babble_left = 0.4
             cmd = self.babble_cmd
         cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
+        if getattr(self, "body_heat", None) is not None:
+            cmd = self.body_heat.gate(cmd)  # (2026-12-03 18:00) the vigor unit, driven by the motors' warmth
         self.v = 0.7 * self.v + 0.3 * cmd * 60.0 * self.gain
         sp = float(np.linalg.norm(self.v))
         if sp > self.max_speed:
@@ -473,3 +475,63 @@ class CameraNeck:
         H, W = frame.shape
         ppd = W / self.fov
         return W / 2 + h.yaw * ppd, H / 2 - h.pitch * ppd
+
+
+class MotorHeat:
+    """(2026-12-03 18:00; docs/EXPERIMENT_ORIENTING.md stage 1, body signals) The neck's motors warm with effort and
+    cool at rest, and their warmth is a sense. A robot's motors fail by heat (Kris and Sergio, 2026-12-02), and a
+    muscle's metabolites excite group III/IV afferents that turn the central motor drive down (Amann et al. 2011); here
+    nothing is wired to turn it down: one vigor unit scales every command, driven by the warmth afferent through a
+    learned weight, and learns by node perturbation (its own noise, Fiete & Seung 2006) from two rewards that are the
+    head's own: what lands in the fovea (the drive that makes it look) and the reduction of the warmth's drive
+    (homeostatic reinforcement learning: Keramati & Gutkin 2014). Whether it learns to rest when warm, and what that
+    costs its looking, is the question.
+
+        heat = MotorHeat(learn=True)
+        cmd = heat.gate(cmd)                 # before the head moves
+        heat.after(head, fovea_change)       # after: warms or cools, learns
+    """
+
+    def __init__(self, learn=True, dt=0.05, heat_rate=0.2, cool_tau=60.0, comfort=0.5, sigma=0.15, rate=0.02, seed=0,
+                 innate_w=0.0, look_weight=1.0, heat_weight=4.0):
+        self.rng = np.random.default_rng(seed)
+        self.learn, self.dt, self.heat_rate, self.cool_tau, self.comfort = learn, dt, heat_rate, cool_tau, comfort
+        self.sigma, self.rate, self.look_weight, self.heat_weight = sigma, rate, look_weight, heat_weight
+        self.T = 0.0
+        self.w, self.b = float(innate_w), 3.0  # vigor = sigmoid(b - w * afferent); born near full vigor
+        self.elig_w = self.elig_b = 0.0
+        self.r_mean, self.v_prev = 0.0, np.zeros(2, np.float32)
+        self.xi, self.g, self.on = 0.0, 1.0, True
+
+    def afferent(self):
+        return max(self.T - self.comfort, 0.0)
+
+    def gate(self, cmd):
+        if not self.on:
+            return cmd
+        a = self.afferent()
+        g = 1.0 / (1.0 + np.exp(-(self.b - self.w * a)))
+        self.xi = float(self.rng.normal(0, self.sigma)) if self.learn else 0.0
+        self.g_mean, self.g = g, float(np.clip(g + self.xi, 0.0, 1.0))
+        return np.asarray(cmd, np.float32) * self.g
+
+    def after(self, head, fovea_change):
+        """The motors' warmth follows the effort just made; the vigor unit learns from what was seen and what warmed."""
+        if not self.on:
+            return
+        effort = float(np.linalg.norm(head.v - self.v_prev)) / (self.dt * 600.0) + float(np.linalg.norm(head.v)) / 600.0
+        self.v_prev = head.v.copy()
+        drive_before = self.afferent() ** 2
+        self.T += self.dt * (self.heat_rate * effort - self.T / self.cool_tau)
+        drive_after = self.afferent() ** 2
+        if not self.learn:
+            return
+        r = self.look_weight * float(fovea_change) - self.heat_weight * (drive_after - drive_before) / self.dt
+        a = self.afferent()
+        dg = self.g_mean * (1 - self.g_mean)  # the sigmoid's slope
+        decay = np.exp(-self.dt / 5.0)  # what was done in the last seconds is credited (warmth comes late)
+        self.elig_w = decay * self.elig_w + self.xi * dg * (-a)
+        self.elig_b = decay * self.elig_b + self.xi * dg
+        self.w += self.rate * (r - self.r_mean) * self.elig_w
+        self.b += self.rate * (r - self.r_mean) * self.elig_b
+        self.r_mean += 0.01 * (r - self.r_mean)
