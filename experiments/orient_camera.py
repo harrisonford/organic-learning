@@ -34,7 +34,8 @@ def crop(F):
 
 def live(neck, room, learn):
     F = crop(room.F)
-    neck.head.learning = learn
+    if neck.head is not None:
+        neck.head.learning = learn
     neck.before = None
     inside = in_win = 0
     for t in range(min(len(F), room.steps)):
