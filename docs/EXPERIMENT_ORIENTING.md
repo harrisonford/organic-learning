@@ -211,3 +211,20 @@ continuous babble (00:06 table); s0 / s1 / s2:**
 Every answer keeps its sign: orienting emerges, the ears are taken in and work in the dark above both controls (a
 wider margin now), swapped ears are realigned. Sight alone holds the target a little less (a head that rests explores
 less of a world where the target is often behind it).
+
+**05:09 — heads raised 30 minutes in the synthetic world, carried to the page's exam (same thirty clips):**
+
+| eye | face's centre in the window | quartiles over clips | window's middle on the face | a stay with the face |
+|---|---|---|---|---|
+| the page's eye (race of nine places, pursuit, hold) | **0.82** | 0.76 / 0.92 / 0.94 | **0.68** | 1.15 s |
+| a still window in the middle | 0.84 | | 0.49 | |
+| learned head, born on the page | 0.48 | 0.29 / 0.42 / 0.65 | 0.27 | 0.80 s |
+| learned head raised in the synthetic world, continuous babble | 0.62 | 0.44 / 0.61 / 0.87 | 0.38 | 0.80 s |
+| the same, babbling as turns and holds | 0.69 | 0.59 / 0.76 / 0.93 | 0.47 | 1.25 s |
+
+Raised elsewhere, the head carries what it learned into a new body (a flat camera, another field of view) and does
+better than one born there; resting between turns helps again. Still below the page's eye and a still window: with
+nothing standing out at a moment it leaves the face. Next (running): the colliculus's fixation zone (`fixation_hold`:
+the fovea's pool and the rest of the map inhibit each other, and the fovea holds the gaze while it has been the more
+active over the last second; Munoz & Wurtz 1993), on the five synthetic questions and the page's exam. The page keeps
+its own eye (`ORIENT` off) until the learned head matches it.

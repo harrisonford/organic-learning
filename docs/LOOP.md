@@ -3361,3 +3361,6 @@ Still Kris's own:
   page 0.48. Running: real rooms with binding by synchrony (`organic-starss-y0..2`); the synthetic lab with babbling as
   turns and holds (`organic-orient-lab-bs0..2`); two heads raised 30 min in the synthetic world (continuous babble and
   turns-and-holds; experiments/orient_raise.py) to carry to the page's exam next.
+- 2026-12-03 05:09 Page's gaze exam with heads raised in the synthetic world: 0.62 (continuous babble), 0.69 (turns and
+  holds), against 0.48 born on the page and the page's eye 0.82 (EXPERIMENT_ORIENTING.md). Running: the fixation
+  zone's hold (`organic-gaze-raised-b2`, `organic-orient-lab-fx0..2`) and the synchrony runs (`organic-starss-y0..2`).
