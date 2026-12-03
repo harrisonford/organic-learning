@@ -224,11 +224,12 @@ class SimRoom:
         return (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3, float(np.log(bl.sum()))
 
     def people_from_head(self):
-        """[(azimuth, elevation, talking)] of each person's face relative to the head's direction (degrees)."""
+        """[(azimuth, elevation, talking)] of each person's face relative to where the eye looks (degrees): the neck's
+        direction plus the camera's turn on its mount (17:32: scored from the neck, a turned camera was not tested)."""
         out = []
         for i in range(self.n):
             v = np.array([self.pos[i][0], self.pos[i][1], 1.5]) - HEAD
-            az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw
+            az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw - self.mount_yaw
             el = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
             out.append((float((az + 180) % 360 - 180), float(el - self.pitch), i == self.talking_now))
         return out
