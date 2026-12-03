@@ -504,13 +504,19 @@ class MotorHeat:
         self.xi, self.g, self.on = 0.0, 1.0, True
 
     def afferent(self):
+        if getattr(self, "lactate_tau", 0) > 0:
+            # (2026-12-03 18:56; Kris 18:40: the warmth should be felt as lactate and the body's other processes are)
+            # two pools, as a muscle has: lactate and acidity, which rise within seconds of effort and are cleared in
+            # tens of seconds (sensed by group III/IV afferents through ASIC3 channels: Light et al. 2008; Amann et al.
+            # 2011), and the slow temperature; their afferents are summed by weights the vigor unit learns
+            return np.array([max(self.L - self.comfort, 0.0), max(self.T - self.comfort, 0.0)], np.float32)
         return max(self.T - self.comfort, 0.0)
 
     def gate(self, cmd):
         if not self.on:
             return cmd
         a = self.afferent()
-        g = 1.0 / (1.0 + np.exp(-(self.b - self.w * a)))
+        g = 1.0 / (1.0 + np.exp(-(self.b - float(np.dot(self.w, a)))))
         if self.learn and getattr(self, "noise_tau", 0) > 0:
             # (18:33) the vigor's own variability is slow (held for seconds, an Ornstein-Uhlenbeck drift), so that
             # what it does lasts long enough to warm or cool the motors: exploration noise in motor learning is
@@ -528,16 +534,18 @@ class MotorHeat:
             return
         effort = float(np.linalg.norm(head.v - self.v_prev)) / (self.dt * 600.0) + float(np.linalg.norm(head.v)) / 600.0
         self.v_prev = head.v.copy()
-        drive_before = self.afferent() ** 2
+        drive_before = float(np.sum(np.square(self.afferent())))
         self.T += self.dt * (self.heat_rate * effort - self.T / self.cool_tau)
-        drive_after = self.afferent() ** 2
+        if getattr(self, "lactate_tau", 0) > 0:
+            self.L = getattr(self, "L", 0.0) + self.dt * (self.lactate_rate * effort - getattr(self, "L", 0.0) / self.lactate_tau)
+        drive_after = float(np.sum(np.square(self.afferent())))
         if not self.learn:
             return
         r = self.look_weight * float(fovea_change) - self.heat_weight * (drive_after - drive_before) / self.dt
         a = self.afferent()
         dg = self.g_mean * (1 - self.g_mean)  # the sigmoid's slope
         decay = np.exp(-self.dt / getattr(self, "elig_tau", 5.0))  # what was done in the last seconds is credited (warmth comes late)
-        self.elig_w = decay * self.elig_w + self.xi * dg * (-a)
+        self.elig_w = decay * self.elig_w + self.xi * dg * (-np.asarray(a, np.float32))
         self.elig_b = decay * self.elig_b + self.xi * dg
         self.w += self.rate * (r - self.r_mean) * self.elig_w
         self.b += self.rate * (r - self.r_mean) * self.elig_b

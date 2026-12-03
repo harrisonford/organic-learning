@@ -49,7 +49,7 @@ def life(h, heat, minutes, seed):
         heat.after(h, float(sal[fov].mean()))
         ppl = room.people_from_head()
         talk = [p for p in ppl if p[2]]
-        rec.append((heat.T, bool(talk) and abs(talk[0][0]) <= h.fovea, bool(talk), heat.w, heat.g))
+        rec.append((heat.T, bool(talk) and abs(talk[0][0]) <= h.fovea, bool(talk), np.array(heat.w, np.float32).copy(), heat.g, getattr(heat, "L", 0.0)))
     return rec
 
 
@@ -59,20 +59,27 @@ if __name__ == "__main__":
     OS.live(h, SimRoom(seed=SEED), RAISE_MIN, learn=True, hearing=False)
     OS.live(h, SimRoom(seed=SEED + 1), RAISE_MIN, learn=True)
     say("raised")
-    res = {"seed": SEED, "life_min": LIFE_MIN}
+    res = {"seed": SEED, "life_min": LIFE_MIN, "heat_weight": float(E("HEAT_WEIGHT", 4.0)), "lactate_tau": float(E("LACTATE_TAU", 0))}
     for name, heat in (("felt, not acted on", MotorHeat(learn=False, innate_w=0.0, seed=SEED)),
                        ("innate fatigue reflex", MotorHeat(learn=False, innate_w=6.0, seed=SEED)),
-                       ("learned", MotorHeat(learn=True, innate_w=0.0, seed=SEED, rate=float(E("HEAT_RATE_L", 0.02))))):
+                       ("learned", MotorHeat(learn=True, innate_w=0.0, seed=SEED, rate=float(E("HEAT_RATE_L", 0.02)), heat_weight=float(E("HEAT_WEIGHT", 4.0))))):
         if heat.learn:  # (18:33) slow exploration and a long credit window, when asked
             heat.noise_tau, heat.elig_tau = float(E("NOISE_TAU", 0)), float(E("ELIG_TAU", 5))
+        if float(E("LACTATE_TAU", 0)) > 0:  # (18:56) lactate (fast) and temperature (slow), each felt
+            heat.lactate_tau, heat.lactate_rate, heat.L = float(E("LACTATE_TAU")), float(E("LACTATE_RATE", 0.33)), 0.0
+            heat.heat_rate, heat.cool_tau = float(E("TEMP_RATE", 0.05)), float(E("TEMP_TAU", 300))
+            heat.w = np.full(2, float(heat.w), np.float32)
+            heat.elig_w = np.zeros(2, np.float32)
         if E("ONLY_LEARNED") == "1" and not heat.learn:
             continue
         rec = life(copy.deepcopy(h), heat, LIFE_MIN, SEED + 5)
         last = rec[-len(rec) // 3:]
         T = np.array([r[0] for r in last])
         on = sum(r[1] for r in last) / max(1, sum(r[2] for r in last))
+        Lr = np.array([r[5] for r in last])
         out = {"too_warm": round(float(np.mean(T > 1.0)), 3), "mean_warmth": round(float(T.mean()), 2), "talker_in_front": round(on, 3),
-               "link_w": round(float(rec[-1][3]), 2), "vigor": round(float(np.mean([r[4] for r in last])), 2),
+               "lactate_high": round(float(np.mean(Lr > 1.0)), 3), "mean_lactate": round(float(Lr.mean()), 2),
+               "link_w": np.round(np.atleast_1d(rec[-1][3]), 2).tolist(), "vigor": round(float(np.mean([r[4] for r in last])), 2),
                "warmth_by_tenth": [round(float(np.mean([r[0] for r in rec[k * len(rec) // 10:(k + 1) * len(rec) // 10]])), 2) for k in range(10)]}
         res[name] = out
         say(name, out)
