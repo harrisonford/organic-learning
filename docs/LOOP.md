@@ -3303,3 +3303,15 @@ Still Kris's own:
   rare: credit does not reach them. STARSS23 (360-degree video with spatial audio, MIT licence) downloading.
   Next design: the colliculus's way: a retinotopic map whose sites learn the motor command that brings their content to
   the centre, from every movement (reafference, no reward), with the sound map aligned to it by co-occurrence.
+- 2026-12-02 22:47 Orienting, second design (organic/orient.py `CollicularHead`, experiments/orient_lab2.py): a
+  retinotopic map whose sites hold the command that brings them to the fovea, born as a rough topography at a third of
+  the gain (infants' first saccades fall short), calibrated by reafference from every movement (how far the whole view
+  moved, read from all its sites, against the command that moved it), the drive to look at what changes innate (as a
+  newborn's), sound tied to the map by co-occurrence with what is seen. Found on the way: a single fovea patch matched
+  the wrong site four times in five (the map learned turns a quarter of their size); the global shift fixes it (babbling
+  alone takes the map's gain from 0.32 to 0.65 in 30 minutes and rising). First three-seed run (fovea-patch version):
+  vision on target 0.13-0.18 born → 0.22-0.25 after 30 min (reflex 0.36-0.42); with sound the first turn goes toward
+  the target's side 0.68-0.76 (vision only 0.52-0.56); ears only (vision cut) first turn toward 0.57-0.67 against
+  0.46-0.55 for the uninformative-sound control; ears swapped: first turn toward 0.41-0.47 at once (wrong side), 0.61
+  after 15 minutes with vision (realigned). Running now with the global-shift calibration: `organic-orient-s0..2`.
+  STARSS23 (360-degree video, Ambisonic sound) downloading for the real-world stage.
