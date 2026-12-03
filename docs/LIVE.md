@@ -842,3 +842,6 @@ same hour yoked, the offset weight learning in both.
   knows recruits a weak unit that becomes a form on the second recognition (letter-position coding of written words:
   Dehaene et al. 2005; Grainger & van Heuven 2003); a form's spelling is read out of its synapses. The typing exam with
   and without it is running before it goes on the page.
+- 2026-12-03 19:07: **word forms without stored spellings on the page** (drop-in words.conf). Typing exam (40
+  strangers' words, read): 0.93 with and without, identical; the pace of all 990 forms carried over. With imagery on
+  and the childhood library gone, the brain service's memory peak fell from 3.5 GB to 1.1 GB.
