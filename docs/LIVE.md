@@ -810,3 +810,19 @@ same hour yoked, the offset weight learning in both.
   which) above what you typed. The head's turns are marked from when it starts to move after resting (speed above 10
   degrees a second from below 5; organic/stream.py), up to eight lines held 2.2 s; the blob glides a little more
   smoothly. The old map's "mouth" was dark because it types now; the "hand" takes its place.
+- 2026-12-03 15:10, an audit of what "memory" means on the page (Kris: "solo asegurarme que no estamos guardando
+  hardcodeado o fixed words o imagenes ... sustentos biológicos para lo evocado"):
+  - *Ties* (sound units to the sight code, letters to the sight code): synaptic weights grown by Hebb's rule; a sound
+    calls up a sight code through them (associative recall as pattern completion: Marr 1971, Hopfield 1982; sounds
+    reactivate early visual cortex: Vetter, Smith & Muckli 2014). Biological in kind.
+  - *The picture shown*: the brain keeps no pictures. The page keeps camera thumbnails with their codes and draws an
+    evoked code as the blend of the six nearest, as neuroscientists reconstruct what a brain sees from a library of
+    clips (Nishimoto et al. 2011). That list is the observer's decoder, not the brain's memory, and is not
+    biological. Candidate: draw it top-down through the brain's own visual features (imagery reactivates the visual
+    cortex: Pearson 2019), with no stored pictures.
+  - *Word forms*: not a list given to it; a run of keys read twice becomes a unit (989 so far). But each unit is keyed
+    by its exact spelling and practice compares with that string: a template stored as a symbol, not as synapses. The
+    hand's plan for a word is graded weights grown with each reading (position-coded, competitive queuing: Bohland et
+    al. 2010). Candidate when language returns: spellings only in learned weights.
+  - *The hand's key chain*: transition strengths counted from what it read: synaptic statistics. *Pace*: one learned
+    duration per word. Both biological in kind.
