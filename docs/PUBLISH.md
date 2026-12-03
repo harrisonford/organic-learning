@@ -543,3 +543,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   front a third of the time (0.31-0.32, against 0.18-0.21 with eyes alone) and in the dark three to five times its
   control, on all three seeds; swapped ears turn it away at once and are realigned by sight within ten minutes on all
   three; a motor made half as strong is partly made up. The simulator is the bridge to the colleagues' pan-tilt neck.
+- **2026-12-03 20:37, the body's signals (stage 1; docs/RESEARCH_BODY_SIGNALS.md, organic/body.py)**: a neck whose
+  motors have metabolites, heat and motor-unit fatigue, felt through separate effort, fatigue, ache and hot channels
+  (the fatigue channel neutral at birth), with an actor-critic whose TD error is the third factor: the head learns what
+  fatigue means. It keeps itself fatigued a third to a fifth as often as an innate brake alone, at the same looking,
+  on all three seeds; injecting the fatigue signal into a cool body lowers a grown head's vigor and not a newborn's;
+  cutting its afferents after learning makes it overreach and tire (as in Amann's blocks). Three negatives before
+  this design are kept (a single slow pool; fast noise; a fixed discomfort weight at 4, 16 and 64).

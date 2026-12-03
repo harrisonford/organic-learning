@@ -3432,3 +3432,7 @@ Still Kris's own:
   pictures or spellings kept); body signals as lactate, state of the art: survey docs/RESEARCH_BODY_SIGNALS.md, body
   rebuilt (organic/body.py), experiment running (`organic-orient-body-s0..2`). Isaac Sim not on this machine (5.x needs
   an RTX 4080 16 GB and 32 GB RAM).
+- 2026-12-03 20:37 **Body signals: what fatigue means is learned** (3/3 seeds): the learner fatigued 0.03-0.07 of the
+  time against 0.08-0.18 with the brake only and 0.23-0.53 with nothing, same looking; infusion lowers the grown
+  head's vigor (0.72-0.93 against 0.95), not a newborn's; blocking the afferents after learning brings fatigue back
+  (0.08-0.45 against 0.03-0.11). Next: replayed-afferent and yoked controls, occlusion, stakes, pacing.

@@ -630,3 +630,29 @@ correlation of vigor with the fatigue channel is positive (0.43 / 0.17 / 0.87): 
 say what fatigue does to vigor; the infusion test (fatigue driven while the motors are cool) is the causal reading,
 still to come. The lactate-and-temperature version (17:00s) at discomfort weights 16 and 64 learned nothing either
 (links -1.2 to -2.0 and -9.4 to -0.1): recorded as negatives.
+
+**20:37 — the rebuilt body, all conditions and tests (last third of an hour's life; s0 / s1 / s2):**
+
+| condition | fatigued | aching | talker in front | vigor |
+|---|---|---|---|---|
+| no learning, no brake | 0.38 / 0.23 / 0.53 | 0.02 / 0.02 / 0.07 | 0.25 / 0.26 / 0.25 | 0.95 |
+| no learning, the weak brake only | 0.08 / 0.11 / 0.18 | 0.00 / 0.00 / 0.02 | 0.22 / 0.26 / 0.22 | 0.95 |
+| **the learner** (brake, critic, actor) | **0.03 / 0.03 / 0.07** | 0.00 | 0.22 / 0.25 / 0.20 | 0.90 / 0.91 / 0.83 |
+| the learner, afferents cut from birth (no brake either) | 0.20 / 0.21 / 0.39 | 0.01 / 0.01 / 0.04 | 0.23 / 0.25 / 0.23 | 0.90 / 0.91 / 0.89 |
+| the learner in a body without consequences | 0.18 / 0.71 / 0.08 | 0.00 / 0.23 / 0.00 | 0.13 / 0.30 / 0.12 | 0.65 / 0.78 / 0.56 |
+
+Tests on the grown learner, as human physiology runs them:
+- **Infusion** (the fatigue channel driven at 0.9 while the motors are cool, five minutes): vigor **0.93 / 0.92 / 0.72**
+  against a newborn body's 0.95 / 0.95 / 0.95. The felt signal alone turns the grown head's vigor down, in all three
+  seeds (strongly in one); the newborn's does not move. What fatigue means was learned.
+- **Block** (afferents cut after learning, 20 minutes, against the same head not blocked in the same room): fatigued
+  **0.45 / 0.29 / 0.08** against 0.03 / 0.11 / 0.03, and aching 0.11 / 0.08 / 0.00 against 0: without its afferents
+  the grown head overreaches and tires, as people do when their muscle afferents are blocked (Amann et al. 2009, 2011).
+
+Read: the learner keeps itself fatigued a third to a fifth as often as the brake alone, at the same looking, on all
+three seeds; with its afferents cut it cannot (0.20-0.39), so it uses the signal, not only less vigor overall; the
+infusion and the block show the dependence causally. Where there are no consequences, nothing steady is learned (one
+seed tires a lot, two grow lazy and look less): the meaning of fatigue comes from what it predicts. Shutdowns were
+rare in this room (one, in a head with neither brake nor learning); the heat limit is still to be tested in a busier
+room. Next: the controls the survey asks for that are not yet run (afferents replayed from another life, a yoked
+head), the occlusion and stakes tests, and pacing over repeated long bouts.
