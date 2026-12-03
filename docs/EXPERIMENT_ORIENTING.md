@@ -77,3 +77,23 @@ knowledge after.
    neck, the learner; the tests above. Then on the page.
 2. Stage 1 when stage 0 shows orienting emerging (MuJoCo + pyroomacoustics in .venv).
 3. Stage 2 with the colleagues.
+
+## Results so far (synthetic world, stage 0; experiments/orient_lab2.py; three seeds)
+
+**2026-12-02 23:19 — the map calibrates by itself and orienting emerges to the level of a hand-written reflex.** The
+colliculus-style head (organic/orient.py `CollicularHead`), born with a rough map at a third of the gain, babbling and
+looking for 30 simulated minutes, its map calibrated only by its own movements (the whole view's shift against the
+command that caused it): time with the target in the fovea **0.14 / 0.18 / 0.16 born → 0.41 / 0.39 / 0.40 after**; the
+hand-written reflex (turn to the strongest change) 0.36 / 0.42 / 0.37. The map's gain went from 0.33 to 0.64 (r 0.89).
+Earlier designs: motor units taught by reward alone learned nothing in an hour; a fovea-patch match taught a map of a
+quarter the right size (LOOP.md 22:20, 22:47).
+
+**Sound, first version (23:19), mixed**: with sound added for 30 minutes the time on target went 0.39 → 0.29 and 0.40 →
+0.49 in two seeds and collapsed to 0.01 in the third; with the camera dark, turning to the speaker within 3 s 0.47 and
+0.30 against the uninformative-sound control's 0.14 and 0.24, and 0.20 against 0.18 in the third. The sound map, added
+to sight as it was, grew until it outweighed it. Joined now as multisensory enhancement (a sound strengthens what is seen
+where they agree, and pulls on its own only relative to its strongest place): rerunning.
+
+**A stronger neck (gain doubled), eyes only**: the map recalibrates within 5 minutes (its gain 0.64 x 2 = 1.28 → 1.06 →
+0.91) and orienting holds (0.60 → 0.40-0.44 on target). **Ears swapped** (first version): the first turn goes to the wrong
+side at once (toward the target 0.35-0.46), and back toward it after 15 minutes with sight in one seed of three (0.62).

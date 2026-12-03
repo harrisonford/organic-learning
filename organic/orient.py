@@ -180,7 +180,13 @@ class CollicularHead:
 
     def act(self, sal, snd, threshold=0.15):
         """The command: the map's vectors averaged by the sites' excitation (when anything stands out), else babble."""
-        e = sal + snd
+        # (23:24) the senses joined as the colliculus joins them: a sound enhances what is seen where it agrees (its
+        # multisensory neurons answer more to sight and sound together at one place: Stein & Meredith 1993), and pulls on
+        # its own, relative to its strongest site, when nothing is seen; added as it was, the sound map grew until it
+        # outweighed sight and the head chased the sound's column (it gives no height) and lost the target (0.01 on
+        # target after the sound phase in one seed)
+        snd_n = snd / (snd.max() + 1e-9) if snd.max() > 0 else snd
+        e = sal * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
         # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
