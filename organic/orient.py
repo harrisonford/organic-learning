@@ -314,10 +314,26 @@ class CameraNeck:
         else:
             cm = np.zeros_like(now)
         sal, snd, sc = h.salience(cm, None)
+        y0, p0 = h.yaw, h.pitch
         cmd = h.act(sal, snd)
         ly, lp = self.limits(frame)
-        h.yaw = float(np.clip(h.yaw, -ly, ly))
-        h.pitch = float(np.clip(h.pitch, -lp, lp))
+        if getattr(self, "proprio", True):
+            # (2026-12-03 03:03) the neck at its stop: the body reports where it is (proprioception: the muscle spindles
+            # and joint receptors give the head's actual position, not the command's), so the command the map learns
+            # from is the part of it the body carried out, and the stop absorbs the momentum; without it every babble
+            # into the frame's edge taught the map that a turn moves nothing (the view did not shift)
+            want = np.array([h.yaw - y0, h.pitch - p0], np.float32)
+            h.yaw = float(np.clip(h.yaw, -ly, ly))
+            h.pitch = float(np.clip(h.pitch, -lp, lp))
+            got = np.array([h.yaw - y0, h.pitch - p0], np.float32)
+            for i in range(2):
+                if abs(want[i]) > 1e-6 and abs(got[i] - want[i]) > 1e-6:
+                    cmd = np.array(cmd, np.float32)
+                    cmd[i] *= max(0.0, float(got[i] / want[i]))
+                    h.v[i] = 0.0
+        else:
+            h.yaw = float(np.clip(h.yaw, -ly, ly))
+            h.pitch = float(np.clip(h.pitch, -lp, lp))
         if h.learning:
             P = []
             for ox in (-4, -2, 0, 2, 4):

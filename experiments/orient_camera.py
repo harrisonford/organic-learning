@@ -38,6 +38,9 @@ def live(neck, room, learn):
         neck.head.learning = learn
     neck.before = None
     inside = in_win = 0
+    chance = 0.0
+    ly, lp = FOV_H / 2 - 10, FOV_V / 2 - 10  # where the window's centre can be (degrees)
+    ov = lambda a, lim: max(0.0, min(a + 10, lim) - max(a - 10, -lim)) / (2 * lim)  # noqa: E731
     for t in range(min(len(F), room.steps)):
         cx, cy = neck.step(F[t])
         x_deg = (cx - F.shape[2] / 2) / 2.0  # window centre in degrees, right positive
@@ -46,7 +49,9 @@ def live(neck, room, learn):
             if abs(s_x) <= FOV_H / 2 and abs(el) <= FOV_V / 2:
                 inside += 1
                 in_win += abs(s_x - x_deg) <= 10 and abs(el - (FOV_V / 2 - cy / 2.0)) <= 10
+                chance += ov(s_x, ly) * ov(el, lp)  # (03:03) a window placed anywhere it can be
                 break
+    live.chance = getattr(live, "chance", 0.0) + chance
     return inside, in_win
 
 
@@ -77,12 +82,14 @@ if __name__ == "__main__":
 
     def test(name, neck):
         tot = [0, 0]
+        live.chance = 0.0
         for st in test_s:
             a, b = live(neck, S.Room(st), learn=False)
             tot[0] += a
             tot[1] += b
         res[name] = round(tot[1] / max(1, tot[0]), 3)
-        say(name, res[name], f"(speaker in view {tot[0]} steps)")
+        res["chance"] = round(live.chance / max(1, tot[0]), 3)
+        say(name, res[name], f"(speaker in view {tot[0]} steps; a window placed anywhere: {res['chance']})")
 
     test("still window", Still(None))
     test("born head, as born", CameraNeck(copy.deepcopy(born)))
