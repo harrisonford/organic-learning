@@ -194,6 +194,8 @@ if __name__ == "__main__":
     import copy
     res = {"seed": SEED, "precedence": PRECEDENCE, "bind": BIND}
     h = CollicularHead(n_bands=NB, seed=SEED, babble=120.0)
+    h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))  # (06:57) the direction cells' usual activity over 5 s (0.01) or longer
+    res["s_mean_rate"] = h.s_mean_rate
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
     for st in train_stems:
