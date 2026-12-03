@@ -37,6 +37,7 @@ def OrientingHead(*a, **k):
     h.fixation_hold = os.environ.get("FIXATION", "0") == "1"  # (05:09) the fovea's pool holds the gaze
     h.s_mean_rate = float(os.environ.get("S_MEAN_RATE", 0.01))  # (08:00) the direction cells' usual activity over 5 s or longer
     h.sound_horizon = os.environ.get("SOUND_HORIZON", "0") == "1"  # (08:53) a sound with no height placed at the head's level
+    h.proprio = os.environ.get("PROPRIO", "0") == "1"  # (09:51) the tilt's stop reports what was carried out
     return h
 
 E = os.environ.get
@@ -192,7 +193,7 @@ def summary(recs):
 
 
 test_min = TEST * 6 / 60  # about TEST targets (6 s each)
-out = {"seed": SEED, "babble_saccades": os.environ.get("BABBLE_SACCADES", "0") == "1", "fixation": os.environ.get("FIXATION", "0") == "1", "s_mean_rate": float(os.environ.get("S_MEAN_RATE", 0.01)), "sound_horizon": os.environ.get("SOUND_HORIZON", "0") == "1"}
+out = {"seed": SEED, "babble_saccades": os.environ.get("BABBLE_SACCADES", "0") == "1", "fixation": os.environ.get("FIXATION", "0") == "1", "s_mean_rate": float(os.environ.get("S_MEAN_RATE", 0.01)), "sound_horizon": os.environ.get("SOUND_HORIZON", "0") == "1", "proprio": os.environ.get("PROPRIO", "0") == "1"}
 
 
 def test(name, head, sound, vision=True, sound_random=False):

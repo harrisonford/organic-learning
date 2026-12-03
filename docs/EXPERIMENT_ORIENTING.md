@@ -353,3 +353,13 @@ world's targets sit up to 40 degrees above and below, and a sound pulled to the 
 caution on this lab's numbers: the eyes-only phase, untouched by the change, read 0.27 / 0.30 / 0.27 → 0.37 / 0.26 /
 0.42 between two runs (threads now capped at two, so the arithmetic's order changed and the run diverged): one run of
 60 targets moves by about 0.1, so differences below that between configurations here are not results.
+
+**09:51 — the sound at the head's level in real rooms did not help, and showed the real cause:** after the life with
+ears the tilt sat at its stop 0.84-1.00 of every test's time (with both senses, in the dark, in the control), at 60
+degrees, looking at the ceiling or the floor; after the life with eyes only it was there 0.04-0.08 of the time. The
+sound was not pulling it: the tilt's stop was teaching the map wrong. A turn into the stop moves the view only sideways,
+so the site found by the view's shift learned the whole command, tilt included, and the middle row came to command a
+tilt toward the stop: a runaway that the second life finished. The same flaw was mended for the flat camera's edges at
+03:03 (proprioception); now the head itself has it (`proprio`: at the stop the map learns from the part of the
+command carried out, and the stop takes the momentum). Running: the page's head with it, real rooms and synthetic,
+three seeds each.

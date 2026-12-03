@@ -206,6 +206,8 @@ if __name__ == "__main__":
     res["babble_saccades"], res["fixation"] = h.babble_saccades, h.fixation_hold
     h.sound_horizon = E("SOUND_HORIZON", "0") == "1"  # (08:53) a sound with no height placed at the head's level
     res["sound_horizon"] = h.sound_horizon
+    h.proprio = E("PROPRIO", "0") == "1"  # (09:51) the tilt's stop reports what was carried out
+    res["proprio"] = h.proprio
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
     for st in train_stems:

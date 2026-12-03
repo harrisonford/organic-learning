@@ -3381,3 +3381,7 @@ Still Kris's own:
   0.13 / 0.24, from 0.05-0.07 with the first head); with ears its tilt runs away (one seed lost). Running the sound placed
   at the head's level (`organic-starss-h0..2`, `organic-orient-lab-hz0..2`). The live page is not affected (it hears
   one channel; the head there has no hearing).
+- 2026-12-03 09:51 Sound at the head's level: no help in real rooms; the tilt sat at its stop 0.84-1.00 of the test time
+  after the ears' life. Cause: the tilt's stop taught the map (as the flat camera's edges did, mended 03:03). The head
+  now has proprioception at its own stop (`proprio`); running in both worlds (`organic-starss-p0..2` with PROPRIO,
+  `organic-orient-lab-pr0..2`).

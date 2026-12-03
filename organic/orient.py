@@ -256,7 +256,19 @@ class CollicularHead:
         if sp > self.max_speed:
             self.v *= self.max_speed / sp
         self.yaw = (self.yaw + self.v[0] * self.dt + 180.0) % 360.0 - 180.0
-        self.pitch = float(np.clip(self.pitch + self.v[1] * self.dt, -60.0, 60.0))
+        want = self.pitch + self.v[1] * self.dt
+        self.pitch = float(np.clip(want, -60.0, 60.0))
+        if getattr(self, "proprio", False) and self.pitch != want:
+            # (2026-12-03 09:51) the tilt at its stop: the body reports where it is (as organic/orient.py CameraNeck's
+            # stop, 03:03), so the command the map learns from is the part carried out and the stop takes the momentum.
+            # Without it, in real rooms, every turn into the stop taught the middle row that a tilt moves nothing, the
+            # map's height went wrong and the head ended its life looking at the ceiling or the floor (08:53, 09:51:
+            # the tilt at its stop 0.84-1.00 of the test time after the life with ears)
+            moved = self.pitch - (want - self.v[1] * self.dt)
+            asked = self.v[1] * self.dt
+            cmd = np.array(cmd, np.float32)
+            cmd[1] *= max(0.0, float(moved / asked)) if abs(asked) > 1e-9 else 1.0
+            self.v[1] = 0.0
         return cmd
 
     def calibrate(self, patches, cmd, window=60, spans=(10, 30)):
