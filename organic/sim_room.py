@@ -1,0 +1,234 @@
+"""A simulated room for the orienting head: stage 1 of docs/EXPERIMENT_ORIENTING.md (2026-12-03 17:00).
+
+A room of 6 x 5 x 3 metres with textured walls and furniture (MuJoCo, rendered on the GPU); people who walk, stand, and
+talk to one another in turns, their heads nodding a little while they speak; a head at 1.2 m on a pan-tilt neck, its
+eye a camera of about 113 x 80 degrees; two ears 18 cm apart, cardioids facing left and right, in the same room's
+acoustics (pyroomacoustics image sources, about 0.35 s of reverberation); the voices are real recorded speech (single
+words of SpokenCOCO's speakers, strung into utterances). Everything the head gets is what a body in that room would
+get; the people's places and who is talking are known to the room only to measure.
+
+    room = SimRoom(seed=0)
+    room.set_head(yaw, pitch)            # degrees; yaw counter-clockwise from the room's +x, pitch up
+    before, after = room.step()          # grey frames of the eye at the head's pose, before and after 50 ms of the world
+    ild, level = room.ears()             # the ears' level difference in 16 bands for those 50 ms, and the level
+    room.people_from_head()              # [(azimuth, elevation, talking)] relative to the head (labels)
+"""
+import glob, os, wave
+import numpy as np
+
+DT, SR, NB = 0.05, 16000, 16
+EDGES = np.geomspace(150, 7900, NB + 1)
+ROOM = (6.0, 5.0, 3.0)
+HEAD = np.array([3.0, 2.5, 1.2])
+WORDS = os.path.expanduser("~/datasets/spokencoco/words")
+
+
+def _xml(n_people, rng):
+    walls = []
+    colours = [(".62 .58 .52", ".25 .22 .2"), (".5 .56 .6", ".2 .24 .28"), (".6 .55 .5", ".3 .2 .15"), (".55 .6 .52", ".22 .28 .2")]
+    W, D, H = ROOM
+    for i, (pos, size) in enumerate([((W / 2, -0.05, H / 2), (W / 2, 0.05, H / 2)), ((W / 2, D + 0.05, H / 2), (W / 2, 0.05, H / 2)),
+                                     ((-0.05, D / 2, H / 2), (0.05, D / 2, H / 2)), ((W + 0.05, D / 2, H / 2), (0.05, D / 2, H / 2))]):
+        walls.append(f'<geom type="box" pos="{pos[0]} {pos[1]} {pos[2]}" size="{size[0]} {size[1]} {size[2]}" material="wall{i}"/>')
+    furniture = []
+    for k in range(5):  # boxes along the walls: tables, shelves, a sofa
+        side = rng.integers(4)
+        x, y = (rng.uniform(0.5, W - 0.5), 0.4) if side == 0 else (rng.uniform(0.5, W - 0.5), D - 0.4) if side == 1 else (0.4, rng.uniform(0.5, D - 0.5)) if side == 2 else (W - 0.4, rng.uniform(0.5, D - 0.5))
+        h = rng.uniform(0.3, 1.0)
+        furniture.append(f'<geom type="box" pos="{x:.2f} {y:.2f} {h:.2f}" size="{rng.uniform(0.2, 0.5):.2f} {rng.uniform(0.2, 0.4):.2f} {h:.2f}" material="stuff{k % 2}"/>')
+    people = []
+    tint = [(".8 .3 .2", ".9 .7 .6"), (".2 .4 .8", ".8 .65 .5"), (".3 .7 .3", ".6 .45 .35"), (".7 .6 .2", ".85 .7 .55")]
+    for p in range(n_people):
+        body, face = tint[p % len(tint)]
+        people.append(f'<body name="p{p}" mocap="true" pos="1 1 0"><geom type="capsule" pos="0 0 0.9" size="0.18 0.42" rgba="{body} 1"/>'
+                      f'<geom type="sphere" pos="0 0 1.5" size="0.11" rgba="{face} 1"/></body>')
+    tex = "".join(f'<texture name="w{i}" type="2d" builtin="flat" rgb1="{c}" mark="random" markrgb="{m}" random="0.2" width="256" height="256"/>'
+                  f'<material name="wall{i}" texture="w{i}" texrepeat="3 2"/>' for i, (c, m) in enumerate(colours))
+    tex += ('<texture name="floor" type="2d" builtin="checker" rgb1=".45 .42 .38" rgb2=".35 .32 .3" width="256" height="256"/>'
+            '<material name="floor" texture="floor" texrepeat="6 5"/>'
+            '<texture name="s0" type="2d" builtin="checker" rgb1=".5 .35 .2" rgb2=".3 .2 .1" width="64" height="64"/><material name="stuff0" texture="s0" texrepeat="2 2"/>'
+            '<texture name="s1" type="2d" builtin="flat" rgb1=".3 .3 .45" mark="random" markrgb=".8 .8 .8" random="0.1" width="64" height="64"/><material name="stuff1" texture="s1"/>')
+    return f"""<mujoco><visual><global offwidth="320" offheight="240"/><headlight ambient=".45 .45 .45" diffuse=".4 .4 .4"/></visual>
+<asset>{tex}</asset><worldbody><light pos="{W / 2} {D / 2} 2.9" dir="0 0 -1" diffuse=".5 .5 .5"/>
+<geom type="plane" pos="{W / 2} {D / 2} 0" size="{W / 2} {D / 2} 0.1" material="floor"/>
+<geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
+{''.join(walls)}{''.join(furniture)}{''.join(people)}
+<body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="80"/></body>
+</worldbody></mujoco>"""
+
+
+def _speakers(rng, n):
+    by = {}
+    for p in glob.glob(os.path.join(WORDS, "*", "*.wav")):
+        by.setdefault(os.path.basename(p).split("-")[0], []).append(p)
+    good = sorted(k for k, v in by.items() if len(v) >= 20)
+    pick = rng.choice(len(good), n, replace=False)
+    return [by[good[i]] for i in pick]
+
+
+def _read(path):
+    with wave.open(path) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768.0
+    return x / (np.abs(x).max() + 1e-6) * 0.5
+
+
+class SimRoom:
+    def __init__(self, seed=0, n_people=3, H=72, W=132, rt60=0.35, noise=0.002):
+        import mujoco
+        os.environ.setdefault("MUJOCO_GL", "egl")
+        self.rng = np.random.default_rng(seed)
+        self.mj = mujoco
+        self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng))
+        self.d = mujoco.MjData(self.m)
+        self.r = mujoco.Renderer(self.m, H, W)
+        self.H, self.W = H, W
+        self.f = (H / 2) / np.tan(np.radians(40.0))  # pixels per unit tangent (vertical field 80 degrees)
+        self.n = n_people
+        self.pos = np.array([[self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)] for _ in range(n_people)])
+        for i in range(n_people):
+            while np.linalg.norm(self.pos[i] - HEAD[:2]) < 1.0:
+                self.pos[i] = [self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)]
+        self.goal = self.pos.copy()
+        self.wait = self.rng.uniform(1, 6, n_people)
+        self.t = 0.0
+        self.yaw = self.pitch = 0.0
+        # voices: each person a speaker; one talks at a time, turns pass on after pauses
+        self.voices = _speakers(self.rng, n_people)
+        self.talker, self.utt, self.upos, self.pause = -1, None, 0, self.rng.uniform(0.5, 2.0)
+        self.noise = noise
+        e, mo = __import__("pyroomacoustics").inverse_sabine(rt60, list(ROOM))
+        self.absorb, self.order = e, min(mo, 10)
+        self.rirs = {}
+        self.buf = np.zeros((2, SR), np.float32)  # what the ears are still to hear (reverberant tails)
+        self.last_ears = None
+        self.swap_ears = False
+        self.mount_yaw = 0.0  # (stage 1 tests) the camera turned on its mount, degrees
+        self.mujoco_set_head()
+
+    # ------------------------------------------------------------------ the body
+    def set_head(self, yaw, pitch):
+        self.yaw, self.pitch = float(yaw), float(pitch)
+        self.mujoco_set_head()
+
+    def mujoco_set_head(self):
+        y, p = np.radians(self.yaw + self.mount_yaw), np.radians(self.pitch)
+        fwd = np.array([np.cos(p) * np.cos(y), np.cos(p) * np.sin(y), np.sin(p)])
+        left = np.array([-np.sin(y), np.cos(y), 0.0])
+        right = -left
+        up = np.cross(right, fwd)
+        mat = np.column_stack([right, up, -fwd]).ravel()
+        q = np.zeros(4)
+        self.mj.mju_mat2Quat(q, mat)
+        self.d.mocap_quat[self.n] = q
+        self.d.mocap_pos[self.n] = HEAD
+
+    def look(self):
+        self.mj.mj_forward(self.m, self.d)
+        self.r.update_scene(self.d, camera="eye")
+        img = self.r.render().astype(np.float32) / 255.0
+        return img.mean(axis=2)
+
+    def sample(self, frame, dx, dy):
+        """The frame's light at angles (dx left, dy up, degrees) from the gaze; 0 outside the eye's field."""
+        tx = np.tan(np.radians(dx))
+        ty = np.tan(np.radians(dy)) / np.maximum(np.cos(np.radians(dx)), 1e-3)
+        col = self.W / 2 - self.f * tx
+        row = self.H / 2 - self.f * ty
+        inside = (col >= 0) & (col < self.W) & (row >= 0) & (row < self.H) & (np.abs(dx) < 80)
+        v = frame[np.clip(row, 0, self.H - 1).astype(int), np.clip(col, 0, self.W - 1).astype(int)]
+        return np.where(inside, v, 0.0).astype(np.float32)
+
+    # ------------------------------------------------------------------ the world
+    def _move_people(self):
+        for i in range(self.n):
+            d = self.goal[i] - self.pos[i]
+            dist = np.linalg.norm(d)
+            if dist > 0.05:
+                self.pos[i] += d / dist * min(dist, 0.6 * DT)
+            else:
+                self.wait[i] -= DT
+                if self.wait[i] <= 0:
+                    for _ in range(20):
+                        g = np.array([self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)])
+                        if np.linalg.norm(g - HEAD[:2]) > 1.0:
+                            break
+                    self.goal[i], self.wait[i] = g, self.rng.uniform(2, 10)
+            nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if i == self.talker else 0.0  # a speaker's head moves as they talk
+            self.d.mocap_pos[i] = [self.pos[i][0], self.pos[i][1], nod]
+
+    def _talk(self):
+        """50 ms of the room's voices: (who talks or -1, the samples)."""
+        n = int(SR * DT)
+        if self.utt is None:
+            self.pause -= DT
+            if self.pause <= 0:
+                self.talker = int(self.rng.integers(self.n))
+                words = [_read(self.voices[self.talker][int(k)]) for k in self.rng.choice(len(self.voices[self.talker]), int(self.rng.integers(3, 9)))]
+                gap = lambda: np.zeros(int(SR * self.rng.uniform(0.06, 0.2)), np.float32)  # noqa: E731
+                self.utt = np.concatenate([np.concatenate([w, gap()]) for w in words])
+                self.upos = 0
+            return -1, np.zeros(n, np.float32)
+        chunk = self.utt[self.upos: self.upos + n]
+        self.upos += n
+        who = self.talker
+        if self.upos >= len(self.utt):
+            self.utt, self.pause = None, self.rng.uniform(0.4, 3.0)
+            self.talker = -1
+        return who, np.pad(chunk, (0, n - len(chunk)))
+
+    def _rir(self, src):
+        import pyroomacoustics as pra
+        from pyroomacoustics.directivities import Cardioid, DirectionVector
+        cell = (round(src[0] * 2) / 2, round(src[1] * 2) / 2, round(self.yaw / 10) * 10 % 360)
+        if cell not in self.rirs:
+            y = np.radians(cell[2])
+            left = np.array([-np.sin(y), np.cos(y), 0.0])
+            mics = np.stack([HEAD + 0.09 * left, HEAD - 0.09 * left], 1)
+            room = pra.ShoeBox(list(ROOM), fs=SR, materials=pra.Material(self.absorb), max_order=self.order)
+            room.add_source([float(np.clip(cell[0], 0.3, ROOM[0] - 0.3)), float(np.clip(cell[1], 0.3, ROOM[1] - 0.3)), 1.5])
+            dirs = [Cardioid(orientation=DirectionVector(azimuth=cell[2] + 90, colatitude=90, degrees=True)),
+                    Cardioid(orientation=DirectionVector(azimuth=cell[2] - 90, colatitude=90, degrees=True))]
+            room.add_microphone_array(pra.MicrophoneArray(mics, SR, directivity=dirs))
+            room.compute_rir()
+            L = min(len(room.rir[0][0]), len(room.rir[1][0]), int(0.4 * SR))
+            self.rirs[cell] = np.stack([room.rir[0][0][:L], room.rir[1][0][:L]]).astype(np.float32)
+        return self.rirs[cell]
+
+    def step(self):
+        """50 ms: the eye's frame at the head's pose before the world moves, and after."""
+        before = self.look()
+        self.t += DT
+        self._move_people()
+        who, s = self._talk()
+        n = len(s)
+        if who >= 0 and np.abs(s).max() > 0:
+            from scipy.signal import fftconvolve
+            rir = self._rir(self.pos[who])
+            for e in range(2):
+                y = fftconvolve(s, rir[e])[: SR]
+                self.buf[e, : len(y)] += y
+        out = self.buf[:, :n].copy() + self.rng.normal(0, self.noise, (2, n)).astype(np.float32)
+        self.buf = np.concatenate([self.buf[:, n:], np.zeros((2, n), np.float32)], 1)
+        self.last_ears = out[::-1] if self.swap_ears else out
+        self.talking_now = who
+        after = self.look()
+        return before, after
+
+    def ears(self):
+        """The ears' level difference in 16 bands (left over right, log, x0.3 as in experiments/orient_starss.py) and the
+        level, for the last 50 ms."""
+        x = self.last_ears
+        f = np.fft.rfftfreq(x.shape[1], 1 / SR)
+        S = [np.abs(np.fft.rfft(o * np.hanning(len(o)))) ** 2 for o in x]
+        bl = np.array([[s[(f >= EDGES[b]) & (f < EDGES[b + 1])].sum() for b in range(NB)] for s in S]) + 1e-9
+        return (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3, float(np.log(bl.sum()))
+
+    def people_from_head(self):
+        """[(azimuth, elevation, talking)] of each person's face relative to the head's direction (degrees)."""
+        out = []
+        for i in range(self.n):
+            v = np.array([self.pos[i][0], self.pos[i][1], 1.5]) - HEAD
+            az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw
+            el = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
+            out.append((float((az + 180) % 360 - 180), float(el - self.pitch), i == self.talking_now))
+        return out
