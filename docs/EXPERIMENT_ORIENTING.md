@@ -167,3 +167,24 @@ map learned from sight: it ties a sound to the strongest change seen at that mom
 someone walking as the one who sounds. Next: binding by synchrony (sight tied to sound where its change rises and falls
 with the sound's level over the last second: organic/orient.py `bind_sync`; `BIND=sync`), and every class of sound
 scored, not speech only (`any_on_yaw`).
+
+**2026-12-03 04:02 — the head on a flat camera (experiments/orient_camera.py: the front 70 x 40 degrees of the 360
+videos as a laptop's camera; a window of half its height moved by the head; 8-10 unseen recordings; the share of time
+a speaker in the camera's view is inside the window).** Inconclusive, set aside:
+
+| | s0 | s1 | s2 |
+|---|---|---|---|
+| a still window in the middle | 0.008 | 0.42 | 0.00 |
+| the head as born | 0.013 | 0.22 | 0.002 |
+| born, after living in 30 camera crops | 0.011 | 0.24 | 0.003 |
+| calibrated in the synthetic world first | 0.011 | 0.21 | 0.001 |
+| the same, after living in 30 camera crops | 0.005 | 0.21 | 0.001 |
+
+Living in the crops changed nothing, and the numbers follow where the speakers happen to stand in each seed's test
+recordings. These runs began before the neck reported its stop (03:03), so at the frame's edges the map learned that
+a turn moves nothing. The page's own exam (one person speaking to a laptop camera, 30 clips) replaces this test.
+
+**The page's gaze exam (experiments/gaze_exam.py, 30 clips, the page's settings), the page's eye read again today:**
+the face's centre inside the window 0.82 (a still window in the middle: 0.84; one of the nine places at chance:
+0.41); the window's middle on the face 0.68 (still middle: 0.49); 0.84 jumps a second; a stay with the face 1.15 s.
+The learned head, born on the page, is being read on the same thirty.
