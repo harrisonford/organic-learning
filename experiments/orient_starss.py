@@ -30,7 +30,7 @@ D = os.path.expanduser(E("STARSS", "~/datasets/starss23"))
 DT, NB, FPS = 0.05, 16, 20
 W_PX, H_PX = 180, 90  # 2 degrees a pixel, 360 x 180 degrees
 SEED = int(E("SEED", 0))
-PRECEDENCE = E("PRECEDENCE", "0") == "1"  # (02:08) direction only at sound onsets
+PRECEDENCE = E("PRECEDENCE", "0") == "1"  # (02:07) direction only at sound onsets
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 EDGES = np.geomspace(150, 10000, NB + 1)
@@ -130,7 +130,7 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
             if level < room.level_floor + 1.0:  # nothing stands above the room's floor: no sound to place
                 ild = None
             elif PRECEDENCE:
-                # (02:08) the precedence effect: a sound's direction is read at its onset, before the walls' echoes
+                # (02:07) the precedence effect: a sound's direction is read at its onset, before the walls' echoes
                 # arrive and smear it (Litovsky et al. 1999); here, when the level rises a nat above its recent mean
                 # (about half a second), and for the step after; between onsets the ears report no direction
                 m = getattr(room, "level_mean", level)
