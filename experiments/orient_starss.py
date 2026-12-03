@@ -218,6 +218,8 @@ if __name__ == "__main__":
     res["proprio"] = h.proprio
     h.sound_yaw_only = E("SOUND_YAW_ONLY", "0") == "1"  # (11:46) a sound turns the neck only
     res["sound_yaw_only"] = h.sound_yaw_only
+    h.sound_scaling = E("SOUND_SCALING", "0") == "1"  # (13:32) each site's sound weights held to one norm
+    res["sound_scaling"] = h.sound_scaling
     if E("TEST_FROM"):
         # (11:46) read a kept head's tests again (after its life with ears), with the switches given here
         hb = pickle.load(open(f"out/bench/heads/{E('TEST_FROM')}_s{SEED}_both.pkl", "rb"))

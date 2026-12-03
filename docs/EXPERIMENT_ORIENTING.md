@@ -459,3 +459,13 @@ the middle columns (0.10-0.14 of it on each of the central three, 0.02-0.04 on t
 teacher, is most often at the middle because the head is mostly already looking at what it hears, so the middle sites
 are taught most and win the readout by the size of their weights. Being read: each site's incoming weights scaled to
 one norm (synaptic scaling, Turrigiano et al. 1998), on these heads and the 11:46 ones.
+
+**13:32 — synaptic scaling read offline on the six kept heads (each site's incoming weights from the direction cells
+brought to one norm; r with where the sound is, sounds within +-60):** fresh lives 13:10: -0.06 / 0.33 / 0.45 → 0.20 /
+0.37 / 0.42 (same side 0.39 / 0.69 / 0.55 → 0.57 / 0.66 / 0.67); heads of 11:46: 0.24 / 0.28 / -0.16 → 0.31 / 0.29 /
+-0.01. No map left pointing the wrong way and the chosen column spreads wider (sd 14-21 → 25-37 degrees), but the
+best maps hardly move; a modest, principled mend, not the whole answer. Put in the head (`sound_scaling`, a readout
+through scaled weights) and running on fresh lives (`organic-starss-sc0..2`, heads kept as scaled_*) and the
+synthetic questions (`organic-orient-lab-sc0..2`). Note: the map's reading and the head's orienting in the dark do not
+rank the heads alike (a map at r -0.16 still turned to the speaker three times as often as its control): in a closed
+loop only the sign of the turn near the middle has to be right.

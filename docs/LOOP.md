@@ -3396,3 +3396,6 @@ Still Kris's own:
   tilt a turn. A sound now turns the neck only (`sound_yaw_only`); kept heads re-tested and synthetic lab running.
 - 2026-12-03 12:08 Sound turns the neck only: tilt kept (0.00 at its stop); in the dark the ears beat control 3/3 (0.43 /
   0.24 / 0.09 against 0.13 / 0.03 / 0.03); both senses beat eyes alone in 2/3. Fresh lives with the whole head running.
+- 2026-12-03 13:32 Fresh lives with the whole head: tilt kept; sound map unreliable across lives (dark beats control
+  2/3; one map points the wrong way). Synaptic scaling of the sound map, read offline: no map left wrong-way; put in the
+  head (`sound_scaling`), fresh lives and synthetic lab running.

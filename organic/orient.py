@@ -179,7 +179,15 @@ class CollicularHead:
             # 0.75 of the time and the cells carry the side, r 0.44 held out)
             self.s_mean += getattr(self, "s_mean_rate", 0.01) * (s - self.s_mean)
             s = s - self.s_mean
-        snd = np.maximum(s @ self.A, 0) if s is not None else np.zeros(self.n, np.float32)
+        if s is not None and getattr(self, "sound_scaling", False):
+            # (2026-12-03 13:32) synaptic scaling: each site's incoming weights from the direction cells held to one norm
+            # (Turrigiano et al. 1998), so the sites sight taught most (the middle: the head is mostly already looking at
+            # what it hears) do not win the readout by the size of their weights. Read offline on six kept heads: the
+            # maps' correlation with where sounds are 0.24 → 0.33 and 0.12 → 0.20 on average, none left pointing the
+            # wrong way (one had, r -0.06 → 0.20)
+            snd = np.maximum(s @ (self.A / (np.linalg.norm(self.A, axis=0, keepdims=True) + 1e-6)), 0)
+        else:
+            snd = np.maximum(s @ self.A, 0) if s is not None else np.zeros(self.n, np.float32)
         if s is not None:
             # (23:45) two ears without pinnae tell only the side: the sound's map is one row of azimuths, spread over every
             # height alike; as a full map its strongest site sat at the top or bottom by chance and pulled the head's
