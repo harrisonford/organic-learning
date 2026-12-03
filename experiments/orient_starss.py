@@ -1,0 +1,180 @@
+"""The orienting head in real rooms: STARSS23's 360-degree videos and their Ambisonic sound (2026-12-02 22:55;
+docs/EXPERIMENT_ORIENTING.md stage 0, real data; organic/orient.py CollicularHead).
+
+STARSS23 (Shimada et al. 2023; Zenodo 7880637, MIT licence): people talking, walking, knocking, playing music in real
+rooms, filmed by a 360-degree camera and recorded by a first-order Ambisonic microphone at the same point, with every
+sound event labelled by class and direction (labels used only to measure). The head lives inside each recording: its
+eyes see the part of the 360-degree frame its field covers (the frame is the world, still around it), its two ears are
+virtual cardioid microphones pointing to its left and right, formed from the Ambisonic channels as the head turns (so
+turning changes what each ear hears, as it does for a head).
+
+Per recording, a 50 ms step: the frame (grey, 2 degrees a pixel), the change since the last frame at each site of the
+head's field (independent motion: the camera is still, the head's turn is subtracted by reading the world at the same
+place), the sites' content patches (for the map's calibration), and the ears' level difference in 16 bands.
+
+Measured on recordings the head has not lived in: while a person speaks (class 0 or 1, the labels' speech classes), the
+share of time the speaker is within the fovea's +-15 degrees of the head's direction (yaw only, and yaw and pitch), and
+the time to turn to a new speaker. Conditions: born, after living in the training recordings with eyes only, with eyes
+and ears, then tested with ears only (camera dark); against the head with its learning off and the ears' input from
+the wrong recording (control).
+
+    python experiments/orient_starss.py            # after the data is in ~/datasets/starss23
+"""
+import csv, glob, json, os, subprocess, sys, time, wave
+import numpy as np
+sys.path.insert(0, os.getcwd())
+from organic.orient import CollicularHead  # noqa: E402
+
+E = os.environ.get
+D = os.path.expanduser(E("STARSS", "~/datasets/starss23"))
+DT, NB, FPS = 0.05, 16, 20
+W_PX, H_PX = 180, 90  # 2 degrees a pixel, 360 x 180 degrees
+SEED = int(E("SEED", 0))
+t0 = time.time()
+say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
+EDGES = np.geomspace(150, 10000, NB + 1)
+
+
+def wrap(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def frames(mp4):
+    """The video's frames, grey, 180 x 90, 20 a second (ffmpeg; the file is only read)."""
+    cmd = ["ffmpeg", "-v", "error", "-i", mp4, "-vf", f"fps={FPS},scale={W_PX}:{H_PX},format=gray", "-f", "rawvideo", "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, H_PX, W_PX).astype(np.float32) / 255.0
+
+
+def foa(path):
+    with wave.open(path) as w:
+        sr, n, ch = w.getframerate(), w.getnframes(), w.getnchannels()
+        x = np.frombuffer(w.readframes(n), "<i2" if w.getsampwidth() == 2 else "<i4").reshape(-1, ch).astype(np.float32)
+    return x / np.abs(x).max(), sr
+
+
+def ears(x, sr, step, yaw):
+    """The two ears' level difference in 16 bands for one 50 ms step: virtual cardioids at the head's left and right,
+    from the Ambisonic channels (ACN order W, Y, Z, X; SN3D)."""
+    n = int(sr * DT)
+    seg = x[step * n: (step + 1) * n]
+    if len(seg) < n:
+        return None, 0.0
+    W, Y, X = seg[:, 0], seg[:, 1], seg[:, 3]
+    out = []
+    for side in (+90.0, -90.0):  # left ear, right ear (azimuth counter-clockwise)
+        a = np.radians(yaw + side)
+        out.append(0.5 * W + 0.5 * (X * np.cos(a) + Y * np.sin(a)))
+    f = np.fft.rfftfreq(n, 1 / sr)
+    S = [np.abs(np.fft.rfft(o * np.hanning(n))) ** 2 for o in out]
+    bl = np.array([[s[(f >= EDGES[b]) & (f < EDGES[b + 1])].sum() for b in range(NB)] for s in S]) + 1e-9
+    level = float(np.log(bl.sum()))
+    return (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3, level
+
+
+def labels(csv_path):
+    """Speech events: {frame (100 ms): [(azimuth, elevation)]}."""
+    ev = {}
+    for row in csv.reader(open(csv_path)):
+        fr, cls = int(row[0]), int(row[1])
+        if cls in (0, 1):
+            az, el = float(row[3]), float(row[4])
+            ev.setdefault(fr, []).append((az, el))
+    return ev
+
+
+class Room:
+    """One recording as the head's world."""
+
+    def __init__(self, stem):
+        self.F = frames(glob.glob(os.path.join(D, "video_dev", "**", stem + ".mp4"), recursive=True)[0])
+        self.X, self.sr = foa(glob.glob(os.path.join(D, "foa_dev", "**", stem + ".wav"), recursive=True)[0])
+        self.ev = labels(glob.glob(os.path.join(D, "metadata_dev", "**", stem + ".csv"), recursive=True)[0])
+        self.steps = min(len(self.F), len(self.X) // int(self.sr * DT))
+        self.level_floor = None
+
+    def view(self, frame, head, dx_off=0.0, dy_off=0.0):
+        """The frame's light at the head's sites (yaw counter-clockwise: the frame's column runs the other way)."""
+        az = wrap(head.yaw + head.cell_dx + dx_off)
+        el = np.clip(head.pitch + head.cell_dy + dy_off, -89, 89)
+        col = ((180.0 - az) / 360.0 * W_PX).astype(int) % W_PX
+        row = np.clip(((90.0 - el) / 180.0 * H_PX).astype(int), 0, H_PX - 1)
+        return frame[row, col]
+
+    def change_map(self, t, head):
+        if t == 0:
+            return np.zeros(head.cell_dx.shape, np.float32)
+        return np.abs(self.view(self.F[t], head) - self.view(self.F[t - 1], head)).astype(np.float32)
+
+    def patches(self, t, head):
+        out = [self.view(self.F[t], head, ox, oy) for ox in (-4, -2, 0, 2, 4) for oy in (-4, -2, 0, 2, 4)]
+        P = np.stack(out, -1).reshape(-1, 25).astype(np.float32)
+        P = P - P.mean(1, keepdims=True)
+        return P / (np.linalg.norm(P, axis=1, keepdims=True) + 1e-8)
+
+    def speakers(self, t):
+        return self.ev.get(int(t * DT * 10), [])
+
+
+def live(head, room, learn, vision=True, hearing=True, other=None):
+    """The head lives the recording; returns (steps with speech, steps a speaker in the fovea by yaw, by yaw and pitch)."""
+    head.learning, head.vision, head.hearing = learn, vision, hearing
+    sp = on_y = on_yp = 0
+    for t in range(room.steps):
+        cm = room.change_map(t, head) if vision else np.zeros(head.cell_dx.shape, np.float32)
+        src = other if other is not None else room
+        ild, level = ears(src.X, src.sr, min(t, src.steps - 1), head.yaw) if hearing else (None, 0.0)
+        if ild is not None:
+            room.level_floor = level if room.level_floor is None else min(level, room.level_floor + 0.002)
+            if level < room.level_floor + 1.0:  # nothing stands above the room's floor: no sound to place
+                ild = None
+        sal, snd, sc = head.salience(cm, ild)
+        cmd = head.act(sal, snd)
+        if learn:
+            if vision:
+                head.calibrate(room.patches(t, head), cmd)
+            head.bind_sound(sal, sc)
+        spk = room.speakers(t)
+        if spk:
+            sp += 1
+            errs = [(abs(wrap(az - head.yaw)), abs(el - head.pitch)) for az, el in spk]
+            on_y += any(e[0] <= head.fovea for e in errs)
+            on_yp += any(e[0] <= head.fovea and e[1] <= head.fovea for e in errs)
+    return sp, on_y, on_yp
+
+
+if __name__ == "__main__":
+    stems = sorted({os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(D, "metadata_dev", "**", "*.csv"), recursive=True)})
+    rng = np.random.default_rng(SEED)
+    stems = [stems[i] for i in rng.permutation(len(stems))]
+    n_test = int(E("N_TEST", 8))
+    test_stems, train_stems = stems[:n_test], stems[n_test: n_test + int(E("N_TRAIN", 40))]
+    say(f"{len(stems)} recordings; living in {len(train_stems)}, tested on {len(test_stems)}")
+
+    def test(name, head, wrong_ears=False, **kw):
+        tot = [0, 0, 0]
+        for st in test_stems:
+            r = Room(st)
+            other = Room(test_stems[(test_stems.index(st) + 1) % len(test_stems)]) if wrong_ears else None
+            res = live(head, r, learn=False, other=other, **kw)
+            tot = [a + b for a, b in zip(tot, res)]
+        out = {"speech_steps": tot[0], "on_yaw": round(tot[1] / max(1, tot[0]), 3), "on_yaw_pitch": round(tot[2] / max(1, tot[0]), 3)}
+        say(name, out)
+        return out
+
+    import copy
+    res = {"seed": SEED}
+    h = CollicularHead(n_bands=NB, seed=SEED, babble=120.0)
+    res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
+    hv = copy.deepcopy(h)
+    for st in train_stems:
+        live(hv, Room(st), learn=True, hearing=False)
+    res["eyes_trained_eyes"] = test("lived with eyes only; tested with eyes", copy.deepcopy(hv), hearing=False)
+    hb = copy.deepcopy(hv)
+    for st in train_stems:
+        live(hb, Room(st), learn=True)
+    res["both_trained_both"] = test("lived with eyes and ears; tested with both", copy.deepcopy(hb))
+    res["both_trained_ears_only"] = test("lived with eyes and ears; tested with the camera dark", copy.deepcopy(hb), vision=False)
+    res["ctl_ears_only_wrong"] = test("control: camera dark, ears from another recording", copy.deepcopy(hb), vision=False, wrong_ears=True)
+    open("out/bench/orient_starss.jsonl", "a").write(json.dumps(res) + "\n")
+    say("DONE")
