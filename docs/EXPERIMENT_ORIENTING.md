@@ -249,3 +249,17 @@ sound against where the sound is) before anything more is added.
 camera dark 0.41 / 0.43 / 0.49 → 0.30 / 0.42 / 0.45, its control 0.20 / 0.27 / 0.20 → 0.31 / 0.30 / 0.30; neck twice
 as strong after 15 min 0.45 / 0.46 / 0.46 → 0.35 / 0.32 / 0.46. Worse in the synthetic world (it holds on a place
 whose activity was only noise). The page's exam with it is running.
+
+**06:03 — the fixation zone's hold on the page's exam (head raised 30 min in the synthetic world, turns and holds, the
+hold on; same thirty clips): the face's centre in the window 0.80 (the page's eye 0.82), quartiles over clips 0.74 /
+0.95 / 0.99 (the page's eye 0.76 / 0.92 / 0.94), the window's middle on the face 0.63 (0.68), a stay with the face
+1.12 s (1.15 s).** The learned head now does what the hand-built eye does, its typical clip better; the hold that
+hurt in the synthetic world (where the target always flickers) is what a face that speaks and pauses needs. One head
+(seed 0); heads of seeds 1 and 2 are being raised and examined on the same clips before the page's eye is changed.
+
+**06:03 — the real room's sound map read directly (experiments/orient_soundmap.py, seed 0, 20 recordings lived):**
+the teacher is right: at the moments the map was taught with one sound playing, sight's locus and the sound agree
+r 0.54, on the same side 0.75, within 15 degrees 0.60. The direction cells carry the side (a linear readout of them,
+held out: r 0.44 with the sound's sine; the mean level difference alone 0.59). But the map learned points on the
+right side 0.54 of the time (r 0.18). Suspect: the cells are read as departures from their mean over the last 5 s, so a
+sound that goes on from one side stops counting after a moment. Being read with means of 50 s and 250 s.
