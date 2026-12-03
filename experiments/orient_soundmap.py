@@ -27,6 +27,8 @@ stems = [stems[i] for i in rng.permutation(len(stems))]
 test_s, train_s = stems[:N_TEST], stems[N_TEST: N_TEST + N_TRAIN]
 
 h = CollicularHead(n_bands=S.NB, seed=SEED, babble=120.0)
+h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))  # (06:04)
+print("s_mean_rate", h.s_mean_rate, flush=True)
 for st in train_s:
     S.live(h, S.Room(st), learn=True, hearing=False)
 say("eyes-only life done")

@@ -173,7 +173,11 @@ class CollicularHead:
             # (22:45) the direction cells as departures from their usual activity: what every sound shares maps nowhere
             if getattr(self, "s_mean", None) is None:
                 self.s_mean = s.copy()
-            self.s_mean += 0.01 * (s - self.s_mean)
+            # (2026-12-03 06:04) `s_mean_rate` (0.01 as before: a 5 s mean at 50 ms steps): over a few seconds the "usual"
+            # activity became the sound now playing, so a voice that went on from one side mapped nowhere after a
+            # moment, and in a real room the map learned little (05:36: same side 0.54 while its teacher was right
+            # 0.75 of the time and the cells carry the side, r 0.44 held out)
+            self.s_mean += getattr(self, "s_mean_rate", 0.01) * (s - self.s_mean)
             s = s - self.s_mean
         snd = np.maximum(s @ self.A, 0) if s is not None else np.zeros(self.n, np.float32)
         if s is not None:
