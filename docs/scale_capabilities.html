@@ -2,65 +2,45 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
-/* layout: one wide chart (log neurons across, capability rows down), our brains as two vertical lines, a table under it */
+/* layout: animals across in order of size, neurons up (log); each animal's capabilities stacked on its count; two lines: kid-a now, the next milestone */
 :root {
   color-scheme: dark;
   --bg: #0b0c0e;
   --fg: #f2f4f9;
   --muted: #a9b0bd;
   --faint: #24272c;
-  --ink: #c3c2b7;      /* animals: documented */
-  --ours: #3987e5;     /* our brains: measured */
-  --plan: #d95926;     /* our brains: next stages */
+  --learn: #c3c2b7;
+  --move: #3987e5;
+  --comm: #d95926;
+  --world: #199e70;
   --card: #15171a;
   --font: 'Inter', Arial, sans-serif;
 }
 body { background: var(--bg); color: var(--fg); font-family: var(--font); margin: 0; }
-.wrap { max-width: 1180px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
-h1 { font-size: 34px; font-weight: 800; margin: 0; letter-spacing: -0.5px; text-wrap: balance; }
-.sub { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 70ch; margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); align-items: center; }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 30px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
 .chart-box { overflow-x: auto; }
 svg text { font-family: var(--font); }
-.tip { position: fixed; pointer-events: none; background: var(--card); border: 1px solid var(--faint); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; max-width: 320px; color: var(--fg); box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
-.tip b { font-weight: 600; }
-.tip .src { color: var(--muted); }
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-.note { min-width: 0; }
-.note h2 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: var(--fg); }
-.note p { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; }
-details { border-top: 1px solid var(--faint); padding-top: 16px; }
-summary { cursor: pointer; font-size: 15px; font-weight: 600; }
-summary:focus-visible { outline: 2px solid var(--ours); outline-offset: 4px; }
-.table-box { overflow-x: auto; margin-top: 14px; }
+.tip { position: fixed; pointer-events: none; background: var(--card); border: 1px solid var(--faint); border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.45; max-width: 300px; color: var(--fg); box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+details { border-top: 1px solid var(--faint); padding-top: 14px; }
+summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+summary:focus-visible, g:focus-visible { outline: 2px solid var(--move); outline-offset: 3px; }
+.table-box { overflow-x: auto; margin-top: 12px; }
 table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 760px; }
 th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--faint); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; }
 td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.ours td { color: var(--fg); }
-tr.ours td:first-child { color: var(--ours); font-weight: 600; }
 </style>
 
 <div class="wrap">
   <h1>Scale and capabilities</h1>
-  <p class="sub">Animals placed by how many neurons they have, and the capabilities documented for each. The leftmost dot in a row is the smallest brain known to show that capability. The two blue lines are our brains: what they show now, and in orange what the next stages are built to make emerge.</p>
-  <div class="legend">
-    <span><i class="sw" style="background:var(--ink)"></i>Documented in the animal</span>
-    <span><i class="sw" style="background:var(--ours)"></i>Ours, measured</span>
-    <span><i class="sw" style="border:2px solid var(--plan);box-sizing:border-box"></i>Ours, next stages</span>
-    <span>✕ Documented absence</span>
-  </div>
-  <div class="chart-box"><svg id="chart" role="img" aria-label="Capabilities by brain size: simple learning and orienting appear at a few hundred to tens of thousands of neurons; concepts at about a million; names and tools at hundreds of millions to billions; language only in humans. Our brains sit at the scale of a sea slug and a fruit fly."></svg></div>
-  <div class="notes">
-    <div class="note"><h2>At our scale</h2><p>A fruit fly (about 140,000 neurons and 54 million synapses, the same number of synapses as the page's brain) learns by association, learns places, keeps track of where it has walked, localises sound, recovers its gait after losing a leg and learns from other flies. The larval zebrafish and ants, at the same size, track prey, adapt to changed visual feedback and navigate by counting steps. Concepts such as same and different first appear in bees, at about a million neurons.</p></div>
-    <div class="note"><h2>What this says for us</h2><p>Everything in the movement and senses rows is shown by animals no bigger than our brains. That is why movement comes first: orienting to who speaks or moves, joining sound to sight, and adapting when a sense or the body changes. Names for things and language need brains thousands of times larger in animals; ours show a little of them because they were raised on words.</p></div>
-    <div class="note"><h2>How to read it</h2><p>Counts are whole brains or nervous systems unless the table says otherwise; counts for insects and birds can differ about twofold between labs. A missing dot usually means not tested, not absent. Our units are model neurons, not cells: a rough guide, not an equivalence.</p></div>
-  </div>
+  <div class="legend" id="legend"></div>
+  <div class="chart-box"><svg id="chart" role="img" aria-label="Animals ordered by neuron count, each with its documented capabilities. Simple learning and orienting appear in the smallest brains; concepts near a million neurons; names and tools near a billion; language only in humans. kid-a sits between a sea slug and a larval zebrafish; the next milestone is the fruit fly."></svg></div>
   <details>
-    <summary>Table: every point, with its sources</summary>
-    <div class="table-box"><table id="table"><thead><tr><th>Organism</th><th>Neurons</th><th>Synapses</th><th>Capabilities, with sources</th></tr></thead><tbody></tbody></table></div>
+    <summary>Sources</summary>
+    <div class="table-box"><table id="table"><thead><tr><th>Organism</th><th>Neurons</th><th>Synapses</th><th>Capabilities</th></tr></thead><tbody></tbody></table></div>
   </details>
 </div>
 <div class="tip" id="tip" hidden></div>
@@ -132,94 +112,97 @@ const OURS = [
      nav: 'NEXT, later: moving through a room'}],
 ];
 
-const W = 1100, LEFT = 210, RIGHT = 24, TOP = 70, ROWH = 30, BANDH = 30;
-const xmin = 2, xmax = 11.2;
-const X = n => LEFT + (Math.log10(n) - xmin) / (xmax - xmin) * (W - LEFT - RIGHT);
+
+const CAT = {
+  hab: 'learn', assoc: 'learn', social: 'learn',
+  orient: 'move', track: 'move', sound: 'move', multi: 'move', body: 'move', nav: 'move',
+  vocal: 'comm', names: 'comm', symb: 'comm', lang: 'comm',
+  concept: 'world', tools: 'world', plan: 'world',
+};
+const CATS = [['learn', 'Learning', 'circle'], ['move', 'Movement and senses', 'square'], ['comm', 'Communication', 'diamond'], ['world', 'World knowledge', 'triangle']];
+const SHAPE = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
+const LABEL = Object.fromEntries(ROWS.filter(r => r[0] !== 'band'));
+const ORDER = ROWS.filter(r => r[0] !== 'band').map(r => r[0]);
 const ns = 'http://www.w3.org/2000/svg';
-const svg = document.getElementById('chart');
-const el = (tag, attrs, parent, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; (parent || svg).appendChild(e); return e; };
-const rowY = {};
-let y = TOP;
-for (const [key, label] of ROWS) {
-  if (key === 'band') { y += BANDH * 0.6; el('text', {x: 0, y: y + 4, fill: 'var(--fg)', 'font-size': 12, 'font-weight': 600, 'letter-spacing': 1.5}, null, label.toUpperCase()); y += BANDH * 0.4; continue; }
-  y += ROWH / 2;
-  rowY[key] = y;
-  el('line', {x1: LEFT, x2: W - RIGHT, y1: y, y2: y, stroke: 'var(--faint)', 'stroke-width': 1});
-  el('text', {x: 12, y: y + 4, fill: 'var(--muted)', 'font-size': 13}, null, label);
-  y += ROWH / 2;
+const el = (tag, attrs, parent, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; parent.appendChild(e); return e; };
+function mark(parent, shape, cx, cy, r, color, hollow) {
+  const a = hollow ? {fill: 'var(--bg)', stroke: color, 'stroke-width': 2} : {fill: color, stroke: 'var(--bg)', 'stroke-width': 1.5};
+  if (shape === 'circle') return el('circle', {cx, cy, r, ...a}, parent);
+  if (shape === 'square') return el('rect', {x: cx - r * 0.9, y: cy - r * 0.9, width: r * 1.8, height: r * 1.8, rx: 1, ...a}, parent);
+  if (shape === 'diamond') return el('path', {d: `M${cx} ${cy - r * 1.2}L${cx + r * 1.2} ${cy}L${cx} ${cy + r * 1.2}L${cx - r * 1.2} ${cy}Z`, ...a}, parent);
+  return el('path', {d: `M${cx} ${cy - r * 1.2}L${cx + r * 1.15} ${cy + r * 0.9}L${cx - r * 1.15} ${cy + r * 0.9}Z`, ...a}, parent);
 }
-const H = y + 56;
+// legend
+const lg = document.getElementById('legend');
+for (const [k, name, shape] of CATS) {
+  const sp = document.createElement('span');
+  const s = document.createElementNS(ns, 'svg'); s.setAttribute('width', 14); s.setAttribute('height', 14); s.setAttribute('aria-hidden', 'true');
+  mark(s, shape, 7, 7, 5, `var(--${k})`, false);
+  sp.appendChild(s); sp.appendChild(document.createTextNode(name)); lg.appendChild(sp);
+}
+{ const sp = document.createElement('span'); const s = document.createElementNS(ns, 'svg'); s.setAttribute('width', 14); s.setAttribute('height', 14); s.setAttribute('aria-hidden', 'true'); mark(s, 'circle', 7, 7, 5, 'var(--fg)', true); sp.appendChild(s); sp.appendChild(document.createTextNode('To test next')); lg.appendChild(sp); }
+{ const sp = document.createElement('span'); sp.textContent = '✕ Absent'; lg.appendChild(sp); }
+
+// columns: the animals and kid-a, in order of size
+const KIDA = OURS[0];
+const cols = [...ANIMALS.map(a => ({name: a[0], n: a[1], syn: a[2], what: a[3], caps: a[4]})), {name: 'kid-a', n: KIDA[1], syn: KIDA[2], what: KIDA[3], caps: KIDA[4], ours: true}].sort((a, b) => a.n - b.n);
+const NEXT = 'Fruit fly';
+const W = 1140, LEFT = 64, RIGHT = 16, TOP = 50, PLOT = 640, BOTTOM = 110;
+const H = TOP + PLOT + BOTTOM;
+const ymin = 2, ymax = 13.6;
+const Y = n => TOP + PLOT - (Math.log10(n) - ymin) / (ymax - ymin) * PLOT;
+const step = (W - LEFT - RIGHT) / cols.length;
+const X = i => LEFT + step * (i + 0.5);
+const svg = document.getElementById('chart');
 svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 svg.setAttribute('width', W);
-svg.style.maxWidth = '100%';
-svg.style.minWidth = '880px';
-svg.style.height = 'auto';
-// axis: neurons, log scale
-const ticks = [[1e2, '100'], [1e3, '1,000'], [1e4, '10,000'], [1e5, '100,000'], [1e6, '1 million'], [1e7, '10 million'], [1e8, '100 million'], [1e9, '1 billion'], [1e10, '10 billion'], [1e11, '100 billion']];
-for (const [v, t] of ticks) {
-  el('line', {x1: X(v), x2: X(v), y1: TOP - 6, y2: H - 46, stroke: 'var(--faint)', 'stroke-width': 1, 'stroke-dasharray': '2 4'});
-  el('text', {x: X(v), y: H - 28, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, null, t);
+svg.style.maxWidth = '100%'; svg.style.minWidth = '900px'; svg.style.height = 'auto';
+for (let p = 2; p <= 11; p++) {
+  el('line', {x1: LEFT, x2: W - RIGHT, y1: Y(10 ** p), y2: Y(10 ** p), stroke: 'var(--faint)', 'stroke-width': 1}, svg);
+  const t = {2: '100', 3: '1k', 4: '10k', 5: '100k', 6: '1M', 7: '10M', 8: '100M', 9: '1B', 10: '10B', 11: '100B'}[p];
+  el('text', {x: LEFT - 10, y: Y(10 ** p) + 4, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'end'}, svg, t);
 }
-el('text', {x: LEFT, y: H - 6, fill: 'var(--muted)', 'font-size': 12}, null, 'Neurons (log scale) →');
-// our brains: vertical lines with labels on top
-OURS.forEach(([name, n], i) => {
-  el('line', {x1: X(n), x2: X(n), y1: TOP - 14, y2: H - 46, stroke: 'var(--ours)', 'stroke-width': 2, opacity: 0.55});
-  el('text', {x: X(n), y: TOP - 22 - i * 16, fill: 'var(--fg)', 'font-size': 12, 'font-weight': 600, 'text-anchor': 'middle'}, null, i === 0 ? 'kid-a' : 'developing brain');
-});
+el('text', {x: 14, y: TOP + PLOT / 2, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle', transform: `rotate(-90 14 ${TOP + PLOT / 2})`}, svg, 'Neurons');
 const tip = document.getElementById('tip');
 function hover(target, html) {
   const show = ev => { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect(); let lx = ev.clientX + 14, ly = ev.clientY + 14; if (lx + r.width > innerWidth - 8) lx = ev.clientX - r.width - 14; if (ly + r.height > innerHeight - 8) ly = ev.clientY - r.height - 14; tip.style.left = lx + 'px'; tip.style.top = ly + 'px'; };
   target.addEventListener('mousemove', show);
   target.addEventListener('mouseleave', () => { tip.hidden = true; });
-  target.addEventListener('focus', ev => { const b = target.getBoundingClientRect(); show({clientX: b.right, clientY: b.bottom}); });
+  target.addEventListener('focus', () => { const b = target.getBoundingClientRect(); show({clientX: b.right, clientY: b.bottom}); });
   target.addEventListener('blur', () => { tip.hidden = true; });
 }
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, '') + ' million' : n.toLocaleString('en-US');
-// first (smallest) brain per row, to label it
-const first = {};
-for (const [name, n, , , caps] of ANIMALS) for (const k in caps) if (!caps[k].startsWith('ABSENT') && (!first[k] || n < first[k][1])) first[k] = [name, n];
-for (const [name, n, syn, what, caps] of ANIMALS) {
-  for (const k in caps) {
-    if (!(k in rowY)) continue;
-    const cx = X(n), cy = rowY[k];
-    const absent = caps[k].startsWith('ABSENT');
-    const g = el('g', {tabindex: 0, role: 'img', 'aria-label': `${name}: ${caps[k]}`});
-    if (absent) {
-      el('text', {x: cx, y: cy + 5, fill: 'var(--muted)', 'font-size': 15, 'text-anchor': 'middle'}, g, '✕');
-    } else {
-      el('circle', {cx, cy, r: 5, fill: 'var(--ink)', stroke: 'var(--bg)', 'stroke-width': 2}, g);
-    }
-    el('circle', {cx, cy, r: 11, fill: 'transparent'}, g);
-    hover(g, `<b>${esc(name)}</b> · ${fmt(n)} neurons<br>${esc(caps[k].replace(/^ABSENT: /, 'Absent: '))}`);
-    if (first[k] && first[k][0] === name) {
-      // the label goes to the dot's left when one of our lines is close on its right
-      const left = OURS.some(o => X(o[1]) > cx && X(o[1]) - cx < 130);
-      el('text', {x: left ? cx - 9 : cx + 9, y: cy - 7, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': left ? 'end' : 'start'}, null, name.replace(/ \(.*\)/, ''));
-    }
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+const short = s => s.replace(/ \(.*\)/, '').replace('African grey parrot', 'Grey parrot').replace('Raven and crows', 'Raven').replace('Zebrafish larva', 'Zebrafish larva');
+cols.forEach((c, i) => {
+  const x = X(i), y0 = Y(c.n);
+  if (c.ours || c.name === NEXT) {
+    el('line', {x1: x, x2: x, y1: TOP - 10, y2: TOP + PLOT, stroke: c.ours ? 'var(--fg)' : 'var(--muted)', 'stroke-width': c.ours ? 2 : 1.5, 'stroke-dasharray': c.ours ? '' : '5 5'}, svg);
+    el('text', {x, y: TOP - 16, fill: 'var(--fg)', 'font-size': 12, 'font-weight': 600, 'text-anchor': 'middle'}, svg, c.ours ? 'kid-a' : 'Next milestone');
   }
-}
-for (const [name, n, syn, what, caps] of OURS) {
-  for (const k in caps) {
-    if (!(k in rowY)) continue;
-    const cx = X(n), cy = rowY[k];
-    const next = caps[k].startsWith('NEXT');
-    const g = el('g', {tabindex: 0, role: 'img', 'aria-label': `${name}: ${caps[k]}`});
-    if (next) el('circle', {cx, cy, r: 6, fill: 'var(--bg)', stroke: 'var(--plan)', 'stroke-width': 2.5}, g);
-    else el('circle', {cx, cy, r: 6.5, fill: 'var(--ours)', stroke: 'var(--bg)', 'stroke-width': 2}, g);
-    el('circle', {cx, cy, r: 12, fill: 'transparent'}, g);
-    hover(g, `<b>${esc(name)}</b> · ${fmt(n)} model units<br>${esc(caps[k].replace(/^MEASURED: /, 'Measured: ').replace(/^NEXT, /, 'Next, '))}`);
-  }
-}
-// table
+  // the animal's count
+  el('line', {x1: x - step * 0.32, x2: x + step * 0.32, y1: y0, y2: y0, stroke: c.ours ? 'var(--fg)' : 'var(--muted)', 'stroke-width': 2}, svg);
+  // its capabilities stacked up from its count, in category order
+  const keys = ORDER.filter(k => k in c.caps);
+  keys.forEach((k, j) => {
+    const v = c.caps[k];
+    const cy = y0 - 10 - j * 10.5;
+    const g = el('g', {tabindex: 0, role: 'img', 'aria-label': `${c.name}: ${LABEL[k]}`}, svg);
+    const absent = v.startsWith('ABSENT'), next = v.startsWith('NEXT');
+    if (absent) el('text', {x, y: cy + 4, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, g, '✕');
+    else mark(g, SHAPE[CAT[k]], x, cy, 4.2, `var(--${CAT[k]})`, next);
+    el('rect', {x: x - step / 2, y: cy - 5.5, width: step, height: 11, fill: 'transparent'}, g);
+    hover(g, `<b>${esc(c.name)}</b> · ${fmt(c.n)}${c.ours ? ' units' : ' neurons'}<br>${esc(LABEL[k])}: ${esc(v.replace(/^(MEASURED|NEXT|ABSENT)[:,] ?/, m => ({'MEASURED: ': 'measured — ', 'NEXT, ': 'next — ', 'ABSENT: ': 'absent — '})[m] || ''))}`);
+  });
+  const lx = x, ly = TOP + PLOT + 14;
+  el('text', {x: lx, y: ly, fill: c.ours ? 'var(--fg)' : 'var(--muted)', 'font-size': 12, 'font-weight': c.ours ? 600 : 400, 'text-anchor': 'end', transform: `rotate(-50 ${lx} ${ly})`}, svg, short(c.name));
+});
+// sources table
 const tb = document.querySelector('#table tbody');
-const label = Object.fromEntries(ROWS.filter(r => r[0] !== 'band'));
-const all = [...ANIMALS.map(a => [...a, false]), ...OURS.map(o => [...o, true])].sort((a, b) => a[1] - b[1]);
-for (const [name, n, syn, what, caps, ours] of all) {
+for (const c of cols) {
   const tr = document.createElement('tr');
-  if (ours) tr.className = 'ours';
-  const list = Object.entries(caps).map(([k, v]) => `<b>${label[k]}</b>: ${esc(v.replace(/^MEASURED: /, 'measured, ').replace(/^NEXT, /, 'next, ').replace(/^ABSENT: /, 'absent, '))}`).join('<br>');
-  tr.innerHTML = `<td>${esc(name)}</td><td class="n">${fmt(n)}<br><span style="color:var(--muted)">${esc(what)}</span></td><td class="n">${esc(syn || '–')}</td><td>${list}</td>`;
+  const list = ORDER.filter(k => k in c.caps).map(k => `<b>${LABEL[k]}</b>: ${esc(c.caps[k].replace(/^MEASURED: /, 'measured, ').replace(/^NEXT, /, 'next, ').replace(/^ABSENT: /, 'absent, '))}`).join('<br>');
+  tr.innerHTML = `<td>${esc(c.name)}</td><td class="n">${fmt(c.n)}<br><span style="color:var(--muted)">${esc(c.what)}</span></td><td class="n">${esc(c.syn || '–')}</td><td>${list}</td>`;
   tb.appendChild(tr);
 }
 </script>
