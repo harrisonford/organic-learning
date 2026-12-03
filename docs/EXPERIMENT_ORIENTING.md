@@ -117,3 +117,23 @@ movements, **sound** comes to point where sight confirmed it, and **swapped ears
 minutes, as the barn owl's map is by its eyes. The body test is weak as built: the born map falls short, so a stronger
 neck first helps; the map's own recalibration to a doubled gain was seen with the eyes alone (23:19: its gain 1.28 →
 0.91 in 15 minutes). Next: real rooms (STARSS23), then the page's camera and a two-microphone headset.
+
+**2026-12-03 02:07 — real rooms (STARSS23: 156 recordings of people talking, walking, knocking and playing in real
+rooms, 360-degree video and Ambisonic sound; experiments/orient_starss.py). Each seed's head lives in 40 recordings and
+is tested on 8 others; measured: while someone speaks, the share of time they are within +-15 degrees of the head's
+azimuth (a head pointing anywhere: about 0.08).**
+
+| | s0 | s1 | s2 |
+|---|---|---|---|
+| born, eyes and ears | 0.08 | 0.09 | 0.16 |
+| lived with eyes only, tested with eyes | **0.17** | **0.13** | **0.19** |
+| lived with eyes and ears, tested with both | 0.10 | 0.13 | 0.15 |
+| same, camera dark | 0.09 | **0.11** | **0.16** |
+| control: camera dark, ears hearing another recording | 0.13 | 0.09 | 0.09 |
+
+Sight's calibration carries to real rooms: orienting to speakers improves on all three seeds. Sound is weaker there:
+in the dark it beats the control in two seeds of three, and added to sight it lowered the score in two. In a real room
+many things sound at once and the walls return every sound: the ears' level difference correlates 0.63 with a lone
+speaker's azimuth but 0.16 over all speech moments (00:38). Next, from biology: the precedence effect (direction read
+from the onset of a sound, before its echoes arrive: Litovsky et al. 1999), so the ears report a direction only when
+a sound begins.

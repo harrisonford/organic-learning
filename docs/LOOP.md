@@ -3338,3 +3338,6 @@ Still Kris's own:
   speak, on 8 recordings never lived in: born 0.08 / 0.09 / 0.16 → after living in 40 recordings with eyes only 0.17 /
   0.13 / 0.19 (azimuth and height 0.03 / 0.02 / 0.04 → 0.05 / 0.04 / 0.07); a head pointing anywhere would have the
   speaker in azimuth about 0.08 of the time. Eyes-and-ears life and its tests running.
+- 2026-12-03 02:07 Real rooms done (EXPERIMENT_ORIENTING.md): eyes-only life improves orienting to speakers on 3/3
+  seeds (0.08-0.16 → 0.13-0.19; chance 0.08); ears in the dark beat their control in 2/3; adding ears to sight lowered
+  it in 2/3 (reverberant rooms with many sources). Next: the precedence effect (direction from sound onsets).
