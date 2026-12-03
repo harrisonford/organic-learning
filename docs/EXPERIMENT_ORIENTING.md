@@ -581,3 +581,17 @@ the ears, which sit on the head, still point it); to be scored from the camera's
 the table repeated to the digit):** at once 0.19 / 0.26 / 0.24 (from 0.32 / 0.32 / 0.31) → after 10 minutes 0.23 /
 0.29 / 0.26 (in azimuth and height 0.12 / 0.15 / 0.16 → 0.17 / 0.19 / 0.14). A turned camera costs a quarter of the
 score at once and is partly made up within ten minutes on all three seeds: the map recalibrates to a body that changed.
+
+**18:33 — body signals, first reading (experiments/orient_heat.py; the whole head raised in the simulated room, then
+an hour with motors that warm with effort and cool at rest; read over the last 20 minutes; s0 / s1 / s2):**
+
+| | too warm (warmth > 1) | mean warmth | talker in front | the warmth→vigor link |
+|---|---|---|---|---|
+| warmth felt, not acted on | 1.00 / 1.00 / 1.00 | 2.17 / 2.11 / 2.20 | 0.28 / 0.31 / 0.27 | 0 |
+| innate fatigue reflex (fixed strong link) | 0.97 / 0.92 / 0.99 | 1.04 / 1.03 / 1.05 | 0.17 / 0.22 / 0.17 | 6 (given) |
+| learned (node perturbation, fast noise, 5 s credit) | 1.00 / 1.00 / 1.00 | 2.14 / 2.09 / 2.22 | 0.29 / 0.32 / 0.26 | -0.25 / -0.24 / 0.22 |
+
+Nothing was learned in an hour: the vigor's noise changed every 50 ms while the motors warm over a minute, so no
+perturbation lasted long enough to be credited with what it did to the warmth. The fixed reflex keeps the motors at
+the limit and costs a third of the orienting. Running: the same with slow exploration (the vigor's variability held
+for about 10 s, as motor variability is structured in time: Olveczky et al. 2005) and a 30 s credit window.

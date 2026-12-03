@@ -62,7 +62,11 @@ if __name__ == "__main__":
     res = {"seed": SEED, "life_min": LIFE_MIN}
     for name, heat in (("felt, not acted on", MotorHeat(learn=False, innate_w=0.0, seed=SEED)),
                        ("innate fatigue reflex", MotorHeat(learn=False, innate_w=6.0, seed=SEED)),
-                       ("learned", MotorHeat(learn=True, innate_w=0.0, seed=SEED))):
+                       ("learned", MotorHeat(learn=True, innate_w=0.0, seed=SEED, rate=float(E("HEAT_RATE_L", 0.02))))):
+        if heat.learn:  # (18:33) slow exploration and a long credit window, when asked
+            heat.noise_tau, heat.elig_tau = float(E("NOISE_TAU", 0)), float(E("ELIG_TAU", 5))
+        if E("ONLY_LEARNED") == "1" and not heat.learn:
+            continue
         rec = life(copy.deepcopy(h), heat, LIFE_MIN, SEED + 5)
         last = rec[-len(rec) // 3:]
         T = np.array([r[0] for r in last])

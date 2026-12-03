@@ -511,7 +511,14 @@ class MotorHeat:
             return cmd
         a = self.afferent()
         g = 1.0 / (1.0 + np.exp(-(self.b - self.w * a)))
-        self.xi = float(self.rng.normal(0, self.sigma)) if self.learn else 0.0
+        if self.learn and getattr(self, "noise_tau", 0) > 0:
+            # (18:33) the vigor's own variability is slow (held for seconds, an Ornstein-Uhlenbeck drift), so that
+            # what it does lasts long enough to warm or cool the motors: exploration noise in motor learning is
+            # structured in time (the songbird's LMAN drives slow variability: Olveczky et al. 2005)
+            k = self.dt / self.noise_tau
+            self.xi = float((1 - k) * self.xi + np.sqrt(2 * k) * self.sigma * self.rng.normal())
+        else:
+            self.xi = float(self.rng.normal(0, self.sigma)) if self.learn else 0.0
         self.g_mean, self.g = g, float(np.clip(g + self.xi, 0.0, 1.0))
         return np.asarray(cmd, np.float32) * self.g
 
@@ -529,7 +536,7 @@ class MotorHeat:
         r = self.look_weight * float(fovea_change) - self.heat_weight * (drive_after - drive_before) / self.dt
         a = self.afferent()
         dg = self.g_mean * (1 - self.g_mean)  # the sigmoid's slope
-        decay = np.exp(-self.dt / 5.0)  # what was done in the last seconds is credited (warmth comes late)
+        decay = np.exp(-self.dt / getattr(self, "elig_tau", 5.0))  # what was done in the last seconds is credited (warmth comes late)
         self.elig_w = decay * self.elig_w + self.xi * dg * (-a)
         self.elig_b = decay * self.elig_b + self.xi * dg
         self.w += self.rate * (r - self.r_mean) * self.elig_w
