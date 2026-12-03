@@ -144,7 +144,9 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
 
 
 if __name__ == "__main__":
-    stems = sorted({os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(D, "metadata_dev", "**", "*.csv"), recursive=True)})
+    # (01:10) only recordings with a video (12 of the 168 are sound only)
+    vids = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(D, "video_dev", "**", "*.mp4"), recursive=True)}
+    stems = sorted({os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(D, "metadata_dev", "**", "*.csv"), recursive=True)} & vids)
     rng = np.random.default_rng(SEED)
     stems = [stems[i] for i in rng.permutation(len(stems))]
     n_test = int(E("N_TEST", 8))
