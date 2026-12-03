@@ -13,6 +13,11 @@ import experiments.orient_starss as S  # noqa: E402
 E = os.environ.get
 SEED, N_TEST, TAG = int(E("SEED", 0)), int(E("N_TEST", 8)), E("TAG", "final")
 h = pickle.load(open(f"out/bench/heads/{TAG}_s{SEED}_both.pkl", "rb"))
+if E("SCALE", "0") == "1":
+    # (13:21) synaptic scaling read offline: each site's incoming weights from the direction cells brought to one norm
+    # (Turrigiano et al. 1998), so that a site taught often does not win by the sheer size of its weights
+    h.A = h.A / (np.linalg.norm(h.A, axis=0, keepdims=True) + 1e-6)
+    print("each site's weights scaled to one norm", flush=True)
 vids = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(S.D, "video_dev", "**", "*.mp4"), recursive=True)}
 stems = sorted({os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(S.D, "metadata_dev", "**", "*.csv"), recursive=True)} & vids)
 rng = np.random.default_rng(SEED)

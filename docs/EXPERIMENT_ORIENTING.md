@@ -451,3 +451,11 @@ ears beat their control in two seeds of three here (by eight times in s2), where
 all three, strongest in s0; and adding the ears to sight helped in one seed and cost in two. Whether a life's sound map
 comes out good is, so far, chance. Reading each kept head's map against where sounds are (experiments/orient_mapread.py)
 before changing anything.
+
+**13:21 — the fresh lives' sound maps read (experiments/orient_mapread.py; head facing front, one labelled sound, 8
+unseen recordings):** s0 r -0.06, same side 0.39 (the map points the wrong way, which is why its ears lost to the
+control in the dark); s1 r 0.33, same side 0.69; s2 r 0.45, same side 0.55. In all three the map's weight is piled on
+the middle columns (0.10-0.14 of it on each of the central three, 0.02-0.04 on the outer ones): sight's locus, the
+teacher, is most often at the middle because the head is mostly already looking at what it hears, so the middle sites
+are taught most and win the readout by the size of their weights. Being read: each site's incoming weights scaled to
+one norm (synaptic scaling, Turrigiano et al. 1998), on these heads and the 11:46 ones.
