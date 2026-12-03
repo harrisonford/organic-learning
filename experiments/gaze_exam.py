@@ -98,6 +98,8 @@ if os.environ.get("ORIENT"):
     _head.hearing, _head.learning = False, True
     if os.environ.get("BABBLE_SACCADES"):
         _head.babble_saccades = os.environ["BABBLE_SACCADES"] == "1"  # (04:14) babbling as turns and holds
+    if os.environ.get("FIXATION"):
+        _head.fixation_hold = os.environ["FIXATION"] == "1"  # (05:09) the fovea's pool holds the gaze
     b.orient_neck = CameraNeck(_head, fov=float(os.environ.get("ORIENT_FOV", 60.0)))
 
 

@@ -17,6 +17,7 @@ exec(open("experiments/orient_lab2.py").read().split("test_min = TEST")[0], lab)
 h = CollicularHead(n_bands=16, seed=SEED, babble=120.0)
 h.hearing = False
 h.babble_saccades = E("BABBLE_SACCADES", "0") == "1"
+h.fixation_hold = E("FIXATION", "0") == "1"  # (05:09) the fovea's pool holds the gaze
 lab["run"](h, lab["World"](SEED + 2), MIN, learn=True)
 print("calibration (gain x, gain y, r):", lab["calibration"](h), flush=True)
 h.cmd_hist, h.patch_hist = [], []

@@ -34,6 +34,7 @@ def OrientingHead(*a, **k):
     """(2026-12-03 04:14) BABBLE_SACCADES=1: babbling as turns and holds (organic/orient.py)"""
     h = _Head(*a, **k)
     h.babble_saccades = os.environ.get("BABBLE_SACCADES", "0") == "1"
+    h.fixation_hold = os.environ.get("FIXATION", "0") == "1"  # (05:09) the fovea's pool holds the gaze
     return h
 
 E = os.environ.get
@@ -189,7 +190,7 @@ def summary(recs):
 
 
 test_min = TEST * 6 / 60  # about TEST targets (6 s each)
-out = {"seed": SEED, "babble_saccades": os.environ.get("BABBLE_SACCADES", "0") == "1"}
+out = {"seed": SEED, "babble_saccades": os.environ.get("BABBLE_SACCADES", "0") == "1", "fixation": os.environ.get("FIXATION", "0") == "1"}
 
 
 def test(name, head, sound, vision=True, sound_random=False):

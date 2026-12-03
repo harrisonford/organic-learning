@@ -196,9 +196,22 @@ class CollicularHead:
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
         # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
+        holding = False
+        if getattr(self, "fixation_hold", False):
+            # (2026-12-03 05:09) the colliculus's fixation zone: the sites at the fovea and the rest of the map inhibit
+            # each other, and the fovea's pool holds the gaze while it has been the more active over the last second
+            # (rostral fixation neurons, Munoz & Wurtz 1993); so the head stays on what it has been watching change
+            # (a speaking face) instead of babbling away whenever nothing stands out at that moment
+            fov = (np.abs(self.cell_dx) <= self.fovea).ravel() & (np.abs(self.cell_dy) <= self.fovea).ravel()
+            a = self.dt / 1.0
+            self.fix_in = getattr(self, "fix_in", 0.0) + a * (float(e[fov].mean()) - getattr(self, "fix_in", 0.0))
+            self.fix_all = getattr(self, "fix_all", 0.0) + a * (float(e.mean()) - getattr(self, "fix_all", 0.0))
+            holding = self.fix_in > self.fix_all
         if e.max() > 4 * np.median(e) + 0.05:
             w = (e / e.max()) ** 8
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
+        elif holding:
+            cmd = np.zeros(2, np.float32)
         elif getattr(self, "babble_saccades", False):
             # (2026-12-03 04:14) babbling as the eyes babble: a spontaneous turn (a burst of T_REF in a random direction,
             # of random size) and then a hold, a fixation of about 0.6 s (exponential), as an infant's spontaneous
