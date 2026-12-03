@@ -345,3 +345,11 @@ one seed is lost. The sound's map has no height and was spread over a whole colu
 tilt; once the map was calibrated unevenly in height, the tilt ran while anything sounded. Running: the sound placed at
 the head's own level (`sound_horizon`), in real rooms and the synthetic world, three seeds each; the tests now report
 where the tilt sits.
+
+**09:20 — the sound at the head's level, synthetic questions (page's head → with it):** eyes and ears, time on target
+0.32 / 0.40 / 0.45 → 0.21 / 0.09 / 0.23; camera dark turned-to 0.36 / 0.45 / 0.57 → 0.33 / 0.45 / 0.35 (controls 0.17 /
+0.17 / 0.22, 0.17 / 0.17 / 0.26); neck twice as strong 0.50 / 0.50 / 0.47 → 0.25 / 0.08 / 0.33. Worse here: this
+world's targets sit up to 40 degrees above and below, and a sound pulled to the horizon pulls the head off them. A
+caution on this lab's numbers: the eyes-only phase, untouched by the change, read 0.27 / 0.30 / 0.27 → 0.37 / 0.26 /
+0.42 between two runs (threads now capped at two, so the arithmetic's order changed and the run diverged): one run of
+60 targets moves by about 0.1, so differences below that between configurations here are not results.
