@@ -510,3 +510,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
   reflex's level; takes in hearing by co-occurrence with sight; orients to sound alone when the camera is cut (against two
   controls); and realigns swapped ears by sight within minutes (the barn owl's prism experiments). Synthetic world, three
   seeds; real rooms next.
+- **2026-12-03 07:00, the orienting result after the night (EXPERIMENT_ORIENTING.md 01:41-06:57)**:
+  1. *It carries to real rooms (STARSS23, 360-degree video and Ambisonic sound, unseen recordings, three seeds)*: the
+     map calibrated by sight raises the time a speaker is in front of the head on all three seeds (0.08-0.16 at birth
+     → 0.13-0.19; chance about 0.08).
+  2. *It carries to another body*: a head raised 30 minutes in the synthetic world, put behind a laptop camera (another
+     field of view, a frame 30 degrees across), keeps a speaking face in its window as well as the page's hand-built eye
+     (0.80 / 0.81 / 0.81 against 0.82, three seeds; its typical clip 0.95-0.97 against 0.92). Two pieces of biology made
+     the difference, each measured: babbling as turns and holds (spontaneous saccades and fixations; 0.62 → 0.69), and
+     the colliculus's fixation zone, the fovea holding what it has been watching (0.69 → 0.80). The same hold made the
+     synthetic world worse (a target that never stops flickering), a reminder that the body and the world decide.
+  3. *Sound in a real room is the open problem, with its anatomy measured*: the ears' cue is good (r 0.60-0.78 with the
+     side), sight teaches the right place (same side 0.75-0.81), but the learned map was at chance; two mechanisms from
+     biology did not help (the precedence effect; binding by audiovisual synchrony); reading the cells against a longer
+     "usual" (50 s, not 5 s) helps (side right 0.71 of moments from 0.63). Negatives kept as the record.
