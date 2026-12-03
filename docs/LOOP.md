@@ -3326,3 +3326,7 @@ Still Kris's own:
   against 0.21-0.32 for ears never paired with sight and 0.24-0.29 for meaningless sound; ears swapped: 0.11-0.18 at once
   (it turns away), 0.32-0.48 after 15 minutes with sight. Next: STARSS23 (real rooms; video 2.1 of 4.1 GB), then the
   page's camera.
+- 2026-12-03 00:45 STARSS23: labels and Ambisonic audio unpacked (168 recordings; `unzip` is not installed, Python's
+  zipfile used). The head's virtual ears check out against the labels: in frames with one labelled speaker and nothing
+  else, louder half, the ears' level difference correlates 0.63 with the sine of the speaker's azimuth (0.16 over all
+  speech frames, where other sounds overlap). Video still downloading (3.2 of 4.1 GB).
