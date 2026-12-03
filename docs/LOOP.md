@@ -3428,3 +3428,7 @@ Still Kris's own:
   recovered 2/3; camera-mount test to be rescored from the camera's direction.
 - 2026-12-03 17:59 Camera turned on its mount, scored from the camera: 0.19-0.26 at once → 0.23-0.29 after 10 min, 3/3.
   Queue updated with the orienting NOW block.
+- 2026-12-03 19:20 Kris (18:40): fix the text too (done: word forms as synapses, on the page; imagery on the page; no
+  pictures or spellings kept); body signals as lactate, state of the art: survey docs/RESEARCH_BODY_SIGNALS.md, body
+  rebuilt (organic/body.py), experiment running (`organic-orient-body-s0..2`). Isaac Sim not on this machine (5.x needs
+  an RTX 4080 16 GB and 32 GB RAM).

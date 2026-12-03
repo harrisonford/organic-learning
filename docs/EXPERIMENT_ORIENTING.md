@@ -603,3 +603,21 @@ no contrast between warm and cool moments to learn a link from, and the reward o
 Kris (18:40): the motors' warmth should be felt as lactate and the body's other processes are. Next: two signals, a
 fast one like muscle lactate and acidity (rises within seconds of effort, cleared in tens of seconds) and a slow
 temperature; the fast one gives the contrast that learning needs.
+
+**19:20 — body signals rebuilt from the literature (docs/RESEARCH_BODY_SIGNALS.md: 99 references, about 90 opened;
+organic/body.py; experiments/orient_body.py).** Kris (18:40): the motors' heat should be felt as lactate and the
+body's other processes are, as close to the state of the art and to biology as possible. The survey's reading of the
+first attempts' failure: with one slow pool the afferent was nearly constant (its weight could only copy the bias); a
+reward made of the drive's change carries no long-run cost (discounting is needed: Keramati & Gutkin 2014); and the
+warmth had no consequence, so full vigor was right under that reward. (The second attempt, lactate and temperature with
+a fixed discomfort weight, also learned the wrong way at weight 4: -1.7 / -1.7 / -1.9 on lactate; weights 16 and 64
+still running for the record.) The new body, per motor: activity, fast metabolites (about 40 s), core and housing
+heat (two nodes, 4 s and 6 min), motor-unit fatigue that really caps the speed (Xia & Frey Law 2008), and a shutdown
+above the heat limit; four channels kept apart: effort (fast, adapting), fatigue (metabolites times ongoing activity,
+saturating, non-adapting, neutral at birth), ache (high threshold) and hot (heat and its rise). Innate: ache and hot
+are aversive (a level in the reward), a weak local brake, the shutdown. Learned: one vigor unit per motor (actor) and a
+critic over the channels, the scene's interest and what looking has been paying, with the critic's TD error (horizon
+about two minutes) as the third factor of both (dopamine as TD error). Calibrated so that a head that does not regulate
+is fatigued about half the time, aches sometimes and runs near its heat limit. Running, three seeds: the learner, no
+learning with the brake, no learning without it, the learner with its afferents cut, the learner in a body without
+consequences; then infusion (fatigue driven while cool) and block (afferents cut after learning).
