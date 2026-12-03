@@ -3295,3 +3295,11 @@ Still Kris's own:
   happens when a sense is severed, introduced or changed. The scale chart is now six animals with what each does with
   its senses (steers to food, eyes track prey, turns to sounds, re-aims after prisms, joins sight and sound, relearns
   with new ears) and kid-a as a line. **Queue, first: orienting stage 0** (docs/EXPERIMENT_ORIENTING.md).
+- 2026-12-02 22:20 Orienting stage 0 begun in a synthetic world (organic/orient.py, experiments/orient_lab.py). First
+  design, a negative: motor units trained only by the change landing in the fovea (node perturbation, a three-factor
+  rule) do not learn to orient in an hour (on target 0.00-0.07 by 5-minute block at three rates, no trend; random
+  0.02-0.04; a hand-written reflex 0.38-0.40), and before the senses were centred on their usual pattern the noise of the
+  teaching signal pinned the head at the end of its tilt. The reward comes a second after the turns that earn it and is
+  rare: credit does not reach them. STARSS23 (360-degree video with spatial audio, MIT licence) downloading.
+  Next design: the colliculus's way: a retinotopic map whose sites learn the motor command that brings their content to
+  the centre, from every movement (reafference, no reward), with the sound map aligned to it by co-occurrence.
