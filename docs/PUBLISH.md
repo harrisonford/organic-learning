@@ -538,3 +538,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   both senses beat sight alone in azimuth and height on all three. In the synthetic world the same change lifts the
   senses joined beyond the lab's spread (turned to within 3 s 0.52-0.58 → 0.72-0.80), at a cost: swapped ears realign
   more slowly.
+- **2026-12-03 17:32, stage 1 (a simulated room: MuJoCo eye, pyroomacoustics ears, real voices)**: the same head, no
+  change, in a room where three people walk and talk in turns: after a life with eyes and ears it has the talker in
+  front a third of the time (0.31-0.32, against 0.18-0.21 with eyes alone) and in the dark three to five times its
+  control, on all three seeds; swapped ears turn it away at once and are realigned by sight within ten minutes on all
+  three; a motor made half as strong is partly made up. The simulator is the bridge to the colleagues' pan-tilt neck.

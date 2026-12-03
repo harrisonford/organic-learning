@@ -3413,3 +3413,6 @@ Still Kris's own:
   synthetic sound fails. Kept as an option, not default. Waiting on Kris: imagery for the evoked memory (15:10).
 - 2026-12-03 17:00 Stage 1 begun: simulated room (MuJoCo + pyroomacoustics, pip in .venv); three seeds of the whole
   head running with body changes (`organic-orient-sim-s0..2`).
+- 2026-12-03 17:32 Stage 1 results (EXPERIMENT_ORIENTING.md): in the simulated room ears make the difference (both
+  0.31-0.32, dark 0.22-0.30 against control 0.06-0.07, 3/3); swapped ears realigned in 10 min 3/3; weaker motor partly
+  recovered 2/3; camera-mount test to be rescored from the camera's direction.

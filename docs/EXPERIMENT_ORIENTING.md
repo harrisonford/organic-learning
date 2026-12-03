@@ -554,3 +554,25 @@ correlates 0.60 with the talker's side, as in the real rooms; 400 steps (20 s) r
 head lives 30 minutes with eyes and 30 with eyes and ears, tested in four rooms it never lived in, from three
 directions each; then the body changed as a robot's would be (the motor half as strong; the camera turned 15 degrees
 on its mount; the ears' wires swapped), each at once and after 10 minutes. Three seeds running (`organic-orient-sim-s0..2`).
+
+**17:32 — stage 1, the simulated room, three seeds (the whole head; four unseen rooms, three directions each; s0 / s1 /
+s2; the talker within +-15 degrees in azimuth, and in azimuth and height in brackets):**
+
+| | |
+|---|---|
+| born | 0.17 / 0.18 / 0.21 (0.11 / 0.09 / 0.11) |
+| 30 min with eyes, tested with eyes | 0.18 / 0.21 / 0.20 (0.11 / 0.12 / 0.10) |
+| then 30 min with eyes and ears, tested with both | **0.32 / 0.32 / 0.31 (0.23 / 0.20 / 0.14)** |
+| same, camera dark | **0.22 / 0.30 / 0.26** |
+| control: camera dark, ears in another room | 0.07 / 0.06 / 0.07 |
+| motor half as strong: at once → after 10 min | 0.15 → 0.19 / 0.14 → 0.17 / 0.20 → 0.19 |
+| camera turned 15 degrees on its mount: at once → after 10 min | 0.32 → 0.29 / 0.32 → 0.23 / 0.31 → 0.33 |
+| ears' wires swapped, camera dark: at once → after 10 min with both senses | **0.03 → 0.34 / 0.03 → 0.25 / 0.04 → 0.19** |
+
+In the room, the voices are what find the talker: with eyes alone the head barely beats its birth (a talker's nod is
+a small change beside people walking), and once it has lived with ears it has the talker in front a third of the time
+with both senses and three to five times its control in the dark, on all three seeds. Swapped ears first turn it away
+(0.03, below the control) and ten minutes with sight realign them on all three seeds, as the barn owl's map is
+realigned by its eyes. A weaker motor costs half the score at once and is partly made up in ten minutes in two seeds.
+The camera turned on its mount is not a clean test as measured (the talker is scored from the neck's direction, and
+the ears, which sit on the head, still point it); to be scored from the camera's direction next.
