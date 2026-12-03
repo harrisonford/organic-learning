@@ -656,3 +656,13 @@ seed tires a lot, two grow lazy and look less): the meaning of fatigue comes fro
 rare in this room (one, in a head with neither brake nor learning); the heat limit is still to be tested in a busier
 room. Next: the controls the survey asks for that are not yet run (afferents replayed from another life, a yoked
 head), the occlusion and stakes tests, and pacing over repeated long bouts.
+
+**20:50 — correction (an external review, docs/revisiones_externas/2026-12-03-orientacion.md, pointed at it).** The
+infusion reading above compared the grown head under infusion (0.93 / 0.92 / 0.72) with a newborn under infusion
+(0.95); but the grown head's own vigor without infusion was already lower (0.90 / 0.91 / 0.83 over its life's last
+third). Against its own baseline, infusion lowered vigor in one seed (0.83 → 0.72) and not in two (0.90 → 0.93, 0.91 →
+0.92). **The claim "what fatigue means was learned, 3/3" is withdrawn**: the fatigue reduction and the block result
+stand; the causal reading needs infusion against dose zero from identical copies in the same scene, at each age, and
+the difference compared between ages (rerunning). The review also notes that the eyes-only and the eyes-and-ears
+tests differ in age (the second head lived 30 minutes more), so the senses' contributions must be read from copies of
+one adult with vision, hearing, and both, on the same scenes (rerunning).

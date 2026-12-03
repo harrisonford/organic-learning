@@ -3436,3 +3436,6 @@ Still Kris's own:
   time against 0.08-0.18 with the brake only and 0.23-0.53 with nothing, same looking; infusion lowers the grown
   head's vigor (0.72-0.93 against 0.95), not a newborn's; blocking the afferents after learning brings fatigue back
   (0.08-0.45 against 0.03-0.11). Next: replayed-afferent and yoked controls, occlusion, stakes, pacing.
+- 2026-12-03 20:50 External review (Codex) read: infusion claim withdrawn (no own-baseline control); modality/age
+  confound noted; priorities analysed for Kris (developmental curves and retention, active/passive control, what
+  teaches the ear, transfer with fixed rules, learned cancellation of self-motion, cue-conflict scenes).

@@ -547,6 +547,6 @@ organic learner behaves and what each part does, measured honestly, not a score.
   motors have metabolites, heat and motor-unit fatigue, felt through separate effort, fatigue, ache and hot channels
   (the fatigue channel neutral at birth), with an actor-critic whose TD error is the third factor: the head learns what
   fatigue means. It keeps itself fatigued a third to a fifth as often as an innate brake alone, at the same looking,
-  on all three seeds; injecting the fatigue signal into a cool body lowers a grown head's vigor and not a newborn's;
+  on all three seeds; (withdrawn 20:50: the infusion comparison was against a newborn, not against the same head's own baseline; rerunning)
   cutting its afferents after learning makes it overreach and tire (as in Amann's blocks). Three negatives before
   this design are kept (a single slow pool; fast noise; a fixed discomfort weight at 4, 16 and 64).
