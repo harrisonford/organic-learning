@@ -520,7 +520,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
      the difference, each measured: babbling as turns and holds (spontaneous saccades and fixations; 0.62 → 0.69), and
      the colliculus's fixation zone, the fovea holding what it has been watching (0.69 → 0.80). The same hold made the
      synthetic world worse (a target that never stops flickering), a reminder that the body and the world decide.
-  3. *Sound in a real room is the open problem, with its anatomy measured*: the ears' cue is good (r 0.60-0.78 with the
-     side), sight teaches the right place (same side 0.75-0.81), but the learned map was at chance; two mechanisms from
-     biology did not help (the precedence effect; binding by audiovisual synchrony); reading the cells against a longer
-     "usual" (50 s, not 5 s) helps (side right 0.71 of moments from 0.63). Negatives kept as the record.
+  3. *Sound in a real room, found by measuring its anatomy*: the ears' cue is good (r 0.60-0.78 with the side), sight
+     teaches the right place (same side 0.75-0.81), but the learned map was at chance; two mechanisms from biology did
+     not help (the precedence effect; binding by audiovisual synchrony: negatives kept). The cause was the cells read
+     against the last 5 s; against 50 s (08:00), **in the dark the head turns to who speaks twice as often as its
+     control on all three seeds** (0.19 / 0.21 / 0.19 against 0.10 / 0.09 / 0.10), as often as with its eyes.
