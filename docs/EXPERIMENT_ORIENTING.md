@@ -377,3 +377,12 @@ start each recording from three directions (0, 120, 240 degrees) and average, be
 spread:** eyes only 0.27 / 0.30 / 0.27 → 0.23 / 0.40 / 0.27; camera dark 0.36 / 0.45 / 0.57 → 0.47 / 0.36 / 0.45
 (controls 0.15-0.28); ears swapped, after 15 min 0.31 / 0.43 / 0.31 → 0.36 / 0.42 / 0.51. Neutral here, as expected
 (targets stay within 45 degrees of the level; the stop is at 60).
+
+**10:44 — proprioception at the tilt's stop alone did not keep the tilt (page's head, real rooms; s0 / s1 / s2):**
+with eyes only the tilt is at its stop 0.07 / 0.12 / 0.01 of the time and a speaker is in the fovea 0.27 / 0.25 / 0.37
+(0.25 / 0.17 / 0.17 in azimuth and height); after the life with ears 0.36-0.86 with both senses and 0.56-0.99 in the
+dark. So the ears' life itself drives the tilt: in the dark the head turns by the sound's column, whose sites all count
+alike, so the command is that column's mean tilt, and a map calibrated unevenly in height (the floor is textured, the
+ceiling plain) tilts the head every time it hears. Proprioception mends what the stop taught; the sound at the head's
+level removes the column's tilt; each alone failed (09:51, 10:44). Running both together, tested from three directions
+(`organic-starss-ph0..2`, heads kept as out/bench/heads/pageh_*).

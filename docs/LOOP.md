@@ -3389,3 +3389,5 @@ Still Kris's own:
   nearly the same head differ by up to 0.2. The real-room test now starts each recording from three directions
   (STARSS `STARTS=3`) and keeps the heads (`TAG`). Proprioception at the tilt's stop: neutral in the synthetic world.
   Next: the first head and the page's head (both with the 50 s mean and proprioception) through the three-start test.
+- 2026-12-03 10:44 Proprioception alone: tilt still at its stop after the ears' life. Running proprioception and the
+  sound at the head's level together, three-start tests, heads kept (`organic-starss-ph0..2`).
