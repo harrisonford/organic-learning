@@ -405,3 +405,21 @@ in both the eyes' and the ears' head, so every turn called by a sound tilted the
 sound was put on. The principle that follows: a sound tells the side, not the height, so the turn it calls for is a
 turn of the neck alone; the tilt comes from what is seen, or stays (`sound_yaw_only`). Running: the kept heads' tests
 read again with it (`organic-starss-yo0..2`) and the synthetic questions (`organic-orient-lab-yo0..2`).
+
+**12:08 — a sound turns the neck only: the tilt is kept.** The heads kept from 11:46, tested again with
+`sound_yaw_only` (three directions; s0 / s1 / s2; azimuth, and azimuth and height in brackets):
+
+| | eyes' life, tested with eyes (11:46) | ears' life, sound turns the neck only |
+|---|---|---|
+| tested with both senses | 0.31 / 0.25 / 0.30 (0.23 / 0.19 / 0.17) | **0.44 / 0.28 / 0.10 (0.40 / 0.26 / 0.06)** |
+| camera dark | | **0.43 / 0.24 / 0.09 (0.41 / 0.13 / 0.07)** |
+| control: camera dark, ears from another recording | | 0.13 / 0.03 / 0.03 (0.12 / 0.01 / 0.02) |
+| tilt at its stop | 0.01-0.12 | 0.00 |
+
+The tilt stays off its stops (0.00 of the time, its mean 4-19 degrees). In the dark the ears bring the speaker into the
+fovea, in azimuth and height alike, three to nine times as often as the control on all three seeds; with both senses
+the head does better than with its eyes alone in two seeds (0.40 and 0.26 against 0.23 and 0.19 in both directions),
+worse in the third, whose sound map is weak (0.09 in the dark). Synthetic questions with it (12:08): every answer
+keeps its sign (camera dark 0.28 / 0.52 / 0.39 against controls 0.13-0.23; swapped ears 0.08 → 0.36 / 0.15 → 0.61 /
+0.15 → 0.30; within the lab's 0.1 spread otherwise). Fresh lives with the whole head running (`organic-starss-final0..2`,
+heads kept as out/bench/heads/final_*).
