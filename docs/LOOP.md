@@ -3330,3 +3330,7 @@ Still Kris's own:
   zipfile used). The head's virtual ears check out against the labels: in frames with one labelled speaker and nothing
   else, louder half, the ears' level difference correlates 0.63 with the sine of the speaker's azimuth (0.16 over all
   speech frames, where other sounds overlap). Video still downloading (3.2 of 4.1 GB).
+- 2026-12-03 01:06 STARSS23 in (156 videos, 168 Ambisonic recordings; MIT licence). The video's columns run with
+  azimuth as experiments/orient_starss.py reads them (motion at a lone labelled speaker's place 3.8 times the frame's mean
+  under that reading, 1.8 under the mirror one). Running the head in real rooms, three seeds (each lives in 40 recordings,
+  is tested on 8 others): `organic-starss-s0..2`.
