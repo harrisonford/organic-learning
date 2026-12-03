@@ -485,3 +485,23 @@ Beyond this lab's 0.1 spread: the senses joined are clearly better (in the dark 
 three seeds; with both senses the target is acquired within 3 s three times in four). What it costs: swapped ears are
 realigned more slowly (in 15 minutes two seeds of three recover part of the way, one hardly), because a map whose sites
 are held to one norm moves its direction, not its size, and must turn further. Real rooms running.
+
+**14:34 — synaptic scaling on fresh real-room lives (the whole head with `sound_scaling`, three directions; s0 / s1 / s2,
+azimuth, and azimuth and height in brackets):**
+
+| | without scaling (13:10) | with scaling |
+|---|---|---|
+| lived with eyes only, tested with eyes | 0.31 / 0.25 / 0.34 (0.23 / 0.19 / 0.18) | the same life |
+| lived with eyes and ears, tested with both | 0.15 / 0.18 / 0.46 (0.14 / 0.15 / 0.25) | **0.27 / 0.23 / 0.52 (0.24 / 0.21 / 0.31)** |
+| same, camera dark | 0.12 / 0.14 / 0.39 | **0.23 / 0.20 / 0.49** (0.22 / 0.03 / 0.22) |
+| control: camera dark, ears from another recording | 0.17 / 0.07 / 0.05 | 0.16 / 0.03 / 0.04 |
+| tilt at its stop | 0.00-0.01 | 0.00-0.01 |
+
+**Every answer now holds on fresh lives, all three seeds**: in the dark the ears bring the speaker in front of the head
+above the control (1.4, 6 and 12 times), and with both senses the speaker is in the fovea in azimuth and height more
+often than with the eyes alone (0.24 / 0.21 / 0.31 against 0.23 / 0.19 / 0.18). The whole head: an innate drive to
+look at what changes, a rough map, turns and holds, the fixation zone, proprioception at its stops, sound read against
+50 s of its usual and turning the neck only, each site's sound weights scaled.
+
+**14:34 — the page's exam, turns counted from rest:** 1.10 turns a second (a fixation 0.91 s; the page's old eye 0.84
+jumps a second, an infant of ten weeks about 1.6), the face in the window 0.80 as before.

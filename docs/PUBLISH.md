@@ -532,3 +532,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   (the tilt from sight). With both, in the dark, the head brings the speaker into its fovea three to nine times as often
   as its control on all three seeds, and the tilt never sits at its stop. Method lesson: one pass of a chaotic
   sensorimotor loop through eight recordings varies by up to 0.2; tests start each recording from three directions.
+- **2026-12-03 14:34, the whole head holds in real rooms on fresh lives (EXPERIMENT_ORIENTING.md)**: with synaptic
+  scaling of the sound map (each site's incoming weights held to one norm, so the sites sight taught most do not win by
+  size), in the dark the head brings the speaker in front above its control on all three seeds (1.4, 6 and 12 times) and
+  both senses beat sight alone in azimuth and height on all three. In the synthetic world the same change lifts the
+  senses joined beyond the lab's spread (turned to within 3 s 0.52-0.58 → 0.72-0.80), at a cost: swapped ears realign
+  more slowly.

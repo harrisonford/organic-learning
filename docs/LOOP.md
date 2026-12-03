@@ -3404,3 +3404,6 @@ Still Kris's own:
   hand-written reflex 1.0 / 0.78 / 1.2 s. Running: the page exam's turn rate with the new turn marks
   (`organic-gaze-turns`), the synthetic lab with scaling and reaction times (`organic-orient-lab-rt0..2`), real rooms
   with scaling (`organic-starss-sc0..2`).
+- 2026-12-03 14:34 **Scaling makes real-room sound hold on fresh lives, 3/3 seeds**: dark 0.23 / 0.20 / 0.49 against
+  control 0.16 / 0.03 / 0.04; both senses beat eyes alone in azimuth and height on all three. Page exam: 1.10 turns a
+  second. Asked Kris whether to iterate the neuron with separate excitatory and inhibitory cells first (14:15).
