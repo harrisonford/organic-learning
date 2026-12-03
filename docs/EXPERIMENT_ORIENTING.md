@@ -363,3 +363,17 @@ tilt toward the stop: a runaway that the second life finished. The same flaw was
 03:03 (proprioception); now the head itself has it (`proprio`: at the stop the map learns from the part of the
 command carried out, and the stop takes the momentum). Running: the page's head with it, real rooms and synthetic,
 three seeds each.
+
+**10:12 — a correction to 08:53, and the spread of the real-room test.** The page's head *as born* (no life) already
+had a speaker in its fovea 0.31 / 0.34 / 0.25 of the time in azimuth (0.20 / 0.18 / 0.09 in azimuth and height); after
+the life with eyes 0.44 / 0.16 / 0.33 (0.34 / 0.13 / 0.24). So most of its advantage over the first head in real rooms
+is innate (resting between turns and the fovea's hold, which keep it on a person once it is there), and its life with
+eyes added in two seeds and took away in one. And the same born head, changed only at its tilt's stop (proprioception,
+which a born head meets 0.07-0.09 of the time), read 0.11 / 0.10 / 0.34: one pass through eight recordings is a single
+trajectory of a chaotic system, and two passes of nearly the same head differ by up to 0.2. The real-room test will
+start each recording from three directions (0, 120, 240 degrees) and average, before more configurations are compared.
+
+**10:12 — proprioception at the tilt's stop, synthetic questions (page's head → with it), all within this lab's ~0.1
+spread:** eyes only 0.27 / 0.30 / 0.27 → 0.23 / 0.40 / 0.27; camera dark 0.36 / 0.45 / 0.57 → 0.47 / 0.36 / 0.45
+(controls 0.15-0.28); ears swapped, after 15 min 0.31 / 0.43 / 0.31 → 0.36 / 0.42 / 0.51. Neutral here, as expected
+(targets stay within 45 degrees of the level; the stop is at 60).
