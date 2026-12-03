@@ -631,6 +631,16 @@ the same as tmux with its server on the desktop: `herdr` starts or reattaches, C
   `TAG=plat SEEDS="0 1 2" ARM=routes WORLD=4 MAX_GB=5 TOTAL=120000 CORTEX=data/visual_cortex2.pkl CORTEX_LAYERS=0 EXTRA="-E CHAT=0.2 -E FULL=1 -E LOOKING=1 -E MATCH=1 -E EPISODES=1 -E INTAKE=1 -E GATE=plateau" experiments/conv_pipeline.sh`
 
 ## Queue (in order; the paper's needs are in docs/PUBLISH.md)
+**NOW (Kris, 2026-12-02 / 12-03): orienting first, language shelved** (docs/EXPERIMENT_ORIENTING.md). Done: stage 0
+synthetic (five questions), real rooms (sight 3/3; sound 3/3 with the 50 s mean, proprioception, neck-only sound turns
+and synaptic scaling), the page (learned head moves kid-a live's eye since 2026-12-03 06:57; page reworked 14:15), stage
+1 simulated room (ears 3/3, swapped ears realigned 3/3, weaker motor and turned camera partly made up). Next, in order:
+(1) stereo hearing on the page when Kris has a two-channel microphone (waiting on him); (2) stage 1 body signals: the
+motors' heat and effort as senses, and whether avoiding them is learned (Amann et al. 2011; Keramati & Gutkin 2014);
+(3) the circuit competition (`ei_map`) carrying a broad auditory map (separate layers meeting); (4) the memory audit's
+fixes (LIVE.md 15:10): the evoked picture drawn through its own visual features (asked Kris), word spellings only in
+synapses (when language returns); (5) the scale chart, with Kris; (6) the neuron's next iteration (Kris chose
+excitatory and inhibitory cells first: applied to the map, 15:06).
 **NOW (Kris, 2026-11-30 about 08:50; LIVE.md decision 37): the childhood's data shaped as a child is raised.** No
 dataset that needs a sign-up; non-commercial licences fine; YouTube (with subtitles) and podcasts fine; synthetic voices
 for partners yes, mine to choose. What the page does must follow from the childhood, not be its target. Order: (1) the
@@ -3416,3 +3426,5 @@ Still Kris's own:
 - 2026-12-03 17:32 Stage 1 results (EXPERIMENT_ORIENTING.md): in the simulated room ears make the difference (both
   0.31-0.32, dark 0.22-0.30 against control 0.06-0.07, 3/3); swapped ears realigned in 10 min 3/3; weaker motor partly
   recovered 2/3; camera-mount test to be rescored from the camera's direction.
+- 2026-12-03 17:59 Camera turned on its mount, scored from the camera: 0.19-0.26 at once → 0.23-0.29 after 10 min, 3/3.
+  Queue updated with the orienting NOW block.

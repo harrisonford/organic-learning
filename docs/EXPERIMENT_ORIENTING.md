@@ -576,3 +576,8 @@ with both senses and three to five times its control in the dark, on all three s
 realigned by its eyes. A weaker motor costs half the score at once and is partly made up in ten minutes in two seeds.
 The camera turned on its mount is not a clean test as measured (the talker is scored from the neck's direction, and
 the ears, which sit on the head, still point it); to be scored from the camera's direction next.
+
+**17:59 — the camera turned 15 degrees on its mount, scored from where the camera looks (rerun, same seeds; the rest of
+the table repeated to the digit):** at once 0.19 / 0.26 / 0.24 (from 0.32 / 0.32 / 0.31) → after 10 minutes 0.23 /
+0.29 / 0.26 (in azimuth and height 0.12 / 0.15 / 0.16 → 0.17 / 0.19 / 0.14). A turned camera costs a quarter of the
+score at once and is partly made up within ten minutes on all three seeds: the map recalibrates to a body that changed.
