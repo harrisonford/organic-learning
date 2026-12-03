@@ -621,3 +621,12 @@ about two minutes) as the third factor of both (dopamine as TD error). Calibrate
 is fatigued about half the time, aches sometimes and runs near its heat limit. Running, three seeds: the learner, no
 learning with the brake, no learning without it, the learner with its afferents cut, the learner in a body without
 consequences; then infusion (fatigue driven while cool) and block (afferents cut after learning).
+
+**20:06 — first readings of the rebuilt body (last third of an hour's life; s0 / s1 / s2):** the learner is fatigued
+0.03 / 0.03 / 0.07 of the time against 0.08 / 0.11 / 0.18 with no learning (the brake only), at about the same looking
+(the talker in front 0.22 / 0.25 / 0.20 against 0.22 / 0.26 / 0.22); its vigor 0.90 / 0.91 / 0.83 against 0.95. In this
+room the body did not reach ache or shutdown much (aching 0.00-0.02, no shutdowns), so the test is of fatigue. The
+correlation of vigor with the fatigue channel is positive (0.43 / 0.17 / 0.87): effort raises fatigue, so it cannot
+say what fatigue does to vigor; the infusion test (fatigue driven while the motors are cool) is the causal reading,
+still to come. The lactate-and-temperature version (17:00s) at discomfort weights 16 and 64 learned nothing either
+(links -1.2 to -2.0 and -9.4 to -0.1): recorded as negatives.
