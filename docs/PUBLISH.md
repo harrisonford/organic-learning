@@ -525,3 +525,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
      not help (the precedence effect; binding by audiovisual synchrony: negatives kept). The cause was the cells read
      against the last 5 s; against 50 s (08:00), **in the dark the head turns to who speaks twice as often as its
      control on all three seeds** (0.19 / 0.21 / 0.19 against 0.10 / 0.09 / 0.10), as often as with its eyes.
+- **2026-12-03 12:08, what the body taught (real rooms)**: two bugs of the body, each found by reading the kept head,
+  each mended by a piece of physiology, are part of the story: (a) a stop that teaches the map that a turn moves
+  nothing, mended by proprioception (the map learns from the movement carried out); (b) a sound, which carries no height
+  for two ears without pinnae, tilting the head through the map's rows, mended by letting a sound turn the neck only
+  (the tilt from sight). With both, in the dark, the head brings the speaker into its fovea three to nine times as often
+  as its control on all three seeds, and the tilt never sits at its stop. Method lesson: one pass of a chaotic
+  sensorimotor loop through eight recordings varies by up to 0.2; tests start each recording from three directions.
