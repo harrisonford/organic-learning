@@ -226,6 +226,17 @@ class CollicularHead:
         if e.max() > 4 * np.median(e) + 0.05:
             w = (e / e.max()) ** 8
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
+            if getattr(self, "sound_yaw_only", False):
+                # (2026-12-03 11:46) a sound tells the side, not the height (two ears without pinnae), so the turn it
+                # calls for is a turn of the neck only: the tilt comes from what is seen standing out, or none. Read
+                # through the map's rows, any sound pulled the tilt by the rows' own calibration (in a kept head the
+                # two middle rows command +0.15 on average: +3 degrees a turn), and after a life with ears the tilt
+                # sat at its stop 0.9 of the time, whatever the sound's rows (10:44, 11:46)
+                if self.vision and sal.max() > 4 * np.median(sal) + 0.05:
+                    wv = (sal / sal.max()) ** 8
+                    cmd = np.array([cmd[0], float((wv * self.M[:, 1]).sum() / wv.sum())], np.float32)
+                else:
+                    cmd = np.array([cmd[0], 0.0], np.float32)
         elif holding:
             cmd = np.zeros(2, np.float32)
         elif getattr(self, "babble_saccades", False):

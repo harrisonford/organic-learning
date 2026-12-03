@@ -386,3 +386,22 @@ alike, so the command is that column's mean tilt, and a map calibrated unevenly 
 ceiling plain) tilts the head every time it hears. Proprioception mends what the stop taught; the sound at the head's
 level removes the column's tilt; each alone failed (09:51, 10:44). Running both together, tested from three directions
 (`organic-starss-ph0..2`, heads kept as out/bench/heads/pageh_*).
+
+**11:46 — proprioception and the sound at the head's level together, tested from three directions (the page's head,
+real rooms; s0 / s1 / s2, speaker within +-15 degrees in azimuth; in azimuth and height in brackets):**
+
+| | |
+|---|---|
+| born | 0.19 / 0.21 / 0.23 (0.11 / 0.13 / 0.13) |
+| lived with eyes only, tested with eyes | **0.31 / 0.25 / 0.30 (0.23 / 0.19 / 0.17)** |
+| lived with eyes and ears, tested with both | 0.43 / 0.24 / 0.08 (0.00) |
+| same, camera dark | **0.43 / 0.24 / 0.09** |
+| control: camera dark, ears from another recording | 0.13 / 0.03 / 0.03 |
+
+From three directions the eyes' life helps on all three seeds, and the ears turn the head to the speaker in the dark
+three to eight times as often as the control, in azimuth. But the tilt still sat at its stop 0.92 of the time after
+the ears' life. Read in the kept head: the map's two middle rows command a tilt of +0.15 on average (+3 degrees a turn)
+in both the eyes' and the ears' head, so every turn called by a sound tilted the head a little, whatever rows the
+sound was put on. The principle that follows: a sound tells the side, not the height, so the turn it calls for is a
+turn of the neck alone; the tilt comes from what is seen, or stays (`sound_yaw_only`). Running: the kept heads' tests
+read again with it (`organic-starss-yo0..2`) and the synthetic questions (`organic-orient-lab-yo0..2`).

@@ -216,6 +216,20 @@ if __name__ == "__main__":
     res["sound_horizon"] = h.sound_horizon
     h.proprio = E("PROPRIO", "0") == "1"  # (09:51) the tilt's stop reports what was carried out
     res["proprio"] = h.proprio
+    h.sound_yaw_only = E("SOUND_YAW_ONLY", "0") == "1"  # (11:46) a sound turns the neck only
+    res["sound_yaw_only"] = h.sound_yaw_only
+    if E("TEST_FROM"):
+        # (11:46) read a kept head's tests again (after its life with ears), with the switches given here
+        hb = pickle.load(open(f"out/bench/heads/{E('TEST_FROM')}_s{SEED}_both.pkl", "rb"))
+        for k in ("sound_yaw_only", "sound_horizon", "proprio"):
+            setattr(hb, k, getattr(h, k))
+        res["test_from"] = E("TEST_FROM")
+        res["both_trained_both"] = test("kept head; tested with both", copy.deepcopy(hb))
+        res["both_trained_ears_only"] = test("kept head; tested with the camera dark", copy.deepcopy(hb), vision=False)
+        res["ctl_ears_only_wrong"] = test("control: camera dark, ears from another recording", copy.deepcopy(hb), vision=False, wrong_ears=True)
+        open("out/bench/orient_starss.jsonl", "a").write(json.dumps(res) + "\n")
+        say("DONE")
+        sys.exit(0)
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
     for st in train_stems:

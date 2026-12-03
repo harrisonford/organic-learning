@@ -3391,3 +3391,6 @@ Still Kris's own:
   Next: the first head and the page's head (both with the 50 s mean and proprioception) through the three-start test.
 - 2026-12-03 10:44 Proprioception alone: tilt still at its stop after the ears' life. Running proprioception and the
   sound at the head's level together, three-start tests, heads kept (`organic-starss-ph0..2`).
+- 2026-12-03 11:46 Three-start test: eyes' life helps 3/3; ears in the dark 0.43 / 0.24 / 0.09 against control 0.13 /
+  0.03 / 0.03 (azimuth), but the tilt sits at its stop. Cause read in the kept head: the middle rows command +3 degrees of
+  tilt a turn. A sound now turns the neck only (`sound_yaw_only`); kept heads re-tested and synthetic lab running.
