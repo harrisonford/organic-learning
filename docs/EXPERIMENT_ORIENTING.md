@@ -97,3 +97,23 @@ where they agree, and pulls on its own only relative to its strongest place): re
 **A stronger neck (gain doubled), eyes only**: the map recalibrates within 5 minutes (its gain 0.64 x 2 = 1.28 → 1.06 →
 0.91) and orienting holds (0.60 → 0.40-0.44 on target). **Ears swapped** (first version): the first turn goes to the wrong
 side at once (toward the target 0.35-0.46), and back toward it after 15 minutes with sight in one seed of three (0.62).
+
+**2026-12-03 00:06 — the five questions, three seeds, the sound map now an azimuth row (two ears without pinnae give
+no height; as a full map its strongest site pulled the tilt to its end).** Synthetic world, 80 targets a test, learning
+off in tests; s0 / s1 / s2:
+
+| question | measure | s0 | s1 | s2 |
+|---|---|---|---|---|
+| does orienting emerge? | time on target: born → after 30 min of babbling and looking (reflex) | 0.14 → **0.41** (0.36) | 0.18 → **0.39** (0.42) | 0.16 → **0.40** (0.37) |
+| is a new sense taken in? | turned to the target within 3 s: eyes only → eyes and ears after 30 min with sound | 0.48 → 0.47 | 0.47 → **0.58** | 0.48 → **0.57** |
+| | time on target, same | 0.41 → 0.30 | 0.39 → **0.45** | 0.40 → **0.43** |
+| does it work with a sense cut? | camera dark, turned to the speaker within 3 s: ears learned / ears never paired with sight / sound that never matches anything | **0.42** / 0.21 / 0.29 | **0.38** / 0.32 / 0.24 | **0.41** / 0.22 / 0.25 |
+| does it adapt to a changed sense? | ears swapped, camera dark: at once → after 15 min with sight | 0.11 → **0.48** | 0.18 → **0.32** | 0.17 → **0.40** |
+| does it adapt to a changed body? | neck twice as strong, time on target: at once → after 15 min | 0.45 → 0.45 | 0.53 → 0.47 | 0.56 → 0.50 |
+
+What emerged and what was given: the drive to look at what changes is innate (as a newborn's), and so is a rough
+topography of the map (as the colliculus's, laid out before birth); **where to turn** is calibrated by its own
+movements, **sound** comes to point where sight confirmed it, and **swapped ears** are realigned by sight within
+minutes, as the barn owl's map is by its eyes. The body test is weak as built: the born map falls short, so a stronger
+neck first helps; the map's own recalibration to a doubled gain was seen with the eyes alone (23:19: its gain 1.28 →
+0.91 in 15 minutes). Next: real rooms (STARSS23), then the page's camera and a two-microphone headset.

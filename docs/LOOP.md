@@ -3320,3 +3320,9 @@ Still Kris's own:
   phase still collapses in two seeds of three even with sound joined as enhancement (0.01-0.03 on target): the sound map
   spanned heights it cannot know, and its strongest site, at the top or bottom by chance, pulled the tilt to its end.
   Sound now an azimuth row spread over every height; rerunning (`organic-orient-s0..2`).
+- 2026-12-03 00:06 Orienting stage 0, synthetic, three seeds, all five questions answered (EXPERIMENT_ORIENTING.md
+  table): orienting calibrates itself to the reflex's level (0.14-0.18 → 0.39-0.41); sound taken in (turned to the target
+  within 3 s 0.47-0.48 → 0.58 and 0.57 in two seeds, unchanged in one); camera dark, it turns to the speaker 0.38-0.42
+  against 0.21-0.32 for ears never paired with sight and 0.24-0.29 for meaningless sound; ears swapped: 0.11-0.18 at once
+  (it turns away), 0.32-0.48 after 15 minutes with sight. Next: STARSS23 (real rooms; video 2.1 of 4.1 GB), then the
+  page's camera.

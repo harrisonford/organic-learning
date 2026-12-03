@@ -505,3 +505,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   comes first as the next result (docs/EXPERIMENT_ORIENTING.md); the language results so far (hearing, binding,
   typing, turns) are the stage after it; world knowledge is beyond this paper.
 - Every claim keeps its control and three seeds; a scale-versus-capability chart across animals places the learner.
+- **2026-12-03 00:06, the first result of the emergence paper (EXPERIMENT_ORIENTING.md)**: a head with an innate drive to
+  look at what changes and a rough map calibrates its turns from its own movements (no reward), reaching a hand-written
+  reflex's level; takes in hearing by co-occurrence with sight; orients to sound alone when the camera is cut (against two
+  controls); and realigns swapped ears by sight within minutes (the barn owl's prism experiments). Synthetic world, three
+  seeds; real rooms next.
