@@ -3341,3 +3341,8 @@ Still Kris's own:
 - 2026-12-03 02:07 Real rooms done (EXPERIMENT_ORIENTING.md): eyes-only life improves orienting to speakers on 3/3
   seeds (0.08-0.16 → 0.13-0.19; chance 0.08); ears in the dark beat their control in 2/3; adding ears to sight lowered
   it in 2/3 (reverberant rooms with many sources). Next: the precedence effect (direction from sound onsets).
+- 2026-12-03 02:09 Running: the precedence effect in real rooms (`organic-starss-p0..2`), and the head on a flat camera
+  as on the page (organic/orient.py `CameraNeck`; experiments/orient_camera.py: the front 70 x 40 degrees of the 360
+  videos as a laptop camera, a window of half the frame moved by the head; still window, born head and a head
+  calibrated in the synthetic world, then each after living in 30 camera crops; three seeds: `organic-cam-s0..2`).
+  Memory near the floor while all six run.

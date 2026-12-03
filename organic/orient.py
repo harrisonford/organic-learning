@@ -271,3 +271,64 @@ class CollicularHead:
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise
         v = v / (np.linalg.norm(v) + 1e-6)
         self.A += self.sound_rate * np.outer(s, v) - self.sound_decay * self.A
+
+
+class CameraNeck:
+    """(2026-12-03 02:08; docs/EXPERIMENT_ORIENTING.md stage 0 on the page) The head on a flat camera: a window of the
+    camera's frame is what the head looks at, and the neck moves the window. The camera's frames are the world (the
+    camera is still); the head's sites are read from the frame at their place around the window's centre, the change
+    since the last frame there is the independent motion, and the window cannot leave the frame (its centre stays a
+    half window from the edges). Degrees become pixels by the camera's field of view (`fov`, horizontal degrees),
+    which is a guess; a wrong guess is a body the map recalibrates to by its own movements.
+
+        neck = CameraNeck(head, fov=70.0)
+        centre_xy = neck.step(frame)        # frame: (H, W) grey in [0, 1]; returns the window's centre in pixels
+    """
+
+    def __init__(self, head, fov=70.0, window=0.5):
+        self.head, self.fov, self.window = head, fov, window
+        self.before = None
+
+    def _read(self, frame, dx_deg, dy_deg):
+        H, W = frame.shape
+        ppd = W / self.fov
+        cx = W / 2 + (self.head.yaw + dx_deg) * ppd
+        cy = H / 2 - (self.head.pitch + dy_deg) * ppd
+        inside = (cx >= 0) & (cx < W) & (cy >= 0) & (cy < H)
+        vals = frame[np.clip(cy, 0, H - 1).astype(int), np.clip(cx, 0, W - 1).astype(int)]
+        return np.where(inside, vals, 0.0).astype(np.float32), inside
+
+    def limits(self, frame):
+        H, W = frame.shape
+        ppd = W / self.fov
+        half = self.window * H / 2
+        return max(0.0, (W / 2 - half) / ppd), max(0.0, (H / 2 - half) / ppd)
+
+    def step(self, frame, dt_learn=True):
+        frame = np.asarray(frame, np.float32)
+        h = self.head
+        now, inside = self._read(frame, h.cell_dx, h.cell_dy)
+        if self.before is not None and self.before.shape == frame.shape:
+            was, _ = self._read(self.before, h.cell_dx, h.cell_dy)
+            cm = np.abs(now - was) * inside
+        else:
+            cm = np.zeros_like(now)
+        sal, snd, sc = h.salience(cm, None)
+        cmd = h.act(sal, snd)
+        ly, lp = self.limits(frame)
+        h.yaw = float(np.clip(h.yaw, -ly, ly))
+        h.pitch = float(np.clip(h.pitch, -lp, lp))
+        if h.learning:
+            P = []
+            for ox in (-4, -2, 0, 2, 4):
+                for oy in (-4, -2, 0, 2, 4):
+                    v, _ = self._read(frame, h.cell_dx + ox, h.cell_dy + oy)
+                    P.append(v)
+            P = np.stack(P, -1).reshape(-1, 25)
+            P = P - P.mean(1, keepdims=True)
+            P = P / (np.linalg.norm(P, axis=1, keepdims=True) + 1e-8)
+            h.calibrate(P, cmd)
+        self.before = frame
+        H, W = frame.shape
+        ppd = W / self.fov
+        return W / 2 + h.yaw * ppd, H / 2 - h.pitch * ppd
