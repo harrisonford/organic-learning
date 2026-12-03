@@ -286,6 +286,8 @@ class CollicularHead:
         cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
         if getattr(self, "body_heat", None) is not None:
             cmd = self.body_heat.gate(cmd)  # (2026-12-03 18:00) the vigor unit, driven by the motors' warmth
+        if getattr(self, "neck_body", None) is not None:
+            cmd = self.neck_body.gate(self, cmd)  # (2026-12-03 19:15) the neck's body: vigor, brake, capacity, shutdown (organic/body.py)
         self.v = 0.7 * self.v + 0.3 * cmd * 60.0 * self.gain
         sp = float(np.linalg.norm(self.v))
         if sp > self.max_speed:
