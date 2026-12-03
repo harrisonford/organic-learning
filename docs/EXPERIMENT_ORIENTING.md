@@ -544,3 +544,13 @@ the dark (2.5, 4 and 2.3 times), but joining the ears to sight no longer adds to
 world's broad sound map it failed (15:28). The circuit is the more biological of the two and is kept as an option
 (`ei_map`); the formula stays the default until a circuit carries a broad auditory map too (next to try: sight and
 sound in their own layers, each normalized within itself, meeting in a deep multisensory layer, as in the colliculus).
+
+**17:00 — stage 1 begun: a simulated room (organic/sim_room.py; experiments/orient_sim.py).** MuJoCo renders the
+head's eye (a camera of about 113 x 80 degrees on a pan-tilt neck at 1.2 m, on the GPU through EGL) in a 6 x 5 x 3 m
+room with textured walls, furniture and three people who walk, stand and talk in turns (their heads nod as they
+speak); pyroomacoustics gives the two ears (cardioids facing left and right, 18 cm apart) the room's echo (about
+0.35 s) of real voices (SpokenCOCO speakers' words strung into utterances). Smoke test: the ears' level difference
+correlates 0.60 with the talker's side, as in the real rooms; 400 steps (20 s) run in 0.6 s. The tests: the whole
+head lives 30 minutes with eyes and 30 with eyes and ears, tested in four rooms it never lived in, from three
+directions each; then the body changed as a robot's would be (the motor half as strong; the camera turned 15 degrees
+on its mount; the ears' wires swapped), each at once and after 10 minutes. Three seeds running (`organic-orient-sim-s0..2`).

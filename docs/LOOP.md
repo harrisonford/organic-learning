@@ -3411,3 +3411,5 @@ Still Kris's own:
   (`organic-orient-lab-ei0..2`), real rooms (`organic-starss-ei0..2`) and the page exam (`organic-gaze-ei`).
 - 2026-12-03 16:25 Circuit competition: real rooms better with eyes 3/3, ears beat control 3/3, joining adds nothing;
   synthetic sound fails. Kept as an option, not default. Waiting on Kris: imagery for the evoked memory (15:10).
+- 2026-12-03 17:00 Stage 1 begun: simulated room (MuJoCo + pyroomacoustics, pip in .venv); three seeds of the whole
+  head running with body changes (`organic-orient-sim-s0..2`).
