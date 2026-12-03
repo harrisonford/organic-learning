@@ -262,11 +262,25 @@ class CollicularHead:
         C = np.sum(self.cmd_hist[-span:], axis=0) / span * (span * self.dt / self.T_REF)
         self.M[k] += self.map_rate * (C - self.M[k])
 
-    def bind_sound(self, sal, s):
+    def bind_sound(self, sal, s, level=None):
         """Direction cells tied to the sites where something is seen while it sounds; everything decays slowly."""
+        if getattr(self, "bind_sync", False) and level is not None and self.vision:
+            # (2026-12-03 03:48) binding by synchrony: what is seen is tied to the sound where its change rises and falls
+            # with the sound's level over the last second (the colliculus joins sight and sound that coincide in time,
+            # Meredith, Nemitz & Stein 1987; infants link a voice to the face that moves with it, Lewkowicz 2010); the
+            # strongest change at the moment of a sound was, in a real room, as often someone walking as the speaker
+            a = self.dt / 1.0
+            if getattr(self, "sync_c", None) is None:
+                self.sync_c, self.sync_l = sal.copy(), float(level)
+                self.sync_cov = np.zeros_like(sal)
+            dc, dl = sal - self.sync_c, float(level) - self.sync_l
+            self.sync_c += a * dc
+            self.sync_l += a * dl
+            self.sync_cov += a * (dc * dl - self.sync_cov)
+            sal = np.maximum(self.sync_cov, 0.0)
         if not self.learning or s is None or not self.vision:
             return
-        if sal.max() <= 4 * np.median(sal) + 0.05:  # (22:45) nothing stands out in view: nothing to tie the sound to
+        if sal.max() <= 4 * np.median(sal) + 0.05 * (0.0 if getattr(self, "bind_sync", False) else 1.0) or sal.max() <= 0:  # (22:45) nothing stands out in view: nothing to tie the sound to
             return
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise
         v = v / (np.linalg.norm(v) + 1e-6)

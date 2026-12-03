@@ -151,3 +151,19 @@ No gain: in the dark it still beats the control in the same two seeds, and one s
 more on the sound, the cue itself is being measured (experiments/orient_cue.py): how well the ears' level difference
 tells the side of a sound of any class (the head turns to a knock or a phone as much as to a voice, and only speech
 was scored), at every step and at onsets only.
+
+**2026-12-03 03:47 — the cue is good; the map is what is weak.** The two virtual ears' level difference against the
+side of the labelled sounds, head facing front, 24 recordings (experiments/orient_cue.py):
+
+| steps | every step | onsets only |
+|---|---|---|
+| one sound, any class | r 0.67 (44,956 steps) | r 0.75 (12,256) |
+| one sound, speech | r 0.66 (20,910) | r 0.78 (7,429) |
+| any sounds (the mean side of all) | r 0.60 (60,740) | r 0.69 (16,669) |
+
+The 0.16 read at 00:38 was speech alone while other sounds played. The ears do tell the side in real rooms; onsets
+tell it better but are a quarter of the steps, which is why the precedence effect did not pay. What fails is the sound
+map learned from sight: it ties a sound to the strongest change seen at that moment, and in a room that is as often
+someone walking as the one who sounds. Next: binding by synchrony (sight tied to sound where its change rises and falls
+with the sound's level over the last second: organic/orient.py `bind_sync`; `BIND=sync`), and every class of sound
+scored, not speech only (`any_on_yaw`).

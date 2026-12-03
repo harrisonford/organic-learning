@@ -31,6 +31,7 @@ DT, NB, FPS = 0.05, 16, 20
 W_PX, H_PX = 180, 90  # 2 degrees a pixel, 360 x 180 degrees
 SEED = int(E("SEED", 0))
 PRECEDENCE = E("PRECEDENCE", "0") == "1"  # (02:07) direction only at sound onsets
+BIND = E("BIND", "peak")  # (03:48) 'sync': sight tied to sound where its change follows the sound's level
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 EDGES = np.geomspace(150, 10000, NB + 1)
@@ -73,12 +74,12 @@ def ears(x, sr, step, yaw):
     return (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3, level
 
 
-def labels(csv_path):
-    """Speech events: {frame (100 ms): [(azimuth, elevation)]}."""
+def labels(csv_path, classes=(0, 1)):
+    """Speech events (or any `classes`; None: all): {frame (100 ms): [(azimuth, elevation)]}."""
     ev = {}
     for row in csv.reader(open(csv_path)):
         fr, cls = int(row[0]), int(row[1])
-        if cls in (0, 1):
+        if classes is None or cls in classes:
             az, el = float(row[3]), float(row[4])
             ev.setdefault(fr, []).append((az, el))
     return ev
@@ -91,6 +92,7 @@ class Room:
         self.F = frames(glob.glob(os.path.join(D, "video_dev", "**", stem + ".mp4"), recursive=True)[0])
         self.X, self.sr = foa(glob.glob(os.path.join(D, "foa_dev", "**", stem + ".wav"), recursive=True)[0])
         self.ev = labels(glob.glob(os.path.join(D, "metadata_dev", "**", stem + ".csv"), recursive=True)[0])
+        self.ev_all = labels(glob.glob(os.path.join(D, "metadata_dev", "**", stem + ".csv"), recursive=True)[0], None)  # (03:48) every class
         self.steps = min(len(self.F), len(self.X) // int(self.sr * DT))
         self.level_floor = None
 
@@ -116,11 +118,17 @@ class Room:
     def speakers(self, t):
         return self.ev.get(int(t * DT * 10), [])
 
+    def sources(self, t):
+        return self.ev_all.get(int(t * DT * 10), [])
+
 
 def live(head, room, learn, vision=True, hearing=True, other=None):
     """The head lives the recording; returns (steps with speech, steps a speaker in the fovea by yaw, by yaw and pitch)."""
     head.learning, head.vision, head.hearing = learn, vision, hearing
+    head.bind_sync = BIND == "sync"
     sp = on_y = on_yp = 0
+    live.any_n = getattr(live, "any_n", 0)
+    live.any_on = getattr(live, "any_on", 0)
     for t in range(room.steps):
         cm = room.change_map(t, head) if vision else np.zeros(head.cell_dx.shape, np.float32)
         src = other if other is not None else room
@@ -146,7 +154,11 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
         if learn:
             if vision:
                 head.calibrate(room.patches(t, head), cmd)
-            head.bind_sound(sal, sc)
+            head.bind_sound(sal, sc, level if ild is not None or hearing else None)
+        src_all = room.sources(t)
+        if src_all:  # (03:48) any labelled sound, of any class: the head turns to a knock or a phone as to a voice
+            live.any_n += 1
+            live.any_on += any(abs(wrap(az - head.yaw)) <= head.fovea for az, el in src_all)
         spk = room.speakers(t)
         if spk:
             sp += 1
@@ -168,17 +180,19 @@ if __name__ == "__main__":
 
     def test(name, head, wrong_ears=False, **kw):
         tot = [0, 0, 0]
+        live.any_n = live.any_on = 0
         for st in test_stems:
             r = Room(st)
             other = Room(test_stems[(test_stems.index(st) + 1) % len(test_stems)]) if wrong_ears else None
             res = live(head, r, learn=False, other=other, **kw)
             tot = [a + b for a, b in zip(tot, res)]
-        out = {"speech_steps": tot[0], "on_yaw": round(tot[1] / max(1, tot[0]), 3), "on_yaw_pitch": round(tot[2] / max(1, tot[0]), 3)}
+        out = {"speech_steps": tot[0], "on_yaw": round(tot[1] / max(1, tot[0]), 3), "on_yaw_pitch": round(tot[2] / max(1, tot[0]), 3),
+               "any_on_yaw": round(live.any_on / max(1, live.any_n), 3)}
         say(name, out)
         return out
 
     import copy
-    res = {"seed": SEED, "precedence": PRECEDENCE}
+    res = {"seed": SEED, "precedence": PRECEDENCE, "bind": BIND}
     h = CollicularHead(n_bands=NB, seed=SEED, babble=120.0)
     res["born_both"] = test("born, eyes and ears", copy.deepcopy(h))
     hv = copy.deepcopy(h)
