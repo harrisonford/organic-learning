@@ -3377,3 +3377,7 @@ Still Kris's own:
   the speaker in the dark 0.19 / 0.21 / 0.19 against its control's 0.10 / 0.09 / 0.10 (3/3 seeds), and with both senses
   0.18 / 0.16 / 0.17, at least sight alone's level. Running: the page's whole head in real rooms (`organic-starss-f0..2`)
   and on the synthetic questions (`organic-orient-lab-full0..2`).
+- 2026-12-03 08:53 The page's head in real rooms: with eyes 0.44 / 0.16 / 0.33 on speakers (in azimuth and height 0.34 /
+  0.13 / 0.24, from 0.05-0.07 with the first head); with ears its tilt runs away (one seed lost). Running the sound placed
+  at the head's level (`organic-starss-h0..2`, `organic-orient-lab-hz0..2`). The live page is not affected (it hears
+  one channel; the head there has no hearing).
