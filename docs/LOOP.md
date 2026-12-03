@@ -3370,3 +3370,6 @@ Still Kris's own:
   0.82; median clip 0.95-0.97 against 0.92), and moves kid-a live's eye since 06:57** (drop-in orient.conf; checked
   with 5 s of test frames: gaze flows, no errors). Sound map with a 50 s mean for the cells: side right 0.71 of moments
   from 0.63; next the full real-room test with it. Load note: gaze exams take 7 cores each; cap threads next time.
+- 2026-12-03 07:02 Morning report emailed. PUBLISH.md updated (the night's orienting result). Running: the real-room
+  test with the cells' 50 s mean (`organic-starss-m0..2`, threads capped at 2). Waiting on Kris: does his headset give
+  two channels; a 10-15 min stereo video of him talking and moving.
