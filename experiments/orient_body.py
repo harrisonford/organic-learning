@@ -53,7 +53,8 @@ def life(h, body, minutes, seed, learn_head=True):
         ppl = room.people_from_head()
         talk = [p for p in ppl if p[2]]
         rec.append((body.chan[:, 1].max(), body.chan[:, 2].max(), body.shutdowns, bool(talk) and abs(talk[0][0]) <= h.fovea, bool(talk),
-                    float(body.g.mean()), float(np.linalg.norm(h.v)), float(body.M.max()), float(body.Th.max()), float(body.MF.max())))
+                    float(body.g.mean()), float(np.linalg.norm(h.v)), float(body.M.max()), float(body.Th.max()), float(body.MF.max()),
+                    body.chan.copy(), body.g.copy()))
     return rec
 
 
@@ -108,5 +109,31 @@ if __name__ == "__main__":
         rec = life(copy.deepcopy(hc), b, LIFE_MIN / 3, SEED + 7, learn_head=False)
         res["grown, not blocked (same room)"] = read(rec)
         say("block after learning", res["block after learning"], "| not blocked", res["grown, not blocked (same room)"])
+    if grown is not None and E("CONTROLS") == "1":
+        # (20:40) the controls the survey asks for: the learner's own life recorded, then (a) a new learner whose
+        # channels replay that recording (contingency degraded), (b) a head yoked to the learner's vigor over time
+        # (less vigor overall, without vigor's dependence on what is felt), (c) occlusion: after a bout, metabolites do
+        # not clear for two minutes (vigor should stay down in the grown head, not in a newborn's)
+        rec_l = life(copy.deepcopy(h), NeckBody(seed=SEED), LIFE_MIN, SEED + 5)
+        chans, gs = np.stack([r[10] for r in rec_l]), np.stack([r[11] for r in rec_l])
+        b = NeckBody(seed=SEED + 50)
+        b.replay = chans
+        res["learner, afferents replayed from another life"] = read(life(copy.deepcopy(h), b, LIFE_MIN, SEED + 8))
+        say("replayed", res["learner, afferents replayed from another life"])
+        b = NeckBody(seed=SEED + 60, learn=False)
+        b.yoke = gs
+        res["yoked to the learner's vigor"] = read(life(copy.deepcopy(h), b, LIFE_MIN, SEED + 8))
+        say("yoked", res["yoked to the learner's vigor"])
+        for who, bb in (("grown", copy.deepcopy(grown[1])), ("newborn", NeckBody(seed=SEED, learn=False))):
+            bb.learn = False
+            bb.M[:] = 1.2
+            bb.A_long[:] = 0.3
+            bb.occlude = True
+            r2 = life(copy.deepcopy(grown[0]), bb, 2.0, SEED + 9, learn_head=False)
+            res[f"occlusion, {who}"] = {"vigor": round(float(np.mean([r[5] for r in r2])), 3), "fatigue_ch": round(float(np.mean([r[0] for r in r2])), 3)}
+            say(f"occlusion, {who}", res[f"occlusion, {who}"])
+    for k in list(res):
+        if isinstance(res[k], dict):
+            res[k] = {kk: vv for kk, vv in res[k].items()}
     open("out/bench/orient_body.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

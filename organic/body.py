@@ -104,6 +104,9 @@ class NeckBody:
             else:
                 self.xi[i] = 0.0
             self.g[i] = float(np.clip(g + self.xi[i], 0.0, 1.0))
+            if getattr(self, "yoke", None) is not None:
+                # (control) the vigor another head had at this moment, whatever this head feels (yoked)
+                self.g[i] = float(self.yoke[getattr(self, "t_step", 0) % len(self.yoke)][i])
             self.elig[i] = np.exp(-self.dt / self.elig_tau) * self.elig[i] + self.xi[i] * g * (1 - g) * x
             gain = self.g[i]
             if self.brake and not self.severed:
@@ -156,6 +159,11 @@ class NeckBody:
         ache = np.maximum(self.M - self.theta_a, 0.0) * 2.0
         hot = np.maximum(self.Th - self.theta_h, 0.0) * 4.0 + np.maximum(dTh, 0.0) * 30.0
         self.chan = np.stack([effort_ch, fatigue, ache, hot], 1)
+        self.t_step = getattr(self, "t_step", 0) + 1
+        if getattr(self, "replay", None) is not None:
+            # (control) the channels replay another life's recording: the same statistics, no relation to this
+            # head's actions (docs/RESEARCH_BODY_SIGNALS.md 7.6, contingency degraded)
+            self.chan = self.replay[self.t_step % len(self.replay)].copy()
         # what looking pays, and the scene's interest (both seen by the head)
         self.look_avg += dt / 60.0 * (look - self.look_avg)
         # reward: looking, and the innate aversion of ache and hot (a level); fatigue not in it
