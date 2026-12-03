@@ -137,3 +137,17 @@ many things sound at once and the walls return every sound: the ears' level diff
 speaker's azimuth but 0.16 over all speech moments (00:38). Next, from biology: the precedence effect (direction read
 from the onset of a sound, before its echoes arrive: Litovsky et al. 1999), so the ears report a direction only when
 a sound begins.
+
+**2026-12-03 03:24 — the precedence effect (the ears report a direction only at a sound's onset, the level a nat above
+its half-second mean; `PRECEDENCE=1`), same recordings and seeds; without → with:**
+
+| | s0 | s1 | s2 |
+|---|---|---|---|
+| lived with eyes and ears, tested with both | 0.10 → 0.12 | 0.13 → 0.12 | 0.15 → 0.11 |
+| same, camera dark | 0.09 → 0.08 | 0.11 → 0.12 | 0.16 → 0.10 |
+| control: camera dark, ears hearing another recording | 0.13 → 0.12 | 0.09 → 0.09 | 0.09 → 0.08 |
+
+No gain: in the dark it still beats the control in the same two seeds, and one seed fell. Not adopted. Before trying
+more on the sound, the cue itself is being measured (experiments/orient_cue.py): how well the ears' level difference
+tells the side of a sound of any class (the head turns to a knock or a phone as much as to a voice, and only speech
+was scored), at every step and at onsets only.

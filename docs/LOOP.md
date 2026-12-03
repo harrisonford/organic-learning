@@ -3353,3 +3353,7 @@ Still Kris's own:
   the command, not from what the body did (a turn that moved nothing), so the neck now reports the movement carried
   out (proprioception; organic/orient.py CameraNeck). kid-a live: an ORIENT switch (off) lets the learned head move
   the eye's window (organic/stream.py `orient_neck`).
+- 2026-12-03 03:24 Precedence effect in real rooms: no gain (EXPERIMENT_ORIENTING.md), not adopted. Running: the cue's
+  quality in real rooms (experiments/orient_cue.py, `organic-orient-cue`), and the page's gaze exam (30 clips of one
+  person speaking to a camera) with the page's eye and with the learned head moving the window, born on the page
+  (`organic-gaze-base`, `organic-gaze-born`). The neck now holds the window between frames too (organic/stream.py).
