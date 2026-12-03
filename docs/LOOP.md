@@ -3346,3 +3346,10 @@ Still Kris's own:
   videos as a laptop camera, a window of half the frame moved by the head; still window, born head and a head
   calibrated in the synthetic world, then each after living in 30 camera crops; three seeds: `organic-cam-s0..2`).
   Memory near the floor while all six run.
+- 2026-12-03 03:03 Flat camera, first tests (speaker inside the window while in the camera's view, 8-10 unseen
+  recordings): still window 0.008 / 0.42 / 0.00; born head 0.013 / 0.22 / 0.002; head calibrated in the synthetic
+  world 0.011 / 0.21 / 0.001. The numbers swing with where the speakers stand, so the next runs report a window placed
+  anywhere as the chance level. A flaw found in the body: at the frame's edge the neck stopped but the map learned from
+  the command, not from what the body did (a turn that moved nothing), so the neck now reports the movement carried
+  out (proprioception; organic/orient.py CameraNeck). kid-a live: an ORIENT switch (off) lets the learned head move
+  the eye's window (organic/stream.py `orient_neck`).
