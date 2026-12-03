@@ -792,3 +792,11 @@ same hour yoked, the offset weight learning in both.
      fixed (the heard channel reads the sounds in mind; the word's end is in its plan), and through the page: 7/20,
      "hearing" 0.0 in silence. Honest note: the forms still hold each word's spelling as a template; what changed is that
      production is key by key, can copy what it never read, can blend and slip, and babbles.
+- **2026-12-03 06:57: the eye's window is moved by a learned head** (Kris, 2026-12-02: language shelved, movement of
+  the eyes and neck with hearing first; docs/EXPERIMENT_ORIENTING.md). A colliculus-like motor map (organic/orient.py
+  `CollicularHead` on a `CameraNeck`), born rough, calibrated by its own movements for 30 minutes in a synthetic 360
+  degree world, babbling as turns and holds, its fovea holding what it has been watching, carried to the page's camera
+  where it keeps calibrating. On the page's gaze exam (30 clips of one person speaking to a camera) it matches the
+  hand-built eye on three seeds: the face in the window 0.80 / 0.81 / 0.81 against 0.82, the typical clip 0.95-0.97
+  against 0.92. Switch: drop-in orient.conf (`ORIENT`); the race of nine places and pursuit still run but do not place
+  the window. Hearing does not move it yet (the page sends one channel; a two-microphone headset would give the side).
