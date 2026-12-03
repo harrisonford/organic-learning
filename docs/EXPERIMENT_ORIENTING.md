@@ -433,3 +433,21 @@ Munoz & Wurtz 1993 (J Neurophysiol 70: 559): rostral colliculus cells that fire 
 saccades; their role is debated (a microsaccade account competes), which the fixation hold here does not settle.
 Middlebrooks & Green 1991 (Annu Rev Psychol 42: 135): interaural differences give azimuth, the pinnae's spectral cues
 give elevation (read through citing papers).
+
+**13:10 — fresh lives with the whole head (turns and holds, the fixation zone, the 50 s mean, proprioception, the
+sound at the head's level turning the neck only), three directions; s0 / s1 / s2 (azimuth and height in brackets):**
+
+| | |
+|---|---|
+| born | 0.19 / 0.21 / 0.23 (0.11 / 0.13 / 0.13) |
+| lived with eyes only, tested with eyes | 0.31 / 0.25 / 0.34 (0.23 / 0.19 / 0.18) |
+| lived with eyes and ears, tested with both | 0.15 / 0.18 / **0.46** (0.14 / 0.15 / 0.25) |
+| same, camera dark | 0.12 / **0.14** / **0.39** (0.10 / 0.07 / 0.23) |
+| control: camera dark, ears from another recording | 0.17 / 0.07 / 0.05 |
+| tilt at its stop | 0.00-0.01 |
+
+The tilt is kept on fresh lives too. But the sound map is not reliable from one life to the next: in the dark the
+ears beat their control in two seeds of three here (by eight times in s2), where the kept heads of 11:46 beat it in
+all three, strongest in s0; and adding the ears to sight helped in one seed and cost in two. Whether a life's sound map
+comes out good is, so far, chance. Reading each kept head's map against where sounds are (experiments/orient_mapread.py)
+before changing anything.
