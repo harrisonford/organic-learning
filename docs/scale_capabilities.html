@@ -18,7 +18,7 @@
 body { background: var(--bg); color: var(--fg); font-family: var(--font); margin: 0; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
 h1 { font-size: 32px; font-weight: 800; margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 24px; font-size: 17px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 .box { overflow-x: auto; }
@@ -33,22 +33,22 @@ svg text { font-family: var(--font); }
     <span><i style="background:var(--comm)"></i>Communication</span>
     <span><i style="background:var(--world)"></i>World knowledge</span>
   </div>
-  <div class="box"><svg id="chart" role="img" aria-label="Six animals by neuron count with their capabilities: the worm learns by association; the fruit fly finds sounds and places and adapts to injury; the bee learns same and different; the mouse maps space; the raven counts, makes tools and plans; humans have language. kid-a sits between the worm and the fly; the next milestone is the fly."></svg></div>
+  <div class="box"><svg id="chart" role="img" aria-label="Six animals by neuron count, each with its defining capability: the worm learns, the fruit fly navigates, the bee forms concepts, the mouse maps space, the raven makes tools, humans have language. kid-a sits between the worm and the fly; the next milestone is the fly."></svg></div>
 </div>
 
 <script>
 const ANIMALS = [
-  ['C. elegans', 302, [['learn', 'habituates'], ['learn', 'associates'], ['move', 'follows smells']]],
-  ['kid-a', 25000, [['learn', 'ignores noise'], ['learn', 'sound ↔ sight'], ['comm', 'types words']], true],
-  ['Fruit fly', 139255, [['move', 'learns places'], ['move', 'finds sounds'], ['move', 'adapts body']]],
-  ['Honeybee', 960000, [['move', 'navigates'], ['comm', 'dances'], ['world', 'same / different']]],
-  ['Mouse', 7.1e7, [['move', 'maps space'], ['move', 'adapts gait']]],
-  ['Raven', 2.17e9, [['world', 'counts'], ['world', 'makes tools'], ['world', 'plans ahead']]],
-  ['Human', 8.6e10, [['comm', 'language'], ['world', 'abstract thought']]],
+  ['C. elegans', 302, 'learn', 'learns'],
+  ['kid-a', 25000, null, null, true],
+  ['Fruit fly', 139255, 'move', 'navigates'],
+  ['Honeybee', 960000, 'world', 'concepts'],
+  ['Mouse', 7.1e7, 'move', 'maps space'],
+  ['Raven', 2.17e9, 'world', 'makes tools'],
+  ['Human', 8.6e10, 'comm', 'language'],
 ];
 const NEXT = 'Fruit fly';
-const W = 1140, H = 640, LEFT = 100, RIGHT = 150, TOP = 40, BOTTOM = 70;
-const ymin = 2, ymax = 12.4;
+const W = 1140, H = 620, LEFT = 120, RIGHT = 150, TOP = 50, BOTTOM = 70;
+const ymin = 2, ymax = 11.5;
 const Y = n => TOP + (H - TOP - BOTTOM) * (1 - (Math.log10(n) - ymin) / (ymax - ymin));
 const step = (W - LEFT - RIGHT) / ANIMALS.length;
 const X = i => LEFT + step * (i + 0.25);
@@ -60,21 +60,19 @@ svg.setAttribute('width', W);
 svg.style.maxWidth = '100%'; svg.style.minWidth = '960px'; svg.style.height = 'auto';
 for (const [p, t] of [[2, '100'], [5, '100k'], [8, '100M'], [11, '100B']]) {
   el('line', {x1: LEFT, x2: W - RIGHT, y1: Y(10 ** p), y2: Y(10 ** p), stroke: 'var(--faint)', 'stroke-width': 1});
-  el('text', {x: LEFT - 12, y: Y(10 ** p) + 5, fill: 'var(--muted)', 'font-size': 14, 'text-anchor': 'end'}, t);
+  el('text', {x: LEFT - 14, y: Y(10 ** p) + 6, fill: 'var(--muted)', 'font-size': 18, 'text-anchor': 'end'}, t);
 }
-el('text', {x: 22, y: (TOP + H - BOTTOM) / 2, fill: 'var(--muted)', 'font-size': 14, 'text-anchor': 'middle', transform: `rotate(-90 22 ${(TOP + H - BOTTOM) / 2})`}, 'neurons');
-ANIMALS.forEach(([name, n, caps, ours], i) => {
+el('text', {x: 26, y: (TOP + H - BOTTOM) / 2, fill: 'var(--muted)', 'font-size': 18, 'text-anchor': 'middle', transform: `rotate(-90 26 ${(TOP + H - BOTTOM) / 2})`}, 'neurons');
+ANIMALS.forEach(([name, n, cat, label, ours], i) => {
   const x = X(i), y0 = Y(n);
   if (ours || name === NEXT) {
     el('line', {x1: x, x2: x, y1: TOP - 10, y2: H - BOTTOM, stroke: ours ? 'var(--fg)' : 'var(--muted)', 'stroke-width': ours ? 2 : 1.5, 'stroke-dasharray': ours ? '' : '6 6', opacity: 0.8});
-    if (!ours) el('text', {x: x + 8, y: TOP, fill: 'var(--muted)', 'font-size': 14}, 'next');
+    if (!ours) el('text', {x: x + 10, y: TOP, fill: 'var(--muted)', 'font-size': 17}, 'next');
   }
-  el('line', {x1: x - 16, x2: x + 16, y1: y0, y2: y0, stroke: ours ? 'var(--fg)' : 'var(--muted)', 'stroke-width': 3});
-  caps.forEach(([cat, label], j) => {
-    const cy = y0 - 22 - j * 26;
-    el('circle', {cx: x, cy, r: 8, fill: `var(--${cat})`, stroke: 'var(--bg)', 'stroke-width': 2});
-    el('text', {x: x + 15, y: cy + 5, fill: 'var(--fg)', 'font-size': 15}, label);
-  });
-  el('text', {x, y: H - BOTTOM + 30, fill: ours ? 'var(--fg)' : 'var(--muted)', 'font-size': 16, 'font-weight': ours ? 800 : 600, 'text-anchor': 'middle'}, name);
+  if (cat) {
+    el('circle', {cx: x, cy: y0, r: 12, fill: `var(--${cat})`});
+    el('text', {x: x + 22, y: y0 + 6, fill: 'var(--fg)', 'font-size': 19, 'font-weight': 600}, label);
+  }
+  el('text', {x, y: H - BOTTOM + 36, fill: ours ? 'var(--fg)' : 'var(--muted)', 'font-size': 18, 'font-weight': ours ? 800 : 600, 'text-anchor': 'middle'}, name);
 });
 </script>
