@@ -3334,3 +3334,7 @@ Still Kris's own:
   azimuth as experiments/orient_starss.py reads them (motion at a lone labelled speaker's place 3.8 times the frame's mean
   under that reading, 1.8 under the mirror one). Running the head in real rooms, three seeds (each lives in 40 recordings,
   is tested on 8 others): `organic-starss-s0..2`.
+- 2026-12-03 01:41 Real rooms (STARSS23), first half: a speaker within the fovea's +-15 degrees of azimuth while they
+  speak, on 8 recordings never lived in: born 0.08 / 0.09 / 0.16 → after living in 40 recordings with eyes only 0.17 /
+  0.13 / 0.19 (azimuth and height 0.03 / 0.02 / 0.04 → 0.05 / 0.04 / 0.07); a head pointing anywhere would have the
+  speaker in azimuth about 0.08 of the time. Eyes-and-ears life and its tests running.
