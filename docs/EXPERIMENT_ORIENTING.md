@@ -528,3 +528,19 @@ seeds where it applies.
   fields in the colliculus are broad too, so a circuit that is to carry sound needs another reading of "stands out"
   (or sight and sound in separate layers that meet, as the colliculus's superficial and deep layers do). Not adopted;
   real rooms still running for the record.
+
+**16:25 — the circuit in real rooms (fresh lives, three directions; s0 / s1 / s2; azimuth, and azimuth and height in
+brackets), against the formula (14:34):**
+
+| | formula | circuit |
+|---|---|---|
+| lived with eyes only, tested with eyes | 0.31 / 0.25 / 0.34 (0.23 / 0.19 / 0.18) | **0.42 / 0.26 / 0.35 (0.37 / 0.21 / 0.20)** |
+| lived with eyes and ears, tested with both | 0.27 / 0.23 / 0.52 (0.24 / 0.21 / 0.31) | 0.37 / 0.22 / 0.28 (0.34 / 0.20 / 0.21) |
+| same, camera dark | 0.23 / 0.20 / 0.49 | 0.32 / 0.18 / 0.23 |
+| control: camera dark, ears from another recording | 0.16 / 0.03 / 0.04 | 0.13 / 0.04 / 0.10 |
+
+In real rooms the circuit is better with the eyes on all three seeds, and its ears beat their control on all three in
+the dark (2.5, 4 and 2.3 times), but joining the ears to sight no longer adds to sight alone. With the synthetic
+world's broad sound map it failed (15:28). The circuit is the more biological of the two and is kept as an option
+(`ei_map`); the formula stays the default until a circuit carries a broad auditory map too (next to try: sight and
+sound in their own layers, each normalized within itself, meeting in a deep multisensory layer, as in the colliculus).

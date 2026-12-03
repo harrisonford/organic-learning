@@ -3409,3 +3409,5 @@ Still Kris's own:
   second. Asked Kris whether to iterate the neuron with separate excitatory and inhibitory cells first (14:15).
 - 2026-12-03 15:06 The map's competition as an excitatory-inhibitory circuit (`ei_map`): running in the synthetic lab
   (`organic-orient-lab-ei0..2`), real rooms (`organic-starss-ei0..2`) and the page exam (`organic-gaze-ei`).
+- 2026-12-03 16:25 Circuit competition: real rooms better with eyes 3/3, ears beat control 3/3, joining adds nothing;
+  synthetic sound fails. Kept as an option, not default. Waiting on Kris: imagery for the evoked memory (15:10).
