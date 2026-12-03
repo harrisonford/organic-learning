@@ -18,6 +18,7 @@ h = CollicularHead(n_bands=16, seed=SEED, babble=120.0)
 h.hearing = False
 h.babble_saccades = E("BABBLE_SACCADES", "0") == "1"
 h.fixation_hold = E("FIXATION", "0") == "1"  # (05:09) the fovea's pool holds the gaze
+h.ei_map = E("EI_MAP", "0") == "1"  # (15:05) the map's competition as an excitatory-inhibitory circuit
 lab["run"](h, lab["World"](SEED + 2), MIN, learn=True)
 print("calibration (gain x, gain y, r):", lab["calibration"](h), flush=True)
 h.cmd_hist, h.patch_hist = [], []

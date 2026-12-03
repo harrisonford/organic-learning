@@ -231,8 +231,20 @@ class CollicularHead:
             self.fix_in = getattr(self, "fix_in", 0.0) + a * (float(e[fov].mean()) - getattr(self, "fix_in", 0.0))
             self.fix_all = getattr(self, "fix_all", 0.0) + a * (float(e.mean()) - getattr(self, "fix_all", 0.0))
             holding = self.fix_in > self.fix_all
-        if e.max() > 4 * np.median(e) + 0.05:
-            w = (e / e.max()) ** 8
+        bump = None
+        if getattr(self, "ei_map", False):
+            # (2026-12-03 15:06) the map's competition as a circuit, not a formula: each site is an excitatory unit
+            # that excites its neighbours (a Gaussian of one site) and drives one shared pool of inhibitory cells, which
+            # holds every site back by the map's total activity (an Amari field; the colliculus's local excitation and
+            # wide inhibition: Trappenberg et al. 2001; inhibitory cells apart from excitatory ones, as Dale's law has
+            # them). Its rest state replaces the eighth power and the "four times the median" test: a lone strong place
+            # keeps a bump of activity, many weak ones hold each other down.
+            E = self._ei_settle(e)
+            self.ei_E = E
+            if E.max() > 0:
+                bump = E
+        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > 4 * np.median(e) + 0.05):
+            w = bump if bump is not None else (e / e.max()) ** 8
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
             if getattr(self, "sound_yaw_only", False):
                 # (2026-12-03 11:46) a sound tells the side, not the height (two ears without pinnae), so the turn it
@@ -240,11 +252,13 @@ class CollicularHead:
                 # through the map's rows, any sound pulled the tilt by the rows' own calibration (in a kept head the
                 # two middle rows command +0.15 on average: +3 degrees a turn), and after a life with ears the tilt
                 # sat at its stop 0.9 of the time, whatever the sound's rows (10:44, 11:46)
-                if self.vision and sal.max() > 4 * np.median(sal) + 0.05:
+                wv = None
+                if self.vision and getattr(self, "ei_map", False):
+                    Ev = self._ei_settle(sal)
+                    wv = Ev if Ev.max() > 0 else None
+                elif self.vision and sal.max() > 4 * np.median(sal) + 0.05:
                     wv = (sal / sal.max()) ** 8
-                    cmd = np.array([cmd[0], float((wv * self.M[:, 1]).sum() / wv.sum())], np.float32)
-                else:
-                    cmd = np.array([cmd[0], 0.0], np.float32)
+                cmd = np.array([cmd[0], float((wv * self.M[:, 1]).sum() / wv.sum()) if wv is not None else 0.0], np.float32)
         elif holding:
             cmd = np.zeros(2, np.float32)
         elif getattr(self, "babble_saccades", False):
@@ -289,6 +303,28 @@ class CollicularHead:
             cmd[1] *= max(0.0, float(moved / asked)) if abs(asked) > 1e-9 else 1.0
             self.v[1] = 0.0
         return cmd
+
+    def _ei_settle(self, x, a=0.18, self_e=0.6, g=1.0, th=3.0, iters=60):
+        """(15:06) The rest state of the map's excitatory sites: their input divided by the map's mean (the shared
+        inhibitory pool's divisive normalization: Carandini & Heeger 2012), less a resting threshold of three times
+        the mean, plus each site's own recurrent excitation and its neighbours' (a Gaussian of one site), less the
+        shared inhibition of all the active sites (Dale's law: the inhibition is its own cells, driven by the total).
+        Read on test inputs (15:06): noise and broad change leave nothing active; one place a quarter above the noise
+        keeps a bump; of two distant places the stronger alone survives (0.5 against 0.4); two neighbouring places
+        share the bump, so the turn lands between them, as the colliculus's averaging saccades do for near targets
+        (Ottes et al. 1984). Sixty damped steps."""
+        if getattr(self, "K_ei", None) is None:
+            gx, gy = self.grid
+            yy, xx = np.divmod(np.arange(self.n), gx)
+            d2 = (yy[:, None] - yy[None, :]) ** 2 + (xx[:, None] - xx[None, :]) ** 2
+            self.K_ei = np.exp(-d2 / 2.0).astype(np.float32)
+            np.fill_diagonal(self.K_ei, 0.0)
+        x = np.asarray(x, np.float32)
+        x = x / (x.mean() + 0.01)
+        E = np.zeros(self.n, np.float32)
+        for _ in range(iters):
+            E = 0.5 * E + 0.5 * np.maximum(x - th + a * (self.K_ei @ E) + self_e * E - g * E.sum(), 0.0)
+        return E
 
     def calibrate(self, patches, cmd, window=60, spans=(10, 30)):
         """Reafference: the fovea's content now against each site's content some steps ago (several spans, so that far

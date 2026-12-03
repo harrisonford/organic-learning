@@ -505,3 +505,13 @@ look at what changes, a rough map, turns and holds, the fixation zone, proprioce
 
 **14:34 — the page's exam, turns counted from rest:** 1.10 turns a second (a fixation 0.91 s; the page's old eye 0.84
 jumps a second, an infant of ten weeks about 1.6), the face in the window 0.80 as before.
+
+**15:06 — the map's competition as a circuit (`ei_map`; the neuron iteration Kris was offered at 14:15, applied first
+where the head has its one formula).** The eighth power and the "four times the median" test are replaced by the rest
+state of the map's own excitatory and inhibitory cells: input divided by the map's mean (the inhibitory pool's divisive
+normalization), a resting threshold, each site's recurrent and neighbours' excitation, and shared inhibition from all
+active sites (organic/orient.py `_ei_settle`). On test inputs: noise and broad change leave nothing active; a place a
+quarter above the noise keeps a bump; of two distant places only the stronger survives; two neighbouring places share
+the bump and the turn lands between them, as the colliculus's averaging saccades do for near targets (Ottes et al.
+1984). Running: the five synthetic questions, real rooms (fresh lives, three directions) and the page's exam, three
+seeds where it applies.

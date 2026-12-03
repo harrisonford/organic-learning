@@ -3407,3 +3407,5 @@ Still Kris's own:
 - 2026-12-03 14:34 **Scaling makes real-room sound hold on fresh lives, 3/3 seeds**: dark 0.23 / 0.20 / 0.49 against
   control 0.16 / 0.03 / 0.04; both senses beat eyes alone in azimuth and height on all three. Page exam: 1.10 turns a
   second. Asked Kris whether to iterate the neuron with separate excitatory and inhibitory cells first (14:15).
+- 2026-12-03 15:06 The map's competition as an excitatory-inhibitory circuit (`ei_map`): running in the synthetic lab
+  (`organic-orient-lab-ei0..2`), real rooms (`organic-starss-ei0..2`) and the page exam (`organic-gaze-ei`).

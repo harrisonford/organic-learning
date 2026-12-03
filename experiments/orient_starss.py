@@ -220,6 +220,8 @@ if __name__ == "__main__":
     res["sound_yaw_only"] = h.sound_yaw_only
     h.sound_scaling = E("SOUND_SCALING", "0") == "1"  # (13:32) each site's sound weights held to one norm
     res["sound_scaling"] = h.sound_scaling
+    h.ei_map = E("EI_MAP", "0") == "1"  # (15:05) the map's competition as an excitatory-inhibitory circuit
+    res["ei_map"] = h.ei_map
     if E("TEST_FROM"):
         # (11:46) read a kept head's tests again (after its life with ears), with the switches given here
         hb = pickle.load(open(f"out/bench/heads/{E('TEST_FROM')}_s{SEED}_both.pkl", "rb"))
