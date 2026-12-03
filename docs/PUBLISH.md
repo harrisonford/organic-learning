@@ -498,3 +498,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
      even with the room given: a negative, and the reason the exams and the page disagreed.
   11. Its keys at the pace it met them: each word form keeps how long its keys took when it was met (in childhood, while
      the word was said), and types it in that time (0.4-0.7 s a word, not a fixed pace a key).
+
+## Update, 2026-12-02: a new title and framing (Kris, after the first meeting with colleagues)
+- **Title**: *Exploring Emergent Intelligence through Organic Learning*. The paper reports the first stages of emergent
+  abilities: what emerges with no training signal for it, how it generalises and how it adapts. Movement (orienting)
+  comes first as the next result (docs/EXPERIMENT_ORIENTING.md); the language results so far (hearing, binding,
+  typing, turns) are the stage after it; world knowledge is beyond this paper.
+- Every claim keeps its control and three seeds; a scale-versus-capability chart across animals places the learner.

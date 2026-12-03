@@ -77,3 +77,21 @@ Middle (weeks), the developing brain, which is to replace the page's brain when 
 Presentable, proposed: a known thing named right by voice half the time; an answer about a second after you stop,
 without cutting in; pictures that come up calmly and match; a normal room's noise ignored; and the page behaving as its
 exams say.
+
+## 2026-12-02: the emergence program (after the first meeting with the robotics and neuroscience colleagues)
+
+The paper becomes the first stages of emergent abilities: *Exploring Emergent Intelligence through Organic Learning*.
+What we want to show is the minimal process in which a capability **emerges** (no training signal for it, no
+controller written by hand), **generalises** (to people, places and voices never met) and **adapts** (a sense added, a
+sense taken away, a body changed). The order follows the animals: **movement first** (orienting to who speaks or moves:
+docs/EXPERIMENT_ORIENTING.md), then **language** (what exists now: words heard, read and typed key by key), then
+**world knowledge** (the corvid level: causes, tools, plans). A chart of brain scale against capabilities across
+animals, with our brains placed on it and the milestones to reach, is the map (the artifact "Scale and capabilities").
+
+Next, in order:
+1. Orienting, stage 0: a virtual neck on the page's camera, sound direction from two microphones, the motor side learned
+   by babbling and an intrinsic signal; three tests (a sense added, removed, the body changed), three seeds.
+2. The repository put in order (docs/INDEX.md, docs/ARCHITECTURE.md, the bibliography brought up to date).
+3. Orienting, stage 1: a simulated room (MuJoCo and pyroomacoustics), body signals (heat, effort) as senses.
+4. Orienting, stage 2: the real neck with the robotics lab.
+5. Finer neurons, measured like any mechanism (docs/ARCHITECTURE.md, "Iterating the neuron itself").
