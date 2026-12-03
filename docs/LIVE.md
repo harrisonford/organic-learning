@@ -826,3 +826,19 @@ same hour yoked, the offset weight learning in both.
     al. 2010). Candidate when language returns: spellings only in learned weights.
   - *The hand's key chain*: transition strengths counted from what it read: synaptic statistics. *Pace*: one learned
     duration per word. Both biological in kind.
+- **2026-12-03 19:05: the evoked picture is drawn by the brain's own feedback (Kris 15:10, 18:40: "si arregla")**
+  (organic/imagery.py; switch `IMAGERY=1`, drop-in imagery.conf). Feedback synapses run from the visual code back to a
+  coarse 24 x 24 picture at the eye's first stage, learned by Hebb's covariance rule while it sees (its childhood's
+  66,128 views first, then the page's): each unit's feedback is what the picture does on average when that unit is
+  up. Imagery is the same feedback driven by a code a sound or letters called up (top-down reactivation of early
+  visual cortex: Pearson 2019; Vetter, Smith & Muckli 2014). On 500 childhood views it never learned from, what it
+  draws from their codes matches their pictures' departure from the usual picture at r 0.69 (median; quartiles 0.61 /
+  0.78): the colour layout and gist, blurred as the code is. **No pictures are kept any more**: the childhood's library
+  (667 MB of JPEG) is no longer loaded and the page keeps no thumbnails. How far a recall stands out is now the size
+  of what the feedback draws against its usual sizes.
+- 2026-12-03 19:05: word forms without stored spellings are built (organic/word_forms.py `to_perceptual`, switch
+  `WORDS_PERCEPTUAL=1`, not yet on): each form unit's synapses from key-at-place cells hold its word, learned as the
+  running mean of the runs it recognised; a run is recognised by the closest unit (cosine >= 0.9) and a run no unit
+  knows recruits a weak unit that becomes a form on the second recognition (letter-position coding of written words:
+  Dehaene et al. 2005; Grainger & van Heuven 2003); a form's spelling is read out of its synapses. The typing exam with
+  and without it is running before it goes on the page.
