@@ -290,3 +290,21 @@ still run beside it but no longer place the window. Back: remove the drop-in ori
 
 Better (the map's side right 0.71-0.76 of all moments from 0.63), still far from its teacher. To be run through the
 whole real-room test (orienting in the dark against the control) with the 50 s mean.
+
+**08:00 — sound works in real rooms: the direction cells read against their usual activity over 50 s, not 5 s
+(`S_MEAN_RATE=0.001`), same recordings and seeds; s0 / s1 / s2, a speaker within +-15 degrees (any labelled sound):**
+
+| | 5 s (02:07) | 50 s |
+|---|---|---|
+| lived with eyes only, tested with eyes | 0.17 / 0.13 / 0.19 | 0.17 / 0.13 / 0.19 (the same life) |
+| lived with eyes and ears, tested with both | 0.10 / 0.13 / 0.15 | **0.18 / 0.16 / 0.17** (0.21 / 0.20 / 0.25) |
+| same, **camera dark** | 0.09 / 0.11 / 0.16 | **0.19 / 0.21 / 0.19** (0.21 / 0.24 / 0.26) |
+| control: camera dark, ears from another recording | 0.13 / 0.09 / 0.09 | 0.10 / 0.09 / 0.10 (0.10 / 0.15 / 0.13) |
+
+**In a real room, in the dark, the head now turns to who speaks twice as often as its control, on all three seeds**,
+as well as it did with its eyes; with both senses it is at least as good as with sight alone (better in one seed).
+The cue was always there and sight taught the right place (03:47, 06:03); what lost it was reading the direction cells
+as departures from the last five seconds, so that a voice that went on from one side stopped counting. Adaptation in
+the auditory pathway is real but its slow component is over tens of seconds to minutes (Dean et al. 2005, 2008); five
+seconds was mine. Next: the page's whole head (turns and holds, the fixation zone, the 50 s mean) in real rooms and on
+the five synthetic questions (running), so that one head answers in every world.

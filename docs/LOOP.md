@@ -3373,3 +3373,7 @@ Still Kris's own:
 - 2026-12-03 07:02 Morning report emailed. PUBLISH.md updated (the night's orienting result). Running: the real-room
   test with the cells' 50 s mean (`organic-starss-m0..2`, threads capped at 2). Waiting on Kris: does his headset give
   two channels; a 10-15 min stereo video of him talking and moving.
+- 2026-12-03 08:00 **Sound works in real rooms**: with the direction cells' usual activity over 50 s, the head turns to
+  the speaker in the dark 0.19 / 0.21 / 0.19 against its control's 0.10 / 0.09 / 0.10 (3/3 seeds), and with both senses
+  0.18 / 0.16 / 0.17, at least sight alone's level. Running: the page's whole head in real rooms (`organic-starss-f0..2`)
+  and on the synthetic questions (`organic-orient-lab-full0..2`).
