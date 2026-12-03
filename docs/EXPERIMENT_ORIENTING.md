@@ -305,6 +305,7 @@ whole real-room test (orienting in the dark against the control) with the 50 s m
 as well as it did with its eyes; with both senses it is at least as good as with sight alone (better in one seed).
 The cue was always there and sight taught the right place (03:47, 06:03); what lost it was reading the direction cells
 as departures from the last five seconds, so that a voice that went on from one side stopped counting. Adaptation in
-the auditory pathway is real but its slow component is over tens of seconds to minutes (Dean et al. 2005, 2008); five
-seconds was mine. Next: the page's whole head (turns and holds, the fixation zone, the 50 s mean) in real rooms and on
+the auditory pathway runs on many time scales at once, from a fraction of a second to tens of seconds (Ulanovsky et al.
+2004), and the coding of spatial cues adapts to their statistics too (Dahmen et al. 2010); the single five-second scale
+was my choice, not biology's (a fast and a slow scale together is the next form to try). Next: the page's whole head (turns and holds, the fixation zone, the 50 s mean) in real rooms and on
 the five synthetic questions (running), so that one head answers in every world.
