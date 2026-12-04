@@ -825,3 +825,26 @@ stays below the room's gift (0.18-0.20); with this eye that may be what an hones
   0.02 / 0.19 at 20, 0.30 / 0.25 / 0.10 at 30, 0.07 / 0.07 / 0.23 at 60, 0.20 / 0.05 / 0.04 at 120. It does reach the
   in-step head's level at single exams and loses it again: out of step, the map is pushed to and fro and does not
   hold, where in step it held for six hours.
+
+**01:10 — which cue governs the turn (experiments/orient_conflict.py; the external review's scene).** Two people in
+rooms never lived in: one stands still and talks without nodding, the other walks in silence; roles change every 45 s.
+Heads raised as always in the ordinary rooms; learning off; s0 / s1 / s2. First rows: the eye fed consecutive frames
+with the learned cancellation; in brackets the same with the room's gift.
+
+| tested with | talker in front | walker in front | first turn toward the talker's side | talker reached within the utterance (begun > 30 degrees away) |
+|---|---|---|---|---|
+| both senses | 0.61 / 0.57 / 0.60 (0.64 / 0.58 / 0.63) | 0.09 / 0.11 / 0.11 (0.09 / 0.14 / 0.11) | 0.87 / 0.72 / 0.79 (0.91 / 0.71 / 0.74) | 0.37 / 0.17 / 0.25 (0.44 / 0.42 / 0.31) |
+| eyes only | 0.12 / 0.12 / 0.12 (0.10 / 0.10 / 0.11) | 0.15 / 0.15 / 0.14 (0.22 / 0.26 / 0.23) | 0.48 / 0.42 / 0.48 (0.49 / 0.48 / 0.48) | 0.05 / 0.04 / 0.04 (0.07 / 0.06 / 0.04) |
+| camera dark | 0.71 / 0.69 / 0.73 (0.74 / 0.70 / 0.75) | 0.08 / 0.09 / 0.09 | 1.00 / 0.86 / 0.85 (1.00 / 0.74 / 0.81) | 0.34 / 0.19 / 0.18 (0.39 / 0.21 / 0.19) |
+
+- **Sound governs.** With a talker who gives sight nothing, the head is on the talker 0.57-0.64 of the talk and on the
+  walker 0.09-0.14; its first turn after an utterance begins goes to the talker's side 0.72-0.91 of the time, within
+  0.05-0.15 s (one to three steps). With eyes alone it follows the walker more than the talker and its first turn is
+  at chance. The nod was not what found the talker in the ordinary rooms' senses-joined scores.
+- **Here sight costs:** in the dark the head is on the talker more (0.69-0.75) than with both senses, on all six
+  heads: the silent walker pulls the eyes away, and nothing in the head yet lets a sound choose among things seen
+  when the sounding one does not move. A limit to keep in view (attention to the sounding object, not only to change).
+- **It often does not get there in time:** of utterances that begin with the talker more than 30 degrees away, the
+  talker is brought in front before the utterance ends in 0.17-0.44 of cases (about 2 s when it is). The high share
+  of time on the talker comes from staying with a talker who stays put (stays of about 2 s, renewed), not from fast
+  acquisition.

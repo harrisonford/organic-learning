@@ -563,3 +563,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
 - **2026-12-03 22:44, caution (Kris)**: no claim on readaptation *times*. The paper may say that in-step copies were
   above out-of-step and frozen ones at exams fixed beforehand; the course to 6 hours, with regressions shown, is
   running, and simulated minutes are not developmental time.
+- **2026-12-04 01:10, after the external review (docs/revisiones_externas/2026-12-03-orientacion.md)**, what stands
+  and what fell (EXPERIMENT_ORIENTING.md 21:11 to 01:10):
+  - *Stands*: the ears add to sight on one adult (age held equal); what teaches the swapped ears is the concordance
+    of sight and sound (in step / 3 s out of step / frozen), and the in-step recalibration, once seen at the 10-minute
+    exam, holds through six hours of exams while the out-of-step map comes and goes (no claim on times: Kris's
+    caution); sound governs the turn when a still talker stands beside a silent walker (first turn to the talker's
+    side 0.72-0.91, eyes alone at chance).
+  - *Fell*: "the head learned what fatigue means" (replayed-afferent and yoked controls match the learner; the
+    infusion lacked its own baseline); the simulator had been handing the head the difference between its own movement
+    and the world's (with raw consecutive frames sight collapses).
+  - *Rebuilt*: its own movement told from the world's by a learned forward model from the command's copy, predictive
+    remapping and retinal slip as the teacher: the senses joined return to the gift's level within the run-to-run
+    spread; sight alone about halfway; turning vision down during turns added nothing.
+  - *Open*: fast acquisition (the talker is reached within the utterance in 0.17-0.44 of far onsets); a sound choosing
+    among seen things; active against passive experience; transfer to held-out bodies with the rules fixed; occlusion.
