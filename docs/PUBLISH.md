@@ -554,3 +554,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   so the fatigue reduction is explained by the innate brake and vigor's time course; no evidence yet that the head
   learned what fatigue means. The body stands as a well-founded model (docs/RESEARCH_BODY_SIGNALS.md) and as an honest
   negative; the next test gives overuse real stakes.
+- **2026-12-03 22:29, what teaches the ear (stage 1; the review's design)**: after the ears' wires are swapped,
+  copies of one adult with sight and sound in step recover between 3 and 10 minutes (0.01-0.05 → 0.15-0.33), with
+  sight 3 s behind sound do not by 10 minutes (0.03-0.07), and with plasticity frozen never (0.02-0.05 at 60
+  minutes), on all three seeds; the recalibration is kept through half an hour in another room, and the original ears,
+  given back, are first heard the wrong way and realigned in 10 minutes. The owl's prism result, as a learned and
+  measured dependence on audiovisual concordance, with its developmental course read at fixed ages.

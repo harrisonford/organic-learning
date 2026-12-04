@@ -704,3 +704,27 @@ capacity loss of a quarter that barely touches the looking), so the critic has l
 little to teach. Next, before any claim: a body whose overuse has stakes (a busier room, or a harder motor, where the
 unregulated head shuts down), with the brake made separate from the afferents the learner reads, and every test
 against the same head's dose-zero baseline, with the replay and yoked controls.
+
+**22:29 — what teaches the ear, and its course (experiments/orient_dev.py; the external review's priorities 1 and 3).**
+One adult per seed (raised 30 min with eyes, 30 with eyes and ears) has its ears' wires swapped; copies of it live the
+same rooms for the same time three ways; each is examined in the dark from a frozen copy at ages fixed beforehand, in
+rooms it never lived in (two rooms, three directions each). The talker within +-15 degrees; s0 / s1 / s2. The adult
+before the swap: 0.24 / 0.26 / 0.28.
+
+| minutes after the swap | 0 | 1 | 3 | 10 | 30 | 60 |
+|---|---|---|---|---|---|---|
+| sight and sound in step | 0.02 / 0.01 / 0.05 | 0.02 / 0.03 / 0.04 | 0.04 / 0.02 / 0.03 | **0.15 / 0.33 / 0.31** | 0.16 / 0.24 / 0.24 | **0.22 / 0.35 / 0.27** |
+| sight 3 s behind sound | 0.02 / 0.01 / 0.05 | 0.02 / 0.01 / 0.05 | 0.02 / 0.03 / 0.05 | 0.03 / 0.07 / 0.05 | 0.25 / 0.14 / 0.06 | 0.15 / 0.05 / 0.26 |
+| plasticity frozen | 0.02 / 0.01 / 0.05 | 0.03 / 0.02 / 0.05 | 0.02 / 0.02 / 0.04 | 0.04 / 0.02 / 0.05 | 0.04 / 0.02 / 0.05 | 0.04 / 0.02 / 0.05 |
+
+And the in-step head afterwards: **after 30 minutes in another room 0.22 / 0.22 / 0.27 (kept)**; ears swapped back
+(its original body) 0.04 / 0.03 / 0.04 at once, **0.27 / 0.24 / 0.33 after 10 minutes**.
+
+- *It is plasticity, and it is the concordance of sight and sound that teaches.* Frozen, the swapped head never
+  recovers; with sight and sound in step it recovers between 3 and 10 minutes on all three seeds; with sight 3 s
+  behind, nothing by 10 minutes on all three, and later only partly and unsteadily (a talker who stays put still sits
+  where they were 3 s ago, so some spatial agreement survives the lag). The barn owl's map is realigned by what is seen
+  where the sound is, and only then (Knudsen & Knudsen 1989; Knudsen 2002): the same dependence, here measured.
+- *It is kept, and it can go back*: the recalibration survives half an hour in another room, and the original ears,
+  given back, are first heard the wrong way (the new map has replaced the old: interference) and are realigned within
+  10 minutes again. The course is not smooth: two seeds dip between 10 and 30 minutes before rising at 60.

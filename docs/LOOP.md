@@ -3447,3 +3447,6 @@ Still Kris's own:
 - 2026-12-03 21:45 Running: what teaches the ear and its course (experiments/orient_dev.py, `organic-orient-dev-s0..2`:
   swapped ears; concordant / sight 3 s behind / frozen; exams at 0, 1, 3, 10, 30, 60 min; retention after another
   room; swap back); calibration of a body with stakes (`organic-body-cal`).
+- 2026-12-03 22:29 **What teaches the ear: concordance** (3/3): in step recovers by 10 min, 3 s out of step not by 10,
+  frozen never; kept after another room; swapped back, realigned in 10 min (EXPERIMENT_ORIENTING.md 22:29). Body
+  calibration: stakes still low in these rooms (one shutdown in 20 min only at the highest heat); a busier room next.
