@@ -36,7 +36,7 @@ def live(h, room, minutes, vision=True, hearing=True):
         h.step(room, learn=True)
 
 
-def test(name, h, res, vision=True, hearing=True, wrong_ears=False):
+def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
     c = {"talk": 0, "gaze": 0, "head": 0, "still": 0, "steps": 0, "sac": 0, "neck": 0, "pred": []}
     for j in range(4):
         for start in (0.0, 180.0):
@@ -44,6 +44,7 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False):
             hd.eye.vision, hd.eye.hearing = vision, hearing
             hd.neck_yaw, hd.prev, hd.eye.sac_count, hd.neck_moves = start, None, 0, 0
             room = Room(9_000 + 10 * SEED + j)
+            room.swap_ears = swap
             other = Room(9_500 + 10 * SEED + j) if wrong_ears else None
             for _ in range(int(TEST_MIN * 60 / DT)):
                 y0 = hd.neck_yaw
@@ -69,11 +70,12 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False):
     say(name, out)
 
 
-def sound_map(h, seed, minutes=3.0):
+def sound_map(h, seed, minutes=3.0, swap=False):
     """The sound's map read directly, the eye held at -15, 0 and +15 degrees in its orbit, the neck facing four ways."""
     hd = copy.deepcopy(h)
     hd.eye.learning, hd.eye.vision, hd.eye.hearing = False, False, True
     room, e = Room(seed), hd.eye
+    room.swap_ears = swap
     gx, gy = e.grid
     cols, got, floor, n = e.cell_dx[0], [], None, int(minutes * 60 / DT)
     for i in range(n):
@@ -116,6 +118,21 @@ if __name__ == "__main__":
     test("control: camera dark, ears in another room", h, res, vision=False, wrong_ears=True)
     res["sound map"] = sound_map(h, 21_000 + 100 * SEED)
     say("sound map", res["sound map"])
+    if E("SWAP_AGES"):
+        # (2026-12-04 11:55) a sense changed: the ears' wires swapped; copies of the adult live on with them, examined
+        # in the dark and by the sound's map read directly at ages fixed beforehand
+        hc, age = copy.deepcopy(h), 0.0
+        test("ears swapped: at once", hc, res, vision=False, swap=True)
+        res["sound map, ears swapped: at once"] = sound_map(hc, 21_000 + 100 * SEED, swap=True)
+        say("sound map, swapped, at once", res["sound map, ears swapped: at once"])
+        for a in [float(x) for x in E("SWAP_AGES").split(",")]:
+            r = Room(SEED + 2 + int(age))
+            r.swap_ears = True
+            live(hc, r, a - age)
+            age = a
+            test(f"ears swapped: after {a:g} min", hc, res, vision=False, swap=True)
+            res[f"sound map, ears swapped: after {a:g} min"] = sound_map(hc, 21_000 + 100 * SEED, swap=True)
+            say(f"sound map, swapped, after {a:g} min", res[f"sound map, ears swapped: after {a:g} min"])
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

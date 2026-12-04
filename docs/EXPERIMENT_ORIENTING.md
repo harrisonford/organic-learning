@@ -1384,3 +1384,27 @@ its camera may be moving.
   gain grew to 1.5-1.6, or lost its sign): no teaching at the stop now; (3) the eye-place cells as built learn a bias,
   not a shift, and feed a runaway: off by default (`EYE_POS=5` keeps them for a later, better design). Running again,
   three seeds each: `organic-gaze-v2-s0..2` (neck in steps), `organic-gaze-v2smooth-s0..2` (neck following).
+
+**11:51 — the person's head, mended, on three seeds; and the passive head once it acts.**
+(30 minutes with eyes, 30 with eyes and ears; gaze = neck + eye within +-15 degrees of the talker, of talk time; s0 / s1
+/ s2)
+
+| | both senses | in the dark | control (dark, ears in another room) | ears off | sound map: peak on the talker's side, from the eye |
+|---|---|---|---|---|---|
+| the neck-only saccadic head ("owl", 08:58) | 0.25 / 0.27 / 0.30 | 0.25 / 0.27 / 0.30 | 0.07 / 0.05 / 0.06 | 0.09 / 0.15 / 0.12 | 0.84 / 0.81 / 0.83 (adults of 08:23) |
+| the person's head, neck in steps | 0.22 / 0.24 / 0.23 | 0.23 / 0.20 / 0.22 | 0.06 / 0.07 / 0.10 | 0.11 / 0.10 / 0.12 | 0.87 / 0.82 / 0.85 |
+| the person's head, neck following | 0.33 / 0.35 / 0.15 | 0.34 / 0.36 / 0.16 | 0.07 / 0.10 / 0.11 | 0.11 / 0.11 / 0.13 | 0.76 / 0.80 / 0.51 |
+
+What the person's head learned, read directly (neck in steps; following alike): the eye's forward model 0.85 / 0.85 /
+0.91 of its true turns and its motor map 0.96 / 0.86 / 0.83; the reflex 0.68 / 0.89 / 0.76 of the true neck turn; the
+neck's gain 1.5-2.0 (in an ideal plant's units), a neck movement leaving the eye at 0.3-0.6 of where it was.
+- With the neck in steps the person's head is even across the three lives and its ears are used at two to three and a
+  half times the control, a little under the owl. With the neck following, two lives are the best seen so far and one
+  is weak (its sound map did not form: 0.51). Three more seeds of each are running (`organic-gaze-v2-s3..5`,
+  `organic-gaze-v2smooth-s3..5`) before one is taken as the head.
+- As in the owl, sight alone does not bring the talker to the gaze (at the born level): the ears do it.
+- *The passive head given 20 minutes of acting* (the rebuilt pair): its motor map 0.60 / 0.50 / 0.56 (it was 0.32 / 0.31
+  / 0.24), its model 0.50 / 0.70 / 0.36 (it was negative), the talker in front in the dark 0.11 / 0.13 / 0.09 (still the
+  born head's level at this exam). Its body begins to be learned once it moves itself.
+- Running: the ears swapped on the person's head (neck in steps), exams in the dark and the sound map at 0, 10, 30, 60
+  and 120 minutes (`organic-gaze-swap-s0..2`).

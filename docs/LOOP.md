@@ -3560,3 +3560,8 @@ Still Kris's own:
   the active) and nothing of its body (map as born, model wrong), does not orient. Person's head: three faults mended
   (eye's model at an eye's pace; no reflex teaching at the orbit's stop; eye-place cells off by default); running
   `organic-gaze-v2-s0..2`, `organic-gaze-v2smooth-s0..2`; `organic-orient-passive5-s0..2` finishing (acting phase).
+- 2026-12-04 12:00 Person's head mended, 3 seeds: neck in steps 0.22-0.24 both / 0.20-0.23 dark (control 0.06-0.10),
+  even; neck following 0.33 / 0.35 / 0.15 (one life's sound map did not form). Passive head after 20 min acting: body
+  begins (map 0.50-0.60), not yet orienting. Running: `organic-gaze-v2-s3..5`, `organic-gaze-v2smooth-s3..5`,
+  `organic-gaze-swap-s0..2` (ears swapped on the person's head). Next: the person's head in the real rooms (a window
+  in the 360-degree video) and on the page; repo tidy when Kris answers; held-out bodies.
