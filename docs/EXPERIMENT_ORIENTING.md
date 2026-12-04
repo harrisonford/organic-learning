@@ -666,3 +666,18 @@ stand; the causal reading needs infusion against dose zero from identical copies
 the difference compared between ages (rerunning). The review also notes that the eyes-only and the eyes-and-ears
 tests differ in age (the second head lived 30 minutes more), so the senses' contributions must be read from copies of
 one adult with vision, hearing, and both, on the same scenes (rerunning).
+
+**21:11 — the senses read on one adult (the review's control; the head after its eyes-and-ears life, same scenes;
+s0 / s1 / s2; talker within +-15 degrees in azimuth):**
+
+| the same adult tested with | |
+|---|---|
+| both senses | 0.32 / 0.32 / 0.31 |
+| eyes only (ears off) | 0.18 / 0.16 / 0.21 |
+| ears only (camera dark) | 0.22 / 0.30 / 0.27 |
+| control: camera dark, ears in another room | 0.07 / 0.06 / 0.07 |
+
+With age held equal, the ears add to sight on all three seeds (+0.10 to +0.16) and hearing alone does at least as
+well as sight alone: the difference read at 17:32 was the senses', not the extra half hour's. (The body learner rerun in
+the controls' run gave fatigued 0.03 / 0.08 / 0.05 against 0.03 / 0.03 / 0.07 the first time: the same seeds, a spread
+of up to 0.05 between runs; read the body's numbers with that.)
