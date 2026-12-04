@@ -3541,3 +3541,8 @@ Still Kris's own:
   `organic-orient-sims-s0..2`, `organic-starss-sacc0..2`, `organic-orient-passive4-s0..2`. Next: read the smoke,
   mend, three seeds; then swapped ears and a severed eye-place signal with this head; the same head on the page
   (window in the page's camera) and in the real rooms.
+- 2026-12-04 09:50 Person's head: neck's map made a learned reflex gain (it had not learned as a map of places); three
+  seeds running (`organic-gaze-s0..2`). Owl head: control 0.05-0.07; halved motor relearning to 0.64-0.69 by 30 min;
+  real rooms after the eyes' life: map 0.53-0.58, tilt at its stop 0.17-0.34 (to look into). Reader's guide
+  docs/ORIENTING.md written; colleagues' names out of the documents (history untouched: Kris's call). Waiting on
+  Kris: rewrite history or not; what colleagues should see; the robot camera's field of view.

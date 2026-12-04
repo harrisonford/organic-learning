@@ -1269,3 +1269,22 @@ sacádicos dentro de lo que ve la cámara"). The neck-only saccadic head stays a
   does not yet bring the eye back to the middle and another follows).
 (A slip of mine at 09:20: the new head was first written over organic/gaze.py, the reading gaze of November; restored
 from git at once, nothing lost, and the new file is organic/gaze_head.py.)
+
+**09:36-09:50 — readings, and the person's head mended once.**
+- *The saccadic (neck-only) head's senses test, more of it* (s0 / s1 / s2): the control (dark, ears in another room)
+  0.07 / 0.05 / 0.06 against 0.25 / 0.27 / 0.30 with its own ears. Motor made half as strong: the map's yaw slope 0.43 /
+  0.41 / 0.48 at once, 0.58 / 0.58 / 0.56 at the 10-minute exam, 0.64 / 0.67 / 0.69 at 30 (60 running): relearning,
+  later than the pursuing head did (which had reached 0.9-1.0 by its 60-minute exam).
+- *The saccadic head in the real rooms, after the eyes' life* (40 recordings): the motor map 0.53 / 0.53 / 0.58 (the
+  pursuing head 0.70-0.77), the forward model 1.00 / 0.91 / 0.93; a speaker within +-15 degrees 0.23 / 0.14 / 0.20; and
+  the tilt at its stop 0.17 / 0.32 / 0.34 of the test time (the pursuing head 0.04): to be looked into when the ears'
+  life is in.
+- *The person's head, the 5 + 5 minute smoke* (seed 0; not a result): the reflex's prediction 0.82-0.84 of the true
+  neck turn after 5 minutes; but the neck's map did not learn (0.34 as born). Cause: built as a map of separate places
+  in the orbit, each movement taught only the place as far out as the head had turned, and a head born with a third of
+  its gain never turns as far as the far places ask. Now the neck's command is a reflex with a learned gain (a linear
+  map from the eye's place in its orbit, taught by the delta rule from how far the reflex turned the eye back and the
+  command that did it): in 4 minutes the gain goes from 0.33 to about 1.5 (in units of an ideal plant; the real one
+  lags) and a neck movement leaves the eye at 0.7 of its distance from the orbit's middle. The eye's own map learns
+  slowly so far (0.33 → 0.42 in 10 minutes); its forward model is now read too. Three seeds running, 30 + 30 minutes
+  (`organic-gaze-s0..2`).

@@ -75,10 +75,11 @@ class GazeHead:
         self.neck_speed, self.neck_gain, self.motor_noise_cv = neck_speed, 1.0, motor_noise_cv
         self.re_n = Reafference(dt=dt)  # what the neck's commands do to the view: the reflex's gain
         self.re_n.vor = True
-        gx, gy = 7, 5
-        ox, oy = np.meshgrid(np.linspace(-orbit[0], orbit[0], gx), np.linspace(-orbit[1], orbit[1], gy))
-        self.orb_sites = np.stack([ox.ravel(), oy.ravel()], 1)
-        self.Mn = (self.orb_sites / (60.0 * self.T_NECK) * born_gain + self.rng.normal(0, 0.02, self.orb_sites.shape))
+        # (09:45) the neck's command for a place of the eye in its orbit is a reflex with a learned gain (a linear map,
+        # born at a third of what recentres the eye): a map of separate places, as first built, was taught only near
+        # the middle, since a head born with a third of its gain never turns as far as the far places ask
+        self.Wn = np.eye(2) / (60.0 * self.T_NECK) * born_gain + self.rng.normal(0, 0.0005, (2, 2))
+        self.recentre = []
         self.neck_cmd, self.neck_left, self.move = np.zeros(2), 0.0, None
         self.neck_moves, self.prev, self.prev_win, self.floor = 0, None, None, None
         self.learn_neck, self.vor_on = True, True
@@ -118,8 +119,11 @@ class GazeHead:
             if level < self.floor + 1.0:
                 ild = None
         sal, snd, sc = e.salience(cm if not neck_busy else np.zeros_like(cm), ild)
+        y_before = float(e.yaw)
         cmd_e = e.act(sal, snd)
         e.reaff.sent(cmd_e)
+        if abs(e.yaw - y_before) > 0.2:  # (for reading only) the eye's own turn against what its forward model predicts
+            self.eye_pred = (self.__dict__.get("eye_pred", []) + [(e.yaw - y_before, float(e.reaff.s[0]))])[-400:]
         if learn:
             e.calibrate(None, cmd_e)
             if not neck_busy:
@@ -131,10 +135,9 @@ class GazeHead:
             cmd_n = self.neck_cmd
             self.neck_left -= dt
         elif not neck_busy and eye_resting and float(np.hypot(orb[0], orb[1])) > self.EYE_ONLY:
-            k = int(np.argmin(((self.orb_sites - orb) ** 2).sum(1)))
-            cmd_n = self.neck_cmd = self.Mn[k].copy()
+            cmd_n = self.neck_cmd = self.Wn @ orb
             self.neck_left = self.T_NECK - dt
-            self.move = {"D": np.zeros(2), "C": np.zeros(2)}
+            self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": float(np.hypot(orb[0], orb[1]))}
             self.neck_moves += 1
         else:
             cmd_n = np.zeros(2)
@@ -161,21 +164,25 @@ class GazeHead:
             if self.neck_left <= 1e-9 and float(np.linalg.norm(self.vn)) < 5.0:
                 # the movement is over: how far the reflex turned the eye back is how far the head turned; the orbit's
                 # place that far out moves its command toward the one just sent (as the eye's map is taught)
+                # the movement is over: how far the reflex turned the eye back (D) is how far the head turned, and the
+                # command that did it (C) is what a place that far out should call for: the gain moves by the delta rule
                 D, C = -self.move["D"], self.move["C"] * dt / self.T_NECK
                 if learn and self.learn_neck and float(np.hypot(D[0], D[1])) > 2.0:
-                    k = int(np.argmin(((self.orb_sites - D) ** 2).sum(1)))
-                    self.Mn[k] += 0.1 * (C - self.Mn[k])
+                    self.Wn += 0.1 * np.outer(C - self.Wn @ D, D) / float(D @ D)
+                self.recentre = (self.recentre + [(self.move["from"], float(np.hypot(e.yaw, e.pitch)))])[-300:]
                 self.move = None
         return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}
 
     def knowledge(self):
-        """What the maps know, read directly: the eye's map and the neck's as slopes of the turn a place's command asks
-        (held its time through the plant as it is) against the place."""
+        """What the maps know, read directly: the eye's map as the slope of the turn a site's command asks (held its time)
+        against the site's place; the neck's gain the same way; and how far from the orbit's middle the eye was left
+        after the last neck movements, as a share of where it was before them."""
         e = self.eye
         turn_e = e.M * 60.0 * e.gain * e.T_REF
-        turn_n = self.Mn * 60.0 * self.neck_gain * self.T_NECK
-        far = np.abs(self.orb_sites[:, 0]) > 1.0
+        R = np.array(self.recentre[-100:]) if len(self.recentre) >= 10 else None
+        P = np.array(self.__dict__.get("eye_pred", []))
         return {"eye_map_slope_yaw": round(float(np.polyfit(e.cell_dx.ravel(), turn_e[:, 0], 1)[0]), 2),
                 "eye_map_r_yaw": round(float(np.corrcoef(turn_e[:, 0], e.cell_dx.ravel())[0, 1]), 2),
-                "neck_map_slope_yaw": round(float(np.polyfit(self.orb_sites[far, 0], turn_n[far, 0], 1)[0]), 2),
-                "neck_map_r_yaw": round(float(np.corrcoef(turn_n[far, 0], self.orb_sites[far, 0])[0, 1]), 2)}
+"eye_model_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if len(P) > 30 else None,
+                "neck_gain_yaw": round(float(self.Wn[0, 0] * 60.0 * self.neck_gain * self.T_NECK), 2),
+                "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None}
