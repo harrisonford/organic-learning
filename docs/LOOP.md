@@ -3484,3 +3484,7 @@ Still Kris's own:
 - 2026-12-04 02:50 With the honest eye the sound map does not hold after a swap (it comes back, then falls toward
   chance at some exam in every seed): the six-hour stability was the gift's. Testing the sound map taught only at rest
   (`organic-orient-devr-s0..2`); the honest out-of-step and frozen courses still running (`organic-orient-devh-s0..2`).
+- 2026-12-04 03:20 Binding at rest: worse, not adopted (turns teach the sides). Honest eye: retention after another room
+  0.82-0.86 (map's side); swap back inverted then back to 0.82-0.85 by the 30-minute exam; out of step the score never
+  above 0.11. Measuring the reading's own noise (`organic-read-noise`); the honest out-of-step and frozen courses
+  still running (`organic-orient-devh-s0..2`).
