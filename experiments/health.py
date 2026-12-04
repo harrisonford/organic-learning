@@ -25,6 +25,11 @@ SERVICES = ["organic-text", "organic-photo", "organic-curriculum", "organic-judg
 # (2026-11-30, LIVE.md decision 38) the judge runs on demand: its GPU memory goes to the developing brain; started
 # by its unit name before an exam that judges, stopped after. Inactive is not an alert; failed still is.
 ON_DEMAND = {"organic-judge"}
+# (2026-12-04 18:25, Kris: language is cut for now to free the machine for the orienting work and its simulator) the
+# three question-and-answer data daemons and the parent model are stopped and disabled; inactive is not an alert for
+# them and neither is their data standing still. To bring them back: systemctl --user enable --now organic-text
+# organic-photo organic-curriculum organic-parent, and empty this set.
+PAUSED = {"organic-text", "organic-photo", "organic-curriculum"}
 DATA = {"organic-text": "data/world/text_qa.jsonl", "organic-photo": "data/world/coco_qa.jsonl", "organic-curriculum": "data/world/curriculum.jsonl"}
 DATA_HOURS, LIFE_HOURS = 30, 3  # the daemons share a daily request budget: a quiet night is normal, a quiet day is not
 now = time.time()
@@ -39,7 +44,7 @@ def show(unit, *props):
 for u in SERVICES:
     d = show(u, "ActiveState", "NRestarts", "ExecMainStartTimestampMonotonic")
     facts[u] = {"state": d.get("ActiveState"), "restarts": int(d.get("NRestarts") or 0)}
-    if d.get("ActiveState") != "active" and not (u in ON_DEMAND and d.get("ActiveState") == "inactive"):
+    if d.get("ActiveState") != "active" and not (u in ON_DEMAND | PAUSED and d.get("ActiveState") == "inactive"):
         alerts.append(f"{u} is {d.get('ActiveState')}")
     if facts[u]["restarts"] > 5:
         alerts.append(f"{u} has restarted {facts[u]['restarts']} times (a crash loop?)")
@@ -48,7 +53,7 @@ for u, path in DATA.items():
     p = os.path.join(ROOT, path)
     hours = (now - os.path.getmtime(p)) / 3600 if os.path.exists(p) else float("inf")
     facts[u]["data_hours_ago"] = round(hours, 1)
-    if hours > DATA_HOURS:
+    if hours > DATA_HOURS and u not in PAUSED:
         alerts.append(f"{u} wrote nothing to {path} for {hours:.0f} hours")
 
 # lives: out/monitor/lives.json maps a life's log (out/<name>.jsonl) to the systemd unit that runs it

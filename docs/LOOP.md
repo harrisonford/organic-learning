@@ -3600,3 +3600,11 @@ Still Kris's own:
   all) and is at times inverted. Sound map moved to the head's coordinates, read through the eye's place (given shift,
   learned map): `organic-gaze-starss5-s0..2`, `organic-gaze-v5-s0..2`. `organic-gaze-bodies-s0..2` still running
   (first body: 2 lives of 3 relearn a halved eye within the hour).
+- 2026-12-04 18:30 Kris: use Isaac Sim (a colleague works in it); cut language for now to free load. Done: the four
+  language services stopped and disabled (organic-text, organic-photo, organic-curriculum, organic-parent; `PAUSED`
+  in experiments/health.py; GPU memory in use 3.6 → 1.1 GB); the picture and video collectors and kid-a live left
+  running. Isaac Sim checked: current line 6.x, pip `isaacsim[all,extscache]` on Python 3.12, an NVIDIA licence to
+  accept; official minimum 32 GB of memory and 16 GB on the GPU, this machine has 15 and 8. Asked Kris: try here all
+  the same (and accept the licence), or run it on the colleague's machine. Either way the head is to see its room
+  through one interface (set_head, step, sample, ears, people) so MuJoCo, Isaac Sim and the real neck are
+  interchangeable. Nothing installed yet.
