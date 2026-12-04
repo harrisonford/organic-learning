@@ -848,3 +848,30 @@ with the learned cancellation; in brackets the same with the room's gift.
   talker is brought in front before the utterance ends in 0.17-0.44 of cases (about 2 s when it is). The high share
   of time on the talker comes from staying with a talker who stays put (stays of about 2 s, renewed), not from fast
   acquisition.
+
+**01:45 — a correction to all of stage 1: in the simulated room the motor map never calibrated.** Found while reading
+the active/passive pairs (their maps came out identical: yaw slope 0.33, r 1.00, born, active and passive alike). The
+map's calibration finds how far the whole view has moved by matching the sites' content patches at shifts of whole
+sites (7.5 degrees), and asks for a mean match of 0.7. In the simulated room's camera (about one pixel a degree, a
+flat sensor, a field narrower than the head's sites) that match passes only when the head has not moved: in a
+two-minute life, 15% of the 0.5 s comparisons and 4% of the 1.5 s ones passed, every one at shift zero, and one site of
+160 was ever changed. So:
+- every stage 1 score since 17:00 was made with the map as born (a third of the right gain); what the lives added in
+  that room was the sound's map and, since 22:46, the forward model of its own movement. "The eyes' life adds nothing
+  in the room" (17:32, 23:40) is this, not the room's scenes;
+- **withdrawn**: "the map recalibrates to a body that changed" for the camera turned on its mount (17:59) and the reading
+  of the halved motor as partly made up (17:32). Those score changes were within the run-to-run spread and no map
+  changed. The swapped ears' results stand (they are the sound map's, which did learn), and so does the forward
+  model's following of the halved motor (its slope was read directly);
+- the synthetic world's calibration (the map's gain 0.33 to 0.64-0.91, read directly) and the page's head (raised
+  there) stand; in the real rooms (STARSS) the map was not read directly: to be read.
+The active/passive pair as built was also not a test: both heads see the same film and are the same function of it,
+so the "passive" head's commands were nearly the active one's (its forward model came out as good: slope 0.8-1.2, r
+0.92-0.99). To be rebuilt with the film delayed for the passive head, so that its commands have nothing to do with the
+camera's movement.
+Mending the calibration with what now exists: the forward model already tells, from the command's copies, how far the
+view moves each step (slope about 1 against the true turn, taught by slip). The map can take the view's displacement
+over a turn from that prediction, summed (the brain keeps the displacement of its own movements from their corollary
+discharge: the double-step saccade, Sommer & Wurtz 2002), instead of from the patch match: slip teaches the forward
+model, the forward model teaches the map (an inverse model learned through a forward one: Jordan & Rumelhart 1992;
+Wolpert & Kawato 1998).

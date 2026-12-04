@@ -578,3 +578,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
     spread; sight alone about halfway; turning vision down during turns added nothing.
   - *Open*: fast acquisition (the talker is reached within the utterance in 0.17-0.44 of far onsets); a sound choosing
     among seen things; active against passive experience; transfer to held-out bodies with the rules fixed; occlusion.
+- **2026-12-04 01:45, correction**: in the simulated room (stage 1) the motor map never calibrated (its patch match
+  fails with that camera); stage 1's claims about the map adapting to a turned camera or a halved motor are withdrawn.
+  The sound-map results (swapped ears, concordance, six hours) and the forward model's results stand. The
+  active/passive pair was not a valid test as built. Fix under way: the map calibrated through the forward model.
