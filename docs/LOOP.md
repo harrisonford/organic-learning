@@ -3441,3 +3441,6 @@ Still Kris's own:
   teaches the ear, transfer with fixed rules, learned cancellation of self-motion, cue-conflict scenes).
 - 2026-12-03 20:55 Running: the stage 1 sim with the senses read on one adult (`organic-orient-sim-mod0..2`); the
   body's replayed/yoked/occlusion controls (`organic-orient-bodyctl-s0..2`); next, the infusion against dose zero.
+- 2026-12-03 21:37 Body controls: replayed and yoked match the learner → no learned meaning of fatigue (negative,
+  recorded). One-adult senses test: ears add to sight 3/3. Next: a body with stakes (shutdowns happen), brake separate
+  from the learner's afferents, dose-zero baselines, replay and yoked controls.

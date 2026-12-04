@@ -550,3 +550,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   on all three seeds; (withdrawn 20:50: the infusion comparison was against a newborn, not against the same head's own baseline; rerunning)
   cutting its afferents after learning makes it overreach and tire (as in Amann's blocks). Three negatives before
   this design are kept (a single slow pool; fast noise; a fixed discomfort weight at 4, 16 and 64).
+- **2026-12-03 21:37, correction to the body item above**: the replayed-afferent and yoked controls match the learner,
+  so the fatigue reduction is explained by the innate brake and vigor's time course; no evidence yet that the head
+  learned what fatigue means. The body stands as a well-founded model (docs/RESEARCH_BODY_SIGNALS.md) and as an honest
+  negative; the next test gives overuse real stakes.

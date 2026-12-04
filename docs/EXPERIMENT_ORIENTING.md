@@ -681,3 +681,26 @@ With age held equal, the ears add to sight on all three seeds (+0.10 to +0.16) a
 well as sight alone: the difference read at 17:32 was the senses', not the extra half hour's. (The body learner rerun in
 the controls' run gave fatigued 0.03 / 0.08 / 0.05 against 0.03 / 0.03 / 0.07 the first time: the same seeds, a spread
 of up to 0.05 between runs; read the body's numbers with that.)
+
+**21:37 — the body's controls (the review's and the survey's), and what they take back (s0 / s1 / s2; last third of
+an hour; fatigued share):**
+
+| | fatigued | talker in front | vigor |
+|---|---|---|---|
+| the learner (this run) | 0.03 / 0.08 / 0.05 | 0.23 / 0.25 / 0.19 | 0.90 / 0.90 / 0.81 |
+| a learner whose channels replay another life (contingency gone) | 0.07 / 0.06 / 0.05 | 0.30 / 0.21 / 0.21 | 0.92 / 0.78 / 0.92 |
+| a head yoked to the learner's vigor over time (no dependence on what it feels) | 0.02 / 0.11 / 0.03 | 0.30 / 0.21 / 0.20 | 0.90 / 0.91 / 0.81 |
+| occlusion (metabolites held, 2 min): grown / newborn vigor | 0.93 / 0.95, 0.92 / 0.95, 0.70 / 0.95 | | |
+| block after learning / not blocked | 0.27 / 0.02, 0.46 / 0.10, 0.14 / 0.02 | | |
+
+**Both controls match the learner.** A learner fed another life's channels and a head that merely copies the
+learner's vigor over time are as rarely fatigued as the learner: the reduction comes from vigor's time course and the
+innate brake, not from vigor answering what is felt. The block result is confounded as built: cutting the afferents
+also cuts the brake (it is driven by them), and the brake alone accounts for a large drop (0.23-0.53 → 0.08-0.18).
+Occlusion, like the first infusion, is against a newborn, and the grown head's own baseline vigor (0.90 / 0.90 /
+0.81) leaves a drop in one seed only. **So no claim that the head learned what fatigue means survives; recorded as a
+negative.** Why it may not have learned: in these rooms overuse costs almost nothing (aching about 0, no shutdowns, a
+capacity loss of a quarter that barely touches the looking), so the critic has little to predict and its TD error
+little to teach. Next, before any claim: a body whose overuse has stakes (a busier room, or a harder motor, where the
+unregulated head shuts down), with the brake made separate from the afferents the learner reads, and every test
+against the same head's dose-zero baseline, with the replay and yoked controls.
