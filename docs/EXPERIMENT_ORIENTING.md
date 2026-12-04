@@ -807,3 +807,21 @@ to 0.06 between exams with no drift either way (the run-to-run spread is about 0
 recalibration, once there, lasts six hours of further life in changing rooms. Whether the step between 5 and 10
 minutes is a property of the mechanism (the old map must first be outweighed) or of these rooms is not known; the
 out-of-step course and the swap-back course are still running.
+
+**00:43 — what prediction cannot cancel, expected and turned down (`suppress`): no gain, not adopted.** What passes
+during its own turns falls to 0.14-0.16 of the raw change (from 0.52-0.65), but the scores do not rise: both senses
+0.19 / 0.22 / 0.26 (the learned head and its replicate: 0.28 / 0.28 / 0.22 and 0.23 / 0.28 / 0.27), eyes alone 0.12 /
+0.10 / 0.16 (0.14 / 0.17 / 0.14 and 0.12 / 0.15 / 0.15). Turning vision down during turns also takes away what moves
+by itself while the head turns, and the leftover was not what held sight back. Sight alone with consecutive frames
+stays below the room's gift (0.18-0.20); with this eye that may be what an honest camera gives.
+
+**00:43 — the long courses, continued (frozen copies, four exam rooms; s0 / s1 / s2; trajectories, read with caution):**
+- *Ears swapped back after six hours with them swapped* (the original wiring again): 0.04 / 0.03 / 0.03 at once; at
+  the exams at 1 and 3 minutes 0.03-0.05; at 10 minutes 0.33 / 0.29 / 0.33; at 30 minutes 0.18 / 0.28 / 0.27; at 60
+  minutes 0.16 / 0.24 / 0.31. The same shape as the first swap (nothing by 3 minutes, changed by 10), and one seed
+  falls back by half afterwards: recovery is not monotone.
+- *After 30 minutes in another room* (before the swap back): 0.20 / 0.21 / 0.31.
+- *Sight 3 s behind sound* (to 120 minutes so far): 0.02-0.04 through 5 minutes and 0.02-0.06 at 10; then 0.11 /
+  0.02 / 0.19 at 20, 0.30 / 0.25 / 0.10 at 30, 0.07 / 0.07 / 0.23 at 60, 0.20 / 0.05 / 0.04 at 120. It does reach the
+  in-step head's level at single exams and loses it again: out of step, the map is pushed to and fro and does not
+  hold, where in step it held for six hours.
