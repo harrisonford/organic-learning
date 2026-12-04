@@ -782,3 +782,28 @@ orient_self.py; four unseen rooms, three directions; the talker within +-15 degr
 Next (running, `organic-orient-self2-s0..2`): what prediction cannot cancel is expected and turned down (each site's
 usual leftover per degree of predicted shift, and its spread; only what stands 2.5 spreads above passes: saccadic
 suppression, learned as the project's other adaptations to a signal's statistics are).
+
+**00:12 — two notes, and a slip of mine.** (1) The "turned down" heads launched at 23:42 were not that: the list of
+modes was split at the comma inside the mode's own name, so they ran the plain learned head again (stopped, fixed,
+relaunched as `organic-orient-self3-s0..2`). As an unplanned replicate they give the run-to-run spread of the learned
+head on the same seeds: both senses 0.23 / 0.28 / 0.27 against 0.28 / 0.28 / 0.22, eyes only 0.12 / 0.15 / 0.15
+against 0.14 / 0.17 / 0.14: about 0.05, so the third seed's "most of the way" at 23:40 is within it. (2) The halved
+motor at the 30-minute exam, in the two runs: slope 1.08 and 1.38 (s0), 0.95 and 0.94 (s1), 1.11 and 1.15 (s2); what
+is left 0.67-0.80. The forward model stays near the changed body but wanders by tens of percent between exams; no
+settling can be claimed.
+
+**00:12 — the swapped ears' course to six hours, sight and sound in step (four exam rooms; frozen copies; s0 / s1 /
+s2; the adult before the swap 0.26 / 0.22 / 0.27):**
+
+| min | 0 | 1 | 3 | 5 | 10 | 20 | 30 | 60 | 120 | 180 | 360 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| s0 | 0.02 | 0.02 | 0.02 | 0.02 | 0.16 | 0.24 | 0.22 | 0.22 | 0.18 | 0.21 | 0.24 |
+| s1 | 0.02 | 0.02 | 0.02 | 0.03 | 0.20 | 0.28 | 0.23 | 0.28 | 0.23 | 0.21 | 0.26 |
+| s2 | 0.04 | 0.04 | 0.04 | 0.05 | 0.31 | 0.31 | 0.29 | 0.29 | 0.26 | 0.28 | 0.26 |
+
+Nothing by the 5-minute exam on any seed; a large change between the 5- and the 10-minute exams on all three; from 20
+minutes to 6 hours the scores stay between 0.18 and 0.31, about the adult's own level before the swap, moving by up
+to 0.06 between exams with no drift either way (the run-to-run spread is about 0.05). So in this simulation the
+recalibration, once there, lasts six hours of further life in changing rooms. Whether the step between 5 and 10
+minutes is a property of the mechanism (the old map must first be outweighed) or of these rooms is not known; the
+out-of-step course and the swap-back course are still running.

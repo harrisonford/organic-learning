@@ -46,7 +46,7 @@ def exam(h, **kw):
 
 if __name__ == "__main__":
     res = {"seed": SEED}
-    for mode in E("MODES", "given,raw,learned").split(","):
+    for mode in E("MODES", "given;raw;learned").split(";"):
         h = OS.make_head()
         h.reaff = None if mode == "given" else Reafference(learn=(mode != "raw"))
         if mode == "learned, turned down":  # (23:42) and what is left during its own turns is expected and turned down
