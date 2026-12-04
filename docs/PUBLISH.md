@@ -630,3 +630,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   born; its model of its own movement wrong), and does not orient (0.08-0.12 in the dark against 0.22-0.30). A
   dissociation worth a figure: perceptual alignment of the senses without self-movement, sensorimotor calibration only
   with it. To do before it is claimed: the passive head's 20 minutes of acting (running), other rooms, longer lives.
+- **2026-12-04 16:15, the person's head** (Kris, 09:05: an eye that saccades inside the camera's frame on a slow neck;
+  organic/gaze_head.py; EXPERIMENT_ORIENTING.md 09:05 to 16:07). *Learned from its own activity, read directly, three
+  seeds in the simulated room*: the eye's forward model (0.8-0.93 of its true turns) and motor map (0.8-1.0), a
+  vestibulo-ocular reflex from nothing (0.68-0.92 of the true neck turn), the neck's gain, the sound's map (0.75-0.83
+  on the talker's side). *Behaviour*: gaze on the talker 0.27-0.34 of talk time in the dark against 0.06-0.14 for the
+  control (five lives of six above every life of the neck-only head). *A sense changed*: with the ears swapped the map
+  inverts and the gaze avoids the talker; both are back at the adults' level on three lives of three by the 120-minute
+  exam. *Real rooms*: the parts are learned alike on three lives and nothing runs away since the neck feels its stop;
+  the ears are used well by two lives of three. *Given, to be said with it*: that the eye leads and the neck follows
+  beyond the eye-only range, the reflex's path, saccades with a latency. *Costs of getting here, all in the record*:
+  six faults of mine found by reading learned structures and lives step by step (the eye's model at the neck's pace,
+  the reflex taught at the orbit's stop, eye-place cells learning a bias, the reflex taught through the eye's own
+  saccades, a neck that did not feel its stop, a map of places for the neck).

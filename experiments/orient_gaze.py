@@ -133,6 +133,22 @@ if __name__ == "__main__":
             test(f"ears swapped: after {a:g} min", hc, res, vision=False, swap=True)
             res[f"sound map, ears swapped: after {a:g} min"] = sound_map(hc, 21_000 + 100 * SEED, swap=True)
             say(f"sound map, swapped, after {a:g} min", res[f"sound map, ears swapped: after {a:g} min"])
+    if E("BODIES"):
+        # (2026-12-04 16:10) bodies never met, the rules fixed beforehand (the external review's priority 4): copies of
+        # the adult wake in a changed body and live on; examined with both senses and by what they know of the body, at
+        # once and at ages fixed beforehand. The six bodies were chosen before any was run; failures are kept.
+        BODY = {"eye half as strong": lambda g: setattr(g.eye, "gain", 0.5), "eye half again as strong": lambda g: setattr(g.eye, "gain", 1.5),
+                "neck half as strong": lambda g: setattr(g, "neck_gain", 0.5), "neck half again as strong": lambda g: setattr(g, "neck_gain", 1.5),
+                "neck sluggish": lambda g: setattr(g, "neck_lag", 0.85),
+                "orbit narrower": lambda g: (setattr(g.eye, "yaw_limit", 20.0), setattr(g.eye, "pitch_limit", 15.0), setattr(g, "orbit", np.array([20.0, 15.0])))}
+        for bi, name in enumerate(E("BODIES").split(",") if E("BODIES") != "all" else list(BODY)):
+            hc, age = copy.deepcopy(h), 0.0
+            BODY[name](hc)
+            test(f"{name}: at once", hc, res)
+            for a in [float(x) for x in E("BODY_AGES", "10,30,60").split(",")]:
+                live(hc, Room(SEED + 40 + 10 * bi + int(age)), a - age)
+                age = a
+                test(f"{name}: after {a:g} min", hc, res)
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

@@ -3587,3 +3587,7 @@ Still Kris's own:
   `organic-gaze-starss3-s0..2`, `organic-gaze-v4-s0..2` (swap to 120 min). Queue: the uneven use of the ears between
   real-room lives; the page's eye as this head's eye (gaze exam first); ORIENTING.md's section on the person's head
   when these finish; held-out bodies; repo tidy (Kris).
+- 2026-12-04 16:15 Person's head: ears swapped → back at the adults' level on 3/3 by the 120-min exam (map and gaze);
+  real rooms: ears used well on 2/3 lives (one not at all). PUBLISH.md and ORIENTING.md updated. Running:
+  `organic-gaze-bodies-s0..2` (six bodies never met, rules fixed), `organic-gaze-starss3-s3..5` (three more real-room
+  lives). Queue: the real-room life that does not use its ears; the page's eye as this head's eye; repo tidy (Kris).

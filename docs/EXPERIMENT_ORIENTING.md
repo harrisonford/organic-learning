@@ -1505,3 +1505,31 @@ keep it following, and a command cut short by the stop leaves a copy only of the
 - *Simulated room* (the standard tests of the runs that go on to swap the ears): gaze on the talker 0.30 / 0.35 / 0.35
   with both senses, 0.27 / 0.32 / 0.34 in the dark; the reflex 0.92 / 0.68 / 0.84 (it was 0.44-0.62 before the stop
   was felt: there too the neck had been teaching the reflex at its stop).
+
+**16:07 — the person's head: its ears swapped, and the real rooms (s0 / s1 / s2).**
+- *Ears swapped, the following neck, the mended head* (adults: gaze on the talker in the dark 0.27 / 0.32 / 0.34,
+  control 0.06 / 0.09 / 0.14; the sound map's side from the eye 0.75 / 0.83 / 0.78):
+
+  | exam | at once | 10 min | 30 min | 60 min | 120 min |
+  |---|---|---|---|---|---|
+  | gaze on the talker, in the dark | 0.02 / 0.03 / 0.03 | 0.02 / 0.01 / 0.02 | 0.19 / 0.01 / 0.03 | 0.34 / 0.26 / 0.09 | 0.28 / 0.31 / 0.34 |
+  | sound map's side | 0.18 / 0.16 / 0.17 | 0.17 / 0.17 / 0.16 | 0.50 / 0.33 / 0.19 | 0.80 / 0.80 / 0.54 | 0.72 / 0.85 / 0.85 |
+
+  Inverted at once (below the control), and back at the adults' level in behaviour and in the map on all three lives by
+  the 120-minute exam (one by 60, one nearly). The reflex stays between 0.5 and 1.25 of the true turn through it.
+  As always: three lives, one kind of room, exams at ages fixed before; no time is claimed.
+- *The real rooms* (40 recordings lived, 8 unseen from three directions; a speaker within 15 degrees of the gaze):
+
+  | | both senses | in the dark | control (dark, another recording's sound) |
+  |---|---|---|---|
+  | the person's head | 0.21 / 0.10 / 0.29 | 0.26 / 0.08 / 0.28 | 0.08 / 0.16 / 0.06 |
+  | the neck-only saccadic head (10:11) | 0.29 / 0.32 / 0.21 | 0.28 / 0.30 / 0.21 | 0.13 / 0.10 / 0.06 |
+
+  Two lives of three use their ears well (three to five times the control); one does not at all (s1: below its
+  control), though its parts were learned as the others' (reflex, eye's model and map). Three more seeds are running
+  (`organic-gaze-starss3-s3..5`) to count lives before looking for the cause in that one.
+- *Bodies never met, the rules fixed beforehand* (the external review's priority 4; `BODIES=all` in
+  experiments/orient_gaze.py; `organic-gaze-bodies-s0..2`): copies of the adult wake with the eye half as strong, half
+  again as strong, the neck half as strong, half again as strong, the neck sluggish (its lag 0.85), the orbit narrower
+  (20 by 15 degrees); examined at once and after 10, 30 and 60 minutes, by gaze on the talker and by what they know of
+  the body. The six were chosen before any was run; whatever fails is kept.

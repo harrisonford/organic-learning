@@ -178,7 +178,8 @@ class GazeHead:
         else:
             cmd_n = np.zeros(2)
         cmd_n = cmd_n + self.rng.normal(0, 1.0, 2) * self.motor_noise_cv * float(np.hypot(cmd_n[0], cmd_n[1]))
-        self.vn = 0.7 * self.vn + 0.3 * cmd_n * 60.0 * self.neck_gain
+        lag = getattr(self, "neck_lag", 0.7)
+        self.vn = lag * self.vn + (1.0 - lag) * cmd_n * 60.0 * self.neck_gain
         sp = float(np.linalg.norm(self.vn))
         if sp > self.neck_speed:
             self.vn *= self.neck_speed / sp

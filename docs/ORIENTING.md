@@ -19,7 +19,7 @@ Language is shelved for now (since 2026-12-02).
 | hearing | level differences between the ears in 16 bands, random "direction cells", a Hebbian map from them to the sites where something is seen while it sounds | `bind_sound` |
 | turns as saccades | a command held, then rest, a latency before the next; nothing seen in movement drives or teaches | `saccadic` |
 | the body's signals | a neck with metabolites, heat, fatigue and their afferents (an unfinished line) | `organic/body.py` |
-| a person's head (in progress) | an eye that jumps inside the camera's frame, a slow neck that follows, a learned vestibulo-ocular reflex | `organic/gaze_head.py` |
+| a person's head | an eye that jumps inside the camera's frame, a slow neck that follows, a learned vestibulo-ocular reflex | `organic/gaze_head.py` |
 
 What is given and what is learned is stated for each part in the code's comments and in the record. In short: the
 layout (a map, competition, saccades, the reflex's path) is given; every gain and every map is learned from its own
@@ -48,7 +48,11 @@ after the simulations.
   side with experience, and stays there (exams to 120 minutes), with consecutive camera frames and no help from the
   simulator, once the turns are saccades.
 - When a still talker stands beside a silent walker, the sound governs the turn.
-- In real rooms (STARSS23), with saccadic turns and no help from labels: the motor map 0.81-0.84, the forward model
+- The person's head (an eye that saccades inside the camera's frame, a slow neck that follows; since 2026-12-04):
+  it learns its eye's map and forward model, a vestibulo-ocular reflex and its neck's gain from nothing, brings its
+  gaze to a talker 0.27-0.34 of talk time in the dark (controls 0.06-0.14), and after its ears are swapped is back at
+  that level by the 120-minute exam on three lives of three. In real rooms two lives of three use their ears well.
+- In real rooms (STARSS23), with saccadic turns and no help from labels (the neck-only head): the motor map 0.81-0.84, the forward model
   about 1, and in the dark a speaker in front 0.21-0.30 of speech time against 0.06-0.13 for the control, on three
   seeds.
 
