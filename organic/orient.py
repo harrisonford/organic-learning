@@ -629,7 +629,7 @@ class Reafference:
         c = np.asarray(cmd, np.float64)
         self.tr = self.decay[:, None] * self.tr + (1 - self.decay)[:, None] * c[None, :]
         self.u = self.tr.ravel()
-        self.s = self.F @ self.u
+        self.s = np.clip(self.F @ self.u, -12.0, 12.0)  # (04:25) no shift is predicted beyond twice what the motion detectors span
         return self.s
 
     def change(self, sample_now, sample_prev, dx, dy, learn=True):
@@ -648,13 +648,16 @@ class Reafference:
             mag = float(np.hypot(self.s[0], self.s[1]))
             if getattr(self, "sup_m", None) is None:
                 self.sup_m, self.sup_s = np.zeros(len(cm)), np.zeros(len(cm))
+            self.unexplained = cm
             if mag > 0.3:
                 if self.learn and learn:
                     r = cm / mag
                     self.sup_m += 0.02 * (r - self.sup_m)
                     self.sup_s += 0.02 * (np.abs(r - self.sup_m) * 1.2533 - self.sup_s)
-                cm = np.maximum(cm - (self.sup_m + 2.5 * self.sup_s) * mag, 0.0) * m
-            self.passed = float(cm.sum() / max(1, m.sum()))
+                self.unexplained = np.maximum(cm - (self.sup_m + 2.5 * self.sup_s) * mag, 0.0) * m
+                if not getattr(self, "suppress_teacher_only", False):
+                    cm = self.unexplained
+            self.passed = float(self.unexplained.sum() / max(1, m.sum()))
         if self.learn and learn and float(self.u @ self.u) > 1e-6:
             # the slip left, read on a denser set of points around the sites (five to a site)
             ox = np.concatenate([dx, dx + 3, dx - 3, dx, dx])
@@ -674,4 +677,8 @@ class Reafference:
                     e[ax] += (rp - rm) / (rp + rm + 1e-6)
             self.slip = e
             self.F -= self.rate * np.outer(e, self.u) / (0.02 + float(self.u @ self.u))
+            # (2026-12-04 04:25) synapses that nothing confirms fade (a slow decay), so a model fed slip that has nothing
+            # to do with its commands settles near "my commands move nothing" instead of wandering off (a passive head's
+            # model had reached shifts of tens of degrees a step, beyond anything its motion detectors can report)
+            self.F *= 1.0 - getattr(self, "decay", 2e-4)
         return cm.astype(np.float32)

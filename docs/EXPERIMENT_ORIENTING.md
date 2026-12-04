@@ -993,3 +993,29 @@ simulated room: the change read at the same place of a still world. The honest e
 Running: the active/passive pair rebuilt (`organic-orient-passive2-s0..2`: the passive head's film and sound 5 s late,
 so its commands have nothing to do with the camera's movement), and the gift's in-step course with the map read
 directly (`organic-orient-devg-s0..2`), to see whether "it holds" was the map's or only the score's.
+
+**04:23 — with the room's gift the sound map itself holds; with the honest eye it does not.** The gift's in-step
+course with the map read directly (s0 / s1 / s2; adults 0.80 / 0.86 / 0.82): the map's side 0.15 / 0.12 / 0.17 at the
+swap, still 0.18-0.23 at the 5-minute exam, 0.69 / 0.73 / 0.84 at 10, then 0.83 / 0.87 / 0.82 at 20, 0.85 / 0.84 /
+0.83 at 30, 0.85 / 0.83 / 0.84 at 60: steady to within 0.03. So the six-hour stability was the map's, and it was the
+gift that made it; the honest eye's map (falls to 0.49-0.63 at single exams) is being taught worse. A cause under
+test (`organic-orient-devt-s0..2`): the sound's map taught only by the change the head's own turn does not account
+for (each site's usual leftover per degree of predicted shift, and its spread, already learned; only what stands above
+is the teacher, while the head still acts on everything).
+
+**04:23 — active against passive, rebuilt (the passive head's film and sound 5 s late; the honest eye; s0 / s1 / s2):**
+
+| after an hour | talker in front, both senses | in the dark | the motor map's yaw slope | forward model's slope | sound map's side |
+|---|---|---|---|---|---|
+| born | 0.12 / 0.07 / 0.09 | 0.10 / 0.09 / 0.09 | 0.33 | 0 | |
+| the active head | 0.22 / 0.19 / 0.43 | 0.19 / 0.24 / 0.42 | 0.97 / 1.01 / 0.90 | 0.87 / 0.60 / 0.98 | 0.74 / 0.73 / 0.80 |
+| the passive head, given control | 0.08 / 0.08 / 0.08 | 0.08 / 0.08 / 0.08 | -27 / -220 / 644 | -33 / -53 / 18 | 0.39 / 0.22 / 0.42 |
+
+The head that moved itself learned its body and its ears; the head carried through the same film learned nothing it
+could use, on all three seeds (Held & Hein's kittens). But how the passive head fails here is partly my rule's doing:
+its forward model, taught by slip that had nothing to do with its commands, walked off to shifts of tens of degrees a
+step (far beyond what its motion detectors span, where no slip can call it back), took the map with it, and with a
+model that wrong its sight of change is ruined and nothing can be taught through it. A model that nothing confirms
+should fade, not run away: the forward model now has a slow decay and predicts no shift beyond twice its detectors'
+span. Running again with that (`organic-orient-passive3-s0..2`), where the question is the fair one: does the passive
+head come out knowing nothing of its body (model near zero, map as born), and what of the sound map then?

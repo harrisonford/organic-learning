@@ -3492,3 +3492,7 @@ Still Kris's own:
   of step wanders at chance and never orients (0.08), in step back on the right side with falls at single exams (real
   changes of the map). Real-room kept heads: map slope 0.33 → 0.46-0.51 (read directly). Running: passive pair with a
   delayed film (`organic-orient-passive2-s0..2`); the gift's in-step course with the map read (`organic-orient-devg-s0..2`).
+- 2026-12-04 04:25 Gift's in-step course read directly: the map holds (0.82-0.87 from 20 to 60 min); the honest eye's
+  does not → teaching by the honest eye is the cause. Passive head (film 5 s late): learned nothing usable, but its
+  forward model ran away (my rule); bounded now (decay, clip). Running: `organic-orient-passive3-s0..2`,
+  `organic-orient-devt-s0..2` (sound map taught by unexplained change only), `organic-orient-devg-s0..2` (to 120 min).

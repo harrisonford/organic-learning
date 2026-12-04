@@ -38,6 +38,8 @@ def make_head():
         h.reaff = Reafference()
         h.calibrate_by_model = E("CALIB_MODEL", "1") == "1"  # and the map taught through it
         h.bind_at_rest = E("BIND_AT_REST", "0") == "1"  # (02:50) the sound's map taught only while the head is not turning
+        if E("TEACH_UNEXPLAINED", "0") == "1":  # (04:25) the sound's map taught by the change its own movement does not account for
+            h.reaff.suppress, h.reaff.suppress_teacher_only = True, True
     return h
 
 
@@ -96,7 +98,10 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
                 P = np.stack([room.sample(after, dx + ox, dy + oy) for ox in (-4, -2, 0, 2, 4) for oy in (-4, -2, 0, 2, 4)], -1)
                 P = P - P.mean(1, keepdims=True)
                 h.calibrate(P / (np.linalg.norm(P, axis=1, keepdims=True) + 1e-8), cmd)
-            h.bind_sound(sal, sc, level if hearing else None)
+            teach = sal
+            if reaff is not None and getattr(reaff, "suppress_teacher_only", False) and getattr(reaff, "unexplained", None) is not None and vision:
+                teach = np.asarray(reaff.unexplained, np.float32).ravel()  # what stands above what its own turn usually leaves there
+            h.bind_sound(teach, sc, level if hearing else None)
         if stats is not None and "hook" in stats:
             stats["hook"](h, room)  # (00:45) a reader's own measures, step by step
         if stats is not None:
