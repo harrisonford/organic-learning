@@ -3444,3 +3444,6 @@ Still Kris's own:
 - 2026-12-03 21:37 Body controls: replayed and yoked match the learner → no learned meaning of fatigue (negative,
   recorded). One-adult senses test: ears add to sight 3/3. Next: a body with stakes (shutdowns happen), brake separate
   from the learner's afferents, dose-zero baselines, replay and yoked controls.
+- 2026-12-03 21:45 Running: what teaches the ear and its course (experiments/orient_dev.py, `organic-orient-dev-s0..2`:
+  swapped ears; concordant / sight 3 s behind / frozen; exams at 0, 1, 3, 10, 30, 60 min; retention after another
+  room; swap back); calibration of a body with stakes (`organic-body-cal`).
