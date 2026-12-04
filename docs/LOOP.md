@@ -3488,3 +3488,7 @@ Still Kris's own:
   0.82-0.86 (map's side); swap back inverted then back to 0.82-0.85 by the 30-minute exam; out of step the score never
   above 0.11. Measuring the reading's own noise (`organic-read-noise`); the honest out-of-step and frozen courses
   still running (`organic-orient-devh-s0..2`).
+- 2026-12-04 03:55 Honest eye, swapped ears, all three courses: frozen stays inverted (0.17-0.21, steady reading), out
+  of step wanders at chance and never orients (0.08), in step back on the right side with falls at single exams (real
+  changes of the map). Real-room kept heads: map slope 0.33 → 0.46-0.51 (read directly). Running: passive pair with a
+  delayed film (`organic-orient-passive2-s0..2`); the gift's in-step course with the map read (`organic-orient-devg-s0..2`).

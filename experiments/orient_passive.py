@@ -28,12 +28,30 @@ t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 
 
+DELAY = int(float(E("DELAY_S", 5)) / DT)  # (03:55) the passive head's film and sound come this late
+
+
 def pair_life(A, P, room, minutes, hearing):
-    """The active head A moves the camera; the passive head P gets A's film and sounds and learns by the same rules."""
+    """The active head A moves the camera. The passive head P gets A's film and sounds DELAY_S seconds late (in step
+    with each other) and learns by the same rules; its own commands, made from what it sees now, have nothing to do
+    with how the camera was moving then. (As first built, 01:15, P got the film at once: being the same function of
+    the same film, it issued nearly the active head's commands and was not passive.)"""
     for h in (A, P):
         h.learning, h.vision, h.hearing = True, True, hearing
-    floor, prev = None, None
+    floor, prevA, prevP, tape = None, None, None, []
     dx, dy = A.cell_dx.ravel(), A.cell_dy.ravel()
+
+    def one(h, after, prev, ild, level, patches):
+        if prev is None:
+            cm = np.zeros(h.cell_dx.shape, np.float32)
+        else:
+            cm = h.reaff.change(lambda a, b: room.sample(after, a, b, smooth=True, mask=True), lambda a, b: room.sample(prev, a, b, smooth=True, mask=True), dx, dy, True).reshape(h.cell_dx.shape)
+        sal, snd, sc = h.salience(cm, ild)
+        cmd = h.act(sal, snd)
+        h.reaff.sent(cmd)
+        h.calibrate(patches, cmd)
+        h.bind_sound(sal, sc, level if hearing else None)
+
     for _ in range(int(minutes * 60 / DT)):
         room.set_head(A.yaw, A.pitch)
         _, after = room.step()
@@ -45,17 +63,13 @@ def pair_life(A, P, room, minutes, hearing):
         P_ = np.stack([room.sample(after, dx + ox, dy + oy) for ox in (-4, -2, 0, 2, 4) for oy in (-4, -2, 0, 2, 4)], -1)
         P_ = P_ - P_.mean(1, keepdims=True)
         P_ = P_ / (np.linalg.norm(P_, axis=1, keepdims=True) + 1e-8)
-        for h in (A, P):
-            if prev is None:
-                cm = np.zeros(h.cell_dx.shape, np.float32)
-            else:
-                cm = h.reaff.change(lambda a, b: room.sample(after, a, b, smooth=True, mask=True), lambda a, b: room.sample(prev, a, b, smooth=True, mask=True), dx, dy, True).reshape(h.cell_dx.shape)
-            sal, snd, sc = h.salience(cm, ild)
-            cmd = h.act(sal, snd)  # the passive head's turn changes only where it believes it looks
-            h.reaff.sent(cmd)
-            h.calibrate(P_, cmd)
-            h.bind_sound(sal, sc, level if hearing else None)
-        prev = after
+        one(A, after, prevA, ild, level, P_)
+        prevA = after
+        tape.append((after, ild, level, P_))
+        if len(tape) > DELAY:
+            f, i2, l2, p2 = tape.pop(0)
+            one(P, f, prevP, i2, l2, p2)
+            prevP = f
 
 
 def body_knowledge(h):
@@ -68,12 +82,16 @@ def read(h):
     out = {"both": SELF.exam(h), "eyes": SELF.exam(h, hearing=False), "dark": SELF.exam(h, vision=False)}
     r = {"talker_in_front": {k: v["talker_in_front"] for k, v in out.items()}, **body_knowledge(h)}
     r["shift_slope"], r["shift_r"], r["change_left_over_raw"] = out["eyes"].get("shift_slope"), out["eyes"].get("shift_r"), out["eyes"].get("change_left_over_raw")
+    k = [OS.sound_knowledge(h, 22_000 + 100 * SEED + j) for j in range(4)]  # (03:55) the sound's map read directly
+    sd = [x["sound_map_side"] for x in k if x["sound_map_side"] is not None]
+    r["sound_map_side"] = round(float(np.mean(sd)), 2) if sd else None
     return r
 
 
 if __name__ == "__main__":
     A = OS.make_head()
     A.reaff = Reafference()
+    A.calibrate_by_model = True  # (03:55) the map taught through the forward model, as since 01:50
     P = copy.deepcopy(A)
     P.rng = np.random.default_rng(SEED + 7)  # its own noise and babble, or it would issue the active head's commands
     res = {"seed": SEED, "born": read(A)}

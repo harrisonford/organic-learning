@@ -961,3 +961,35 @@ chance (0.2-0.8 from exam to exam), and the score in the dark never rises above 
 step: 0.15-0.43 at most exams from the third minute on). So with the honest eye too, in step and out of step part,
 and here chiefly in what the head does. The dips of the in-step map at single exams may be the reading's own noise
 (two rooms of a minute and a half each): being measured on one frozen adult read in twelve rooms.
+
+**03:51 — the honest eye, all three courses after the ears are swapped (the sound map's side read directly; chance
+0.5; s0 / s1 / s2), and the reading's own noise.**
+
+| min after the swap | 0 | 1 | 3 | 5 | 10 | 20 | 30 | 60 | 120 |
+|---|---|---|---|---|---|---|---|---|---|
+| plasticity frozen, map's side (all three seeds alike) | 0.18-0.21 | 0.18-0.20 | 0.18-0.20 | 0.20-0.21 | 0.18-0.20 | 0.17-0.19 | 0.18-0.20 | 0.17-0.20 | 0.17-0.19 |
+| frozen, score in the dark | 0.01-0.03 | 0.01-0.03 | 0.02-0.04 | 0.02-0.03 | 0.02-0.03 | 0.02-0.04 | 0.01-0.03 | 0.01-0.03 | 0.02-0.03 |
+| sight 3 s behind, map's side | 0.18 / 0.21 / 0.18 | 0.17 / 0.28 / 0.16 | 0.22 / 0.20 / 0.45 | 0.23 / 0.63 / 0.74 | 0.34 / 0.22 / 0.30 | 0.73 / 0.62 / 0.60 | 0.53 / 0.55 / 0.54 | 0.45 / 0.78 / 0.81 | 0.29 / 0.83 / 0.45 |
+| sight 3 s behind, score | 0.03 / 0.03 / 0.01 | 0.01 / 0.11 / 0.09 | 0.00 / 0.07 / 0.09 | 0.11 / 0.05 / 0.09 | 0.10 / 0.07 / 0.08 | 0.08 / 0.09 / 0.09 | 0.08 / 0.08 / 0.08 | 0.08 / 0.08 / 0.08 | 0.09 / 0.08 / 0.08 |
+| in step (from 02:49), map's side | 0.18 / 0.21 / 0.18 | 0.39 / 0.20 / 0.24 | 0.40 / 0.74 / 0.61 | 0.52 / 0.84 / 0.62 | 0.61 / 0.77 / 0.82 | 0.81 / 0.78 / 0.77 | 0.77 / 0.83 / 0.57 | 0.63 / 0.49 / 0.69 | 0.82 / 0.73 / 0.80 |
+| in step, score | 0.03 / 0.03 / 0.01 | 0.19 / 0.04 / 0.03 | 0.10 / 0.28 / 0.35 | 0.25 / 0.43 / 0.22 | 0.22 / 0.18 / 0.43 | 0.32 / 0.30 / 0.24 | 0.18 / 0.26 / 0.19 | 0.02 / 0.17 / 0.15 | 0.41 / 0.15 / 0.16 |
+
+- *The reading is steady for a head that does not change*: the frozen copies read 0.17-0.21 at all nine exams on all
+  three seeds (the exams use the same rooms each time). So the in-step map's falls at single exams (0.49, 0.57, 0.63)
+  are changes of the map, not of the reading. (Across different rooms one frozen adult reads with a spread of 0.07, and
+  two adults of the same seed raised in separate runs read 0.78 and 0.57: the sound map with the honest eye differs
+  much from life to life.)
+- *With the honest eye the three courses part clearly*: frozen stays inverted and turns the head away (score 0.01-0.04);
+  out of step leaves the inverted state, wanders about chance, and the head never orients (0.08-0.11, a head that
+  might as well not hear, at every exam from the fifth minute); in step the map is on the right side at most exams
+  after the fifth minute and the head orients (0.15-0.43) at all but a few. Concordance teaches the ear with the honest
+  eye too; what it teaches is not held steadily.
+
+**03:51 — the motor map read directly in the heads kept from the real rooms (STARSS) and on the page:** born 0.33;
+after the eyes' life in 40 real recordings 0.46-0.48 in yaw and 0.52-0.56 in pitch (r 0.90-0.91, all twelve kept heads,
+three seeds), 0.49-0.51 after the ears' life; the page's head (raised 30 minutes in the synthetic world) 0.61 and
+0.67. So in real rooms the patch-match calibration did work, part of the way. (Those runs had the same gift as the
+simulated room: the change read at the same place of a still world. The honest eye in the real rooms is still to do.)
+Running: the active/passive pair rebuilt (`organic-orient-passive2-s0..2`: the passive head's film and sound 5 s late,
+so its commands have nothing to do with the camera's movement), and the gift's in-step course with the map read
+directly (`organic-orient-devg-s0..2`), to see whether "it holds" was the map's or only the score's.
