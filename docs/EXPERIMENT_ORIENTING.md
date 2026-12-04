@@ -1575,3 +1575,39 @@ to the head's coordinates.**
   0.31 / 0.34 and 0.87 / 0.77 / 0.71): at once 0.20 / 0.27 / 0.28 and 0.44 / 0.38 / 0.35; after 60 minutes 0.11 / 0.34 /
   0.31 and 0.47 / 0.71 / 1.05. Two lives relearn the eye and keep their gaze; one does not within the hour and its
   gaze falls. The other five bodies are still running.
+
+**19:01 — the sound map in the head's coordinates did not mend the real rooms; and a likelier cause.**
+- *Real rooms, the map read along the life* (s0 / s1 / s2; peak on the speaker's side, and r): s0 about 0.5 throughout
+  (r -0.1 to -0.4); s1 0.71-0.81 (r 0.59-0.69) from the first reading to the last; s2 0.22-0.39 (r -0.5 to -0.7)
+  from the first reading to the last. In the dark: 0.06 / 0.13 / 0.04 (controls 0.12 / 0.13 / 0.05): no life uses its
+  ears, the one with a right map included.
+- *Simulated room with it* (gaze on the talker, both senses / dark): 0.19 / 0.33 / 0.09 and 0.17 / 0.30 / 0.09
+  (control 0.07-0.10), the maps' side 0.73 / 0.80 / 0.82: no better than before it (0.27-0.34 in the dark at 16:07),
+  and one life with a right map does not use it. `head_centred` stays in the code; whether it stays the default is to
+  be settled by more lives, not by these three.
+- *What the readings show that was not known*: in a real-room life the map settles early, right or INVERTED, and
+  stays there (s1 right, s2 inverted, for forty recordings each). An inverted map that holds is not noise: it is a
+  second resting state. A likely reason, to be tested: this head's eye sees 60 degrees and its own map decides where
+  it looks; if the map sends the eye to the wrong side, the speaker is out of view, something else seen there is tied
+  to the sound, and the wrong map confirms itself. The neck-only head sees 120 degrees and had no such state in three
+  lives. Brains do not start from nothing here: the side of the louder ear is wired in the brainstem and newborns
+  turn to sounds (Muir & Field 1979); our direction cells are random and the map is born empty. An inborn, coarse
+  left-right layout of the sound map (as the motor map is born with a third of its gain) is the candidate, with the
+  swapped ears as its test (a wired side must still be overturned by experience). Not built yet.
+- *Also unexplained*: a life whose map is right and whose gaze does not go to the talker (real s1, simulated s2).
+
+**19:00-19:15 — Isaac Sim on this machine (Kris: use Isaac Sim, a colleague works in it; try here and accept the
+licence).** Installed in its own environment outside the repository (~/isaac-sim/venv, Python 3.12 through uv, 23 GB;
+`isaacsim[all,extscache]==6.2.0.0`; nothing of the system touched). experiments/isaac_check.py: start without a
+screen, a smallest room, one 264 by 144 camera turned as a neck would.
+- It starts: 23 s to "started", with 5.5 GB of memory taken at that moment and under 1 GB on the GPU (the RTX 3070
+  is recognised; the GPU is not what stops it).
+- It does not get to a picture: with a cap of 5.5 GB the unit was killed for memory right after starting; with a cap
+  of 7 GB it was killed again (peak 7.07 GB) before the room was up, and while it ran the machine had 0.5-1 GB left.
+  The machine has 15 GB, of which 7.7 are free with the language services stopped; Isaac Sim's stated minimum is 32.
+- One library the asset converter wants is missing from this system (libxml2.so.2; Arch ships a newer one): a
+  system package, Kris's say; it does not stop the start.
+- So: not usable here beside the brains as it stands. Ways on: more memory in the machine (32 GB meets the minimum);
+  Isaac Sim on the colleague's machine with the head here; a cut-down application profile (the installed profiles are
+  all the full one; uncertain gain). Whatever is chosen, the head keeps one interface to its room (set_head, step,
+  sample, ears, people) so that MuJoCo, Isaac Sim and the real neck are interchangeable. Waiting on Kris.

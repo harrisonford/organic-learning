@@ -3614,3 +3614,8 @@ Still Kris's own:
   (experiments/isaac_check.py: start without a screen, a smallest room, one 264x144 camera turned as a neck would;
   seconds to start, ms a frame, memory and GPU memory). Run it only with the other probes finished or stopped by
   name (memory). Still running: `organic-gaze-bodies-s0..2`, `organic-gaze-starss5-s0..2`, `organic-gaze-v5-s0..2`.
+- 2026-12-04 19:15 Isaac Sim 6.2 installed (~/isaac-sim/venv) and tried: starts in 23 s (5.5 GB of memory, GPU fine)
+  and is killed for memory before a picture (caps of 5.5 and 7 GB; machine 15 GB, minimum 32). Not usable here as it
+  stands; options put to Kris (more memory, the colleague's machine, a cut-down profile). Head-centred sound map: no
+  gain in the real rooms (maps settle right or inverted and stay) nor in the sim; candidate: an inborn coarse
+  left-right layout of the sound map. Still running: `organic-gaze-bodies-s0..2` (11 of 24 exams at 19:00).
