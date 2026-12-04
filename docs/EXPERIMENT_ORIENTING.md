@@ -1084,3 +1084,31 @@ rest and during turns, with the gift and with the honest eye).
 - Running with fixed lamps, honest eye, three seeds: the teacher's reading (`organic-orient-teacherl-s0..2`; the gift
   under the same lamps `-teacherlg-s0..2`; the old lamp's seeds 1 and 2 `-teacherh-s1..2`) and the swapped-ears
   course at the ages fixed before (`organic-orient-devl-s0..2`).
+
+**07:25 — the lamp was a fault, but not the cause.** With fixed lamps (three seeds, one life each):
+
+| the teacher (talker 15-60 deg off the middle) | locus on the talker's side | within 15 deg | talk time with the head at rest |
+|---|---|---|---|
+| the room's gift, fixed lamps | 0.78 / 0.70 / 0.72 | 0.48 / 0.44 / 0.47 | 0.13 / 0.11 / 0.12 |
+| the honest eye, fixed lamps | 0.57 / 0.57 / 0.57 | 0.32 / 0.37 / 0.36 | 0.03 / 0.06 / 0.08 |
+| the honest eye, the old lamp | 0.58 / 0.55 / 0.64 | 0.39 / 0.42 / 0.49 | - / 0.06 / 0.05 |
+
+The fixed lamps did not mend the teacher (my guess of 06:27 was wrong as the cause; the lamp on the camera remains a
+fault of the room worth removing). The swapped-ears course under fixed lamps is no steadier either (map's side, s0 /
+s1 / s2; adults 0.83 / 0.73 / 0.77): 0.30 / 0.24 / 0.21 at the swap, 0.69 / 0.71 / 0.65 at the 10-minute exam, 0.64 /
+0.79 / 0.71 at 20, 0.80 / 0.82 / 0.72 at 30, 0.69 / 0.57 / 0.62 at 60 (120 to come). Also read: the honest-eye head is
+almost never at rest while someone talks (3-8% of talk steps, the gift's head 11-13%): what a turn leaves drives the
+next turn.
+
+What else was ruled out, with the true turn given and no one moving (yaw turns at level gaze, fixed lamps): the change
+left is nearly the same size whatever the turn (0.0010 for turns of 0.05-0.25 degrees, 0.0018-0.0021 from 0.25 to 6),
+so for the small turns the head mostly makes (median 0.7 degrees a step) knowing the turn takes away little (0.82 of
+raw stays for the smallest, 0.41 for 0.25-1 degree). Pooling the light of each point's patch (the picture drawn 2, 4,
+6 times finer and averaged, `SIM_SUPERSAMPLE`) does not lower it (so not the drawing's aliasing); wider receptive
+fields (a blur of about a degree) lower its size threefold but not its share. A floor of this size is what the
+picture's 8-bit light levels would give (each level 1/255; any move re-rolls every point's rounding).
+Running (`organic-orient-leftover-s0..2`, experiments/orient_leftover.py): in a real life of the honest-eye head,
+the same pair of frames read three ways (the gift; the previous frame placed by the TRUE turn; placed by the learned
+model), and for each where the strongest site lies against the talker. If the true turn gives back the gift's teacher,
+the head lacks a good sense of its own turn (canals, the neck's own report); if not, the fault is in what the eye
+compares.

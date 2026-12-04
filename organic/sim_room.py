@@ -98,7 +98,8 @@ class SimRoom:
         self.mj = mujoco
         self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng))
         self.d = mujoco.MjData(self.m)
-        self.r = mujoco.Renderer(self.m, H, W)
+        self.ss = int(os.environ.get("SIM_SUPERSAMPLE", 1))  # (07:15) each point pools the light of its patch (see look)
+        self.r = mujoco.Renderer(self.m, H * self.ss, W * self.ss)
         self.H, self.W = H, W
         self.f = (H / 2) / np.tan(np.radians(40.0))  # pixels per unit tangent (vertical field 80 degrees)
         self.n = n_people
@@ -144,7 +145,15 @@ class SimRoom:
         self.mj.mj_forward(self.m, self.d)
         self.r.update_scene(self.d, camera="eye")
         img = self.r.render().astype(np.float32) / 255.0
-        return img.mean(axis=2)
+        img = img.mean(axis=2)
+        k = getattr(self, "ss", 1)
+        if k > 1:
+            # (2026-12-04 07:15) each of the eye's points pools the light over its own patch (a photoreceptor's
+            # aperture, the optics' blur): the picture is drawn k times finer and averaged. Drawn at the eye's own grain,
+            # one ray a point, fine texture aliased, and a turn of a fraction of a degree changed every point's light
+            # in a way no shift of the previous picture could give back.
+            img = img.reshape(self.H, k, self.W, k).mean(axis=(1, 3))
+        return img
 
     def sample(self, frame, dx, dy, smooth=False, mask=False):
         """The frame's light at angles (dx left, dy up, degrees) from the gaze; 0 outside the eye's field. `smooth`:

@@ -3508,3 +3508,7 @@ Still Kris's own:
   `organic-orient-teacherl-s0..2`, `-teacherlg-s0..2`, `-teacherh-s1..2` (old lamp), `organic-orient-devl-s0..2`.
   Next: passive pair again (commands saturate) under fixed lamps; if the lamps mend the map, fixed lamps become the
   default and the honest-eye results are redone under them.
+- 2026-12-04 07:25 Fixed lamps did NOT mend the teacher (0.57 on the talker's side on 3 seeds; gift 0.70-0.78) nor the
+  course. Pooling light: no. The change left is a floor almost independent of the turn's size. Running the decisive
+  reading: gift / true turn / learned model on the same frames (`organic-orient-leftover-s0..2`); `organic-orient-devl-
+  s0..2` still to the 120-min exam.
