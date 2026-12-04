@@ -1288,3 +1288,44 @@ from git at once, nothing lost, and the new file is organic/gaze_head.py.)
   lags) and a neck movement leaves the eye at 0.7 of its distance from the orbit's middle. The eye's own map learns
   slowly so far (0.33 → 0.42 in 10 minutes); its forward model is now read too. Three seeds running, 30 + 30 minutes
   (`organic-gaze-s0..2`).
+
+**10:11 — readings (s0 / s1 / s2).**
+- *The saccadic (neck-only) head in the REAL rooms, the honest eye* (40 recordings lived, 8 unseen, three directions;
+  a speaker within +-15 degrees of the front, of speech time):
+
+  | | both senses | in the dark | control (dark, ears from another recording) | motor map | forward model | tilt at its stop |
+  |---|---|---|---|---|---|---|
+  | the pursuing head (05:59) | 0.15 / 0.18 / 0.39 | 0.13 / 0.16 / 0.38 | 0.10 / 0.10 / 0.05 | 0.80 / 0.84 / 0.85 | 1.00 / 1.04 / 1.01 | 0.00 |
+  | the saccadic head | 0.29 / 0.32 / 0.21 | 0.28 / 0.30 / 0.21 | 0.13 / 0.10 / 0.06 | 0.84 / 0.84 / 0.81 | 1.01 / 0.97 / 1.01 | 0.00-0.01 |
+
+  In the dark the saccadic head is at two to three times its control on every seed (the pursuing head on one seed
+  of three). One seed is lower than it was (0.38 → 0.21): the gain is in the evenness across lives, not in the best
+  life. The tilt at its stop after the eyes' life (0.17-0.34, noted 09:36) is gone after the ears' life.
+- *The saccadic head's senses test, the rest so far*: motor half as strong, the map at the 60-minute exam 0.62 / 0.69 /
+  0.72 (from 0.41-0.48 at once): relearning, not complete at that age.
+- **Active against passive is withdrawn as a result: the pair was not built right.** With the saccadic head the
+  "passive" head (the active head's film and sound 5 s late) came out almost as the active one: the talker in front in
+  the dark 0.21 / 0.18 / 0.26 against 0.28 / 0.28 / 0.28, the sound map's side 0.85 / 0.78 / 0.81 against 0.86 / 0.79 /
+  0.84, the motor map 0.69 / 0.58 / 0.66 against 0.72 / 0.83 / 1.00. A head whose commands move nothing cannot learn a
+  motor map; so its commands were not unrelated to the film. The likely reason: both heads answer the same events by
+  the same rules with the same latency, and film and sound were delayed together, so the film's turns arrive just when
+  the passive head sends its own. The earlier pairs (04:23, 05:59), where the passive head learned nothing and its
+  model ran away, had the same fault and prove nothing either way. Rebuilt (experiments/orient_passive.py
+  `YOKE=room`): the passive head is in ANOTHER room, its camera carried by the active head's movements, so what it
+  answers to and how its camera moves are unrelated, and it still sees and hears its room's people together. The
+  prediction is now sharper: nothing of its body (map, model), and perhaps its ears all the same (sight can teach
+  hearing without one's own movement). Running: `organic-orient-passive5-s0..2`.
+- *The person's head, first three seeds, 30 + 30 minutes* (gaze = neck + eye within +-15 degrees of the talker):
+
+  | | gaze on the talker | all at rest | neck movements a minute | the reflex | eye's map | eye's forward model | orbit left after a neck movement |
+  |---|---|---|---|---|---|---|---|
+  | born | 0.07 / 0.09 / 0.10 | 0.12 | 76-80 | 0 | 0.33 | - | - |
+  | lived with eyes, tested with eyes | 0.11 / 0.13 / 0.08 | 0.66-0.76 | 11-17 | 0.64 / 0.91 / 0.85 | 0.56 / 0.69 / 0.70 | 0.50 / 0.63 / 0.61 | 0.30 / 0.23 / 0.39 |
+  | lived with eyes and ears, both | 0.20 / 0.18 / 0.15 | 0.25-0.36 | 37-46 | 0.60 / 1.03 / 1.08 | 0.91 / 0.90 / 0.80 | 0.62 / 0.53 / 0.50 | 0.68 / 0.41 / 0.87 |
+  | the same adult, ears off | 0.13 / 0.12 / 0.14 | 0.61-0.65 | 17-23 | | | | |
+
+  The parts learn (the reflex from nothing to about the true turn, the eye's map 0.33 → 0.8-0.9, the neck's gain), and
+  the ears add to sight on the three seeds; the gaze is on the talker less than the neck-only head's (0.25-0.30) at
+  this first version. Seen and not yet understood: with ears on the neck moves 37-46 times a minute and leaves the eye
+  far from the orbit's middle (0.4-0.9 of where it was), so the head is busy most of the time; the eye's forward model
+  stays at 0.5-0.6 of its true turns. The dark, the control and the sound map with the eye's place are still running.

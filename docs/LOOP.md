@@ -3546,3 +3546,9 @@ Still Kris's own:
   real rooms after the eyes' life: map 0.53-0.58, tilt at its stop 0.17-0.34 (to look into). Reader's guide
   docs/ORIENTING.md written; colleagues' names out of the documents (history untouched: Kris's call). Waiting on
   Kris: rewrite history or not; what colleagues should see; the robot camera's field of view.
+- 2026-12-04 10:20 Real rooms, saccadic head: dark 0.28 / 0.30 / 0.21 against control 0.13 / 0.10 / 0.06 (3/3 seeds).
+  Active/passive WITHDRAWN (the delayed-film pair does not decouple; the saccadic "passive" head learned almost as the
+  active); rebuilt with the passive head in another room: `organic-orient-passive5-s0..2`. Person's head, 3 seeds:
+  parts learn, gaze on talker 0.15-0.20 with both senses (owl 0.25-0.30); neck too busy with ears on (37-46 moves a
+  minute), eye's forward model 0.5-0.6: to read. Still running: `organic-gaze-s0..2` (dark, control, sound map),
+  `organic-orient-sims-s0..2` (ears swapped).

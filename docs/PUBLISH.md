@@ -612,3 +612,15 @@ organic learner behaves and what each part does, measured honestly, not a score.
   - What may be said today: in simulation, on three seeds, a head calibrates its neck, its sense of its own movement
     and its ears by its own activity, with no gift from the room, and recalibrates its ears after they are swapped.
     Not yet: the same in real rooms, held-out bodies and rooms with the rules fixed, lives longer than two hours.
+- **2026-12-04 10:20, a result withdrawn and one gained**:
+  - *Withdrawn*: "only the head that moves itself learns its body and its ears". The passive head was given the active
+    head's own film and sound, late; both heads answer the same events by the same rules, so its commands coincided
+    with the film's turns, and with saccadic heads it learned almost as the active one. The pair is rebuilt (the passive
+    head in another room, carried by the active head's movements) and running; nothing is claimed until it is read.
+  - *Gained, in real rooms* (STARSS23, consecutive frames, no gift, three seeds): with turns as saccades a speaker is
+    within 15 degrees of the front in the dark 0.28 / 0.30 / 0.21 of speech time against 0.13 / 0.10 / 0.06 for the
+    control with another recording's sound (the pursuing head: above its control clearly on one seed of three); the
+    motor map 0.81-0.84 and the forward model 0.97-1.01.
+  - Kris (09:05): the head is to be a person's (an eye that saccades inside the camera's frame, a slow neck), the
+    neck-only saccadic head a comparison. First version built and learning its parts (organic/gaze_head.py); its
+    orienting is below the neck-only head's so far.

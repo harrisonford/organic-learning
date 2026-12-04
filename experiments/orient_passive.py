@@ -31,11 +31,17 @@ say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E
 DELAY = int(float(E("DELAY_S", 5)) / DT)  # (03:55) the passive head's film and sound come this late
 
 
-def pair_life(A, P, room, minutes, hearing):
+def pair_life(A, P, room, minutes, hearing, room_p=None):
     """The active head A moves the camera. The passive head P gets A's film and sounds DELAY_S seconds late (in step
     with each other) and learns by the same rules; its own commands, made from what it sees now, have nothing to do
     with how the camera was moving then. (As first built, 01:15, P got the film at once: being the same function of
     the same film, it issued nearly the active head's commands and was not passive.)"""
+    # (2026-12-04 10:15) `room_p`: the passive head is in ANOTHER room, its camera carried by the active head's
+    # movements. With the active head's own film, even 5 s late, the passive head was not passive: both heads answer the
+    # same events by the same rules with the same latency, so the film's turns came just when the passive head sent its
+    # own commands (with saccadic heads it learned its map and its ears almost as the active one did, 10:11). In another
+    # room what it answers to and how its camera moves have nothing to do with each other; it still sees and hears
+    # that room's people together.
     for h in (A, P):
         h.learning, h.vision, h.hearing = True, True, hearing
     floor, prevA, prevP, tape = None, None, None, []
@@ -63,8 +69,21 @@ def pair_life(A, P, room, minutes, hearing):
         P_ = np.stack([room.sample(after, dx + ox, dy + oy) for ox in (-4, -2, 0, 2, 4) for oy in (-4, -2, 0, 2, 4)], -1)
         P_ = P_ - P_.mean(1, keepdims=True)
         P_ = P_ / (np.linalg.norm(P_, axis=1, keepdims=True) + 1e-8)
+        if room_p is not None:
+            room_p.set_head(A.yaw, A.pitch)
+            _, after_p = room_p.step()
+            ild_p, level_p = room_p.ears() if hearing else (None, 0.0)
+            if ild_p is not None:
+                floor_p = level_p if getattr(pair_life, "floor_p", None) is None else min(level_p, pair_life.floor_p + 0.002)
+                pair_life.floor_p = floor_p
+                if level_p < floor_p + 1.0:
+                    ild_p = None
+            one(P, after_p, prevP, ild_p, level_p, None)
+            prevP = after_p
         one(A, after, prevA, ild, level, P_)
         prevA = after
+        if room_p is not None:
+            continue
         tape.append((after, ild, level, P_))
         if len(tape) > DELAY:
             f, i2, l2, p2 = tape.pop(0)
@@ -96,8 +115,11 @@ if __name__ == "__main__":
     P.rng = np.random.default_rng(SEED + 7)  # its own noise and babble, or it would issue the active head's commands
     res = {"seed": SEED, "born": read(A)}
     say("born", res["born"])
-    pair_life(A, P, SimRoom(seed=SEED), 30, hearing=False)
-    pair_life(A, P, SimRoom(seed=SEED + 1), 30, hearing=True)
+    other = E("YOKE", "delay") == "room"  # (10:15) the passive head in another room, carried by the active head's movements
+    res["yoke"] = "another room" if other else f"same film {E('DELAY_S', 5)} s late"
+    pair_life(A, P, SimRoom(seed=SEED), 30, hearing=False, room_p=SimRoom(seed=SEED + 500) if other else None)
+    pair_life.floor_p = None
+    pair_life(A, P, SimRoom(seed=SEED + 1), 30, hearing=True, room_p=SimRoom(seed=SEED + 501) if other else None)
     for name, h in (("active", A), ("passive", P)):
         res[name] = read(h)
         say(name, res[name])

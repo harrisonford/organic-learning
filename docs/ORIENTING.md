@@ -47,16 +47,18 @@ after the simulations.
 - Sight teaches the ears where sounds are; with the ears swapped the sound map is inverted and returns to the right
   side with experience, and stays there (exams to 120 minutes), with consecutive camera frames and no help from the
   simulator, once the turns are saccades.
-- Only a head that moves itself learns its body and ears; one carried through the same film does not (six pairs; how
-  the passive head fails is not yet a clean reading).
 - When a still talker stands beside a silent walker, the sound governs the turn.
+- In real rooms (STARSS23), with saccadic turns and no help from labels: the motor map 0.81-0.84, the forward model
+  about 1, and in the dark a speaker in front 0.21-0.30 of speech time against 0.06-0.13 for the control, on three
+  seeds.
 
 ## What does not stand, or not yet
 - Claims withdrawn: that the body learned what fatigue means; that the map recalibrated to a turned camera in the first
   simulated room; any time or rate of readaptation (exams are at ages fixed beforehand; simulated minutes are not
   developmental time).
-- In real rooms the ears are used well by one seed of three; behaviour is modest everywhere (a talker in front about
-  a quarter of the time against a tenth for the controls).
+- Active against passive experience: withdrawn on 2026-12-04 (the passive head's commands were not unrelated to
+  its film); rebuilt with the passive head carried through another room, running.
+- Behaviour is modest everywhere (a talker in front about a quarter of the time against a tenth for the controls).
 - The orienting strategy is designed (saccades, competition, fusion); what is learned is the calibration within it.
 - Not yet done: held-out bodies and rooms with the rules fixed; lives longer than two hours; the real robot.
 
