@@ -3552,3 +3552,7 @@ Still Kris's own:
   parts learn, gaze on talker 0.15-0.20 with both senses (owl 0.25-0.30); neck too busy with ears on (37-46 moves a
   minute), eye's forward model 0.5-0.6: to read. Still running: `organic-gaze-s0..2` (dark, control, sound map),
   `organic-orient-sims-s0..2` (ears swapped).
+- 2026-12-04 10:55 Person's head v1 complete on 3 seeds: dark 0.21 / 0.14 / 0.13 against control 0.08 / 0.07 / 0.10;
+  the eye-place cells do not compensate (the peak moves with the eye). Variants running: `organic-gaze-smooth-s0..2`
+  (neck follows without stopping), `organic-gaze-nopos-s0..2` (eye place severed). Owl senses test complete (ears
+  swapped: 0.23-0.28 by the 60-minute exam). Still running: `organic-orient-passive5-s0..2` (rebuilt passive pair).

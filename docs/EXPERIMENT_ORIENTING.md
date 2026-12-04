@@ -1329,3 +1329,22 @@ from git at once, nothing lost, and the new file is organic/gaze_head.py.)
   this first version. Seen and not yet understood: with ears on the neck moves 37-46 times a minute and leaves the eye
   far from the orbit's middle (0.4-0.9 of where it was), so the head is busy most of the time; the eye's forward model
   stays at 0.5-0.6 of its true turns. The dark, the control and the sound map with the eye's place are still running.
+
+**10:44 — readings (s0 / s1 / s2).**
+- *The saccadic (neck-only) head's senses test, the ears swapped* (in the dark): 0.03 / 0.01 / 0.01 at once, 0.03 / 0.02
+  / 0.02 at the 10-minute exam, 0.21 / 0.04 / 0.14 at 30, 0.23 / 0.28 / 0.25 at 60 (the adults' 0.25-0.30): the course of
+  08:48 seen again in behaviour, on other lives.
+- *The withdrawn pair's last lines* (passive head given 20 minutes of acting): as the active one (0.23-0.27 in the
+  dark), as expected of a head that was never passive.
+- *The person's head, the rest of its first three seeds:* in the dark the gaze is on the talker 0.21 / 0.14 / 0.13
+  against the control's 0.08 / 0.07 / 0.10 (the neck-only head 0.25-0.30 against 0.05-0.07): the ears are used, weakly,
+  and on one seed hardly above the control. The sound's map read directly: the peak on the talker's side as seen from
+  the eye 0.71 / 0.79 / 0.79. **The eye's place is not being taken into account as intended**: with the eye held 15
+  degrees to a side, the map's peak moves WITH the eye (compensation -1.2 / -1.1 / -2.0, where +1 is a map that
+  follows the eye and 0 one that ignores it). A reading of why, not checked: in its life the eye is off to a side
+  mostly because something is further out on that side, so what the eye-place cells learn is that regularity (the eye
+  to the left: the sound is probably further left) and not the shift of each direction.
+- Two variants running, three seeds each: the neck following the eye without stopping (`FOLLOW=smooth`: once the eye
+  rests beyond its own range the neck's command is renewed from the eye's place every step until the eye is near the
+  orbit's middle, and a sound may still move the eye meanwhile; `organic-gaze-smooth-s0..2`), and the eye's place
+  severed from the sound's map (`EYE_POS=0`; `organic-gaze-nopos-s0..2`).

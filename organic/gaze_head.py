@@ -83,6 +83,13 @@ class GazeHead:
         self.neck_cmd, self.neck_left, self.move = np.zeros(2), 0.0, None
         self.neck_moves, self.prev, self.prev_win, self.floor = 0, None, None, None
         self.learn_neck, self.vor_on = True, True
+        # (2026-12-04 10:50) `follow`: "steps" = one neck movement of T_NECK at a time, each waiting for the eye to rest
+        # (the first version: with ears on, 35-46 movements a minute and the head busy most of the time); "smooth" = once
+        # the eye rests beyond its own range the neck follows it without stopping, its command renewed from the eye's
+        # place every step, until the eye is back near the orbit's middle (the head carries the eye while the eye waits
+        # at the edge of its orbit: Guitton 1992); meanwhile a sound may still move the eye (the ears hear while the
+        # head turns), sight may not
+        self.follow, self.following = "steps", False
 
     # the gaze, from the room's axes
     @property
@@ -112,7 +119,7 @@ class GazeHead:
                 se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win
-        e.busy = neck_busy
+        e.busy = neck_busy and not (self.follow == "smooth" and e.hearing)
         ild, level = (ears_from or room).ears() if e.hearing else (None, 0.0)
         if ild is not None:
             self.floor = level if self.floor is None else min(level, self.floor + 0.002)
@@ -131,7 +138,16 @@ class GazeHead:
         # the neck: one slow movement toward where the eye looks, when the eye rests far from its orbit's middle
         orb = np.array([e.yaw, e.pitch], np.float64)
         eye_resting = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
-        if self.neck_left > 1e-9:
+        ecc = float(np.hypot(orb[0], orb[1]))
+        if self.follow == "smooth":
+            if not self.following and eye_resting and ecc > self.EYE_ONLY:
+                self.following = True
+                self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": ecc}
+                self.neck_moves += 1
+            elif self.following and ecc < self.EYE_ONLY / 3.0:
+                self.following = False
+            cmd_n = self.Wn @ orb if self.following else np.zeros(2)
+        elif self.neck_left > 1e-9:
             cmd_n = self.neck_cmd
             self.neck_left -= dt
         elif not neck_busy and eye_resting and float(np.hypot(orb[0], orb[1])) > self.EYE_ONLY:
@@ -161,7 +177,7 @@ class GazeHead:
                 self.move["D"] += np.array([e.yaw, e.pitch]) - old
         if self.move is not None:
             self.move["C"] += cmd_n
-            if self.neck_left <= 1e-9 and float(np.linalg.norm(self.vn)) < 5.0:
+            if self.neck_left <= 1e-9 and not self.following and float(np.linalg.norm(self.vn)) < 5.0:
                 # the movement is over: how far the reflex turned the eye back is how far the head turned; the orbit's
                 # place that far out moves its command toward the one just sent (as the eye's map is taught)
                 # the movement is over: how far the reflex turned the eye back (D) is how far the head turned, and the
