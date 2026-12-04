@@ -1477,3 +1477,20 @@ three.**
   A floor on that ratio is now an option (`floor`: detectors answer in proportion to contrast). Running, on the seed
   that ran away: the eyes' life read recording by recording, without the floor and with it
   (`organic-gaze-diag-plain`, `organic-gaze-diag-floor`; experiments/orient_gaze_starss_diag.py).
+
+**14:34 — the runaway in the real rooms, found: the neck did not feel its stop.** The eyes' life of the seed that ran
+away, read recording by recording (out/bench/orient_gaze_diag_plain.log): for 31 recordings all is steady (the reflex
+0.45-0.6 of the true neck turn, the eye's model 0.85-0.9), though the reflex's weights shrink slowly all the while
+(their size 6.5 → 3); at recordings 32-33 the neck is "moving" half the time with no new movement begun and its tilt at
+its stop (-40 degrees): the eye rested low at its orbit's edge, the neck was still commanded downward where it could
+go no further, so the following never ended; for minutes the reflex's model was taught that the neck's commands move
+nothing (its weights fell to a tenth), and at recording 34 the reflex and the neck's gain ran away (-5.9, then 13; the
+gain 17, then -61). The neck-only head had met the same stop on 2026-12-03 (`proprio`); the person's head's neck had
+no such sense. Now: at its stop the neck feels it; what the eye asks that way is not asked of the neck and does not
+keep it following, and a command cut short by the stop leaves a copy only of the part carried out.
+- The same life with a floor on the slip detectors' ratio (`FLOOR=0.004`) did not run away in its 40 recordings, though
+  it too touched the stop several times: by chance or not is not known; the floor stays an option, off.
+- *The one real-room seed that held (s1), complete*: gaze on a speaker 0.35 with both senses, 0.33 in the dark,
+  control 0.07 (the neck-only saccadic head on that seed: 0.32 / 0.30 / 0.10).
+- Running with the neck's stop felt: the real rooms again (`organic-gaze-starss3-s0..2`) and the simulated room with
+  the ears swapped at 10, 30, 60 and 120 minutes (`organic-gaze-v4-s0..2`; the following neck).

@@ -145,6 +145,17 @@ class GazeHead:
         # the neck: one slow movement toward where the eye looks, when the eye rests far from its orbit's middle
         orb = np.array([e.yaw, e.pitch], np.float64)
         eye_resting = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
+        # (2026-12-04 14:40) the neck's stop is felt (as the tilt's stop is in the neck-only head): where the neck is at
+        # the end of its tilt and the eye asks for more that way, that part is not asked for and does not keep the neck
+        # "following". Without it (real rooms, the eyes' life read recording by recording): the eye rested low at its
+        # orbit's edge, the neck sat at its stop still commanded downward, the following never ended, the reflex's model
+        # was taught for minutes that commands move nothing (its weights went to a tenth) and then the reflex and the
+        # neck's gain ran away
+        want_n = self.Wn @ orb
+        blocked = (self.neck_pitch >= 40.0 - 1e-6 and want_n[1] > 0) or (self.neck_pitch <= -40.0 + 1e-6 and want_n[1] < 0)
+        if blocked:
+            orb = orb.copy()
+            orb[1] = 0.0
         ecc = float(np.hypot(orb[0], orb[1]))
         if self.follow == "smooth":
             if not self.following and eye_resting and ecc > self.EYE_ONLY:
@@ -154,10 +165,12 @@ class GazeHead:
             elif self.following and ecc < self.EYE_ONLY / 3.0:
                 self.following = False
             cmd_n = self.Wn @ orb if self.following else np.zeros(2)
+            if blocked:
+                cmd_n[1] = 0.0
         elif self.neck_left > 1e-9:
             cmd_n = self.neck_cmd
             self.neck_left -= dt
-        elif not neck_busy and eye_resting and float(np.hypot(orb[0], orb[1])) > self.EYE_ONLY:
+        elif not neck_busy and eye_resting and ecc > self.EYE_ONLY:
             cmd_n = self.neck_cmd = self.Wn @ orb
             self.neck_left = self.T_NECK - dt
             self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": float(np.hypot(orb[0], orb[1]))}
@@ -173,6 +186,10 @@ class GazeHead:
         want = self.neck_pitch + self.vn[1] * dt
         self.neck_pitch = float(np.clip(want, -40.0, 40.0))
         if self.neck_pitch != want:
+            # stopped on the way: the command's copy is the part carried out
+            asked = self.vn[1] * dt
+            cmd_n = np.array(cmd_n, np.float64)
+            cmd_n[1] *= max(0.0, float((self.neck_pitch - (want - asked)) / asked)) if abs(asked) > 1e-9 else 0.0
             self.vn[1] = 0.0
         # the reflex: the eye turns back by what the neck's movement is predicted to do to the view
         s_n = self.re_n.sent(cmd_n)

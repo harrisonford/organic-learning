@@ -3578,3 +3578,7 @@ Still Kris's own:
   floor on the slip detectors: `organic-gaze-diag-plain`, `organic-gaze-diag-floor`. `organic-gaze-starss2-s1` (the
   working seed) and `organic-gaze-v3-s0..2` finishing. Swap at 120 min: map right, behaviour fell on 2/3 (old reflex
   teaching): to repeat with the mended head.
+- 2026-12-04 14:45 The real-room runaway of the person's head found by reading a life recording by recording: the
+  neck did not feel its tilt stop (endless following, the reflex taught that commands move nothing). Mended (the stop
+  is felt). Real-room seed 1 complete: 0.33 in the dark against control 0.07. Running: `organic-gaze-starss3-s0..2`,
+  `organic-gaze-v4-s0..2` (sim, swapped ears to 120 min, following neck).
