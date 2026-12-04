@@ -3476,3 +3476,8 @@ Still Kris's own:
   to be rebuilt with a delayed film). Mended: the map taught through the forward model (`calibrate_by_model`; smoke:
   slope 0.33 → 0.62 in 15 min). Running: stage 1 again with the honest eye (`organic-orient-sim-honest0..2`).
   Out-of-step long course done: 0.19 / 0.11 / 0.26 at 180 min, 0.11 / 0.07 / 0.17 at 360 (never holds).
+- 2026-12-04 02:20 Honest eye, structures read directly: the map 0.33 → 0.88-0.94 (30 min) → 0.98-1.01 (60 min); with
+  the motor halved 0.50 → 0.55 → 0.64 → 0.74 → 0.89 → 1.00 at the exams (3/3); behaviour scores much noisier than the
+  structures. Running: the rest of `organic-orient-sim-honest0..2` (camera, ears); the swapped-ears courses again with
+  the honest eye and the sound map read directly (`organic-orient-devh-s0..2`: in step, 3 s out of step, frozen; ages
+  0-120 min; retention; swap back).

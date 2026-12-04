@@ -110,6 +110,36 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
                 stats["on2"] += abs(talk[0][0]) <= h.fovea and abs(talk[0][1]) <= h.fovea
 
 
+def sound_knowledge(h, seed, minutes=1.5, swap=None):
+    """(02:20) What the sound's map knows, read directly: the head held still facing four directions in a room it never
+    lived in; at each moment someone talks within its field, the azimuth of the sound map's strongest column against
+    the talker's (correlation, and the share on the right side). No turning, no score."""
+    hd = copy.deepcopy(h)
+    hd.learning, hd.vision, hd.hearing = False, False, True
+    room = SimRoom(seed=seed)
+    if swap is not None:
+        room.swap_ears = swap
+    gx, gy = hd.grid
+    cols, got, floor = hd.cell_dx[0], [], None
+    n = int(minutes * 60 / DT)
+    for i in range(n):
+        room.set_head(90.0 * (i * 4 // n), 0.0)
+        room.step()
+        ild, level = room.ears()
+        floor = level if floor is None else min(level, floor + 0.002)
+        if level < floor + 1.0:
+            continue
+        talk = [p for p in room.people_from_head() if p[2]]
+        _, snd, sc = hd.salience(np.zeros(hd.cell_dx.shape, np.float32), ild)
+        if not talk or sc is None or snd.max() <= 0 or abs(talk[0][0]) > 60:
+            continue
+        got.append((float(cols[int(np.argmax(snd.reshape(gy, gx).max(0)))]), talk[0][0]))
+    G = np.array(got)
+    if len(G) < 30 or G[:, 0].std() == 0:
+        return {"sound_map_r": None, "sound_map_side": None, "n": len(G)}
+    return {"sound_map_r": round(float(np.corrcoef(G[:, 0], G[:, 1])[0, 1]), 2), "sound_map_side": round(float(np.mean(np.sign(G[:, 0]) == np.sign(G[:, 1]))), 2), "n": len(G)}
+
+
 def test(name, h, res, **kw):
     st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0, "self": [], "rest": []}
     for k in range(4):  # four rooms it never lived in

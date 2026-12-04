@@ -43,7 +43,13 @@ def exam(h):
             hd = copy.deepcopy(h)
             hd.yaw, hd.pitch, hd.v = y0, 0.0, np.zeros(2, np.float32)
             OS.live(hd, SimRoom(seed=20_000 + 100 * SEED + k), 1.5, learn=False, vision=False, stats=st)
-    return round(st["on"] / max(1, st["talk"]), 3)
+    score = round(st["on"] / max(1, st["talk"]), 3)
+    if E("READ_MAP", "0") == "1":  # (02:20) the sound's map read directly beside the score (SimRoom.__init__ is patched: the ears are as the life has them)
+        k = [OS.sound_knowledge(h, 21_000 + 100 * SEED + j) for j in range(2)]
+        rs = [x["sound_map_r"] for x in k if x["sound_map_r"] is not None]
+        sd = [x["sound_map_side"] for x in k if x["sound_map_side"] is not None]
+        return {"score": score, "map_r": round(float(np.mean(rs)), 2) if rs else None, "map_side": round(float(np.mean(sd)), 2) if sd else None}
+    return score
 
 
 if __name__ == "__main__":
