@@ -3525,3 +3525,8 @@ Still Kris's own:
   after swapped ears the map is right on all three by the 60-min exam (120, retention, swap back still running:
   `organic-orient-devs-s0..2`). Running: senses test `organic-orient-sims-s0..2`; ablations `-teachera-` (constant
   noise), `-teacherb-` (old lamp). Then: PUBLISH.md, passive pair with this head, the real rooms and the page with it.
+- 2026-12-04 08:50 Saccadic course steady to 120 min on 3 seeds (0.82-0.86). Ablations: old noise or old lamp change
+  little once saccadic: the saccades were the cause. Kris: real rooms with the saccadic head → running
+  `organic-starss-sacc0..2`. Still running: `organic-orient-devs-s0..2` (retention, swap back), `organic-orient-sims-
+  s0..2` (senses test). Open design question raised by Kris: eye movements inside the camera's frame apart from the
+  neck (a window as the eye, the neck following), not built.

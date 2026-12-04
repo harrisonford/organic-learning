@@ -1203,3 +1203,22 @@ Running: the whole senses test with this head (`organic-orient-sims-s0..2`: born
 halved, camera turned, ears swapped at 10, 30, 60 min) and two ablations of what was changed with the saccades, by the
 teacher's reading and the adult's map (`organic-orient-teachera-s0..2`: the constant motor noise back;
 `organic-orient-teacherb-s0..2`: the lamp on the camera back).
+
+**08:48 — the saccadic head's course to 120 minutes, and the ablations: it was the saccades.**
+- Swapped ears, the honest eye, saccadic: the map's side at the 120-minute exam 0.85 / 0.86 / 0.82 (at 60: 0.83 / 0.86 /
+  0.83); score in the dark 0.24 / 0.30 / 0.32. Once on the right side it has stayed there at every later exam on all
+  three seeds (s0 from 60, s1 from 30, s2 from 20); the pursuing head's map fell between exams (0.50-0.63). Retention
+  after another room and the swap back still running.
+- The ablations (saccadic head, honest eye; the adult's sound map read directly, then the teacher's reading):
+
+  | | adult's map side | teacher: locus on the talker's side |
+  |---|---|---|
+  | saccadic, fixed lamps, noise by the command (08:23) | 0.84 / 0.81 / 0.83 (the course's adults) | 0.79 / 0.77 / 0.79 |
+  | the constant motor noise back | 0.84 / 0.82 / 0.83 | 0.84 / 0.72 / 0.69 |
+  | the lamp on the camera back | 0.83 / 0.86 / 0.78 | 0.80 / 0.77 / 0.73 |
+
+  With saccades the adults' maps are as good with the old noise or the old lamp: neither fault was what kept the map
+  unsteady; pursuing was. (Both stay corrected: a head that shakes without a command and a lamp that turns with the
+  camera are not things a real head or room has.)
+- Kris (08:45): go on to the real rooms with the saccadic head. `SACCADIC` and `MOTOR_NOISE_CV` added to
+  experiments/orient_starss.py; three seeds running on 40 recordings with the honest eye (`organic-starss-sacc0..2`).

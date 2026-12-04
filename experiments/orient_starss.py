@@ -258,6 +258,9 @@ if __name__ == "__main__":
     h.sound_scaling = E("SOUND_SCALING", "0") == "1"  # (13:32) each site's sound weights held to one norm
     res["sound_scaling"] = h.sound_scaling
     h.ei_map = E("EI_MAP", "0") == "1"  # (15:05) the map's competition as an excitatory-inhibitory circuit
+    h.saccadic = E("SACCADIC", "0") == "1"  # (2026-12-04 08:50) turns as saccades of the head (organic/orient.py act)
+    h.motor_noise_cv = float(E("MOTOR_NOISE_CV", 0)) or None  # motor noise in proportion to the command
+    res["saccadic"], res["motor_noise_cv"] = h.saccadic, h.motor_noise_cv
     if E("REAFF") == "1":  # (05:00) the honest eye in the real rooms
         from organic.orient import Reafference
         h.reaff = Reafference()
