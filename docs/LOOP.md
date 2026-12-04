@@ -3608,3 +3608,9 @@ Still Kris's own:
   the same (and accept the licence), or run it on the colleague's machine. Either way the head is to see its room
   through one interface (set_head, step, sample, ears, people) so MuJoCo, Isaac Sim and the real neck are
   interchangeable. Nothing installed yet.
+- 2026-12-04 18:45 Kris: try Isaac Sim here and accept NVIDIA's licence. Its own environment made outside the repo
+  (~/isaac-sim/venv, Python 3.12 through uv; nothing in the system touched); `isaacsim[all,extscache]==6.2.0.0`
+  installing in the unit `isaac-install` (log ~/isaac-sim/install.log). The first check is written
+  (experiments/isaac_check.py: start without a screen, a smallest room, one 264x144 camera turned as a neck would;
+  seconds to start, ms a frame, memory and GPU memory). Run it only with the other probes finished or stopped by
+  name (memory). Still running: `organic-gaze-bodies-s0..2`, `organic-gaze-starss5-s0..2`, `organic-gaze-v5-s0..2`.
