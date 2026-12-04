@@ -3596,3 +3596,7 @@ Still Kris's own:
   `organic-gaze-starss4-s1..3`. Still running: `organic-gaze-bodies-s0..2` (held-out bodies). Never again remove a
   results line by `sed '$d'` after a check that may not have written one (seed 5's record was lost so and restored
   from its log).
+- 2026-12-04 18:10 Real rooms: the person's head's sound map, read along three lives, never formed (3 of 9 lives in
+  all) and is at times inverted. Sound map moved to the head's coordinates, read through the eye's place (given shift,
+  learned map): `organic-gaze-starss5-s0..2`, `organic-gaze-v5-s0..2`. `organic-gaze-bodies-s0..2` still running
+  (first body: 2 lives of 3 relearn a halved eye within the hour).

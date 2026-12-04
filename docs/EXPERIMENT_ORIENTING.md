@@ -1550,3 +1550,28 @@ recordings, in three recordings never lived in (`sound_map` in experiments/orien
 that used its ears and two that did not (`organic-gaze-starss4-s1..3`), the adults kept locally.
 (A slip: a clean-up line after a check that timed out removed seed 5's record from out/bench/orient_gaze_starss.jsonl;
 restored from that run's own log, marked `restored_from_log`.)
+
+**17:53 — the real rooms' sound map read along the life: it does not form, and is at times inverted; the map moved
+to the head's coordinates.**
+- *Three new lives* (seeds 1, 2, 3; the sound map read directly every five recordings of the life with ears, in three
+  recordings never lived in; side = peak column on the speaker's side, r = its azimuth against the speaker's):
+  s1: side 0.34, 0.12, 0.49, 0.26, 0.37, 0.37, 0.54, 0.57 (r -0.04, -0.62, ..., 0.13);
+  s2: 0.29, 0.22, 0.22, 0.27, 0.68, 0.60, 0.61, 0.27 (r -0.65, -0.60, -0.47, -0.39, 0.33, 0.16, 0.06, -0.32);
+  s3: 0.41, 0.53, 0.33, 0.58, 0.64, 0.53, 0.55, 0.33 (r about 0).
+  None formed a map, and in the dark none used its ears (0.07 / 0.03 / 0.09; controls 0.04 / 0.17 / 0.08), s2 included,
+  which had 0.28 in its earlier life. With the six lives of 16:59: three of nine. Early in two lives the map is
+  inverted (r -0.6): the sight that teaches a sound is being written on the wrong side.
+- *A cause, to be tested, not yet shown*: the ears are on the head and the map was written in the eye's columns with
+  no account of where the eye was in its orbit (the eye-place cells of 09:15 had been dropped at 11:25); a talker 10
+  degrees to the left seen with the eye 20 degrees to the left is written on the right. In the simulated room it
+  formed all the same (0.75-0.85).
+- *Changed* (organic/gaze_head.py `head_centred`, now the default): the sound's map is kept in the head's coordinates
+  (30 columns across what the eye can ever see, +-56 degrees), written where the seen locus is from the head (the
+  eye's column plus the eye's place) and read through the eye's place. The shift by the eye's place is GIVEN (a
+  remapping, as the colliculus's auditory fields move with the eyes: Jay & Sparks 1984; Groh & Sparks 1992), not
+  learned; what is learned is the map itself, as before. Running: the real rooms with the map read along the life
+  (`organic-gaze-starss5-s0..2`) and the simulated room (`organic-gaze-v5-s0..2`).
+- *Bodies never met, so far* (the eye half as strong; gaze on the talker / the eye's map in true degrees; adults 0.23 /
+  0.31 / 0.34 and 0.87 / 0.77 / 0.71): at once 0.20 / 0.27 / 0.28 and 0.44 / 0.38 / 0.35; after 60 minutes 0.11 / 0.34 /
+  0.31 and 0.47 / 0.71 / 1.05. Two lives relearn the eye and keep their gaze; one does not within the hour and its
+  gaze falls. The other five bodies are still running.

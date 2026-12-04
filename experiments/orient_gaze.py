@@ -104,7 +104,8 @@ def sound_map(h, seed, minutes=3.0, swap=False):
 
 if __name__ == "__main__":
     res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 0)), "vor": E("VOR", "1")}
-    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)))
+    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1")
+    res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
     h.vor_on = E("VOR", "1") == "1"
     h.follow = E("FOLLOW", "smooth")  # (12:35) the neck following is the head (five lives of six at 0.31-0.36 in the dark; in steps 0.20-0.23 with one life lost)
     res["follow"] = h.follow

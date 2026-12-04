@@ -108,7 +108,8 @@ if __name__ == "__main__":
     test_stems, train_stems = stems[:n_test], stems[n_test: n_test + int(E("N_TRAIN", 40))]
     say(f"{len(stems)} recordings; living in {len(train_stems)}, tested on {len(test_stems)}")
     res = {"seed": SEED, "follow": E("FOLLOW", "smooth"), "n_train": len(train_stems)}
-    h = GazeHead(seed=SEED)
+    h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1")
+    res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
     h.follow = E("FOLLOW", "smooth")
 
     def test(name, head, wrong_ears=False, **kw):

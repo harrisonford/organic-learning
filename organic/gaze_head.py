@@ -36,6 +36,49 @@ from organic.orient import CollicularHead, Reafference
 class EyeInOrbit(CollicularHead):
     """The eye: the colliculus's head with the eye's place in its orbit multiplying the sound's direction cells."""
     pos_c = None
+    head_cols = None  # (2026-12-04 18:00) `head_centred`: the azimuths, from the head, of the sound map's columns
+
+    def salience(self, change_map, ild):
+        """With `head_cols`: the sound's map is kept in the head's coordinates, where the ears are, and read through
+        the eye's place in its orbit: the eye's column at an azimuth reads the head's column that much further by the
+        eye's place (in the monkey's colliculus the auditory fields move with the eyes: Jay & Sparks 1984; a sound's
+        place from the head less the eye's place: Groh & Sparks 1992). The shift is given, not learned (the cells of
+        the eye's place of 09:15, which were to learn it, learned a bias instead). Without it the sight that teaches a
+        sound was written where the eye happened to be looking: in real rooms the map formed in three lives of nine,
+        and read along three lives it never formed and was at times inverted."""
+        if self.head_cols is None:
+            return super().salience(change_map, ild)
+        sal = change_map.ravel().astype(np.float32).copy() if self.vision else np.zeros(self.n, np.float32)
+        s = self.dir_cells(ild)
+        gx, gy = self.grid
+        if s is None:
+            return sal, np.zeros(self.n, np.float32), None
+        if getattr(self, "s_mean", None) is None:
+            self.s_mean = s.copy()
+        self.s_mean += getattr(self, "s_mean_rate", 0.01) * (s - self.s_mean)
+        s = s - self.s_mean
+        hcol = np.maximum(s @ (self.A / (np.linalg.norm(self.A, axis=0, keepdims=True) + 1e-6)), 0)
+        row = np.interp(self.cell_dx[0] + self.yaw, self.head_cols, hcol, left=0.0, right=0.0)
+        snd = np.zeros((gy, gx), np.float32)
+        snd[gy // 2 - 1: gy // 2 + 1] = row  # no height heard: at the eye's own level (organic/orient.py sound_horizon)
+        return sal, snd.ravel(), s
+
+    def bind_sound(self, sal, s, level=None):
+        if self.head_cols is None:
+            return super().bind_sound(sal, s, level)
+        if not self.learning or s is None or not self.vision:
+            return
+        if getattr(self, "saccadic", False) and not getattr(self, "was_still", True):
+            return
+        if sal.max() <= 4 * np.median(sal) + 0.05 or sal.max() <= 0:
+            return
+        gx, gy = self.grid
+        prof = ((sal / sal.max()) ** 8).reshape(gy, gx).max(0)  # the locus's azimuth, in the eye's columns
+        v = np.interp(self.head_cols - self.yaw, self.cell_dx[0], prof, left=0.0, right=0.0)  # written where it is from the head
+        n = float(np.linalg.norm(v))
+        if n < 1e-6:
+            return
+        self.A += self.sound_rate * np.outer(s, v / n) - self.sound_decay * self.A
 
     def dir_cells(self, ild):
         s = super().dir_cells(ild)
@@ -51,7 +94,7 @@ class GazeHead:
     EYE_ONLY = 15.0  # degrees from the orbit's middle the eye covers alone (Stahl 1999: about 18)
 
     def __init__(self, seed=0, n_bands=16, eye_field=(60.0, 40.0), orbit=(26.0, 20.0), neck_speed=60.0, eye_speed=400.0,
-                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05):
+                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05, head_centred=True):
         # spontaneous saccades up to about 15 degrees (most of a person's are smaller: Bahill, Adler & Stark 1975)
         e = EyeInOrbit(n_bands=n_bands, seed=seed, field=eye_field, grid=(16, 10), fovea=7.5, dt=dt, babble=150.0,
                        max_speed=eye_speed, born_gain=born_gain)
@@ -70,6 +113,11 @@ class GazeHead:
         self.eye, self.dt, self.orbit = e, dt, np.asarray(orbit, np.float64)
         self.rng = np.random.default_rng(seed + 77)
         # the eye's place in its orbit, as cells (a few broad ones across the orbit), multiplying the direction cells
+        if head_centred and not eye_pos_cells:
+            half = orbit[0] + eye_field[0] / 2  # as far to a side as the eye can ever see
+            step = eye_field[0] / 16
+            e.head_cols = np.arange(-half + step / 2, half, step)
+            e.A = np.zeros((e.A.shape[0], len(e.head_cols)), np.float32)
         if eye_pos_cells:
             e.pos_c = np.linspace(-orbit[0], orbit[0], eye_pos_cells)
             e.A = np.zeros((e.A.shape[0] * eye_pos_cells, e.n), np.float32)
