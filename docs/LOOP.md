@@ -3535,3 +3535,9 @@ Still Kris's own:
   PUBLISH.md brought up to date. Running: `organic-orient-sims-s0..2`, `organic-starss-sacc0..2`,
   `organic-orient-passive4-s0..2`. Queue: why the saccadic head's motor map is late and its sight alone poor (read,
   do not guess); swap-back course with later exams; the page's gaze exam with the saccadic head; held-out bodies.
+- 2026-12-04 09:30 Kris (09:05): the head must be human-like: fast eye saccades inside the camera's frame, slow neck.
+  First version built: organic/gaze_head.py (`GazeHead`: eye window in orbit, neck recentring, learned VOR, eye-place
+  cells to the sound map), experiments/orient_gaze.py; smoke run `organic-gaze-smoke`. Still running:
+  `organic-orient-sims-s0..2`, `organic-starss-sacc0..2`, `organic-orient-passive4-s0..2`. Next: read the smoke,
+  mend, three seeds; then swapped ears and a severed eye-place signal with this head; the same head on the page
+  (window in the page's camera) and in the real rooms.

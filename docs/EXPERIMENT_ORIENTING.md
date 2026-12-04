@@ -1245,3 +1245,27 @@ teacher's reading and the adult's map (`organic-orient-teachera-s0..2`: the cons
   good as both). The control and the body changes are still running.
 Running: active against passive with this head (`organic-orient-passive4-s0..2`; the passive head's model and
 commands now bounded).
+
+**09:05-09:30 — Kris: the head is to be a person's, not an owl's** ("cuello con movimientos lentos y movimientos
+sacádicos dentro de lo que ve la cámara"). The neck-only saccadic head stays as a comparison. Built
+(organic/gaze_head.py `GazeHead`, experiments/orient_gaze.py; first version, smoke test running):
+- *The eye*: a window of 60 by 40 degrees in the camera's frame (sites 3.75 degrees apart; the simulated camera drawn
+  twice finer), held at a place in its orbit (+-26 by +-20 degrees: what the camera's 113 by 80 leaves). It is the
+  saccadic colliculus of 07:55 with an eye's speed (a burst of 0.1 s, a plant that follows at once), its own forward
+  model for its saccades, and the orbit's edge felt as a stop.
+- *The neck*: slow (60 degrees a second at most); it moves only when the eye has come to rest more than 15 degrees
+  from the orbit's middle (the range people cover with the eyes alone: Stahl 1999), one movement of 0.6 s toward where
+  the eye looks, by a map from the orbit's place to a neck command (born at a third of its gain).
+- *The reflex* (vestibulo-ocular): while the neck turns the eye turns back by what a forward model of the neck's
+  commands predicts for the view (born zero, taught by the slip left: Ito 1982; Miles & Fuller 1974); the neck's map
+  is taught by how far the reflex turned the eye back. Nothing is seen or taught while the neck moves.
+- *Ears on the head, eye in its orbit*: cells of the eye's place multiply the sound's direction cells before the
+  sound's map (Jay & Sparks 1984; Zipser & Andersen 1988); `EYE_POS=0` removes them (a sense's signal severed).
+- *Given, not learned* (to be said wherever this is shown): that the eye leads and the neck recentres it beyond the
+  eye-only range; the reflex's path; the copy of the neck's command standing where the canals would; the reflex moving
+  the eye exactly. *Learned*: both motor maps, both forward models (so the reflex's gain), the sound's map.
+- First two minutes (seed 0, eyes only, before any tuning; not a result): 15.6 ms a step; the reflex's prediction at
+  0.47 of the true neck turn and rising; the neck moving 45% of the time (the reflex still weak, so a head movement
+  does not yet bring the eye back to the middle and another follows).
+(A slip of mine at 09:20: the new head was first written over organic/gaze.py, the reading gaze of November; restored
+from git at once, nothing lost, and the new file is organic/gaze_head.py.)

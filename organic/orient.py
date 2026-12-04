@@ -230,7 +230,7 @@ class CollicularHead:
         # through its own movement; read 07:47, the honest eye at rest sees the talker's side nearly as the gift does
         # (0.83-0.86 against 0.92-0.94) and while moving hardly at all (0.59-0.65).
         sac = getattr(self, "saccadic", False)
-        self.was_still = float(np.linalg.norm(self.v)) < 5.0
+        self.was_still = float(np.linalg.norm(self.v)) < 5.0 and not getattr(self, "busy", False)  # `busy`: another part of the body is moving the view (organic/gaze.py: the neck)
         sac_now, driven = None, False
         if sac:
             if getattr(self, "sac_left", 0.0) > 1e-9:
@@ -337,13 +337,27 @@ class CollicularHead:
             cmd = self.body_heat.gate(cmd)  # (2026-12-03 18:00) the vigor unit, driven by the motors' warmth
         if getattr(self, "neck_body", None) is not None:
             cmd = self.neck_body.gate(self, cmd)  # (2026-12-03 19:15) the neck's body: vigor, brake, capacity, shutdown (organic/body.py)
-        self.v = 0.7 * self.v + 0.3 * cmd * 60.0 * self.gain
+        lag = getattr(self, "plant_lag", 0.7)  # (2026-12-04 09:15) how slowly the plant follows its command (a neck 0.7; an eye is quicker)
+        self.v = lag * self.v + (1.0 - lag) * cmd * 60.0 * self.gain
         sp = float(np.linalg.norm(self.v))
         if sp > self.max_speed:
             self.v *= self.max_speed / sp
-        self.yaw = (self.yaw + self.v[0] * self.dt + 180.0) % 360.0 - 180.0
+        y_lim = getattr(self, "yaw_limit", None)
+        if y_lim is None:
+            self.yaw = (self.yaw + self.v[0] * self.dt + 180.0) % 360.0 - 180.0
+        else:
+            # (09:15) an eye in its orbit: the turn stops at the orbit's edge, and the stop is felt as the tilt's is
+            want_y = self.yaw + self.v[0] * self.dt
+            self.yaw = float(np.clip(want_y, -y_lim, y_lim))
+            if self.yaw != want_y:
+                if getattr(self, "proprio", False):
+                    asked = self.v[0] * self.dt
+                    cmd = np.array(cmd, np.float32)
+                    cmd[0] *= max(0.0, float((self.yaw - (want_y - asked)) / asked)) if abs(asked) > 1e-9 else 1.0
+                self.v[0] = 0.0
+        p_lim = getattr(self, "pitch_limit", 60.0)
         want = self.pitch + self.v[1] * self.dt
-        self.pitch = float(np.clip(want, -60.0, 60.0))
+        self.pitch = float(np.clip(want, -p_lim, p_lim))
         if getattr(self, "proprio", False) and self.pitch != want:
             # (2026-12-03 09:51) the tilt at its stop: the body reports where it is (as organic/orient.py CameraNeck's
             # stop, 03:03), so the command the map learns from is the part carried out and the stop takes the momentum.
@@ -680,13 +694,17 @@ class Reafference:
         c = np.asarray(cmd, np.float64)
         self.tr = self.decay[:, None] * self.tr + (1 - self.decay)[:, None] * c[None, :]
         self.u = self.tr.ravel()
-        self.s = np.clip(self.F @ self.u, -12.0, 12.0)  # (04:25) no shift is predicted beyond twice what the motion detectors span
+        c = 2.0 * max(self.scales)
+        self.s = np.clip(self.F @ self.u, -c, c)  # (04:25) no shift is predicted beyond twice what the motion detectors span
         return self.s
 
     def change(self, sample_now, sample_prev, dx, dy, learn=True):
         """The change at each site that the head's own movement does not explain; F learns from the slip left."""
+        # (2026-12-04 09:15) `vor`: the predicted shift has already been taken out by a movement of the eye (the
+        # vestibulo-ocular reflex: organic/gaze.py), so the last frame is read where it was, and what slips teaches F
+        s0, s1 = (0.0, 0.0) if getattr(self, "vor", False) else (float(self.s[0]), float(self.s[1]))
         now, m1 = sample_now(dx, dy)
-        prev, m0 = sample_prev(dx + self.s[0], dy + self.s[1])
+        prev, m0 = sample_prev(dx + s0, dy + s1)
         m = m0 & m1
         cm = np.abs(now - prev) * m
         self.left = float(cm.sum() / max(1, m.sum()))
@@ -719,8 +737,8 @@ class Reafference:
                 for ax in range(2):
                     sh = np.zeros(2)
                     sh[ax] = d
-                    pp, kp = sample_prev(ox + self.s[0] + sh[0], oy + self.s[1] + sh[1])
-                    pm, km = sample_prev(ox + self.s[0] - sh[0], oy + self.s[1] - sh[1])
+                    pp, kp = sample_prev(ox + s0 + sh[0], oy + s1 + sh[1])
+                    pm, km = sample_prev(ox + s0 - sh[0], oy + s1 - sh[1])
                     k = k1 & kp & km
                     if k.sum() < 50:
                         continue

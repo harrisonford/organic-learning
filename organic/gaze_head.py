@@ -1,0 +1,181 @@
+"""A head as a person's: an eye that jumps inside what the camera sees, on a neck that follows slowly (2026-12-04 09:15;
+Kris 09:05: "prefiero que sea una cabeza como un ser humano no como una lechuza, entonces es cuello con movimientos
+lentos y movimientos sacádicos dentro de lo que ve la cámara"; docs/EXPERIMENT_ORIENTING.md).
+
+The camera is fixed to the head and sees wide. The EYE is a window in the camera's frame (60 by 40 degrees of it), held
+at a place in its orbit; it moves in saccades (organic/orient.py CollicularHead with `saccadic`: latency, a short burst,
+rest; nothing seen in movement drives or teaches), quick as an eye is (a burst of 0.1 s, a plant that follows its
+command at once), and stops at the orbit's edge. The NECK turns the camera, slowly, and only when the eye has come to
+rest far from the middle of its orbit (beyond the range people cover with the eyes alone, about 15 degrees: Stahl
+1999): then it makes one slow movement that brings the head to where the eye looks (gaze shifts made of an eye saccade
+and a head movement that follows: Bizzi, Kalil & Tagliasco 1971; Guitton 1992; Freedman & Sparks 1997).
+
+While the neck turns, the eye turns back in its orbit by what the neck's movement is predicted to do to the view, so
+the gaze stays where it was (the vestibulo-ocular reflex). The prediction is a forward model from the copies of the
+neck's commands (organic/orient.py Reafference, `vor`), born knowing nothing; what still slips across the eye teaches it
+(retinal slip teaching the reflex's gain: Ito 1982; Miles & Fuller 1974). In this version the copy of the command
+stands where the canals would; the reflex's output moves the eye exactly (the eye's own plant is not in its path).
+
+The ears are on the head, the eye is not: a sound's direction is known from the head, a sight's from the eye. Cells of
+the eye's place in its orbit multiply the sound's direction cells before the sound's map (`eye_pos_cells`; in the
+monkey's colliculus the auditory fields move with the eyes: Jay & Sparks 1984; gain fields: Zipser & Andersen 1988;
+Pouget & Sejnowski 1997), and the same Hebbian rule ties those products to the sites where something is seen.
+
+Given (laid out, as a newborn's reflexes are): the eye leads and the neck recentres it beyond the eye-only range; the
+reflex's path. Learned: the eye's motor map and its own forward model; the reflex's gain; the neck's map (how far a
+command turns the head, read from how far the reflex had to turn the eye back); the sound's map with the eye's place.
+
+    head = GazeHead(seed=0)                # organic/gaze_head.py (organic/gaze.py is the reading gaze, another thing)
+    out = head.step(room, learn=True)      # one 50 ms step in a SimRoom (organic/sim_room.py)
+"""
+import numpy as np
+
+from organic.orient import CollicularHead, Reafference
+
+
+class EyeInOrbit(CollicularHead):
+    """The eye: the colliculus's head with the eye's place in its orbit multiplying the sound's direction cells."""
+    pos_c = None
+
+    def dir_cells(self, ild):
+        s = super().dir_cells(ild)
+        if s is None or self.pos_c is None:
+            return s
+        g = np.exp(-0.5 * ((self.yaw - self.pos_c) / (self.pos_c[1] - self.pos_c[0])) ** 2).astype(np.float32)
+        x = np.outer(g, s).ravel()
+        return x / (np.linalg.norm(x) + 1e-6)
+
+
+class GazeHead:
+    T_NECK = 0.6    # the time a neck command is held (a slow head movement)
+    EYE_ONLY = 15.0  # degrees from the orbit's middle the eye covers alone (Stahl 1999: about 18)
+
+    def __init__(self, seed=0, n_bands=16, eye_field=(60.0, 40.0), orbit=(26.0, 20.0), neck_speed=60.0, eye_speed=400.0,
+                 eye_pos_cells=5, motor_noise_cv=0.1, born_gain=0.33, dt=0.05):
+        # spontaneous saccades up to about 15 degrees (most of a person's are smaller: Bahill, Adler & Stark 1975)
+        e = EyeInOrbit(n_bands=n_bands, seed=seed, field=eye_field, grid=(16, 10), fovea=7.5, dt=dt, babble=150.0,
+                       max_speed=eye_speed, born_gain=born_gain)
+        e.T_REF = 0.1  # an eye's saccade
+        topo = np.stack([e.cell_dx.ravel(), e.cell_dy.ravel()], 1) / (60.0 * e.T_REF)
+        e.M = (topo * born_gain + e.rng.normal(0, 0.05, (e.n, 2))).astype(np.float32)
+        e.plant_lag, e.yaw_limit, e.pitch_limit = 0.2, orbit[0], orbit[1]
+        for k in ("babble_saccades", "fixation_hold", "proprio", "sound_horizon", "sound_yaw_only", "sound_scaling", "saccadic"):
+            setattr(e, k, True)
+        e.s_mean_rate, e.motor_noise_cv = 0.001, motor_noise_cv
+        e.reaff = Reafference(scales=(1.0, 3.0, 6.0, 12.0), dt=dt)  # its own saccades' shifts, for its motor map
+        e.calibrate_by_model = True
+        self.eye, self.dt, self.orbit = e, dt, np.asarray(orbit, np.float64)
+        self.rng = np.random.default_rng(seed + 77)
+        # the eye's place in its orbit, as cells (a few broad ones across the orbit), multiplying the direction cells
+        if eye_pos_cells:
+            e.pos_c = np.linspace(-orbit[0], orbit[0], eye_pos_cells)
+            e.A = np.zeros((e.A.shape[0] * eye_pos_cells, e.n), np.float32)
+        # the neck
+        self.neck_yaw, self.neck_pitch, self.vn = 0.0, 0.0, np.zeros(2)
+        self.neck_speed, self.neck_gain, self.motor_noise_cv = neck_speed, 1.0, motor_noise_cv
+        self.re_n = Reafference(dt=dt)  # what the neck's commands do to the view: the reflex's gain
+        self.re_n.vor = True
+        gx, gy = 7, 5
+        ox, oy = np.meshgrid(np.linspace(-orbit[0], orbit[0], gx), np.linspace(-orbit[1], orbit[1], gy))
+        self.orb_sites = np.stack([ox.ravel(), oy.ravel()], 1)
+        self.Mn = (self.orb_sites / (60.0 * self.T_NECK) * born_gain + self.rng.normal(0, 0.02, self.orb_sites.shape))
+        self.neck_cmd, self.neck_left, self.move = np.zeros(2), 0.0, None
+        self.neck_moves, self.prev, self.prev_win, self.floor = 0, None, None, None
+        self.learn_neck, self.vor_on = True, True
+
+    # the gaze, from the room's axes
+    @property
+    def gaze_yaw(self):
+        return (self.neck_yaw + self.eye.yaw + 180.0) % 360.0 - 180.0
+
+    def step(self, room, learn=True, ears_from=None):
+        """One 50 ms step in a room: look (the eye's window in the camera's frame), listen, the eye acts, the neck acts,
+        the reflex turns the eye back. `ears_from`: another room whose sound is heard instead (a control)."""
+        e, dt = self.eye, self.dt
+        e.learning = learn
+        room.set_head(self.neck_yaw, self.neck_pitch)
+        before, after = room.step()
+        if ears_from is not None:
+            ears_from.set_head(self.neck_yaw, self.neck_pitch)
+            ears_from.step()
+        win = (float(e.yaw), float(e.pitch))
+        dx, dy = e.cell_dx.ravel(), e.cell_dy.ravel()
+        neck_busy = self.neck_left > 1e-9 or float(np.linalg.norm(self.vn)) >= 5.0
+        cm = np.zeros(e.cell_dx.shape, np.float32)
+        if e.vision and self.prev is not None:
+            pw, prev = self.prev_win, self.prev
+            now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
+            prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
+            cm = e.reaff.change(now_s, prev_s, dx, dy, learn).reshape(e.cell_dx.shape)
+            if float(self.re_n.u @ self.re_n.u) > 1e-6:
+                se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
+                self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
+        self.prev, self.prev_win = after, win
+        e.busy = neck_busy
+        ild, level = (ears_from or room).ears() if e.hearing else (None, 0.0)
+        if ild is not None:
+            self.floor = level if self.floor is None else min(level, self.floor + 0.002)
+            if level < self.floor + 1.0:
+                ild = None
+        sal, snd, sc = e.salience(cm if not neck_busy else np.zeros_like(cm), ild)
+        cmd_e = e.act(sal, snd)
+        e.reaff.sent(cmd_e)
+        if learn:
+            e.calibrate(None, cmd_e)
+            if not neck_busy:
+                e.bind_sound(sal, sc, level if e.hearing else None)
+        # the neck: one slow movement toward where the eye looks, when the eye rests far from its orbit's middle
+        orb = np.array([e.yaw, e.pitch], np.float64)
+        eye_resting = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
+        if self.neck_left > 1e-9:
+            cmd_n = self.neck_cmd
+            self.neck_left -= dt
+        elif not neck_busy and eye_resting and float(np.hypot(orb[0], orb[1])) > self.EYE_ONLY:
+            k = int(np.argmin(((self.orb_sites - orb) ** 2).sum(1)))
+            cmd_n = self.neck_cmd = self.Mn[k].copy()
+            self.neck_left = self.T_NECK - dt
+            self.move = {"D": np.zeros(2), "C": np.zeros(2)}
+            self.neck_moves += 1
+        else:
+            cmd_n = np.zeros(2)
+        cmd_n = cmd_n + self.rng.normal(0, 1.0, 2) * self.motor_noise_cv * float(np.hypot(cmd_n[0], cmd_n[1]))
+        self.vn = 0.7 * self.vn + 0.3 * cmd_n * 60.0 * self.neck_gain
+        sp = float(np.linalg.norm(self.vn))
+        if sp > self.neck_speed:
+            self.vn *= self.neck_speed / sp
+        self.neck_yaw = (self.neck_yaw + self.vn[0] * dt + 180.0) % 360.0 - 180.0
+        want = self.neck_pitch + self.vn[1] * dt
+        self.neck_pitch = float(np.clip(want, -40.0, 40.0))
+        if self.neck_pitch != want:
+            self.vn[1] = 0.0
+        # the reflex: the eye turns back by what the neck's movement is predicted to do to the view
+        s_n = self.re_n.sent(cmd_n)
+        if self.vor_on:
+            old = np.array([e.yaw, e.pitch], np.float64)
+            e.yaw = float(np.clip(e.yaw - s_n[0], -self.orbit[0], self.orbit[0]))
+            e.pitch = float(np.clip(e.pitch - s_n[1], -self.orbit[1], self.orbit[1]))
+            if self.move is not None:
+                self.move["D"] += np.array([e.yaw, e.pitch]) - old
+        if self.move is not None:
+            self.move["C"] += cmd_n
+            if self.neck_left <= 1e-9 and float(np.linalg.norm(self.vn)) < 5.0:
+                # the movement is over: how far the reflex turned the eye back is how far the head turned; the orbit's
+                # place that far out moves its command toward the one just sent (as the eye's map is taught)
+                D, C = -self.move["D"], self.move["C"] * dt / self.T_NECK
+                if learn and self.learn_neck and float(np.hypot(D[0], D[1])) > 2.0:
+                    k = int(np.argmin(((self.orb_sites - D) ** 2).sum(1)))
+                    self.Mn[k] += 0.1 * (C - self.Mn[k])
+                self.move = None
+        return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}
+
+    def knowledge(self):
+        """What the maps know, read directly: the eye's map and the neck's as slopes of the turn a place's command asks
+        (held its time through the plant as it is) against the place."""
+        e = self.eye
+        turn_e = e.M * 60.0 * e.gain * e.T_REF
+        turn_n = self.Mn * 60.0 * self.neck_gain * self.T_NECK
+        far = np.abs(self.orb_sites[:, 0]) > 1.0
+        return {"eye_map_slope_yaw": round(float(np.polyfit(e.cell_dx.ravel(), turn_e[:, 0], 1)[0]), 2),
+                "eye_map_r_yaw": round(float(np.corrcoef(turn_e[:, 0], e.cell_dx.ravel())[0, 1]), 2),
+                "neck_map_slope_yaw": round(float(np.polyfit(self.orb_sites[far, 0], turn_n[far, 0], 1)[0]), 2),
+                "neck_map_r_yaw": round(float(np.corrcoef(turn_n[far, 0], self.orb_sites[far, 0])[0, 1]), 2)}

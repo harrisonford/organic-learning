@@ -1,0 +1,119 @@
+"""The head as a person's in the simulated room: an eye that jumps inside the camera's frame, a slow neck that follows
+(organic/gaze_head.py; Kris 2026-12-04 09:05; docs/EXPERIMENT_ORIENTING.md). A life with eyes, then with eyes and ears;
+at each stage the same tests in rooms never lived in, and what was learned read directly.
+
+Tests (four rooms, two starting directions, TEST_MIN each): of the time someone talks, the gaze (neck + eye) within 15
+degrees of the talker, and the head (neck) within 15; saccades a second, neck movements a minute, time all at rest.
+Read directly: the eye's motor map and the neck's (slope against the place); the reflex (predicted against true neck
+turn); the sound's map with the eye held at three places in its orbit (the map's peak, in the eye's field, against the
+talker's direction from the head and the eye's place: a map that takes the eye's place into account moves its peak
+against the eye, compensation 1; one that does not, 0).
+
+    SEED=0 SIM_HEADLIGHT=0 python experiments/orient_gaze.py       # EYE_POS=0: no eye-place cells to the sound's map
+"""
+import copy, json, os, sys, time
+import numpy as np
+os.environ.setdefault("MUJOCO_GL", "egl")
+os.environ.setdefault("SIM_HEADLIGHT", "0")
+sys.path.insert(0, os.getcwd())
+from organic.sim_room import SimRoom  # noqa: E402
+from organic.gaze_head import GazeHead  # noqa: E402
+
+E = os.environ.get
+SEED, DT = int(E("SEED", 0)), 0.05
+EYES_MIN, EARS_MIN, TEST_MIN = float(E("EYES_MIN", 30)), float(E("EARS_MIN", 30)), float(E("TEST_MIN", 2))
+T0 = time.time()
+Room = lambda seed: SimRoom(seed=seed, H=144, W=264)  # noqa: E731  (a finer camera: the eye's sites are 3.75 degrees apart)
+
+
+def say(*a):
+    print(f"[{time.time() - T0:6.0f}s]", *a, flush=True)
+
+
+def live(h, room, minutes, vision=True, hearing=True):
+    h.eye.vision, h.eye.hearing = vision, hearing
+    for _ in range(int(minutes * 60 / DT)):
+        h.step(room, learn=True)
+
+
+def test(name, h, res, vision=True, hearing=True, wrong_ears=False):
+    c = {"talk": 0, "gaze": 0, "head": 0, "still": 0, "steps": 0, "sac": 0, "neck": 0, "pred": []}
+    for j in range(4):
+        for start in (0.0, 180.0):
+            hd = copy.deepcopy(h)
+            hd.eye.vision, hd.eye.hearing = vision, hearing
+            hd.neck_yaw, hd.prev, hd.eye.sac_count, hd.neck_moves = start, None, 0, 0
+            room = Room(9_000 + 10 * SEED + j)
+            other = Room(9_500 + 10 * SEED + j) if wrong_ears else None
+            for _ in range(int(TEST_MIN * 60 / DT)):
+                y0 = hd.neck_yaw
+                o = hd.step(room, learn=False, ears_from=other)
+                d = (hd.neck_yaw - y0 + 180.0) % 360.0 - 180.0
+                if abs(d) > 0.2:
+                    c["pred"].append((d, float(hd.re_n.s[0])))
+                c["steps"] += 1
+                c["still"] += bool(o["eye_still"] and not o["neck_busy"])
+                talk = [p for p in room.people_from_head() if p[2]]
+                if talk:
+                    c["talk"] += 1
+                    c["gaze"] += abs(talk[0][0] - hd.eye.yaw) <= 15.0
+                    c["head"] += abs(talk[0][0]) <= 15.0
+            c["sac"] += getattr(hd.eye, "sac_count", 0)
+            c["neck"] += hd.neck_moves
+    P = np.array(c["pred"]) if len(c["pred"]) > 30 else None
+    out = {"talk_steps": c["talk"], "gaze_on_talker": round(c["gaze"] / max(1, c["talk"]), 3), "head_on_talker": round(c["head"] / max(1, c["talk"]), 3),
+           "all_at_rest": round(c["still"] / c["steps"], 2), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
+           "neck_moves_per_min": round(c["neck"] / (c["steps"] * DT / 60), 1),
+           "reflex_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if P is not None else None, **h.knowledge()}
+    res[name] = out
+    say(name, out)
+
+
+def sound_map(h, seed, minutes=3.0):
+    """The sound's map read directly, the eye held at -15, 0 and +15 degrees in its orbit, the neck facing four ways."""
+    hd = copy.deepcopy(h)
+    hd.eye.learning, hd.eye.vision, hd.eye.hearing = False, False, True
+    room, e = Room(seed), hd.eye
+    gx, gy = e.grid
+    cols, got, floor, n = e.cell_dx[0], [], None, int(minutes * 60 / DT)
+    for i in range(n):
+        room.set_head(90.0 * (i * 4 // n), 0.0)
+        e.yaw = (-15.0, 0.0, 15.0)[(i * 12 // n) % 3]
+        room.step()
+        ild, level = room.ears()
+        floor = level if floor is None else min(level, floor + 0.002)
+        if level < floor + 1.0:
+            continue
+        talk = [p for p in room.people_from_head() if p[2]]
+        _, snd, sc = e.salience(np.zeros(e.cell_dx.shape, np.float32), ild)
+        if not talk or sc is None or snd.max() <= 0 or abs(talk[0][0]) > 60:
+            continue
+        got.append((float(cols[int(np.argmax(snd.reshape(gy, gx).max(0)))]), talk[0][0], e.yaw))
+    G = np.array(got)
+    if len(G) < 60 or G[:, 0].std() == 0:
+        return {"n": len(G)}
+    in_eye = G[:, 1] - G[:, 2]  # the talker's direction from the eye
+    b = np.linalg.lstsq(np.stack([G[:, 1], G[:, 2], np.ones(len(G))], 1), G[:, 0], rcond=None)[0]
+    off = np.abs(in_eye) > 5
+    return {"n": len(G), "side_from_the_eye": round(float(np.mean(np.sign(G[off, 0]) == np.sign(in_eye[off]))), 2),
+            "r_from_the_eye": round(float(np.corrcoef(G[:, 0], in_eye)[0, 1]), 2), "r_from_the_head": round(float(np.corrcoef(G[:, 0], G[:, 1])[0, 1]), 2),
+            "eye_place_compensation": round(float(-b[1] / b[0]), 2) if abs(b[0]) > 1e-3 else None}
+
+
+if __name__ == "__main__":
+    res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 5)), "vor": E("VOR", "1")}
+    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 5)))
+    h.vor_on = E("VOR", "1") == "1"
+    test("born", h, res)
+    live(h, Room(SEED), EYES_MIN, hearing=False)
+    test("lived with eyes, tested with eyes", h, res, hearing=False)
+    live(h, Room(SEED + 1), EARS_MIN)
+    test("lived with eyes and ears, tested with both", h, res)
+    test("the same adult, ears off", h, res, hearing=False)
+    test("camera dark", h, res, vision=False)
+    test("control: camera dark, ears in another room", h, res, vision=False, wrong_ears=True)
+    res["sound map"] = sound_map(h, 21_000 + 100 * SEED)
+    say("sound map", res["sound map"])
+    os.makedirs("out/bench", exist_ok=True)
+    open("out/bench/orient_gaze.jsonl", "a").write(json.dumps(res) + "\n")
+    say("DONE")
