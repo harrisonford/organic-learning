@@ -284,6 +284,13 @@ class CollicularHead:
                 self.babble_left = 0.4
             cmd = self.babble_cmd
         cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
+        # (2026-12-04 06:00) a command saturates (motor neurons have a top rate): no more than twice what the neck's top
+        # speed asks. In ordinary life nothing reaches it; a passive head's map, taught through a model that nothing
+        # confirmed, had fed on its own commands and grown to millions
+        cap = 2.0 * self.max_speed / 60.0
+        n_c = float(np.hypot(cmd[0], cmd[1]))
+        if n_c > cap:
+            cmd = cmd * (cap / n_c)
         if getattr(self, "body_heat", None) is not None:
             cmd = self.body_heat.gate(cmd)  # (2026-12-03 18:00) the vigor unit, driven by the motors' warmth
         if getattr(self, "neck_body", None) is not None:

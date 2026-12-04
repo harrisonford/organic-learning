@@ -1035,3 +1035,23 @@ three directions; s0 / s1 / s2):** the motor map's yaw slope 0.70 / 0.75 / 0.77 
 gift had reached 0.46-0.48), the forward model's shift against the true turn 0.97 / 0.89 / 0.89 (r 1.00); a speaker
 within +-15 degrees 0.15 / 0.27 / 0.24. The body is learned from real video with no gift, and better than before. The
 ears' life and its tests are running.
+
+**05:59 — readings.**
+- *The passive head with a bounded forward model* (film and sound 5 s late; s0 / s1 / s2): the active head as before
+  (map 0.95 / 0.96 / 0.99, model 1.00 / 1.00 / 0.99, sound map's side 0.79 / 0.67 / 0.77, talker in front with both
+  senses 0.35 / 0.23 / 0.36); the passive head, given control, does not orient at all (0.08 on every test), its model
+  is wrong (-0.25 / -5.1 / -6.9) and its motor map grew without bound (slopes of tens of thousands to millions: taught
+  through a model nothing confirmed, the map fed on its own commands). The result stands on all six pairs so far
+  (passive experience teaches the head nothing it can use); the map's runaway is again partly my rule's: a command
+  now saturates at twice what the neck's top speed asks (motor neurons have a top rate). To run again with that,
+  for the fair question (bounded but wrong, and does acting mend it?).
+- *The sound map taught only by unexplained change, the honest eye* (to the 60-minute exam): the adults' maps 0.56 /
+  0.81 / 0.65 and after the swap 0.78 / 0.56 / 0.68 at 10 minutes, 0.82 / 0.74 / 0.57 at 20, 0.84 / 0.79 / 0.73 at 30,
+  0.69 / 0.78 / 0.67 at 60: no steadier than the plain honest eye, and the adults no better. Not what was wrong.
+- *The honest eye in the real rooms, after the ears' life*: the motor map 0.80 / 0.84 / 0.85, the forward model 1.00 /
+  1.04 / 1.01; a speaker within +-15 degrees with both senses 0.15 / 0.18 / 0.39, in the dark 0.13 / 0.16 / 0.38
+  (control so far 0.10 for s0); the tilt never at its stop. As in the simulated room: the body is learned well and
+  alike on every seed, the ears' use differs much from life to life (one seed strong, two weak).
+Instead of trying remedies by guess, what teaches the sound map is now being read moment by moment
+(experiments/orient_teacher.py: at each teaching moment, where sight's locus was against where the talker was, at
+rest and during turns, with the gift and with the honest eye).
