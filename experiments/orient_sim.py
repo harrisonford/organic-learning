@@ -84,6 +84,8 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
                 P = P - P.mean(1, keepdims=True)
                 h.calibrate(P / (np.linalg.norm(P, axis=1, keepdims=True) + 1e-8), cmd)
             h.bind_sound(sal, sc, level if hearing else None)
+        if stats is not None and "hook" in stats:
+            stats["hook"](h, room)  # (00:45) a reader's own measures, step by step
         if stats is not None:
             ppl = room.people_from_head()
             talk = [p for p in ppl if p[2]]

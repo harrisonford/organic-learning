@@ -3463,3 +3463,7 @@ Still Kris's own:
   with no drift (3/3). The 23:42 suppression runs were plain learned heads by my slip (mode list split at a comma):
   read as replicates (spread about 0.05), relaunched as `organic-orient-self3-s0..2`. Still running: the out-of-step
   and swap-back long courses (`organic-orient-devlong-s0..2`).
+- 2026-12-04 00:50 Suppression of the leftover: no gain, not adopted. Long courses: swap back same shape (nothing by 3
+  min, changed by 10, one seed falls back later); out-of-step map reaches the level at single exams and loses it.
+  Running: the cue-conflict scene (a still talker who does not nod beside a silent walker, roles changing;
+  experiments/orient_conflict.py; `organic-orient-conflict-g{0,1}-s{0,1,2}`: learned cancellation and the room's gift).

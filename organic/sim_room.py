@@ -73,7 +73,14 @@ def _read(path):
 
 
 class SimRoom:
-    def __init__(self, seed=0, n_people=3, H=72, W=132, rt60=0.35, noise=0.002):
+    def __init__(self, seed=0, n_people=3, H=72, W=132, rt60=0.35, noise=0.002, scene=None, nod=True, swap_s=45.0):
+        # (2026-12-04 00:45; the external review) `scene="conflict"`: two people, one stands still and talks (and does
+        # not nod when `nod` is off), the other walks and is silent; they change roles every `swap_s` seconds. Which cue
+        # governs the head's turns: what sounds, or what moves?
+        self.scene, self.nod, self.swap_s = scene, nod, swap_s
+        if scene == "conflict":
+            n_people = 2
+        self.walker, self.swap_left = 0, swap_s
         import mujoco
         os.environ.setdefault("MUJOCO_GL", "egl")
         self.rng = np.random.default_rng(seed)
@@ -150,6 +157,12 @@ class SimRoom:
 
     # ------------------------------------------------------------------ the world
     def _move_people(self):
+        if self.scene == "conflict":
+            self.swap_left -= DT
+            if self.swap_left <= 0 and self.utt is None:  # roles change between utterances
+                self.walker, self.swap_left = 1 - self.walker, self.swap_s
+                self.goal[1 - self.walker] = self.pos[1 - self.walker].copy()  # the new talker stops where they are
+                self.wait[self.walker] = 0.0
         for i in range(self.n):
             d = self.goal[i] - self.pos[i]
             dist = np.linalg.norm(d)
@@ -157,13 +170,14 @@ class SimRoom:
                 self.pos[i] += d / dist * min(dist, 0.6 * DT)
             else:
                 self.wait[i] -= DT
-                if self.wait[i] <= 0:
+                stands = self.scene == "conflict" and i != self.walker  # the one who talks stands where they are
+                if self.wait[i] <= 0 and not stands:
                     for _ in range(20):
                         g = np.array([self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)])
                         if np.linalg.norm(g - HEAD[:2]) > 1.0:
                             break
-                    self.goal[i], self.wait[i] = g, self.rng.uniform(2, 10)
-            nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if i == self.talker else 0.0  # a speaker's head moves as they talk
+                    self.goal[i], self.wait[i] = g, (self.rng.uniform(0.5, 2) if self.scene == "conflict" else self.rng.uniform(2, 10))
+            nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if (i == self.talker and self.nod) else 0.0  # a speaker's head moves as they talk
             self.d.mocap_pos[i] = [self.pos[i][0], self.pos[i][1], nod]
 
     def _talk(self):
@@ -172,7 +186,7 @@ class SimRoom:
         if self.utt is None:
             self.pause -= DT
             if self.pause <= 0:
-                self.talker = int(self.rng.integers(self.n))
+                self.talker = int(self.rng.integers(self.n)) if self.scene != "conflict" else 1 - self.walker
                 words = [_read(self.voices[self.talker][int(k)]) for k in self.rng.choice(len(self.voices[self.talker]), int(self.rng.integers(3, 9)))]
                 gap = lambda: np.zeros(int(SR * self.rng.uniform(0.06, 0.2)), np.float32)  # noqa: E731
                 self.utt = np.concatenate([np.concatenate([w, gap()]) for w in words])
