@@ -3467,3 +3467,7 @@ Still Kris's own:
   min, changed by 10, one seed falls back later); out-of-step map reaches the level at single exams and loses it.
   Running: the cue-conflict scene (a still talker who does not nod beside a silent walker, roles changing;
   experiments/orient_conflict.py; `organic-orient-conflict-g{0,1}-s{0,1,2}`: learned cancellation and the room's gift).
+- 2026-12-04 01:15 Cue conflict: sound governs the turn (talker 0.57-0.64 against walker 0.09-0.14; eyes alone at
+  chance and on the walker; dark better than both); PUBLISH.md has what stands and what fell after the review. Running:
+  active against passive experience (experiments/orient_passive.py, `organic-orient-passive-s0..2`); the out-of-step
+  long course's last exams (`organic-orient-devlong-s0..2`).
