@@ -2,3 +2,5 @@ numpy
 pillow
 scikit-image
 mwparserfromhell  # experiments/world/simplewiki_speech.py: wiki markup to plain text
+mujoco  # organic/sim_room.py: the simulated room's camera (offscreen, MUJOCO_GL=egl)
+pyroomacoustics  # organic/sim_room.py: the room's sound at the two ears

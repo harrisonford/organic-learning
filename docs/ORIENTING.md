@@ -62,7 +62,7 @@ after the simulations.
 
 ## Run it
 ```
-python -m venv .venv && .venv/bin/pip install -r requirements.txt      # plus mujoco and pyroomacoustics
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
 BABBLE_SACCADES=1 FIXATION=1 PROPRIO=1 SOUND_HORIZON=1 SOUND_YAW_ONLY=1 SOUND_SCALING=1 S_MEAN_RATE=0.001 \
 REAFF=1 SACCADIC=1 MOTOR_NOISE_CV=0.1 SIM_HEADLIGHT=0 SEED=0 .venv/bin/python experiments/orient_sim.py   # the senses test
 SEED=0 .venv/bin/python experiments/orient_gaze.py                     # the person's head (in progress)

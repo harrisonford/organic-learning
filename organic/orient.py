@@ -582,7 +582,7 @@ class CameraNeck:
 
 class MotorHeat:
     """(2026-12-03 18:00; docs/EXPERIMENT_ORIENTING.md stage 1, body signals) The neck's motors warm with effort and
-    cool at rest, and their warmth is a sense. A robot's motors fail by heat (Kris and Sergio, 2026-12-02), and a
+    cool at rest, and their warmth is a sense. A robot's motors fail by heat (Kris and a colleague, 2026-12-02), and a
     muscle's metabolites excite group III/IV afferents that turn the central motor drive down (Amann et al. 2011); here
     nothing is wired to turn it down: one vigor unit scales every command, driven by the warmth afferent through a
     learned weight, and learns by node perturbation (its own noise, Fiete & Seung 2006) from two rewards that are the
