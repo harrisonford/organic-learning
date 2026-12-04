@@ -1222,3 +1222,26 @@ teacher's reading and the adult's map (`organic-orient-teachera-s0..2`: the cons
   camera are not things a real head or room has.)
 - Kris (08:45): go on to the real rooms with the saccadic head. `SACCADIC` and `MOTOR_NOISE_CV` added to
   experiments/orient_starss.py; three seeds running on 40 recordings with the honest eye (`organic-starss-sacc0..2`).
+
+**08:58 — the saccadic head: retention, the swap back, and the senses test so far (honest eye; s0 / s1 / s2).**
+- After the 120-minute exam, 30 minutes in another room: the map's side 0.84 / 0.85 / 0.83 (score 0.27 / 0.31 / 0.31):
+  kept. The original ears given back: 0.16 / 0.17 / 0.17 at once, and still 0.16 / 0.19 / 0.17 at the 10-minute exam:
+  not realigned at that age (after the first swap this head's map was still inverted at 10 minutes too). The earlier
+  sentence "realigned in 10 minutes" belonged to the pursuing head with the room's gift and does not hold for this
+  head; a swap-back course with later exams is owed.
+- The senses test (30 min with eyes, 30 with eyes and ears; four new rooms):
+
+  | | talker within +-15 deg | motor map's yaw slope |
+  |---|---|---|
+  | born | 0.10 / 0.12 / 0.11 | 0.33 |
+  | lived with eyes, tested with eyes | 0.08 / 0.08 / 0.08 | 0.44 / 0.44 / 0.49 |
+  | lived with eyes and ears, tested with both | 0.25 / 0.27 / 0.30 | 0.86 / 0.82 / 0.95 |
+  | the same adult, ears off | 0.09 / 0.15 / 0.12 | |
+  | the same adult, camera dark | 0.25 / 0.27 / 0.30 | |
+
+  Two things to look into, not yet understood: (1) with saccades the motor map is learned later (0.44-0.49 at the
+  30-minute test where the pursuing head had 0.88-0.94; 0.82-0.95 by 60); (2) sight alone does not bring the talker to
+  the front with this head (at the born head's level), so all of its orienting to a talker is the ears' (the dark as
+  good as both). The control and the body changes are still running.
+Running: active against passive with this head (`organic-orient-passive4-s0..2`; the passive head's model and
+commands now bounded).

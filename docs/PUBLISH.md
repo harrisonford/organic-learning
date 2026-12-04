@@ -587,3 +587,28 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the forward model of its own movement (slope about 1). *Not holding*: the sound map after swapped ears comes back and
   is then lost again at some exam in every seed; the concordance result and the six-hour course were obtained with the
   gift and must be repeated before they are claimed.
+- **2026-12-04 09:00, the honest eye made to work, and what it took** (EXPERIMENT_ORIENTING.md 04:23 to 08:58):
+  - *Found by reading what teaches the sound map, moment by moment*: with consecutive frames the strongest site of
+    sight lay on the talker's side 0.53-0.58 of teaching moments (0.70-0.83 with the room's gift), and giving the head
+    the TRUE turn did no better (0.59-0.62): no better sense of its own movement would have mended it. Two faults of the
+    set-up were found and removed on the way (the simulator's lamp rode on the camera; the head's motor noise shook it
+    with no command), neither the cause. The cause: the head pursued without pause while anyone talked (at rest 5% of
+    talk time), and an eye sees little through its own movement.
+  - *Mended by biology, not by a sensor*: turns as saccades of the head (a command held, then rest, a latency before
+    the next, nothing seen in movement drives or teaches). Three seeds: the teacher's locus on the talker's side
+    0.77-0.79; the adults' sound maps alike (0.81-0.84 on the right side, where the pursuing honest eye gave 0.56-0.83);
+    after swapped ears the map inverted, then on the right side on all three by the 60-minute exam and at every later
+    exam (0.82-0.86 at 120), kept through 30 minutes in another room (0.83-0.85). Ablations: the old noise or the old
+    lamp back change little; pursuing was the cause.
+  - *Does not hold for this head*: "the original ears, given back, are realigned in 10 minutes" (still inverted at the
+    10-minute exam; a longer course is owed). *Costs seen*: the motor map is learned later (0.44-0.49 at 30 minutes,
+    0.82-0.95 at 60), and sight alone does not bring the talker to the front (the ears carry it).
+  - *In real rooms (honest eye, pursuing head)*: the motor map 0.80-0.85 and the forward model 1.0 on three seeds, with
+    no gift; speakers in the dark 0.13 / 0.16 / 0.38 against the control's 0.10 / 0.10 / 0.05. The saccadic head there
+    is running.
+  - *Active against passive* (film and sound 5 s late for the passive head, six pairs): only the head that moves itself
+    learns its body and its ears; how the passive head fails is not yet a clean reading (its model and map ran away
+    under the rule; bounded now, running again).
+  - What may be said today: in simulation, on three seeds, a head calibrates its neck, its sense of its own movement
+    and its ears by its own activity, with no gift from the room, and recalibrates its ears after they are swapped.
+    Not yet: the same in real rooms, held-out bodies and rooms with the rules fixed, lives longer than two hours.

@@ -3530,3 +3530,8 @@ Still Kris's own:
   `organic-starss-sacc0..2`. Still running: `organic-orient-devs-s0..2` (retention, swap back), `organic-orient-sims-
   s0..2` (senses test). Open design question raised by Kris: eye movements inside the camera's frame apart from the
   neck (a window as the eye, the neck following), not built.
+- 2026-12-04 09:00 Saccadic head: retention kept (0.83-0.85); swap back still inverted at 10 min (longer course owed);
+  senses test so far: both 0.25-0.30 = dark, sight alone at the born level, motor map later (0.44-0.49 at 30 min).
+  PUBLISH.md brought up to date. Running: `organic-orient-sims-s0..2`, `organic-starss-sacc0..2`,
+  `organic-orient-passive4-s0..2`. Queue: why the saccadic head's motor map is late and its sight alone poor (read,
+  do not guess); swap-back course with later exams; the page's gaze exam with the saccadic head; held-out bodies.
