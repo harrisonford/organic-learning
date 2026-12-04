@@ -24,7 +24,7 @@ SEED, DT = int(E("SEED", 0)), 0.05
 EYES_MIN, EARS_MIN, TEST_MIN = float(E("EYES_MIN", 30)), float(E("EARS_MIN", 30)), float(E("TEST_MIN", 2))
 T0 = time.time()
 if E("ROOM") == "isaac":
-    # (2026-12-04 20:45) the same room drawn by Isaac Sim (organic/isaac_room.py; run with ~/isaac-sim/venv/bin/python)
+    # (2026-12-04 19:37) the same room drawn by Isaac Sim (organic/isaac_room.py; run with ~/isaac-sim/venv/bin/python)
     from organic.isaac_room import start, IsaacRoom  # noqa: E402
     start()
     Room = lambda seed, ears_only=False: IsaacRoom(seed=seed, H=144, W=264, ears_only=ears_only)  # noqa: E731

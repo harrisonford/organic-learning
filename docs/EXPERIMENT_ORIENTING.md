@@ -1612,7 +1612,7 @@ screen, a smallest room, one 264 by 144 camera turned as a neck would.
   all the full one; uncertain gain). Whatever is chosen, the head keeps one interface to its room (set_head, step,
   sample, ears, people) so that MuJoCo, Isaac Sim and the real neck are interchangeable. Waiting on Kris.
 
-**19:25 — Isaac Sim runs here when given nearly the whole machine.** (Kris: "dale toda la GPU no más"; the GPU was
+**19:05 — Isaac Sim runs here when given nearly the whole machine.** (Kris: "dale toda la GPU no más"; the GPU was
 never the limit, the memory was.) With the held-out-bodies runs and the picture collectors stopped by name and a cap
 of 8 GB, experiments/isaac_check.py ran to its end (out/bench/isaac_check.json):
 
@@ -1637,7 +1637,7 @@ of 8 GB, experiments/isaac_check.py ran to its end (out/bench/isaac_check.json):
   partial logs kept as out/bench/orient_gaze_bodies_part_s*.log: 12-13 of 24 exams each), now with the sound map in
   the eye's columns as at 16:07 (`HEAD_CENTRED=0`), since the head-centred map has shown no gain.
 
-**19:45 — Isaac Sim: what it costs the machine, with and without the renderer's effects** (Kris: effects are not
+**19:15 — Isaac Sim: what it costs the machine, with and without the renderer's effects** (Kris: effects are not
 needed; and long simulations are said to wear the GPU out. 4,000 steps each at the fastest the machine gives, with
 memory to spare this time; out/bench/isaac_check.jsonl):
 
@@ -1660,7 +1660,7 @@ memory to spare this time; out/bench/isaac_check.jsonl):
   room's code that pauses above 85 C.
 - libxml2-legacy 2.13.9 (Arch's own repository) installed at Kris's word, for Isaac Sim's asset converter.
 
-**20:00-20:50 — the room in Isaac Sim, and the first life there** (Kris: "armemos y probamos ahora con el experimento
+**19:20-19:40 — the room in Isaac Sim, and the first life there** (Kris: "armemos y probamos ahora con el experimento
 en isaac sim").
 - *Built* (organic/isaac_room.py `IsaacRoom`): the room of organic/sim_room.py drawn by Isaac Sim. Everything of the
   world is SimRoom's own code (the renderer was split from the world there: `_build`, `_place`, `_layout`; the MuJoCo

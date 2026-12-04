@@ -3619,16 +3619,16 @@ Still Kris's own:
   stands; options put to Kris (more memory, the colleague's machine, a cut-down profile). Head-centred sound map: no
   gain in the real rooms (maps settle right or inverted and stay) nor in the sim; candidate: an inborn coarse
   left-right layout of the sound map. Still running: `organic-gaze-bodies-s0..2` (11 of 24 exams at 19:00).
-- 2026-12-04 19:30 Isaac Sim ran to the end with an 8 GB cap: 8.5 GB of memory, 1.9 GB of GPU, 15 ms a step with a
+- 2026-12-04 19:08 Isaac Sim ran to the end with an 8 GB cap: 8.5 GB of memory, 1.9 GB of GPU, 15 ms a step with a
   264x144 picture. 2.3 GB of memory freed from /tmp (3,578 leftover copies of libespeak-ng.so). One Isaac Sim at a
   time fits. Next: `organic/isaac_room.py`, the MuJoCo room's interface over Isaac Sim (head code inside Isaac's
   Python; pyroomacoustics and scipy to install in ~/isaac-sim/venv). Relaunched: `organic-gaze-bodies-s0..2`
   (HEAD_CENTRED=0). If temporary copies of libespeak-ng.so appear again in /tmp, find what makes them.
-- 2026-12-04 19:50 Isaac Sim measured: 6.4-6.8 GB of memory with room to spare, 13.5 ms a step with a picture, GPU
+- 2026-12-04 19:15 Isaac Sim measured: 6.4-6.8 GB of memory with room to spare, 13.5 ms a step with a picture, GPU
   65-66 C and 131 W of 220 W at full speed; effects off changes nothing measurable. libxml2-legacy installed (Kris).
   Next: `organic/isaac_room.py` behind the room interface, with a temperature guard (pause above 85 C) and the
   temperature logged through long runs; a robot (two joints, a camera) as a USD articulation later, with the colleague.
-- 2026-12-04 20:50 The room in Isaac Sim built behind the MuJoCo room's interface (organic/isaac_room.py; world code
+- 2026-12-04 19:40 The room in Isaac Sim built behind the MuJoCo room's interface (organic/isaac_room.py; world code
   shared, MuJoCo room verified unchanged) and checked (geometry right; the picture two renders late and noisy when
   fresh: read after 5 renders, ~90 ms a step). First life of the person's head there running: `isaac-gaze-s0`
   (ROOM=isaac, 20 + 20 min, capped at 8 GB; GPU 65 C). Also running: `organic-gaze-bodies-s0..2`. To ask the

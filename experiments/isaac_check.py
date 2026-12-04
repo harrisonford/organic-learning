@@ -61,7 +61,7 @@ except Exception as e:  # older or newer layouts are tried by hand when this fai
 
 LEAN = os.environ.get("LEAN") == "1"
 if LEAN:
-    # (2026-12-04 19:40, Kris: "no necesitamos efectos especiales para nada") the renderer's effects off: reflections,
+    # (2026-12-04 19:12, Kris: "no necesitamos efectos especiales para nada") the renderer's effects off: reflections,
     # translucency, ambient occlusion, indirect light, sampled lights, shadows; the cheapest anti-aliasing
     import carb
     st = carb.settings.get_settings()

@@ -1,4 +1,4 @@
-"""Is the Isaac Sim room the room the head expects? (2026-12-04 20:10; organic/isaac_room.py)
+"""Is the Isaac Sim room the room the head expects? (2026-12-04 19:30; organic/isaac_room.py)
 
 1. Where things appear: a person is stood 2 m from the head, 30 degrees to its left; the place in the picture where
    the picture changes most when they appear must be read by `sample` at about (+30, +8.5) degrees.

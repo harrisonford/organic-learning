@@ -1,4 +1,4 @@
-"""The simulated room of organic/sim_room.py, drawn by Isaac Sim instead of MuJoCo (2026-12-04 20:00; Kris: "usemos
+"""The simulated room of organic/sim_room.py, drawn by Isaac Sim instead of MuJoCo (2026-12-04 19:25; Kris: "usemos
 isaac sim" (a colleague works in it), "armemos y probamos ahora con el experimento en isaac sim";
 docs/EXPERIMENT_ORIENTING.md).
 
@@ -35,7 +35,7 @@ def start(headless=True):
     if _APP is None:
         os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
         from isaacsim import SimulationApp
-        # (2026-12-04 20:20) every picture must be of its own moment. As installed, a picture was two renders late and
+        # (2026-12-04 19:33) every picture must be of its own moment. As installed, a picture was two renders late and
         # then went on changing for five more (anti-aliasing and denoisers that blend frames over time, an exposure
         # that adapts): the head would have been shown the past. Off: anything that carries one frame into the next
         # (and with it the effects no head here needs: Kris, "no necesitamos efectos especiales para nada").
