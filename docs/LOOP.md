@@ -3569,3 +3569,7 @@ Still Kris's own:
   now the default. Running: `organic-gaze-swap-s0..2` (ears swapped, to 120 min), `organic-gaze-starss-s0..2` (the
   person's head in the real rooms). Queue: why the reflex's gain varies between lives; the lost lives (s2 following,
   s4 steps); swapped ears with the following neck; the page with this head; held-out bodies; repo tidy (Kris).
+- 2026-12-04 13:40 Person's head: ears swapped back at the adults' level on 3/3 by the 60-min exam (120 running). In
+  the real rooms its reflex ran away (5.5, -4.3): two teaching faults mended (taught by its true error at the orbit's
+  stop; taught only while the eye makes no movement of its own). Running: `organic-gaze-starss2-s0..2`,
+  `organic-gaze-v3-s0..2`, `organic-gaze-swap-s0..2`.

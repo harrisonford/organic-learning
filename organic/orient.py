@@ -702,7 +702,16 @@ class Reafference:
         """The change at each site that the head's own movement does not explain; F learns from the slip left."""
         # (2026-12-04 09:15) `vor`: the predicted shift has already been taken out by a movement of the eye (the
         # vestibulo-ocular reflex: organic/gaze.py), so the last frame is read where it was, and what slips teaches F
-        s0, s1 = (0.0, 0.0) if getattr(self, "vor", False) else (float(self.s[0]), float(self.s[1]))
+        # (13:20) ... as far as the eye could turn: `applied` is the part of the predicted shift the eye carried out
+        # (all of it, unless the orbit's edge stopped it); the last frame is read at the rest, so that what slips is
+        # always the prediction's error. (Before: no teaching at the stop; then a gain grown too large, which sends the
+        # eye to the stop every time, could never be corrected, and in the real rooms the reflex ran away to 5 times
+        # the true turn or lost its sign, and took the eye's map with it)
+        if getattr(self, "vor", False):
+            ap = getattr(self, "applied", None)
+            s0, s1 = (0.0, 0.0) if ap is None else (float(self.s[0] - ap[0]), float(self.s[1] - ap[1]))
+        else:
+            s0, s1 = float(self.s[0]), float(self.s[1])
         now, m1 = sample_now(dx, dy)
         prev, m0 = sample_prev(dx + s0, dy + s1)
         m = m0 & m1

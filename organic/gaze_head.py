@@ -118,7 +118,11 @@ class GazeHead:
             now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
             prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
             cm = e.reaff.change(now_s, prev_s, dx, dy, learn).reshape(e.cell_dx.shape)
-            if float(self.re_n.u @ self.re_n.u) > 1e-6 and not self.__dict__.get("vor_clipped", False):
+            # (13:30) the reflex is taught only while the eye is not making a movement of its own: what an eye's
+            # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
+            # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
+            # twice the true turn during the life with ears)
+            if float(self.re_n.u @ self.re_n.u) > 1e-6 and float(e.reaff.u @ e.reaff.u) < 1e-4:
                 se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win
@@ -172,14 +176,14 @@ class GazeHead:
             self.vn[1] = 0.0
         # the reflex: the eye turns back by what the neck's movement is predicted to do to the view
         s_n = self.re_n.sent(cmd_n)
+        self.re_n.applied = np.zeros(2)
         if self.vor_on:
             old = np.array([e.yaw, e.pitch], np.float64)
             e.yaw = float(np.clip(e.yaw - s_n[0], -self.orbit[0], self.orbit[0]))
             e.pitch = float(np.clip(e.pitch - s_n[1], -self.orbit[1], self.orbit[1]))
-            # (11:25) at the orbit's edge the eye could not turn back as far as the reflex asked: what slips then is
-            # not the reflex's error, and does not teach it (the stop is felt). Taught all the same, the reflex's gain
-            # grew past the truth (1.5-1.6 where the eye waited at the edge) or lost its sign in one life
-            self.vor_clipped = abs((old[0] - s_n[0]) - e.yaw) > 1e-6 or abs((old[1] - s_n[1]) - e.pitch) > 1e-6
+            # (13:20) what the eye carried out of the reflex's command (less than asked at the orbit's edge): the
+            # reflex's model is taught by the slip left once that is taken into account (organic/orient.py Reafference)
+            self.re_n.applied = np.array([old[0] - e.yaw, old[1] - e.pitch])
             if self.move is not None:
                 self.move["D"] += np.array([e.yaw, e.pitch]) - old
         if self.move is not None:

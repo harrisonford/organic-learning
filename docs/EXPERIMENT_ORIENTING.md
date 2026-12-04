@@ -1430,3 +1430,29 @@ following neck, where the eye waits at its orbit's edge much of the time and the
   frame at the neck's pose plus the eye's place; the ears formed at the neck's direction). One recording lived twice,
   as a check: the reflex at 0.94 of the true neck turn, the eye's model 0.95. Three seeds running on 40 recordings
   (`organic-gaze-starss-s0..2`).
+
+**13:15-13:40 — the person's head: ears swapped to 60 minutes; and in the real rooms its reflex ran away (two faults in
+how it was taught, mended).**
+- *Ears swapped* (neck in steps; s0 / s1 / s2; the adults 0.23 / 0.24 / 0.21 in the dark, map's side 0.76 / 0.81 / 0.84):
+
+  | exam | at once | 10 min | 30 min | 60 min |
+  |---|---|---|---|---|
+  | gaze on the talker, in the dark | 0.01 / 0.02 / 0.02 | 0.03 / 0.03 / 0.04 | 0.04 / 0.04 / 0.25 | 0.22 / 0.24 / 0.23 |
+  | sound map's side, from the eye | 0.23 / 0.15 / 0.15 | 0.20 / 0.20 / 0.40 | 0.23 / 0.40 / 0.84 | 0.64 / 0.78 / 0.84 |
+
+  As in the neck-only head: inverted, then back at the adults' level on all three lives by the 60-minute exam (one by
+  30). The 120-minute exam is running. No time claimed.
+- *The real rooms, first try: the learning ran away.* After the eyes' life one seed's reflex stood at 5.5 times the
+  true neck turn and its eye's map at 0.01; another's reflex at -4.3 after the ears' life, its neck's gain at 26.
+  Stopped (`organic-gaze-starss-s0..2`). Two faults, both in the teaching of the reflex:
+  1. "No teaching at the orbit's stop" (11:25) made a gain grown too large uncorrectable: it sends the eye to the
+     stop every time. Now the reflex's model is always taught, by its true error: the part of the predicted shift the
+     eye carried out is known (`applied`), the last frame is read at the rest, and what slips is the prediction's
+     error whether or not the eye reached the stop.
+  2. With the following neck the eye runs ahead of the neck toward a sound; what the eye's own model leaves
+     unexplained of its saccades slips the same way the neck is turning, and was counted as the reflex's error (three
+     recordings lived twice: the reflex at 2.2 times the true turn after the ears' life). Now the reflex is taught only
+     while the eye makes no movement of its own (its command copies quiet): same three recordings, 0.63 after the
+     eyes' life and 0.67 after the ears', the eye's model 0.98.
+- Running with both mends: the real rooms (`organic-gaze-starss2-s0..2`, 40 recordings) and the simulated room again
+  (`organic-gaze-v3-s0..2`), to see that what worked still does and whether the reflex is more even between lives.
