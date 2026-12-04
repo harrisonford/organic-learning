@@ -36,9 +36,10 @@ def make_head():
     return h
 
 
-def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=None):
+def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=None, vis_delay=0):
     h.learning, h.vision, h.hearing = learn, vision, hearing
     floor = None
+    seen = []  # (21:40) `vis_delay` steps: what the eye gets is what it saw that long ago (sight out of step with sound)
     for _ in range(int(minutes * 60 / DT)):
         room.set_head(h.yaw, h.pitch)
         before, after = room.step()
@@ -46,6 +47,11 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
             other.set_head(h.yaw, h.pitch)
             other.step()
         dx, dy = h.cell_dx.ravel(), h.cell_dy.ravel()
+        if vis_delay:
+            seen.append((before, after))
+            before, after = seen[0] if len(seen) > vis_delay else (before, before)
+            if len(seen) > vis_delay:
+                seen.pop(0)
         cm = np.abs(room.sample(after, dx, dy) - room.sample(before, dx, dy)).reshape(h.cell_dx.shape) if vision else np.zeros(h.cell_dx.shape, np.float32)
         ild, level = (other or room).ears() if hearing else (None, 0.0)
         if ild is not None:

@@ -1,0 +1,75 @@
+"""What teaches the ear, and its course over time (2026-12-03 21:40; the external review's priorities 1 and 3,
+docs/revisiones_externas/2026-12-03-orientacion.md; the simulated room of organic/sim_room.py).
+
+One adult head (raised as in experiments/orient_sim.py) has its ears' wires swapped. Copies of that adult then live
+the same rooms for the same time three ways: with sight and sound in step (concordant), with sight 3 s behind sound
+(the eye's frames delayed: what is seen no longer goes with what is heard), and with plasticity frozen (it lives, it
+does not learn). Each is examined in the dark at ages chosen beforehand (0, 1, 3, 10, 30 and 60 minutes after the
+swap) from a frozen copy, in rooms it never lived in, from three directions. Then the concordant head lives 30 minutes
+in another room and is examined again (retention), and its ears are swapped back (the original body) and examined at
+once and after 10 minutes (recovery and interference). The replicate is the life; three seeds.
+
+    SEED=0 python experiments/orient_dev.py
+"""
+import copy, json, os, sys, time
+import numpy as np
+os.environ.setdefault("MUJOCO_GL", "egl")
+sys.path.insert(0, os.getcwd())
+from organic.sim_room import SimRoom  # noqa: E402
+import experiments.orient_sim as OS  # noqa: E402
+
+E = os.environ.get
+SEED = int(E("SEED", 0))
+AGES = [0, 1, 3, 10, 30, 60]
+t0 = time.time()
+say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
+orig_init = SimRoom.__init__
+
+
+def swapped(on):
+    def init(self, *a, **k):
+        orig_init(self, *a, **k)
+        self.swap_ears = on
+    SimRoom.__init__ = init
+
+
+def exam(h):
+    st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0}
+    for k in range(2):
+        for y0 in (0.0, 120.0, 240.0):
+            hd = copy.deepcopy(h)
+            hd.yaw, hd.pitch, hd.v = y0, 0.0, np.zeros(2, np.float32)
+            OS.live(hd, SimRoom(seed=20_000 + 100 * SEED + k), 1.5, learn=False, vision=False, stats=st)
+    return round(st["on"] / max(1, st["talk"]), 3)
+
+
+if __name__ == "__main__":
+    h = OS.make_head()
+    OS.live(h, SimRoom(seed=SEED), 30, learn=True, hearing=False)
+    OS.live(h, SimRoom(seed=SEED + 1), 30, learn=True)
+    swapped(False)
+    res = {"seed": SEED, "adult, ears as raised (dark)": exam(h)}
+    say("adult", res)
+    swapped(True)
+    for name, kw, learn in (("concordant", {}, True), ("sight 3 s behind sound", {"vis_delay": 60}, True), ("plasticity frozen", {}, False)):
+        hc = copy.deepcopy(h)
+        curve, age = {}, 0
+        for a in AGES:
+            if a > age:
+                OS.live(hc, SimRoom(seed=SEED + 30 + age), a - age, learn=learn, **kw)
+                age = a
+            curve[a] = exam(hc)
+            say(name, a, curve[a])
+        res[name] = curve
+        if name == "concordant":
+            OS.live(hc, SimRoom(seed=SEED + 99), 30, learn=True)
+            res["concordant, after 30 min in another room"] = exam(hc)
+            swapped(False)
+            res["ears swapped back: at once"] = exam(hc)
+            OS.live(hc, SimRoom(seed=SEED + 98), 10, learn=True)
+            res["ears swapped back: after 10 min"] = exam(hc)
+            swapped(True)
+            say("retention and recovery", {k: res[k] for k in res if "after 30" in k or "back" in k})
+    SimRoom.__init__ = orig_init
+    open("out/bench/orient_dev.jsonl", "a").write(json.dumps(res) + "\n")
+    say("DONE")

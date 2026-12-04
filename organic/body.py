@@ -43,7 +43,7 @@ class NeckBody:
     CH = ("effort", "fatigue", "ache", "hot")
 
     def __init__(self, seed=0, dt=0.05, learn=True, brake=True, consequences=True, severed=False,
-                 tau_M=40.0, k_M=0.15, tau_A=3.0, tau_c=4.0, tau_h=360.0, heat_k=5.5, limit_h=1.0, cool_s=60.0,
+                 tau_M=40.0, k_M=0.15, tau_A=3.0, tau_c=4.0, tau_h=360.0, heat_k=float(__import__('os').environ.get('BODY_HEAT_K', 5.5)), limit_h=1.0, cool_s=60.0,
                  F=0.01, R=0.004, theta_f=0.2, theta_a=0.8, theta_h=0.75, valence=1.0,
                  sigma=0.15, noise_tau=10.0, elig_tau=3.0, horizon=120.0, rate_actor=0.05, rate_critic=0.02):
         self.rng = np.random.default_rng(seed)
@@ -84,11 +84,13 @@ class NeckBody:
 
     # ------------------------------------------------------------------ the actor's inputs
     def _inputs(self, i):
-        c = np.zeros(4) if self.severed else self.chan[i]
+        # (21:40) `central_cut`: the afferents reach the spinal brake but not the brain (the learner's inputs and
+        # reward); `severed` cuts them everywhere
+        c = np.zeros(4) if (self.severed or getattr(self, "central_cut", False)) else self.chan[i]
         return np.concatenate([c, [self.interest, self.look_avg, 1.0]])
 
     def _critic_inputs(self):
-        c = np.zeros(8) if self.severed else self.chan.ravel()
+        c = np.zeros(8) if (self.severed or getattr(self, "central_cut", False)) else self.chan.ravel()
         return np.concatenate([c, [self.interest, self.look_avg, 1.0]])
 
     def gate(self, head, cmd):
@@ -167,7 +169,7 @@ class NeckBody:
         # what looking pays, and the scene's interest (both seen by the head)
         self.look_avg += dt / 60.0 * (look - self.look_avg)
         # reward: looking, and the innate aversion of ache and hot (a level); fatigue not in it
-        r = float(look) - (0.0 if self.severed else self.valence * float(np.sum(self.chan[:, 2] + self.chan[:, 3])))
+        r = float(look) - (0.0 if (self.severed or getattr(self, "central_cut", False)) else self.valence * float(np.sum(self.chan[:, 2] + self.chan[:, 3])))
         self.last_r = r
         if not self.learn:
             return
