@@ -3619,3 +3619,8 @@ Still Kris's own:
   stands; options put to Kris (more memory, the colleague's machine, a cut-down profile). Head-centred sound map: no
   gain in the real rooms (maps settle right or inverted and stay) nor in the sim; candidate: an inborn coarse
   left-right layout of the sound map. Still running: `organic-gaze-bodies-s0..2` (11 of 24 exams at 19:00).
+- 2026-12-04 19:30 Isaac Sim ran to the end with an 8 GB cap: 8.5 GB of memory, 1.9 GB of GPU, 15 ms a step with a
+  264x144 picture. 2.3 GB of memory freed from /tmp (3,578 leftover copies of libespeak-ng.so). One Isaac Sim at a
+  time fits. Next: `organic/isaac_room.py`, the MuJoCo room's interface over Isaac Sim (head code inside Isaac's
+  Python; pyroomacoustics and scipy to install in ~/isaac-sim/venv). Relaunched: `organic-gaze-bodies-s0..2`
+  (HEAD_CENTRED=0). If temporary copies of libespeak-ng.so appear again in /tmp, find what makes them.

@@ -1611,3 +1611,28 @@ screen, a smallest room, one 264 by 144 camera turned as a neck would.
   Isaac Sim on the colleague's machine with the head here; a cut-down application profile (the installed profiles are
   all the full one; uncertain gain). Whatever is chosen, the head keeps one interface to its room (set_head, step,
   sample, ears, people) so that MuJoCo, Isaac Sim and the real neck are interchangeable. Waiting on Kris.
+
+**19:25 — Isaac Sim runs here when given nearly the whole machine.** (Kris: "dale toda la GPU no más"; the GPU was
+never the limit, the memory was.) With the held-out-bodies runs and the picture collectors stopped by name and a cap
+of 8 GB, experiments/isaac_check.py ran to its end (out/bench/isaac_check.json):
+
+| | |
+|---|---|
+| start to "started" | 148 s (23 s the first time; here the machine was short of memory while it loaded) |
+| memory taken | 8.2 GB after starting, 8.5 GB with the room and the camera |
+| GPU memory | 1.1 GB after starting, 1.9 GB with the room (of 8) |
+| a step with a picture (264 by 144) | 15 ms |
+| pictures | 100 of 100; they change as the camera turns (mean change between frames 0.022; MuJoCo's room: about 0.01) |
+
+- Found while making room: 3,578 leftover temporary directories from 30 November and 1 December, each a copy of one
+  speech library (libespeak-ng.so, from the days of the partners' voices), were holding 2.3 GB of memory in /tmp
+  (which is memory on this machine). Removed (each checked to hold only that file and to be more than a day old).
+  The machine now has about 10 GB free with the language services stopped, so Isaac Sim leaves about 1.5 GB.
+- What this means: one Isaac Sim at a time fits beside the brains (a person's-head run takes 0.3 GB), three in
+  parallel do not; several rooms would have to live in one Isaac Sim. The "keep 2 GB free" rule cannot be kept while
+  it runs; it runs capped and with the highest kill priority so that it dies first.
+- Next: the room behind the same interface as the MuJoCo one (set_head, step, sample, ears, people_from_head), the
+  ears still by pyroomacoustics from where people stand; the head's code runs inside Isaac Sim's Python.
+- The picture collectors were started again and the held-out-bodies runs relaunched from the beginning (their
+  partial logs kept as out/bench/orient_gaze_bodies_part_s*.log: 12-13 of 24 exams each), now with the sound map in
+  the eye's columns as at 16:07 (`HEAD_CENTRED=0`), since the head-centred map has shown no gain.
