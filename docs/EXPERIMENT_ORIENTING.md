@@ -944,3 +944,20 @@ that have nothing to do with the sound, and the sound's map was being taught the
 (`organic-orient-devr-s0..2`): the sound's map taught only while the head is not turning (`bind_at_rest`).
 The turned camera (02:17's runs): the map's slope stays 0.98-1.14 (a constant offset is nothing for it to learn) and
 the scores swing 0.15-0.45 from exam to exam with no course: no reading.
+
+**03:20 — the sound's map taught only at rest (`bind_at_rest`): worse, not adopted, and why is worth keeping.** The
+adults' maps come out poor (the map's side 0.56 / 0.66 / 0.67 against 0.78 / 0.75 / 0.81) and after the swap they
+barely move for an hour (0.2-0.5). At rest the head is mostly already looking at what sounds: the sound is ahead and
+the seen locus is at the fovea, which teaches the map only its middle. The moments that teach where a sound to the
+side is are the moments before and during the turn to it. So the turns must stay in the teaching; if what is left of
+the head's own movement harms it, the remedy is elsewhere. (Runs stopped at 120 minutes of the in-step course.)
+
+**03:20 — the honest eye, in step: retention and swap back, the map read directly (s0 / s1 / s2):** after 30 minutes
+in another room the map's side 0.82 / 0.86 / 0.82 (scores 0.52 / 0.27 / 0.48); ears swapped back 0.15 / 0.20 / 0.19 at
+once (the map inverted again), then at the exams at 1, 3, 10, 30 and 60 minutes: 0.24 / 0.49 / 0.29, 0.62 / 0.42 /
+0.77, 0.79 / 0.72 / 0.70, 0.85 / 0.85 / 0.82, 0.77 / 0.61 / 0.79.
+**The honest eye, out of step (so far to 30-60 minutes):** the map's side leaves the inverted state and wanders about
+chance (0.2-0.8 from exam to exam), and the score in the dark never rises above 0.11 at any exam on any seed (in
+step: 0.15-0.43 at most exams from the third minute on). So with the honest eye too, in step and out of step part,
+and here chiefly in what the head does. The dips of the in-step map at single exams may be the reading's own noise
+(two rooms of a minute and a half each): being measured on one frozen adult read in twelve rooms.
