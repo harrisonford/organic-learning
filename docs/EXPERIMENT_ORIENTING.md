@@ -1494,3 +1494,14 @@ keep it following, and a command cut short by the stop leaves a copy only of the
   control 0.07 (the neck-only saccadic head on that seed: 0.32 / 0.30 / 0.10).
 - Running with the neck's stop felt: the real rooms again (`organic-gaze-starss3-s0..2`) and the simulated room with
   the ears swapped at 10, 30, 60 and 120 minutes (`organic-gaze-v4-s0..2`; the following neck).
+
+**15:21 — with the neck's stop felt, no life runs away (so far).**
+- *Real rooms, the person's head* (40 recordings; s0 / s1 / s2; the dark and the control still running): after the
+  eyes' life the reflex 0.49 / 0.48 / 0.40 of the true neck turn, the eye's model 0.84 / 0.88 / 0.89, its map 0.63 on
+  all three, the neck's gain 2.1-2.4; after the ears' life 0.53 / 0.55 / 0.48, 1.01 / 0.98 / 1.00, 0.68-0.71. Gaze on a
+  speaker: 0.17 / 0.13 / 0.19 with eyes, 0.21 / 0.10 / 0.29 with both senses. The parts are learned alike on the three
+  lives; the use of the ears differs much between them (s1, which had 0.35 in the run that held before the mend, has
+  0.10 here: another trajectory of the same seed).
+- *Simulated room* (the standard tests of the runs that go on to swap the ears): gaze on the talker 0.30 / 0.35 / 0.35
+  with both senses, 0.27 / 0.32 / 0.34 in the dark; the reflex 0.92 / 0.68 / 0.84 (it was 0.44-0.62 before the stop
+  was felt: there too the neck had been teaching the reflex at its stop).

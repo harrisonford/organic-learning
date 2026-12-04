@@ -3582,3 +3582,8 @@ Still Kris's own:
   neck did not feel its tilt stop (endless following, the reflex taught that commands move nothing). Mended (the stop
   is felt). Real-room seed 1 complete: 0.33 in the dark against control 0.07. Running: `organic-gaze-starss3-s0..2`,
   `organic-gaze-v4-s0..2` (sim, swapped ears to 120 min, following neck).
+- 2026-12-04 15:25 Neck's stop felt: no runaway in the real rooms on 3 seeds (parts learned alike; gaze on a speaker
+  0.21 / 0.10 / 0.29 with both; dark and control running); sim reflex up to 0.68-0.92. Still running:
+  `organic-gaze-starss3-s0..2`, `organic-gaze-v4-s0..2` (swap to 120 min). Queue: the uneven use of the ears between
+  real-room lives; the page's eye as this head's eye (gaze exam first); ORIENTING.md's section on the person's head
+  when these finish; held-out bodies; repo tidy (Kris).
