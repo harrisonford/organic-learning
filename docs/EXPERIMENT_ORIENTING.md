@@ -889,3 +889,29 @@ and the body changes (motor half as strong, camera turned, ears swapped) examine
 from 20 minutes to 6 hours), the out-of-step map is at or near the swapped level at about half of its exams and never
 holds two exams running in two seeds. (Both courses were run with the room's gift and the uncalibrated map of 01:45;
 they are the sound map's and stand, to be repeated with the honest eye.)
+
+**02:17 — stage 1 again with the honest eye (consecutive frames; its own movement told by the forward model; the map
+taught through it), the learned structures read directly (s0 / s1 / s2; runs still going for the camera and ears):**
+
+| read directly | born | after 30 min with eyes | after 30 more with eyes and ears |
+|---|---|---|---|
+| the map's yaw slope (1 = each site's command turns the head to it) | 0.33 | 0.94 / 0.89 / 0.88 | 1.01 / 0.99 / 0.98 (r 0.98 / 0.98 / 0.97) |
+| the map's pitch slope | 0.33 | 0.76 / 0.68 / 0.73 | 0.93 / 0.92 / 0.89 |
+| the forward model's shift against the true turn (slope) | 0 | 0.87 / 0.82 / 0.53 | 1.03 / 0.88 / 0.95 |
+
+| the motor made half as strong (exams at ages fixed beforehand) | at once | 1 min | 3 min | 10 min | 30 min | 60 min |
+|---|---|---|---|---|---|---|
+| the map's yaw slope, s0 | 0.51 | 0.57 | 0.69 | 0.77 | 0.88 | 1.00 |
+| s1 | 0.50 | 0.55 | 0.61 | 0.76 | 0.89 | 1.02 |
+| s2 | 0.49 | 0.54 | 0.61 | 0.69 | 0.90 | 0.98 |
+| the forward model's slope (s0 / s1 / s2) | 2.06 / 1.75 / 1.90 | 1.19 / 0.83 / 0.96 | 0.98 / 0.95 / 0.94 | 0.83 / 0.90 / 1.09 | 1.04 / 0.96 / 0.99 | 0.70 / 0.86 / 0.97 |
+
+- **The body is learned, and learned again when it changes, and here it can be seen in the structures themselves**:
+  the map goes from a third of the right gain to the right gain over an hour of life, with no patch match and no gift;
+  with the motor halved its slope falls to half at once and climbs back at every exam, on all three seeds, to 0.98-1.02
+  by the 60-minute exam; the forward model is back near 1 by the exams at 1-3 minutes and then wanders (0.70-1.09).
+  (Trajectories in this simulation, not times: Kris's caution.)
+- **The behaviour scores are far noisier than the structures**: the talker in front with both senses 0.27 / 0.21 / 0.44,
+  in the dark 0.21 / 0.13 / 0.40 against the control's 0.13 / 0.09 / 0.06 (the ears' advantage is clear in one seed,
+  small in two), eyes only 0.18 / 0.19 / 0.22 on the adult; after the motor is halved the scores jump about (0.14-0.42)
+  without following the map. One pass of a score is not to be read alone; the structures are.
