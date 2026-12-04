@@ -106,7 +106,7 @@ if __name__ == "__main__":
     res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 0)), "vor": E("VOR", "1")}
     h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)))
     h.vor_on = E("VOR", "1") == "1"
-    h.follow = E("FOLLOW", "steps")
+    h.follow = E("FOLLOW", "smooth")  # (12:35) the neck following is the head (five lives of six at 0.31-0.36 in the dark; in steps 0.20-0.23 with one life lost)
     res["follow"] = h.follow
     test("born", h, res)
     live(h, Room(SEED), EYES_MIN, hearing=False)

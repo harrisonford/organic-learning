@@ -3565,3 +3565,7 @@ Still Kris's own:
   begins (map 0.50-0.60), not yet orienting. Running: `organic-gaze-v2-s3..5`, `organic-gaze-v2smooth-s3..5`,
   `organic-gaze-swap-s0..2` (ears swapped on the person's head). Next: the person's head in the real rooms (a window
   in the 360-degree video) and on the page; repo tidy when Kris answers; held-out bodies.
+- 2026-12-04 12:45 Person's head, six seeds: neck following 0.31-0.36 in the dark on five lives of six (owl 0.25-0.30),
+  now the default. Running: `organic-gaze-swap-s0..2` (ears swapped, to 120 min), `organic-gaze-starss-s0..2` (the
+  person's head in the real rooms). Queue: why the reflex's gain varies between lives; the lost lives (s2 following,
+  s4 steps); swapped ears with the following neck; the page with this head; held-out bodies; repo tidy (Kris).

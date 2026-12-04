@@ -1408,3 +1408,25 @@ neck's gain 1.5-2.0 (in an ideal plant's units), a neck movement leaving the eye
   born head's level at this exam). Its body begins to be learned once it moves itself.
 - Running: the ears swapped on the person's head (neck in steps), exams in the dark and the sound map at 0, 10, 30, 60
   and 120 minutes (`organic-gaze-swap-s0..2`).
+
+**12:32 — the person's head on six seeds: the neck that follows is the head.** (gaze within +-15 degrees of the
+talker; seeds 0 to 5)
+
+| | both senses | in the dark | control |
+|---|---|---|---|
+| neck in steps | 0.22 / 0.24 / 0.23 / 0.23 / 0.10 / 0.21 | 0.23 / 0.20 / 0.22 / 0.23 / 0.11 / 0.23 | 0.06-0.10 |
+| neck following the eye | 0.33 / 0.35 / 0.15 / 0.34 / 0.33 / 0.32 | 0.34 / 0.36 / 0.16 / 0.33 / 0.31 / 0.31 | 0.07-0.11 |
+| the neck-only saccadic head (three seeds) | 0.25 / 0.27 / 0.30 | 0.25 / 0.27 / 0.30 | 0.05-0.07 |
+
+Five lives of six with the following neck are above every life of the neck-only head; one (s2) did not form its sound
+map (peak on the talker's side 0.51). With the neck in steps one life of six was lost another way (its reflex ended at
+0.14 of the true neck turn). The following neck is now the experiment's default (`FOLLOW=smooth`). Not robust yet and
+to be read, not guessed: the reflex ends between 0.45 and 0.9 of the true turn from life to life (0.57-0.61 with the
+following neck, where the eye waits at its orbit's edge much of the time and the reflex is then not taught).
+- *Ears swapped on the person's head* (neck in steps; so far): in the dark 0.01-0.02 at once (the adults' 0.21-0.24),
+  0.03 at the 10-minute exam, 0.04 / 0.04 / 0.25 at 30; the sound map's side 0.23 / 0.15 / 0.15 at once, 0.20 / 0.20 /
+  0.40 at 10, 0.23 / 0.40 / 0.84 at 30: inverted, and one life back by the 30-minute exam; 60 and 120 running.
+- *The person's head in the real rooms*: experiments/orient_gaze_starss.py (the eye's window read from the 360-degree
+  frame at the neck's pose plus the eye's place; the ears formed at the neck's direction). One recording lived twice,
+  as a check: the reflex at 0.94 of the true neck turn, the eye's model 0.95. Three seeds running on 40 recordings
+  (`organic-gaze-starss-s0..2`).
