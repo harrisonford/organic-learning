@@ -17,7 +17,7 @@ knowledge after.
   is **calibrated by vision during development**: owls raised with prisms shift their auditory map to match what they
   see (Knudsen & Knudsen 1989; Knudsen 2002), and ferrets with an ear plugged relearn to localise sound with training
   (Kacelnik et al. 2006). Blind animals and people still orient to sound, often better (cross-modal plasticity).
-  Exactly Sergio's three tests: a sense added, a sense removed, a body changed.
+  Exactly the three tests a colleague proposed: a sense added, a sense removed, a body changed.
 - The motor side is learned by babbling and its consequences: a movement made, what the senses then report
   (sensorimotor contingencies, O'Regan & Noë 2001; reafference and efference copy, von Holst & Mittelstaedt 1950); an
   inverse model forms from motor exploration by Hebbian association (Hanuschkin et al. 2013; Rolf, Steil & Gienger
@@ -62,7 +62,7 @@ knowledge after.
 
 ### Stage 2 — the real neck
 - Two smart servos with temperature, current and position feedback (for example Dynamixel XL330 or XC330 on a U2D2
-  adapter), a USB camera, two microphones at ear distance. Under 300 USD. Sergio's lab for the build.
+  adapter), a USB camera, two microphones at ear distance. Under 300 USD. A colleague's lab for the build.
 - The learner raised in simulation goes on the neck: does it adapt to the real body (a body change it has never met)?
   Then the same three tests in the real room; the servos' heat and effort as senses.
 

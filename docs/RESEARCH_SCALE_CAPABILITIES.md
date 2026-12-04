@@ -1,6 +1,6 @@
 # Brain scale and capabilities across animals (2026-12-02 21:05)
 
-For the chart Enrique proposed (docs/scale_capabilities.html; the artifact "Scale and capabilities"): organisms ordered
+For the chart a colleague proposed (docs/scale_capabilities.html; the artifact "Scale and capabilities"): organisms ordered
 by neurons, the capabilities documented for each, and where our brains stand. Gathered by a research agent from
 abstracts, standard counts and secondary compilations; "2°" = only an abstract, press or secondary source; capability
 citations not marked were cited from background knowledge and are to be checked before publishing.

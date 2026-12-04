@@ -4,6 +4,9 @@
 [ROADMAP.md](ROADMAP.md) (status, what is measured, what comes next) and
 [EXPERIMENT_ORIENTING.md](EXPERIMENT_ORIENTING.md) (the next experiment: orienting that emerges, then a body).
 
+**The current experiment in one page: [ORIENTING.md](ORIENTING.md)** (the head, how it is simulated, what stands and
+what does not, how to run it).
+
 ## What the project is
 Organic learning: a learner built only from mechanisms brains are known to use, with local learning rules, learning in
 one pass from what it lives through, with no backpropagation. Two brains: the **page's brain** (kid-a live: camera,
