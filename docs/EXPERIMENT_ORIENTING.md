@@ -1055,3 +1055,32 @@ ears' life and its tests are running.
 Instead of trying remedies by guess, what teaches the sound map is now being read moment by moment
 (experiments/orient_teacher.py: at each teaching moment, where sight's locus was against where the talker was, at
 rest and during turns, with the gift and with the honest eye).
+
+**06:27 — what teaches the sound map, read moment by moment; and a fault of the simulated room found by it.**
+- *The real rooms' control* (honest eye; dark, ears from another recording): 0.10 / 0.10 / 0.05, against 0.13 / 0.16 /
+  0.38 with its own ears: above the control on all three, strongly on one.
+- *The teacher* (experiments/orient_teacher.py; an adult's next 15 minutes in a new room, seed 0, one life each): at
+  each moment the sound map is taught, where sight's strongest site was against where the talker was.
+
+  | seed 0 | teaching moments | of them while turning (>= 5 deg/s) | locus on the talker's side (talker 15-60 deg off the middle) | within 15 deg of the talker (same) |
+  |---|---|---|---|---|
+  | the room's gift | 4327 | 94% | 0.83 | 0.66 |
+  | the honest eye | 5104 | 98% | 0.58 | 0.39 |
+
+  So the honest eye's teacher points at the talker's side little better than a coin, and nearly all teaching happens
+  while the head turns: what its own turn leaves in the picture is what teaches. That is the cause of the unsteady map.
+- *How much a turn must leave* (150 turns of up to 6 degrees, no one moving; the change left when the TRUE turn is
+  given, as a share of the raw change): 0.31 for yaw turns at level gaze, 0.37 with tilt; 0.28 when each site is given
+  its own shift from the rotation; 0.24 with an eye of three times the acuity. The learned model leaves 0.50-0.53. So
+  a third of the change stayed even for a perfect model, and it was neither the eye's grain nor the geometry.
+- *The fault:* MuJoCo's default lamp sits on the camera and turns with it (a "headlight", diffuse 0.4), so every
+  surface's shading changed with each turn of the head: light that no room gives and no model of one's own movement
+  could explain. With the room lit from four fixed lamps instead (`SIM_HEADLIGHT=0`, same mean light 0.33 against
+  0.35): the change left with the true turn given falls from 0.0061 to 0.0020 for yaw turns (0.31 → 0.15 of raw) and
+  from 0.0102 to 0.0052 with tilt (0.37 → 0.27; what stays there is one shift for all sites where a tilted gaze
+  needs each its own). This is the room made more like a room, not a rule in the head. Everything measured with the
+  honest eye so far was measured under the turning lamp (the gift's runs are untouched by it: both views there are
+  taken from one pose). The old lamp stays the default until the runs are redone.
+- Running with fixed lamps, honest eye, three seeds: the teacher's reading (`organic-orient-teacherl-s0..2`; the gift
+  under the same lamps `-teacherlg-s0..2`; the old lamp's seeds 1 and 2 `-teacherh-s1..2`) and the swapped-ears
+  course at the ages fixed before (`organic-orient-devl-s0..2`).

@@ -48,8 +48,19 @@ def _xml(n_people, rng):
             '<material name="floor" texture="floor" texrepeat="6 5"/>'
             '<texture name="s0" type="2d" builtin="checker" rgb1=".5 .35 .2" rgb2=".3 .2 .1" width="64" height="64"/><material name="stuff0" texture="s0" texrepeat="2 2"/>'
             '<texture name="s1" type="2d" builtin="flat" rgb1=".3 .3 .45" mark="random" markrgb=".8 .8 .8" random="0.1" width="64" height="64"/><material name="stuff1" texture="s1"/>')
-    return f"""<mujoco><visual><global offwidth="320" offheight="240"/><headlight ambient=".45 .45 .45" diffuse=".4 .4 .4"/></visual>
-<asset>{tex}</asset><worldbody><light pos="{W / 2} {D / 2} 2.9" dir="0 0 -1" diffuse=".5 .5 .5"/>
+    # (2026-12-04 06:30) MuJoCo's headlight is a lamp on the camera that turns with it, so every surface's shading changed
+    # with each turn of the head: light no real room gives, and change no model of its own movement could explain.
+    # SIM_HEADLIGHT=0 lights the room from fixed lamps only (the old lamp stays the default until the runs are redone)
+    import os as _os
+    if _os.environ.get("SIM_HEADLIGHT", "1") == "0":
+        head_lamp = '<headlight ambient=".62 .62 .62" diffuse="0 0 0" specular="0 0 0"/>'
+        lamps = "".join(f'<light pos="{W * a} {D * b} 2.9" dir="0 0 -1" directional="false" diffuse=".45 .45 .45" specular="0 0 0"/>'
+                        for a, b in ((0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)))
+    else:
+        head_lamp = '<headlight ambient=".45 .45 .45" diffuse=".4 .4 .4"/>'
+        lamps = f'<light pos="{W / 2} {D / 2} 2.9" dir="0 0 -1" diffuse=".5 .5 .5"/>'
+    return f"""<mujoco><visual><global offwidth="1280" offheight="720"/>{head_lamp}</visual>
+<asset>{tex}</asset><worldbody>{lamps}
 <geom type="plane" pos="{W / 2} {D / 2} 0" size="{W / 2} {D / 2} 0.1" material="floor"/>
 <geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
 {''.join(walls)}{''.join(furniture)}{''.join(people)}

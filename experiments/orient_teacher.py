@@ -29,7 +29,13 @@ def spy(sal, s, level=None):
     return orig(sal, s, level)
 
 
+rest = [0, 0]
+
+
 def hook(hd, room):
+    if any(p[2] for p in room.people_from_head()):
+        rest[0] += 1
+        rest[1] += float(np.linalg.norm(hd.v)) < 5
     if pend[0] is not None:
         talk = [p for p in room.people_from_head() if p[2]]
         if talk:
@@ -41,7 +47,8 @@ h.bind_sound = spy
 st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0, "hook": hook}
 OS.live(h, SimRoom(seed=SEED + 60), 15, learn=True, stats=st)
 R = np.array(rec)
-out = {"seed": SEED, "honest": E("REAFF") == "1", "talk_steps": st["talk"], "teaching_moments": len(R)}
+out = {"seed": SEED, "honest": E("REAFF") == "1", "fixed_lamps": E("SIM_HEADLIGHT", "1") == "0", "talk_steps": st["talk"],
+       "talk_steps_at_rest": round(rest[1] / max(1, rest[0]), 3), "teaching_moments": len(R)}
 for name, sel in (("all", np.ones(len(R), bool)), ("at rest", R[:, 2] < 5), ("turning", R[:, 2] >= 5)):
     for which, w in (("", sel), (", talker off the middle", sel & (np.abs(R[:, 1]) > 15) & (np.abs(R[:, 1]) < 60))):
         if w.sum() < 10:

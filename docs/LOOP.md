@@ -3502,3 +3502,9 @@ Still Kris's own:
 - 2026-12-04 06:00 Passive head (bounded model): still learns nothing usable, map ran away (commands now saturate; to
   rerun). Unexplained-change teacher: no gain. Real rooms, honest eye: map 0.80-0.85, model 1.0; ears strong in one seed
   of three. Running: the teacher read moment by moment, gift against honest (`organic-orient-teacher-r0`, `-r1`).
+- 2026-12-04 06:40 The teacher read directly: honest eye's locus on the talker's side 0.58 (gift 0.83), 94-98% of
+  teaching while turning. A perfect model still left a third of the change: the simulator's lamp rode on the camera
+  (MuJoCo headlight). Fixed lamps (`SIM_HEADLIGHT=0`) cut the leftover 3x for yaw turns. Running with fixed lamps:
+  `organic-orient-teacherl-s0..2`, `-teacherlg-s0..2`, `-teacherh-s1..2` (old lamp), `organic-orient-devl-s0..2`.
+  Next: passive pair again (commands saturate) under fixed lamps; if the lamps mend the map, fixed lamps become the
+  default and the honest-eye results are redone under them.
