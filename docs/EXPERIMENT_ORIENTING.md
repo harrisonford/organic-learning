@@ -882,3 +882,10 @@ the 5-minute reading, 0.54 at 10, 0.62 at 15 (r 0.86-0.87; 111 of 160 sites chan
 patch match is used. Running (`organic-orient-sim-honest0..2`): all of stage 1 again with the honest eye (consecutive
 frames, the forward model, the map taught through it), the map and the forward model read directly at every test,
 and the body changes (motor half as strong, camera turned, ears swapped) examined at 0, 1, 3, 10, 30 and 60 minutes.
+
+**01:55 — the out-of-step course, complete (sight 3 s behind sound; s0 / s1 / s2):** 0.02-0.04 through 5 minutes;
+0.03 / 0.02 / 0.06 at 10; 0.11 / 0.02 / 0.19 at 20; 0.30 / 0.25 / 0.10 at 30; 0.07 / 0.07 / 0.23 at 60; 0.20 / 0.05 /
+0.04 at 120; 0.19 / 0.11 / 0.26 at 180; 0.11 / 0.07 / 0.17 at 360. Against the in-step course (0.18-0.31 at every exam
+from 20 minutes to 6 hours), the out-of-step map is at or near the swapped level at about half of its exams and never
+holds two exams running in two seeds. (Both courses were run with the room's gift and the uncalibrated map of 01:45;
+they are the sound map's and stand, to be repeated with the honest eye.)
