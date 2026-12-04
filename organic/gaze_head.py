@@ -51,7 +51,7 @@ class GazeHead:
     EYE_ONLY = 15.0  # degrees from the orbit's middle the eye covers alone (Stahl 1999: about 18)
 
     def __init__(self, seed=0, n_bands=16, eye_field=(60.0, 40.0), orbit=(26.0, 20.0), neck_speed=60.0, eye_speed=400.0,
-                 eye_pos_cells=5, motor_noise_cv=0.1, born_gain=0.33, dt=0.05):
+                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05):
         # spontaneous saccades up to about 15 degrees (most of a person's are smaller: Bahill, Adler & Stark 1975)
         e = EyeInOrbit(n_bands=n_bands, seed=seed, field=eye_field, grid=(16, 10), fovea=7.5, dt=dt, babble=150.0,
                        max_speed=eye_speed, born_gain=born_gain)
@@ -62,7 +62,10 @@ class GazeHead:
         for k in ("babble_saccades", "fixation_hold", "proprio", "sound_horizon", "sound_yaw_only", "sound_scaling", "saccadic"):
             setattr(e, k, True)
         e.s_mean_rate, e.motor_noise_cv = 0.001, motor_noise_cv
-        e.reaff = Reafference(scales=(1.0, 3.0, 6.0, 12.0), dt=dt)  # its own saccades' shifts, for its motor map
+        # its own saccades' shifts, for its motor map. (11:25) The copies of its commands are kept at an eye's pace
+        # (0.01 to 0.3 s): with the neck's (0.05 to 0.4 s) its model reached 0.2 of its true turns in 4.5 minutes and
+        # stayed near 0.5-0.6 after an hour, with these 0.72 in 4.5 minutes
+        e.reaff = Reafference(taus=(0.01, 0.03, 0.1, 0.3), scales=(1.0, 3.0, 6.0, 12.0), dt=dt)
         e.calibrate_by_model = True
         self.eye, self.dt, self.orbit = e, dt, np.asarray(orbit, np.float64)
         self.rng = np.random.default_rng(seed + 77)
@@ -115,7 +118,7 @@ class GazeHead:
             now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
             prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
             cm = e.reaff.change(now_s, prev_s, dx, dy, learn).reshape(e.cell_dx.shape)
-            if float(self.re_n.u @ self.re_n.u) > 1e-6:
+            if float(self.re_n.u @ self.re_n.u) > 1e-6 and not self.__dict__.get("vor_clipped", False):
                 se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win
@@ -173,6 +176,10 @@ class GazeHead:
             old = np.array([e.yaw, e.pitch], np.float64)
             e.yaw = float(np.clip(e.yaw - s_n[0], -self.orbit[0], self.orbit[0]))
             e.pitch = float(np.clip(e.pitch - s_n[1], -self.orbit[1], self.orbit[1]))
+            # (11:25) at the orbit's edge the eye could not turn back as far as the reflex asked: what slips then is
+            # not the reflex's error, and does not teach it (the stop is felt). Taught all the same, the reflex's gain
+            # grew past the truth (1.5-1.6 where the eye waited at the edge) or lost its sign in one life
+            self.vor_clipped = abs((old[0] - s_n[0]) - e.yaw) > 1e-6 or abs((old[1] - s_n[1]) - e.pitch) > 1e-6
             if self.move is not None:
                 self.move["D"] += np.array([e.yaw, e.pitch]) - old
         if self.move is not None:

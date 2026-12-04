@@ -56,8 +56,9 @@ after the simulations.
 - Claims withdrawn: that the body learned what fatigue means; that the map recalibrated to a turned camera in the first
   simulated room; any time or rate of readaptation (exams are at ages fixed beforehand; simulated minutes are not
   developmental time).
-- Active against passive experience: withdrawn on 2026-12-04 (the passive head's commands were not unrelated to
-  its film); rebuilt with the passive head carried through another room, running.
+- Active against passive experience, rebuilt on 2026-12-04 (the passive head carried through another room by the
+  active head's movements; three seeds, an hour each): the passive head learns where sounds are as well as the active
+  one, and nothing of its body, and does not orient. First reading, to be repeated in other rooms and longer lives.
 - Behaviour is modest everywhere (a talker in front about a quarter of the time against a tenth for the controls).
 - The orienting strategy is designed (saccades, competition, fusion); what is learned is the calibration within it.
 - Not yet done: held-out bodies and rooms with the rules fixed; lives longer than two hours; the real robot.

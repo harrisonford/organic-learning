@@ -624,3 +624,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   - Kris (09:05): the head is to be a person's (an eye that saccades inside the camera's frame, a slow neck), the
     neck-only saccadic head a comparison. First version built and learning its parts (organic/gaze_head.py); its
     orienting is below the neck-only head's so far.
+- **2026-12-04 11:30, active against passive, rebuilt and read** (the passive head in another room, carried by the
+  active head's movements; three seeds): the passive head learns where sounds are as well as the active one (the sound
+  map on the right side 0.83 / 0.69 / 0.83 against 0.84 / 0.74 / 0.83) and nothing of its body (motor map 0.24-0.32, as
+  born; its model of its own movement wrong), and does not orient (0.08-0.12 in the dark against 0.22-0.30). A
+  dissociation worth a figure: perceptual alignment of the senses without self-movement, sensorimotor calibration only
+  with it. To do before it is claimed: the passive head's 20 minutes of acting (running), other rooms, longer lives.

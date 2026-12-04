@@ -3556,3 +3556,7 @@ Still Kris's own:
   the eye-place cells do not compensate (the peak moves with the eye). Variants running: `organic-gaze-smooth-s0..2`
   (neck follows without stopping), `organic-gaze-nopos-s0..2` (eye place severed). Owl senses test complete (ears
   swapped: 0.23-0.28 by the 60-minute exam). Still running: `organic-orient-passive5-s0..2` (rebuilt passive pair).
+- 2026-12-04 11:30 Passive pair rebuilt and read (3 seeds): the passive head learns its ears (sound map 0.69-0.83, as
+  the active) and nothing of its body (map as born, model wrong), does not orient. Person's head: three faults mended
+  (eye's model at an eye's pace; no reflex teaching at the orbit's stop; eye-place cells off by default); running
+  `organic-gaze-v2-s0..2`, `organic-gaze-v2smooth-s0..2`; `organic-orient-passive5-s0..2` finishing (acting phase).

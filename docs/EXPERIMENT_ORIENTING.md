@@ -1348,3 +1348,39 @@ from git at once, nothing lost, and the new file is organic/gaze_head.py.)
   rests beyond its own range the neck's command is renewed from the eye's place every step until the eye is near the
   orbit's middle, and a sound may still move the eye meanwhile; `organic-gaze-smooth-s0..2`), and the eye's place
   severed from the sound's map (`EYE_POS=0`; `organic-gaze-nopos-s0..2`).
+
+**11:17 — active against passive, rebuilt: the passive head learns its ears and nothing of its body.** (the saccadic
+neck-only head, the honest eye; the passive head in another room, its camera carried by the active head's movements;
+30 minutes with eyes and 30 with eyes and ears; s0 / s1 / s2)
+
+| | talker in front, both senses | in the dark | motor map's yaw slope (r) | forward model against the true turn | change left, of raw | sound map's side |
+|---|---|---|---|---|---|---|
+| born | about 0.10 | about 0.10 | 0.33 (1.0) | 0 | 1 | - |
+| the active head | 0.27 / 0.29 / 0.26 | 0.27 / 0.30 / 0.22 | 0.78 / 0.64 / 0.68 (0.84-0.87) | 1.09 / 0.78 / 0.68 | 0.59 / 0.59 / 0.63 | 0.84 / 0.74 / 0.83 |
+| the passive head, given control | 0.08 / 0.11 / 0.08 | 0.08 / 0.12 / 0.09 | 0.32 / 0.31 / 0.24 (0.59 / 0.84 / 0.33) | -0.38 / -0.88 / -0.17 | 1.22 / 1.49 / 1.09 | 0.83 / 0.69 / 0.83 |
+
+On all three seeds: the head carried through a room learns where sounds are as well as the one that moved itself
+(sight teaches hearing without one's own movement), and learns nothing of its body: its motor map is as it was born
+or worse, its model of its own movement is wrong (it makes its sight worse than no model), and it does not orient
+(at the born head's level, with a sound map that is right). Knowing where a sound is and knowing how to turn there
+are learned from different things; only the second needs one's own movement (Held & Hein's kittens saw, and could not
+guide themselves by sight). What it does after 20 minutes of acting is still running. One caution: three lives, one
+kind of room, an hour each; and the passive head's teaching moments are those when IT believes itself at rest, while
+its camera may be moving.
+
+**11:17-11:30 — the person's head: two variants read, three faults found.**
+- *The neck following without stopping, with the eye-place cells* (`FOLLOW=smooth`): gaze on the talker with both
+  senses 0.07 / 0.24 / 0.09, in the dark 0.06 / 0.24 / 0.10 (control 0.05 / - / 0.10). On two seeds of three the head
+  never stops following (no new neck movement begins in the tests because one never ends): the eye-place cells say a
+  sound lies further to the side the eye already looks (the bias read at 10:44; here "compensation" -3.5), the eye
+  waits at that edge and the neck turns on. One seed works (0.24).
+- *The eye's place severed* (`EYE_POS=0`, the first version's neck): 0.09 / 0.17 / 0.26 with both senses, 0.09 / 0.17 /
+  0.26 in the dark (control - / 0.08 / 0.12); the sound's map is better without the cells (r with the talker as seen
+  from the eye 0.61 / 0.70 against 0.43-0.52 with them). On s0 the reflex lost its sign during the ears' life (-0.19)
+  and the neck moved 62 times a minute.
+- Faults found and mended: (1) the eye's forward model kept its command copies at the neck's pace and was slow and
+  short (0.2 of its true turns after 4.5 minutes, 0.5-0.6 after an hour): with traces at an eye's pace 0.72 after 4.5
+  minutes; (2) the reflex was taught by the slip left when the eye was at its orbit's edge and could not turn back (its
+  gain grew to 1.5-1.6, or lost its sign): no teaching at the stop now; (3) the eye-place cells as built learn a bias,
+  not a shift, and feed a runaway: off by default (`EYE_POS=5` keeps them for a later, better design). Running again,
+  three seeds each: `organic-gaze-v2-s0..2` (neck in steps), `organic-gaze-v2smooth-s0..2` (neck following).

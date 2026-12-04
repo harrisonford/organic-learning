@@ -9,7 +9,7 @@ turn); the sound's map with the eye held at three places in its orbit (the map's
 talker's direction from the head and the eye's place: a map that takes the eye's place into account moves its peak
 against the eye, compensation 1; one that does not, 0).
 
-    SEED=0 SIM_HEADLIGHT=0 python experiments/orient_gaze.py       # EYE_POS=0: no eye-place cells to the sound's map
+    SEED=0 python experiments/orient_gaze.py       # EYE_POS=5: eye-place cells to the sound's map; FOLLOW=smooth
 """
 import copy, json, os, sys, time
 import numpy as np
@@ -101,8 +101,8 @@ def sound_map(h, seed, minutes=3.0):
 
 
 if __name__ == "__main__":
-    res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 5)), "vor": E("VOR", "1")}
-    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 5)))
+    res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 0)), "vor": E("VOR", "1")}
+    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)))
     h.vor_on = E("VOR", "1") == "1"
     h.follow = E("FOLLOW", "steps")
     res["follow"] = h.follow
