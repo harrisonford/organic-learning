@@ -1636,3 +1636,26 @@ of 8 GB, experiments/isaac_check.py ran to its end (out/bench/isaac_check.json):
 - The picture collectors were started again and the held-out-bodies runs relaunched from the beginning (their
   partial logs kept as out/bench/orient_gaze_bodies_part_s*.log: 12-13 of 24 exams each), now with the sound map in
   the eye's columns as at 16:07 (`HEAD_CENTRED=0`), since the head-centred map has shown no gain.
+
+**19:45 — Isaac Sim: what it costs the machine, with and without the renderer's effects** (Kris: effects are not
+needed; and long simulations are said to wear the GPU out. 4,000 steps each at the fastest the machine gives, with
+memory to spare this time; out/bench/isaac_check.jsonl):
+
+| | as installed | effects off (`LEAN=1`: reflections, translucency, ambient occlusion, indirect light, sampled lights, shadows) |
+|---|---|---|
+| start | 14 s | 9 s |
+| memory | 6.4-6.8 GB | 6.4-6.6 GB |
+| a step with a 264 by 144 picture | 13.5 ms | 13.6 ms |
+| GPU: temperature at most / power / use | 66 C / 131 W / 89% | 65 C / 131 W / 95% |
+| the picture (mean light, contrast, change between frames) | 0.685, 0.084, 0.0217 | the same |
+
+- With memory to spare Isaac Sim takes 6.4-6.8 GB (the 8.5 GB of 19:25 was read while the machine was short), and
+  starts in 9-14 s.
+- Turning the effects off changes nothing that can be measured in a picture this small of a room this plain: the
+  cost is the application, not the effects. (Whether the settings took at all is not shown by this: the picture's
+  numbers are identical. To be checked on a room with glass or shiny things if one is ever made.)
+- The GPU: at full speed for a minute, 65-66 C and 131 W of its 220 W limit; the card slows itself at 95 C and shuts
+  down at 98 C. In an experiment the renderer draws only when the head steps, and the head is the slower part, so
+  the load is lower than this. Still to do: read the temperature through the first run of hours, and a guard in the
+  room's code that pauses above 85 C.
+- libxml2-legacy 2.13.9 (Arch's own repository) installed at Kris's word, for Isaac Sim's asset converter.

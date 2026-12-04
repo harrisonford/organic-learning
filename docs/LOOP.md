@@ -3624,3 +3624,7 @@ Still Kris's own:
   time fits. Next: `organic/isaac_room.py`, the MuJoCo room's interface over Isaac Sim (head code inside Isaac's
   Python; pyroomacoustics and scipy to install in ~/isaac-sim/venv). Relaunched: `organic-gaze-bodies-s0..2`
   (HEAD_CENTRED=0). If temporary copies of libespeak-ng.so appear again in /tmp, find what makes them.
+- 2026-12-04 19:50 Isaac Sim measured: 6.4-6.8 GB of memory with room to spare, 13.5 ms a step with a picture, GPU
+  65-66 C and 131 W of 220 W at full speed; effects off changes nothing measurable. libxml2-legacy installed (Kris).
+  Next: `organic/isaac_room.py` behind the room interface, with a temperature guard (pause above 85 C) and the
+  temperature logged through long runs; a robot (two joints, a camera) as a USD articulation later, with the colleague.

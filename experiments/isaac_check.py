@@ -27,6 +27,16 @@ def mem():
     return round(rss, 2), gpu
 
 
+def gpu():
+    """temperature (C), power (W), use (%), memory (MB)"""
+    try:
+        o = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu,power.draw,utilization.gpu,memory.used", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True).stdout.strip().split(",")
+        return [float(x) for x in o]
+    except Exception:
+        return None
+
+
 def say(*a):
     print(f"[{time.time() - T0:6.1f}s]", *a, flush=True)
 
@@ -49,6 +59,16 @@ except Exception as e:  # older or newer layouts are tried by hand when this fai
     app.close()
     sys.exit(2)
 
+LEAN = os.environ.get("LEAN") == "1"
+if LEAN:
+    # (2026-12-04 19:40, Kris: "no necesitamos efectos especiales para nada") the renderer's effects off: reflections,
+    # translucency, ambient occlusion, indirect light, sampled lights, shadows; the cheapest anti-aliasing
+    import carb
+    st = carb.settings.get_settings()
+    for k, v in (("/rtx/reflections/enabled", False), ("/rtx/translucency/enabled", False), ("/rtx/ambientOcclusion/enabled", False),
+                 ("/rtx/indirectDiffuse/enabled", False), ("/rtx/directLighting/sampledLighting/enabled", False), ("/rtx/shadows/enabled", False),
+                 ("/rtx/post/dlss/execMode", 0), ("/rtx/raytracing/fractionalCutoutOpacity", False)):
+        st.set(k, v)
 world = World(stage_units_in_meters=1.0)
 world.scene.add_default_ground_plane()
 rng = np.random.default_rng(0)
@@ -68,16 +88,22 @@ for _ in range(20):  # the renderer needs some frames before its first picture
 say("scene up; memory, GPU:", mem())
 out["after_scene"] = mem()
 frames, t = [], time.time()
-N = 100
+N = int(os.environ.get("FRAMES", 100))
+out["lean"], out["gpu_before"], heat = LEAN, gpu(), []
 for i in range(N):
+    if i % 500 == 499:
+        heat.append(gpu())
     yaw = 3.0 * i
     cam.set_world_pose(position=np.array([0.0, 0.0, 1.5]), orientation=rot_utils.euler_angles_to_quats(np.array([0, 0, yaw]), degrees=True))
     world.step(render=True)
     img = cam.get_rgba()
-    if img is not None and getattr(img, "size", 0):
+    if img is not None and getattr(img, "size", 0) and len(frames) < 200:
         frames.append(np.asarray(img)[..., :3].astype(np.float32).mean(-1) / 255.0)
 dt = (time.time() - t) / N
-out.update({"ms_a_frame": round(1000 * dt, 1), "frames_got": len(frames), "after_100_frames": mem()})
+out.update({"ms_a_frame": round(1000 * dt, 1), "frames": N, "frames_got": len(frames), "after_frames": mem(), "gpu_after": gpu()})
+if heat:
+    H = np.array([h for h in heat if h])
+    out["gpu_during"] = {"temperature_max_C": float(H[:, 0].max()), "power_mean_W": round(float(H[:, 1].mean()), 1), "use_mean_pct": round(float(H[:, 2].mean()), 1)}
 if len(frames) > 10:
     F = np.stack(frames[5:])
     out["picture"] = {"shape": list(F.shape[1:]), "mean_light": round(float(F.mean()), 3), "contrast": round(float(F.std()), 3),
@@ -85,5 +111,5 @@ if len(frames) > 10:
     np.save("out/bench/isaac_check_frames.npy", F[:20])
 say("result:", json.dumps(out))
 os.makedirs("out/bench", exist_ok=True)
-open("out/bench/isaac_check.json", "w").write(json.dumps({"api": api, **out}, indent=1))
+open("out/bench/isaac_check.jsonl", "a").write(json.dumps({"api": api, **out}) + "\n")
 app.close()
