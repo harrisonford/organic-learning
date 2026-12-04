@@ -1456,3 +1456,24 @@ how it was taught, mended).**
      eyes' life and 0.67 after the ears', the eye's model 0.98.
 - Running with both mends: the real rooms (`organic-gaze-starss2-s0..2`, 40 recordings) and the simulated room again
   (`organic-gaze-v3-s0..2`), to see that what worked still does and whether the reflex is more even between lives.
+
+**14:06 — the person's head: steady in the simulated room, still running away in the real rooms on two seeds of
+three.**
+- *Simulated room with both mends of 13:20-13:30* (neck following; s0 / s1 / s2): gaze on the talker with both senses
+  0.29 / 0.34 / 0.29, in the dark 0.29 / 0.34 / 0.23 (the born head 0.08-0.09; ears off 0.09-0.10); the eye's model
+  0.84-0.96, its map 0.78-1.08; the reflex 0.49 / 0.62 / 0.44 of the true neck turn (low on all three, steady). What
+  worked still does, and the life that was lost before (s2) is no longer lost.
+- *Ears swapped, the 120-minute exam* (neck in steps, the runs begun before the mends): the sound map's side 0.87 /
+  0.85 / 0.86 (it has stayed right since it came back), but the gaze on the talker in the dark 0.10 / 0.28 / 0.13 after
+  0.22 / 0.24 / 0.23 at 60: on two lives the behaviour fell while the map is right, so the fall is on the body's side
+  (reflex, neck, eye's map: these runs had the reflex's old teaching). To be repeated with the mended head.
+- *Real rooms with the mends* (40 recordings): one seed works (s1: gaze on a speaker 0.26 after the eyes' life, 0.35
+  with both senses; the reflex 0.59-0.67, the eye's model 0.89-0.94); two do not: on s2 the reflex is at 10 times the
+  true turn after the eyes' life and the neck's gain at 40; on s0 the eye's model and map are near zero after the
+  eyes' life (they come back during the ears' life, 0.97 and 0.70, with the gaze at 0.14). Stopped. So something the
+  real recordings have and the simulated room has not still breaks the learning of the reflex and of the eye's model.
+  One thing they have: little to see in places (the mean change between frames is 0.0004-0.002 against the simulated
+  room's 0.01), and the slip detectors' answer is a ratio that, with nothing to compare, is noise at full size.
+  A floor on that ratio is now an option (`floor`: detectors answer in proportion to contrast). Running, on the seed
+  that ran away: the eyes' life read recording by recording, without the floor and with it
+  (`organic-gaze-diag-plain`, `organic-gaze-diag-floor`; experiments/orient_gaze_starss_diag.py).

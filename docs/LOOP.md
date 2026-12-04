@@ -3573,3 +3573,8 @@ Still Kris's own:
   the real rooms its reflex ran away (5.5, -4.3): two teaching faults mended (taught by its true error at the orbit's
   stop; taught only while the eye makes no movement of its own). Running: `organic-gaze-starss2-s0..2`,
   `organic-gaze-v3-s0..2`, `organic-gaze-swap-s0..2`.
+- 2026-12-04 14:15 Person's head: sim steady with the mends (0.29-0.34 both, 3 seeds); real rooms still run away on
+  2/3 seeds (reflex at 10x, or eye's model near zero). Reading it recording by recording, with and without a contrast
+  floor on the slip detectors: `organic-gaze-diag-plain`, `organic-gaze-diag-floor`. `organic-gaze-starss2-s1` (the
+  working seed) and `organic-gaze-v3-s0..2` finishing. Swap at 120 min: map right, behaviour fell on 2/3 (old reflex
+  teaching): to repeat with the mended head.

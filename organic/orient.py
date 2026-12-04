@@ -752,7 +752,10 @@ class Reafference:
                     if k.sum() < 50:
                         continue
                     rp, rm = float(np.abs(n2 - pp)[k].mean()), float(np.abs(n2 - pm)[k].mean())
-                    e[ax] += (rp - rm) / (rp + rm + 1e-6)
+                    # `floor` (2026-12-04 14:10): a motion detector's answer grows with contrast; with none (a dim or
+                    # blank view) the two readings differ by nothing but noise, and their ratio is then a coin's toss
+                    # at full size. The floor (as large as the eye's own grain of light) lets that fade instead
+                    e[ax] += (rp - rm) / (rp + rm + getattr(self, "floor", 1e-6))
             self.slip = e
             self.F -= self.rate * np.outer(e, self.u) / (0.02 + float(self.u @ self.u))
             # (2026-12-04 04:25) synapses that nothing confirms fade (a slow decay), so a model fed slip that has nothing
