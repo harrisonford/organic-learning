@@ -3517,6 +3517,6 @@ Still Kris's own:
   (mine). Signal-dependent noise now an option (`MOTOR_NOISE_CV=0.1`); running `organic-orient-leftovern-s0..2`,
   `organic-orient-teachern-s0..2`. Fixed-lamp course complete: unsteady to 120 min. (Entry before this was written
   at 07:04, not 07:25.)
-- 2026-12-04 07:55 Signal-dependent motor noise: honest eye at rest now sees the talker's side 0.83-0.86 (gift
+- 2026-12-04 07:50 Signal-dependent motor noise: honest eye at rest now sees the talker's side 0.83-0.86 (gift
   0.92-0.94), moving 0.6; but with ears on the head rests only 5% of talk time (a locus renews the command every step),
   so the teacher is unchanged. Building `saccadic` (turns as saccades with latency and suppression); smoke test running.

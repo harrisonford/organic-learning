@@ -24,7 +24,7 @@ orig = h.bind_sound
 
 
 def spy(sal, s, level=None):
-    if h.learning and s is not None and h.vision and sal.max() > 4 * np.median(sal) + 0.05:
+    if h.learning and s is not None and h.vision and sal.max() > 4 * np.median(sal) + 0.05 and (getattr(h, "was_still", True) or not getattr(h, "saccadic", False)):
         pend[0] = (float(h.cell_dx.ravel()[int(np.argmax(sal))]), float(np.linalg.norm(h.v)))
     return orig(sal, s, level)
 
@@ -47,7 +47,7 @@ h.bind_sound = spy
 st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0, "hook": hook}
 OS.live(h, SimRoom(seed=SEED + 60), 15, learn=True, stats=st)
 R = np.array(rec)
-out = {"seed": SEED, "honest": E("REAFF") == "1", "fixed_lamps": E("SIM_HEADLIGHT", "1") == "0", "talk_steps": st["talk"],
+out = {"seed": SEED, "honest": E("REAFF") == "1", "fixed_lamps": E("SIM_HEADLIGHT", "1") == "0", "saccadic": E("SACCADIC") == "1", "talker_in_front": round(st["on"] / max(1, st["talk"]), 3), "talk_steps": st["talk"],
        "talk_steps_at_rest": round(rest[1] / max(1, rest[0]), 3), "teaching_moments": len(R)}
 for name, sel in (("all", np.ones(len(R), bool)), ("at rest", R[:, 2] < 5), ("turning", R[:, 2] >= 5)):
     for which, w in (("", sel), (", talker off the middle", sel & (np.abs(R[:, 1]) > 15) & (np.abs(R[:, 1]) < 60))):

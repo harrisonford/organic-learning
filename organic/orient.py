@@ -220,8 +220,26 @@ class CollicularHead:
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
         # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
+        # (2026-12-04 07:55) `saccadic`: a turn is a saccade of the head. A command, once begun, is held for T_REF (what a
+        # site's command in the map means) and nothing new begins until the neck's own report says it has come to rest
+        # (spindles signal speed); then a locus must stand out for the saccade's latency (0.2 s: the rise to threshold
+        # of the colliculus's build-up cells, Carpenter & Williams 1995; Hanes & Schall 1996) before the next turn
+        # begins, and what is seen while the head moves neither drives a turn nor teaches (saccadic suppression: Burr,
+        # Morrone & Ross 1994). Before this a locus renewed the command every 50 ms: the head pursued without rest
+        # while anyone talked (at rest 3-13% of talk time, read 07:04), and all that taught the sound's map was seen
+        # through its own movement; read 07:47, the honest eye at rest sees the talker's side nearly as the gift does
+        # (0.83-0.86 against 0.92-0.94) and while moving hardly at all (0.59-0.65).
+        sac = getattr(self, "saccadic", False)
+        self.was_still = float(np.linalg.norm(self.v)) < 5.0
+        sac_now, driven = None, False
+        if sac:
+            if getattr(self, "sac_left", 0.0) > 1e-9:
+                sac_now = self.sac_cmd
+                self.sac_left -= self.dt
+            elif not self.was_still:
+                sac_now = np.zeros(2, np.float32)
         holding = False
-        if getattr(self, "fixation_hold", False):
+        if getattr(self, "fixation_hold", False) and sac_now is None:
             # (2026-12-03 05:09) the colliculus's fixation zone: the sites at the fovea and the rest of the map inhibit
             # each other, and the fovea's pool holds the gaze while it has been the more active over the last second
             # (rostral fixation neurons, Munoz & Wurtz 1993); so the head stays on what it has been watching change
@@ -245,6 +263,7 @@ class CollicularHead:
                 bump = E
         if bump is not None or (not getattr(self, "ei_map", False) and e.max() > 4 * np.median(e) + 0.05):
             w = bump if bump is not None else (e / e.max()) ** 8
+            driven = True
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
             if getattr(self, "sound_yaw_only", False):
                 # (2026-12-03 11:46) a sound tells the side, not the height (two ears without pinnae), so the turn it
@@ -283,6 +302,20 @@ class CollicularHead:
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_left = 0.4
             cmd = self.babble_cmd
+        if sac:
+            if sac_now is not None:
+                cmd = sac_now  # a saccade under way, or the neck still coming to rest
+            elif driven:
+                self.sac_build = getattr(self, "sac_build", 0.0) + self.dt / 0.2
+                if self.sac_build >= 1.0 - 1e-9:
+                    self.sac_cmd, self.sac_left, self.sac_build = np.array(cmd, np.float32), self.T_REF - self.dt, 0.0
+                    self.sac_count = getattr(self, "sac_count", 0) + 1
+                else:
+                    cmd = np.zeros(2, np.float32)
+            else:
+                self.sac_build = 0.0
+                if getattr(self, "babble_saccades", False) and getattr(self, "babble_burst", 0.0) > 1e-9 and not holding:
+                    self.sac_cmd, self.sac_left = np.array(cmd, np.float32), float(self.babble_burst)  # a spontaneous saccade runs its course too
         cv = getattr(self, "motor_noise_cv", None)
         if cv:
             # (2026-12-04 07:30) motor noise grows with the command and is nothing without one (signal-dependent noise:
@@ -447,6 +480,8 @@ class CollicularHead:
             # (with the honest eye the map, read directly, swung between right and wrong from exam to exam); vision and
             # what is learned from it are suppressed around the eye's own fast movements (Burr, Morrone & Ross 1994)
             return
+        if getattr(self, "saccadic", False) and not getattr(self, "was_still", True):
+            return  # (2026-12-04 07:55) what is seen while the head moves does not teach (see act)
         if sal.max() <= 4 * np.median(sal) + 0.05 * (0.0 if getattr(self, "bind_sync", False) else 1.0) or sal.max() <= 0:  # (22:45) nothing stands out in view: nothing to tie the sound to
             return
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise

@@ -30,7 +30,7 @@ def make_head():
     h = CollicularHead(n_bands=16, seed=SEED, babble=120.0)
     for k, env, conv in (("babble_saccades", "BABBLE_SACCADES", int), ("fixation_hold", "FIXATION", int), ("proprio", "PROPRIO", int),
                          ("sound_horizon", "SOUND_HORIZON", int), ("sound_yaw_only", "SOUND_YAW_ONLY", int), ("sound_scaling", "SOUND_SCALING", int),
-                         ("ei_map", "EI_MAP", int)):
+                         ("ei_map", "EI_MAP", int), ("saccadic", "SACCADIC", int)):
         setattr(h, k, bool(conv(E(env, "0"))))
     h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))
     h.motor_noise_cv = float(E("MOTOR_NOISE_CV", 0)) or None  # (2026-12-04 07:30) motor noise in proportion to the command

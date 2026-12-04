@@ -1141,7 +1141,7 @@ strongest site lies on the talker's side (s0 / s1 / s2):
 - The swapped-ears course under fixed lamps, complete (map's side): at the 120-minute exam 0.50 / 0.79 / 0.80 after
   0.69 / 0.57 / 0.62 at 60: still unsteady, as before the lamps were fixed.
 
-**07:47 — with motor noise in proportion to the command, the honest eye at rest sees nearly as the gift; but while
+**07:47 (written 07:50) — with motor noise in proportion to the command, the honest eye at rest sees nearly as the gift; but while
 anyone talks the head is almost never at rest.** (`MOTOR_NOISE_CV=0.1`, fixed lamps, three seeds; the reading of 07:30
 repeated: locus on the talker's side, talker 15-60 degrees off the middle, s0 / s1 / s2)
 
@@ -1163,3 +1163,11 @@ Next (`saccadic`, an option; organic/orient.py act): a turn is a saccade of the 
 T_REF; nothing new begins until the neck reports it has come to rest; then a locus must stand out for the saccade's
 latency (0.2 s) before the next turn; what is seen while the head moves neither drives a turn nor teaches the sound's
 map (saccadic suppression). It is also what a camera on a real neck needs (a moving camera blurs).
+
+**07:52 — the saccadic head, a first look (seed 0, one short life each; not a result).** After 8 minutes with eyes the
+motor map is as the pursuing head's (yaw slope 0.38 against 0.40); in 4 minutes with ears it is at rest 0.32 of the
+time someone talks (the pursuing head 0.09), makes 0.83 driven saccades a second, and has the talker in front 0.19 of
+talk time against 0.34 (one room, one run: within what one room's run-to-run spread allows, to be read on the real
+runs). Running, three seeds, fixed lamps, noise by the command, saccadic: the teacher's reading with the honest eye
+(`organic-orient-teachers1-s0..2`) and with the gift (`-teachers0-s0..2`), and the swapped-ears course with the honest
+eye at the ages fixed before (`organic-orient-devs-s0..2`).
