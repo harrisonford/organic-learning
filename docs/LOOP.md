@@ -3634,3 +3634,7 @@ Still Kris's own:
   (ROOM=isaac, 20 + 20 min, capped at 8 GB; GPU 65 C). Also running: `organic-gaze-bodies-s0..2`. To ask the
   colleague: how to get a clean picture of its own moment each frame in Isaac Sim (samples a frame, no gathering
   over frames, or a rasteriser).
+- 2026-12-04 20:12 Isaac Sim's picture mended by its own "RTX - Minimal" renderer (textured diffuse, ambient light):
+  exact, no noise, current after 2 renders, 26 ms a step; now the default in organic/isaac_room.py. Running: the
+  person's head in the Isaac Sim room, seeds 0, 1, 2 in turn (`isaac-gaze`, ~2 h a seed, standard protocol), and
+  `organic-gaze-bodies-s0..2` (MuJoCo). Compare with the MuJoCo room's 0.27-0.34 in the dark (16:07) when they end.

@@ -39,15 +39,25 @@ def start(headless=True):
         # then went on changing for five more (anti-aliasing and denoisers that blend frames over time, an exposure
         # that adapts): the head would have been shown the past. Off: anything that carries one frame into the next
         # (and with it the effects no head here needs: Kris, "no necesitamos efectos especiales para nada").
-        plain = [] if os.environ.get("ISAAC_PLAIN", "1") != "1" else [
+        plain = [] if os.environ.get("ISAAC_PLAIN", "0") != "1" else [
             "--/rtx/post/aa/op=0", "--/rtx/post/histogram/enabled=false", "--/rtx/post/motionblur/enabled=false",
             "--/rtx/post/lensFlares/enabled=false", "--/rtx/post/dof/enabled=false", "--/rtx/reflections/enabled=false",
             "--/rtx/translucency/enabled=false", "--/rtx/ambientOcclusion/enabled=false", "--/rtx/indirectDiffuse/enabled=false",
             "--/rtx/directLighting/sampledLighting/enabled=false", "--/rtx/shadows/enabled=false", "--/app/asyncRendering=false",
             "--/rtx/raytracing/subsurface/enabled=false", "--/rtx/post/taa/enabled=false"]
-        cfg = {"headless": headless, "width": 264, "height": 144, "extra_args": plain}
-        if os.environ.get("ISAAC_RENDERER"):
-            cfg["renderer"] = os.environ["ISAAC_RENDERER"]
+        # (2026-12-04 20:10) The renderer that answers it: "RTX - Minimal" in its "textured diffuse" mode, lit by one
+        # even ambient light (no rays gathered over frames, no indirect light, no effects). Read 20:07: with nothing
+        # moving, consecutive pictures are IDENTICAL; after a 20-degree turn the first picture is the old view and the
+        # second is exactly the settled one; 14 ms a render. (The default renderer, Real-Time 2.0, was two renders late
+        # and noisy for a dozen more; the switches above did nothing to it and blacken this one, so they are off.)
+        renderer = os.environ.get("ISAAC_RENDERER", "MinimalRendering")
+        if renderer == "MinimalRendering":
+            mode = os.environ.get("ISAAC_MINIMAL", "2")
+            plain += [f"--/rtx/minimal/mode={mode}", f"--/rtx/sceneDb/ambientLightIntensity={os.environ.get('ISAAC_AMBIENT', '1.5')}"]
+        plain = plain + os.environ.get("ISAAC_ARGS", "").split()
+        cfg = {"headless": headless, "width": 264, "height": 144, "extra_args": plain, "renderer": renderer}
+        if renderer == "MinimalRendering":
+            cfg["minimal_shading_mode"] = int(mode)
         _APP = SimulationApp(cfg)
     return _APP
 
@@ -161,7 +171,7 @@ def gpu_temperature():
 class IsaacRoom(SimRoom):
     two_looks = False  # one picture a step: Isaac Sim's is the costly part, and only the frame after the step is used
     active = None
-    RENDERS = int(os.environ.get("ISAAC_RENDERS", 1))  # renders before a picture is read (set by experiments/isaac_room_check.py)
+    RENDERS = int(os.environ.get("ISAAC_RENDERS", 2))  # renders before a picture is read: the picture is one render late (20:07)
 
     def __init__(self, seed=0, n_people=3, H=144, W=264, ears_only=False, **kw):
         self.ears_only = ears_only

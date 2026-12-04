@@ -1685,3 +1685,20 @@ en isaac sim").
   minutes with eyes, 20 with eyes and ears; tests of 1 minute in four rooms from two directions; the following neck,
   the sound map in the eye's columns): unit `isaac-gaze-s0`, log out/bench/orient_gaze_isaac_s0.log. GPU while it
   runs: 65 C, 130 W.
+
+**20:10 — Isaac Sim's picture made clean and of its own moment: its "RTX - Minimal" renderer.** (Kris: "no creo que mi
+amigo sepa más que tú": looked up, not asked. Isaac Sim 6.2 has three renderers: Real-Time 2.0 (the default, which
+gathers rays over frames), Interactive path tracing, and RTX - Minimal, which "disables indirect light transport"; its
+modes are set by `/rtx/minimal/mode`.)
+- With `renderer="MinimalRendering"`, `/rtx/minimal/mode=2` (textured diffuse) and one even ambient light
+  (`/rtx/sceneDb/ambientLightIntensity=1.5`): with nothing moving, consecutive pictures are identical (0.0000); after a
+  person is moved or the head turned, the first picture is the old one and the second is exactly the settled one. So
+  a picture is read after 2 renders: 26 ms a step (it was 90). Mean light 0.33 and contrast 0.13 (the MuJoCo room's
+  0.33), the people's own movement changes it by 0.0008, a 3-degree turn by 0.028; a person at +30 / -30 / 0 degrees
+  is read at +31 / -28 / 0. Now the room's default (organic/isaac_room.py).
+- Mode 2 without the ambient light, and mode 1, gave a black picture; the switches tried at 19:33 blacken it too
+  (off now).
+- The first life begun at 19:37 with the noisy renderer was stopped by name after its first test (a born head: gaze
+  on the talker 0.10) and begun again with this one, the standard protocol (30 minutes with eyes, 30 with eyes and
+  ears, tests of 2 minutes), seeds 0, 1, 2 one after another in one unit (`isaac-gaze`; only one Isaac Sim fits in
+  the memory): logs out/bench/orient_gaze_isaac_s*.log, about two hours a seed.
