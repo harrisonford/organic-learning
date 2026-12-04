@@ -1533,3 +1533,20 @@ keep it following, and a command cut short by the stop leaves a copy only of the
   again as strong, the neck half as strong, half again as strong, the neck sluggish (its lag 0.85), the orbit narrower
   (20 by 15 degrees); examined at once and after 10, 30 and 60 minutes, by gaze on the talker and by what they know of
   the body. The six were chosen before any was run; whatever fails is kept.
+
+**16:59 — the person's head in the real rooms, six lives: three use their ears, three do not.** (in the dark: a speaker
+within 15 degrees of the gaze; control: another recording's sound; seeds 0 to 5)
+
+| | s0 | s1 | s2 | s3 | s4 | s5 |
+|---|---|---|---|---|---|---|
+| in the dark | 0.26 | 0.08 | 0.28 | 0.09 | 0.25 | 0.13 |
+| control | 0.08 | 0.16 | 0.06 | 0.08 | 0.06 | 0.13 |
+
+In all six the parts are learned alike (the reflex 0.48-0.61 of the true neck turn, the eye's model 0.96-1.04, its map
+0.67-0.76). So in real rooms this head's sound map either forms in a life or does not (the neck-only head's formed in
+three lives of three), and the same seed has gone both ways in two runs (s1: 0.33 at 14:34, 0.08 here). To see which
+(never formed, or formed and lost) the sound map is now read directly along the life with ears, every five
+recordings, in three recordings never lived in (`sound_map` in experiments/orient_gaze_starss.py); running on a seed
+that used its ears and two that did not (`organic-gaze-starss4-s1..3`), the adults kept locally.
+(A slip: a clean-up line after a check that timed out removed seed 5's record from out/bench/orient_gaze_starss.jsonl;
+restored from that run's own log, marked `restored_from_log`.)

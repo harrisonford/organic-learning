@@ -3591,3 +3591,8 @@ Still Kris's own:
   real rooms: ears used well on 2/3 lives (one not at all). PUBLISH.md and ORIENTING.md updated. Running:
   `organic-gaze-bodies-s0..2` (six bodies never met, rules fixed), `organic-gaze-starss3-s3..5` (three more real-room
   lives). Queue: the real-room life that does not use its ears; the page's eye as this head's eye; repo tidy (Kris).
+- 2026-12-04 17:15 Person's head, real rooms, six lives: ears used by three (0.25-0.28 in the dark against 0.06-0.08),
+  not by three (0.08-0.13); parts learned alike in all. Reading the sound map along the life:
+  `organic-gaze-starss4-s1..3`. Still running: `organic-gaze-bodies-s0..2` (held-out bodies). Never again remove a
+  results line by `sed '$d'` after a check that may not have written one (seed 5's record was lost so and restored
+  from its log).

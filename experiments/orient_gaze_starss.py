@@ -68,6 +68,36 @@ def live(h, rec, learn, vision=True, hearing=True, other=None, c=None):
             c["gaze2"] += any(abs(ST.wrap(az - h.neck_yaw - h.eye.yaw)) <= 15.0 and abs(el - h.neck_pitch - h.eye.pitch) <= 15.0 for az, el in spk)
 
 
+def sound_map(h, recs):
+    """(2026-12-04 17:05) The sound's map read directly in recordings never lived in: the neck held facing four ways
+    in turn, the eye in the middle of its orbit, nothing acting; whenever one person speaks within 60 degrees of the
+    head's front, the azimuth of the map's strongest column against the speaker's."""
+    hd = copy.deepcopy(h)
+    e = hd.eye
+    e.learning, e.vision, e.hearing, e.yaw, e.pitch = False, False, True, 0.0, 0.0
+    gx, gy = e.grid
+    cols, got = e.cell_dx[0], []
+    for rec in recs:
+        floor = None
+        for t in range(rec.steps):
+            yaw = 90.0 * (t * 4 // rec.steps)
+            ild, level = ST.ears(rec.X, rec.sr, t, yaw)
+            floor = level if floor is None else min(level, floor + 0.002)
+            spk = rec.speakers(t)
+            if level < floor + 1.0 or len(spk) != 1:
+                continue
+            rel = ST.wrap(spk[0][0] - yaw)
+            _, snd, sc = e.salience(np.zeros(e.cell_dx.shape, np.float32), ild)
+            if sc is None or snd.max() <= 0 or abs(rel) > 60:
+                continue
+            got.append((float(cols[int(np.argmax(snd.reshape(gy, gx).max(0)))]), rel))
+    G = np.array(got)
+    if len(G) < 60 or G[:, 0].std() == 0:
+        return {"n": len(G)}
+    off = np.abs(G[:, 1]) > 5
+    return {"n": len(G), "side": round(float(np.mean(np.sign(G[off, 0]) == np.sign(G[off, 1]))), 2), "r": round(float(np.corrcoef(G[:, 0], G[:, 1])[0, 1]), 2)}
+
+
 if __name__ == "__main__":
     import glob
     vids = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ST.D, "video_dev", "**", "*.mp4"), recursive=True)}
@@ -103,8 +133,18 @@ if __name__ == "__main__":
     for st in train_stems:
         live(h, ST.Room(st), learn=True, hearing=False)
     test("lived with eyes only; tested with eyes", h, hearing=False)
-    for st in train_stems:
+    map_recs = [ST.Room(st) for st in test_stems[:3]]
+    res["sound map course"] = []
+    for i, st in enumerate(train_stems):
         live(h, ST.Room(st), learn=True)
+        if i % 5 == 4 or i == len(train_stems) - 1:  # the sound's map read directly as the life with ears goes on
+            k = {"after_recordings": i + 1, **sound_map(h, map_recs), "reflex_weights": round(float(np.abs(h.re_n.F).sum()), 2), **h.knowledge()}
+            res["sound map course"].append(k)
+            say("sound map", k)
+    if E("KEEP"):
+        import pickle
+        os.makedirs("out/bench/heads", exist_ok=True)
+        pickle.dump(h, open(f"out/bench/heads/gaze_starss_s{SEED}.pkl", "wb"))  # kept locally, never in git
     test("lived with eyes and ears; tested with both", h)
     test("lived with eyes and ears; tested with the camera dark", h, vision=False)
     test("control: camera dark, ears from another recording", h, vision=False, wrong_ears=True)
