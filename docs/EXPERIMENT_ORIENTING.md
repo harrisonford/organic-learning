@@ -915,3 +915,32 @@ taught through it), the learned structures read directly (s0 / s1 / s2; runs sti
   in the dark 0.21 / 0.13 / 0.40 against the control's 0.13 / 0.09 / 0.06 (the ears' advantage is clear in one seed,
   small in two), eyes only 0.18 / 0.19 / 0.22 on the adult; after the motor is halved the scores jump about (0.14-0.42)
   without following the map. One pass of a score is not to be read alone; the structures are.
+
+**02:49 — with the honest eye the sound's map does not hold: the six-hour "it lasts" was a property of the gift.**
+(Kris's caution about conclusions from short readaptation times was right in a way neither of us had in view: the
+course looked settled because the eye was being helped.) Swapped ears, sight and sound in step, the honest eye, the
+sound map read directly beside the score (the head held still: the share of talk moments where the map points to the
+talker's side; chance 0.5; s0 / s1 / s2; the adults before the swap 0.78 / 0.75 / 0.81, scores 0.27 / 0.26 / 0.42):
+
+| min after the swap | 0 | 1 | 3 | 5 | 10 | 20 | 30 | 60 | 120 |
+|---|---|---|---|---|---|---|---|---|---|
+| map's side, s0 | 0.18 | 0.39 | 0.40 | 0.52 | 0.61 | 0.81 | 0.77 | 0.63 | 0.82 |
+| s1 | 0.21 | 0.20 | 0.74 | 0.84 | 0.77 | 0.78 | 0.83 | 0.49 | 0.73 |
+| s2 | 0.18 | 0.24 | 0.61 | 0.62 | 0.82 | 0.77 | 0.57 | 0.69 | 0.80 |
+| score in the dark, s0 | 0.03 | 0.19 | 0.10 | 0.25 | 0.22 | 0.32 | 0.18 | 0.02 | 0.41 |
+| s1 | 0.03 | 0.04 | 0.28 | 0.43 | 0.18 | 0.30 | 0.26 | 0.17 | 0.15 |
+| s2 | 0.01 | 0.03 | 0.35 | 0.22 | 0.43 | 0.24 | 0.19 | 0.15 | 0.16 |
+
+At the swap the map points to the wrong side four times in five, on all three seeds (0.18-0.21): the swap is read
+cleanly. It then comes back toward the right side at different exams in different seeds (by 3 minutes in two, by 20
+in the third), and afterwards does not stay: each seed has an exam where the map falls back toward chance (0.63, 0.49,
+0.57) and its score with it (0.02 at 60 minutes in s0, with the map's correlation negative). The stage 1 rerun shows
+the same from the score (after the swap 0.45 / 0.29 / 0.46 at 10 minutes, then 0.41 / 0.04 / 0.51 at 30 and 0.11 /
+0.48 / 0.13 at 60). So with the honest eye: recalibration happens, and it is not kept steadily. The out-of-step and
+frozen courses with the honest eye are still running; until they are in, nothing about concordance can be said for
+the honest eye.
+A cause to test: with the honest eye, what is left of the head's own movement stands out during its turns at places
+that have nothing to do with the sound, and the sound's map was being taught then too. Running
+(`organic-orient-devr-s0..2`): the sound's map taught only while the head is not turning (`bind_at_rest`).
+The turned camera (02:17's runs): the map's slope stays 0.98-1.14 (a constant offset is nothing for it to learn) and
+the scores swing 0.15-0.45 from exam to exam with no course: no reading.

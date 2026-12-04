@@ -424,6 +424,13 @@ class CollicularHead:
             sal = np.maximum(self.sync_cov, 0.0)
         if not self.learning or s is None or not self.vision:
             return
+        re = getattr(self, "reaff", None)
+        if re is not None and getattr(self, "bind_at_rest", False) and float(np.hypot(re.s[0], re.s[1])) > 0.3:
+            # (2026-12-04 02:50) the sound's map is taught only while the head is not turning: during its own turns
+            # what is left of its own movement's change stands out at places that have nothing to do with the sound
+            # (with the honest eye the map, read directly, swung between right and wrong from exam to exam); vision and
+            # what is learned from it are suppressed around the eye's own fast movements (Burr, Morrone & Ross 1994)
+            return
         if sal.max() <= 4 * np.median(sal) + 0.05 * (0.0 if getattr(self, "bind_sync", False) else 1.0) or sal.max() <= 0:  # (22:45) nothing stands out in view: nothing to tie the sound to
             return
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise

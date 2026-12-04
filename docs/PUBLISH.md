@@ -582,3 +582,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   fails with that camera); stage 1's claims about the map adapting to a turned camera or a halved motor are withdrawn.
   The sound-map results (swapped ears, concordance, six hours) and the forward model's results stand. The
   active/passive pair was not a valid test as built. Fix under way: the map calibrated through the forward model.
+- **2026-12-04 02:50, state of the claims with the honest eye** (consecutive frames, no gift): *seen directly in
+  the structures*: the motor map learns the body (0.33 → about 1.0) and relearns a halved motor at every exam, 3/3;
+  the forward model of its own movement (slope about 1). *Not holding*: the sound map after swapped ears comes back and
+  is then lost again at some exam in every seed; the concordance result and the six-hour course were obtained with the
+  gift and must be repeated before they are claimed.

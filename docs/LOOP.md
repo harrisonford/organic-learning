@@ -3481,3 +3481,6 @@ Still Kris's own:
   structures. Running: the rest of `organic-orient-sim-honest0..2` (camera, ears); the swapped-ears courses again with
   the honest eye and the sound map read directly (`organic-orient-devh-s0..2`: in step, 3 s out of step, frozen; ages
   0-120 min; retention; swap back).
+- 2026-12-04 02:50 With the honest eye the sound map does not hold after a swap (it comes back, then falls toward
+  chance at some exam in every seed): the six-hour stability was the gift's. Testing the sound map taught only at rest
+  (`organic-orient-devr-s0..2`); the honest out-of-step and frozen courses still running (`organic-orient-devh-s0..2`).

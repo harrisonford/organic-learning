@@ -37,6 +37,7 @@ def make_head():
         from organic.orient import Reafference
         h.reaff = Reafference()
         h.calibrate_by_model = E("CALIB_MODEL", "1") == "1"  # and the map taught through it
+        h.bind_at_rest = E("BIND_AT_REST", "0") == "1"  # (02:50) the sound's map taught only while the head is not turning
     return h
 
 
