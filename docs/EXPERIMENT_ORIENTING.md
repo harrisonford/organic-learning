@@ -1659,3 +1659,29 @@ memory to spare this time; out/bench/isaac_check.jsonl):
   the load is lower than this. Still to do: read the temperature through the first run of hours, and a guard in the
   room's code that pauses above 85 C.
 - libxml2-legacy 2.13.9 (Arch's own repository) installed at Kris's word, for Isaac Sim's asset converter.
+
+**20:00-20:50 — the room in Isaac Sim, and the first life there** (Kris: "armemos y probamos ahora con el experimento
+en isaac sim").
+- *Built* (organic/isaac_room.py `IsaacRoom`): the room of organic/sim_room.py drawn by Isaac Sim. Everything of the
+  world is SimRoom's own code (the renderer was split from the world there: `_build`, `_place`, `_layout`; the MuJoCo
+  room checked unchanged, frames and ears identical over 30 steps): the same furniture, people, walks, voices and
+  ears from the same seed; only the picture is Isaac Sim's (textured walls and floor as MuJoCo's, lamps fixed to the
+  room, a camera with the same 80-degree vertical field). One scene is kept and rearranged for each room; a room
+  made for its sound only never touches it. The GPU's temperature is read every 400 pictures, with a wait above 85 C.
+- *Checked* (experiments/isaac_room_check.py): a person stood 2 m away at +30, -30 and 0 degrees is read by `sample`
+  at +31, -30 (-32 in one run) and 0 (-1): left is left and the field is the MuJoCo eye's. 15.8 ms a render.
+- *What Isaac Sim's picture is like, and it matters*: (1) it is two renders LATE: after the camera turns 20 degrees,
+  the first two pictures are still the old view; (2) the first new picture is noisy (0.010 mean difference from the
+  settled view, where a 3-degree turn changes the picture by 0.015-0.020 and the people's own movement by about
+  0.002), and the noise falls as more renders of the same view are averaged in (0.008, 0.006, 0.0056, 0.005 ... 0.0027
+  at the twelfth: as one over the root of their number): its renderer traces a few rays a point and gathers them over
+  frames. With nothing moving, consecutive pictures differ by 0.0006. (3) The settings meant to turn effects and
+  frame-blending off, given at launch, changed none of these numbers, nor did naming another renderer: either they do
+  not apply to this renderer or are not being taken; to be asked of someone who works in it. MuJoCo's picture is
+  exact and of its own moment.
+- So for now a picture is read after 5 renders (2 for the lateness, 3 gathered): about 90 ms a step, six times the
+  MuJoCo room's.
+- *Running*: the person's head's life in the Isaac Sim room, one seed, a shorter protocol for the first night (20
+  minutes with eyes, 20 with eyes and ears; tests of 1 minute in four rooms from two directions; the following neck,
+  the sound map in the eye's columns): unit `isaac-gaze-s0`, log out/bench/orient_gaze_isaac_s0.log. GPU while it
+  runs: 65 C, 130 W.

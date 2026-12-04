@@ -23,6 +23,22 @@ HEAD = np.array([3.0, 2.5, 1.2])
 WORDS = os.path.expanduser("~/datasets/spokencoco/words")
 
 
+def _layout(rng):
+    """The room's furniture: five boxes along the walls (x, y, half-height, half-width, half-depth, which of two
+    materials), drawn from the room's own random numbers in a fixed order (so that any renderer builds the same room
+    from the same seed: organic/isaac_room.py)."""
+    W, D, H = ROOM
+    out = []
+    for k in range(5):  # boxes along the walls: tables, shelves, a sofa
+        side = rng.integers(4)
+        x, y = (rng.uniform(0.5, W - 0.5), 0.4) if side == 0 else (rng.uniform(0.5, W - 0.5), D - 0.4) if side == 1 else (0.4, rng.uniform(0.5, D - 0.5)) if side == 2 else (W - 0.4, rng.uniform(0.5, D - 0.5))
+        h = rng.uniform(0.3, 1.0)
+        sx = rng.uniform(0.2, 0.5)
+        sy = rng.uniform(0.2, 0.4)
+        out.append((float(x), float(y), float(h), float(sx), float(sy), k % 2))
+    return out
+
+
 def _xml(n_people, rng):
     walls = []
     colours = [(".62 .58 .52", ".25 .22 .2"), (".5 .56 .6", ".2 .24 .28"), (".6 .55 .5", ".3 .2 .15"), (".55 .6 .52", ".22 .28 .2")]
@@ -31,11 +47,8 @@ def _xml(n_people, rng):
                                      ((-0.05, D / 2, H / 2), (0.05, D / 2, H / 2)), ((W + 0.05, D / 2, H / 2), (0.05, D / 2, H / 2))]):
         walls.append(f'<geom type="box" pos="{pos[0]} {pos[1]} {pos[2]}" size="{size[0]} {size[1]} {size[2]}" material="wall{i}"/>')
     furniture = []
-    for k in range(5):  # boxes along the walls: tables, shelves, a sofa
-        side = rng.integers(4)
-        x, y = (rng.uniform(0.5, W - 0.5), 0.4) if side == 0 else (rng.uniform(0.5, W - 0.5), D - 0.4) if side == 1 else (0.4, rng.uniform(0.5, D - 0.5)) if side == 2 else (W - 0.4, rng.uniform(0.5, D - 0.5))
-        h = rng.uniform(0.3, 1.0)
-        furniture.append(f'<geom type="box" pos="{x:.2f} {y:.2f} {h:.2f}" size="{rng.uniform(0.2, 0.5):.2f} {rng.uniform(0.2, 0.4):.2f} {h:.2f}" material="stuff{k % 2}"/>')
+    for x, y, h, sx, sy, mat in _layout(rng):
+        furniture.append(f'<geom type="box" pos="{x:.2f} {y:.2f} {h:.2f}" size="{sx:.2f} {sy:.2f} {h:.2f}" material="stuff{mat}"/>')
     people = []
     tint = [(".8 .3 .2", ".9 .7 .6"), (".2 .4 .8", ".8 .65 .5"), (".3 .7 .3", ".6 .45 .35"), (".7 .6 .2", ".85 .7 .55")]
     for p in range(n_people):
@@ -84,6 +97,8 @@ def _read(path):
 
 
 class SimRoom:
+    two_looks = True  # a picture before the world's 50 ms and one after (a renderer where a picture costs much gives only the one after)
+
     def __init__(self, seed=0, n_people=3, H=72, W=132, rt60=0.35, noise=0.002, scene=None, nod=True, swap_s=45.0):
         # (2026-12-04 00:45; the external review) `scene="conflict"`: two people, one stands still and talks (and does
         # not nod when `nod` is off), the other walks and is silent; they change roles every `swap_s` seconds. Which cue
@@ -92,15 +107,9 @@ class SimRoom:
         if scene == "conflict":
             n_people = 2
         self.walker, self.swap_left = 0, swap_s
-        import mujoco
-        os.environ.setdefault("MUJOCO_GL", "egl")
         self.rng = np.random.default_rng(seed)
-        self.mj = mujoco
-        self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng))
-        self.d = mujoco.MjData(self.m)
-        self.ss = int(os.environ.get("SIM_SUPERSAMPLE", 1))  # (07:15) each point pools the light of its patch (see look)
-        self.r = mujoco.Renderer(self.m, H * self.ss, W * self.ss)
         self.H, self.W = H, W
+        self._build(n_people)  # the renderer's room (MuJoCo here; organic/isaac_room.py builds the same room in Isaac Sim)
         self.f = (H / 2) / np.tan(np.radians(40.0))  # pixels per unit tangent (vertical field 80 degrees)
         self.n = n_people
         self.pos = np.array([[self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)] for _ in range(n_people)])
@@ -123,6 +132,19 @@ class SimRoom:
         self.swap_ears = False
         self.mount_yaw = 0.0  # (stage 1 tests) the camera turned on its mount, degrees
         self.mujoco_set_head()
+
+    def _build(self, n_people):
+        import mujoco
+        os.environ.setdefault("MUJOCO_GL", "egl")
+        self.mj = mujoco
+        self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng))
+        self.d = mujoco.MjData(self.m)
+        self.ss = int(os.environ.get("SIM_SUPERSAMPLE", 1))  # (07:15) each point pools the light of its patch (see look)
+        self.r = mujoco.Renderer(self.m, self.H * self.ss, self.W * self.ss)
+
+    def _place(self, i, x, y, z):
+        """Person i stands at (x, y), raised by z (a talker's nod)."""
+        self.d.mocap_pos[i] = [x, y, z]
 
     # ------------------------------------------------------------------ the body
     def set_head(self, yaw, pitch):
@@ -198,7 +220,7 @@ class SimRoom:
                             break
                     self.goal[i], self.wait[i] = g, (self.rng.uniform(0.5, 2) if self.scene == "conflict" else self.rng.uniform(2, 10))
             nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if (i == self.talker and self.nod) else 0.0  # a speaker's head moves as they talk
-            self.d.mocap_pos[i] = [self.pos[i][0], self.pos[i][1], nod]
+            self._place(i, self.pos[i][0], self.pos[i][1], nod)
 
     def _talk(self):
         """50 ms of the room's voices: (who talks or -1, the samples)."""
@@ -240,7 +262,7 @@ class SimRoom:
 
     def step(self):
         """50 ms: the eye's frame at the head's pose before the world moves, and after."""
-        before = self.look()
+        before = self.look() if self.two_looks else None
         self.t += DT
         self._move_people()
         who, s = self._talk()
@@ -256,7 +278,7 @@ class SimRoom:
         self.last_ears = out[::-1] if self.swap_ears else out
         self.talking_now = who
         after = self.look()
-        return before, after
+        return (before if before is not None else after), after
 
     def ears(self):
         """The ears' level difference in 16 bands (left over right, log, x0.3 as in experiments/orient_starss.py) and the

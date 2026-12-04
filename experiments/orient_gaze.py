@@ -23,7 +23,13 @@ E = os.environ.get
 SEED, DT = int(E("SEED", 0)), 0.05
 EYES_MIN, EARS_MIN, TEST_MIN = float(E("EYES_MIN", 30)), float(E("EARS_MIN", 30)), float(E("TEST_MIN", 2))
 T0 = time.time()
-Room = lambda seed: SimRoom(seed=seed, H=144, W=264)  # noqa: E731  (a finer camera: the eye's sites are 3.75 degrees apart)
+if E("ROOM") == "isaac":
+    # (2026-12-04 20:45) the same room drawn by Isaac Sim (organic/isaac_room.py; run with ~/isaac-sim/venv/bin/python)
+    from organic.isaac_room import start, IsaacRoom  # noqa: E402
+    start()
+    Room = lambda seed, ears_only=False: IsaacRoom(seed=seed, H=144, W=264, ears_only=ears_only)  # noqa: E731
+else:
+    Room = lambda seed, ears_only=False: SimRoom(seed=seed, H=144, W=264)  # noqa: E731  (a finer camera: the eye's sites are 3.75 degrees apart)
 
 
 def say(*a):
@@ -45,7 +51,7 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
             hd.neck_yaw, hd.prev, hd.eye.sac_count, hd.neck_moves = start, None, 0, 0
             room = Room(9_000 + 10 * SEED + j)
             room.swap_ears = swap
-            other = Room(9_500 + 10 * SEED + j) if wrong_ears else None
+            other = Room(9_500 + 10 * SEED + j, ears_only=True) if wrong_ears else None
             for _ in range(int(TEST_MIN * 60 / DT)):
                 y0 = hd.neck_yaw
                 o = hd.step(room, learn=False, ears_from=other)
@@ -74,7 +80,7 @@ def sound_map(h, seed, minutes=3.0, swap=False):
     """The sound's map read directly, the eye held at -15, 0 and +15 degrees in its orbit, the neck facing four ways."""
     hd = copy.deepcopy(h)
     hd.eye.learning, hd.eye.vision, hd.eye.hearing = False, False, True
-    room, e = Room(seed), hd.eye
+    room, e = Room(seed, ears_only=True), hd.eye
     room.swap_ears = swap
     gx, gy = e.grid
     cols, got, floor, n = e.cell_dx[0], [], None, int(minutes * 60 / DT)
@@ -150,6 +156,10 @@ if __name__ == "__main__":
                 live(hc, Room(SEED + 40 + 10 * bi + int(age)), a - age)
                 age = a
                 test(f"{name}: after {a:g} min", hc, res)
+    if E("ROOM") == "isaac":
+        import organic.isaac_room as IR
+        res["room"] = {"drawn_by": "Isaac Sim", "renders_a_picture": IR.IsaacRoom.RENDERS, "pictures": IR._SC["looks"], "gpu_hottest_C": IR._SC["hot"], "waited_for_the_gpu_s": IR._SC["waited"]}
+        say("room", res["room"])
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

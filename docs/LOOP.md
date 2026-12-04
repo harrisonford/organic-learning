@@ -3628,3 +3628,9 @@ Still Kris's own:
   65-66 C and 131 W of 220 W at full speed; effects off changes nothing measurable. libxml2-legacy installed (Kris).
   Next: `organic/isaac_room.py` behind the room interface, with a temperature guard (pause above 85 C) and the
   temperature logged through long runs; a robot (two joints, a camera) as a USD articulation later, with the colleague.
+- 2026-12-04 20:50 The room in Isaac Sim built behind the MuJoCo room's interface (organic/isaac_room.py; world code
+  shared, MuJoCo room verified unchanged) and checked (geometry right; the picture two renders late and noisy when
+  fresh: read after 5 renders, ~90 ms a step). First life of the person's head there running: `isaac-gaze-s0`
+  (ROOM=isaac, 20 + 20 min, capped at 8 GB; GPU 65 C). Also running: `organic-gaze-bodies-s0..2`. To ask the
+  colleague: how to get a clean picture of its own moment each frame in Isaac Sim (samples a frame, no gathering
+  over frames, or a rasteriser).
