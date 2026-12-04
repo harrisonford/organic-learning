@@ -3496,3 +3496,6 @@ Still Kris's own:
   does not → teaching by the honest eye is the cause. Passive head (film 5 s late): learned nothing usable, but its
   forward model ran away (my rule); bounded now (decay, clip). Running: `organic-orient-passive3-s0..2`,
   `organic-orient-devt-s0..2` (sound map taught by unexplained change only), `organic-orient-devg-s0..2` (to 120 min).
+- 2026-12-04 05:00 Gift's in-step map steady to 120 min. 04:25 reruns had failed on a name clash (mended, relaunched:
+  `organic-orient-passive3-s0..2`, `organic-orient-devt-s0..2`). Honest eye built for the real rooms and running
+  (`organic-starss-honest0..2`).

@@ -104,6 +104,20 @@ class Room:
         row = np.clip(((90.0 - el) / 180.0 * H_PX).astype(int), 0, H_PX - 1)
         return frame[row, col]
 
+    def sample_at(self, frame, yaw, pitch, dx, dy):
+        """(2026-12-04 05:00) The frame's light at angles (dx, dy) from a pose (yaw, pitch), read between the pixels;
+        and which points are inside the picture (all but the poles)."""
+        az = wrap(yaw + np.asarray(dx, np.float64))
+        el = pitch + np.asarray(dy, np.float64)
+        inside = np.abs(el) < 88.0
+        col = ((180.0 - az) / 360.0 * W_PX - 0.5) % W_PX
+        row = np.clip((90.0 - np.clip(el, -89, 89)) / 180.0 * H_PX - 0.5, 0, H_PX - 1.001)
+        c0, r0 = np.floor(col).astype(int), np.floor(row).astype(int)
+        fc, fr = col - c0, row - r0
+        c1 = (c0 + 1) % W_PX
+        v = frame[r0, c0] * (1 - fr) * (1 - fc) + frame[r0, c1] * (1 - fr) * fc + frame[r0 + 1, c0] * fr * (1 - fc) + frame[r0 + 1, c1] * fr * fc
+        return v.astype(np.float32), inside
+
     def change_map(self, t, head):
         if t == 0:
             return np.zeros(head.cell_dx.shape, np.float32)
@@ -127,10 +141,24 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
     head.learning, head.vision, head.hearing = learn, vision, hearing
     head.bind_sync = BIND == "sync"
     sp = on_y = on_yp = 0
+    reaff, prev_pose = getattr(head, "reaff", None), None  # (05:00) the honest eye: consecutive frames from the head as it turns
     live.any_n = getattr(live, "any_n", 0)
     live.any_on = getattr(live, "any_on", 0)
     for t in range(room.steps):
-        cm = room.change_map(t, head) if vision else np.zeros(head.cell_dx.shape, np.float32)
+        if vision and reaff is not None:
+            if t == 0 or prev_pose is None:
+                cm = np.zeros(head.cell_dx.shape, np.float32)
+            else:
+                y1, p1, (y0, p0) = head.yaw, head.pitch, prev_pose
+                cm = reaff.change(lambda a, b: room.sample_at(room.F[t], y1, p1, a, b), lambda a, b: room.sample_at(room.F[t - 1], y0, p0, a, b),
+                                  head.cell_dx.ravel(), head.cell_dy.ravel(), learn).reshape(head.cell_dx.shape)
+                if getattr(live, "selfm", None) is not None and not learn:
+                    d_yaw = wrap(y1 - y0)
+                    if abs(d_yaw) > 0.5:
+                        live.selfm.append((reaff.s[0], d_yaw))
+            prev_pose = (head.yaw, head.pitch)
+        else:
+            cm = room.change_map(t, head) if vision else np.zeros(head.cell_dx.shape, np.float32)
         src = other if other is not None else room
         ild, level = ears(src.X, src.sr, min(t, src.steps - 1), head.yaw) if hearing else (None, 0.0)
         if ild is not None:
@@ -151,6 +179,8 @@ def live(head, room, learn, vision=True, hearing=True, other=None):
                     ild = None
         sal, snd, sc = head.salience(cm, ild)
         cmd = head.act(sal, snd)
+        if reaff is not None:
+            reaff.sent(cmd)
         if learn:
             if vision:
                 head.calibrate(room.patches(t, head), cmd)
@@ -183,7 +213,7 @@ if __name__ == "__main__":
     def test(name, head, wrong_ears=False, **kw):
         tot = [0, 0, 0]
         live.any_n = live.any_on = 0
-        live.pitches = []
+        live.pitches, live.selfm = [], []
         starts = [0.0, 120.0, 240.0][: int(E("STARTS", 1))]
         for st in test_stems:
             r0 = Room(st)
@@ -202,6 +232,13 @@ if __name__ == "__main__":
                "any_on_yaw": round(live.any_on / max(1, live.any_n), 3),
                "pitch_mean_abs": round(float(np.mean(np.abs(live.pitches))), 1) if live.pitches else None,
                "pitch_at_stop": round(float(np.mean(np.abs(live.pitches) > 55)), 3) if live.pitches else None}
+        turn = head.M * 60.0 * head.gain * head.T_REF  # (05:00) the map read directly
+        out["map_slope_yaw"] = round(float(np.polyfit(head.cell_dx.ravel(), turn[:, 0], 1)[0]), 2)
+        out["map_r_yaw"] = round(float(np.corrcoef(turn[:, 0], head.cell_dx.ravel())[0, 1]), 2)
+        if len(live.selfm) > 30:
+            Sm = np.array(live.selfm)
+            out["shift_slope"] = round(float(np.polyfit(Sm[:, 1], Sm[:, 0], 1)[0]), 2)
+            out["shift_r"] = round(float(np.corrcoef(Sm[:, 0], Sm[:, 1])[0, 1]), 2) if Sm[:, 0].std() > 0 else 0.0
         say(name, out)
         return out
 
@@ -221,6 +258,11 @@ if __name__ == "__main__":
     h.sound_scaling = E("SOUND_SCALING", "0") == "1"  # (13:32) each site's sound weights held to one norm
     res["sound_scaling"] = h.sound_scaling
     h.ei_map = E("EI_MAP", "0") == "1"  # (15:05) the map's competition as an excitatory-inhibitory circuit
+    if E("REAFF") == "1":  # (05:00) the honest eye in the real rooms
+        from organic.orient import Reafference
+        h.reaff = Reafference()
+        h.calibrate_by_model = True
+        res["reaff"] = True
     res["ei_map"] = h.ei_map
     if E("TEST_FROM"):
         # (11:46) read a kept head's tests again (after its life with ears), with the switches given here

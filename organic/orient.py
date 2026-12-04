@@ -680,5 +680,5 @@ class Reafference:
             # (2026-12-04 04:25) synapses that nothing confirms fade (a slow decay), so a model fed slip that has nothing
             # to do with its commands settles near "my commands move nothing" instead of wandering off (a passive head's
             # model had reached shifts of tens of degrees a step, beyond anything its motion detectors can report)
-            self.F *= 1.0 - getattr(self, "decay", 2e-4)
+            self.F *= 1.0 - getattr(self, "forget", 2e-4)
         return cm.astype(np.float32)

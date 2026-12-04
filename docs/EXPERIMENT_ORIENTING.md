@@ -1019,3 +1019,13 @@ model that wrong its sight of change is ruined and nothing can be taught through
 should fade, not run away: the forward model now has a slow decay and predicts no shift beyond twice its detectors'
 span. Running again with that (`organic-orient-passive3-s0..2`), where the question is the fair one: does the passive
 head come out knowing nothing of its body (model near zero, map as born), and what of the sound map then?
+
+**05:00 — the gift's in-step course, complete, and the honest eye taken to the real rooms.** The gift's sound map at
+the 120-minute exam: 0.80 / 0.88 / 0.83 (scores 0.23 / 0.22 / 0.29): steady from 20 minutes on, on all three seeds.
+The passive heads of 04:23, given 20 minutes of acting: still nothing (0.08; the runaway model does not come back).
+(The reruns of 04:25 failed at once on a name of mine clashing with another, a decay; mended and relaunched 04:57.)
+The honest eye now runs in the real rooms too (experiments/orient_starss.py `REAFF=1`: consecutive frames of the
+360-degree video read from the head's pose as it turns, between the pixels; the forward model, the map taught through
+it; the map and the model read directly at every test). Smoke reading on one recording lived twice: the forward
+model's slope 0.99 against the true turn (r 1.00), the map's slope 0.33 → 0.40. Three seeds running on 40 recordings
+(`organic-starss-honest0..2`).
