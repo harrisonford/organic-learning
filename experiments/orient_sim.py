@@ -33,6 +33,7 @@ def make_head():
                          ("ei_map", "EI_MAP", int)):
         setattr(h, k, bool(conv(E(env, "0"))))
     h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))
+    h.motor_noise_cv = float(E("MOTOR_NOISE_CV", 0)) or None  # (2026-12-04 07:30) motor noise in proportion to the command
     if E("REAFF") == "1":  # (01:50) the honest eye: consecutive frames, its own movement told by the learned forward model,
         from organic.orient import Reafference
         h.reaff = Reafference()

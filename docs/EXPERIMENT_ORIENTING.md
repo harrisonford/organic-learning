@@ -1085,7 +1085,7 @@ rest and during turns, with the gift and with the honest eye).
   under the same lamps `-teacherlg-s0..2`; the old lamp's seeds 1 and 2 `-teacherh-s1..2`) and the swapped-ears
   course at the ages fixed before (`organic-orient-devl-s0..2`).
 
-**07:25 — the lamp was a fault, but not the cause.** With fixed lamps (three seeds, one life each):
+**07:04 — the lamp was a fault, but not the cause.** With fixed lamps (three seeds, one life each):
 
 | the teacher (talker 15-60 deg off the middle) | locus on the talker's side | within 15 deg | talk time with the head at rest |
 |---|---|---|---|
@@ -1112,3 +1112,31 @@ the same pair of frames read three ways (the gift; the previous frame placed by 
 model), and for each where the strongest site lies against the talker. If the true turn gives back the gift's teacher,
 the head lacks a good sense of its own turn (canals, the neck's own report); if not, the fault is in what the eye
 compares.
+
+**07:30 — the true turn does not give back the gift's teacher: the fault is in what the eye compares, and the head
+never holds still.** In a life of the honest-eye head (fixed lamps; raised 30 minutes, read over 10; three seeds), the
+same pairs of frames read three ways; while someone talks 15-60 degrees off the middle, how often each picture's
+strongest site lies on the talker's side (s0 / s1 / s2):
+
+| picture of change | all moments | while the head moves (> 0.25 deg a step) | "at rest" (<= 0.25 deg a step) |
+|---|---|---|---|
+| the gift (both frames from one pose) | 0.82 / 0.81 / 0.87 | 0.80 / 0.78 / 0.82 | 0.87 / 0.89 / 0.95 |
+| the previous frame placed by the TRUE turn | 0.60 / 0.59 / 0.62 | 0.58 / 0.56 / 0.59 | 0.63 / 0.67 / 0.67 |
+| placed by the learned forward model | 0.59 / 0.58 / 0.61 | 0.56 / 0.55 / 0.57 | 0.63 / 0.66 / 0.67 |
+| the gift, wider fields (about a degree) | 0.82 / 0.82 / 0.88 | 0.79 / 0.78 / 0.82 | 0.88 / 0.91 / 0.97 |
+| the true turn, wider fields | 0.65 / 0.66 / 0.70 | 0.61 / 0.61 / 0.63 | 0.75 / 0.77 / 0.82 |
+
+- The learned model is as good as the truth for this (0.59 against 0.60), though its slope against the true turn was
+  0.58 / 0.87 / 0.78 (r 0.99; error 0.2-0.5 degrees a step at the median). A better sense of its own turn (canals, a
+  gyroscope) would not mend the teacher: this answers the question set at 07:04.
+- Mean change at a site: while moving, the world's own 0.0011, with the true turn 0.0060-0.0067, with the model
+  0.0057-0.0063, raw 0.0089-0.0104; "at rest", the world's own 0.0001-0.0002 against 0.0010 for all the others.
+- "At rest" the head was not at rest: the head's motor noise was a constant (0.05 of a command, about 0.15 degrees a
+  step) added whether or not a command was sent, so the head shook through its whole life, and at this eye's grain
+  that shake changes every site's light five times more than a talker does. Muscles do not do that: their noise
+  grows with the command and is nothing without one (Harris & Wolpert 1998; Jones, Hamilton & Wolpert 2002); a servo
+  without a command stands still. Now an option (`motor_noise_cv`, `MOTOR_NOISE_CV=0.1`: noise a tenth of the command).
+  Running with it, fixed lamps, three seeds: this same reading (`organic-orient-leftovern-s0..2`) and the teacher's
+  (`organic-orient-teachern-s0..2`).
+- The swapped-ears course under fixed lamps, complete (map's side): at the 120-minute exam 0.50 / 0.79 / 0.80 after
+  0.69 / 0.57 / 0.62 at 60: still unsteady, as before the lamps were fixed.

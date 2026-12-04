@@ -283,7 +283,16 @@ class CollicularHead:
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_left = 0.4
             cmd = self.babble_cmd
-        cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
+        cv = getattr(self, "motor_noise_cv", None)
+        if cv:
+            # (2026-12-04 07:30) motor noise grows with the command and is nothing without one (signal-dependent noise:
+            # Harris & Wolpert 1998; Jones, Hamilton & Wolpert 2002), so a head that sends no command holds still. The
+            # constant noise below shook the head by about 0.15 degrees every step of its life, and at this eye's grain
+            # that shake changed the light at every site five times more than a talker's own movement did
+            cmd = np.asarray(cmd, np.float32)
+            cmd = cmd + (self.rng.normal(0, 1.0, 2) * cv * float(np.hypot(cmd[0], cmd[1]))).astype(np.float32)
+        else:
+            cmd = np.asarray(cmd, np.float32) + self.rng.normal(0, 0.05, 2).astype(np.float32)
         # (2026-12-04 06:00) a command saturates (motor neurons have a top rate): no more than twice what the neck's top
         # speed asks. In ordinary life nothing reaches it; a passive head's map, taught through a model that nothing
         # confirmed, had fed on its own commands and grown to millions
