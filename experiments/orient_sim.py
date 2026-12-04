@@ -168,7 +168,7 @@ def test(name, h, res, **kw):
 
 
 if __name__ == "__main__":
-    res = {"seed": SEED, "switches": {k: E(k) for k in ("BABBLE_SACCADES", "FIXATION", "PROPRIO", "SOUND_HORIZON", "SOUND_YAW_ONLY", "SOUND_SCALING", "EI_MAP", "S_MEAN_RATE")}}
+    res = {"seed": SEED, "switches": {k: E(k) for k in ("BABBLE_SACCADES", "FIXATION", "PROPRIO", "SOUND_HORIZON", "SOUND_YAW_ONLY", "SOUND_SCALING", "EI_MAP", "S_MEAN_RATE", "REAFF", "CALIB_MODEL", "SACCADIC", "MOTOR_NOISE_CV", "SIM_HEADLIGHT")}}
     h = make_head()
     test("born", h, res)
     live(h, SimRoom(seed=SEED), EYES_MIN, learn=True, hearing=False)

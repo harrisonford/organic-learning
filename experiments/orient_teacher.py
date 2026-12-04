@@ -19,6 +19,7 @@ SEED = int(E("SEED", 0))
 h = OS.make_head()
 OS.live(h, SimRoom(seed=SEED), 30, learn=True, hearing=False)
 OS.live(h, SimRoom(seed=SEED + 1), 30, learn=True)
+adult = OS.sound_knowledge(h, 21_000 + 100 * SEED)  # the adult's sound map read directly, before the reading life
 rec, pend = [], [None]
 orig = h.bind_sound
 
@@ -47,7 +48,7 @@ h.bind_sound = spy
 st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0, "hook": hook}
 OS.live(h, SimRoom(seed=SEED + 60), 15, learn=True, stats=st)
 R = np.array(rec)
-out = {"seed": SEED, "honest": E("REAFF") == "1", "fixed_lamps": E("SIM_HEADLIGHT", "1") == "0", "saccadic": E("SACCADIC") == "1", "talker_in_front": round(st["on"] / max(1, st["talk"]), 3), "talk_steps": st["talk"],
+out = {"seed": SEED, "honest": E("REAFF") == "1", "fixed_lamps": E("SIM_HEADLIGHT", "1") == "0", "saccadic": E("SACCADIC") == "1", "motor_noise_cv": E("MOTOR_NOISE_CV"), "adult_sound_map": adult, "talker_in_front": round(st["on"] / max(1, st["talk"]), 3), "talk_steps": st["talk"],
        "talk_steps_at_rest": round(rest[1] / max(1, rest[0]), 3), "teaching_moments": len(R)}
 for name, sel in (("all", np.ones(len(R), bool)), ("at rest", R[:, 2] < 5), ("turning", R[:, 2] >= 5)):
     for which, w in (("", sel), (", talker off the middle", sel & (np.abs(R[:, 1]) > 15) & (np.abs(R[:, 1]) < 60))):

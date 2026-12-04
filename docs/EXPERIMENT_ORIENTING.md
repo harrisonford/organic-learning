@@ -1171,3 +1171,35 @@ talk time against 0.34 (one room, one run: within what one room's run-to-run spr
 runs). Running, three seeds, fixed lamps, noise by the command, saccadic: the teacher's reading with the honest eye
 (`organic-orient-teachers1-s0..2`) and with the gift (`-teachers0-s0..2`), and the swapped-ears course with the honest
 eye at the ages fixed before (`organic-orient-devs-s0..2`).
+
+**08:23 — with turns as saccades the honest eye teaches the sound map as the gift does.** (fixed lamps, motor noise by
+the command, `SACCADIC=1`; three seeds, one life each; s0 / s1 / s2)
+
+| the teacher, in an adult's next 15 minutes (talker 15-60 deg off the middle) | locus on the talker's side | within 15 deg | at rest, of talk time | teaching moments | talker in front in that life |
+|---|---|---|---|---|---|
+| the honest eye, pursuing (07:47) | 0.53 / 0.54 / 0.58 | 0.30 / 0.35 / 0.35 | 0.05 / 0.06 / 0.05 | 5770 / 4654 / 5065 | - |
+| the honest eye, saccadic | 0.79 / 0.77 / 0.79 | 0.60 / 0.59 / 0.61 | 0.28 / 0.29 / 0.28 | 547 / 661 / 539 | 0.29 / 0.26 / 0.29 |
+| the gift, saccadic | 0.73 / 0.77 / 0.80 | 0.45 / 0.46 / 0.51 | 0.37 / 0.36 / 0.38 | 1168 / 1092 / 1074 | 0.15 / 0.17 / 0.17 |
+| the gift, pursuing (07:04) | 0.78 / 0.70 / 0.72 | 0.48 / 0.44 / 0.47 | 0.13 / 0.11 / 0.12 | 3803 / 3760 / 3593 | - |
+
+A tenth of the teaching moments, and each worth more. (Why the gift's saccadic head has the talker in front less than
+the honest one in that life is not understood; one life each.)
+
+The swapped-ears course with this head (the honest eye; the sound map's side read directly; ages fixed before):
+
+| | adult (map's side; score in the dark) | swap | 1 | 3 | 5 | 10 | 20 | 30 | 60 min |
+|---|---|---|---|---|---|---|---|---|---|
+| s0 | 0.84; 0.27 | 0.23 | 0.23 | 0.21 | 0.24 | 0.28 | 0.40 | 0.39 | 0.83 |
+| s1 | 0.81; 0.28 | 0.14 | 0.14 | 0.12 | 0.15 | 0.29 | 0.23 | 0.81 | 0.86 |
+| s2 | 0.83; 0.27 | 0.16 | 0.17 | 0.17 | 0.18 | 0.37 | 0.80 | 0.83 | 0.83 |
+
+- The adults are alike on the three seeds (map's side 0.81-0.84, score 0.27-0.28), which the honest eye had not given
+  before (0.56 / 0.81 / 0.65 at 04:25; 0.83 / 0.73 / 0.77 under fixed lamps).
+- After the swap the map stays inverted through the 5-minute exam on all three, and is on the right side on all three
+  by the 60-minute exam (one seed by 20, one by 30); the exam at 120, the retention after another room and the swap
+  back are still running. No time or rate is claimed: these are three lives in one kind of room, read at ages fixed
+  beforehand, and the course is slower than the pursuing head's because it is taught ten times less often.
+Running: the whole senses test with this head (`organic-orient-sims-s0..2`: born, eyes, both, dark, control; motor
+halved, camera turned, ears swapped at 10, 30, 60 min) and two ablations of what was changed with the saccades, by the
+teacher's reading and the adult's map (`organic-orient-teachera-s0..2`: the constant motor noise back;
+`organic-orient-teacherb-s0..2`: the lamp on the camera back).

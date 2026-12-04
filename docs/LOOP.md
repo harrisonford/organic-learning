@@ -3520,3 +3520,8 @@ Still Kris's own:
 - 2026-12-04 07:50 Signal-dependent motor noise: honest eye at rest now sees the talker's side 0.83-0.86 (gift
   0.92-0.94), moving 0.6; but with ears on the head rests only 5% of talk time (a locus renews the command every step),
   so the teacher is unchanged. Building `saccadic` (turns as saccades with latency and suppression); smoke test running.
+- 2026-12-04 08:30 `saccadic` head (turns as saccades, latency 0.2 s, suppression) with the honest eye: teacher's locus
+  on the talker's side 0.77-0.79 (pursuing 0.53-0.58; gift 0.73-0.80), adults alike on 3 seeds (map 0.81-0.84), and
+  after swapped ears the map is right on all three by the 60-min exam (120, retention, swap back still running:
+  `organic-orient-devs-s0..2`). Running: senses test `organic-orient-sims-s0..2`; ablations `-teachera-` (constant
+  noise), `-teacherb-` (old lamp). Then: PUBLISH.md, passive pair with this head, the real rooms and the page with it.
