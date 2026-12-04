@@ -552,3 +552,74 @@ class MotorHeat:
         self.w += self.rate * (r - self.r_mean) * self.elig_w
         self.b += self.rate * (r - self.r_mean) * self.elig_b
         self.r_mean += 0.01 * (r - self.r_mean)
+
+
+class Reafference:
+    """(2026-12-03 22:46; the external review's point: the simulated room handed the head the difference between its own
+    movement and the world's, by comparing two frames taken from one pose) Telling what the head's own movement does to
+    its view from what moves by itself, learned. The eye now gets consecutive frames from a camera that moves.
+
+    - A copy of each command sent to the neck (the corollary discharge; von Holst & Mittelstaedt 1950; Sommer & Wurtz
+      2002) is kept as traces at several time constants; a learned linear map F from those traces gives the shift the
+      view is about to make (a forward model of the body: the motor's strength and lag are in F, unknown at birth, F
+      born zero).
+    - Each site compares what it sees now with what lay, before the movement, where its field was going to be
+      (predictive remapping of receptive fields: Duhamel, Colby & Goldberg 1992): the previous frame is read at the
+      site's place plus the predicted shift. What is left is change the movement does not explain.
+    - The error that teaches F is the slip that is left: opponent pairs of correlators read the previous frame a little
+      further and a little less far along each axis, at three scales (elementary motion detectors: Hassenstein &
+      Reichardt 1956; Borst & Euler 2011); the slip's sign moves F by a delta rule with the command traces (retinal slip
+      teaching the gain of a reflex through the cerebellum: Ito 1982; Lisberger 1988; the same error recalibrates the
+      vestibulo-ocular reflex under magnifying or reversing spectacles: Miles & Fuller 1974; Gonshor & Melvill Jones
+      1976).
+
+        re = Reafference()
+        cm = re.change(sample_now, sample_prev, dx, dy, learn)   # samplers: f(dx, dy) -> (values, inside)
+        re.sent(cmd)                                             # after the head acts: the command's copy
+    """
+
+    def __init__(self, taus=(0.05, 0.1, 0.2, 0.4), dt=0.05, rate=0.03, scales=(1.0, 3.0, 6.0), learn=True):
+        self.decay = np.exp(-dt / np.asarray(taus, np.float64))
+        self.tr = np.zeros((len(taus), 2))
+        self.F = np.zeros((2, 2 * len(taus)))
+        self.u = np.zeros(2 * len(taus))
+        self.s = np.zeros(2)
+        self.rate, self.scales, self.learn = rate, scales, learn
+        self.slip = np.zeros(2)
+        self.left = self.raw = 0.0  # the last step's change with the prediction, and without it (for reading only)
+
+    def sent(self, cmd):
+        """The copy of the command just sent: its traces, and the shift the view is predicted to make by the next frame."""
+        c = np.asarray(cmd, np.float64)
+        self.tr = self.decay[:, None] * self.tr + (1 - self.decay)[:, None] * c[None, :]
+        self.u = self.tr.ravel()
+        self.s = self.F @ self.u
+        return self.s
+
+    def change(self, sample_now, sample_prev, dx, dy, learn=True):
+        """The change at each site that the head's own movement does not explain; F learns from the slip left."""
+        now, m1 = sample_now(dx, dy)
+        prev, m0 = sample_prev(dx + self.s[0], dy + self.s[1])
+        m = m0 & m1
+        cm = np.abs(now - prev) * m
+        self.left = float(cm.sum() / max(1, m.sum()))
+        if self.learn and learn and float(self.u @ self.u) > 1e-6:
+            # the slip left, read on a denser set of points around the sites (five to a site)
+            ox = np.concatenate([dx, dx + 3, dx - 3, dx, dx])
+            oy = np.concatenate([dy, dy, dy, dy + 3, dy - 3])
+            n2, k1 = sample_now(ox, oy)
+            e = np.zeros(2)
+            for d in self.scales:
+                for ax in range(2):
+                    sh = np.zeros(2)
+                    sh[ax] = d
+                    pp, kp = sample_prev(ox + self.s[0] + sh[0], oy + self.s[1] + sh[1])
+                    pm, km = sample_prev(ox + self.s[0] - sh[0], oy + self.s[1] - sh[1])
+                    k = k1 & kp & km
+                    if k.sum() < 50:
+                        continue
+                    rp, rm = float(np.abs(n2 - pp)[k].mean()), float(np.abs(n2 - pm)[k].mean())
+                    e[ax] += (rp - rm) / (rp + rm + 1e-6)
+            self.slip = e
+            self.F -= self.rate * np.outer(e, self.u) / (0.02 + float(self.u @ self.u))
+        return cm.astype(np.float32)

@@ -128,15 +128,25 @@ class SimRoom:
         img = self.r.render().astype(np.float32) / 255.0
         return img.mean(axis=2)
 
-    def sample(self, frame, dx, dy):
-        """The frame's light at angles (dx left, dy up, degrees) from the gaze; 0 outside the eye's field."""
+    def sample(self, frame, dx, dy, smooth=False, mask=False):
+        """The frame's light at angles (dx left, dy up, degrees) from the gaze; 0 outside the eye's field. `smooth`:
+        read between the pixels (each point a blend of its four neighbours, as overlapping receptive fields are);
+        `mask`: also return which points are inside the field."""
         tx = np.tan(np.radians(dx))
         ty = np.tan(np.radians(dy)) / np.maximum(np.cos(np.radians(dx)), 1e-3)
         col = self.W / 2 - self.f * tx
         row = self.H / 2 - self.f * ty
-        inside = (col >= 0) & (col < self.W) & (row >= 0) & (row < self.H) & (np.abs(dx) < 80)
-        v = frame[np.clip(row, 0, self.H - 1).astype(int), np.clip(col, 0, self.W - 1).astype(int)]
-        return np.where(inside, v, 0.0).astype(np.float32)
+        inside = (col >= 0) & (col < self.W - 1) & (row >= 0) & (row < self.H - 1) & (np.abs(dx) < 80)
+        if smooth:
+            c0 = np.clip(np.floor(col), 0, self.W - 2).astype(int)
+            r0 = np.clip(np.floor(row), 0, self.H - 2).astype(int)
+            fc, fr = np.clip(col - c0, 0, 1), np.clip(row - r0, 0, 1)
+            v = (frame[r0, c0] * (1 - fr) * (1 - fc) + frame[r0, c0 + 1] * (1 - fr) * fc
+                 + frame[r0 + 1, c0] * fr * (1 - fc) + frame[r0 + 1, c0 + 1] * fr * fc)
+        else:
+            v = frame[np.clip(row, 0, self.H - 1).astype(int), np.clip(col, 0, self.W - 1).astype(int)]
+        v = np.where(inside, v, 0.0).astype(np.float32)
+        return (v, inside) if mask else v
 
     # ------------------------------------------------------------------ the world
     def _move_people(self):

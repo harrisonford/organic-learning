@@ -40,6 +40,7 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
     h.learning, h.vision, h.hearing = learn, vision, hearing
     floor = None
     seen = []  # (21:40) `vis_delay` steps: what the eye gets is what it saw that long ago (sight out of step with sound)
+    reaff, prev, prev_yaw = getattr(h, "reaff", None), None, h.yaw  # (22:46) consecutive frames from the moving camera (organic/orient.py Reafference)
     for _ in range(int(minutes * 60 / DT)):
         room.set_head(h.yaw, h.pitch)
         before, after = room.step()
@@ -52,7 +53,22 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
             before, after = seen[0] if len(seen) > vis_delay else (before, before)
             if len(seen) > vis_delay:
                 seen.pop(0)
-        cm = np.abs(room.sample(after, dx, dy) - room.sample(before, dx, dy)).reshape(h.cell_dx.shape) if vision else np.zeros(h.cell_dx.shape, np.float32)
+        if vision and reaff is not None:
+            if prev is None:
+                cm = np.zeros(h.cell_dx.shape, np.float32)
+            else:
+                cm = reaff.change(lambda a, b: room.sample(after, a, b, smooth=True, mask=True), lambda a, b: room.sample(prev, a, b, smooth=True, mask=True), dx, dy, learn).reshape(h.cell_dx.shape)
+                if stats is not None and "self" in stats:
+                    d_yaw = (h.yaw - prev_yaw + 180.0) % 360.0 - 180.0
+                    if abs(d_yaw) > 0.5:
+                        now_v, m1 = room.sample(after, dx, dy, smooth=True, mask=True)
+                        raw_v, m0 = room.sample(prev, dx, dy, smooth=True, mask=True)
+                        stats["self"].append((reaff.s[0], d_yaw, reaff.left, float((np.abs(now_v - raw_v) * (m0 & m1)).sum() / max(1, (m0 & m1).sum()))))
+                    elif abs(d_yaw) < 0.01 and float(np.linalg.norm(h.v)) < 0.2:
+                        stats["rest"].append(reaff.left)
+            prev, prev_yaw = after, h.yaw
+        else:
+            cm = np.abs(room.sample(after, dx, dy) - room.sample(before, dx, dy)).reshape(h.cell_dx.shape) if vision else np.zeros(h.cell_dx.shape, np.float32)
         ild, level = (other or room).ears() if hearing else (None, 0.0)
         if ild is not None:
             floor = level if floor is None else min(level, floor + 0.002)
@@ -60,6 +76,8 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
                 ild = None
         sal, snd, sc = h.salience(cm, ild)
         cmd = h.act(sal, snd)
+        if reaff is not None:
+            reaff.sent(cmd)
         if learn:
             if vision:
                 P = np.stack([room.sample(after, dx + ox, dy + oy) for ox in (-4, -2, 0, 2, 4) for oy in (-4, -2, 0, 2, 4)], -1)
