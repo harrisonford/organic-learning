@@ -3459,3 +3459,7 @@ Still Kris's own:
   joined back (0.28 / 0.28 / 0.22 against the gift's 0.29-0.31), sight alone halfway; forward model slope about 1;
   follows a halved motor. Running: learned suppression of the leftover (`organic-orient-self2-s0..2`); the 6 h
   swapped-ears course (`organic-orient-devlong-s0..2`).
+- 2026-12-04 00:12 Six-hour swapped-ears course in step: nothing by 5 min, changed by 10, then 0.18-0.31 through 6 h
+  with no drift (3/3). The 23:42 suppression runs were plain learned heads by my slip (mode list split at a comma):
+  read as replicates (spread about 0.05), relaunched as `organic-orient-self3-s0..2`. Still running: the out-of-step
+  and swap-back long courses (`organic-orient-devlong-s0..2`).
