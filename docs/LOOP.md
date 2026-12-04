@@ -3450,3 +3450,6 @@ Still Kris's own:
 - 2026-12-03 22:29 **What teaches the ear: concordance** (3/3): in step recovers by 10 min, 3 s out of step not by 10,
   frozen never; kept after another room; swapped back, realigned in 10 min (EXPERIMENT_ORIENTING.md 22:29). Body
   calibration: stakes still low in these rooms (one shutdown in 20 min only at the highest heat); a busier room next.
+- 2026-12-03 22:44 Kris: model back to Fable; careful with conclusions from short readaptation times (memory note;
+  caveat in EXPERIMENT_ORIENTING.md and PUBLISH.md). Running the swapped-ears design to 6 h (`organic-orient-devlong-s0..2`).
+  Next: self-motion learned (consecutive frames from a moving camera; a learned prediction of the view's own shift).

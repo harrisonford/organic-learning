@@ -20,7 +20,10 @@ import experiments.orient_sim as OS  # noqa: E402
 
 E = os.environ.get
 SEED = int(E("SEED", 0))
-AGES = [0, 1, 3, 10, 30, 60]
+AGES = [int(a) for a in E("AGES", "0,1,3,10,30,60").split(",")]  # minutes after the swap, fixed beforehand
+CONDS = E("CONDS", "concordant,sight 3 s behind sound,plasticity frozen").split(",")
+EXAM_ROOMS = int(E("EXAM_ROOMS", 2))
+BACK_AGES = [int(a) for a in E("BACK_AGES", "0,10").split(",")]  # minutes after the ears are swapped back
 t0 = time.time()
 say = lambda *a: print(f"[{time.time() - t0:6.0f}s]", *a, flush=True)  # noqa: E731
 orig_init = SimRoom.__init__
@@ -35,7 +38,7 @@ def swapped(on):
 
 def exam(h):
     st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0}
-    for k in range(2):
+    for k in range(EXAM_ROOMS):
         for y0 in (0.0, 120.0, 240.0):
             hd = copy.deepcopy(h)
             hd.yaw, hd.pitch, hd.v = y0, 0.0, np.zeros(2, np.float32)
@@ -48,10 +51,12 @@ if __name__ == "__main__":
     OS.live(h, SimRoom(seed=SEED), 30, learn=True, hearing=False)
     OS.live(h, SimRoom(seed=SEED + 1), 30, learn=True)
     swapped(False)
-    res = {"seed": SEED, "adult, ears as raised (dark)": exam(h)}
+    res = {"seed": SEED, "ages": AGES, "exam_rooms": EXAM_ROOMS, "adult, ears as raised (dark)": exam(h)}
     say("adult", res)
     swapped(True)
     for name, kw, learn in (("concordant", {}, True), ("sight 3 s behind sound", {"vis_delay": 60}, True), ("plasticity frozen", {}, False)):
+        if name not in CONDS:
+            continue
         hc = copy.deepcopy(h)
         curve, age = {}, 0
         for a in AGES:
@@ -65,9 +70,15 @@ if __name__ == "__main__":
             OS.live(hc, SimRoom(seed=SEED + 99), 30, learn=True)
             res["concordant, after 30 min in another room"] = exam(hc)
             swapped(False)
-            res["ears swapped back: at once"] = exam(hc)
-            OS.live(hc, SimRoom(seed=SEED + 98), 10, learn=True)
-            res["ears swapped back: after 10 min"] = exam(hc)
+            back, age_b = {}, 0
+            for a in BACK_AGES:
+                if a > age_b:
+                    OS.live(hc, SimRoom(seed=SEED + 98 + age_b), a - age_b, learn=True)
+                    age_b = a
+                back[a] = exam(hc)
+            res["ears swapped back: at once"], res["ears swapped back: curve"] = back[BACK_AGES[0]], back
+            if 10 in back:
+                res["ears swapped back: after 10 min"] = back[10]
             swapped(True)
             say("retention and recovery", {k: res[k] for k in res if "after 30" in k or "back" in k})
     SimRoom.__init__ = orig_init

@@ -560,3 +560,6 @@ organic learner behaves and what each part does, measured honestly, not a score.
   minutes), on all three seeds; the recalibration is kept through half an hour in another room, and the original ears,
   given back, are first heard the wrong way and realigned in 10 minutes. The owl's prism result, as a learned and
   measured dependence on audiovisual concordance, with its developmental course read at fixed ages.
+- **2026-12-03 22:44, caution (Kris)**: no claim on readaptation *times*. The paper may say that in-step copies were
+  above out-of-step and frozen ones at exams fixed beforehand; the course to 6 hours, with regressions shown, is
+  running, and simulated minutes are not developmental time.

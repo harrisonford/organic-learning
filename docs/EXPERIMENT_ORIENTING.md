@@ -728,3 +728,15 @@ And the in-step head afterwards: **after 30 minutes in another room 0.22 / 0.22 
 - *It is kept, and it can go back*: the recalibration survives half an hour in another room, and the original ears,
   given back, are first heard the wrong way (the new map has replaced the old: interference) and are realigned within
   10 minutes again. The course is not smooth: two seeds dip between 10 and 30 minutes before rising at 60.
+
+**22:44 — a caution on the readaptation times (Kris, 22:35: "tener cuidado en sacar conclusiones con tiempos de
+readaptación bajos"; the external review says the same).** "Recovers between 3 and 10 minutes" and "realigned in 10
+minutes" above are what two exams in one simulated room showed, not a rate and not a biological time: an owl takes
+days to weeks behind prisms, and a simulated minute here is 1,200 sensorimotor cycles of a small map with rates I
+chose. The curves already dip between 10 and 30 minutes in two seeds, the swap-back was read at two points only, and
+the out-of-step head did recover partly later. What can be said: by the exam at 10 minutes, in these rooms, the in-step
+copies were above the frozen and the out-of-step ones on all three seeds. What cannot yet: when recovery begins, where
+it settles, how long it lasts, how it scales with the map's rates. Running (`organic-orient-devlong-s0..2`): the same
+design out to 6 hours with exams at 0, 1, 3, 5, 10, 20, 30, 60, 120, 180 and 360 minutes in four exam rooms, and the
+swap-back read at 0, 1, 3, 10, 30 and 60 minutes. Further on: the learning opportunities counted (turns with a visible
+consequence, changes of talker), not only minutes.
