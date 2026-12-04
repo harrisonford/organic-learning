@@ -46,9 +46,11 @@ def exam(h, **kw):
 
 if __name__ == "__main__":
     res = {"seed": SEED}
-    for mode in ("given", "raw", "learned"):
+    for mode in E("MODES", "given,raw,learned").split(","):
         h = OS.make_head()
-        h.reaff = None if mode == "given" else Reafference(learn=(mode == "learned"))
+        h.reaff = None if mode == "given" else Reafference(learn=(mode != "raw"))
+        if mode == "learned, turned down":  # (23:42) and what is left during its own turns is expected and turned down
+            h.reaff.suppress = True
         OS.live(h, SimRoom(seed=SEED), 30, learn=True, hearing=False)
         r = {"eyes, after the eyes' life": exam(h, hearing=False)}
         OS.live(h, SimRoom(seed=SEED + 1), 30, learn=True)
@@ -57,7 +59,7 @@ if __name__ == "__main__":
         r["camera dark"] = exam(h, vision=False)
         res[mode] = r
         say(mode, r)
-        if mode == "learned":
+        if mode.startswith("learned"):
             hc = copy.deepcopy(h)
             hc.gain = 0.5
             curve, age = {}, 0
@@ -67,6 +69,6 @@ if __name__ == "__main__":
                     age = a
                 curve[a] = exam(hc, hearing=False)
                 say("motor half as strong, minute", a, curve[a])
-            res["learned, motor half as strong"] = curve
+            res[mode + ", motor half as strong"] = curve
     open("out/bench/orient_self.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

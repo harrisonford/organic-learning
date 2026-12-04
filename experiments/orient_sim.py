@@ -63,7 +63,7 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
                     if abs(d_yaw) > 0.5:
                         now_v, m1 = room.sample(after, dx, dy, smooth=True, mask=True)
                         raw_v, m0 = room.sample(prev, dx, dy, smooth=True, mask=True)
-                        stats["self"].append((reaff.s[0], d_yaw, reaff.left, float((np.abs(now_v - raw_v) * (m0 & m1)).sum() / max(1, (m0 & m1).sum()))))
+                        stats["self"].append((reaff.s[0], d_yaw, getattr(reaff, "passed", reaff.left) if getattr(reaff, "suppress", False) else reaff.left, float((np.abs(now_v - raw_v) * (m0 & m1)).sum() / max(1, (m0 & m1).sum()))))
                     elif abs(d_yaw) < 0.01 and float(np.linalg.norm(h.v)) < 0.2:
                         stats["rest"].append(reaff.left)
             prev, prev_yaw = after, h.yaw

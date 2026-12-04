@@ -3455,3 +3455,7 @@ Still Kris's own:
   Next: self-motion learned (consecutive frames from a moving camera; a learned prediction of the view's own shift).
 - 2026-12-03 22:55 Self-motion learned (Reafference) built and smoke-read; `organic-orient-self-s0..2` running
   (given / raw / learned; motor-halved trajectory). `organic-orient-devlong-s0..2` (6 h swapped-ears course) running.
+- 2026-12-03 23:42 Self-motion: raw consecutive frames wreck sight (0.07-0.10); learned cancellation brings the senses
+  joined back (0.28 / 0.28 / 0.22 against the gift's 0.29-0.31), sight alone halfway; forward model slope about 1;
+  follows a halved motor. Running: learned suppression of the leftover (`organic-orient-self2-s0..2`); the 6 h
+  swapped-ears course (`organic-orient-devlong-s0..2`).

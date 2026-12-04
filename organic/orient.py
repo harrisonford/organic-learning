@@ -603,6 +603,22 @@ class Reafference:
         m = m0 & m1
         cm = np.abs(now - prev) * m
         self.left = float(cm.sum() / max(1, m.sum()))
+        if getattr(self, "suppress", False):
+            # (2026-12-03 23:42) what prediction cannot cancel is expected, and turned down: each site keeps the usual
+            # size of what is left at it per degree of predicted shift, and its spread, and lets through only what
+            # stands above the usual by 2.5 spreads (vision's gain falls around the eye's own fast movements, driven by
+            # the corollary discharge: saccadic suppression, Burr, Morrone & Ross 1994; the rule is the project's own
+            # adaptation to a signal's statistics, as the ear's evidence floor). At rest nothing is taken away.
+            mag = float(np.hypot(self.s[0], self.s[1]))
+            if getattr(self, "sup_m", None) is None:
+                self.sup_m, self.sup_s = np.zeros(len(cm)), np.zeros(len(cm))
+            if mag > 0.3:
+                if self.learn and learn:
+                    r = cm / mag
+                    self.sup_m += 0.02 * (r - self.sup_m)
+                    self.sup_s += 0.02 * (np.abs(r - self.sup_m) * 1.2533 - self.sup_s)
+                cm = np.maximum(cm - (self.sup_m + 2.5 * self.sup_s) * mag, 0.0) * m
+            self.passed = float(cm.sum() / max(1, m.sum()))
         if self.learn and learn and float(self.u @ self.u) > 1e-6:
             # the slip left, read on a denser set of points around the sites (five to a site)
             ox = np.concatenate([dx, dx + 3, dx - 3, dx, dx])

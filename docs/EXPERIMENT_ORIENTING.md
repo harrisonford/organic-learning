@@ -758,3 +758,27 @@ cancellation is not available to this eye by prediction alone; animals also turn
 (saccadic suppression: Burr, Morrone & Ross 1994), a next piece if the readings ask for it. Running, three seeds:
 heads raised with the world's change given, with raw consecutive frames, and with the learned cancellation, tested
 alike; then the learned head's motor made half as strong, read at 0, 1, 3, 10 and 30 minutes (a trajectory).
+
+**23:40 — its own movement told from the world's: three heads per seed, raised and tested alike (experiments/
+orient_self.py; four unseen rooms, three directions; the talker within +-15 degrees; s0 / s1 / s2):**
+
+| the head's eye gets | eyes only (the adult) | both senses | camera dark |
+|---|---|---|---|
+| the world's change, given by the room (as until now) | 0.19 / 0.20 / 0.18 | 0.29 / 0.29 / 0.31 | 0.23 / 0.26 / 0.22 |
+| consecutive frames, nothing done | 0.10 / 0.07 / 0.10 | 0.16 / 0.15 / 0.11 | 0.21 / 0.24 / 0.11 |
+| consecutive frames, the shift predicted and the slip teaching | 0.14 / 0.17 / 0.14 | **0.28 / 0.28 / 0.22** | 0.27 / 0.23 / 0.16 |
+
+- The reviewer was right that the room's gift mattered: with raw consecutive frames sight falls below a newborn's
+  score with the gift (0.17-0.21) and drags the senses joined down with it (the ears' map is taught by sight).
+- With the learned cancellation the forward model's predicted shift follows the true turn (slope 0.88 / 1.01 / 1.03, r
+  0.99-1.00 after the hour), the change during its own turns is left at 0.52-0.65 of the raw change (this eye's
+  ceiling is 0.39), the senses joined come back to the gift's level in two seeds (0.28, 0.28) and most of the way in
+  the third (0.22), and sight alone about halfway (0.14-0.17 between 0.07-0.10 and 0.18-0.20).
+- The motor made half as strong (frozen copies examined at ages fixed beforehand; a trajectory, read with Kris's
+  caution about short times): at once the model predicts twice the turn (slope 2.0 / 1.8 / 2.1) and what is left
+  exceeds the raw change (1.0-1.2: a wrong prediction is worse than none); at the exams at 1, 3, 10 and 30 minutes the
+  slope reads 0.8 / 0.5 / 1.1, then 0.95 / 1.05 / 1.09, then 0.84 / 0.87 / 0.97, and what is left 0.64-0.83 then
+  0.64-0.72. The model follows the changed body; where it settles and how steadily needs the longer course.
+Next (running, `organic-orient-self2-s0..2`): what prediction cannot cancel is expected and turned down (each site's
+usual leftover per degree of predicted shift, and its spread; only what stands 2.5 spreads above passes: saccadic
+suppression, learned as the project's other adaptations to a signal's statistics are).
