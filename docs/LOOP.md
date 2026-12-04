@@ -3453,3 +3453,5 @@ Still Kris's own:
 - 2026-12-03 22:44 Kris: model back to Fable; careful with conclusions from short readaptation times (memory note;
   caveat in EXPERIMENT_ORIENTING.md and PUBLISH.md). Running the swapped-ears design to 6 h (`organic-orient-devlong-s0..2`).
   Next: self-motion learned (consecutive frames from a moving camera; a learned prediction of the view's own shift).
+- 2026-12-03 22:55 Self-motion learned (Reafference) built and smoke-read; `organic-orient-self-s0..2` running
+  (given / raw / learned; motor-halved trajectory). `organic-orient-devlong-s0..2` (6 h swapped-ears course) running.

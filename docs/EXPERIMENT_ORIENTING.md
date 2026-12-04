@@ -740,3 +740,21 @@ it settles, how long it lasts, how it scales with the map's rates. Running (`org
 design out to 6 hours with exams at 0, 1, 3, 5, 10, 20, 30, 60, 120, 180 and 360 minutes in four exam rooms, and the
 swap-back read at 0, 1, 3, 10, 30 and 60 minutes. Further on: the learning opportunities counted (turns with a visible
 consequence, changes of talker), not only minutes.
+
+**22:55 — its own movement told from the world's: built, first readings (the external review's point; organic/orient.py
+`Reafference`; experiments/orient_self.py).** Until now the room handed the head the world's change by comparing two
+frames taken from one pose. Now the eye can get consecutive frames from the camera as it moves, and the head has: a
+copy of each command (corollary discharge) kept as traces at four time constants; a linear forward model F from the
+traces to the shift the view is about to make (born zero: the motor's strength and lag are unknown at birth); each
+site comparing what it sees with what lay where its field was going to be (predictive remapping: Duhamel, Colby &
+Goldberg 1992); and the slip that is left, read by opponent correlators at three scales (Hassenstein & Reichardt 1956),
+teaching F by a delta rule (retinal slip as the teacher of a reflex's gain: Ito 1982; Miles & Fuller 1974).
+Smoke readings over 10 simulated minutes from birth (one seed, eyes only): the predicted shift against the true turn
+slope 0.74-0.84, r 0.96-0.99 (rate 0.03; at 0.1 and 0.3 the same slope with r 0.83-0.97: 0.03 kept); the change
+during its own turns left at 0.58-0.68 of the raw change. The ceiling with this eye: given the true turn exactly, in
+a still world, 0.39 of the raw change is still left (the camera has about one pixel a degree, and a flat sensor's
+picture does not shift evenly), and what is left during a turn is some twenty times the change at rest. So full
+cancellation is not available to this eye by prediction alone; animals also turn vision down during fast movements
+(saccadic suppression: Burr, Morrone & Ross 1994), a next piece if the readings ask for it. Running, three seeds:
+heads raised with the world's change given, with raw consecutive frames, and with the learned cancellation, tested
+alike; then the learned head's motor made half as strong, read at 0, 1, 3, 10 and 30 minutes (a trajectory).
