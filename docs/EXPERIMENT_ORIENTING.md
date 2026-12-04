@@ -875,3 +875,10 @@ over a turn from that prediction, summed (the brain keeps the displacement of it
 discharge: the double-step saccade, Sommer & Wurtz 2002), instead of from the patch match: slip teaches the forward
 model, the forward model teaches the map (an inverse model learned through a forward one: Jordan & Rumelhart 1992;
 Wolpert & Kawato 1998).
+
+**01:55 — the map taught through the forward model (`calibrate_by_model`): it calibrates in the simulated room.** One
+head from birth, eyes only, consecutive frames (smoke reading, one seed): the map's yaw slope 0.33 at birth, 0.47 at
+the 5-minute reading, 0.54 at 10, 0.62 at 15 (r 0.86-0.87; 111 of 160 sites changed by then; pitch 0.33 to 0.45). No
+patch match is used. Running (`organic-orient-sim-honest0..2`): all of stage 1 again with the honest eye (consecutive
+frames, the forward model, the map taught through it), the map and the forward model read directly at every test,
+and the body changes (motor half as strong, camera turned, ears swapped) examined at 0, 1, 3, 10, 30 and 60 minutes.

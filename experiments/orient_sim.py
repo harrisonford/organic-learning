@@ -33,7 +33,19 @@ def make_head():
                          ("ei_map", "EI_MAP", int)):
         setattr(h, k, bool(conv(E(env, "0"))))
     h.s_mean_rate = float(E("S_MEAN_RATE", 0.01))
+    if E("REAFF") == "1":  # (01:50) the honest eye: consecutive frames, its own movement told by the learned forward model,
+        from organic.orient import Reafference
+        h.reaff = Reafference()
+        h.calibrate_by_model = E("CALIB_MODEL", "1") == "1"  # and the map taught through it
     return h
+
+
+def map_knowledge(h):
+    """(01:50) What the map knows of the body, read directly: each site's turn (its command held T_REF, through the
+    motor as it is now) against the site's place: correlation and slope, yaw and pitch."""
+    turn = h.M * 60.0 * h.gain * h.T_REF
+    return {"map_r_yaw": round(float(np.corrcoef(turn[:, 0], h.cell_dx.ravel())[0, 1]), 2), "map_slope_yaw": round(float(np.polyfit(h.cell_dx.ravel(), turn[:, 0], 1)[0]), 2),
+            "map_r_pitch": round(float(np.corrcoef(turn[:, 1], h.cell_dy.ravel())[0, 1]), 2), "map_slope_pitch": round(float(np.polyfit(h.cell_dy.ravel(), turn[:, 1], 1)[0]), 2)}
 
 
 def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=None, vis_delay=0):
@@ -99,7 +111,7 @@ def live(h, room, minutes, learn, vision=True, hearing=True, other=None, stats=N
 
 
 def test(name, h, res, **kw):
-    st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0}
+    st = {"steps": 0, "stop": 0, "any": 0, "talk": 0, "on": 0, "on2": 0, "self": [], "rest": []}
     for k in range(4):  # four rooms it never lived in
         for y0 in (0.0, 120.0, 240.0):
             hd = copy.deepcopy(h)
@@ -110,7 +122,10 @@ def test(name, h, res, **kw):
                 kw["wrong_ears"] = True
     kw.pop("wrong_ears", None)
     out = {"talk_steps": st["talk"], "on_yaw": round(st["on"] / max(1, st["talk"]), 3), "on_yaw_pitch": round(st["on2"] / max(1, st["talk"]), 3),
-           "any_on_yaw": round(st["any"] / max(1, st["steps"]), 3), "tilt_at_stop": round(st["stop"] / max(1, st["steps"]), 3)}
+           "any_on_yaw": round(st["any"] / max(1, st["steps"]), 3), "tilt_at_stop": round(st["stop"] / max(1, st["steps"]), 3), **map_knowledge(h)}
+    if getattr(h, "reaff", None) is not None and len(st.get("self", [])) > 30:
+        S = np.array(st["self"])
+        out.update({"shift_slope": round(float(np.polyfit(S[:, 1], S[:, 0], 1)[0]), 2), "change_left_over_raw": round(float(S[:, 2].mean() / S[:, 3].mean()), 2)})
     res[name] = out
     say(name, out)
 
@@ -146,8 +161,11 @@ if __name__ == "__main__":
         SimRoom.__init__ = patched
         kw = {"vision": False} if swap else {}
         test(f"{name}: at once", hc, res, **kw)
-        live(hc, SimRoom(seed=SEED + 2), RELEARN_MIN, learn=True)
-        test(f"{name}: after {RELEARN_MIN:g} min", hc, res, **kw)
+        age = 0.0
+        for a in [float(x) for x in E("RELEARN_AGES", str(RELEARN_MIN)).split(",")]:  # (01:55) exams at ages fixed beforehand
+            live(hc, SimRoom(seed=SEED + 2 + int(age)), a - age, learn=True)
+            age = a
+            test(f"{name}: after {a:g} min", hc, res, **kw)
         SimRoom.__init__ = orig
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_sim.jsonl", "a").write(json.dumps(res) + "\n")

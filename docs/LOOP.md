@@ -3471,3 +3471,8 @@ Still Kris's own:
   chance and on the walker; dark better than both); PUBLISH.md has what stands and what fell after the review. Running:
   active against passive experience (experiments/orient_passive.py, `organic-orient-passive-s0..2`); the out-of-step
   long course's last exams (`organic-orient-devlong-s0..2`).
+- 2026-12-04 01:55 **Correction**: the motor map never calibrated in the simulated room (patch match fails with that
+  camera); stage 1 map claims withdrawn; active/passive pair invalid (both heads the same function of the same film;
+  to be rebuilt with a delayed film). Mended: the map taught through the forward model (`calibrate_by_model`; smoke:
+  slope 0.33 → 0.62 in 15 min). Running: stage 1 again with the honest eye (`organic-orient-sim-honest0..2`).
+  Out-of-step long course done: 0.19 / 0.11 / 0.26 at 180 min, 0.11 / 0.07 / 0.17 at 360 (never holds).

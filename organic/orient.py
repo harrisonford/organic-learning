@@ -336,6 +336,35 @@ class CollicularHead:
         brought it, scaled to the map's T_REF."""
         if not self.vision:
             return
+        re = getattr(self, "reaff", None)
+        if re is not None and getattr(self, "calibrate_by_model", False):
+            # (2026-12-04 01:50) the map taught through the forward model: how far the view has moved over a turn is the
+            # sum of the shifts the forward model predicted from the command's copies (the displacement of one's own
+            # movements kept from their corollary discharge: Sommer & Wurtz 2002), not a match of the sites' patches
+            # (which failed with the simulated room's camera, 01:45); the site that far from the fovea moves its
+            # command toward the mean command of the turn, as before. Slip teaches the forward model, the forward model
+            # teaches the map (Jordan & Rumelhart 1992; Wolpert & Kawato 1998). No update for a displacement under half
+            # a site (so a forward model still at zero teaches nothing).
+            self.cmd_hist.append(np.asarray(cmd, np.float32))
+            sh = self.__dict__.setdefault("shift_hist", [])
+            sh.append(np.asarray(re.s, np.float32).copy())
+            if len(self.cmd_hist) > window:
+                self.cmd_hist.pop(0)
+            if len(sh) > window:
+                sh.pop(0)
+            if not self.learning:
+                return
+            gx, gy = self.grid
+            half = 0.5 * min(self.field[0] / gx, self.field[1] / gy)
+            for span in spans:
+                if len(sh) > span and len(self.cmd_hist) > span:
+                    S = np.sum(sh[-span:], axis=0)
+                    if float(np.hypot(S[0], S[1])) < half or abs(S[0]) > self.field[0] / 2 or abs(S[1]) > self.field[1] / 2:
+                        continue
+                    k = int(np.argmin((self.cell_dx.ravel() - S[0]) ** 2 + (self.cell_dy.ravel() - S[1]) ** 2))
+                    C = np.sum(self.cmd_hist[-span:], axis=0) / span * (span * self.dt / self.T_REF)
+                    self.M[k] += self.map_rate * (C - self.M[k])
+            return
         self.cmd_hist.append(np.asarray(cmd, np.float32))
         self.patch_hist.append(patches)
         if len(self.cmd_hist) > window:
