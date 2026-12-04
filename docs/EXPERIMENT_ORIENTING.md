@@ -1029,3 +1029,9 @@ The honest eye now runs in the real rooms too (experiments/orient_starss.py `REA
 it; the map and the model read directly at every test). Smoke reading on one recording lived twice: the forward
 model's slope 0.99 against the true turn (r 1.00), the map's slope 0.33 → 0.40. Three seeds running on 40 recordings
 (`organic-starss-honest0..2`).
+
+**05:28 — the honest eye in the real rooms, first reading (after the eyes' life in 40 recordings; unseen recordings,
+three directions; s0 / s1 / s2):** the motor map's yaw slope 0.70 / 0.75 / 0.77 (r 0.92-0.94; the patch match with the
+gift had reached 0.46-0.48), the forward model's shift against the true turn 0.97 / 0.89 / 0.89 (r 1.00); a speaker
+within +-15 degrees 0.15 / 0.27 / 0.24. The body is learned from real video with no gift, and better than before. The
+ears' life and its tests are running.
