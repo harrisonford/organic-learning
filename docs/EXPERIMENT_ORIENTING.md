@@ -1140,3 +1140,26 @@ strongest site lies on the talker's side (s0 / s1 / s2):
   (`organic-orient-teachern-s0..2`).
 - The swapped-ears course under fixed lamps, complete (map's side): at the 120-minute exam 0.50 / 0.79 / 0.80 after
   0.69 / 0.57 / 0.62 at 60: still unsteady, as before the lamps were fixed.
+
+**07:47 — with motor noise in proportion to the command, the honest eye at rest sees nearly as the gift; but while
+anyone talks the head is almost never at rest.** (`MOTOR_NOISE_CV=0.1`, fixed lamps, three seeds; the reading of 07:30
+repeated: locus on the talker's side, talker 15-60 degrees off the middle, s0 / s1 / s2)
+
+| picture of change | at rest (<= 0.25 deg a step) | while the head moves |
+|---|---|---|
+| the gift | 0.92 / 0.94 / 0.94 | 0.83 / 0.88 / 0.81 |
+| the previous frame placed by the true turn | 0.83 / 0.84 / 0.86 (was 0.63 / 0.67 / 0.67) | 0.61 / 0.65 / 0.60 |
+| placed by the learned model | 0.82 / 0.84 / 0.84 | 0.59 / 0.54 / 0.59 |
+| the true turn, wider fields | 0.88 / 0.91 / 0.92 | 0.64 / 0.74 / 0.63 |
+
+Mean change at a site at rest: the world's own 0.0001-0.0002, the honest eye 0.0003-0.0005 (it was 0.0010). So at
+rest the honest eye is now nearly the gift, and while moving it is still poor whatever it knows of its turn.
+But the teacher's reading with ears on (`organic-orient-teachern-s0..2`) did not change: locus on the talker's side
+0.53 / 0.54 / 0.58, because the head is at rest only 5-6% of the time someone talks (75-82 teaching moments at rest
+of about 5000). Why: a locus (and a sound always raises one) renews the turn's command every 50 ms, so while anyone
+talks the head pursues without pause; the map's commands mean "hold this for T_REF", a saccade, but only the babble was
+made of saccades and holds.
+Next (`saccadic`, an option; organic/orient.py act): a turn is a saccade of the head: a command once begun is held
+T_REF; nothing new begins until the neck reports it has come to rest; then a locus must stand out for the saccade's
+latency (0.2 s) before the next turn; what is seen while the head moves neither drives a turn nor teaches the sound's
+map (saccadic suppression). It is also what a camera on a real neck needs (a moving camera blurs).
