@@ -564,3 +564,24 @@ not a reason to fall back to one layer.
 3. Units with branches and the dendritic prediction rule; the map's template reaching back.
 4. The task that needs combining (ambiguous bands; ear asymmetry for height), and the swap with re-expression.
 5. Sizes: depth grown against units, beside focus time against units.
+
+### D5. Step 1 done: the measure, on the present head (2026-12-05 15:35)
+
+organic/depth.py (the larva study's signal cascade on a learner's own wiring; each projection scaled to its own
+strongest weight, connections under 2% of a unit's strongest input not counted) and experiments/orient_depth.py,
+on kept heads of the standard life:
+
+| head | ear to eye motor | ear to neck motor | retina to eye motor | retina to neck motor | nodes in loops |
+|---|---|---|---|---|---|
+| newborn | no route | no route | 2 | 3 | 0.03 |
+| adult, life 0 | 3 | 4 | 2 | 3 | 0.46 |
+| adult, life 1 | 3 | 4 | 2 | 3 | 0.46 |
+| adult, life 2 | 3 | 4 | 2 | 3 | 0.46 |
+
+(synapses crossed; of the ear's three to the eye, two are learned: direction cells to map, map to motor.) The tool
+reads what the construction says, which was the check. Two things worth keeping: the newborn has **no route** from
+its ears to any muscle, and the adult has one: in the cascade's terms the life grew that path (inside a projection
+that was there from birth with all its weights at zero); and the loops (map, motor units and the traces of the
+head's own commands) close only when the head has learned what its movements do to its picture. The larva's 3 to 6
+synapses and 41% in loops are in the same range, which says only that the head is not absurdly shallow in hops; its
+stages are fixed by us, and that is what the next steps change.

@@ -13,19 +13,17 @@ re-aims its hearing by sight when its world is shifted, a cat joins sight and so
 abilities appear the same way in a machine that is grown rather than trained: a learner with local learning rules,
 no backpropagation, no labels and no reward for the ability in question, whose size we raise step by step along that
 ladder of species. This paper is the first rung. A head with a camera, two microphones, an eye that jumps inside the
-camera's frame and a slow neck is born with a rough map, a drive to look at what changes, and a third of the
-strength of every movement. From its own activity it calibrates its eye and its neck, learns a reflex that holds its
-gaze while its head turns, and lets what it sees teach its ears where sounds are. In a simulated room with three
-people who walk and talk, after an hour of life it brings its gaze to whoever is talking with its camera dark, on
-six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
-its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
-side at an examination 30, 60 or 120 minutes later, on four lives of four. It carries to rooms it never lived in,
-to a second renderer, to recordings of real rooms (three lives of three) and to bodies it never had (six bodies,
-three lives each). It has 244 units and about 5,500 learned
-connections: fewer units than the worm has neurons. A head of 108 units does the same, a head of 64 does not, and
-a head of 84 does on one life in three: the ability comes in by degrees between those sizes, and a head of 756
-units does no better than one of 108. Typical controllers given the microphones' geometry, or labels, do better
-in the dark (0.39 to 0.49) and cannot recover from swapped ears. We report what is given and what is learned, and
+camera's frame and a slow neck is born with a rough map, a drive to look at what changes, and movements that fall
+short: every command moves it a third of what it should. Nothing fixes that strength: from its own activity it
+calibrates its eye and its neck, learns a reflex that holds its gaze while its head turns, and lets what it sees
+teach its ears where sounds are. In a simulated room with three people who walk and talk, after an hour of life it
+brings its gaze to whoever is talking with its camera dark: 0.29 of the talk time on average, against 0.08 for a
+control that hears another room. With its ears swapped it looks away from every talker at once (0.02), and by sight
+alone it is back at 0.29 two hours later. It carries to rooms it never lived in, to a second renderer (0.31), to
+recordings of real rooms (0.25 against 0.10) and to bodies it never had. It has 244 units and about 5,500 learned
+connections: fewer units than the worm has neurons. The ability comes in by degrees with size: 0.09 with 64 units
+(its control's level), 0.19 with 84, 0.28 with 108, and no more with 756 (0.31). Typical controllers given the
+microphones' geometry, or labels, do better in the dark (0.42 on average) and cannot recover from swapped ears. We report what is given and what is learned, and
 the faults we found on the way, one of which sat under every earlier result.
 
 ## 1. The idea: abilities that appear with size

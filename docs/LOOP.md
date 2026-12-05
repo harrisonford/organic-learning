@@ -3889,3 +3889,13 @@ Still Kris's own:
   with branches, the dendritic prediction rule, the map's template reaching one stage back; (4) a task that needs
   combining (ambiguous bands, ear asymmetry) and the swap with re-expression; (5) depth grown against size.
   Still running for the film's charts: curveL (at 60 of 120 min at 15:07), 444 units, 2,740, 6,004.
+- 2026-12-05 15:36 Kris on the paper's abstract: "a third of the strength of every movement" read as effort being
+  fixed (it is where the gains are born; they are learned), and "six lives of six" is confusing: averages only in
+  the abstract. Both changed in the draft and the Doc (with the life's curve sentence and the gap paragraph, which
+  the Doc lacked). He asked what became of the pain/lactate mechanism: organic/body.py (metabolites, heat, fatigue;
+  effort, fatigue, ache and hot channels; actor-critic) was built on 2026-12-03 for the earlier neck-only head and
+  ended as an honest negative (yoked and replayed controls matched the learner); the present head (eye in orbit,
+  2026-12-04/05) does not carry it and the paper does not mention it. **Queued with the depth work**: the body's
+  cost back in the head (a movement and a synapse both cost; that cost is what biology prunes by), with stakes.
+  Depth step 1 done: organic/depth.py, experiments/orient_depth.py (newborn: no route from ear to muscle; adults:
+  3 synapses to the eye's motor, 4 to the neck's; RESEARCH_DEPTH.md D5). Next: step 2, the exuberant scaffold.
