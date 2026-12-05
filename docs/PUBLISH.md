@@ -693,3 +693,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   as a reading, not as an improvement; (d) limits to state: the reflex is still one strength by default and is
   pulled between poses (0.6-0.9 in the lives' own tests); under a plain ceiling it is lost and learned again; the
   teacher cannot tell "nothing to see" from "nothing moved".
+- **2026-12-05 07:11, a seed is not a life** (method, for the paper): the same seed, code and settings give the same
+  head at birth and different lives after (reflex 0.24 or 0.69 after the same 30 minutes; gaze on the talker in the
+  dark 0.27 or 0.29). Traced: the GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one
+  grey level, at a small moving shape), and a life amplifies it. *For the paper*: report lives, not seeds; state the
+  number of lives and that runs are not bit-reproducible; judge a change over lives or from an imposed state; and
+  the within-seed spread (the same seed run again) is a control to show beside the between-seed spread: so far they
+  are about the same size, which says the spread between lives is mostly a life's own chance, not its room.
+  Withdrawn: 03:50's "two runs of a seed are the same life until the ears open".

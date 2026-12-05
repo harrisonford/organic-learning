@@ -2229,7 +2229,7 @@ twice; counts over seeds and the escape test (which starts every head from an im
 Being searched: two runs of the same eyes' life with every weight hashed each ten seconds (`organic-gaze-det-a`,
 `-b`), to see when they part and in what first.
 
-### 2026-12-05 07:12 — why one seed gives several lives: the GPU's drawing is not exact to the last digit
+### 2026-12-05 07:11 — why one seed gives several lives: the GPU's drawing is not exact to the last digit
 
 Two runs of seed 2's eyes' life, every weight hashed each ten seconds (`organic-gaze-det-a`, `-b`): the pictures
 part between 20 and 30 seconds of life, with the world (where the people are), the pose and every weight still
