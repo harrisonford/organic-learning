@@ -147,8 +147,27 @@ def _scene(H, W, n_people=3):
         lamp.CreateIntensityAttr(float(os.environ.get("ISAAC_LAMP", 30000.0)))
         lamp.AddTranslateOp().Set(Gf.Vec3d(Wd * a, D * b, 2.8))
     cam = Camera(prim_path="/World/eye", position=np.array(HEAD, float), frequency=20, resolution=(W, H), orientation=_quat(0.0, 0.0))
+    outside = None
+    if os.environ.get("ISAAC_OBSERVER") == "1":
+        # (2026-12-05 10:00; for filming only: experiments/orient_gaze_film_isaac.py) the head made visible and a second
+        # camera that looks at the room from a corner. The head's body is a box and two small spheres (its
+        # microphones), all placed behind its own lens and to its sides, outside its own field, so that its own picture
+        # is what it is in every life. Off unless asked for: no life is run with this.
+        body = world.scene.add(VisualCuboid(prim_path="/World/head_body", name="head_body", position=np.array(HEAD, float), scale=np.array([0.16, 0.12, 0.10]), color=np.array([.92, .92, .95])))
+        mics = [world.scene.add(VisualSphere(prim_path=f"/World/head_mic{k}", name=f"head_mic{k}", position=np.array(HEAD, float), radius=0.035, color=np.array([.95, .55, .15]))) for k in range(2)]
+        post = world.scene.add(VisualCuboid(prim_path="/World/head_post", name="head_post", position=np.array([HEAD[0], HEAD[1], (HEAD[2] - 0.15) / 2]), scale=np.array([0.02, 0.02, HEAD[2] - 0.15]), color=np.array([.5, .5, .55])))
+        OW, OH = OBSERVER["size"]
+        ocam = Camera(prim_path="/World/observer", position=np.array(OBSERVER["at"], float), frequency=20, resolution=(OW, OH), orientation=_quat(OBSERVER["yaw"], OBSERVER["pitch"]))
+        outside = {"body": body, "mics": mics, "post": post, "cam": ocam}
     world.reset()
     cam.initialize()
+    if outside is not None:
+        oc = outside["cam"]
+        oc.initialize()
+        va_o = oc.get_horizontal_aperture() * OBSERVER["size"][1] / OBSERVER["size"][0]
+        oc.set_vertical_aperture(va_o)
+        oc.set_focal_length(va_o / (2.0 * np.tan(np.radians(OBSERVER["fov_v"] / 2.0))))
+        oc.set_clipping_range(0.05, 50.0)
     # the same field as the MuJoCo eye: 80 degrees from top to bottom, square points
     ha = cam.get_horizontal_aperture()
     va = ha * H / W
@@ -157,8 +176,13 @@ def _scene(H, W, n_people=3):
     cam.set_clipping_range(0.05, 50.0)
     for _ in range(30):
         world.step(render=True)
-    _SC = {"world": world, "cam": cam, "furniture": furniture, "people": people, "looks": 0, "hot": 0.0, "waited": 0.0}
+    _SC = {"world": world, "cam": cam, "furniture": furniture, "people": people, "looks": 0, "hot": 0.0, "waited": 0.0, "outside": outside, "outside_frame": None}
     return _SC
+
+
+# the outside camera of the film (ISAAC_OBSERVER=1): where it stands, where it looks (degrees), its picture's size and
+# its field from top to bottom
+OBSERVER = {"at": (0.35, 0.35, 2.55), "yaw": 39.0, "pitch": -22.0, "size": (800, 450), "fov_v": 62.0}
 
 
 def gpu_temperature():
@@ -203,9 +227,20 @@ class IsaacRoom(SimRoom):
             body.set_world_pose(position=np.array([x, y, 0.9 + z]))
             face.set_world_pose(position=np.array([x, y, 1.5 + z]))
         sc["cam"].set_world_pose(position=np.array(HEAD, float), orientation=_quat(self.yaw + self.mount_yaw, self.pitch))
+        if sc.get("outside") is not None:  # the visible head follows the neck: behind the lens, microphones at its sides
+            y, p = np.radians(self.yaw + self.mount_yaw), np.radians(self.pitch)
+            fwd = np.array([np.cos(p) * np.cos(y), np.cos(p) * np.sin(y), np.sin(p)])
+            left = np.array([-np.sin(y), np.cos(y), 0.0])
+            q = _quat(self.yaw + self.mount_yaw, self.pitch)
+            o = sc["outside"]
+            o["body"].set_world_pose(position=np.array(HEAD, float) - 0.09 * fwd, orientation=q)
+            for k, sgn in enumerate((1.0, -1.0)):
+                o["mics"][k].set_world_pose(position=np.array(HEAD, float) - 0.06 * fwd + sgn * 0.09 * left)
         for _ in range(self.RENDERS):
             sc["world"].step(render=True)
         img = sc["cam"].get_rgba()
+        if sc.get("outside") is not None:
+            sc["outside_frame"] = np.asarray(sc["outside"]["cam"].get_rgba())[..., :3].copy()
         sc["looks"] += 1
         if sc["looks"] % 400 == 0:
             t = gpu_temperature()
