@@ -694,6 +694,11 @@ class Reafference:
         c = np.asarray(cmd, np.float64)
         self.tr = self.decay[:, None] * self.tr + (1 - self.decay)[:, None] * c[None, :]
         self.u = self.tr.ravel()
+        if getattr(self, "field", None) is not None:
+            # (2026-12-05 04:06) a gain field: the model's weights are a blend of several sets, each for a range of
+            # some felt quantity (`field`: how much each set counts now, summing to one); see `change`
+            self.g = np.asarray(self.field, np.float64)
+            self.F = np.tensordot(self.g, self.Fg, 1)
         c = 2.0 * max(self.scales)
         self.s = np.clip(self.F @ self.u, -c, c)  # (04:25) no shift is predicted beyond twice what the motion detectors span
         return self.s
@@ -789,6 +794,13 @@ class Reafference:
                     e[ax] += r
             self.slip = e
             uu = float(self.u @ self.u)
+            if getattr(self, "field", None) is not None and getattr(self, "g", None) is not None:
+                # each set is taught and fades as far as it was in use for the prediction being corrected
+                g = self.g
+                self.Fg -= self.rate * g[:, None, None] * np.outer(e, self.u)[None] / (0.02 + float(g @ g) * uu)
+                self.Fg *= 1.0 - getattr(self, "forget", 2e-4) * uu / (0.02 + uu) * g[:, None, None]
+                self.F = np.tensordot(g, self.Fg, 1)
+                return cm.astype(np.float32)
             self.F -= self.rate * np.outer(e, self.u) / (0.02 + uu)
             if sis or mirror:
                 # ... and synapses fade as far as they are in use (the same measure as the rule's own): through the long

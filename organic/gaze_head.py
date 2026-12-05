@@ -189,6 +189,24 @@ class GazeHead:
         self.re_n.rate = 0.03
         self.re_n.F[:] = 0.0  # born without the reflex (call before the head has lived)
 
+    def reflex_by_elevation(self, n=5, spread=15.0):
+        """(2026-12-05 04:06; an option, off unless called before the head has lived) The reflex's strength may differ
+        with how high the gaze points: its weights become `n` sets, for ranges of the gaze's elevation (the neck's tilt
+        felt plus the eye's place in its orbit, from 60 degrees down to 60 up), blended by how near the elevation is to
+        each; every set born alike and taught by the same slip. Why: the neck's pan turns about the vertical, so the
+        picture's shift for a turn falls as the gaze rises or drops (measured: 1.00 of the turn level, 0.77 at the
+        tilt's stop, 0.57 with the eye up as well; docs/EXPERIMENT_ORIENTING.md 04:03), and one strength was being
+        pulled between them. Given: that the weights may differ by elevation. Learned: what they are."""
+        r = self.re_n
+        r.centres, r.spread = np.linspace(-60.0, 60.0, n), float(spread)
+        r.Fg = np.repeat(r.F[None], n, 0).copy()
+        r.field = self._elevation_field()
+
+    def _elevation_field(self):
+        r = self.re_n
+        g = np.exp(-0.5 * ((self.neck_pitch + self.eye.pitch - r.centres) / r.spread) ** 2)
+        return g / g.sum()
+
     # the gaze, from the room's axes
     @property
     def gaze_yaw(self):
@@ -314,6 +332,8 @@ class GazeHead:
             cmd_n[1] *= max(0.0, float((self.neck_pitch - (want - asked)) / asked)) if abs(asked) > 1e-9 else 0.0
             self.vn[1] = 0.0
         # the reflex: the eye turns back by what the neck's movement is predicted to do to the view
+        if getattr(self.re_n, "field", None) is not None:
+            self.re_n.field = self._elevation_field()
         s_n = self.re_n.sent(cmd_n)
         self.re_n.applied = np.zeros(2)
         if self.vor_on:

@@ -19,7 +19,13 @@ for f in sorted(sys.argv[1:]):
     # with the neck tilted, a turn about the upright shifts the picture's middle by the turn times the tilt's cosine
     # (and rolls it): that is the turn the reflex has to answer (the first readings, against the raw turn, read a
     # perfect reflex as 0.9 with 0.1-0.15 left)
-    turn = turn * np.cos(np.radians(pit))
+    # (2026-12-05 04:08) ... and where the eye itself looks up or down in its orbit the shift across is smaller again:
+    # the turn times cos(tilt + eye's elevation) / cos(eye's elevation) (measured in the room: 1.00 level, 0.77 at the
+    # tilt's stop, 0.57 with the eye 17 degrees up as well). `turn` is now that; and the reflex is read apart for the
+    # gaze near level (within 15 degrees) and well off it (beyond 30)
+    ep = c("eye_pitch")
+    elev = pit + ep
+    turn = turn * np.cos(np.radians(elev)) / np.cos(np.radians(ep))
     out = [f.split("reflex_")[-1][:-4].ljust(16)]
     first = None
     for i in range(0, len(S), 1200):
@@ -39,6 +45,11 @@ for f in sorted(sys.argv[1:]):
             if len(k) > 50:
                 res.append(np.sqrt(((turn[k] - pred[k]) ** 2).mean() / (turn[k] ** 2).mean()))
                 sl.append(np.polyfit(turn[k], pred[k], 1)[0])
+        by = []
+        for lab, kk in (("level", np.abs(elev[idx]) < 15), ("off level", np.abs(elev[idx]) > 30)):
+            k = idx[kk & (np.abs(turn[idx]) > 0.3)]
+            by.append(f"{lab} {np.polyfit(turn[k], pred[k], 1)[0]:.2f} (left {np.sqrt(((turn[k] - pred[k]) ** 2).mean() / (turn[k] ** 2).mean()):.2f}, {len(k)} steps)" if len(k) > 50 else f"{lab} -")
+        out.append(f"{nm}: reflex by the gaze's elevation: {', '.join(by)}")
         out.append(f"{nm}: left {np.mean(res):.2f} (worst {np.max(res):.2f}) slope {np.mean(sl):.2f} | neck gain {ng[idx].mean():.2f}+-{ng[idx].std():.2f} [{ng[idx].min():.2f},{ng[idx].max():.2f}]"
                    f" | steady {g[idx].mean():.2f}+-{g[idx].std():.2f} min {g[idx].min():.2f} | at tilt stop {(np.abs(pit[idx]) > 39.9).mean():.2f}")
     print(" ; ".join(out))

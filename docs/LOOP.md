@@ -3683,3 +3683,13 @@ Still Kris's own:
   inverted); GPU hottest 62 C. Running: `organic-gaze-trap-s0`, `-s2` (the lost lives read step by step),
   `isaac-gaze-m` (seed 1 of 3, then head-centred 0-1), v8 head-centred tails. Next: read the trap, give a following
   an end of its own (biology first: what ends a head movement), rerun six seeds; bodies and swap wait for that.
+- 2026-12-05 04:12 The trap read and mended: at the tilt's stop the reflex is untaught within 20 s (one strength for
+  every pose, though a tilted head needs about half; and the plain ceiling reads as "no shift"), and a following
+  ended only by the reflex. Now the neck feels its turn (`feel_turn`, default): a following ends of its own, the
+  neck's gain is taught by the turn felt (it settles at 1.03, not 1/reflex). Seeds 0 and 2 live through their eyes'
+  life with it. Teacher candidates measured, not built (fovea weighting: nothing; contrast floor: partial). Option
+  built, off by default: the reflex's weights by the gaze's elevation (`reflex_by_elevation`, FIELD=5). Running:
+  `organic-gaze-v9-s0..5` (standard lives with the felt turn), `organic-gaze-trapB-s0,-s2`, `organic-gaze-field-s0..2`
+  (FIELD=5, step by step), `isaac-gaze-m` (seed 1 began before the change; GPU 60 C). Next: read v9 (all six alive?)
+  and the field against one strength with experiments/orient_gaze_reflex_read.py (level / off level); then bodies
+  and swap with the head that results; update docs/ORIENTING.md and docs/PUBLISH.md with the night's account.

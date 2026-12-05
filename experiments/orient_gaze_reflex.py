@@ -88,6 +88,8 @@ def live(h, room, minutes, hearing, tag, rows):
                "neck_gain": k["neck_gain_yaw"], "eye_model": k["eye_model_slope"], "eye_map": k["eye_map_slope_yaw"],
                "steady_gain": round(steady(h), 2), "F_norm": round(float(np.linalg.norm(h.re_n.F)), 3), "neck_yaw_speed": round(float(abs(h.vn[0])), 1),
                "last_moves_turn_vs_asked": ends[-3:]}
+        if getattr(h.re_n, "field", None) is not None:  # each set's strength for a steady pan (1 = the whole turn)
+            row["reflex_by_elevation"] = [round(float(f[0, 0::2].sum() / (60.0 * h.neck_gain * DT)), 2) for f in h.re_n.Fg]
         rows.append(row)
         say(json.dumps(row))
 
@@ -117,6 +119,8 @@ if __name__ == "__main__":
         h.re_n.rate = float(E("RATE"))  # the reflex's rate of learning (0.03 as the eye's own model)
     if E("FORGET"):
         h.re_n.forget = float(E("FORGET"))  # the fading of the reflex's model (2e-4 a step in use)
+    if E("FIELD"):
+        h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) the reflex's weights in sets by the gaze's elevation
     if E("BORN") == "1":
         # (2026-12-05 02:28) the standard life's start: its examination at birth comes first (experiments/orient_gaze.py);
         # the head itself is not touched by it, yet lives differ with and without it (seed 5 comes apart only with it)
@@ -128,5 +132,5 @@ if __name__ == "__main__":
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "forget": E("FORGET"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
     if E("DUMP") == "1":
-        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}{'_ft' + E('FEEL_TURN') if E('FEEL_TURN') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
+        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}{'_ft' + E('FEEL_TURN') if E('FEEL_TURN') else ''}{'_field' + E('FIELD') if E('FIELD') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
     say("DONE")
