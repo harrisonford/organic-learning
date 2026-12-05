@@ -2535,3 +2535,22 @@ head of 2026-12-04, on none of three. The reflex 0.97-1.0 and the neck's gain 1.
 *Typical controllers, complete* (three seeds): cross-correlation + controller 0.39, 0.49, 0.38 dark; 0.07, 0.07, 0.13
 control; 0.03, 0.01, 0.05 swapped. Linear map with labels 0.40, 0.44, 0.38; 0.06, 0.07, 0.14; 0.06, 0.01, 0.04.
 Network with labels 0.43, 0.46, 0.41; 0.08, 0.10, 0.12; 0.00, 0.00, 0.03. Oracle 0.66, 0.67, 0.67.
+
+### 2026-12-05 11:39 — what the gap to the classical controller is made of (first life)
+
+The classical controller was given two things the head has to learn: where a sound is, and a body that is right.
+Crossing them (experiments/orient_gap.py; the film life's kept adult, the standard examination's rooms, camera dark):
+
+| hearing | body | gaze on the talker |
+|---|---|---|
+| the head's own (its learned map) | the head's own (learned gains, learned reflex) | 0.29 |
+| classical (cross-correlation, known geometry) | the head's own | 0.34 |
+| the head's own | ideal (true gains, a perfect reflex) | 0.37 |
+| classical | ideal | 0.41 |
+
+Both parts count and they add up (0.05 for the hearing, 0.08 for the body, 0.12 for both). The larger part is the
+body: the head's own learned hearing, given a body that is right, reaches 0.37, nine tenths of the classical
+controller's 0.41. So most of what the head loses to an engineered controller it loses in moving (its reflex at
+0.5-0.9 of the turn, its neck's following), not in knowing where the voice is. One life; the same on two more kept
+adults is queued (`organic-gaze-keep-s1`, `-s2`, then `organic-gaze-gap-s12`). If it holds, the next work on the
+head is its reflex (one strength for all poses), not its ears.
