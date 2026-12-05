@@ -12,6 +12,7 @@ CAP = {"fig_ladder.png": "Neurons, and what animals do with them. This paper's h
        "fig_swap.png": "Ears swapped. Gaze on the talker in the dark at the ages examined, three lives. The band is the controls' range.",
        "fig_geometry.png": "The reflex's learned strength by how high the gaze points, three lives, and the cosine the geometry gives.",
        "fig_size.png": "Gaze on the talker in the dark (blue) and the control (grey) for heads of several sizes.",
+       "fig_architecture.png": "The head. Grey: given at birth. Blue: learned by a local rule. Orange: what teaches each learned part.",
        "fig_escape.png": "Heads put into the state that trapped lives: how many of six leave it."}
 paras, out, done = src.split("\n\n"), [], set()
 for p in paras:

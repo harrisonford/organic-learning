@@ -91,6 +91,81 @@ detector), which answers exactly nothing on a still picture. That sentence cost 
 and 5,476 learned connections. A unit here is a rate unit, not a neuron, and stands for many. Counted as it is, the
 head sits below the worm on Figure 1.
 
+### The units and their dynamics
+
+*Figure 7, `emergence/fig_architecture.png`, is the whole head.* Everything runs in steps of 50 ms. There are six
+kinds of unit; each is a rate unit (a number that stands for the activity of a small population), and each is
+described here by what it computes in one step.
+
+**Sites of the eye's window (160).** A grid of 16 by 10 places, 3.75 by 4 degrees apart, each reading the light at
+its place in the camera's frame. What a site passes on is not the light but its *change that the eye's own movement
+does not explain*: the light now, less the light a step ago read where the forward model says the picture came
+from. An eye that predicts its own movement well sees a still room as still while it moves.
+
+**Motion detectors (the teacher's sense).** Pairs of mirrored correlators, after Hassenstein and Reichardt, at four
+distances (1, 3, 6 and 12 degrees) along each axis. One half-detector compares the light now at a point with the
+light before at a point a little further one way; its mirror compares the other way; the detector's answer is their
+difference over their sum, between -1 and 1, pooled over the window. Summed over the distances this is the *slip*:
+which way, and roughly how much, the picture still moves after the predicted shift is taken out. On a still picture
+the two halves are equal and the answer is exactly zero.
+
+**Direction cells of the ears (32).** Each ear's sound of the last 50 ms is split into 16 bands (150 to 7,900 Hz);
+the input is the level difference between the ears in each band. A direction cell is a random weighted sum of the 16
+differences plus a random threshold, cut at zero; the 32 are normalised together, and each then gives its departure
+from its own slow average (about 50 s), so that what every sound shares excites nothing. They are born random and
+never change: they are not tuned to directions, they only differ from one another.
+
+**The map (160 sites, the same grid).** A site's excitation is what it sees changing, raised where a sound agrees:
+`e = change x (1 + sound) + 0.3 x sound`, and `e = sound` in the dark. `sound` at a site is the direction cells'
+activity through the learned sound map, with each site's incoming weights held to one norm (synaptic scaling) so
+that the sites taught most do not win by size; two ears without pinnae tell no height, so a sound excites the two
+rows at the eye's own level. Sites compete: the map acts only if its peak stands above four times its median, and
+then a site counts by its excitation to the eighth power, which leaves one locus.
+
+**The saccade generator.** A locus must stand out for 0.2 s (the rise to threshold of the colliculus's build-up
+cells). Then the command at the locus, the weighted mean of the sites' learned commands, is sent as a burst of 0.1 s;
+during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression). When nothing
+stands out, a spontaneous saccade is made in a random direction, up to 15 degrees, followed by a hold of about 0.6 s;
+and the gaze is held, with no spontaneous saccade, while the sites at the fovea have been more active over the last
+second than the map as a whole (the fixation zone). The eye is a first-order plant: each step its speed goes 80% of
+the way to what the command asks, up to 400 degrees a second, inside its orbit. Commands carry noise in proportion
+to their size (a tenth).
+
+**The neck and the reflex.** When the eye rests more than 15 degrees from the middle of its orbit, the neck turns
+toward where the eye looks: its command is the eye's place times the neck's learned gain, renewed every step; the
+neck is slow (each step 30% of the way to the commanded speed, at most 60 degrees a second). The movement ends when
+the eye is back within 5 degrees of the middle or when the neck feels it has turned as far as the eye was out. All
+the while the reflex turns the eye back by what the neck's command is predicted to do to the picture, so that the
+gaze stays where it was while the head comes round under it.
+
+### The learning rules
+
+Each rule uses only what is present at the connection it changes; none sends an error back through another part.
+
+| what | rule, in one step | who teaches |
+|---|---|---|
+| the eye's forward model `F` (2 x 8 weights) | copies of the last commands at four time constants (10 to 300 ms) make a vector `u`; the predicted shift is `F u`; then `F <- F - 0.03 x slip x u / (0.02 + u.u)` | the slip left in the picture |
+| the eye's motor map `M` (160 commands) | over the last 0.5 and 1.5 s, the summed predicted shifts say which site's place the view moved by; that site's command moves a twentieth of the way to the mean command sent over that time | its own movements, through the forward model |
+| the reflex `Fn` (2 x 8 weights) | as the forward model, with copies of the neck's command (50 to 400 ms) and rate 0.01, taught only while the eye itself is at rest | the slip left while the neck turns |
+| the neck's gain `Wn` (2 x 2) | at the end of a movement, `Wn <- Wn + 0.1 x (C - Wn D) D' / (D.D)`, with `C` the command sent and `D` the turn felt | the turn the neck feels |
+| the sound map `A` (32 x 160) | while the eye is at rest and one place in view stands out as something sounds: `A <- A + 0.02 x s v' - 0.0005 x A`, with `s` the direction cells and `v` the sharpened locus | what is seen changing while it sounds |
+
+Two things follow from the last row. The ears are taught only by coincidence with sight, so a head that never sees
+has no teacher for them (section 3, raised blind). And when the ears are swapped the same rule goes on writing, now
+with the new ears' cells, while the old weights decay: the map is rewritten by living, with nothing told to it.
+
+### One moment of its life
+
+Someone to the left begins to talk while the head looks ahead. The left ear is louder in most bands; a pattern of
+direction cells departs from its average; through the sound map it excites sites on the left of the map's middle
+rows. If the camera is on and the talker's face moves there, sight and sound agree and that locus stands out twice
+over. After 0.2 s the saccade generator fires the command stored at that locus and the eye jumps; the forward model
+predicts the jump's shift, so the room does not appear to move. The eye now rests 20 degrees left in its orbit: the
+neck begins to turn left, the reflex turns the eye right by as much, the gaze stays on the face, and the movement
+ends with the eye near the middle of its orbit and the head facing the talker. Whatever was wrong in any of this
+(the jump fell short, the picture slipped while the neck turned, the neck turned too far) is exactly what teaches
+the next one.
+
 **The world.** A room of 6 by 5 by 3 metres with textured walls, furniture and three people who walk and talk in
 turns, drawn by MuJoCo from the head's camera; the sound is real recorded speech carried to the two microphones
 through the room's acoustics (pyroomacoustics). The same room is also drawn by Isaac Sim behind the same interface.
@@ -126,8 +201,14 @@ readings. Nothing in the head was told what a voice is or where one was.
 
 **A sense taken away.** Cut the camera of an adult and it orients as well by ear (0.27 to 0.31) as with both
 senses (0.28 to 0.33). Cut its ears and it falls to 0.09 to 0.14: in this room, orienting to a talker is done by
-ear, and sight's part was to teach the ear. A head that lives its whole life with the camera dark has no teacher
-for its ears: [running: three lives raised blind, three raised deaf].
+ear, and sight's part was to teach the ear.
+
+**A sense never had.** A head that lives its whole hour with the camera dark has ears and no teacher for them, and
+no slip to calibrate anything by. After that hour it is where it was born: its eye's map still asks for a third of
+the turn (0.33), its reflex is at its inborn third, and with both senses switched on for the first time it looks at
+a talker 0.07, 0.08 and 0.11 of the talk time, as a newborn does [three lives; their dark test and control, and
+three lives raised deaf, running]. Sound alone, in this head, teaches nothing: what a sound *means* (a place to
+look) is given to it by sight.
 
 **A sense changed: the ears swapped** (*Figure 3, `emergence/fig_swap.png`*). Copies of the adult live on with the
 wires of the two ears exchanged, and are examined in the dark at ages fixed beforehand.
@@ -177,6 +258,29 @@ and there is nothing there to learn from. Nobody told the head a cosine. This re
 exact near level and changes nothing in how often the gaze is on the talker (0.29 and 0.29), so we report it as a
 reading of what was learned, not as an improvement.
 
+**Against typical controllers** [running]. The same room, the same examinations and the same measure, for what an
+engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
+a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
+talker's true direction: the ceiling for this body in this room, where talkers change, walk and stand behind the
+head. (2) The classical controller: the delay between the microphones by generalised cross-correlation with phase
+transform, turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
+small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
+16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
+swapped, where none of them can do anything: nothing in them learns while they run.
+
+| system | given from outside | camera dark | control | ears swapped | after living with them |
+|---|---|---|---|---|---|
+| this head | the layout of section 2 | 0.27-0.31 | 0.06-0.13 | 0.01-0.02 | 0.27-0.31 (by the 120-minute examination) |
+| oracle | the talker's direction | [running] | | | |
+| cross-correlation + controller | microphone geometry, body's gains | [running] | [running] | [running] | cannot change |
+| linear map with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
+| network (backprop) with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
+
+How this sits beside published systems (robots that localise by cross-correlation, robots that learn an audio-motor
+map from vision, models of the owl's tectum, deep networks for sound localisation in real rooms): [being surveyed;
+most report an error in degrees on a still head, not time on a talker, so the contrast will be of kind (what is
+given, what adapts) more than of number].
+
 ## 4. Does it generalise?
 
 Against the three conditions of section 1:
@@ -188,7 +292,7 @@ Against the three conditions of section 1:
 | rooms, people, voices never met | every examination is in rooms never lived in | yes |
 | a sense removed | camera dark: as good as both senses | yes |
 | a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
-| a sense never had | raised blind, raised deaf | [running] |
+| a sense never had | raised blind, raised deaf | raised blind: nothing is learned, as expected with no teacher (three lives; controls running); raised deaf [running] |
 | the body changed | six bodies never met | three of six so far, each absorbed on three lives of three [running] |
 | another renderer | Isaac Sim | two lives of two so far |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | one life of one so far (0.32 against 0.11) [running]; the robot is next |

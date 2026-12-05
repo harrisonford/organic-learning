@@ -112,3 +112,37 @@ if len(pts) > 1:
     ax.set_ylim(0, 0.4); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=13)
     save(fig, "fig_size.png")
 print(sorted(os.listdir(OUT)), {u: (len(d), len(c)) for u, (d, c) in pts.items()})
+
+# 7. the architecture: three lanes; what is given (grey), what is learned (blue), and under each learned part what teaches it
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+fig, ax = plt.subplots(figsize=(14, 7.8)); ax.set_xlim(0, 14); ax.set_ylim(-0.2, 7.7); ax.axis("off")
+BW, BH = 2.1, 0.95
+X = [0.2, 2.5, 4.8, 7.1, 9.4, 11.7]
+def box(c, y, text, learned=False, taught=None):
+    ax.add_patch(FancyBboxPatch((X[c], y), BW, BH, boxstyle="round,pad=0.03,rounding_size=0.12", fc="#14161a", ec=BLUE if learned else MUTED, lw=2.4 if learned else 1.3))
+    ax.text(X[c] + BW / 2, y + BH / 2, text, ha="center", va="center", fontsize=10.5, color=FG)
+    if taught:
+        ax.text(X[c] + BW / 2, y - 0.2, "taught by " + taught, ha="center", va="top", fontsize=9.5, color=ORANGE)
+def arrow(a, b, rad=0.0, label=None, lpos=None):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=14, color=MUTED, lw=1.5, connectionstyle=f"arc3,rad={rad}"))
+    if label:
+        ax.text(lpos[0], lpos[1], label, fontsize=9.5, color=MUTED, ha="center")
+def right(c, y):
+    arrow((X[c] + BW + 0.04, y + BH / 2), (X[c + 1] - 0.04, y + BH / 2))
+S, Hh, B, T = 4.6, 2.7, 0.7, 6.4  # the lanes: sight, hearing, the body; and the forward model above
+ax.text(0.2, S + BH + 0.2, "SIGHT", color=MUTED, fontsize=10); ax.text(0.2, Hh + BH + 0.2, "HEARING", color=MUTED, fontsize=10); ax.text(0.2, B + BH + 0.2, "THE NECK", color=MUTED, fontsize=10)
+box(0, S, "camera\n113 x 80 deg"); box(1, S, "eye's window\n160 sites"); box(2, S, "motion detectors\n(mirrored pairs)")
+box(3, S, "the map\n160 sites compete"); box(4, S, "motor map\na command a site", True, "where its own\nsaccades took the view"); box(5, S, "the eye\n(saccades)")
+for c in range(5):
+    right(c, S)
+box(0, Hh, "two microphones\n16 bands each"); box(1, Hh, "32 direction cells\n(random mixtures)"); box(2, Hh, "sound map\n32 x 160 weights", True, "what is seen changing\nwhile it sounds")
+right(0, Hh); right(1, Hh); arrow((X[2] + BW + 0.04, Hh + BH * 0.7), (X[3] + 0.3, S - 0.04), 0.0, "a sound excites\nthe map too", (7.0, 3.85))
+box(2, T, "eye's forward model", True, None); ax.text(X[2] + BW / 2, T + BH + 0.12, "taught by the slip it leaves", ha="center", va="bottom", fontsize=9.5, color=ORANGE)
+arrow((X[5] + BW / 2, S + BH + 0.04), (X[2] + BW + 0.04, T + BH / 2), 0.25, "a copy of the eye's command", (9.6, 6.95))
+arrow((X[2] + BW / 2, T - 0.04), (X[2] + BW / 2, S + BH + 0.04), 0.0, "its own movement\ntaken out", (4.55, 5.75))
+box(1, B, "the eye rests far\nfrom its orbit's middle"); box(2, B, "neck's gain", True, "the turn the neck feels"); box(3, B, "the neck\n(slow; feels its turn)"); box(4, B, "reflex: neck to eye", True, "the slip left while\nthe neck turns")
+right(1, B); right(2, B); right(3, B)
+arrow((X[4] + BW + 0.04, B + BH / 2), (X[5] + BW / 2, S - 0.04), 0.3, "turns the eye back,\nso the gaze stays", (12.9, 2.3))
+ax.text(0.2, 0.02, "grey: given at birth        blue: learned, by a rule that uses only what is at that connection        orange: what teaches it", fontsize=11, color=MUTED)
+save(fig, "fig_architecture.png")
+print("fig_architecture.png")
