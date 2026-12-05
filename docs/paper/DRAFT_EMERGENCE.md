@@ -198,7 +198,10 @@ and 0.94 to 1.05 by the end; its forward model predicts 0.94 to 0.97 of its own 
 A newborn scores 0.08 to 0.12. With the camera dark the adult is on the talker three to five times as often as its
 control, on six lives of six; a second set of six lives with the sound's map kept in the head's coordinates gives
 0.27 to 0.29 against 0.07 to 0.14. Read directly, the learned map points to the talker's side in 0.71 to 0.87 of
-readings. Nothing in the head was told what a voice is or where one was.
+readings. Nothing in the head was told what a voice is or where one was. Examined in the dark as its life with
+ears goes on (three lives, at ages fixed beforehand), it is at chance (0.08) before any sound, at 0.16 to 0.24
+after two minutes and at 0.28 to 0.29 at thirty; not smoothly: one life passes below chance at five minutes, its
+map pointing the wrong way for a while, and is back by fifteen.
 
 **A sense taken away.** Cut the camera of an adult and it orients as well by ear (0.27 to 0.31) as with both
 senses (0.28 to 0.33). Cut its ears and it falls to 0.09 to 0.14: in this room, orienting to a talker is done by
@@ -276,8 +279,11 @@ swapped, where none of them can do anything: nothing in them learns while they r
 its gaze 0.66 to 0.67 of the talk time: that is the ceiling. The engineered and the supervised controllers reach
 0.38 to 0.49, this head 0.27 to 0.31, with nothing told to it about its microphones and no label. With the ears swapped
 every one of them looks away from the talker (0.00 to 0.06) and stays so; this head is back by the 120-minute
-examination. The baselines were also given right motor gains and a perfect reflex, which the head has to learn, so
-part of the gap may be the body and not the hearing.
+examination. The baselines were also given right motor gains and a perfect reflex, which the head has to learn.
+Crossing the two on three adults says what the gap is made of: the classical hearing driving the head's own learned
+body reaches 0.34, 0.43 and 0.34 (the heads as they are: 0.29, 0.30, 0.28), and the head's own learned hearing
+driving the ideal body 0.37, 0.38 and 0.36 (classical hearing with the ideal body, in the same rooms: 0.41, 0.48,
+0.40). Each part is worth about a quarter of the head's level, and neither is the whole gap.
 
 | system | given from outside | camera dark | control | ears swapped | after living with them |
 |---|---|---|---|---|---|

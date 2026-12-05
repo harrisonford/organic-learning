@@ -53,6 +53,24 @@ def project(pt):
     return OW / 2 - O_F * float(v @ O_LEFT) / z, OH / 2 - O_F * float(v @ O_UP) / z
 
 
+RAW = E("FILM_RAW") == "1"  # (2026-12-05 13:05; Kris: no text burnt into the film) the outside view alone, and beside
+# it what a later edit needs to draw anything over it: experiments/orient_film_compose.py
+
+
+def frame_raw(room, h, cond, on, talk, meta):
+    e = h.eye
+    out = IR._SC["outside_frame"]
+    im = Image.fromarray(out if out is not None else np.zeros((OH, OW, 3), np.uint8)).convert("RGB")
+    g_fwd, _, _ = _axes(h.neck_yaw + e.yaw, h.neck_pitch + e.pitch)
+    who = room.talking_now
+    pic = np.clip(h.prev if h.prev is not None else np.zeros((144, 264)), 0, 1)
+    meta.append({"gaze": (project(np.asarray(HEAD, float) + 0.15 * g_fwd), project(np.asarray(HEAD, float) + 2.4 * g_fwd)),
+                 "talker": project([room.pos[who][0], room.pos[who][1], 1.9]) if who >= 0 else None,
+                 "people": [project([q[0], q[1], 1.9]) for q in room.pos], "on": int(on), "talk": int(talk),
+                 "cam": (pic * 255).astype(np.uint8), "eye": (float(e.yaw), float(e.pitch)), "neck": (float(h.neck_yaw), float(h.neck_pitch)), "f": float(room.f), "cond": cond})
+    return im
+
+
 def frame_clean(room, h, title, cond, on, talk, t, note):
     """Kris, 2026-12-05: little text. The room from outside over the whole frame, the gaze and the talker's mark drawn
     on it; a short title, the share as one large number, and the head's own camera as a small inset."""
@@ -182,7 +200,7 @@ def run(sc, out=None):
     t0, dur = float(sc.get("t0", 0.0)), float(sc.get("dur", SECONDS))
     n0, n = int(t0 / DT), int((t0 + dur) / DT)
     on = talk = 0
-    F, act = [], []
+    F, act, meta = [], [], []
     for i in range(n):
         o = h.step(room, learn=False)
         if sc.get("dump") and i >= n0 and isinstance(o, dict):
@@ -204,10 +222,14 @@ def run(sc, out=None):
         if i >= n0:
             talk += who >= 0
             on += hit
-            if out is not None:
+            if out is not None and RAW:
+                out.stdin.write(np.asarray(frame_raw(room, h, sc["cond"], on, talk, meta)).tobytes())
+            elif out is not None:
                 out.stdin.write(np.asarray(frame_of(room, h, sc["title"], sc["cond"], on, talk, (i - n0 + 1) / (n - n0), sc.get("note", ""))).tobytes())
     if sc.get("dump") and act:
         pickle.dump(act, open(sc["dump"], "wb"))
+    if meta and sc.get("meta"):
+        pickle.dump(meta, open(sc["meta"], "wb"))
     return round(on / max(1, talk), 3), int(talk), np.array(F)
 
 

@@ -2607,3 +2607,31 @@ The gap analysis on two more adults had not run: its unit waited on a file name 
 an ExecStart line is expanded by systemd, not by bash). Restarted from a script file at 12:51
 (`organic-gaze-gap-s12`, out/tmp/gap_s12.sh). Rule: loops with shell variables go in a script file, not in the
 systemd-run command line.
+
+### 2026-12-05 13:50 — the gap to the classical controller on three adults; Kris's review of the film
+
+*The gap, three adults* (experiments/orient_gap.py; gaze on the talker, camera dark):
+
+| adult | the head as it is | classical hearing, the head's body | the head's hearing, ideal body | classical hearing, ideal body |
+|---|---|---|---|---|
+| 0 | 0.29 | 0.34 | 0.37 | 0.41 |
+| 1 | 0.30 | 0.43 | 0.38 | 0.48 |
+| 2 | 0.28 | 0.34 | 0.36 | 0.40 |
+
+An ideal body under the head's own hearing adds 0.08 on each of the three; the classical hearing on the head's own
+body adds 0.05, 0.13 and 0.06. So the first life's reading ("more the body than the hearing") holds on two adults
+of three and not on the third: both parts are there, each about a third of the head's own level, and neither is
+the whole gap. The reflex (one strength for every pose) stays the first thing to mend in the body; the sound map's
+grain (10 sites across 60 degrees at the eye's level) the first in the hearing.
+
+*Kris's review of the one film (12:58)*: no small print in the frame (what was chosen and why goes in the
+description beside the film), plain titles ("Capacidad emergente de seguimiento mediante voz y audio"; "Focus time
+vs neurons"; "Adaptación a cambios sensoriales"), the measure named "focus time", no subtitle, no closing card, a
+look that is not dated, and more data in the two charts (longer lives, more neurons). Done so: the takes are now
+filmed with nothing on them (FILM_RAW=1: out/film/raw/toma_N.mp4 and what the head and the room did at each frame)
+and everything drawn over them afterwards (experiments/orient_film_compose.py), so the look can change without
+filming; one style for clips, charts and the architecture (experiments/orient_film_style.py); cross-dissolves.
+Started for the charts: lives examined to 120 minutes (`organic-gaze-curve-s0..2`, CURVE to 120), and heads of
+172, 444, 2,740 and 6,004 units (`organic-gaze-small/g64/g96-s0..2`; the largest about 4 hours a life). The takes
+again: both senses 0.52, dark 0.65, swapped at once 0.00, 120 minutes later 0.64, the classical controller swapped
+0.00 and in the dark 0.80, all on the same 25 seconds.
