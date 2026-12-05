@@ -3750,3 +3750,18 @@ Still Kris's own:
   (experiments/orient_gaze_film.py: scenes born / adult both / dark / deaf / swapped at once / swapped later / raised
   blind) as the heads arrive; fill the [running] marks; rebuild the PDF; update the Drive files (update, not
   duplicate).
+- 2026-12-05 09:16 **Kris (09:00, 09:05, 09:07): the paper must be a Google Doc (colleagues comment and edit there;
+  the PDF is only its compiled form); compare with typical models and controllers (published, or run by us); explain
+  the units' dynamics and the architecture in depth.** Done: the draft uploaded as a Google Doc (from a .docx by
+  pandoc); in the draft, "The units and their dynamics", "The learning rules", "One moment of its life", the
+  architecture figure, a baselines table; experiments/orient_baselines.py (oracle; GCC-PHAT + controller; ridge and
+  MLP with labels; dark, control, swapped) running on three seeds (`organic-gaze-baselines`); a literature survey
+  by an agent (generic queries). The film's first cut (seven scenes: born, after the eyes' life, adult with both,
+  dark, deaf, raised blind, ears just swapped) made and put in the folder. New results: real rooms seed 0 0.32 dark
+  / 0.11; bodies 3 of 6 absorbed 3/3 each (incl. the two that failed); 108-unit head 0.25-0.30 dark; raised blind:
+  nothing learned (0.07-0.11 with both senses, maps as at birth). **No Google Docs editor connector in this
+  session** (Drive only: create, read with comments, export): the Doc cannot be edited in place; asked Kris whether
+  to turn it on or to put new versions beside it. Running: bodies2, size (4x2, 6x4, 32x20 to come), blind/deaf,
+  film life (swap ages), starss6 seeds 1-2, isaac seed 2, baselines. Next: read baselines and the survey into the
+  draft; the film's final cut when the swapped heads at 30/60/120 min are kept; fill [running] marks; draft 2 to
+  the team (as a Doc; ask before trashing draft 1).
