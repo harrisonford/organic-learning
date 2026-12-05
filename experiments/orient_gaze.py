@@ -132,6 +132,17 @@ if __name__ == "__main__":
     res["neck_latency"], res["eye_free"] = h.neck_latency, h.eye_free
     h.turn_noise_cv, h.turn_gain = float(E("TURN_NOISE", 0)), float(E("TURN_GAIN", 1))  # (2026-12-05 12:52) an imperfect sense of the neck's turn
     res["turn_noise_cv"], res["turn_gain"] = h.turn_noise_cv, h.turn_gain
+    if E("EARS"):
+        # (2026-12-05 20:25; docs/RESEARCH_DEPTH.md D12) ears that also give the timing between them, in one of the two
+        # codes animals use (organic/sim_room.py ear_code: "owl" or "mammal"); the sound's map takes them in beside the
+        # cells of level
+        import organic.sim_room as SRM2
+        taus = SRM2.ear_code(E("EARS"))
+        h.eye.A = np.zeros((h.eye.A.shape[0] + taus.size, h.eye.A.shape[1]), np.float32)
+        res["ears"] = {"code": E("EARS"), "coincidence cells": int(taus.size), "delays of the first and last band (ms)": [[round(float(t) * 1e3, 3) for t in taus[0]], [round(float(t) * 1e3, 3) for t in taus[-1]]]}
+        res["size"]["units"] += int(taus.size)
+        res["size"]["learned_weights"] += int(taus.size * h.eye.A.shape[1])
+        say("ears", res["ears"], "size", res["size"])
     if E("SCAFFOLD"):
         # (2026-12-05 16:25; docs/RESEARCH_DEPTH.md D4 step 2) more routes from the ears to the map than will be used,
         # and pruning (organic/orient.py grow_scaffold): which does the life keep?

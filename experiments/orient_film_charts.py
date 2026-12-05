@@ -149,7 +149,7 @@ def learning():
                 seen = [(a, y) for a, y in v if a <= x1]
                 ax.scatter([p[0] for p in seen], [p[1] for p in seen], s=110, color=C["blue"], zorder=4, lw=0)
             legend(ax, [("organic", C["blue"]), ("controlador clásico", C["orange"])])
-            ax.set_xticks([a for a in (0, 5, 10, 15, 20, 30, 45, 60, 90, 120) if a <= xmax and (xmax <= 30 or a not in (5, 15, 20))])
+            ax.set_xticks([0, 5, 10, 15, 20, 30] if xmax <= 30 else [0, 10, 30, 45, 60, 90, 120] if xmax <= 120 else [0, 30, 60, 120, 180, 240])
             w.grab_frame()
     plt.close(fig)
     print("lives in the learning curve:", len(lives), "to", xmax, "min")

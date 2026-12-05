@@ -2676,3 +2676,30 @@ by thirty; the 60-minute exam and the lens are to come. (With both senses a head
 
 *The life's curve past two hours* (`organic-gaze-curve240-s3..5`, three new lives; dark): at 120 minutes 0.36,
 0.30, 0.30; at 150 minutes 0.32, 0.31, 0.27; at 180 (one life) 0.28. Level, as at 30 to 120. To 240 by tonight.
+
+### 2026-12-05 20:27 — lives to four hours; 6,004 units; the plugged ear and the lens; what is in the ears
+
+*Lives examined to 240 minutes* (`organic-gaze-curve240-s3..5`; dark): at 120, 180 and 240 minutes 0.36, 0.28, 0.32;
+0.30, 0.27, 0.34; 0.30, 0.28, 0.27. With the six earlier lives: reached by 10 to 45 minutes, level to four hours.
+
+*6,004 units* (96 x 60 sites, 192 direction cells; three lives): dark 0.28, 0.28, 0.28 (controls 0.07, 0.08, 0.10);
+its eye's map still asks for half the turn (0.48) after its hour: a map of 5,760 sites calibrates slowly. The
+sizes now: 64 (0.09), 84 (0.19), 108 (0.28), 172 (0.26), 244 (0.29), 460 (0.30), 756 (0.31), 2,740 (0.31), 6,004
+(0.28): level from 108 units over nearly two orders of magnitude.
+
+*One ear plugged by 10 dB, to an hour* (both senses; three adults): at once 0.09, 0.08, 0.08; at 10 minutes 0.15,
+0.11, 0.15; at 30 minutes 0.15, 0.11, 0.16; at 60 minutes 0.15, 0.14, 0.18. Not absorbed in an hour (the adults
+were at 0.29-0.30; sight alone gives 0.09-0.14). The swapped ears took up to two hours; this is to be run longer
+before anything is said.
+
+*A lens that magnifies 1.3 times*: at once 0.29, 0.32, 0.29; at 60 minutes 0.26, 0.34, 0.32. No cost. For this
+body that is expected and says little: the eye is a window that moves inside the camera's frame, so a lens scales
+what the eye sees and how far its own jump carries it by the same factor; only what a neck's turn does to the
+picture changes, and the reflex's reading (0.9, 0.7, 0.94 before; 0.78, 1.11, 0.77 after an hour) is too noisy to
+say whether it followed. A head whose eye is a real motor would have to relearn; this one is not that head.
+
+*What is in the ears* (docs/RESEARCH_DEPTH.md D12): from the level difference in 16 bands a place straight ahead
+cannot be read at all (R² 0.00 from the bands, 0.12 through the direction cells), and no second stage helps; from
+the timing between the ears, as coincidence at delays in each band, it can (0.64). The classical controller is
+built on that timing, which is the "hearing" part of its lead. Ears that give timing, in the owl's code and in the
+mammal's, are in the head as an option and three lives of each are running.

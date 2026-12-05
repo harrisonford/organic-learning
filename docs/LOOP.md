@@ -3943,3 +3943,12 @@ Still Kris's own:
   0.05, then 0.1), curve240 (at 150-180 min), g96, bodydim (plugged ear at 30 min: 0.11-0.16 from 0.08; ears
   apart: nothing to absorb), isaac mhc. Memory about 3 GB available: nothing more to start. Smoke lines in
   out/bench/orient_gaze.jsonl at 18:58-19:06 (336 talk steps) are not results.
+- 2026-12-05 20:28 Read: scarce supply hurts (0.17-0.23; the numerous route crowds the good one: uptake by strength
+  alone was the fault); the taught stage does not help or recover (D11 failed both predictions); the probe and the
+  bound say why: nothing more to read in level differences, and a place straight ahead cannot be read from them at
+  all, while timing gives it (RESEARCH_DEPTH.md D12). Done: lives to 240 min (level), 6,004 units (0.28), plugged
+  ear (not absorbed in an hour), lens (no cost, expected for a window-eye); film and its charts updated in the
+  folder (the 16:15 cut moved to assets/anteriores). **Running**: `organic-gaze-ears-s0..2` (out/tmp/ears_lives.sh:
+  EARS=owl then EARS=mammal; KEEP_NAME earsOwl_s*, earsMammal_s*), scaf3 T=0.1, the taught head's lesion (to 60),
+  isaac mhc. **Next**: read the ears' lives; the paper's size table (6,004) and curve (to four hours) in the draft
+  and the Doc; PUBLISH.md; if the owl's ears help, the swap and the baselines again with them.

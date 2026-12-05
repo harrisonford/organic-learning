@@ -840,3 +840,61 @@ there may be nothing in this room that a second layer can tell and a first canno
 the template is at fault, to be read in the units' tuning before anything is changed. Lives:
 `organic-gaze-scafteach-s0..2` (the life, then the lesion with time; out/bench/orient_gaze_scafTeach_s*.log,
 orient_depth_lesion_teach_direct_s*.log).
+
+### D12. Supply, the taught stage, and why neither helped: there is nothing more in these ears to read (2026-12-05 20:27)
+
+*A scarce supply at each site* (0.05, with 10 ms a synapse and silent synapses; `organic-gaze-scaf3`, three lives):
+dark 0.18, 0.17, 0.23 (controls 0.06, 0.06, 0.11), **worse than without a bound** (0.27, 0.26, 0.29); with the route
+through the units between cut, 0.29, 0.29, 0.24: back to the usual level; with the direct route cut, 0.10, 0.09,
+0.18. 1,642-1,681 of the longer route's 5,654 synapses onto the sites went silent, 50-60 of the direct route's
+2,250. The bound did make the routes compete, and the wrong one took the larger share (weight 5.1-5.5 against 2.4):
+supply taken up in proportion to strength alone favours the route with more synapses, not the better informed one.
+The rule in the literature is uptake by strength *times coincidence with the target's own activity*; mine left the
+second factor out, and this is what leaving it out does. (The plentiful supply, 0.1, is still running.)
+
+*The stage before the map, taught* (D11; three lives): dark 0.28, 0.21, 0.22 (controls 0.07, 0.07, 0.10); with the
+taught route cut 0.27, 0.25, 0.27; with the direct route cut 0.13, 0.11, 0.16 (untaught: 0.22, 0.16, 0.16); after
+the direct route's lesion 0.14, 0.12, 0.15 at once and 0.10, 0.12, 0.13 at thirty minutes. Both things said
+beforehand failed: the taught route carries less alone than the untaught one, and it does not recover.
+
+*Read in the units* (experiments/orient_depth_probe.py; a kept adult hears a room with its eye and neck held):
+each route alone, the side right and the correlation of its strongest column with the talker's place: direct 0.67-
+0.79 and 0.49-0.60; through untaught units 0.56-0.67 and 0.29-0.36; through taught units 0.56-0.66 and 0.18-0.37.
+Of a taught unit's dendrite, 4 to 8% of the variance follows the talker's place (untaught 1 to 3%), and a unit's
+best place is not the place of its column (r 0.03, 0.13, 0.30): the template wrote no map into them.
+
+*Why* (out/tmp/probe_bound.py, the same moments; ridge regression, a third held out): the talker's place can be
+read linearly from the 32 direction cells with R² 0.51, from the 16 bands themselves 0.49, from the units'
+dendrites 0.52. A place field (8 degrees wide), which is what a site needs, with R² 0.30 at 30 degrees to a side,
+0.15 at 15, **0.12 straight ahead**; adding the cells' squares changes nothing (0.30, 0.14, 0.12), and the units'
+dendrites give the same (0.29, 0.15, 0.12). **The second stage had nothing to find.** Two cardioids' level
+difference in 16 bands says which side and roughly how far; no stage over it, taught by any rule, can say more.
+The head's hearing is poorest straight ahead, which is where the gaze has to stay once it has arrived.
+
+*What the ears could give* (out/tmp/probe_itd.py; the same room, places within 60 degrees of the head's front):
+the timing between the ears, as coincidence at 13 delays in each band (the cross-correlation of the band at that
+lag). A place field straight ahead read linearly: **from levels 0.00, from coincidence cells 0.64**; at 30 degrees
+0.18-0.20 against 0.33-0.36. (The place as a number: levels 0.64, coincidence 0.48, both 0.68: levels are good at
+"how far to the side", timing at "exactly here".) A second stage over the coincidence cells (300 random rectified
+mixtures; or the sum across bands at each delay) adds nothing to the linear read (0.67 and 0.61 against 0.64).
+
+**What this says about depth, plainly.** For turning toward a voice, with ears like these or with ears that give
+timing, one learned stage onto a map that competes is enough, and a head given the means to grow more keeps its
+behaviour on the one stage (D7, D10). The animal's four or five stations between cochlea and tectum are how
+neurons get from pressure at two eardrums to "coincidence at a delay in a band"; our head is handed that as its
+"ears" (and, until now, was handed less than that: levels only). So the honest account of today is: the
+architecture was given the means to deepen itself, by three rules from the literature, and in this task it did
+not, and measured against what is in its input it was right not to. Depth has to be looked for where the input
+holds something a single stage cannot read: on the rungs after this one (who is talking; which of two moving
+things makes the sound; where a sound is in height from the shape of its spectrum). And the scaffold, the measure,
+the lesion and the probe are the instruments for it.
+
+**What follows now**: the ears. organic/sim_room.py `ear_code`: "owl" (13 coincidence cells a band at delays
+across the head's width, the same in every band; 208 cells) and "mammal" (two broadly tuned cells a band, one for
+each side, best delay an eighth of the band's period: the hemispheric code; 32 cells), beside the cells of level.
+Given, as the brainstem is; the map learns from them by the same rule. Lives running: `organic-gaze-ears-s0..2`
+(EARS=owl, then EARS=mammal). Stated before: the owl's code should raise the gaze on the talker in the dark, most
+of all in staying on a talker once found, toward the classical controller's level (0.38-0.49), which is built on
+the same timing; the mammal's code, being two broad cells a band, should add less. If the owl's code does not
+help, the map's own grain (3.75 degrees a site, read as two rows) or the body is the limit, as the gap analysis
+suggested for two adults of three.

@@ -160,10 +160,21 @@ class CollicularHead:
         if not self.hearing or ild is None:
             return None
         d = np.asarray(ild, np.float32)
+        nb = self.Wd.shape[1]
+        c, d = (d[nb:], d[:nb]) if len(d) > nb else (None, d)
         if self.swap_ears:
             d = -d
         s = np.maximum(self.Wd @ d + self.bd, 0)
-        return s / (np.linalg.norm(s) + 1e-6)
+        s = s / (np.linalg.norm(s) + 1e-6)
+        if c is None:
+            return s
+        # (2026-12-05 20:25) the ears' coincidence cells (organic/sim_room.py EARS), beside the cells of level: their
+        # answers as rates (nothing below zero), the two kinds weighing the same
+        c = c.reshape(nb, -1)
+        if self.swap_ears:
+            c = c[:, ::-1]
+        c = np.maximum(c, 0).ravel()
+        return np.concatenate([s, c / (np.linalg.norm(c) + 1e-6)]) / np.sqrt(2.0)
 
     def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30, teach=False, lam_back=0.25):
         """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)

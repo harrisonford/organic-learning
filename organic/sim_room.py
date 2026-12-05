@@ -30,6 +30,29 @@ WORDS = os.path.expanduser("~/datasets/spokencoco/words")
 BODY = {"ear_half": 0.09, "ear_gain": (1.0, 1.0), "fovy": 80.0}
 BODY_BORN = dict(BODY)
 
+# (2026-12-05 20:25; docs/RESEARCH_DEPTH.md D12) What ears give besides level: the timing between them. `EARS["taus"]`
+# is None (levels only, as every result before this), or an array of delays in seconds, bands x cells: each cell is a
+# coincidence detector on one band, answering by how well the left ear's sound matches the right ear's shifted by
+# its delay (the cross-correlation of the band at that lag, between -1 and 1). `ear_code` builds the two codes found
+# in animals: "owl", an array of cells at delays that span what the head's width allows, the same in every band (the
+# barn owl's nucleus laminaris: Carr & Konishi 1990); "mammal", two broadly tuned cells a band, one for each side,
+# their best delay an eighth of the band's period (the hemispheric code of the mammal's medial superior olive:
+# McAlpine, Jiang & Palmer 2001; Grothe & Pecka 2014). Given, as the brainstem is; nothing here is learned.
+EARS = {"taus": None}
+
+
+def ear_code(kind, n_owl=13, span=0.6e-3):
+    if kind in (None, "", "0", "levels"):
+        EARS["taus"] = None
+    elif kind == "owl":
+        EARS["taus"] = np.tile(np.linspace(-span, span, n_owl), (NB, 1))
+    elif kind == "mammal":
+        fc = np.sqrt(EDGES[:-1] * EDGES[1:])
+        EARS["taus"] = np.stack([-1.0 / (8.0 * fc), 1.0 / (8.0 * fc)], 1)
+    else:
+        raise ValueError(kind)
+    return EARS["taus"]
+
 
 def _layout(rng):
     """The room's furniture: five boxes along the walls (x, y, half-height, half-width, half-depth, which of two
@@ -297,7 +320,16 @@ class SimRoom:
         f = np.fft.rfftfreq(x.shape[1], 1 / SR)
         S = [np.abs(np.fft.rfft(o * np.hanning(len(o)))) ** 2 for o in x]
         bl = np.array([[s[(f >= EDGES[b]) & (f < EDGES[b + 1])].sum() for b in range(NB)] for s in S]) + 1e-9
-        return (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3, float(np.log(bl.sum()))
+        ild = (np.log(bl[0]) - np.log(bl[1])).astype(np.float32) * 0.3
+        if EARS["taus"] is not None:  # the coincidence cells' answers follow the levels in the same vector
+            L, R = (np.fft.rfft(o * np.hanning(len(o))) for o in x)
+            cross, c = L * np.conj(R), np.zeros(EARS["taus"].shape, np.float32)
+            for b in range(NB):
+                m = (f >= EDGES[b]) & (f < EDGES[b + 1])
+                den = np.sqrt((np.abs(L[m]) ** 2).sum() * (np.abs(R[m]) ** 2).sum()) + 1e-12
+                c[b] = np.real((cross[m][None, :] * np.exp(-2j * np.pi * f[m][None, :] * EARS["taus"][b][:, None])).sum(1)) / den
+            ild = np.concatenate([ild, c.ravel()])
+        return ild, float(np.log(bl.sum()))
 
     def people_from_head(self):
         """[(azimuth, elevation, talking)] of each person's face relative to where the eye looks (degrees): the neck's
