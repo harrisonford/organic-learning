@@ -2228,3 +2228,28 @@ diagnostic is a life of the same kind, not the same life; (3) no result may rest
 twice; counts over seeds and the escape test (which starts every head from an imposed state) do not depend on it.
 Being searched: two runs of the same eyes' life with every weight hashed each ten seconds (`organic-gaze-det-a`,
 `-b`), to see when they part and in what first.
+
+### 2026-12-05 07:12 — why one seed gives several lives: the GPU's drawing is not exact to the last digit
+
+Two runs of seed 2's eyes' life, every weight hashed each ten seconds (`organic-gaze-det-a`, `-b`): the pictures
+part between 20 and 30 seconds of life, with the world (where the people are), the pose and every weight still
+identical; the eye's own model parts by 50 seconds, the rest after. Another pair of 35 seconds: identical, all 700
+pictures. So it is the drawing, and it is intermittent. Then one life in which every picture is drawn a second time
+from the same state (scratch script, 10 minutes of life): the two drawings differ on 82 steps of 12,000 (0.7%), in 1
+to 11 pixels, by one to three parts in 765 of full light (a single grey level of one colour), always in a small
+patch a few pixels across, with someone talking (a talker's head nods, 2 cm at 4 Hz: a small moving shape's edge).
+A still view drawn 1,000 times is identical every time. MuJoCo's renderer on this GPU (shared with Isaac Sim and a
+dozen other lives) is therefore deterministic for a still scene and not, in its last digit, for a small moving one.
+
+Nothing is wrong with a head for that: an eye's own noise is far larger. What it shows is how a life hangs on its
+start: a grey level in ten pixels, once, and after 30 minutes the reflex stands at 0.24 or at 0.69. What follows for
+the method (and replaces 07:05's "until it is found"):
+1. a seed fixes the room, the people's paths, the voices and the head at birth; it does not fix the life;
+2. no claim rests on a seed doing the same thing twice; results are counts and ranges over lives, and a change is
+   judged over lives or from an imposed state (the escape test), never by "that seed lived this time";
+3. a life "reproduced" for reading step by step is a life of the same kind;
+4. the same seed run several times gives a free measure of how much of the spread between lives is the seed's
+   (room, voices) and how much is chance within a life: `organic-gaze-v11`, `-swap2` and `-bodies2` share seeds 0-2
+   and their protocol up to the adult's tests; in the dark so far 0.27 / 0.29, 0.29 / 0.31, 0.31 / 0.29 (two runs
+   each; the third when bodies2 reaches it): about as far apart as different seeds are (0.27-0.31).
+Not done: drawing on the CPU to have exact lives (slower, and exactness would only hide the dependence).
