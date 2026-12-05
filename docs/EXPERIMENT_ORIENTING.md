@@ -1929,15 +1929,15 @@ read more points); its seeds 1 and 2 and the head-centred ones start with it.
 ### 2026-12-05 03:50 — born with the weak reflex: seed 5 lives, seeds 0 and 2 come apart instead; Isaac Sim's first mended life
 
 *Standard lives born with the weak reflex (`organic-gaze-v8-s0..5`, MuJoCo, 30 + 30 min).* Gaze on the talker in the
-dark / control (head-centred controls not all in yet: —):
+dark / control:
 
 | seed | eye-centred map | head-centred map | after the eyes' life: reflex, neck's gain, eye's model, eye's map |
 |---|---|---|---|
-| 0 | 0.08 / 0.08 (lost) | 0.08 / — (lost) | -0.66, 0.73, 0.12, 0.33 (no saccade, no neck movement in the tests) |
-| 1 | 0.31 / 0.07 | 0.33 / — | 0.70, 1.57, 0.97, 0.73 |
-| 2 | 0.08 / 0.08 (lost) | 0.26 / — (damaged) | 3.8, -151, 0.64, 0.37 (eye-centred run); 1.5, 108, 0.99, 0.43 (head-centred run) |
+| 0 | 0.08 / 0.08 (lost) | 0.08 / 0.08 (lost) | -0.66, 0.73, 0.12, 0.33 (no saccade, no neck movement in the tests) |
+| 1 | 0.31 / 0.07 | 0.33 / 0.10 | 0.70, 1.57, 0.97, 0.73 |
+| 2 | 0.08 / 0.08 (lost) | 0.26 / 0.11 (damaged) | 3.8, -151, 0.64, 0.37 (eye-centred run); 1.5, 108, 0.99, 0.43 (head-centred run) |
 | 3 | 0.31 / 0.09 | 0.26 / 0.09 | 0.71, 1.48, 0.94, 0.70 |
-| 4 | 0.33 / 0.10 | 0.37 / — | 0.90, 1.21, 0.96, 0.72 |
+| 4 | 0.33 / 0.10 | 0.37 / 0.10 | 0.90, 1.21, 0.96, 0.72 |
 | 5 | 0.29 / 0.09 | 0.30 / 0.06 | 0.72, 1.45, 0.94, 0.71 |
 
 So the inborn reflex did not remove the trap: it moved it. Seed 5, lost before, lives (0.29-0.30 in the dark); seeds
@@ -1954,3 +1954,69 @@ the sound's map on the talker's side 0.72 (r 0.54 from the eye, 0.61 from the he
 same room (22:00): 0.03 in the dark against 0.08, its map inverted. After the eyes' life the reflex 0.44 of the turn
 (was 0.26), the eye's model 0.87 (0.62), its map 0.73 (0.65); adult: reflex 0.72, neck's gain 1.49. GPU hottest
 62 C, the guard never paused. One life: seeds 1, 2 and the head-centred ones follow (these are born with the reflex).
+
+### 2026-12-05 04:03 — the trap read: a plain ceiling unteaches the reflex in 20 seconds, and a following had no end of its own
+
+*The two lost lives, every step kept* (`organic-gaze-trap-s0`, `-s2`: seeds 0 and 2 as in v8, the eyes' life;
+out/bench/orient_gaze_reflex_s{0,2}_m7_born.npz). Both go the same way, in their second and third minute:
+
+| | seed 0 | seed 2 |
+|---|---|---|
+| the neck reaches its tilt's stop (40 degrees up) at | 50 s | 100 s |
+| the reflex's strength there, 10 s by 10 s | 0.41, 0.21, 0.01, -0.11, -0.20 | 0.61, 0.35, 0.18, -0.03, 0.00 |
+| slip read along the turn meanwhile (positive: "the reflex is too strong") | +0.06 to +0.07 | +0.10 to +0.16 |
+| from then to the life's end | eye at its orbit's corner (26 aside, 20 up), neck turning at 29 deg/s, reflex -0.2 to -0.8 | eye at the corner, neck at its full 60 deg/s, reflex 0.0 (its weights fading to nothing) |
+
+So the reflex is not too weak at birth here (0.4-0.6): it is taken away once the head looks up. Why, measured in the
+room with the head still and turned by hand (scratch script; twelve directions, turns of 0.5 and 1.5 degrees a step):
+the reflex's strength at which the motion detectors read no slip, beside the true mean shift of the eye's window
+(geometry: the neck's yaw is about the vertical, so a head tilted up sees the picture turn about the point overhead,
+less and less shift the higher the eye looks):
+
+| neck's tilt | eye in the middle | eye 17 up | eye at its orbit's corner (26 aside, 20 up) | eye 15 aside |
+|---|---|---|---|---|
+| 0 | 1.00 (true 1.00) | 0.99 (1.00) | 0.94-1.01 (1.00) | 1.00 (1.00) |
+| 20 up | 0.92 (0.94) | 0.92 (0.83) | 0.63-0.75 (0.83) | 0.85-0.88 (0.94) |
+| 40 up, the stop | 0.60-0.63 (0.77) | 0.31-0.38 (0.57) | **0.00** (0.55) | 0.50 (0.77) |
+
+Two things in that table. (1) *One strength cannot be right for every pose*: with the neck level the reflex must turn
+the eye back by the whole turn, at the stop by 0.77 of it and by 0.57 with the eye up as well (the picture also
+rolls, which an eye that turns two ways cannot undo at all). (2) *At the stop the teacher reads less than even that,
+and at the corner nothing*: the room's ceiling is a plain surface (organic/sim_room.py: one colour, no marks; Isaac
+Sim's room the same), the eye's window there holds blank ceiling and, in its low corners, the tops of the walls, where
+a turn of the head moves the picture up and down, not across. What can be seen does not shift sideways, so the
+detectors say "no shift", which the rule takes as "the reflex is too strong", every step, and at its rate (0.01) the
+reflex is gone in 20 seconds. Real ceilings are plain too: this is not a quirk of the simulation.
+Then the second fault takes over, the one named at 02:50: a following ends only when the reflex has brought the eye
+back, sight is shut while the neck turns, so nothing ever moves the eye again.
+At 02:50 the first trapped life (seed 5, born without the reflex) was read as "the reflex is never taught under the
+ceiling"; with this reading it is the same thing seen from zero: under the ceiling the teacher asks for zero.
+
+*Faults, as they now stand:*
+1. a following has no end of its own (mended below);
+2. the reflex is one strength for every pose, though the shift a neck turn gives depends on the tilt and on where the
+   eye is (not mended: it would take the tilt felt, or the canals' three axes, into the reflex);
+3. the reflex's teacher takes "nothing to be seen shifting" for "no shift" (not mended: a teacher that weighs the
+   fovea, as acuity does, or that keeps silent below a contrast its noise allows, are the candidates; to be measured
+   on this same table before either is built);
+4. the reflex can be unlearned in 20 seconds; in animals its strength moves over tens of minutes to days (Miles &
+   Lisberger 1981; Gonshor & Melvill Jones 1976). A life here is 30 minutes long and must learn it from a third in
+   that time, so the rate was set fast; a rate that falls with age is the biological answer (not built).
+
+*The mend: the neck feels how far it has turned* (`feel_turn`, organic/gaze_head.py; the default; `FEEL_TURN=0` for
+the head as it was). Given: a sense of the neck's own turn (in animals the neck's muscle spindles and the canals of
+the inner ear; in the robot the servo's own angle), exact in the simulation unless `turn_noise_cv`. Used twice:
+- a following ends when the head has turned as far as the eye was out when it began (plus the eye's own movements
+  since), or when the eye is back at the orbit's middle, whichever comes first; the next begins only once the neck
+  has come to rest, so sight gets its turn between two movements. In animals the head's final place is planned and
+  reached even with the neck's own senses cut (Bizzi, Polit & Morasso 1976, J Neurophysiol 39:435): a head movement
+  does not wait for the reflex to end it;
+- the neck's gain is taught by the turn felt against the command sent. Before it was taught by how far the reflex
+  had turned the eye back, which made the neck's gain 1/reflex (1.4-1.6 with the reflex at 0.6-0.8).
+Learned as before: the neck's gain, the reflex. What this does not do: bring the eye back when the reflex is gone
+(only a saccade does then), or protect the reflex under the ceiling (faults 2 to 4).
+
+*Running:* `organic-gaze-v9-s0..5` (the six standard lives, eye-centred then head-centred, out/bench/orient_gaze_v9e_s*.log,
+orient_gaze_v9h_s*.log) and `organic-gaze-trapB-s0`, `-s2` (seeds 0 and 2 with every step kept). Isaac Sim
+(`isaac-gaze-m`): seed 1 began before this change (born with the reflex, followings as before); seed 2 and the
+head-centred lives begin after it.

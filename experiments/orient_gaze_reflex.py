@@ -95,6 +95,7 @@ def live(h, room, minutes, hearing, tag, rows):
 if __name__ == "__main__":
     h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None)
     h.follow = E("FOLLOW", "smooth")
+    h.feel_turn = E("FEEL_TURN", "1") == "1"  # (2026-12-05 04:02) 0: followings ended only by the reflex, as through 03:50
     if E("MEND", "0") != "7":  # 7: the head as it is now (all mends, the reflex's rate 0.01); 0: as through 2026-12-04
         h.old_reflex()
     if E("MEND", "0") not in ("0", "7"):
@@ -127,5 +128,5 @@ if __name__ == "__main__":
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "forget": E("FORGET"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
     if E("DUMP") == "1":
-        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
+        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}{'_ft' + E('FEEL_TURN') if E('FEEL_TURN') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
     say("DONE")

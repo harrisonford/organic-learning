@@ -166,6 +166,20 @@ class GazeHead:
         # at the edge of its orbit: Guitton 1992); meanwhile a sound may still move the eye (the ears hear while the
         # head turns), sight may not
         self.follow, self.following = "steps", False
+        # (2026-12-05 04:02) `feel_turn`: the neck feels how far it has turned (given: a sense, as the ears are; in an
+        # animal the neck's muscle spindles and the canals of the inner ear, in a robot the servo's own angle; exact
+        # here unless `turn_noise_cv`). Two uses, both of which went through the reflex before:
+        #  - a following ends of its own when the head has turned as far as the eye was out when it began (plus the
+        #    eye's own movements since), and the next begins only once the neck has come to rest. Before, a following
+        #    ended only when the reflex had brought the eye back to the orbit's middle, so a head whose reflex was
+        #    absent or untaught turned without end, sight shut the whole time (lives lost: one of six born without
+        #    the reflex, two of six born with it: under the room's plain ceiling the reflex's teacher reads no shift
+        #    and unteaches it within 20 seconds; docs/EXPERIMENT_ORIENTING.md 03:50-04:02). The head's final place is
+        #    planned and reached without the vestibular sense in animals (Bizzi, Polit & Morasso 1976).
+        #  - the neck's gain is taught by the turn felt, not by how far the reflex turned the eye back (which made the
+        #    neck's gain 1/reflex: 1.4-1.6 with the reflex at 0.6-0.8).
+        # Learned as before: the neck's gain, the reflex. `feel_turn = False`: the head as through 03:50.
+        self.feel_turn, self.turn_noise_cv = True, 0.0
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only
@@ -228,8 +242,9 @@ class GazeHead:
                 ild = None
         e.yaw_seen = win[0]
         sal, snd, sc = e.salience(cm if not neck_busy else np.zeros_like(cm), ild)
-        y_before = float(e.yaw)
+        y_before, p_before = float(e.yaw), float(e.pitch)
         cmd_e = e.act(sal, snd)
+        own = np.array([e.yaw - y_before, e.pitch - p_before])  # the eye's own movement this step
         e.reaff.sent(cmd_e)
         if abs(e.yaw - y_before) > 0.2:  # (for reading only) the eye's own turn against what its forward model predicts
             self.eye_pred = (self.__dict__.get("eye_pred", []) + [(e.yaw - y_before, float(e.reaff.s[0]))])[-400:]
@@ -253,11 +268,16 @@ class GazeHead:
             orb[1] = 0.0
         ecc = float(np.hypot(orb[0], orb[1]))
         if self.follow == "smooth":
-            if not self.following and eye_resting and ecc > self.EYE_ONLY:
+            arrived = False
+            if self.following and self.feel_turn:
+                self.move["goal"] += own
+                left = self.move["goal"] - self.move["turned"]  # what is left of the turn planned
+                arrived = float(np.hypot(left[0], 0.0 if blocked else left[1])) < self.EYE_ONLY / 3.0
+            if not self.following and eye_resting and ecc > self.EYE_ONLY and not (self.feel_turn and (self.move is not None or float(np.linalg.norm(self.vn)) >= 5.0)):
                 self.following = True
-                self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": ecc}
+                self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": ecc, "goal": np.array([e.yaw, e.pitch], np.float64), "turned": np.zeros(2)}
                 self.neck_moves += 1
-            elif self.following and ecc < self.EYE_ONLY / 3.0:
+            elif self.following and (ecc < self.EYE_ONLY / 3.0 or arrived):
                 self.following = False
             cmd_n = self.Wn @ orb if self.following else np.zeros(2)
             if blocked:
@@ -268,7 +288,7 @@ class GazeHead:
         elif not neck_busy and eye_resting and ecc > self.EYE_ONLY:
             cmd_n = self.neck_cmd = self.Wn @ orb
             self.neck_left = self.T_NECK - dt
-            self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": float(np.hypot(orb[0], orb[1]))}
+            self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": float(np.hypot(orb[0], orb[1])), "goal": orb.copy(), "turned": np.zeros(2)}
             self.neck_moves += 1
         else:
             cmd_n = np.zeros(2)
@@ -280,7 +300,13 @@ class GazeHead:
             self.vn *= self.neck_speed / sp
         self.neck_yaw = (self.neck_yaw + self.vn[0] * dt + 180.0) % 360.0 - 180.0
         want = self.neck_pitch + self.vn[1] * dt
+        tilt_before = self.neck_pitch
         self.neck_pitch = float(np.clip(want, -40.0, 40.0))
+        if self.move is not None:  # the turn felt (what was carried out, the stop included)
+            felt = np.array([self.vn[0] * dt, self.neck_pitch - tilt_before])
+            if self.turn_noise_cv:
+                felt = felt * (1.0 + self.rng.normal(0, self.turn_noise_cv, 2))
+            self.move["turned"] += felt
         if self.neck_pitch != want:
             # stopped on the way: the command's copy is the part carried out
             asked = self.vn[1] * dt
@@ -307,6 +333,8 @@ class GazeHead:
                 # the movement is over: how far the reflex turned the eye back (D) is how far the head turned, and the
                 # command that did it (C) is what a place that far out should call for: the gain moves by the delta rule
                 D, C = -self.move["D"], self.move["C"] * dt / self.T_NECK
+                if self.feel_turn:
+                    D = self.move["turned"]
                 if learn and self.learn_neck and float(np.hypot(D[0], D[1])) > 2.0:
                     self.Wn += 0.1 * np.outer(C - self.Wn @ D, D) / float(D @ D)
                 self.recentre = (self.recentre + [(self.move["from"], float(np.hypot(e.yaw, e.pitch)))])[-300:]

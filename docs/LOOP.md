@@ -3676,7 +3676,7 @@ Still Kris's own:
   eye-centred then head-centred), `isaac-gaze-m` (seed 0 born without it, the rest with it; ~115 min a life).
   Next: read v8; then bodies and swap with the mended head (BODIES=all, SWAP_AGES); then the neck-only head with
   mirrored detectors; real rooms with the mended head. Open: a following has no end of its own.
-- 2026-12-05 03:52 v8 read (born with the weak reflex): seed 5 lives (0.29-0.30 dark) but seeds 0 and 2 are lost in
+- 2026-12-05 03:50 v8 read (born with the weak reflex): seed 5 lives (0.29-0.30 dark) but seeds 0 and 2 are lost in
   the eyes' life (never at rest: the neck following without end; seed 0 trapped in its first minutes, reflex -0.66),
   so the trap is the design's, not one life's: 1 of 6 lost born without the reflex, 2 of 6 (+1 damaged) born with it.
   Isaac Sim, mended head, seed 0: 0.29 dark / 0.06 control, sound map on the talker's side 0.72 (the old head there:
