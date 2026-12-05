@@ -347,8 +347,220 @@ stage: no evidence found.**
 
 ## B. Learning in depth with local rules
 
-(pending: the survey is running)
+### B1. Dendritic, multi-compartment credit assignment
 
-## D. What follows for our design
+Feedforward input lands on basal dendrites, feedback on the apical tuft; a synapse changes to reduce the mismatch
+between a dendritic prediction and what the soma does, or by a top-down-driven plateau or burst.
 
-(to be written when A and B are in)
+- Urbanczik & Senn 2014, Neuron: a three-factor rule on dendritic synapses minimises the mismatch between somatic
+  firing and the local dendritic potential; **supervised or unsupervised depending only on what drives the soma.**
+  https://doi.org/10.1016/j.neuron.2013.11.030 [V-abs]
+- Guerguiev, Lillicrap & Richards 2017, eLife: segregated apical compartment, plateaus, fixed random feedback, two
+  global phases with a label-driven teaching current; MNIST error 4.1% with one hidden layer, 3.2% with two, more
+  layers did not help. https://pmc.ncbi.nlm.nih.gov/articles/PMC5716677/ [V]
+- Sacramento et al. 2018, NeurIPS: SST-like interneurons learn to cancel top-down feedback in the apical dendrite,
+  so what remains is an error; no phases, but one-to-one interneuron matching and an output nudge; MNIST error
+  1.96%. https://arxiv.org/abs/1810.11393 [V]
+- Payeur et al. 2021, Nat Neurosci: bursts gate the sign of plasticity; short-term dynamics multiplex burst
+  (feedback) and event (feedforward) signals. https://doi.org/10.1038/s41593-021-00857-x [V-abs]; CIFAR/ImageNet
+  numbers UNVERIFIED.
+- Greedy et al. 2022, NeurIPS (BurstCCN): single phase; MNIST error 1.84%; CIFAR-10 error 38.99% with random
+  feedback, 22.92% with symmetric weights. https://arxiv.org/abs/2206.11769 [V]
+- Richards & Lillicrap 2019, Curr Opin Neurobiol (review). https://doi.org/10.1016/j.conb.2018.08.003 [V-abs]
+- Newer: Senn et al. 2024, eLife (least action; plasticity online on the somato-dendritic mismatch, prospective
+  firing) https://doi.org/10.7554/eLife.89674 [V-abs]; Mikulasch et al. 2023, TINS (errors computed in dendrites,
+  not in error neurons) https://doi.org/10.1016/j.tins.2022.09.007 [V-abs]; Rossbroich & Zenke 2023, NeurIPS
+  (disinhibitory error delivery) https://arxiv.org/abs/2310.19614 [V-abs]; Galloni et al. 2025 (dendritic target
+  propagation with E/I types and BTSP-like rules; still a sensory then a nudged phase in each trial)
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12154792/ [V]; Max et al. 2024, Nat Mach Intell UNVERIFIED.
+
+*Biological evidence for*: a back-propagating spike coinciding with distal input triggers a dendritic calcium
+spike and a burst, vetoed by dendritic inhibition (Larkum, Zhu & Sakmann 1999, Nature
+https://doi.org/10.1038/18686 [V-abs]); perirhinal input to layer 1 gates learning (Doron et al. 2020, Science
+https://doi.org/10.1126/science.aaz3136 [V-abs]); in mouse retrosplenial layer 5 the dendrite-minus-soma residual
+carried reward and error with opposite sign for neurons of opposite causal role, and silencing layer-1 NDNF
+interneurons abolished it and impaired learning (Francioni et al., bioRxiv 2023
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10635122/ [V]; in Nature 2026 per MIT News [V]); **apical and basal
+synapses of the same layer 2/3 neuron follow different rules in vivo, apical by local co-activity, basal by
+coincidence with postsynaptic spikes** (Wright, Hedrick & Komiyama 2025, Science
+https://doi.org/10.1126/science.ads4706 [V-abs]); over days V1 somata lose and apical dendrites gain sensitivity to
+pattern violations (Gillon et al. 2024, J Neurosci https://doi.org/10.1523/jneurosci.1009-23.2023 [V-abs]).
+
+*Against, limits*: soma and apical trunk are highly coupled in awake mouse V1 layer 5, so the "segregated"
+compartment is at best a residual (Beaulieu-Laroche et al. 2019, Neuron
+https://doi.org/10.1016/j.neuron.2019.05.014 [V-abs]; Francioni et al. 2019, eLife
+https://doi.org/10.7554/eLife.49145 [V-abs]); Francioni's decoding is modest (57-63%). **Every model here still
+needs a target at the top. With the target supplied by another sense or by reafference the family becomes
+label-free, and that combination is mostly untested at scale.**
+
+### B2. Predictive coding and equilibrium propagation
+
+- Rao & Ballard 1999, Nat Neurosci https://doi.org/10.1038/4580 [V-abs]; Whittington & Bogacz 2017, Neural Comput
+  https://doi.org/10.1162/NECO_a_00949 [V-abs]; Song et al. 2024, Nat Neurosci (prospective configuration)
+  https://doi.org/10.1038/s41593-023-01514-1 [V-abs]; review Millidge, Seth & Buckley 2021
+  https://arxiv.org/abs/2107.12979 [V-abs]
+- Scale: matches backprop on a 5-layer VGG (CIFAR-10 89.5%), degrades with depth (ResNet-18 about 62% against
+  93%), several times slower for the inference loop (Pinchetti et al. 2024 https://arxiv.org/abs/2407.01163 [V]).
+- Equilibrium propagation: two phases (Scellier & Bengio 2017 https://doi.org/10.3389/fncom.2017.00024 [V-abs]);
+  phases removed with oscillations (Laborieux & Zenke 2022 https://arxiv.org/abs/2209.00530 [V-abs]).
+- Biology: mismatch responses in V1 layer 2/3 (Keller et al. 2012, Neuron
+  https://doi.org/10.1016/j.neuron.2012.03.040 [V-abs]); evidence for dedicated error units is mixed (Mikulasch
+  2023; Walsh et al. 2020 https://doi.org/10.1111/nyas.14321 [V-abs]). Both need a settling loop per input.
+
+### B3. Layer-local objectives
+
+- Forward-Forward (Hinton 2022 https://arxiv.org/abs/2212.13345 [V]): per-layer goodness up for real data, down for
+  negative data; needs a negative pass and a source of negatives.
+- Supervised local losses (Nøkland & Eidnes 2019 https://arxiv.org/abs/1901.06656 [V-abs]; Belilovsky et al. 2019
+  https://arxiv.org/abs/1812.11446 [V-abs]): need labels and backprop inside auxiliary heads.
+- GIM (Löwe et al. 2019 https://arxiv.org/abs/1905.11786 [V-abs]); **CLAPP** (Illing et al. 2021, NeurIPS): an
+  online Hebbian rule with a dendritic prediction and a broadcast saccade/fixation signal standing in for
+  negatives; 73.6% linear readout on STL-10. https://arxiv.org/abs/2010.08262 [V]
+- **Hebbian + predictive** (Halvagal & Zenke 2023, Nat Neurosci): a BCM-like variance term, a temporal-prediction
+  (slowness) term and decorrelation; layer-local, no negatives, works in spiking networks, reproduces Li & DiCarlo;
+  layer-local linear readout 63.2% STL-10, 59.4% CIFAR-10. https://pmc.ncbi.nlm.nih.gov/articles/PMC10620089/ [V]
+- Pure Hebbian: Krotov & Hopfield 2019 https://arxiv.org/abs/1806.10181 [V-abs]; Miconi 2021 (higher layers drift
+  to simple features unless sparsified) https://arxiv.org/abs/2107.01729 [V-abs]; SoftHebb (Journé et al. 2023; no
+  feedback, up to five layers; CIFAR-10 80.3%, ImageNet 27.3% linear readout) https://arxiv.org/abs/2209.11883
+  [V-abs]
+- Temporal contiguity: Földiák 1991 https://doi.org/10.1162/neco.1991.3.2.194 [V-abs]; Wiskott & Sejnowski 2002
+  https://doi.org/10.1162/089976602317318938 [V-abs]; biology: Li & DiCarlo 2008, Science
+  https://doi.org/10.1126/science.1160028 [V-abs]
+- Negative benchmark: target propagation and feedback alignment fall well short on CIFAR and ImageNet (Bartunov et
+  al. 2018 https://arxiv.org/abs/1807.04587 [V-abs]).
+
+### B4. Three-factor rules
+
+Frémaux & Gerstner 2016 https://doi.org/10.3389/fncir.2015.00085 [V-abs]; Gerstner et al. 2018 (seconds-long
+eligibility traces) https://doi.org/10.3389/fncir.2018.00053 [V-abs]; Kuśmierz, Isomura & Toyoizumi 2017
+https://doi.org/10.1016/j.conb.2017.08.020 [V-abs]; Bittner et al. 2017, Science (dendritic plateaus potentiate
+inputs arriving seconds before or after, in one shot) https://doi.org/10.1126/science.aan3846 [V-abs]; e-prop
+(Bellec et al. 2020) https://doi.org/10.1038/s41467-020-17236-y [V-abs]. A scalar global signal cannot assign
+credit per neuron across stages: best used as a gate (novelty, saccade, surprise).
+
+### B5. Label-free teaching signals in the brain
+
+- One sense instructs another: the owl (Knudsen 2002); dark-reared cats' collicular neurons respond to each sense
+  and almost never integrate (7 of 117) (Wallace et al. 2004 https://pmc.ncbi.nlm.nih.gov/articles/PMC6730167/
+  [V]); the model counterpart, minimising disagreement between modality networks in place of labels (de Sa 1993,
+  NIPS https://papers.neurips.cc/paper/1993/hash/e0ec453e28e061cc58ac43f91dc2f3f0-Abstract.html [V-abs]).
+- Efference copy and reafference: Crapse & Sommer 2008 https://doi.org/10.1038/nrn2457 [V-abs]; cerebellum-like
+  structures learn to predict and cancel self-generated input (Bell, Han & Sawtell 2008
+  https://doi.org/10.1146/annurev.neuro.30.051606.094225 [V-abs]); motor-to-auditory cortex input learns to suppress
+  movement-coupled sounds (Schneider et al. 2018, Nature https://doi.org/10.1038/s41586-018-0520-5 [V-abs]); V1
+  mismatch responses need visuomotor-coupled rearing (Attinger, Wang & Keller 2017, Cell
+  https://doi.org/10.1016/j.cell.2017.05.023 [V-abs]).
+- These are the best-supported label-free targets in biology; working models built on them are small, none shown
+  at CIFAR or ImageNet scale as the only signal for deep stages.
+
+### B-ranking (online, no labels, no separate phases, units with dendrites)
+
+1. **Dendritic prediction of somatic activity with a self-supervised target** (Urbanczik-Senn, the soma driven by
+   the unit's own sense, the dendrite by another sense, an efference copy or the next moment). Meets all four,
+   matches the cross-modal and reafference biology; unproven at depth.
+2. Layer-local Hebbian + predictive plasticity (Halvagal & Zenke; CLAPP with a real saccade as the contrast gate).
+3. Temporal-contiguity trace rules (the predictive term of 2 alone; needs something against collapse).
+4. Soft competitive Hebbian (saturates at about five layers; no role for dendrites).
+5. Three-factor gating with eligibility traces (a modulator of 1-3, not a credit signal).
+6. Dendritic error microcircuits and burst rules (need a top-level target, specific interneuron wiring,
+   near-symmetric feedback).
+7. Predictive coding (a settling loop per input; depth-limited). 8. Equilibrium propagation, Forward-Forward.
+
+## D. What follows for our design (2026-12-05 15:20)
+
+### D1. What "deciding its own depth" is in a real brain
+
+Read together, the three surveys say one thing we had not seen stated:
+
+1. **Experience does not build new stages; it chooses and grows routes inside a scaffold that is larger than what
+   ends up used.** Projections start exuberant and are pruned by activity; a direct route and a longer one exist
+   side by side (ICC to tectum through ICX, and through the forebrain; retina to colliculus directly, and through
+   cortex); the longer loop is recruited late, onto a shallow path that already works, and only with correlated
+   experience; or it tutors and then lets go. No source shows experience inserting a new anatomical stage.
+2. **Where learning sits is one stage back from the motor map, taught by the map.** In the owl the plastic stage
+   is ICX; the tectum sends a topographic visual template back to it, point to point, gated by inhibition; new
+   axons sprout inside the existing projection; the old circuit stays and is silenced, not erased.
+3. **A neuron is not a point**: branches sum their own inputs nonlinearly, the owl's space cells multiply their two
+   cues, and the dendrites' shape and the clustering of synapses on them follow activity.
+4. **Time is depth**: recurrent excitation in the colliculus's own intermediate layers builds the burst that
+   launches a movement; hard inputs take longer.
+5. Measured in a whole brain (the fly larva): 3 to 6 synapses from sense to descending neuron, by about three
+   path lengths per sense, 41% of neurons in loops.
+
+And the literature's gap is ours to fill: **nobody has a learner with local rules that grows and prunes its own
+wiring and reports its sensor-to-effector path length as a result**, let alone across sizes.
+
+A caution for us: the language brain's "an area that stays surprised sprouts a child area" (organic/raw_brain.py,
+organic/sprout.py) is a model without this evidence. The faithful form of the same idea is recruitment of a route
+that already lies there, not the birth of an area.
+
+### D2. Where the present head stands against this
+
+| in the animal | in the head now |
+|---|---|
+| per-frequency cue channels (brainstem), each ambiguous alone | 16 bands, read by 32 direction cells with random fixed tuning |
+| a plastic stage that combines across frequencies (ICX), then the map | none: the direction cells connect straight to the map's sites |
+| the map teaches the stage before it, topographically, gated by inhibition | the same idea, one stage later: sight on the map teaches the cells-to-map weights by coincidence |
+| old connections kept, silenced by inhibition; re-expressed later | old weights are overwritten |
+| a second, non-topographic route in parallel | none |
+| units with branches; cues multiplied | point units; cues added |
+| superficial (visual) and deep (multisensory, motor) layers; recurrent burst | one sheet with competition |
+
+So the head is right about *what teaches what* and wrong about *how many stages the signal crosses and what a unit
+is*. Its one learned layer is the last hop of a path that in the animal has at least three.
+
+### D3. Proposal: a grown sheet between senses and map, whose depth is measured, not set
+
+Given (the genome's part; each with its source above):
+- **Space.** Units have a place in a volume between the sensory surfaces (the ears' bands, the retina) and the
+  motor map. Nothing says which layer a unit is in.
+- **Birth order and exuberant wiring.** Units are born over time, in spatial order; each grows axons at random
+  with a probability of connecting that falls with distance (Kaiser & Hilgetag; Goulas). This yields, at birth,
+  many more routes than will be used: direct ones from the bands to the map (what the head has now), and routes
+  through one, two or more intermediate units.
+- **Units with branches.** Each unit has a few dendritic branches; inputs on a branch sum through a sigmoid,
+  branches combine at the soma (Polsky; Poirazi & Mel), and inputs that arrive from "above" (nearer the map) land
+  on a separate apical branch.
+- **Local rules.** (a) the dendrite learns to predict its own soma (Urbanczik & Senn), the soma being driven from
+  above by the map's topographic template when the eye has just found something (the instructive signal of the
+  owl, gated by inhibition); (b) homeostatic structural plasticity: a unit that fires below its set-point grows
+  synaptic elements, above it retracts them, free elements pair by distance (Butz & van Ooyen); (c) a synapse
+  that is not used is silenced before it is removed, so an old route can be re-expressed (Zheng & Knudsen;
+  Linkenhoker 2005); (d) temporal asymmetry in the rule, which prunes loops into chains (Kozloski & Cecchi).
+- **Recurrence** on the map as now (competition, burst), with the time to a decision recorded.
+
+Not given: which routes survive, how many synapses the surviving path from an ear to a neck muscle crosses, what
+an intermediate unit comes to code, whether the direct route is kept.
+
+**The measure** (C-b): the cascade of the larva study run on the head's own wiring at fixed ages: for each
+effector, the shortest and the typical number of synapses from each sense, weighted by strength; the share of
+units in loops; the settling time. Reported beside focus time, over the life and across sizes: the size ladder
+then has a second axis, *depth grown*, that nobody has reported.
+
+**What would count as the learner deciding** (stated before running):
+- In the present room, where the direct route suffices (it does: 108 units are enough), the longer routes should
+  be pruned or stay weak: depth near one. If they are not, the pruning is not doing its work.
+- Make one band ambiguous alone, as in the animal (phase ambiguity across frequencies; or give the ears a
+  vertical asymmetry so that height can only be read by combining bands), and the route through combining units
+  should win: depth two or more, with no line of code changed.
+- With the ears swapped, the change should sit in the stage before the map, the old route silenced and kept: a
+  second swap back should be faster than the first learning (the owl's result).
+- If depth comes out the same whatever the task, it was set by the scaffold, not decided, and we say so.
+
+**Organic check.** Nothing above names the task or a target; the only teacher is the one the head already has
+(sight on the map), now reaching one stage further back, as in the owl. What is hand-set is the scaffold's extent
+(how deep a path *can* be), as a genome sets it; that bound has to be stated with every result, and varied.
+
+**Honest limits.** Depth inside the neuron and depth in time are parts of this proposal that the literature
+supports only as mechanisms, not as "deep learning that works"; rank 1 of part B is unproven beyond one or two
+stages. This may not learn through more than two stages. That would be a finding about the biology's own way,
+not a reason to fall back to one layer.
+
+### D4. Order of work
+
+1. The cascade measure on the present head (depth 1 by construction: the check of the measuring tool).
+2. The scaffold with point units and the present coincidence rule, pruning only: does the head keep the direct
+   route in this room? (cheap; isolates exuberance-and-pruning from everything else)
+3. Units with branches and the dendritic prediction rule; the map's template reaching back.
+4. The task that needs combining (ambiguous bands; ear asymmetry for height), and the swap with re-expression.
+5. Sizes: depth grown against units, beside focus time against units.
