@@ -358,9 +358,21 @@ does, as well as with 244. With 84, between them, one life orients as well as th
 (about one and a half times their control). So in this room the ability comes in between 64 and 108 units, by
 degrees and by lives, not at one size. And above it, size adds nothing here: with 756 units the head does as the
 108-unit one does, and is slower to calibrate its eye (four times the sites, each taught a quarter as often). Two
-things grow together
-between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction cells (4 against 16),
-and this sweep does not say which of the two was missing. Two cautions about reading this against Figure 1. First, the
+things grow together between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction
+cells (4 against 16). Varied one at a time, neither alone is the missing part:
+
+| sites | direction cells | units | learned connections | camera dark / control, three lives |
+|---|---|---|---|---|
+| 8 (4 x 2) | 16 | 76 | 180 | 0.19 / 0.09, 0.19 / 0.08, 0.10 / 0.09 |
+| 24 (6 x 4) | 16 | 92 | 468 | 0.31 / 0.06, 0.25 / 0.08, 0.18 / 0.09 |
+| 40 (8 x 5) | 4 | 96 | 276 | 0.17 / 0.05, 0.21 / 0.09, 0.10 / 0.08 |
+| 40 (8 x 5) | 8 | 100 | 436 | 0.24 / 0.06, 0.24 / 0.09, 0.09 / 0.09 |
+
+A coarse map with many direction cells orients weakly, and so does a fine map with few. Each step in either one
+helps, and the heads fall roughly in the order of the connections they can learn between the two (cells times
+sites): at its control with 84, weak or partial with 180 to 436, all three lives orienting with 468, fully with 756.
+The third life's rooms are the hardest at every size and are the last to be won. (Three lives a size, one exam
+each: an order, not a law.) Two cautions about reading this against Figure 1. First, the
 animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
 things; the comparison says how little the ability itself needs here, not how small an owl could be. Second, a
 larger head is not a better one unless something asks for the size: the ladder's next rungs are where size should

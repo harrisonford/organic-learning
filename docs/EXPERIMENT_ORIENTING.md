@@ -2578,3 +2578,32 @@ its units lit by what they did during the dark clip, beside that clip; the size 
 scale; the life's curve beside the classical controller; the ears swapped; the adaptation chart; the same 25 seconds
 120 minutes later; an end card. Every clip is the same 25 seconds of one room, chosen as the adult's best (said on
 screen in two words). The pieces are in out/film/assets/ and in the team's folder.
+
+### 2026-12-05 12:58 — what sets the smallest size: the map's grain or the direction cells
+
+The size sweep scaled the map's sites and the ears' direction cells together. Here one at a time
+(`organic-gaze-sizeB-s0..2`, the standard life; gaze on the talker in the dark / its control, three lives):
+
+| map | direction cells | units | learned weights | dark / control | sound map on the talker's side |
+|---|---|---|---|---|---|
+| 4 x 2 | 4 | 64 | 84 | 0.09 / 0.10, 0.09 / 0.06, 0.08 / 0.10 (earlier) | 0.57, 0.51, 0.73 |
+| 4 x 2 | 16 | 76 | 180 | 0.19 / 0.09, 0.19 / 0.08, 0.10 / 0.09 | 0.59, 0.54, 0.71 |
+| 6 x 4 | 8 | 84 | 276 | 0.26 / 0.07, 0.17 / 0.09, 0.14 / 0.09 (earlier) | 0.73, 0.69, 0.63 |
+| 8 x 5 | 4 | 96 | 276 | 0.17 / 0.05, 0.21 / 0.09, 0.10 / 0.08 | 0.63, 0.81, 0.47 |
+| 8 x 5 | 8 | 100 | 436 | 0.24 / 0.06, 0.24 / 0.09, 0.09 / 0.09 | 0.73, 0.68, 0.59 |
+| 6 x 4 | 16 | 92 | 468 | 0.31 / 0.06, 0.25 / 0.08, 0.18 / 0.09 | 0.88, 0.73, 0.71 |
+| 8 x 5 | 16 | 108 | 756 | 0.30 / 0.06, 0.28 / 0.08, 0.25 / 0.10 (earlier) | 0.80, 0.78, 0.84 |
+
+Neither alone. Sixteen direction cells on the coarsest map (4 x 2) give a weak orienting on two lives of three
+(twice the control) where four cells gave none; the finest of these maps (8 x 5) with four cells is as weak, with
+eight better on two lives and at its control on the third. Each step in either helps. The heads fall roughly in the
+order of their learned weights (cells times sites, plus the body's): 84 none; 180-436 weak or partial; 468 all
+three lives above control; 756 all three fully. Not strictly (436 against 468 differ by one life). Life 2's rooms
+(seed 2) are the hardest at every size and the last won: 0.08-0.10 up to 436 weights, 0.18 at 468, 0.25 at 756.
+The sluggish small maps (4 x 2: 0.1-0.4 driven saccades a second against 1.5) are a different animal: few sites to
+jump to. Three lives a size, one exam each.
+
+The gap analysis on two more adults had not run: its unit waited on a file name that systemd had emptied (`${s}` in
+an ExecStart line is expanded by systemd, not by bash). Restarted from a script file at 12:55
+(`organic-gaze-gap-s12`, out/tmp/gap_s12.sh). Rule: loops with shell variables go in a script file, not in the
+systemd-run command line.
