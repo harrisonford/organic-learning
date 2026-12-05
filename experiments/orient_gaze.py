@@ -110,7 +110,17 @@ def sound_map(h, seed, minutes=3.0, swap=False):
 
 if __name__ == "__main__":
     res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 0)), "vor": E("VOR", "1")}
-    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None)
+    size = {"grid": tuple(int(x) for x in E("GRID").split(","))} if E("GRID") else {}
+    if E("N_DIR"):
+        size["n_dir"] = int(E("N_DIR"))
+    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None, **size)
+    # (2026-12-05 08:18) the head's size, counted: units (the map's sites, the ears' direction cells and bands, the
+    # eye's and neck's motor and model units) and learned weights
+    e_ = h.eye
+    res["size"] = {"grid": list(e_.grid), "sites": int(e_.n), "direction_cells": int(e_.Wd.shape[0]), "ear_bands": int(e_.Wd.shape[1]),
+                   "units": int(e_.n + e_.Wd.shape[0] + 2 * e_.Wd.shape[1] + 2 + 2 + h.re_n.F.shape[1] + e_.reaff.F.shape[1]),
+                   "learned_weights": int(e_.M.size + e_.A.size + h.re_n.F.size + e_.reaff.F.size + h.Wn.size)}
+    say("size", res["size"])
     res["born_reflex"] = E("BORN_REFLEX", "as the other maps (a third)")
     res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
     if E("REFLEX") == "old":
@@ -126,10 +136,30 @@ if __name__ == "__main__":
     h.vor_on = E("VOR", "1") == "1"
     h.follow = E("FOLLOW", "smooth")  # (12:35) the neck following is the head (five lives of six at 0.31-0.36 in the dark; in steps 0.20-0.23 with one life lost)
     res["follow"] = h.follow
+    def keep(tag, head):
+        # (2026-12-05 08:18) KEEP=1: the head kept at this age (out/heads/, local, never in git) for filming it afterwards
+        if E("KEEP") == "1":
+            import pickle
+            os.makedirs("out/heads", exist_ok=True)
+            pickle.dump(head, open(f"out/heads/gaze_{E('KEEP_NAME', 's' + str(SEED))}_{tag}.pkl", "wb"))
     test("born", h, res)
-    live(h, Room(SEED), EYES_MIN, hearing=False)
-    test("lived with eyes, tested with eyes", h, res, hearing=False)
-    live(h, Room(SEED + 1), EARS_MIN)
+    keep("born", h)
+    res["raised"] = E("RAISED", "eyes, then eyes and ears")
+    if E("RAISED") == "blind":
+        # (2026-12-05 08:18) a sense never had: this head lives its whole life with the camera dark
+        live(h, Room(SEED), EYES_MIN, vision=False, hearing=True)
+        test("raised blind, first half: tested in the dark", h, res, vision=False)
+        live(h, Room(SEED + 1), EARS_MIN, vision=False, hearing=True)
+    elif E("RAISED") == "deaf":
+        live(h, Room(SEED), EYES_MIN, hearing=False)
+        test("lived with eyes, tested with eyes", h, res, hearing=False)
+        live(h, Room(SEED + 1), EARS_MIN, hearing=False)
+    else:
+        live(h, Room(SEED), EYES_MIN, hearing=False)
+        test("lived with eyes, tested with eyes", h, res, hearing=False)
+        keep("eyes", h)
+        live(h, Room(SEED + 1), EARS_MIN)
+    keep("adult", h)
     test("lived with eyes and ears, tested with both", h, res)
     test("the same adult, ears off", h, res, hearing=False)
     test("camera dark", h, res, vision=False)
@@ -141,6 +171,7 @@ if __name__ == "__main__":
         # in the dark and by the sound's map read directly at ages fixed beforehand
         hc, age = copy.deepcopy(h), 0.0
         test("ears swapped: at once", hc, res, vision=False, swap=True)
+        keep("swap0", hc)
         res["sound map, ears swapped: at once"] = sound_map(hc, 21_000 + 100 * SEED, swap=True)
         say("sound map, swapped, at once", res["sound map, ears swapped: at once"])
         for a in [float(x) for x in E("SWAP_AGES").split(",")]:
@@ -149,6 +180,7 @@ if __name__ == "__main__":
             live(hc, r, a - age)
             age = a
             test(f"ears swapped: after {a:g} min", hc, res, vision=False, swap=True)
+            keep(f"swap{a:g}", hc)
             res[f"sound map, ears swapped: after {a:g} min"] = sound_map(hc, 21_000 + 100 * SEED, swap=True)
             say(f"sound map, swapped, after {a:g} min", res[f"sound map, ears swapped: after {a:g} min"])
     if E("BODIES"):

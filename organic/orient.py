@@ -245,6 +245,9 @@ class CollicularHead:
             # (rostral fixation neurons, Munoz & Wurtz 1993); so the head stays on what it has been watching change
             # (a speaking face) instead of babbling away whenever nothing stands out at that moment
             fov = (np.abs(self.cell_dx) <= self.fovea).ravel() & (np.abs(self.cell_dy) <= self.fovea).ravel()
+            if not fov.any():  # (2026-12-05 08:18) a map too coarse to have a site inside the fovea: its sites nearest the middle stand for it
+                d = np.hypot(self.cell_dx, self.cell_dy).ravel()
+                fov = d <= d.min() + 1e-6
             a = self.dt / 1.0
             self.fix_in = getattr(self, "fix_in", 0.0) + a * (float(e[fov].mean()) - getattr(self, "fix_in", 0.0))
             self.fix_all = getattr(self, "fix_all", 0.0) + a * (float(e.mean()) - getattr(self, "fix_all", 0.0))
@@ -775,12 +778,12 @@ class Reafference:
                         nm_, kn = sample_now(ox - sh[0], oy - sh[1])
                         np_, kq = sample_now(ox + sh[0], oy + sh[1])
                         k = k & kn & kq & k0
-                        if k.sum() < 50:
+                        if k.sum() < getattr(self, "min_points", 50):
                             continue
                         rp = float((np.abs(n2 - pp) + np.abs(nm_ - p0))[k].mean())
                         rm = float((np.abs(n2 - pm) + np.abs(np_ - p0))[k].mean())
                     else:
-                        if k.sum() < 50:
+                        if k.sum() < getattr(self, "min_points", 50):
                             continue
                         rp, rm = float(np.abs(n2 - pp)[k].mean()), float(np.abs(n2 - pm)[k].mean())
                     # `floor` (2026-12-04 14:10): a motion detector's answer grows with contrast; with none (a dim or
@@ -789,7 +792,7 @@ class Reafference:
                     r = (rp - rm) / (rp + rm + getattr(self, "floor", 1e-6))
                     if sis:
                         kk = k & k0
-                        b = 2.0 * float(np.abs(n2 - p0)[kk].mean()) / (rp + rm + getattr(self, "floor", 1e-6)) if kk.sum() >= 50 else 0.0
+                        b = 2.0 * float(np.abs(n2 - p0)[kk].mean()) / (rp + rm + getattr(self, "floor", 1e-6)) if kk.sum() >= getattr(self, "min_points", 50) else 0.0
                         r = float(np.clip(r, -b, b))
                     e[ax] += r
             self.slip = e

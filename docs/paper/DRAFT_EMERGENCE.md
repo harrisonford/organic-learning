@@ -1,0 +1,269 @@
+# Exploring Emergent Intelligence through Organic Learning
+
+**Draft 1 of the emergence paper, 2026-12-05. Not for circulation.** This replaces the language paper
+(DRAFT.md, draft 15) as the paper being written; the language results become a later rung of the same ladder. Marks
+like [running] are results being computed today; a PDF with them in it is not ready to send. The full dated record,
+with every number, correction and withdrawn claim, is docs/EXPERIMENT_ORIENTING.md; what may be claimed is kept in
+docs/PUBLISH.md.
+
+## Abstract
+
+Animals with more neurons do more, and what they do appears in an order: a worm of 302 neurons steers toward food, a
+fish larva of a hundred thousand tracks prey with its eyes, a fly of the same size turns toward a sound, an owl
+re-aims its hearing by sight when its world is shifted, a cat joins sight and sound, a person talks. We ask whether
+abilities appear the same way in a machine that is grown rather than trained: a learner with local learning rules,
+no backpropagation, no labels and no reward for the ability in question, whose size we raise step by step along that
+ladder of species. This paper is the first rung. A head with a camera, two microphones, an eye that jumps inside the
+camera's frame and a slow neck is born with a rough map, a drive to look at what changes, and a third of the
+strength of every movement. From its own activity it calibrates its eye and its neck, learns a reflex that holds its
+gaze while its head turns, and lets what it sees teach its ears where sounds are. In a simulated room with three
+people who walk and talk, after an hour of life it brings its gaze to whoever is talking with its camera dark, on
+six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
+its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
+side at an examination 30, 60 or 120 minutes later, on three lives of three. It carries to rooms it never lived in,
+to a second renderer, and to bodies it never had [running]. It has 244 units and about 5,500 learned connections:
+fewer units than the worm has neurons. We report the size at which the ability first appears [running], what is
+given and what is learned, and the faults we found on the way, one of which sat under every earlier result.
+
+## 1. The idea: abilities that appear with size
+
+*Figure 1, `emergence/fig_ladder.png`, is the picture this paper starts from.* Across animals, counted neurons run
+over nine orders of magnitude, and abilities are not spread evenly along them. Some are there with a few hundred
+neurons (moving toward what is good: *C. elegans*, 302). Some need about a hundred thousand (tracking prey with the
+eyes: the zebrafish larva; turning toward a sound: the fruit fly, 139,255 neurons in its brain). Some are known
+only from brains of hundreds of millions and more (the barn owl, about 690 million, hunts in the dark by hearing and
+realigns its map of sound to its eyes when prisms shift its view; the cat, 1.2 billion, joins sight and sound in one
+map). Language is known from one brain of 86 billion. There are documented absences too: a frog, with some 16
+million neurons, never corrects its strike after an eye is rotated.
+
+The usual way to get an ability into a machine is to train for it: a loss that names the ability, and gradients
+sent back through every layer. A brain is not made that way. It grows, its parts learn by rules that use only what
+is at hand at each connection, and nobody rewards a newborn for calibrating its eye movements. So the question of
+this project is a different one: **if a learner is built the way a nervous system is built, and is made larger step
+by step, which abilities appear, at what size, in what order, and do they hold outside the conditions they appeared
+in?** We call an ability *emergent* here when three things hold, all decided before measuring: (1) it is absent in
+the controls (a newborn, a learner with its learning switched off, a head fed another room's sound); (2) it grows
+over the learner's life with no signal that names it; (3) it generalises: to rooms, people and voices never met,
+after a sense is taken away or changed, after the body changes.
+
+The plan is a ladder, each rung a species' ability and the size at which animals show it: orienting first (this
+paper), then the senses joined and re-aimed, then recognising, then the stage where our earlier work on hearing and
+speaking belongs (the language learner of 25,000 units reported before: its results stand as they were, and its
+place on the ladder is a later rung). At every rung the same three questions: does it emerge, does it generalise,
+and how large did the learner have to be.
+
+## 2. The first rung: a head that orients
+
+**The body.** A camera (113 by 80 degrees), two microphones 18 cm apart, an eye that is a window of 60 by 40
+degrees moving inside the camera's frame (within 26 degrees aside and 20 up or down of the frame's middle, as an
+eye in its orbit), and a neck that pans and tilts slowly (60 degrees a second at most, tilt to 40 degrees). This is
+a person's head, not an owl's: the eye moves fast and far, the neck follows.
+
+**What is given** (the layout, as a newborn's is laid out before birth):
+
+| given | what it is |
+|---|---|
+| a map of 160 sites over the eye's window, each holding a motor command | born as a rough topography with a third of the right strength, and noise |
+| competition on the map, and movements as saccades | a site must stand out for 0.2 s; then a jump; nothing seen during the jump drives or teaches |
+| a drive to look at what changes | the map's input from the eye is change, not objects |
+| spontaneous saccades | a jump in a random direction, then a hold of about 0.6 s |
+| 32 "direction cells" on the ears | random mixtures of the level difference between the ears in 16 bands; not tuned to anything |
+| the neck follows the eye | when the eye rests far from the middle of its orbit, the neck turns toward where it looks |
+| a reflex path from neck to eye | present at birth at a third of its strength (as the vestibulo-ocular reflex is present before sight) |
+| the neck feels how far it has turned | a sense, as a servo's angle or the neck's muscle spindles |
+
+**What is learned**, all by local rules from the head's own movement, none with a label or a reward:
+
+| learned | from what |
+|---|---|
+| each site's command (the eye's motor map) | what its own saccades did to the view |
+| a forward model of the eye's movement | the slip of the picture that its own command does not explain |
+| the reflex's strength | the slip left while the neck turns |
+| the neck's gain | the turn felt against the command sent |
+| where sounds are (a map from direction cells to sites) | what is seen changing while something sounds: sight teaches hearing, by coincidence |
+
+The motion signal that teaches the first three is a pair of mirrored correlators (Hassenstein and Reichardt's
+detector), which answers exactly nothing on a still picture. That sentence cost us a night; see section 6.
+
+**Its size, counted.** 160 sites, 32 direction cells, 32 ear channels, and 20 motor and model units: 244 units,
+and 5,476 learned connections. A unit here is a rate unit, not a neuron, and stands for many. Counted as it is, the
+head sits below the worm on Figure 1.
+
+**The world.** A room of 6 by 5 by 3 metres with textured walls, furniture and three people who walk and talk in
+turns, drawn by MuJoCo from the head's camera; the sound is real recorded speech carried to the two microphones
+through the room's acoustics (pyroomacoustics). The same room is also drawn by Isaac Sim behind the same interface.
+Real rooms are recordings with 360-degree video and four-channel sound (STARSS23) inside which the head turns. No
+label of where anyone is ever reaches the learner; labels are read from outside to score. One step is 50 ms. A life
+is 30 minutes with eyes alone and then 30 with eyes and ears; every examination is in rooms never lived in, from
+two starting directions, with learning off.
+
+## 3. What emerges
+
+All numbers in this section are with the head as it stands on 2026-12-05 (section 6 says how it got there). The
+measure: of the time someone is talking, the share with the gaze (neck plus eye) within 15 degrees of the talker.
+
+**It learns its body.** After the eyes' life the eye's map asks for 0.73 to 0.79 of the right turn (born at 0.33)
+and 0.94 to 1.05 by the end; its forward model predicts 0.94 to 0.97 of its own turns; the neck's gain settles at
+1.01 to 1.04. Six lives of six.
+
+**Sight teaches the ears, and the head orients by sound alone** (*Figure 2, `emergence/fig_dark.png`*).
+
+| life | both senses | ears off | camera dark | control (dark, another room's sound) |
+|---|---|---|---|---|
+| 0 | 0.31 | 0.12 | 0.27 | 0.07 |
+| 1 | 0.30 | 0.10 | 0.29 | 0.07 |
+| 2 | 0.33 | 0.09 | 0.31 | 0.13 |
+| 3 | 0.31 | 0.14 | 0.29 | 0.07 |
+| 4 | 0.28 | 0.10 | 0.27 | 0.08 |
+| 5 | 0.30 | 0.11 | 0.29 | 0.06 |
+
+A newborn scores 0.08 to 0.12. With the camera dark the adult is on the talker three to five times as often as its
+control, on six lives of six; a second set of six lives with the sound's map kept in the head's coordinates gives
+0.27 to 0.29 against 0.07 to 0.14. Read directly, the learned map points to the talker's side in 0.71 to 0.87 of
+readings. Nothing in the head was told what a voice is or where one was.
+
+**A sense taken away.** Cut the camera of an adult and it orients as well by ear (0.27 to 0.31) as with both
+senses (0.28 to 0.33). Cut its ears and it falls to 0.09 to 0.14: in this room, orienting to a talker is done by
+ear, and sight's part was to teach the ear. A head that lives its whole life with the camera dark has no teacher
+for its ears: [running: three lives raised blind, three raised deaf].
+
+**A sense changed: the ears swapped** (*Figure 3, `emergence/fig_swap.png`*). Copies of the adult live on with the
+wires of the two ears exchanged, and are examined in the dark at ages fixed beforehand.
+
+| life | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| 0 | 0.29 | 0.01 | 0.02 | 0.01 | 0.02 | 0.29 |
+| 1 | 0.31 | 0.02 | 0.02 | 0.02 | 0.31 | 0.27 |
+| 2 | 0.29 | 0.02 | 0.03 | 0.22 | 0.32 | 0.31 |
+
+At once every head looks *away* from the talker, below its own control (0.06 to 0.12): its map is the mirror of
+the ears it now has. The map is found back on the right side at the 30-minute examination in one life, at the
+60-minute one in another, at the 120-minute one in the third, and where it is back the gaze is back at its old
+level. It does not pass through "no map": the map's agreement with the talker's direction stays near -0.6 and is
+then found near +0.6. This is the barn owl's prism experiment, run on a head of 244 units. We give the ages of the
+examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age at which a given
+life is found readapted is that life's own chance.
+
+**A body never met** [running: six bodies, three lives each; so far]. An eye made half as strong: its map reads
+half at once and 0.98 to 1.01 an hour later, the gaze on the talker 0.30 to 0.32: absorbed on three lives of three.
+An eye made half again as strong, which a previous version of this head could not absorb: its map reads 1.5 at
+once and 1.12 to 1.18 at 30 minutes, the gaze holds at 0.28 to 0.32: being absorbed on three of three. To come: a
+weaker and a stronger neck, a sluggish neck, a narrower orbit.
+
+**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: 0.29 in the dark against 0.06, and 0.35
+against 0.07, on the two lives run so far [a third running]. In recordings of real rooms: [running with the head as
+it now stands; with an earlier version, the neck-only head brought a speaker in front 0.21 to 0.30 of speech time
+in the dark against 0.06 to 0.13 on three lives].
+
+**An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
+when the head is tilted, a turn of the neck shifts the picture by less: by the cosine of how high the gaze points.
+If the reflex is allowed one strength per range of elevation (five sets of weights, born identical, taught by the
+same slip), then looking level and down the sets come to 1.07 to 1.13 at 0 degrees, 0.79 to 0.85 at 30 degrees
+down and 0.39 to 0.46 at 60 down, on three lives; the cosine gives 1.00, 0.87, 0.50 (*Figure 4,
+`emergence/fig_geometry.png`*). Looking up they come to 0.7 to 0.8 and then to nothing: the room's ceiling is plain,
+and there is nothing there to learn from. Nobody told the head a cosine. This reading makes the reflex twice as
+exact near level and changes nothing in how often the gaze is on the talker (0.29 and 0.29), so we report it as a
+reading of what was learned, not as an improvement.
+
+## 4. Does it generalise?
+
+Against the three conditions of section 1:
+
+| condition | what was measured | holds? |
+|---|---|---|
+| absent in controls | newborn 0.08-0.12; another room's sound 0.06-0.13; ears off 0.09-0.14 | yes, six lives of six |
+| grows with no signal that names it | maps and gaze from birth to adult; no label, no reward | yes |
+| rooms, people, voices never met | every examination is in rooms never lived in | yes |
+| a sense removed | camera dark: as good as both senses | yes |
+| a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
+| a sense never had | raised blind, raised deaf | [running] |
+| the body changed | six bodies never met | two of six so far, both absorbed [running] |
+| another renderer | Isaac Sim | two lives of two so far |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | [running]; the robot is next |
+
+What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
+the superior colliculus. What emerges is the calibration inside it and the use of a sense that was never rewarded.
+And the behaviour is modest: a talker is in the gaze a little under a third of the time.
+
+## 5. How large does it have to be?
+
+The head above has 244 units. To find where the ability first appears, the same head is born at other sizes (the
+map's sites and the ears' direction cells scaled together; everything else as it is) and lives the same life:
+
+| sites | direction cells | units | learned connections | camera dark / control | lives that orient |
+|---|---|---|---|---|---|
+| 8 (4 x 2) | 4 | 64 | [running] | [running] | [running] |
+| 24 (6 x 4) | 8 | 84 | [running] | [running] | [running] |
+| 40 (8 x 5) | 16 | 108 | 756 | [running] | [running] |
+| 160 (16 x 10) | 32 | 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
+| 640 (32 x 20) | 64 | 756 | [running] | [running] | [running] |
+
+(*Figure 5, `emergence/fig_size.png`*: [running].) Two cautions about reading this against Figure 1. First, the
+animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
+things; the comparison says how little the ability itself needs here, not how small an owl could be. Second, a
+larger head is not a better one unless something asks for the size: the ladder's next rungs are where size should
+begin to matter, and saying at which size each ability appears is the purpose of the whole project.
+
+## 6. What went wrong, and how we found it
+
+A learned system that mostly works hides its faults well. These were found by keeping every step of a life and
+asking, for each learned number, who taught it.
+
+1. **The teacher was not what its name said.** The "motion detectors" that teach each head what its own movement
+   does to its view compared three points and answered on a still picture, as much as a 0.6-degree turn gives.
+   Rebuilt as mirrored correlators they answer exactly zero when nothing moves. This fault was under every earlier
+   result of the project's orienting work.
+2. **One life in six was lost, and the first mend only moved the loss.** Born with a weak reflex instead of none,
+   the lost life lived and two others were lost. Read step by step, all three went the same way: the head looked up
+   to the end of its tilt, where (a) a turn shifts the picture by half as much, so one strength of reflex cannot be
+   right, and (b) the ceiling is plain, so the teacher reads "no shift"; the reflex was unlearned in 20 seconds; and
+   a neck movement ended only when the reflex had brought the eye back. Mended by a sense (the neck feels its turn,
+   so a movement ends where it was planned) and by removing an inconsistency (the eye makes its spontaneous
+   movements while the neck turns). A real pan-tilt neck under a real ceiling has the same geometry.
+3. **A seed is not a life.** The same seed, code and settings give the same head at birth and different lives:
+   the GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small
+   moving shape), and a life amplifies it. The same seed run three times gives 0.26 to 0.31 in the dark: as wide as
+   different seeds. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
+4. **A test that does not depend on luck** (*Figure 6, `emergence/fig_escape.png`*). Every head is *put* into the
+   state that trapped lives (tilt at its stop, eye at its orbit's corner, reflex nil) and read: 1 of 6 leaves it
+   with the head as it was, 2 of 6 with the felt turn, 6 of 6 with the eye free (in 6 to 66 seconds, the reflex
+   learned again).
+
+What the mends bought is that no life is lost. What they did not buy is a higher share of time on the talker: it
+is, if anything, slightly lower than in the five good lives before (0.29 against 0.33), and we do not yet know why.
+
+## 7. Limits
+
+- One simulated room of one shape; real rooms and the real robot are not yet in the claims.
+- The reflex is one strength by default and is pulled between 0.5 and 0.9 of the turn by the head's pose; under a
+  plain ceiling it is lost and learned again.
+- The teacher cannot tell "nothing to see" from "nothing moved".
+- Times of readaptation are ages of examinations, not rates, and are not an animal's times.
+- The orienting strategy is designed; the claim is about what calibrates and generalises inside it.
+- Lives are an hour or two of simulated time. Nothing here says what a month would do.
+
+## 8. Next
+
+The real neck (two servos, a camera, two microphones), where the pictures are not drawn by us; the sizes below and
+above this head; and the next rung of the ladder, where sight and sound are joined for more than turning.
+
+## Statement on the use of AI
+
+The experiments were designed, run, read and written up with an AI assistant working beside the author, who set the
+questions, the constraints and the direction and reviewed the claims. Every number in this draft comes from a run
+recorded in docs/EXPERIMENT_ORIENTING.md.
+
+## Code and data
+
+Code: this repository (organic/gaze_head.py, organic/orient.py, organic/sim_room.py, organic/isaac_room.py;
+experiments/orient_gaze.py and its companions). The voices and the real-room recordings are not in the repository.
+
+## References (to be completed and each opened before sending)
+
+Azevedo et al. 2009 (human neuron count). Bizzi, Polit & Morasso 1976, J Neurophysiol 39:435 (final head position).
+Burr, Morrone & Ross 1994 (saccadic suppression). Dorkenwald et al. 2024 (fly connectome). Hassenstein & Reichardt
+1956 (the correlation detector). von Holst & Mittelstaedt 1950 (reafference). Jay & Sparks 1984 (auditory fields
+move with the eyes). Knudsen & Knudsen 1989; Knudsen & Konishi 1979 (the barn owl's map of sound and its
+recalibration by sight). Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Olkowicz et al. 2016
+(bird neuron counts). Sperry 1943 (the frog's rotated eye). Stein & Meredith 1993 (the merging of the senses).
+White et al. 1986 (*C. elegans*). The chart's full list of sources is in docs/RESEARCH_SCALE_CAPABILITIES.md.

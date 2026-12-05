@@ -1,0 +1,114 @@
+"""Figures of the emergence paper (docs/paper/DRAFT_EMERGENCE.md): black, few things, big labelled points.
+    .venv/bin/python docs/paper/fig_emergence.py
+Numbers are those of docs/EXPERIMENT_ORIENTING.md (2026-12-05); the size figure reads the lives' logs as they end."""
+import ast, glob, os, re
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "emergence")
+os.makedirs(OUT, exist_ok=True)
+BG, FG, MUTED, FAINT, BLUE, ORANGE, GREEN = "#0b0c0e", "#f2f4f9", "#a9b0bd", "#26292e", "#3987e5", "#d95926", "#199e70"
+plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": FG, "axes.labelcolor": MUTED,
+                     "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": FAINT, "font.size": 15, "font.family": "DejaVu Sans",
+                     "axes.spines.top": False, "axes.spines.right": False})
+
+
+def save(fig, name):
+    fig.savefig(os.path.join(OUT, name), dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
+# 1. the ladder: neurons and what each animal does; our head as a line
+A = [("C. elegans", 302, "steers to food"), ("this head", 244, None), ("zebrafish larva", 9e4, "tracks prey\nwith its eyes"), ("fruit fly", 139255, "turns to\na sound"),
+     ("barn owl", 6.9e8, "re-aims hearing\nby sight"), ("cat", 1.2e9, "joins sight\nand sound"), ("human", 8.6e10, "language")]
+fig, ax = plt.subplots(figsize=(12, 6.2))
+for i, (n, c, lab) in enumerate(A):
+    if lab is None:
+        ax.axvline(i, color=FG, lw=1.5, alpha=0.7)
+        ax.scatter([i], [c], s=260, color=FG, zorder=3)
+        ax.text(i + 0.12, c * 4, "244 units:\norients by sound,\nre-aims by sight", color=FG, fontsize=13, va="bottom")
+    else:
+        ax.scatter([i], [c], s=260, color=BLUE if i < 4 else ORANGE if i < 6 else GREEN, zorder=3)
+        ax.text(i, c * 3.2, lab, ha="center", va="bottom", fontsize=13)
+ax.set_yscale("log"); ax.set_ylim(30, 3e12); ax.set_xlim(-0.6, len(A) - 0.4)
+ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons (units, for the head)")
+ax.yaxis.grid(True, color=FAINT, lw=1); ax.set_axisbelow(True)
+save(fig, "fig_ladder.png")
+
+# 2. six lives: gaze on the talker with the camera dark, and the control
+dark, ctrl, born = [0.27, 0.29, 0.31, 0.29, 0.27, 0.29], [0.07, 0.07, 0.13, 0.07, 0.08, 0.06], [0.11, 0.12, 0.12, 0.12, 0.08, 0.09]
+fig, ax = plt.subplots(figsize=(9, 5.5))
+x = np.arange(6)
+ax.scatter(x, dark, s=260, color=BLUE, zorder=3, label="camera dark: by ear alone")
+ax.scatter(x, ctrl, s=260, color=MUTED, zorder=3, label="control: another room's sound")
+ax.scatter(x, born, s=90, color=FAINT, edgecolor=MUTED, zorder=2, label="at birth")
+for i in x:
+    ax.plot([i, i], [ctrl[i], dark[i]], color=FAINT, lw=2, zorder=1)
+ax.set_ylim(0, 0.4); ax.set_xticks(x); ax.set_xticklabels([f"life {i + 1}" for i in x]); ax.set_ylabel("share of talk time with the gaze on the talker")
+ax.legend(frameon=False, loc="upper right", fontsize=13)
+save(fig, "fig_dark.png")
+
+# 3. ears swapped: the gaze in the dark at the ages examined
+ages = ["before", "at once", "10", "30", "60", "120 min"]
+S = [[0.29, 0.01, 0.02, 0.01, 0.02, 0.29], [0.31, 0.02, 0.02, 0.02, 0.31, 0.27], [0.29, 0.02, 0.03, 0.22, 0.32, 0.31]]
+fig, ax = plt.subplots(figsize=(9.5, 5.5))
+ax.axhspan(0.06, 0.12, color=FAINT, zorder=0)
+ax.text(5.05, 0.085, "controls", color=MUTED, fontsize=12, va="center")
+for s, c in zip(S, (BLUE, ORANGE, GREEN)):
+    ax.plot(range(6), s, color=c, lw=2.5, zorder=2)
+    ax.scatter(range(6), s, s=200, color=c, zorder=3)
+ax.axvline(0.5, color=MUTED, lw=1, ls="--"); ax.text(0.55, 0.37, "ears swapped", color=MUTED, fontsize=13)
+ax.set_ylim(0, 0.4); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on the talker, camera dark")
+save(fig, "fig_swap.png")
+
+# 4. the reflex's strength by the gaze's elevation, three lives, and the cosine
+el = np.array([-60, -30, 0, 30, 60])
+G = [[0.46, 0.85, 1.07, 0.75, 0.10], [0.39, 0.81, 1.13, 0.73, -0.03], [0.45, 0.79, 1.11, 0.80, 0.03]]
+fig, ax = plt.subplots(figsize=(9, 5.5))
+xx = np.linspace(-65, 65, 100)
+ax.plot(xx, np.cos(np.radians(xx)), color=MUTED, lw=2, ls="--"); ax.text(-63, 0.30, "cosine\n(the geometry)", color=MUTED, fontsize=13)
+for g, c in zip(G, (BLUE, ORANGE, GREEN)):
+    ax.plot(el, g, color=c, lw=2); ax.scatter(el, g, s=200, color=c, zorder=3)
+ax.text(34, 0.05, "plain ceiling:\nnothing to learn from", color=MUTED, fontsize=13)
+ax.set_xticks(el); ax.set_xlabel("how high the gaze points (degrees)"); ax.set_ylabel("learned strength of the reflex (1 = the whole turn)"); ax.set_ylim(-0.1, 1.25)
+save(fig, "fig_geometry.png")
+
+# 5. the escape test
+fig, ax = plt.subplots(figsize=(9, 4.6))
+names, left = ["head as it was", "+ the neck feels its turn", "+ the eye free while the neck moves"], [1, 2, 6]
+ax.barh(range(3), [6, 6, 6], color=FAINT, height=0.5); ax.barh(range(3), left, color=BLUE, height=0.5)
+for i, v in enumerate(left):
+    ax.text(6.15, i, f"{v} of 6", va="center", fontsize=16)
+ax.set_yticks(range(3)); ax.set_yticklabels(names); ax.invert_yaxis(); ax.set_xlim(0, 7.2); ax.set_xticks([]); ax.spines["bottom"].set_visible(False)
+ax.set_title("heads that leave the trap they were put into", loc="left", fontsize=15, color=MUTED)
+save(fig, "fig_escape.png")
+
+# 6. size: the lives at other sizes, read from their logs as they end
+def read(f):
+    o = {}
+    for l in open(f, errors="replace"):
+        m = re.match(r"\[ *\d+s\] (.*?) (\{.*\})$", l.strip())
+        if m:
+            try:
+                o[m.group(1)] = ast.literal_eval(m.group(2))
+            except Exception:
+                pass
+    return o
+pts = {244: (dark, ctrl)}
+for f in sorted(glob.glob("out/bench/orient_gaze_size_*_s*.log")):
+    r = read(f)
+    if "control: camera dark, ears in another room" in r and "size" in r:
+        d, c = pts.setdefault(r["size"]["units"], ([], []))
+        d.append(r["camera dark"]["gaze_on_talker"]); c.append(r["control: camera dark, ears in another room"]["gaze_on_talker"])
+if len(pts) > 1:
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    for u, (d, c) in sorted(pts.items()):
+        ax.scatter([u] * len(d), d, s=200, color=BLUE, zorder=3); ax.scatter([u] * len(c), c, s=200, color=MUTED, zorder=2)
+    ax.scatter([], [], s=200, color=BLUE, label="camera dark"); ax.scatter([], [], s=200, color=MUTED, label="control")
+    ax.set_xscale("log"); ax.set_xticks(sorted(pts)); ax.set_xticklabels([str(u) for u in sorted(pts)]); ax.minorticks_off()
+    ax.set_ylim(0, 0.4); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=13)
+    save(fig, "fig_size.png")
+print(sorted(os.listdir(OUT)), {u: (len(d), len(c)) for u, (d, c) in pts.items()})

@@ -97,9 +97,12 @@ class GazeHead:
     EYE_ONLY = 15.0  # degrees from the orbit's middle the eye covers alone (Stahl 1999: about 18)
 
     def __init__(self, seed=0, n_bands=16, eye_field=(60.0, 40.0), orbit=(26.0, 20.0), neck_speed=60.0, eye_speed=400.0,
-                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05, head_centred=True, born_reflex=None):
+                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05, head_centred=True, born_reflex=None, grid=(16, 10), n_dir=32):
         # spontaneous saccades up to about 15 degrees (most of a person's are smaller: Bahill, Adler & Stark 1975)
-        e = EyeInOrbit(n_bands=n_bands, seed=seed, field=eye_field, grid=(16, 10), fovea=7.5, dt=dt, babble=150.0,
+        # (2026-12-05 08:18) `grid`, `n_dir`: the head's size (the map's sites across and up; the ears' direction cells),
+        # for the lives at several sizes (experiments/orient_gaze.py GRID, N_DIR). 16 by 10 and 32 is the head of every
+        # result before that.
+        e = EyeInOrbit(n_bands=n_bands, n_dir=n_dir, seed=seed, field=eye_field, grid=tuple(grid), fovea=7.5, dt=dt, babble=150.0,
                        max_speed=eye_speed, born_gain=born_gain)
         e.T_REF = 0.1  # an eye's saccade
         topo = np.stack([e.cell_dx.ravel(), e.cell_dy.ravel()], 1) / (60.0 * e.T_REF)
@@ -118,7 +121,7 @@ class GazeHead:
         # the eye's place in its orbit, as cells (a few broad ones across the orbit), multiplying the direction cells
         if head_centred and not eye_pos_cells:
             half = orbit[0] + eye_field[0] / 2  # as far to a side as the eye can ever see
-            step = eye_field[0] / 16
+            step = eye_field[0] / grid[0]
             e.head_cols = np.arange(-half + step / 2, half, step)
             e.A = np.zeros((e.A.shape[0], len(e.head_cols)), np.float32)
         if eye_pos_cells:
@@ -129,6 +132,9 @@ class GazeHead:
         self.neck_speed, self.neck_gain, self.motor_noise_cv = neck_speed, 1.0, motor_noise_cv
         self.re_n = Reafference(dt=dt)  # what the neck's commands do to the view: the reflex's gain
         self.re_n.vor = True
+        # the motion detectors ask for 50 points with something to read (of 800 in the head of 160 sites); a smaller
+        # head has fewer points, and is asked for the same share of them
+        e.reaff.min_points = self.re_n.min_points = min(50, int(0.3 * 5 * e.n))
         # (2026-12-05 02:40) `born_reflex`: the reflex born weak instead of absent (as the eye's map and the neck's gain
         # are born at a third): its model answers a steady command with that share of the true turn, spread evenly
         # over its traces. This reflex is present at birth in animals, before any sight, and sight calibrates it
