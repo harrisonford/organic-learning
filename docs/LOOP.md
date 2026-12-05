@@ -3778,3 +3778,9 @@ Still Kris's own:
   seed 0: oracle 0.66; cross-correlation + controller 0.39 dark, 0.07 control, 0.03 with the ears swapped. Next:
   fill the Doc's [running] cells as results end (baselines' fitted models and seeds 1-2, sizes, raised deaf, bodies,
   real rooms 1-2, Isaac seed 2); the film's final cut; a new PDF compiled from the Doc for the folder.
+- 2026-12-05 09:37 Kris: a video of the experiment in action in Isaac Sim. Plan: when `isaac-gaze-m` ends its seed 2
+  (about 10:35; `organic-isaac-free` then stops that unit by name, so its two head-centred lives wait), film there:
+  a second, outside camera in Isaac's room and a visible head (a lens barrel and two microphones, all behind the
+  head's own lens so its own picture is unchanged), the kept heads replayed without learning; three panels (the room
+  from outside, what the head's camera gives with the eye's window, the room from above with the score); the gaze
+  drawn on the outside view by projection, not as an object in the room. Then restart the head-centred Isaac lives.
