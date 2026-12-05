@@ -3702,3 +3702,12 @@ Still Kris's own:
   `organic-gaze-v9-s*` (head-centred halves), `organic-gaze-v10-s*` (FIELD=5), `isaac-gaze-m` (seed 1; GPU 62 C).
   To run when memory allows: the escape test with FEEL_TURN=0 and with FIELD=5. Next: choose by the escape test,
   make it the default, six standard lives; then bodies and swap; docs/ORIENTING.md and PUBLISH.md.
+- 2026-12-05 05:57 Escape test complete: the head as through 03:50 1 of 6 leaves the trap, with the felt turn 2 of
+  6, with the eye free while the neck moves 6 of 6 (6-66 s; reflex relearned): `eye_free` is the default. The
+  reflex by elevation (FIELD=5) learns the geometry level and down, changes nothing in gaze on the talker (0.29 /
+  0.29): off, kept as an option. v9 head-centred 0.22-0.29 dark (eye-centred 0.27-0.32). Docs: ORIENTING.md and
+  PUBLISH.md brought up to date. Running: `organic-gaze-v11` (free eye; six lives, eye-centred then head-centred;
+  all six learned their body in the eyes' life: eye's map 0.73-0.79), `organic-gaze-v10-s*` (head-centred halves),
+  `isaac-gaze-m` (seed 1 at its tests; GPU 60 C). Next: read v11e (about 06:25); if six of six, start bodies
+  (BODIES=all) and swap (SWAP_AGES=10,30,60,120) on seeds 0-2, HEAD_CENTRED=0; the morning email to Kris; then the
+  neck-only head with mirrored detectors, real rooms with this head.
