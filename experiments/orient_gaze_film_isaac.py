@@ -69,7 +69,7 @@ def frame_of(room, h, title, cond, on, talk, t, note):
             dv.polygon([(p[0] - 12, p[1] - 22), (p[0] + 12, p[1] - 22), (p[0], p[1])], fill=TALK)
     im.paste(view, (ox, oy))
     d.rectangle([ox, oy, ox + OW, oy + OH], outline=FAINT, width=2)
-    d.text((ox, oy - 26), "la sala en Isaac Sim, desde una esquina: la cabeza (caja blanca), su mirada (azul) y quien habla (triangulo)", font=f_small, fill=MUTED)
+    d.text((ox, oy - 26), "Isaac Sim, desde una esquina: la cabeza (dibujada al doble), su mirada (azul), quien habla (triángulo)", font=f_small, fill=MUTED)
     # 2. what the head's camera gives
     pic = np.clip(h.prev if h.prev is not None else np.zeros((144, 264)), 0, 1)
     dark = cond in ("dark", "swap")
@@ -83,7 +83,7 @@ def frame_of(room, h, title, cond, on, talk, t, note):
 
     d.line([px(e.yaw + u, e.pitch + v) for u, v in ((30, 20), (-30, 20), (-30, -20), (30, -20), (30, 20))], fill=GAZE, width=2)
     d.rectangle([cx0, cy0, cx0 + int(264 * sc), cy0 + int(144 * sc)], outline=FAINT, width=2)
-    d.text((cx0, cy0 - 26), "su camara" + (" (apagada)" if dark else "") + " y la ventana del ojo", font=f_small, fill=MUTED)
+    d.text((cx0, cy0 - 26), "su cámara" + (" (apagada: no la recibe)" if dark else "") + " y la ventana del ojo", font=f_small, fill=MUTED)
     # 3. the room from above
     mx, my, s = 890, 372, 54.0
     d.rectangle([mx, my, mx + ROOM[0] * s, my + ROOM[1] * s], outline=MUTED, width=2)
@@ -107,7 +107,9 @@ def frame_of(room, h, title, cond, on, talk, t, note):
     share = f"{100 * on / talk:.0f}%" if talk > 40 else "..."
     d.text((24, 578), f"mirada sobre quien habla (a menos de 15 grados): {share} del tiempo en que alguien habla", font=f_text, fill=FG)
     if note:
-        d.text((24, 614), note, font=f_small, fill=MUTED)
+        import textwrap
+        for k, line in enumerate(textwrap.wrap(note, 108)[:2]):
+            d.text((24, 612 + 22 * k), line, font=f_small, fill=MUTED)
     d.rectangle([24, 676, 24 + int(1232 * t), 682], fill=MUTED)
     return im
 

@@ -3796,3 +3796,12 @@ Still Kris's own:
   stops `isaac-gaze-m` then and writes out/bench/isaac_free.txt). Next: test the Isaac film on 3 s, look at a
   frame, fix the outside camera, film all scenes (the swapped head at 120 min when kept), put it in the folder;
   restart the two head-centred Isaac lives after; PUBLISH.md entry for the size and baselines results.
+- 2026-12-05 10:35 The film in Isaac Sim is made and in the team's folder (seven scenes of 30 s: born; adult with
+  both senses; camera dark; ears off; raised blind; ears swapped at once; the same after 120 minutes; outside view
+  from a corner + the head's own camera + the room from above; out/film/orientacion_isaac.mp4, re-encoded under the
+  10 MB upload limit). Isaac seed 2: 0.30 dark / 0.13: three lives of three there. Ears swapped, a fourth life (the
+  filmed one): back at the 120-minute exam (0.27), still inverted at 60. The paper's Doc edited in place for both
+  (a row appended to the swap table). Running: `isaac-gaze-mhc` (head-centred seeds 0, 1 in Isaac, restarted),
+  sizes (6x4 then 32x20), raised deaf, bodies (sluggish neck, narrower orbit), baselines seeds 1-2, real rooms
+  seed 2. Next: bring the LEEME doc in the folder up to date (now editable in place); PUBLISH.md entry (size,
+  baselines, blind, bodies, real rooms, Isaac); a PDF compiled from the Doc; the [running] cells as they end.

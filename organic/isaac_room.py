@@ -153,9 +153,9 @@ def _scene(H, W, n_people=3):
         # camera that looks at the room from a corner. The head's body is a box and two small spheres (its
         # microphones), all placed behind its own lens and to its sides, outside its own field, so that its own picture
         # is what it is in every life. Off unless asked for: no life is run with this.
-        body = world.scene.add(VisualCuboid(prim_path="/World/head_body", name="head_body", position=np.array(HEAD, float), scale=np.array([0.16, 0.12, 0.10]), color=np.array([.92, .92, .95])))
-        mics = [world.scene.add(VisualSphere(prim_path=f"/World/head_mic{k}", name=f"head_mic{k}", position=np.array(HEAD, float), radius=0.035, color=np.array([.95, .55, .15]))) for k in range(2)]
-        post = world.scene.add(VisualCuboid(prim_path="/World/head_post", name="head_post", position=np.array([HEAD[0], HEAD[1], (HEAD[2] - 0.15) / 2]), scale=np.array([0.02, 0.02, HEAD[2] - 0.15]), color=np.array([.5, .5, .55])))
+        body = world.scene.add(VisualCuboid(prim_path="/World/head_body", name="head_body", position=np.array(HEAD, float), scale=np.array([0.30, 0.22, 0.18]), color=np.array([.92, .92, .95])))  # drawn about twice a real camera's size, to be seen from the corner
+        mics = [world.scene.add(VisualSphere(prim_path=f"/World/head_mic{k}", name=f"head_mic{k}", position=np.array(HEAD, float), radius=0.06, color=np.array([.95, .55, .15]))) for k in range(2)]
+        post = world.scene.add(VisualCuboid(prim_path="/World/head_post", name="head_post", position=np.array([HEAD[0], HEAD[1], (HEAD[2] - 0.15) / 2]), scale=np.array([0.03, 0.03, HEAD[2] - 0.15]), color=np.array([.75, .75, .8])))
         OW, OH = OBSERVER["size"]
         ocam = Camera(prim_path="/World/observer", position=np.array(OBSERVER["at"], float), frequency=20, resolution=(OW, OH), orientation=_quat(OBSERVER["yaw"], OBSERVER["pitch"]))
         outside = {"body": body, "mics": mics, "post": post, "cam": ocam}
@@ -182,7 +182,7 @@ def _scene(H, W, n_people=3):
 
 # the outside camera of the film (ISAAC_OBSERVER=1): where it stands, where it looks (degrees), its picture's size and
 # its field from top to bottom
-OBSERVER = {"at": (0.35, 0.35, 2.55), "yaw": 39.0, "pitch": -22.0, "size": (800, 450), "fov_v": 62.0}
+OBSERVER = {"at": (0.35, 0.35, 2.55), "yaw": 39.0, "pitch": -23.0, "size": (800, 450), "fov_v": 50.0}
 
 
 def gpu_temperature():
@@ -233,9 +233,9 @@ class IsaacRoom(SimRoom):
             left = np.array([-np.sin(y), np.cos(y), 0.0])
             q = _quat(self.yaw + self.mount_yaw, self.pitch)
             o = sc["outside"]
-            o["body"].set_world_pose(position=np.array(HEAD, float) - 0.09 * fwd, orientation=q)
+            o["body"].set_world_pose(position=np.array(HEAD, float) - 0.16 * fwd, orientation=q)
             for k, sgn in enumerate((1.0, -1.0)):
-                o["mics"][k].set_world_pose(position=np.array(HEAD, float) - 0.06 * fwd + sgn * 0.09 * left)
+                o["mics"][k].set_world_pose(position=np.array(HEAD, float) - 0.16 * fwd + sgn * 0.14 * left)
         for _ in range(self.RENDERS):
             sc["world"].step(render=True)
         img = sc["cam"].get_rgba()
