@@ -31,7 +31,7 @@ def steady(h):
 
 
 if __name__ == "__main__":
-    out = {"neck_latency": float(E("NECK_LAT", 0)), "eye_free": E("EYE_FREE") == "1", "field": E("FIELD"), "feel_turn": E("FEEL_TURN", "1") == "1",
+    out = {"neck_latency": float(E("NECK_LAT", 0)), "eye_free": E("EYE_FREE", "1") == "1", "field": E("FIELD"), "feel_turn": E("FEEL_TURN", "1") == "1",
            "pre_min": PRE_MIN, "trap_min": TRAP_MIN, "lives": []}
     for seed in [int(x) for x in E("SEEDS", "0,1,2,3,4,5").split(",")]:
         h = GazeHead(seed=seed, head_centred=False)

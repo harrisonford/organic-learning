@@ -188,7 +188,12 @@ class GazeHead:
         #   following begins (a head movement is prepared as a saccade is: 0.2 s there, the build-up to threshold);
         # `eye_free`: the eye's spontaneous saccades go on while the neck moves in the life with eyes alone, as they
         #   already do in the life with ears (sight stays shut while the neck moves in both).
-        self.neck_latency, self.eye_free, self.waited = 0.0, False, 0.0
+        # (05:25) measured by putting heads into that state (experiments/orient_gaze_escape.py: the stop, the orbit's
+        # corner, the reflex nil; six seeds, 8 minutes): with neither, 2 of 6 leave the stop and 4 never do; with the
+        # latency 6 of 6 (after 19 to 209 s); with the eye free 6 of 6 (6 to 66 s); with both 6 of 6 (6 to 55 s); the
+        # reflex back at 0.4-0.9 by the end in all that leave. `eye_free` is now the default: it adds nothing, it takes
+        # away a difference between the two lives. The latency stays an option, off.
+        self.neck_latency, self.eye_free, self.waited = 0.0, True, 0.0
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only

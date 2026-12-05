@@ -119,7 +119,7 @@ if __name__ == "__main__":
         h.re_n.rate = float(E("RATE"))  # the reflex's rate of learning (0.03 as the eye's own model)
     if E("FORGET"):
         h.re_n.forget = float(E("FORGET"))  # the fading of the reflex's model (2e-4 a step in use)
-    h.neck_latency, h.eye_free = float(E("NECK_LAT", 0)), E("EYE_FREE") == "1"  # (2026-12-05 04:45) options
+    h.neck_latency, h.eye_free = float(E("NECK_LAT", 0)), E("EYE_FREE", "1") == "1"  # (2026-12-05 04:45) options
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) the reflex's weights in sets by the gaze's elevation
     if E("BORN") == "1":

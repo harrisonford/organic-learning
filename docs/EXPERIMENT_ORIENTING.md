@@ -2108,3 +2108,43 @@ Two options, off until measured (organic/gaze_head.py), tried on that life (`org
 `neck_latency` (the eye must have rested beyond its range, the neck at rest, for 0.2 s before a following begins: a
 head movement prepared as a saccade is) and `eye_free` (the eye's spontaneous saccades go on while the neck moves in
 the life with eyes alone, as they already do in the life with ears; sight stays shut while the neck moves).
+
+### 2026-12-05 05:25 — the escape test: heads put into the trap; the eye freed while the neck moves gets all six out
+
+*Why a new test.* Tried on seed 5's eyes' life, the latency, the free eye and both each gave a life with no trap
+(`organic-gaze-trapD-1..3`: the reflex 0.5-0.8, the eye at its orbit's edge under 20 steps a minute). That shows
+nothing: with any change a head lives another life from its first minute, and in these three it did not go up to the
+ceiling early. So every head is *put* into the state and read (experiments/orient_gaze_escape.py): two minutes of
+life with eyes alone, then the neck at its stop (40 up), the eye at its orbit's corner (26 aside, 20 up), the
+reflex's weights nil; eight minutes more. Six seeds a variant.
+
+| variant | leave the stop (tilt under 30) | after, seconds | at the stop, share of the 8 min | reflex at the end |
+|---|---|---|---|---|
+| the neck feels its turn (v9's head) | 2 of 6 | 50, 55; four never | 0.97 in the four, 0.10 and 0.33 | -0.34 to -0.72 in the four; 0.71, 0.72 |
+| + a latency of 0.2 s before a following | 6 of 6 | 19, 26, 32, 44, 113, 209 | 0.06-0.55 | 0.54-0.76 |
+| + the eye free while the neck moves | 6 of 6 | 6, 10, 15, 27, 57, 66 | 0.12-0.24 | 0.43-0.84 |
+| + both | 6 of 6 | 6, 13, 17, 44, 55, 55 | 0.03-0.20 | 0.57-0.92 |
+
+With either option every head leaves, and its reflex is learned again from nil within the eight minutes. The free
+eye is the quicker and the plainer: it adds no mechanism and no number, it takes away a difference between the two
+lives (in the life with ears the eye already made its own movements while the neck turned; in the life with eyes
+alone it did not, because the rule came from the neck-only head, where the head's turn *was* the saccade). Sight
+still does not drive the eye while the neck moves. **`eye_free` is now the default** (organic/gaze_head.py;
+`EYE_FREE=0` for the head as it was); the latency stays an option, off. Still to come from the same test: the head
+as through 03:50 (`FEEL_TURN=0`) and the reflex by elevation with the free eye (`organic-gaze-escape-1`, `-6`).
+What the test does not show: that nothing else traps a head. It tests the one state three lives were read in.
+
+*The reflex by elevation, standard lives* (`organic-gaze-v10-s0..5`, FIELD=5, eye-centred, the eye not yet free):
+dark / control 0.28 / 0.06, 0.29 / 0.09, 0.31 / 0.12, 0.31 / 0.09, 0.30 / 0.11, 0.26 / 0.09; with both senses
+0.28-0.34; all six learned their body in the eyes' life (the eye's map 0.65-0.76). Against v9, the same lives with
+one strength: 0.29, 0.28, 0.29, 0.29, 0.32, 0.27. No difference in what the head does (mean 0.29 and 0.29): a
+reflex twice as exact near level does not bring the gaze to the talker more often. The option stays off; it is
+kept for the bodies (where the reflex must relearn) and for the real neck.
+
+*v9, head-centred map, so far* (controls not in): with both senses 0.28, 0.25, 0.24, 0.32, 0.21, 0.28 (eye-centred:
+0.29-0.33). Seed 5's eyes' life lost there too (the same life), mended by its ears.
+
+*Running:* `organic-gaze-v11` (the six standard lives with the free eye, eye-centred then head-centred:
+out/bench/orient_gaze_v11e_s*.log, v11h; starts when v9 ends), `organic-gaze-escape-1`, `-6`, v10's head-centred
+halves, `isaac-gaze-m` (seed 1 as at 02:49; seed 2 and the head-centred lives will begin with the felt turn and the
+free eye).
