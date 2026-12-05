@@ -642,3 +642,125 @@ rid of a redundant route, which was not. Two readings, to be settled by the lite
 useless; in an animal upkeep is paid in energy and in competition for the target's support; (2) animals do keep
 redundant routes (the owl still orients, slowly, without its tectum), so removal may be the wrong expectation and
 the right question is what each kept route is good for. The control with pruning and no units between is running.
+
+## E. What decides which synapses, axons and units are kept (survey of 2026-12-05 17:40, after D7)
+
+(Tags as above; the agent read abstracts through Europe PMC where pages were blocked.)
+
+### E1. Activity-dependent elimination: what is compared
+
+- *Neuromuscular junction.* Relative, not absolute, activity decides: with one of two inputs to a fibre silenced the
+  stronger is strongly favoured (Buffelli et al. 2003, Nature, doi:10.1038/nature01844 [V-abs]); a silent terminal
+  persists if all its competitors at that endplate are silent too (Lee 2019, Neurosci Lett,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC7144835 [V]). Blocking part of a junction removes the silenced sites;
+  blocking all of it removes nothing (Balice-Gordon & Lichtman 1994, Nature, doi:10.1038/372519a0 [V-abs]). Timing
+  at equal spike counts: offsets of 25 ms or more give elimination, synchrony (20 ms or less) prevents it (Favero,
+  Busetto & Cangiano 2012, PNAS, doi:10.1073/pnas.1201147109 [V-abs]). proBDNF (through p75) speeds elimination,
+  mature BDNF slows it (Je et al. 2013, J Neurosci, doi:10.1523/jneurosci.0163-13.2013 [V-abs]). The contest is
+  reversible: a losing axon regrows into sites vacated when the stronger is removed (Turney & Lichtman 2012, PLoS
+  Biol, doi:10.1371/journal.pbio.1001352 [V-abs]).
+- *Climbing fibre to Purkinje cell.* One of more than five similar fibres is strengthened, only the winner moves
+  onto the dendrite, the rest are removed in two phases, the later needing parallel-fibre input; retrograde signals
+  split into "keep" and "remove" (Kano & Watanabe 2019, F1000Research,
+  https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662676/ [V]). Differences in strength widen before any removal
+  (Hashimoto & Kano 2003, Neuron, doi:10.1016/s0896-6273(03)00298-8 [V-abs]). **The winner is the input firing
+  closest in time to the cell's own output** (Kawamura et al. 2013, Nat Commun, doi:10.1038/ncomms3732 [V-abs]).
+- *Retinogeniculate.* More than 20 inputs fall to 1-3 in three weeks, survivors strengthening about 50-fold (Chen &
+  Regehr 2000, Neuron, doi:10.1016/s0896-6273(00)00166-5 [V-abs]); spontaneous activity drives the main pruning,
+  vision maintains it, and late dark rearing reverses it (Hooks & Chen 2006, Neuron,
+  doi:10.1016/j.neuron.2006.07.007 [V-abs]). The rule is burst coincidence within about 1 s (Butts, Kanold & Shatz
+  2007, PLoS Biol, doi:10.1371/journal.pbio.0050061 [V-abs]).
+- *Glia and complement.* Microglia engulf the relatively weaker eye's inputs (Schafer et al. 2012, Neuron,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3528177 [V]; Stevens et al. 2007, Cell, doi:10.1016/j.cell.2007.10.036
+  [V-abs]).
+- *Cortex.* Synapses out of sync with neighbours within 12 µm are depressed through proBDNF/p75 (Winnubst et al.
+  2015, Neuron, doi:10.1016/j.neuron.2015.06.029 [V-abs]); spines compete for cadherin/catenin (Bian et al. 2015,
+  Cell, doi:10.1016/j.cell.2015.07.018 [V-abs]).
+
+### E2. Limited trophic support
+
+- Axons compete for target-released neurotrophin (van Ooyen & Willshaw 1999, Proc R Soc B,
+  doi:10.1098/rspb.1999.0719 [V-abs]); as a consumer-resource system, **spatial separation on the dendrite permits
+  coexistence, and inputs using different factors coexist while same-type inputs exclude each other** (van Ooyen &
+  Willshaw 2000, J Theor Biol, doi:10.1006/jtbi.2000.2114 [V-abs]).
+- **Hebbian learning plus competition for a limited factor segregates inputs without weight normalisation**; excess
+  factor abolishes competition (Harris, Ermentrout & Small 1997, PNAS, doi:10.1073/pnas.94.18.9944 [V-abs];
+  Elliott & Shadbolt 1998, Neural Comput, doi:10.1162/089976698300016927 [V-abs]).
+- Neuron death around target contact reaches 50% in several ganglia, but most CNS neurons do not follow the
+  neurotrophic theory: their survival depends on activity and afferent input (Dekkers, Nikoletopoulou & Barde 2013,
+  J Cell Biol, doi:10.1083/jcb.201306136 [V]); the excitatory input received predicts which cortical interneurons
+  survive (Wong et al. 2018, Nature, doi:10.1038/s41586-018-0139-6 [V-abs]).
+
+### E3. Energy and wiring cost
+
+- Signalling budget of rodent grey matter: action potentials 47%, postsynaptic glutamate effects 34% (Attwell &
+  Laughlin 2001, JCBFM, doi:10.1097/00004647-200110000-00001 [V-abs]); most brain energy goes to synapses (Harris,
+  Jolivet & Attwell 2012, Neuron, doi:10.1016/j.neuron.2012.08.019 [V-abs]).
+- **Consolidation is the costly step**: long-term memory lowers stress resistance in flies (Mery & Kawecki 2005,
+  Science, doi:10.1126/science.1111331 [V-abs]); starved flies switch it off and forcing it shortens survival
+  (Plaçais & Preat 2013, Science, doi:10.1126/science.1226018 [V-abs]).
+- Metabolic gating: AMPK under energy stress blocks late LTP (Potter et al. 2010, PLoS One,
+  doi:10.1371/journal.pone.0008996 [V-abs]); **astrocyte lactate is needed for long-term memory and LTP
+  maintenance, not short-term memory** (Suzuki et al. 2011, Cell, doi:10.1016/j.cell.2011.02.018 [V-abs]); food
+  restriction lowers AMPA conductance, saving 29% of synaptic ATP and broadening tuning by 32% (Padamsey et al.
+  2022, Neuron, doi:10.1016/j.neuron.2021.10.024 [V-abs]).
+- Models: caching changes in a cheap transient form and consolidating at a threshold saves energy several-fold (Li
+  & van Rossum 2020, eLife, https://pmc.ncbi.nlm.nih.gov/articles/PMC7082127 [V]). Counterweight: plasticity costs
+  about 4-11% of transmission energy (Karbowski 2019, J Neurophysiol, doi:10.1152/jn.00092.2019 [V-abs]).
+- **No direct evidence was found that local energy state gates pruning itself**: the evidence is for
+  consolidation, conductance and stabilisation.
+
+### E4. Redundancy and degeneracy
+
+- Degeneracy (different structures, same function) is ubiquitous and a product of selection (Edelman & Gally 2001,
+  PNAS, doi:10.1073/pnas.231499798 [V-abs]).
+- Owl: tectal inactivation impairs orienting; response probability and latency recover within 2 weeks by the
+  forebrain route, the undershoot stays at least 12 weeks (Knudsen, Knudsen & Masino 1993, J Neurosci,
+  doi:10.1523/jneurosci.13-07-02837.1993 [V-abs]). Monkey: a frontal-eye-field lesion recovers in 2-4 weeks, a
+  collicular lesion leaves lasting modest deficits, both together are devastating (Schiller, True & Conway 1980, J
+  Neurophysiol, doi:10.1152/jn.1980.44.6.1175 [V-abs]).
+- A route can become dispensable and stay (Kawai et al. 2015). Apparently redundant connections speed learning, up
+  to a size set by synaptic noise (Raman, Rotondo & O'Leary 2019, PNAS, doi:10.1073/pnas.1813416116 [V-abs]).
+
+### E5. Silencing versus removal
+
+- Silent synapses have NMDA and no AMPA receptors (Kerchner & Nicoll 2008, Nat Rev Neurosci, doi:10.1038/nrn2501
+  [V-abs]); in adult mouse visual cortex about 25% of synapses are silent, on filopodia, and Hebbian pairing
+  unsilences them (Vardalaki, Chung & Harnett 2022, Nature, doi:10.1038/s41586-022-05483-6 [V-abs]). The owl's old
+  map stays, inhibited (Zheng & Knudsen 1999), and supports re-adaptation in the adult (Linkenhoker et al. 2005);
+  spines added in a first deprivation persist and speed a second (Hofer et al. 2009, Nature,
+  doi:10.1038/nature07487 [V-abs]). What decides between silencing and removal is not settled: removal clusters in
+  developmental windows, disuse outside them gives silencing with the structure kept.
+
+### E-conclusions, and what they say about D7
+
+- **The step-2 head did what an animal would be expected to do, and my prediction was the wrong one.** Removal of a
+  weaker input is documented for same-type inputs competing on one cell for one resource, with decorrelated
+  activity, in early windows. Two routes that carry the same signal are correlated; correlated inputs are spared.
+  At the level of systems, parallel orienting routes persist (owl, monkey) and a dispensable one stays. The route
+  through the units between, weaker and able to carry a poorer orienting alone, is the owl's forebrain route in
+  small. The test of it is the animal's: lesion the direct route and see whether the other takes over **with
+  time** (here it was only examined at once: 0.16-0.22).
+- The form of the pruning rule (relative to the strongest input at the same target, never an absolute level) is the
+  documented one. What the head lacks: (1) a finite supply at each target, taken up in proportion to strength times
+  coincidence, in place of the free normalisation (Harris, Ermentrout & Small); (2) upkeep, so that a synapse
+  taking up less than it costs shrinks; (3) a silent state between active and removed; (4) time: a signal through
+  one more unit arrives later, and it is coincidence with the target's own output that picks winners (Kawamura
+  2013): the head's units have no conduction delay, so a longer route pays nothing for being longer; (5) a unit's
+  survival tied to the input it receives, not only to its outputs.
+- On Kris's question of what became of lactate and pain: the place biology gives metabolic state is in gating
+  *consolidation* (lactate for long-term, not short-term, memory; AMPK), and no evidence was found that it gates
+  pruning. So the body's cost belongs in the head as a gate on making changes lasting, not as a pruning knife.
+
+### D8. Order of work, revised (2026-12-05 17:42)
+
+1. (done) the measure. 2. (done, control running) exuberant routes and pruning.
+3. Time and supply: one step of delay a synapse crossed; a finite supply at each site, taken up by strength times
+   coincidence with the site's own activity; upkeep; a silent state. Then the same three lives: does the delayed
+   route still hold its share? (the measure of depth read with the route-cut exams beside it)
+4. The lesion as in the animal: cut the direct route of an adult and let it live: does the longer route take over,
+   and how fast (exams at fixed ages)?
+5. Units with branches and the dendritic rule; the map's template reaching one stage back (old step 3).
+6. A task that needs combining (old step 4), then sizes (old step 5).
+7. Metabolic state as a gate on consolidation (the body's signals of organic/body.py), with a cheap transient form
+   of each change and a costly lasting one.

@@ -3920,3 +3920,11 @@ Still Kris's own:
   out/bench/orient_gaze.jsonl around 16:23-16:28 (very few talk steps) are not results. Next when they end: read
   synapses left by route, depth, the two route-cut exams; then step 3 (units with branches, the dendritic rule, the
   map's template one stage back). Also waiting: curve240, g96, bodydim, isaac mhc; the body's cost back in (queue).
+- 2026-12-05 17:42 Depth step 2 read (RESEARCH_DEPTH.md D7): behaviour on the direct route (cut the other: nothing
+  lost; cut the direct: 0.16-0.22 left), the longer route thinned by 61-70% and kept. Literature on what decides
+  what is kept (part E): relative strength at the shared target, coincidence with the target's output, limited
+  supply; correlated inputs are spared and animals keep parallel routes: the result is the expected one, my
+  prediction was wrong. Metabolic state gates consolidation, not pruning. **Queue, revised (D8)**: 3 time and
+  supply (delay per synapse, finite supply by strength x coincidence, upkeep, silent state); 4 the lesion with
+  time; 5 branches and the template one stage back; 6 a task that needs combining, sizes; 7 metabolic gate on
+  consolidation. Waiting: scaf0 control, curve240, g96, bodydim, isaac mhc.
