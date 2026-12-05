@@ -3857,3 +3857,18 @@ Still Kris's own:
   standard lives; four lives a seed, about 15:15). Note: experiments/orient_gaze.py defaults to HEAD_CENTRED=1 but
   the paper's lives are HEAD_CENTRED=0: set it explicitly. Question for the robot: has its neck a position read-out
   (then the turn is felt) or only commands (then the felt turn is a copy of the command)?
+- 2026-12-05 14:17 **Kris's review of the film (12:58) and of the paper's type (13:15)**: film redone (plain
+  titles, "focus time", nothing burnt into the takes, no cards, one look; memory organic-video-style) and in the
+  folder's root; v1 and its pieces moved to assets/anteriores. Paper's Doc set in EB Garamond (bold re-applied:
+  the Docs API clears it when the font is set) and a new PDF compiled from it; the 11:30 PDF renamed ANTERIOR
+  (trash at his word). The gap on three adults recorded (body +0.08 each; hearing +0.05, +0.13, +0.06).
+  **Running for the film's charts (Kris: more minutes, more neurons)**: `organic-gaze-curve-s0..2` (CURVE to 120
+  min, KEEP_NAME=curveL_s*), `organic-gaze-small-s*` (172 units done; 444 running), `organic-gaze-g64-s*` (2,740
+  units), `organic-gaze-g96-s*` (6,004 units; many hours under this load); `isaac-gaze-mhc` restarted 13:37.
+  **When they end**: `.venv/bin/python experiments/orient_film_charts.py size learning`,
+  `orient_film_architecture.py growth` (takes the 120-minute life by itself), `orient_film_assemble.py
+  out/film/organic_orienting.mp4`, compress (crf 24, under 7 MB), upload to the folder's root and move the
+  replaced one to assets/anteriores; add the sizes and the long curve to docs/EXPERIMENT_ORIENTING.md, the draft
+  and the Doc (the Doc also lacks the life's curve sentence and the gap paragraph: in the draft since 13:50).
+  **Paused**: the felt turn made imperfect (`out/tmp/turn_sense.sh <seed>`; restart when the machine is free).
+  Waiting loops: `grep -q` on a log with ffmpeg's progress bytes fails; use `grep -aq`.
