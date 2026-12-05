@@ -3711,3 +3711,10 @@ Still Kris's own:
   `isaac-gaze-m` (seed 1 at its tests; GPU 60 C). Next: read v11e (about 06:25); if six of six, start bodies
   (BODIES=all) and swap (SWAP_AGES=10,30,60,120) on seeds 0-2, HEAD_CENTRED=0; the morning email to Kris; then the
   neck-only head with mirrored detectors, real rooms with this head.
+- 2026-12-05 06:23 v11 (the head as it now is: felt turn + free eye), eye-centred: six of six, dark 0.27-0.31 /
+  control 0.06-0.13, every body learned in the eyes' life (eye's map 0.73-0.79): the first batch with no life or
+  part of a life lost. Morning email sent to Kris. Running: `organic-gaze-bodies2-s0..2` (BODIES=all, about 3.5 h),
+  `organic-gaze-swap2-s0..2` (SWAP_AGES=10,30,60,120), `organic-gaze-v11` (head-centred halves), `isaac-gaze-m`
+  (seed 1 ending; seed 2 and head-centred 0-1 begin with this head). Next: read swap2 and bodies2 against
+  2026-12-04's (first detectors); v11h; then the neck-only head with mirrored detectors; real rooms with this head.
+  Open: gaze on the talker a little lower than v7's living five (0.29 / 0.33), unexplained; one strength of reflex.
