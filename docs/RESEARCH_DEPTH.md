@@ -612,3 +612,33 @@ dark). Lives: `organic-gaze-scaf-s0..2` (out/bench/orient_gaze_scaf64_s*.log, th
 
 A first seven-minute smoke life is not a result (its line in out/bench/orient_gaze.jsonl, written 16:23 with
 "scaffold born" and 666 talk steps an exam, is to be ignored, as are two shorter ones after it).
+
+### D7. Step 2, first result: the longer route is thinned and is redundant, and it is not removed (2026-12-05 17:34)
+
+Three lives with the scaffold (64 units between, lam 1.5; `organic-gaze-scaf-s0..2`):
+
+| life | dark / control | direct synapses, born → left | units-between-to-map synapses, born → left | units between alive | weight on the sites: direct / through the units | dark with the direct route cut | dark with the other route cut |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.27 / 0.06 | 2,277 → 1,906 | 5,654 → 2,224 | 64 of 64 | 7.6 / 14.9 | 0.22 | 0.27 |
+| 1 | 0.26 / 0.08 | 2,207 → 1,960 | 5,659 → 2,159 | 64 of 64 | 6.2 / 11.6 | 0.16 | 0.32 |
+| 2 | 0.29 / 0.12 | 2,247 → 2,083 | 5,702 → 1,718 | 64 of 64 | 7.2 / 9.9 | 0.16 | 0.27 |
+
+- The head orients as the standard one does (0.26-0.29 in the dark; the standard 0.27-0.31).
+- Pruning acted unevenly, as expected: the longer route lost 61 to 70% of its synapses onto the sites, the direct
+  route 7 to 16%; nearly all of it in the first ten minutes with sound. No unit between died.
+- **The behaviour rides on the direct route**: with the route through the units between cut, nothing is lost (0.27,
+  0.32, 0.27); with the direct route cut, a weaker orienting is left (0.22, 0.16, 0.16; controls 0.06-0.12). The
+  longer route learned a poorer copy of the same thing and adds nothing while the direct one is there.
+- **And yet it holds the larger weight** (10 to 15 against 6 to 8), as feared beforehand: more numerous synapses
+  under a shared norm. Weight on a site is not use.
+- By the cascade the head now has two path lengths from the ear to the eye's motor (3 synapses, and 4 or more
+  through the units between); the typical path to the effectors is 4.7 synapses against 3.85 in the standard head.
+  That number went up without anything being gained: **the measure counts wiring, not use**, and has to be read
+  beside the route-cut exams (or weighted by them).
+
+So in this room the head keeps the direct route for its behaviour, which was the prediction, and it does not get
+rid of a redundant route, which was not. Two readings, to be settled by the literature before anything is changed
+(a search is running): (1) nothing here makes a synapse or a unit cost anything, so nothing removes what is merely
+useless; in an animal upkeep is paid in energy and in competition for the target's support; (2) animals do keep
+redundant routes (the owl still orients, slowly, without its tectum), so removal may be the wrong expectation and
+the right question is what each kept route is good for. The control with pruning and no units between is running.
