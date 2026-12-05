@@ -2044,3 +2044,32 @@ depending on where the gaze points in elevation (the shift across is the turn ti
 cos(eye's elevation), measured: 1.00, 0.94, 0.83, 0.77, 0.57): in animals the canals turn with the head, so the
 reflex is driven in the head's own axes and this comes with the sense; here the reflex is driven by the neck's
 command, whose pan axis stays upright. A real pan-tilt neck has exactly this geometry.
+
+### 2026-12-05 04:28 — with the felt turn the two lost lives live; the reflex by the gaze's elevation learns the geometry downward, nothing upward
+
+*Seeds 0 and 2 again, the neck feeling its turn* (`organic-gaze-trapB-s0`, `-s2`; every step kept): no trap in 60
+minutes of either life. The neck's gain 1.03 +- 0.00 from minute 6 on (before: 1.4-1.6 and wandering, being
+1/reflex). At the tilt's stop 38% of the last 20 minutes of the eyes' life (these two lives do look up a great deal).
+The reflex, read against the shift the pose truly gives: 0.75 / 0.70 of it with the gaze near level, 0.92 / 0.88
+with the gaze beyond 30 degrees, in the eyes' life; 0.83 / 0.87 and 0.90 / 0.93 in the life with ears (left over:
+0.15-0.19 of the turn). One strength, pulled down by the tilted poses, too weak for the level ones.
+
+*The option: the reflex's weights in five sets by the gaze's elevation* (`reflex_by_elevation`, FIELD=5;
+`organic-gaze-field-s0..2`; every set born alike at a third). Each set's strength for a steady pan at the end of
+the two lives, beside what the geometry gives (cos of the elevation, the eye near its orbit's middle):
+
+| gaze's elevation | -60 | -30 | 0 | +30 | +60 |
+|---|---|---|---|---|---|
+| geometry | 0.50 | 0.87 | 1.00 | 0.87 | 0.50 |
+| seed 0 | 0.46 | 0.85 | 1.07 | 0.75 | 0.10 |
+| seed 1 | 0.39 | 0.81 | 1.13 | 0.73 | -0.03 |
+| seed 2 | 0.45 | 0.79 | 1.11 | 0.80 | 0.03 |
+
+Looking level and down the sets come to the geometry, which nothing told them (given: that the weights may differ
+by elevation; learned: by how much). Looking up they do not: at +60 the reflex is nil, as the teacher under the plain
+ceiling asks. Read against the pose's true shift, life with ears: gaze near level 0.95 / 0.97 / 0.97 of it, left over
+0.06-0.08 (one strength: 0.83 / 0.87, left 0.15-0.19); gaze beyond 30 degrees 0.88 / 0.66 / 0.86, left 0.15 / 0.46 /
+0.16 (one strength: 0.90 / 0.93, left 0.16). So: twice as exact where people are (near level), no better or worse
+where the gaze is far up. Whether that moves what the head does (gaze on the talker) is what
+`organic-gaze-v10-s0..5` asks (the standard lives with FIELD=5; out/bench/orient_gaze_v10e_s*.log, v10h); the option
+stays off until then.
