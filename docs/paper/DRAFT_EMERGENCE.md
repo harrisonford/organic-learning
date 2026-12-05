@@ -1,8 +1,7 @@
 # Exploring Emergent Intelligence through Organic Learning
 
 **Draft 1 of the emergence paper, 2026-12-05. Not for circulation.** This replaces the language paper
-(DRAFT.md, draft 15) as the paper being written; the language results become a later rung of the same ladder. Marks
-like [running] are results being computed today; a PDF with them in it is not ready to send. The full dated record,
+(DRAFT.md, draft 15) as the paper being written; the language results become a later rung of the same ladder. The full dated record,
 with every number, correction and withdrawn claim, is docs/EXPERIMENT_ORIENTING.md; what may be claimed is kept in
 docs/PUBLISH.md.
 
@@ -351,6 +350,10 @@ map's sites and the ears' direction cells scaled together; everything else as it
 | 40 (8 x 5) | 16 | 108 | 756 | 0.25-0.30 / 0.06-0.10 | 3 of 3 |
 | 160 (16 x 10) | 32 | 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
 | 640 (32 x 20) | 64 | 756 | 42,276 | 0.30-0.31 / 0.08-0.13 | 3 of 3 |
+| 8 (4 x 2) | 16 | 76 | 180 | 0.19 / 0.09, 0.19 / 0.08, 0.10 / 0.09 | 2 of 3 weakly |
+| 24 (6 x 4) | 16 | 92 | 468 | 0.31 / 0.06, 0.25 / 0.08, 0.18 / 0.09 | 3 of 3 (one weakly) |
+| 40 (8 x 5) | 4 | 96 | 276 | 0.17 / 0.05, 0.21 / 0.09, 0.10 / 0.08 | 2 of 3 weakly |
+| 40 (8 x 5) | 8 | 100 | 436 | 0.24 / 0.06, 0.24 / 0.09, 0.09 / 0.09 | 2 of 3 |
 
 (*Figure 5, `emergence/fig_size.png`*.) With 64 units the head learns part of its body (its eye's map asks for 0.69
 to 0.78 of the right turn) but does not come to look at a talker: in the dark it is at its control. With 108 it
@@ -359,16 +362,8 @@ does, as well as with 244. With 84, between them, one life orients as well as th
 degrees and by lives, not at one size. And above it, size adds nothing here: with 756 units the head does as the
 108-unit one does, and is slower to calibrate its eye (four times the sites, each taught a quarter as often). Two
 things grow together between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction
-cells (4 against 16). Varied one at a time, neither alone is the missing part:
-
-| sites | direction cells | units | learned connections | camera dark / control, three lives |
-|---|---|---|---|---|
-| 8 (4 x 2) | 16 | 76 | 180 | 0.19 / 0.09, 0.19 / 0.08, 0.10 / 0.09 |
-| 24 (6 x 4) | 16 | 92 | 468 | 0.31 / 0.06, 0.25 / 0.08, 0.18 / 0.09 |
-| 40 (8 x 5) | 4 | 96 | 276 | 0.17 / 0.05, 0.21 / 0.09, 0.10 / 0.08 |
-| 40 (8 x 5) | 8 | 100 | 436 | 0.24 / 0.06, 0.24 / 0.09, 0.09 / 0.09 |
-
-A coarse map with many direction cells orients weakly, and so does a fine map with few. Each step in either one
+cells (4 against 16). Varied one at a time (the table's last four rows), neither alone is the missing part: a
+coarse map with many direction cells orients weakly, and so does a fine map with few. Each step in either one
 helps, and the heads fall roughly in the order of the connections they can learn between the two (cells times
 sites): at its control with 84, weak or partial with 180 to 436, all three lives orienting with 468, fully with 756.
 The third life's rooms are the hardest at every size and are the last to be won. (Three lives a size, one exam

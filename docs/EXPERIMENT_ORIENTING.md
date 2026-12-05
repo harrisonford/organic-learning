@@ -2579,7 +2579,7 @@ scale; the life's curve beside the classical controller; the ears swapped; the a
 120 minutes later; an end card. Every clip is the same 25 seconds of one room, chosen as the adult's best (said on
 screen in two words). The pieces are in out/film/assets/ and in the team's folder.
 
-### 2026-12-05 12:58 — what sets the smallest size: the map's grain or the direction cells
+### 2026-12-05 12:50 — what sets the smallest size: the map's grain or the direction cells
 
 The size sweep scaled the map's sites and the ears' direction cells together. Here one at a time
 (`organic-gaze-sizeB-s0..2`, the standard life; gaze on the talker in the dark / its control, three lives):
@@ -2604,6 +2604,6 @@ The sluggish small maps (4 x 2: 0.1-0.4 driven saccades a second against 1.5) ar
 jump to. Three lives a size, one exam each.
 
 The gap analysis on two more adults had not run: its unit waited on a file name that systemd had emptied (`${s}` in
-an ExecStart line is expanded by systemd, not by bash). Restarted from a script file at 12:55
+an ExecStart line is expanded by systemd, not by bash). Restarted from a script file at 12:51
 (`organic-gaze-gap-s12`, out/tmp/gap_s12.sh). Rule: loops with shell variables go in a script file, not in the
 systemd-run command line.

@@ -3847,3 +3847,13 @@ Still Kris's own:
   min of hearing, 0.16-0.24 at 2 min, 0.28-0.29 at 30 (one life below chance at 5 min, then back). Still to read:
   `organic-gaze-sizeB-s*`, `organic-gaze-gap-s12`; running `isaac-gaze-mhc`. Next: those two readings into the
   docs and the paper's Doc (also the life's curve as a figure); then the felt turn with noise before the real neck.
+- 2026-12-05 12:55 Read: grain or direction cells (`organic-gaze-sizeB`): neither alone sets the smallest size; the
+  ability grows with the connections between them (84 none; 180-436 weak or partial; 468 three lives of three; 756
+  fully). In the draft and the paper's Doc (four rows added to the size table; the note on [running] marks removed;
+  no comments from colleagues yet). `organic-gaze-gap-s12` had never run (systemd emptied `${s}` in its command
+  line): restarted from a script file; the second adult so far 0.30 as it is, 0.43 with classical hearing on its own
+  body (the first: 0.29 and 0.34). Started: the felt turn made imperfect (`organic-gaze-turn-s0..2`,
+  out/tmp/turn_sense.sh: noise each step 0.3 and 1.0, a constant misreading 0.7 and 1.4; HEAD_CENTRED=0 as the
+  standard lives; four lives a seed, about 15:15). Note: experiments/orient_gaze.py defaults to HEAD_CENTRED=1 but
+  the paper's lives are HEAD_CENTRED=0: set it explicitly. Question for the robot: has its neck a position read-out
+  (then the turn is felt) or only commands (then the felt turn is a copy of the command)?

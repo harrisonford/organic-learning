@@ -346,6 +346,7 @@ class GazeHead:
             felt = np.array([self.vn[0] * dt, self.neck_pitch - tilt_before])
             if self.turn_noise_cv:
                 felt = felt * (1.0 + self.rng.normal(0, self.turn_noise_cv, 2))
+            felt = felt * getattr(self, "turn_gain", 1.0)  # (2026-12-05 12:52) a sense of turning that reads too much or too little
             self.move["turned"] += felt
         if self.neck_pitch != want:
             # stopped on the way: the command's copy is the part carried out

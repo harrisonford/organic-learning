@@ -130,6 +130,8 @@ if __name__ == "__main__":
     res["feel_turn"] = h.feel_turn
     h.neck_latency, h.eye_free = float(E("NECK_LAT", 0)), E("EYE_FREE", "1") == "1"  # (2026-12-05 04:45) options (organic/gaze_head.py)
     res["neck_latency"], res["eye_free"] = h.neck_latency, h.eye_free
+    h.turn_noise_cv, h.turn_gain = float(E("TURN_NOISE", 0)), float(E("TURN_GAIN", 1))  # (2026-12-05 12:52) an imperfect sense of the neck's turn
+    res["turn_noise_cv"], res["turn_gain"] = h.turn_noise_cv, h.turn_gain
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
     res["reflex_field"] = E("FIELD")
