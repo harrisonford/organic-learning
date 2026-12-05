@@ -137,6 +137,7 @@ class GazeHead:
         self.neck_cmd, self.neck_left, self.move = np.zeros(2), 0.0, None
         self.neck_moves, self.prev, self.prev_win, self.floor = 0, None, None, None
         self.learn_neck, self.vor_on = True, True
+        self.teach_reflex = "eye traces quiet"  # or "eye at rest" (2026-12-05; see `step`)
         # (2026-12-04 10:50) `follow`: "steps" = one neck movement of T_NECK at a time, each waiting for the eye to rest
         # (the first version: with ears on, 35-46 movements a minute and the head busy most of the time); "smooth" = once
         # the eye rests beyond its own range the neck follows it without stopping, its command renewed from the eye's
@@ -173,7 +174,13 @@ class GazeHead:
             # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
             # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
             # twice the true turn during the life with ears)
-            if float(self.re_n.u @ self.re_n.u) > 1e-6 and float(e.reaff.u @ e.reaff.u) < 1e-4:
+            # (2026-12-05 00:05) ... "not making a movement of its own" was first read from the eye's command traces
+            # (quiet below 1e-4), which stay alive for 1.7 s after a saccade: since the neck follows the eye, that shut
+            # out 93 to 98 steps in 100 of the neck's turning (experiments/orient_gaze_reflex.py) and left the reflex
+            # taught by the tails. `teach_reflex` = "eye at rest": the eye itself is felt to be still (under 5 degrees a
+            # second, as elsewhere here), as vision is shut only around the saccade itself (Burr, Morrone & Ross 1994)
+            quiet = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9 if self.teach_reflex == "eye at rest" else float(e.reaff.u @ e.reaff.u) < 1e-4
+            if float(self.re_n.u @ self.re_n.u) > 1e-6 and quiet:
                 se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win

@@ -1761,3 +1761,52 @@ the head, the eye's place in its orbit, the seen locus; out/bench/orient_gaze_te
   mended (22:00): six seeds in the MuJoCo room (`organic-gaze-v6-s0..5`) and three in the Isaac Sim room after the
   eye-centred ones end (`isaac-gaze-hc`). And the reflex is the root of this and of the two bodies that failed: its
   learning is the next thing to work on.
+
+**2026-12-05 00:10 — the head-centred sound map in six lives; the Isaac Sim room's seeds 1 and 2; and why the reflex
+never settles, read step by step.**
+
+*Head-centred map, MuJoCo room, six seeds (`organic-gaze-v6-s0..5`, 30 + 30 min; the small fault of 22:00 mended).*
+Gaze on the talker in the dark / control with the ears in another room: 0.34 / 0.08, 0.09 / 0.08, 0.14 / 0.10,
+0.29 / 0.10, 0.22 / 0.08, 0.22 / 0.08. Four lives clear, one marginal, one lost; the eye-centred map gave
+0.27-0.36 in five lives of six (12:35) and 0.27/0.32/0.34 with all mends (16:07). So no gain from the head-centred
+map here either; sound maps on the talker's side 0.65-0.80 in five lives. The lost life (seed 1) is the thing to
+read: after the eyes' life its body was learned (eye's model 0.95, neck's gain 2.5); after the life with ears the
+neck's gain was -0.97, the eye's model -0.15, and with ears off it made no movement at all.
+
+*Isaac Sim room, eye-centred map (`isaac-gaze`).* Seed 1: gaze on the talker 0.34 with both senses, 0.09 with ears
+off, 0.35 in the dark, control 0.08; sound map on the talker's side 0.78; reflex 0.86. Seed 2: 0.30 with both, 0.10
+with ears off (dark and control still running). Seed 0 was the inverted one (0.03 dark). GPU 57-63 C through all of
+it, never made to wait. Two lives of three in Isaac Sim's room at the MuJoCo room's level.
+
+*The reflex, read step by step* (experiments/orient_gaze_reflex.py: the same life, nothing changed, every step kept:
+out/bench/orient_gaze_reflex_s1_m0.npz; the lost life did not come apart when lived again, the run is not exactly
+repeatable through the life with ears, but twice the reflex passed through zero).
+- The reflex's model never settles: the shift it predicts for a steady command wanders between 0.4 and 1.0 of the
+  true turn from minute to minute (0.62 +- 0.16 in the eyes' life, 0.64 +- 0.22 with ears, once 0.12 and once -0.18).
+- The neck's gain is its mirror: gain times reflex stays about 1.0-1.1 throughout (the neck's gain is taught by how
+  far the reflex turned the eye back, which is right for recentring the eye whatever the reflex is). So a reflex that
+  passes through zero sends the neck's gain to large or negative values: that is how a life comes apart, and why the
+  neck's gain read 2-3.5 in so many lives.
+- Who teaches the reflex: of 7,279 steps with the neck turning in the eyes' life only 497 taught it (438 of 19,334
+  with ears): the rule of 13:30 ("only while the eye's command traces are quiet") shuts the teaching for 1.7 s after
+  every saccade, and the neck follows the eye, so it turns just then. 5,087 teaching steps (nine in ten) came with the
+  neck slower than 5 degrees a second, on the tails of the command's traces: the true turn 0.01 degrees a step, the
+  reported "slip" 0.12 (while turning 0.2). Their sum pulled the model down (-1.3 in a life, against +1.9 from the
+  turning steps; twice as much total change as the turning steps made).
+- Two faults of mine, then. (a) The motion detectors answered on a still picture (the two readings differ by the
+  picture's own unevenness; a true motion detector answers only to change in time), and the model's fading was a fixed
+  share each taught step (5,000 tail steps at 2e-4: most of a model in a life). (b) The gate on the eye's traces
+  instead of on the eye's movement.
+- Mends written as options (organic/orient.py `still_is_still`: the slip reported is bounded by the change between
+  the two pictures, equal for a plain shift, and fading goes with use; organic/gaze_head.py `teach_reflex = "eye at
+  rest"`: taught whenever the eye itself is felt still). First reading, one seed: detectors alone leave the reflex's
+  prediction within 10-15% of the turn through the last 20 minutes (before: 22-95%), the neck's gain 1.19 +- 0.12
+  (before 1.59 +- 0.43); the head at its tilt's stop 0.10-0.13 of the time (before 0.23-0.38: the head was living
+  tilted to its stop, where it cannot see the people; a symptom of the same fault in the tilt's reflex). Teaching
+  through the turning as well raises the mean and keeps a wander (0.8 +- 0.2-0.3).
+- Why the turning steps are noisy teachers, read too: the slip left is under half a pixel (the camera's grain is 0.67
+  degrees at its middle; the reflex errs by about 0.3 degrees a step) and the detectors report a tenth of it (their
+  agreement with the true error r = -0.24 with the neck level, 0 at the tilt's stop, where a turn of the neck rolls
+  the picture and a plain shift cannot describe it). The neck's speed limit is never reached (not the cause). A noisy
+  teacher wants a slow learner (the reflex's adaptation in animals takes tens of minutes to days): the reflex's rate
+  at 0.03, 0.01, 0.003 with both mends, and each mend alone, three seeds: `organic-gaze-reflexB-s0..2`.

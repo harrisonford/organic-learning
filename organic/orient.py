@@ -742,6 +742,16 @@ class Reafference:
             oy = np.concatenate([dy, dy, dy, dy + 3, dy - 3])
             n2, k1 = sample_now(ox, oy)
             e = np.zeros(2)
+            # `still_is_still` (2026-12-05 00:05): a motion detector answers to change in time, and to nothing in a
+            # picture that stands still (Hassenstein & Reichardt 1956). These correlators, as first written, did answer
+            # on a still picture: the two readings differ by the picture's own unevenness, and their ratio was taken as
+            # slip (read step by step in the person's head, experiments/orient_gaze_reflex.py: nine teaching moments in
+            # ten came with the neck all but still, command traces fading, mean "slip" 0.12 against 0.2 while turning;
+            # they pulled the reflex down and twice through zero). With the option the slip reported is no more than
+            # the change between the two pictures supports (for a plain shift the two are equal, so nothing is lost).
+            sis = getattr(self, "still_is_still", False)
+            if sis:
+                p0, k0 = sample_prev(ox + s0, oy + s1)
             for d in self.scales:
                 for ax in range(2):
                     sh = np.zeros(2)
@@ -755,9 +765,21 @@ class Reafference:
                     # `floor` (2026-12-04 14:10): a motion detector's answer grows with contrast; with none (a dim or
                     # blank view) the two readings differ by nothing but noise, and their ratio is then a coin's toss
                     # at full size. The floor (as large as the eye's own grain of light) lets that fade instead
-                    e[ax] += (rp - rm) / (rp + rm + getattr(self, "floor", 1e-6))
+                    r = (rp - rm) / (rp + rm + getattr(self, "floor", 1e-6))
+                    if sis:
+                        kk = k & k0
+                        b = 2.0 * float(np.abs(n2 - p0)[kk].mean()) / (rp + rm + getattr(self, "floor", 1e-6)) if kk.sum() >= 50 else 0.0
+                        r = float(np.clip(r, -b, b))
+                    e[ax] += r
             self.slip = e
-            self.F -= self.rate * np.outer(e, self.u) / (0.02 + float(self.u @ self.u))
+            uu = float(self.u @ self.u)
+            self.F -= self.rate * np.outer(e, self.u) / (0.02 + uu)
+            if sis:
+                # ... and synapses fade as far as they are in use (the same measure as the rule's own): through the long
+                # tail of a command's traces the old fading, a fixed share each taught step, took most of a model away
+                # in a life (5,000 such steps at 2e-4)
+                self.F *= 1.0 - getattr(self, "forget", 2e-4) * uu / (0.02 + uu)
+                return cm.astype(np.float32)
             # (2026-12-04 04:25) synapses that nothing confirms fade (a slow decay), so a model fed slip that has nothing
             # to do with its commands settles near "my commands move nothing" instead of wandering off (a passive head's
             # model had reached shifts of tens of degrees a step, beyond anything its motion detectors can report)

@@ -3653,3 +3653,10 @@ Still Kris's own:
   past the talker). Isaac Sim seed 1: gaze 0.34 with both senses (seed 0 inverted). Running: `isaac-gaze` (s1 tests,
   then s2), then `isaac-gaze-hc` (head-centred, s0..2, waits for the first), `organic-gaze-v6-s0..5` (head-centred,
   MuJoCo). Next: why the reflex learns slowly and does not relearn (count its teaching moments; its slip signal).
+- 2026-12-05 00:10 Head-centred map, six MuJoCo lives: no gain (4 clear, 1 marginal, 1 lost: its body came apart in
+  the life with ears). Isaac Sim eye-centred: seed 1 0.35 in the dark (control 0.08), seed 2 0.30 with both. The
+  reflex read step by step (experiments/orient_gaze_reflex.py): it never settles (0.4-1.0, twice through zero), the
+  neck's gain mirrors it; it is taught on 2-7% of the neck's turning steps and nine times in ten on still tails where
+  the motion detectors answered to nothing. Mends as options (`still_is_still`, `teach_reflex`); running:
+  `organic-gaze-reflexB-s0..2` (mends x rates, three seeds), `isaac-gaze` (seed 2 tests), then `isaac-gaze-hc`.
+  Next: choose the mend by the three seeds, make it the default, rerun the standard lives, the bodies and the swap.
