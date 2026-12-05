@@ -2203,3 +2203,28 @@ control 0.23 / 0.06, 0.26 / 0.08, 0.30 / 0.13, 0.29 / 0.08, 0.29 / 0.14, 0.25 / 
 BODIES=all, exams at once and after 10, 30, 60 minutes; out/bench/orient_gaze_bodies2_s*.log; about 3.5 hours) and
 the ears swapped (`organic-gaze-swap2-s0..2`, exams at once and after 10, 30, 60, 120 minutes;
 out/bench/orient_gaze_swap2_s*.log); v11's head-centred halves; Isaac Sim's seed 1.
+
+### 2026-12-05 07:05 — Isaac Sim's second mended life; the same seed does not give the same life
+
+*Isaac Sim's room, mended head, eye-centred map, seed 1* (`isaac-gaze-m`; born with the weak reflex, followings as
+before 04:02; 186 min with the machine loaded): gaze on the talker 0.35 with both senses, 0.08 with the ears off,
+**0.35 in the dark, control 0.07**; the sound's map on the talker's side 0.77. The reflex 0.54 after the eyes' life,
+0.58 adult. GPU hottest 63 C, the guard never paused. With seed 0 (0.29 / 0.06): two lives of two in that room with
+the mended head; the head as it was gave 0.03 (inverted), 0.35, 0.23 there. Seed 2 has begun, with the head as it
+is now.
+
+*v11, head-centred map, so far* (controls not in): dark 0.27, 0.28, 0.28, 0.27, 0.27, 0.29; with both senses 0.29,
+0.29, 0.28, 0.23, 0.29, 0.26.
+
+*A fault of method found while reading the new runs.* `organic-gaze-v11` (seeds 0-2), `organic-gaze-swap2-s0..2` and
+`organic-gaze-bodies2-s0..2` are the same code, the same seeds and the same settings up to the adult's tests. Their
+examinations at birth agree to every digit. After the eyes' life they do not: gaze 0.076 / 0.085 / 0.056 (seed 0),
+the reflex 0.24 / 0.69 / 0.63 (seed 2); in the dark 0.27 / 0.29, 0.29 / 0.31, 0.31 / 0.29. So a seed names a room and
+a birth, not a life: something in a life differs from run to run, and chaos does the rest. One minute of life run
+twice at once is identical bit for bit (pictures and weights), so it is rare or late. Consequences to hold to until
+it is found: (1) what 03:50 said, "the two runs of a seed are the same life until the ears open", is not safe (seed
+0's two v8 runs did agree; seed 2's did not, and that is why); (2) a life "reproduced" by the step-by-step
+diagnostic is a life of the same kind, not the same life; (3) no result may rest on one seed behaving the same
+twice; counts over seeds and the escape test (which starts every head from an imposed state) do not depend on it.
+Being searched: two runs of the same eyes' life with every weight hashed each ten seconds (`organic-gaze-det-a`,
+`-b`), to see when they part and in what first.
