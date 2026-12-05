@@ -643,7 +643,7 @@ useless; in an animal upkeep is paid in energy and in competition for the target
 redundant routes (the owl still orients, slowly, without its tectum), so removal may be the wrong expectation and
 the right question is what each kept route is good for. The control with pruning and no units between is running.
 
-## E. What decides which synapses, axons and units are kept (survey of 2026-12-05 17:40, after D7)
+## E. What decides which synapses, axons and units are kept (survey of 2026-12-05 17:38, after D7)
 
 (Tags as above; the agent read abstracts through Europe PMC where pages were blocked.)
 
@@ -752,7 +752,7 @@ the right question is what each kept route is good for. The control with pruning
   *consolidation* (lactate for long-term, not short-term, memory; AMPK), and no evidence was found that it gates
   pruning. So the body's cost belongs in the head as a gate on making changes lasting, not as a pruning knife.
 
-### D8. Order of work, revised (2026-12-05 17:42)
+### D8. Order of work, revised (2026-12-05 17:39)
 
 1. (done) the measure. 2. (done, control running) exuberant routes and pruning.
 3. Time and supply: one step of delay a synapse crossed; a finite supply at each site, taken up by strength times
