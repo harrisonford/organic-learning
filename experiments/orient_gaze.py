@@ -110,7 +110,8 @@ def sound_map(h, seed, minutes=3.0, swap=False):
 
 if __name__ == "__main__":
     res = {"seed": SEED, "eye_pos_cells": int(E("EYE_POS", 0)), "vor": E("VOR", "1")}
-    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1")
+    h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None)
+    res["born_reflex"] = E("BORN_REFLEX", "as the other maps (a third)")
     res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
     if E("REFLEX") == "old":
         h.old_reflex()  # the head as it was through 2026-12-04 (organic/gaze_head.py)

@@ -97,7 +97,7 @@ class GazeHead:
     EYE_ONLY = 15.0  # degrees from the orbit's middle the eye covers alone (Stahl 1999: about 18)
 
     def __init__(self, seed=0, n_bands=16, eye_field=(60.0, 40.0), orbit=(26.0, 20.0), neck_speed=60.0, eye_speed=400.0,
-                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05, head_centred=True):
+                 eye_pos_cells=0, motor_noise_cv=0.1, born_gain=0.33, dt=0.05, head_centred=True, born_reflex=None):
         # spontaneous saccades up to about 15 degrees (most of a person's are smaller: Bahill, Adler & Stark 1975)
         e = EyeInOrbit(n_bands=n_bands, seed=seed, field=eye_field, grid=(16, 10), fovea=7.5, dt=dt, babble=150.0,
                        max_speed=eye_speed, born_gain=born_gain)
@@ -129,6 +129,18 @@ class GazeHead:
         self.neck_speed, self.neck_gain, self.motor_noise_cv = neck_speed, 1.0, motor_noise_cv
         self.re_n = Reafference(dt=dt)  # what the neck's commands do to the view: the reflex's gain
         self.re_n.vor = True
+        # (2026-12-05 02:40) `born_reflex`: the reflex born weak instead of absent (as the eye's map and the neck's gain
+        # are born at a third): its model answers a steady command with that share of the true turn, spread evenly
+        # over its traces. This reflex is present at birth in animals, before any sight, and sight calibrates it
+        # (dark-reared animals keep a reflex of low gain). Born at zero, one life in six (seed 5) fell in its first
+        # minute into a state it never left: the eye at the corner of its orbit, looking at the ceiling, the neck
+        # following it without end (nothing but the reflex brings the eye back, and with the head spinning under the
+        # ceiling the picture turns about a point and no slip can be read to teach it).
+        # The default since 02:49 (None: as the other two, `born_gain`); `old_reflex()` takes it away again.
+        born_reflex = born_gain if born_reflex is None else born_reflex
+        if born_reflex:
+            n = len(self.re_n.decay)
+            self.re_n.F[0, 0::2] = self.re_n.F[1, 1::2] = 60.0 * dt * born_reflex / n
         # (09:45) the neck's command for a place of the eye in its orbit is a reflex with a learned gain (a linear map,
         # born at a third of what recentres the eye): a map of separate places, as first built, was taught only near
         # the middle, since a head born with a third of its gain never turns as far as the far places ask
@@ -146,7 +158,7 @@ class GazeHead:
         self.rest_is_rest = True
         self.teach_reflex = "eye at rest"
         self.re_n.mirror = e.reaff.mirror = True
-        self.re_n.rate = 0.01  # or "eye at rest" (2026-12-04 23:55; see `step`)
+        self.re_n.rate = 0.01
         # (2026-12-04 10:50) `follow`: "steps" = one neck movement of T_NECK at a time, each waiting for the eye to rest
         # (the first version: with ears on, 35-46 movements a minute and the head busy most of the time); "smooth" = once
         # the eye rests beyond its own range the neck follows it without stopping, its command renewed from the eye's
@@ -161,6 +173,7 @@ class GazeHead:
         self.rest_is_rest, self.teach_reflex = False, "eye traces quiet"
         self.re_n.mirror = self.eye.reaff.mirror = False
         self.re_n.rate = 0.03
+        self.re_n.F[:] = 0.0  # born without the reflex (call before the head has lived)
 
     # the gaze, from the room's axes
     @property

@@ -93,7 +93,7 @@ def live(h, room, minutes, hearing, tag, rows):
 
 
 if __name__ == "__main__":
-    h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1")
+    h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None)
     h.follow = E("FOLLOW", "smooth")
     if E("MEND", "0") != "7":  # 7: the head as it is now (all mends, the reflex's rate 0.01); 0: as through 2026-12-04
         h.old_reflex()
@@ -116,11 +116,16 @@ if __name__ == "__main__":
         h.re_n.rate = float(E("RATE"))  # the reflex's rate of learning (0.03 as the eye's own model)
     if E("FORGET"):
         h.re_n.forget = float(E("FORGET"))  # the fading of the reflex's model (2e-4 a step in use)
+    if E("BORN") == "1":
+        # (2026-12-05 02:28) the standard life's start: its examination at birth comes first (experiments/orient_gaze.py);
+        # the head itself is not touched by it, yet lives differ with and without it (seed 5 comes apart only with it)
+        import experiments.orient_gaze as og
+        og.test("born", h, {})
     rows = []
     live(h, SimRoom(seed=SEED, H=144, W=264), EYES_MIN, False, "eyes", rows)
     live(h, SimRoom(seed=SEED + 1, H=144, W=264), EARS_MIN, True, "eyes and ears", rows)
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "forget": E("FORGET"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
     if E("DUMP") == "1":
-        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
+        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
     say("DONE")

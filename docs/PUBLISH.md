@@ -662,3 +662,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   detectors; (2) the episode itself belongs in the method section: a learned structure that "mostly works" hid a
   sensor that was not what its name said; reading it step by step, and measuring the sensor alone on known input,
   found it; (3) not mended and to be stated: no roll axis, so the reflex's teacher fails when the neck is tilted far.
+- **2026-12-05 02:50, first lives with the mended teacher** (MuJoCo room, six seeds, 30 + 30 min): gaze on the
+  talker in the dark 0.30-0.36 with the eye-centred sound map and 0.28-0.35 with the head-centred one, in five lives
+  of six (controls 0.07-0.13); before the mend 0.16-0.36 and 0.09-0.34. The sixth life was trapped in its first
+  minute in both (a reflex born at zero, an eye left at its orbit's corner, a neck that follows without end); the
+  reflex is now born weak, as in animals, and that life lives. *For the paper*: the head-centred map "gained
+  nothing" (2026-12-04) only because the reflex was broken: a negative result that was a fault elsewhere; say so.
+  The trap is reported, with what was given to leave it (an inborn weak reflex) and what is still open (a neck
+  movement has no end of its own).

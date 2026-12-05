@@ -3669,3 +3669,10 @@ Still Kris's own:
   eye-centred then head-centred), `isaac-gaze-m` (mended, Isaac Sim: eye-centred s0-2, head-centred s0-1; stops
   `isaac-gaze-hc` after its seed 0). Next: read them against the old head; then bodies and swap with the mended
   head; then the neck-only head's lives with mirrored detectors (its Reafference has `mirror` off by default still).
+- 2026-12-05 02:50 Mended standard lives (MuJoCo, six seeds): dark 0.30-0.36 eye-centred and 0.28-0.35 head-centred
+  in five lives (controls 0.07-0.13); the head-centred map now as good as the eye-centred. Seed 5 trapped at birth
+  in both (eye at its orbit's corner, neck spinning under the ceiling, reflex born at zero never taught): the reflex
+  is now born at a third (`born_reflex`, default). Running: `organic-gaze-v8-s0..5` (born with the reflex,
+  eye-centred then head-centred), `isaac-gaze-m` (seed 0 born without it, the rest with it; ~115 min a life).
+  Next: read v8; then bodies and swap with the mended head (BODIES=all, SWAP_AGES); then the neck-only head with
+  mirrored detectors; real rooms with the mended head. Open: a following has no end of its own.

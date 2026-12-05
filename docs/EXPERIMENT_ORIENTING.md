@@ -1877,3 +1877,51 @@ lives, the bodies and the swap are to be run again.
 seeds 0-2 then head-centred 0-1 (`isaac-gaze-m`, starts when the old head's head-centred seed 0 ends; that batch is
 then stopped: with ears 0.08, dark 0.11 so far, the old reflex). `REFLEX=old` in experiments/orient_gaze.py gives the
 head as it was.
+
+**02:50 — the mended head's standard lives (MuJoCo room, six seeds, both sound maps); one life in six trapped at
+birth, read, and the reflex now born weak instead of absent.**
+
+*Standard lives, mended reflex (`organic-gaze-v7-s0..5`, 30 + 30 min).* Gaze on the talker in the dark / control
+with the ears in another room:
+
+| seed | eye-centred map | head-centred map |
+|---|---|---|
+| 0 | 0.30 / 0.07 | 0.33 / 0.08 |
+| 1 | 0.32 / 0.08 | 0.30 / 0.07 |
+| 2 | 0.32 / 0.13 | 0.31 / 0.13 |
+| 3 | 0.36 / 0.08 | 0.28 / 0.08 |
+| 4 | 0.34 / 0.09 | 0.35 / 0.10 |
+| 5 | 0.08 / 0.08 (trapped at birth) | 0.08 / 0.08 (the same) |
+
+With both senses 0.30-0.37 (eye-centred) and 0.23-0.37 (head-centred); ears off 0.07-0.15. Sound maps on the talker's
+side 0.78-0.84 and 0.78-0.86. The head as it was: eye-centred 0.34/0.36/0.16/0.33/0.31/0.31 (12:35), head-centred
+0.34/0.09/0.14/0.29/0.22/0.22 (00:10). So with the mended reflex the five lives that live agree (0.28-0.36 in the
+dark, either map), and the head-centred map, which gained nothing before, now does as well as the eye-centred one:
+what held it back was the reflex (its writing depends on where the eye is in the orbit, and the eye was being left
+there). Not yet shown: that the head-centred map is the better one anywhere (real rooms, Isaac Sim's room: to run).
+Note the reflex read in these lives' own tests is 0.6-0.8 (0.6-1.0 with ears): lower than in the step-by-step
+readings, the neck's gain 1.4-1.6; the eyes' life is where it stays low.
+
+*Seed 5, read* (the same life with every step kept; it comes apart only when the examination at birth comes first, as
+in the standard life: a life's course depends on the order of the random draws, the head itself is not touched). In
+its first minute: the eye rests at the corner of its orbit (26 degrees aside, 20 up), the neck at its tilt's stop (40
+up) follows it, turning at its full 60 degrees a second; the reflex, born at zero, turns the eye back by nothing, so
+the eye stays at the corner, so the neck goes on; with the head spinning under the ceiling the picture turns about a
+point, the detectors read no steady slip (-0.4 to +0.3, mean about 0), and the reflex is never taught. Sight does not
+move the eye while the neck is busy. Thirty minutes of that; then one movement "ended" with thousands of degrees
+asked and two measured, and the neck's gain went to -715.
+*What is wrong in the design, not in that life:* the following ends only by the reflex bringing the eye back, and
+the reflex is born absent. In animals it is present at birth, before any sight, with a low gain, and sight calibrates
+it. `born_reflex` (organic/gaze_head.py): the reflex's model born answering a steady command with a third of the true
+turn, as the eye's map and the neck's gain are born at a third (given: the reflex's path and its weak inborn strength;
+learned: its strength and its course in time). Seed 5 lived again with it: no trap (seven neck movements in its
+first minute, the reflex at 0.6 of the turn by the minute's end, 0.6-0.8 after; the neck's gain 1.3-1.6). Now the
+default; `old_reflex()` takes it away.
+*Still open in the design:* a following has no end of its own (no plan of how far to turn); a head whose reflex fell
+to zero later in life could be trapped the same way. A planned extent for each neck movement, or the neck's own sense
+of how far it has turned, would close it. Not built.
+
+*Running:* the standard lives again, born with the weak reflex: `organic-gaze-v8-s0..5` (MuJoCo, eye-centred then
+head-centred: out/bench/orient_gaze_v8e_s*.log, orient_gaze_v8h_s*.log). Isaac Sim (`isaac-gaze-m`): seed 0 was
+started before this change (born without the reflex; a life there now takes about 115 minutes, the mirrored detectors
+read more points); its seeds 1 and 2 and the head-centred ones start with it.
