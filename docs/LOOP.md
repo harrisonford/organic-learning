@@ -3735,3 +3735,18 @@ Still Kris's own:
   after it), `isaac-gaze-m` (seed 2; GPU 60 C). Next: read them; PUBLISH.md entry when bodies and real rooms end;
   then the open question (gaze on the talker did not rise: where is the time lost? read what the gaze is on
   when it is not on the talker).
+- 2026-12-05 08:28 **Kris (08:10): rebuild the paper on these results, around abilities emerging as the learner is
+  scaled through species (the scale-and-capabilities chart); say whether generalisable emergence occurs and at what
+  size; a video of the simulation (a sense removed, inverted, how it adapts); a folder in the team's Drive with
+  experiment, results and video.** Done so far: docs/paper/DRAFT_EMERGENCE.md (draft 1: the ladder, the first rung,
+  what emerges, generalisation table, size table with [running] marks, what went wrong), figures
+  (docs/paper/fig_emergence.py -> docs/paper/emergence/), PDF build (docs/paper/build_emergence.py -> out/paper/);
+  the Drive folder created with a summary in Spanish, the PDF and five figures (ids in the local memory note, not
+  here). The head has a size now (`grid`, `n_dir`; GRID, N_DIR): 244 units, 5,476 learned weights as it was.
+  Running for it: `organic-gaze-film-s0` (KEEP=1: heads kept at birth, after the eyes' life, adult, swapped at once
+  and after 10, 30, 60, 120 min: out/heads/), `organic-gaze-size-s0..2` (8x5, 4x2, 6x4, 32x20 in turn),
+  `organic-gaze-blind` (three lives raised blind, then three raised deaf; starts when the neck-only lives end).
+  Also running: bodies2, neck-mirror, starss6-s0 (then s12), isaac-gaze-m. Next: the film
+  (experiments/orient_gaze_film.py: scenes born / adult both / dark / deaf / swapped at once / swapped later / raised
+  blind) as the heads arrive; fill the [running] marks; rebuild the PDF; update the Drive files (update, not
+  duplicate).
