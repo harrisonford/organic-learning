@@ -3899,3 +3899,12 @@ Still Kris's own:
   cost back in the head (a movement and a synapse both cost; that cost is what biology prunes by), with stakes.
   Depth step 1 done: organic/depth.py, experiments/orient_depth.py (newborn: no route from ear to muscle; adults:
   3 synapses to the eye's motor, 4 to the neck's; RESEARCH_DEPTH.md D5). Next: step 2, the exuberant scaffold.
+- 2026-12-05 15:46 **Kris reading the paper** (memory organic-paper-voice): species by scientific name; the
+  abstract's size sentence short; figures in light mode (docs/paper/fig_emergence.py; the Doc's five embedded
+  figures replaced from the public repo's raw URLs, which the Docs API accepts: the size and architecture figures
+  can go in the same way); "our model", "zebrafish" on the ladder; the breadth framing (tall and narrow against
+  horizontal) in section 1; no language work in the body, a line in Next; given/learned as one table; no "not an
+  owl's". All in the draft and the Doc; a new PDF in the folder, older PDFs and dark figures moved to "anteriores"
+  subfolders. Everything is pushed. **Running**: curve240 (seeds 3-5, to 240 min; start when curveL ends), g64,
+  g96, bodydim (waits for g64), isaac mhc. **Next tick**: curveL done → charts, connections clip (curveL heads),
+  film again → Drive. **Then depth step 2** (the exuberant scaffold; RESEARCH_DEPTH.md D4).

@@ -204,15 +204,24 @@ if __name__ == "__main__":
         BODY = {"eye half as strong": lambda g: setattr(g.eye, "gain", 0.5), "eye half again as strong": lambda g: setattr(g.eye, "gain", 1.5),
                 "neck half as strong": lambda g: setattr(g, "neck_gain", 0.5), "neck half again as strong": lambda g: setattr(g, "neck_gain", 1.5),
                 "neck sluggish": lambda g: setattr(g, "neck_lag", 0.85),
-                "orbit narrower": lambda g: (setattr(g.eye, "yaw_limit", 20.0), setattr(g.eye, "pitch_limit", 15.0), setattr(g, "orbit", np.array([20.0, 15.0])))}
+                "orbit narrower": lambda g: (setattr(g.eye, "yaw_limit", 20.0), setattr(g.eye, "pitch_limit", 15.0), setattr(g, "orbit", np.array([20.0, 15.0]))),
+                # (2026-12-05 15:42; Kris: the body's dimensions too) measures of the body itself (organic/sim_room.py BODY),
+                # chosen before any was run: the ears half again as far apart (a head that grew); one ear plugged, 10 dB
+                # (the ferret's earplug); a lens that magnifies 1.3 times (spectacles: the picture moves more for a turn)
+                "ears half again as far apart": lambda g: SRM.BODY.update(ear_half=0.135),
+                "one ear plugged": lambda g: SRM.BODY.update(ear_gain=(0.316, 1.0)),
+                "a magnifying lens": lambda g: SRM.BODY.update(fovy=65.7)}
+        import organic.sim_room as SRM
         for bi, name in enumerate(E("BODIES").split(",") if E("BODIES") != "all" else list(BODY)):
             hc, age = copy.deepcopy(h), 0.0
+            SRM.BODY.update(SRM.BODY_BORN)
             BODY[name](hc)
             test(f"{name}: at once", hc, res)
             for a in [float(x) for x in E("BODY_AGES", "10,30,60").split(",")]:
                 live(hc, Room(SEED + 40 + 10 * bi + int(age)), a - age)
                 age = a
                 test(f"{name}: after {a:g} min", hc, res)
+        SRM.BODY.update(SRM.BODY_BORN)
     if E("ROOM") == "isaac":
         import organic.isaac_room as IR
         res["room"] = {"drawn_by": "Isaac Sim", "renders_a_picture": IR.IsaacRoom.RENDERS, "pictures": IR._SC["looks"], "gpu_hottest_C": IR._SC["hot"], "waited_for_the_gpu_s": IR._SC["waited"]}

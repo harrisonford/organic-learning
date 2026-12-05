@@ -23,6 +23,14 @@ HEAD = np.array([3.0, 2.5, 1.2])
 WORDS = os.path.expanduser("~/datasets/spokencoco/words")
 
 
+# (2026-12-05 15:42; Kris: change the body's dimensions too and see whether the head adapts) The body's measures a
+# life can be made to wake up with (experiments/orient_gaze.py BODIES): half the distance between the ears (m); a
+# gain on each ear (left, right), as a plug in one ear; the camera's true vertical field (degrees), while the head
+# goes on reading its picture as an 80-degree one: a lens that magnifies or shrinks what it sees.
+BODY = {"ear_half": 0.09, "ear_gain": (1.0, 1.0), "fovy": 80.0}
+BODY_BORN = dict(BODY)
+
+
 def _layout(rng):
     """The room's furniture: five boxes along the walls (x, y, half-height, half-width, half-depth, which of two
     materials), drawn from the room's own random numbers in a fixed order (so that any renderer builds the same room
@@ -77,7 +85,7 @@ def _xml(n_people, rng):
 <geom type="plane" pos="{W / 2} {D / 2} 0" size="{W / 2} {D / 2} 0.1" material="floor"/>
 <geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
 {''.join(walls)}{''.join(furniture)}{''.join(people)}
-<body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="80"/></body>
+<body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="{BODY['fovy']:g}"/></body>
 </worldbody></mujoco>"""
 
 
@@ -249,7 +257,7 @@ class SimRoom:
         if cell not in self.rirs:
             y = np.radians(cell[2])
             left = np.array([-np.sin(y), np.cos(y), 0.0])
-            mics = np.stack([HEAD + 0.09 * left, HEAD - 0.09 * left], 1)
+            mics = np.stack([HEAD + BODY["ear_half"] * left, HEAD - BODY["ear_half"] * left], 1)
             room = pra.ShoeBox(list(ROOM), fs=SR, materials=pra.Material(self.absorb), max_order=self.order)
             room.add_source([float(np.clip(cell[0], 0.3, ROOM[0] - 0.3)), float(np.clip(cell[1], 0.3, ROOM[1] - 0.3)), 1.5])
             dirs = [Cardioid(orientation=DirectionVector(azimuth=cell[2] + 90, colatitude=90, degrees=True)),
@@ -284,6 +292,8 @@ class SimRoom:
         """The ears' level difference in 16 bands (left over right, log, x0.3 as in experiments/orient_starss.py) and the
         level, for the last 50 ms."""
         x = self.last_ears
+        if BODY["ear_gain"] != (1.0, 1.0):
+            x = x * np.array(BODY["ear_gain"])[:, None]
         f = np.fft.rfftfreq(x.shape[1], 1 / SR)
         S = [np.abs(np.fft.rfft(o * np.hanning(len(o)))) ** 2 for o in x]
         bl = np.array([[s[(f >= EDGES[b]) & (f < EDGES[b + 1])].sum() for b in range(NB)] for s in S]) + 1e-9

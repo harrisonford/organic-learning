@@ -2635,3 +2635,29 @@ Started for the charts: lives examined to 120 minutes (`organic-gaze-curve-s0..2
 172, 444, 2,740 and 6,004 units (`organic-gaze-small/g64/g96-s0..2`; the largest about 4 hours a life). The takes
 again: both senses 0.52, dark 0.65, swapped at once 0.00, 120 minutes later 0.64, the classical controller swapped
 0.00 and in the dark 0.80, all on the same 25 seconds.
+
+### 2026-12-05 15:46 — two more sizes; the life's curve to 120 minutes; the body's measures queued
+
+*Sizes* (`organic-gaze-small-s0..2`; map and direction cells scaled together; dark / control, three lives):
+172 units (12 x 8 sites, 24 cells): 0.28 / 0.08, 0.32 / 0.07, 0.18 / 0.12. 444 units (24 x 15, 48 cells): 0.32 /
+0.07, 0.30 / 0.08, 0.28 / 0.13. With the earlier sizes: 108 (0.28 mean), 172 (0.26), 244 (0.29), 444 (0.30), 756
+(0.31): flat from 108 up. 2,740 and 6,004 units are running.
+
+*The life's curve, to 120 minutes of hearing* (`organic-gaze-curve-s0..2`, a second set of three lives; dark):
+
+| life | 0 | 2 | 5 | 10 | 15 | 20 | 30 | 45 | 60 | 90 | 120 min |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.07 | 0.14 | 0.22 | 0.30 | 0.28 | 0.26 | 0.27 | 0.28 | 0.30 | 0.28 | 0.28 |
+| 1 | 0.10 | 0.08 | 0.02 | 0.27 | 0.31 | 0.23 | 0.35 | 0.33 | 0.34 | 0.34 | 0.33 |
+| 2 | 0.08 | 0.16 | 0.17 | 0.25 | 0.28 | 0.22 | 0.33 | 0.31 | 0.29 | 0.31 | 0.28 |
+
+Reached by 10 to 30 minutes, and level from there to two hours (0.28-0.34): more life in this room does not add.
+One life again passes below chance at 5 minutes (0.02) and is at 0.27 by 10. Three more lives examined to 240
+minutes are running at Kris's word (`organic-gaze-curve240-s3..5`).
+
+*The body's own measures* (Kris: change the body's dimensions too). Three bodies added, chosen before running
+(organic/sim_room.py BODY): the ears half again as far apart (a head that grew), one ear plugged by 10 dB (the
+ferret's earplug), a lens that magnifies 1.3 times (spectacles: the picture moves more for the same turn). A note
+before the result: this head hears by level difference between two cardioids, so the distance between the ears
+changes almost nothing in what it hears (mean level difference 0.062 against 0.063 in a probe); the plug shifts
+every band by 0.69. Queued behind the 2,740-unit lives (`organic-gaze-bodydim-s0..2`).
