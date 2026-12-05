@@ -119,6 +119,7 @@ if __name__ == "__main__":
         h.re_n.rate = float(E("RATE"))  # the reflex's rate of learning (0.03 as the eye's own model)
     if E("FORGET"):
         h.re_n.forget = float(E("FORGET"))  # the fading of the reflex's model (2e-4 a step in use)
+    h.neck_latency, h.eye_free = float(E("NECK_LAT", 0)), E("EYE_FREE") == "1"  # (2026-12-05 04:45) options
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) the reflex's weights in sets by the gaze's elevation
     if E("BORN") == "1":
@@ -132,5 +133,5 @@ if __name__ == "__main__":
     os.makedirs("out/bench", exist_ok=True)
     open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "forget": E("FORGET"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
     if E("DUMP") == "1":
-        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}{'_ft' + E('FEEL_TURN') if E('FEEL_TURN') else ''}{'_field' + E('FIELD') if E('FIELD') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
+        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}{'_born' if E('BORN') == '1' else ''}{'_br' + E('BORN_REFLEX') if E('BORN_REFLEX') else ''}{'_ft' + E('FEEL_TURN') if E('FEEL_TURN') else ''}{'_field' + E('FIELD') if E('FIELD') else ''}{'_lat' + E('NECK_LAT') if E('NECK_LAT') else ''}{'_free' if E('EYE_FREE') == '1' else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
     say("DONE")

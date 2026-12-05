@@ -118,6 +118,8 @@ if __name__ == "__main__":
     res["reflex"] = E("REFLEX", "mended 2026-12-05")
     h.feel_turn = E("FEEL_TURN", "1") == "1"  # (2026-12-05 04:02) the neck feels its turn: a following ends of its own (organic/gaze_head.py)
     res["feel_turn"] = h.feel_turn
+    h.neck_latency, h.eye_free = float(E("NECK_LAT", 0)), E("EYE_FREE") == "1"  # (2026-12-05 04:45) options (organic/gaze_head.py)
+    res["neck_latency"], res["eye_free"] = h.neck_latency, h.eye_free
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
     res["reflex_field"] = E("FIELD")

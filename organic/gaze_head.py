@@ -180,6 +180,15 @@ class GazeHead:
         #    neck's gain 1/reflex: 1.4-1.6 with the reflex at 0.6-0.8).
         # Learned as before: the neck's gain, the reflex. `feel_turn = False`: the head as through 03:50.
         self.feel_turn, self.turn_noise_cv = True, 0.0
+        # (2026-12-05 04:45) two options, off until measured (seed 5's eyes' life, read step by step with the felt turn:
+        # under the ceiling its reflex goes to zero and below, the eye stays at its orbit's edge, each following ends
+        # where planned and the next begins the same step: 1,120 steps of 1,200 with the neck moving, sight and the
+        # eye's spontaneous saccades shut all the while, for the whole of that life):
+        # `neck_latency`: the eye must have rested beyond its own range, the neck at rest, for this long before a
+        #   following begins (a head movement is prepared as a saccade is: 0.2 s there, the build-up to threshold);
+        # `eye_free`: the eye's spontaneous saccades go on while the neck moves in the life with eyes alone, as they
+        #   already do in the life with ears (sight stays shut while the neck moves in both).
+        self.neck_latency, self.eye_free, self.waited = 0.0, False, 0.0
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only
@@ -252,7 +261,7 @@ class GazeHead:
                     se = np.zeros(2)
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win
-        e.busy = neck_busy and not (self.follow == "smooth" and e.hearing)
+        e.busy = neck_busy and not (self.follow == "smooth" and (e.hearing or self.eye_free))
         ild, level = (ears_from or room).ears() if e.hearing else (None, 0.0)
         if ild is not None:
             self.floor = level if self.floor is None else min(level, self.floor + 0.002)
@@ -291,7 +300,9 @@ class GazeHead:
                 self.move["goal"] += own
                 left = self.move["goal"] - self.move["turned"]  # what is left of the turn planned
                 arrived = float(np.hypot(left[0], 0.0 if blocked else left[1])) < self.EYE_ONLY / 3.0
-            if not self.following and eye_resting and ecc > self.EYE_ONLY and not (self.feel_turn and (self.move is not None or float(np.linalg.norm(self.vn)) >= 5.0)):
+            ready = not self.following and eye_resting and ecc > self.EYE_ONLY and not (self.feel_turn and (self.move is not None or float(np.linalg.norm(self.vn)) >= 5.0))
+            self.waited = self.waited + dt if ready else 0.0
+            if ready and self.waited > self.neck_latency - 1e-9:
                 self.following = True
                 self.move = {"D": np.zeros(2), "C": np.zeros(2), "from": ecc, "goal": np.array([e.yaw, e.pitch], np.float64), "turned": np.zeros(2)}
                 self.neck_moves += 1

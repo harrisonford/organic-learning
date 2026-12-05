@@ -2073,3 +2073,38 @@ ceiling asks. Read against the pose's true shift, life with ears: gaze near leve
 where the gaze is far up. Whether that moves what the head does (gaze on the talker) is what
 `organic-gaze-v10-s0..5` asks (the standard lives with FIELD=5; out/bench/orient_gaze_v10e_s*.log, v10h); the option
 stays off until then.
+
+### 2026-12-05 04:45 — standard lives with the felt turn: six of six orient; seed 5 still loses its eyes' life
+
+*`organic-gaze-v9-s0..5`, eye-centred map (MuJoCo, 30 + 30 min; born with the weak reflex, the neck feeling its
+turn; one strength for the reflex).* Gaze on the talker:
+
+| seed | both senses | ears off | dark | control | reflex, neck's gain (adult) | sound map on the talker's side |
+|---|---|---|---|---|---|---|
+| 0 | 0.29 | 0.13 | 0.29 | 0.07 | 0.87, 1.02 | 0.76 |
+| 1 | 0.31 | 0.12 | 0.28 | 0.08 | 0.63, 1.01 | 0.81 |
+| 2 | 0.30 | 0.15 | 0.29 | 0.11 | 0.82, 1.01 | 0.84 |
+| 3 | 0.33 | 0.10 | 0.29 | 0.09 | 0.75, 1.02 | 0.81 |
+| 4 | 0.32 | 0.12 | 0.32 | 0.12 | 0.80, 1.01 | 0.85 |
+| 5 | 0.29 | 0.09 | 0.27 | 0.08 | 0.95, 1.01 | 0.80 |
+
+Six of six: 0.27-0.32 in the dark against 0.07-0.12. (Born without the reflex, v7: five of six at 0.30-0.36; born
+with it and followings ended by the reflex alone, v8: four of six at 0.29-0.33.) The living lives are a little lower
+than v7's (0.29 against 0.33 on the same five seeds): not explained yet; the neck now turns as far as the eye was
+out instead of 1.4-1.6 times that.
+
+Seed 5 is among the six only because its life with ears mended it. After its eyes' life: at rest 5% of the time, 62
+neck movements a minute, no saccade at all, the reflex -0.37, the eye's model 0.23, its map 0.33 as at birth. Read
+step by step (`organic-gaze-trapC-s5`): in its first minute the head goes up to the ceiling, the reflex is untaught
+to zero and below (as in seeds 0 and 2 before), and from the second minute on the eye sits at its orbit's edge
+(1,093 to 1,188 steps of 1,200), each following ends where planned and the next begins the same step, the neck
+moving 1,120 steps of 1,200: sight and the eye's spontaneous saccades are shut while the neck moves, so the eye is
+never moved from the edge. The felt turn ends each movement; it does not end the run of them. Once the ears open,
+a sound may move the eye while the neck turns (that was already so), the eye leaves the edge, the head comes down
+from the ceiling and the body is learned in the second half-hour (the eye's map 0.76 by the end, the others'
+0.93-0.96).
+
+Two options, off until measured (organic/gaze_head.py), tried on that life (`organic-gaze-trapD-1..3`):
+`neck_latency` (the eye must have rested beyond its range, the neck at rest, for 0.2 s before a following begins: a
+head movement prepared as a saccade is) and `eye_free` (the eye's spontaneous saccades go on while the neck moves in
+the life with eyes alone, as they already do in the life with ears; sight stays shut while the neck moves).
