@@ -2632,15 +2632,15 @@ filmed with nothing on them (FILM_RAW=1: out/film/raw/toma_N.mp4 and what the he
 and everything drawn over them afterwards (experiments/orient_film_compose.py), so the look can change without
 filming; one style for clips, charts and the architecture (experiments/orient_film_style.py); cross-dissolves.
 Started for the charts: lives examined to 120 minutes (`organic-gaze-curve-s0..2`, CURVE to 120), and heads of
-172, 444, 2,740 and 6,004 units (`organic-gaze-small/g64/g96-s0..2`; the largest about 4 hours a life). The takes
+172, 460, 2,740 and 6,004 units (`organic-gaze-small/g64/g96-s0..2`; the largest about 4 hours a life). The takes
 again: both senses 0.52, dark 0.65, swapped at once 0.00, 120 minutes later 0.64, the classical controller swapped
 0.00 and in the dark 0.80, all on the same 25 seconds.
 
 ### 2026-12-05 15:46 — two more sizes; the life's curve to 120 minutes; the body's measures queued
 
 *Sizes* (`organic-gaze-small-s0..2`; map and direction cells scaled together; dark / control, three lives):
-172 units (12 x 8 sites, 24 cells): 0.28 / 0.08, 0.32 / 0.07, 0.18 / 0.12. 444 units (24 x 15, 48 cells): 0.32 /
-0.07, 0.30 / 0.08, 0.28 / 0.13. With the earlier sizes: 108 (0.28 mean), 172 (0.26), 244 (0.29), 444 (0.30), 756
+172 units (12 x 8 sites, 24 cells): 0.28 / 0.08, 0.32 / 0.07, 0.18 / 0.12. 460 units (24 x 15, 48 cells): 0.32 /
+0.07, 0.30 / 0.08, 0.28 / 0.13. With the earlier sizes: 108 (0.28 mean), 172 (0.26), 244 (0.29), 460 (0.30), 756
 (0.31): flat from 108 up. 2,740 and 6,004 units are running.
 
 *The life's curve, to 120 minutes of hearing* (`organic-gaze-curve-s0..2`, a second set of three lives; dark):

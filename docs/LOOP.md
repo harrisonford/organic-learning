@@ -3908,3 +3908,9 @@ Still Kris's own:
   subfolders. Everything is pushed. **Running**: curve240 (seeds 3-5, to 240 min; start when curveL ends), g64,
   g96, bodydim (waits for g64), isaac mhc. **Next tick**: curveL done → charts, connections clip (curveL heads),
   film again → Drive. **Then depth step 2** (the exuberant scaffold; RESEARCH_DEPTH.md D4).
+- 2026-12-05 16:18 Film again with the lives to 120 min (six lives on the chart), sizes to 2,740 (0.31, 0.32, 0.31
+  against 0.07-0.12; the 24 x 15 head is 460 units, not 444) and the connections of the 120-minute life; in the
+  folder's root, the 14:15 cut moved to assets/anteriores. Paper's size table: rows for 172, 460 and 2,740 units,
+  draft and Doc. Lesson: a script file that running units execute must not be edited (bash reads it as it goes:
+  the finished units exited with a syntax error after their work was done; no result lost): write a new file.
+  Running: curve240 (s3-5), g64 s1-2 ending, g96, bodydim (s0 started), isaac mhc. Now: depth step 2.
