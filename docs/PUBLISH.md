@@ -651,3 +651,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   first life in the Isaac Sim room (gaze on the talker 0.03 in the dark, under its control). Both go in the paper as
   found if they are not mended; neither is hidden by the lives that work. Also: the experiment now runs in Isaac Sim
   (the same room behind one interface; its Minimal renderer for an exact picture), at Kris's wish.
+- **2026-12-05 01:35, a fault in the teacher, under every result so far**: the "motion detectors" that teach each
+  head what its own movement does to its view answered on still pictures (three-point comparisons: the picture's
+  unevenness read as slip, as much as a 0.6-degree turn gives). Found by keeping every step of one life that came
+  apart and asking who taught the reflex; rebuilt as Hassenstein and Reichardt's mirrored correlator (exactly zero
+  on a still picture). With two more faults of the reflex's teaching mended, the person's head's reflex holds at
+  0.89-0.95 of the true turn in three lives (was 0.72 and wandering through zero), its neck's gain near 1, and it no
+  longer lives a third of its time tilted to its stop. *For the paper*: (1) all the person's head's numbers are to be
+  re-run and reported with the mended teacher; the neck-only head's too, or stated as obtained with the first
+  detectors; (2) the episode itself belongs in the method section: a learned structure that "mostly works" hid a
+  sensor that was not what its name said; reading it step by step, and measuring the sensor alone on known input,
+  found it; (3) not mended and to be stated: no roll axis, so the reflex's teacher fails when the neck is tilted far.

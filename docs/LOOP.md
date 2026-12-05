@@ -3660,3 +3660,12 @@ Still Kris's own:
   the motion detectors answered to nothing. Mends as options (`still_is_still`, `teach_reflex`); running:
   `organic-gaze-reflexB-s0..2` (mends x rates, three seeds), `isaac-gaze` (seed 2 tests), then `isaac-gaze-hc`.
   Next: choose the mend by the three seeds, make it the default, rerun the standard lives, the bodies and the swap.
+- 2026-12-05 01:35 The reflex mended (three faults read, then changed; now the default in organic/gaze_head.py,
+  `old_reflex()` / `REFLEX=old` for the head as it was): motion detectors rebuilt as mirrored pairs (they answered
+  on still pictures, up to 0.8, more than a 0.6-degree turn gives), the reflex taught whenever the eye is at rest,
+  no phantom shift counted for an eye at rest, rate 0.01. Life with ears, three seeds: reflex 0.89-0.95 of the turn
+  (was 0.72), neck's gain 1.1-1.2 +- 0.1-0.2 (was 1.6-1.75 +- 0.5), at the tilt's stop 3-12% (was 27-43%). Isaac Sim
+  eye-centred seed 2: 0.23 dark / 0.14 control. Running: `organic-gaze-v7-s0..5` (mended standard lives, MuJoCo,
+  eye-centred then head-centred), `isaac-gaze-m` (mended, Isaac Sim: eye-centred s0-2, head-centred s0-1; stops
+  `isaac-gaze-hc` after its seed 0). Next: read them against the old head; then bodies and swap with the mended
+  head; then the neck-only head's lives with mirrored detectors (its Reafference has `mirror` off by default still).

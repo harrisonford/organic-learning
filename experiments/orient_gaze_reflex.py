@@ -95,20 +95,32 @@ def live(h, room, minutes, hearing, tag, rows):
 if __name__ == "__main__":
     h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1")
     h.follow = E("FOLLOW", "smooth")
-    if E("MEND", "0") != "0":
-        # (2026-12-05 00:05) 1: the reflex taught whenever the eye itself is at rest; 2: also motion detectors that
+    if E("MEND", "0") != "7":  # 7: the head as it is now (all mends, the reflex's rate 0.01); 0: as through 2026-12-04
+        h.old_reflex()
+    if E("MEND", "0") not in ("0", "7"):
+        # (2026-12-04 23:55) 1: the reflex taught whenever the eye itself is at rest; 2: also motion detectors that
         # answer nothing on a still picture (the reflex's and the eye's own); 3: only the detectors
         if E("MEND") in ("1", "2"):
             h.teach_reflex = "eye at rest"
         if E("MEND") in ("2", "3"):
             h.re_n.still_is_still = h.eye.reaff.still_is_still = True
+        # (2026-12-05 00:52) 4: mirrored motion detectors (organic/orient.py `mirror`) and the reflex taught whenever the eye is
+        # at rest; 5: mirrored detectors alone
+        # (01:08) 6: as 4, and no shift of its own counted for an eye felt at rest (organic/gaze_head.py `rest_is_rest`)
+        if E("MEND") in ("4", "5", "6"):
+            h.re_n.mirror = h.eye.reaff.mirror = True
+        if E("MEND") in ("4", "6"):
+            h.teach_reflex = "eye at rest"
+        h.rest_is_rest = E("MEND") == "6"
     if E("RATE"):
         h.re_n.rate = float(E("RATE"))  # the reflex's rate of learning (0.03 as the eye's own model)
+    if E("FORGET"):
+        h.re_n.forget = float(E("FORGET"))  # the fading of the reflex's model (2e-4 a step in use)
     rows = []
     live(h, SimRoom(seed=SEED, H=144, W=264), EYES_MIN, False, "eyes", rows)
     live(h, SimRoom(seed=SEED + 1, H=144, W=264), EARS_MIN, True, "eyes and ears", rows)
     os.makedirs("out/bench", exist_ok=True)
-    open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
+    open("out/bench/orient_gaze_reflex.jsonl", "a").write(json.dumps({"seed": SEED, "mend": E("MEND", "0"), "rate": E("RATE"), "forget": E("FORGET"), "head_centred": E("HEAD_CENTRED", "1") == "1", "rows": rows}) + "\n")
     if E("DUMP") == "1":
-        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
+        np.savez_compressed(f"out/bench/orient_gaze_reflex_s{SEED}_m{E('MEND', '0')}{'_r' + E('RATE') if E('RATE') else ''}{'_f' + E('FORGET') if E('FORGET') else ''}.npz", steps=np.array(STEPS, np.float32), cols=np.array(COLS))
     say("DONE")

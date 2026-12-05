@@ -742,15 +742,15 @@ class Reafference:
             oy = np.concatenate([dy, dy, dy, dy + 3, dy - 3])
             n2, k1 = sample_now(ox, oy)
             e = np.zeros(2)
-            # `still_is_still` (2026-12-05 00:05): a motion detector answers to change in time, and to nothing in a
+            # `still_is_still` (2026-12-04 23:55): a motion detector answers to change in time, and to nothing in a
             # picture that stands still (Hassenstein & Reichardt 1956). These correlators, as first written, did answer
             # on a still picture: the two readings differ by the picture's own unevenness, and their ratio was taken as
             # slip (read step by step in the person's head, experiments/orient_gaze_reflex.py: nine teaching moments in
             # ten came with the neck all but still, command traces fading, mean "slip" 0.12 against 0.2 while turning;
             # they pulled the reflex down and twice through zero). With the option the slip reported is no more than
             # the change between the two pictures supports (for a plain shift the two are equal, so nothing is lost).
-            sis = getattr(self, "still_is_still", False)
-            if sis:
+            sis, mirror = getattr(self, "still_is_still", False), getattr(self, "mirror", False)
+            if sis or mirror:
                 p0, k0 = sample_prev(ox + s0, oy + s1)
             for d in self.scales:
                 for ax in range(2):
@@ -759,9 +759,25 @@ class Reafference:
                     pp, kp = sample_prev(ox + s0 + sh[0], oy + s1 + sh[1])
                     pm, km = sample_prev(ox + s0 - sh[0], oy + s1 - sh[1])
                     k = k1 & kp & km
-                    if k.sum() < 50:
-                        continue
-                    rp, rm = float(np.abs(n2 - pp)[k].mean()), float(np.abs(n2 - pm)[k].mean())
+                    if mirror:
+                        # `mirror` (2026-12-05 00:52): each pair of points is read by two half-detectors that mirror
+                        # each other (this point now against that one before, and that one now against this one
+                        # before), as Hassenstein & Reichardt's correlator is built; on a still picture the two halves
+                        # read the same two lights and cancel exactly. As first written each point now was compared
+                        # with the earlier picture on either side of it (three points, not two), and the picture's own
+                        # unevenness was read as slip: in a still room, nothing moving, up to 0.7 sideways and 0.8 up
+                        # and down, as much as a true turn of 0.6 degrees gives (measured 00:50)
+                        nm_, kn = sample_now(ox - sh[0], oy - sh[1])
+                        np_, kq = sample_now(ox + sh[0], oy + sh[1])
+                        k = k & kn & kq & k0
+                        if k.sum() < 50:
+                            continue
+                        rp = float((np.abs(n2 - pp) + np.abs(nm_ - p0))[k].mean())
+                        rm = float((np.abs(n2 - pm) + np.abs(np_ - p0))[k].mean())
+                    else:
+                        if k.sum() < 50:
+                            continue
+                        rp, rm = float(np.abs(n2 - pp)[k].mean()), float(np.abs(n2 - pm)[k].mean())
                     # `floor` (2026-12-04 14:10): a motion detector's answer grows with contrast; with none (a dim or
                     # blank view) the two readings differ by nothing but noise, and their ratio is then a coin's toss
                     # at full size. The floor (as large as the eye's own grain of light) lets that fade instead
@@ -774,7 +790,7 @@ class Reafference:
             self.slip = e
             uu = float(self.u @ self.u)
             self.F -= self.rate * np.outer(e, self.u) / (0.02 + uu)
-            if sis:
+            if sis or mirror:
                 # ... and synapses fade as far as they are in use (the same measure as the rule's own): through the long
                 # tail of a command's traces the old fading, a fixed share each taught step, took most of a model away
                 # in a life (5,000 such steps at 2e-4)

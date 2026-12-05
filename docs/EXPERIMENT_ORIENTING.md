@@ -1810,3 +1810,70 @@ repeatable through the life with ears, but twice the reflex passed through zero)
   the picture and a plain shift cannot describe it). The neck's speed limit is never reached (not the cause). A noisy
   teacher wants a slow learner (the reflex's adaptation in animals takes tens of minutes to days): the reflex's rate
   at 0.03, 0.01, 0.003 with both mends, and each mend alone, three seeds: `organic-gaze-reflexB-s0..2`.
+
+**00:40 — Isaac Sim room, seed 2 complete.** Gaze on the talker 0.30 with both senses, 0.10 with ears off, 0.23 in
+the dark, control 0.14 (a high control: the smallest margin of the lives that work); sound map on the talker's side
+0.86 (r 0.71, the best read so far). GPU at most 61 C. The three eye-centred lives in Isaac Sim's room, dark /
+control: 0.03 / 0.08 (map inverted), 0.35 / 0.08, 0.23 / 0.14. Running there now: the head-centred map, seeds 0-2
+(`isaac-gaze-hc`).
+
+**01:35 — the reflex mended: three faults in what taught it, each read before it was changed; now the head's default.**
+(All in the MuJoCo room, the same 30 + 30 minute life, every step kept; readings by
+experiments/orient_gaze_reflex_read.py over the last 20 minutes of each life, the reflex's prediction against the turn
+the picture's middle makes, i.e. the neck's turn times its tilt's cosine; three seeds unless said.)
+
+*What the first mends of 00:10 gave, three seeds.* Detectors bounded by the change alone: steady (the neck's gain
++-0.03-0.11) and off level either way (the reflex 1.2 times the turn in the eyes' life, 0.85-0.99 with ears): it is
+still taught by the tails. Taught through the turning as well: the level depends on the rate. At 0.03 it wanders
+(+-0.2-0.3); at 0.003 it settles at half the turn in all three lives (0.51-0.54, +-0.05). The cause of the half, read:
+the model's fading (2e-4 a step) against a teacher that reports a tenth of the true slip; without fading it climbs
+slowly (0.65-0.85 after 30 min). So the teacher itself had to be looked at.
+
+*Fault 1: the motion detectors were not motion detectors.* Measured in a still room (two pictures a known small turn
+apart, nothing else moving; three views, three tilts): with no turn at all they reported a slip of -0.66 to +0.35
+sideways and -0.2 to -0.8 up and down, as much as a true turn of 0.6 degrees gives; a turn sideways was also reported
+as a slip up or down of -0.4 to -0.8. They compared each point now with the earlier picture on either side of it
+(three points), so the picture's own unevenness passed for slip. Rebuilt as Hassenstein and Reichardt's correlator
+is: each pair of points read by two mirrored halves (this point now against that one before; that one now against
+this one before). On a still picture: exactly 0. A sideways turn of 0.1 / 0.3 / 0.6 / 1 degree: about -0.1 / -0.3 /
+-0.65 / -1.0 at every view (weaker at a 40-degree tilt, where the turn rolls the picture), with -0.2 to +0.15 leaking
+to the other axis. (organic/orient.py `mirror`.) The eye's own model, taught by the same detectors, is at 0.91-0.98
+of its true turns from the tenth minute on, every seed (before: 0.7-0.9 and wandering, once negative).
+
+*Fault 2: the reflex was taught on the tails, and shut out while the neck turned* (00:10): `teach_reflex = "eye at
+rest"`.
+
+*Fault 3: a phantom slip after every saccade.* With mirrored detectors and teaching through the turning, the reflex
+still sat at 0.74 of the turn (three seeds), its shape right (r 0.98 with the turn). Read: on steps with the eye's
+command traces quiet the reported slip agrees with the reflex's true error at r = -0.77; on steps with the eye at rest
+but its traces still alive, r = -0.2 to -0.27. On those steps the eye's own model still predicts a little shift (the
+tail of a saccade's command), the last picture was read that much aside, and that reads as slip along the way the
+neck is turning (the neck follows the eye). An eye felt at rest has moved nothing: no shift of its own is counted
+then (`rest_is_rest`).
+
+*With all three, three seeds.* Life with ears, last 20 minutes: the reflex 0.99 / 0.94 / 0.95 of the turn (as it was:
+0.72 / 0.72 / 0.73), left over 0.15 / 0.19 / 0.19 of the turn (0.40 / 0.43 / 0.38, worst parts 0.62 / 0.97 / 0.46);
+the neck's gain 1.06 +- 0.09, 1.14 +- 0.13, 1.14 +- 0.15 (1.73 +- 0.49, 1.59 +- 0.49, 1.75 +- 0.56; ranges 0.18 to
+4.1); the neck at its tilt's stop 0.02 / 0.01 / 0.05 of the time (0.27 / 0.43 / 0.27: the old head lived a third of
+its time tilted to the stop, where the people are out of the eye's field). In the eyes' life the model still wanders
+(left 0.31-0.35; its steady answer twice touched zero): the still steps (neck under 5 degrees a second, 10,000 a life)
+pull it one way and the turning steps the other, about equally (-1.4 to -3 against +1.9 to +3.5 on the steady answer).
+At a third of the rate (0.01): with ears 0.90 / 0.95 / 0.89, left 0.16 / 0.12 / 0.16, the neck's gain +-0.08-0.18; in
+the eyes' life left 0.24-0.29, and the steady answer never under 0.24 (at 0.03: -0.15). Taken as the default for not
+passing near zero (the way a life came apart), chosen on these three lives; in animals this reflex's gain adapts
+over tens of minutes to days (Miles & Fuller 1974).
+
+*Not mended:* with the neck tilted, a turn about the upright rolls the picture; the eye has no roll and the reflex's
+model no knowledge of the tilt, so at a 40-degree tilt the detectors' agreement with the true error falls to about
+zero. A person's reflex has the third axis.
+
+*What this means for the earlier record.* Every head here, the neck-only one too, was taught by the three-point
+detectors. Their results stand as measured, with that teacher; whether they hold with the mended one is to be run
+(the neck-only head's standard lives, senses test, swapped ears, passive pair). The person's head: all standard
+lives, the bodies and the swap are to be run again.
+
+*Running:* the standard lives with the mended head, MuJoCo room, six seeds, eye-centred then head-centred sound map
+(`organic-gaze-v7-s0..5` -> out/bench/orient_gaze_v7e_s*.log, orient_gaze_v7h_s*.log); Isaac Sim room, eye-centred
+seeds 0-2 then head-centred 0-1 (`isaac-gaze-m`, starts when the old head's head-centred seed 0 ends; that batch is
+then stopped: with ears 0.08, dark 0.11 so far, the old reflex). `REFLEX=old` in experiments/orient_gaze.py gives the
+head as it was.

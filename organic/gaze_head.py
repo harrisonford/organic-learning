@@ -137,7 +137,16 @@ class GazeHead:
         self.neck_cmd, self.neck_left, self.move = np.zeros(2), 0.0, None
         self.neck_moves, self.prev, self.prev_win, self.floor = 0, None, None, None
         self.learn_neck, self.vor_on = True, True
-        self.teach_reflex = "eye traces quiet"  # or "eye at rest" (2026-12-05; see `step`)
+        # (2026-12-05 01:35) the reflex's teaching as mended after reading it step by step (docs/EXPERIMENT_ORIENTING.md,
+        # 2026-12-05 00:10 to 01:35): motion detectors built as mirrored pairs (the eye's own model's too), the reflex
+        # taught whenever the eye is felt at rest, no shift of its own counted for an eye at rest, and a slower rate
+        # (0.01 for 0.03: a noisy teacher, and the model never again near zero in three lives; in animals this
+        # reflex's gain adapts over tens of minutes to days: Miles & Fuller 1974). `old_reflex()` gives back the head
+        # as it was through 2026-12-04.
+        self.rest_is_rest = True
+        self.teach_reflex = "eye at rest"
+        self.re_n.mirror = e.reaff.mirror = True
+        self.re_n.rate = 0.01  # or "eye at rest" (2026-12-04 23:55; see `step`)
         # (2026-12-04 10:50) `follow`: "steps" = one neck movement of T_NECK at a time, each waiting for the eye to rest
         # (the first version: with ears on, 35-46 movements a minute and the head busy most of the time); "smooth" = once
         # the eye rests beyond its own range the neck follows it without stopping, its command renewed from the eye's
@@ -145,6 +154,13 @@ class GazeHead:
         # at the edge of its orbit: Guitton 1992); meanwhile a sound may still move the eye (the ears hear while the
         # head turns), sight may not
         self.follow, self.following = "steps", False
+
+    def old_reflex(self):
+        """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only
+        with the eye's command traces quiet, at the eye's model's rate."""
+        self.rest_is_rest, self.teach_reflex = False, "eye traces quiet"
+        self.re_n.mirror = self.eye.reaff.mirror = False
+        self.re_n.rate = 0.03
 
     # the gaze, from the room's axes
     @property
@@ -174,7 +190,7 @@ class GazeHead:
             # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
             # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
             # twice the true turn during the life with ears)
-            # (2026-12-05 00:05) ... "not making a movement of its own" was first read from the eye's command traces
+            # (2026-12-04 23:55) ... "not making a movement of its own" was first read from the eye's command traces
             # (quiet below 1e-4), which stay alive for 1.7 s after a saccade: since the neck follows the eye, that shut
             # out 93 to 98 steps in 100 of the neck's turning (experiments/orient_gaze_reflex.py) and left the reflex
             # taught by the tails. `teach_reflex` = "eye at rest": the eye itself is felt to be still (under 5 degrees a
@@ -182,6 +198,13 @@ class GazeHead:
             quiet = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9 if self.teach_reflex == "eye at rest" else float(e.reaff.u @ e.reaff.u) < 1e-4
             if float(self.re_n.u @ self.re_n.u) > 1e-6 and quiet:
                 se = e.reaff.s  # what the eye's own command explains is left out of what teaches the reflex
+                if self.teach_reflex == "eye at rest" and self.rest_is_rest:
+                    # (2026-12-05 01:08) ... and an eye felt at rest has moved nothing: the eye's model still predicts a
+                    # little shift for some steps after a saccade (the tails of its command traces), in the saccade's
+                    # direction, which is the way the neck is then turning: a phantom slip along every turn. (Read:
+                    # the reported slip agreed with the reflex's true error r = -0.77 on steps with the eye's traces
+                    # quiet, -0.2 to -0.27 on steps with the eye at rest and its traces alive)
+                    se = np.zeros(2)
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
         self.prev, self.prev_win = after, win
         e.busy = neck_busy and not (self.follow == "smooth" and e.hearing)
