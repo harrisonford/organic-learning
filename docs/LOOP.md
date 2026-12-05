@@ -3771,3 +3771,10 @@ Still Kris's own:
   in docs/RESEARCH_ORIENTING_BASELINES.md and in the draft. Baselines seed 0 so far: oracle 0.66, GCC-PHAT 0.39 in
   the dark (the head: 0.27-0.31). If the session is closed: every run is in its systemd unit and goes on; the
   loop's wake-up does not survive and has to be started again with /loop.
+- 2026-12-05 09:30 The Google Docs connector works after the session was resumed: the paper's Doc was edited in
+  place (same link): the units and their dynamics, the learning rules (table), one moment of its life, a sense never
+  had, against typical controllers (table), beside published systems (table), beside animals and people, the new
+  reference list; checked by exporting it to PDF. No comments or suggestions from colleagues in it yet. Baselines,
+  seed 0: oracle 0.66; cross-correlation + controller 0.39 dark, 0.07 control, 0.03 with the ears swapped. Next:
+  fill the Doc's [running] cells as results end (baselines' fitted models and seeds 1-2, sizes, raised deaf, bodies,
+  real rooms 1-2, Isaac seed 2); the film's final cut; a new PDF compiled from the Doc for the folder.
