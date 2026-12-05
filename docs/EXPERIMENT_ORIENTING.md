@@ -1925,3 +1925,32 @@ of how far it has turned, would close it. Not built.
 head-centred: out/bench/orient_gaze_v8e_s*.log, orient_gaze_v8h_s*.log). Isaac Sim (`isaac-gaze-m`): seed 0 was
 started before this change (born without the reflex; a life there now takes about 115 minutes, the mirrored detectors
 read more points); its seeds 1 and 2 and the head-centred ones start with it.
+
+### 2026-12-05 03:50 — born with the weak reflex: seed 5 lives, seeds 0 and 2 come apart instead; Isaac Sim's first mended life
+
+*Standard lives born with the weak reflex (`organic-gaze-v8-s0..5`, MuJoCo, 30 + 30 min).* Gaze on the talker in the
+dark / control (head-centred controls not all in yet: —):
+
+| seed | eye-centred map | head-centred map | after the eyes' life: reflex, neck's gain, eye's model, eye's map |
+|---|---|---|---|
+| 0 | 0.08 / 0.08 (lost) | 0.08 / — (lost) | -0.66, 0.73, 0.12, 0.33 (no saccade, no neck movement in the tests) |
+| 1 | 0.31 / 0.07 | 0.33 / — | 0.70, 1.57, 0.97, 0.73 |
+| 2 | 0.08 / 0.08 (lost) | 0.26 / — (damaged) | 3.8, -151, 0.64, 0.37 (eye-centred run); 1.5, 108, 0.99, 0.43 (head-centred run) |
+| 3 | 0.31 / 0.09 | 0.26 / 0.09 | 0.71, 1.48, 0.94, 0.70 |
+| 4 | 0.33 / 0.10 | 0.37 / — | 0.90, 1.21, 0.96, 0.72 |
+| 5 | 0.29 / 0.09 | 0.30 / 0.06 | 0.72, 1.45, 0.94, 0.71 |
+
+So the inborn reflex did not remove the trap: it moved it. Seed 5, lost before, lives (0.29-0.30 in the dark); seeds
+0 and 2, which lived before (0.30-0.33), are lost in the eyes' life, before any sound is heard (the two runs of a
+seed are the same life until the ears open, and seed 0's two runs agree to the digit; seed 2's differ, which says
+that life sits where a small difference decides). Lives lost: one of six born without the reflex, two of six (and a
+third damaged) born with it. What 02:50 called a fault of one life's birth is a fault of the design: the eyes' life
+has a state the head falls into and does not leave. Read step by step next (`organic-gaze-trap-s0`, `-s2`: the same
+lives with every step kept; out/bench/orient_gaze_trap_s*.log).
+
+*Isaac Sim's room, mended head, eye-centred map, seed 0* (`isaac-gaze-m`; born without the reflex: started before
+02:49; 114 min): gaze on the talker 0.27 with both senses, 0.10 with the ears off, **0.29 in the dark, control 0.06**;
+the sound's map on the talker's side 0.72 (r 0.54 from the eye, 0.61 from the head). The head as it was, same seed,
+same room (22:00): 0.03 in the dark against 0.08, its map inverted. After the eyes' life the reflex 0.44 of the turn
+(was 0.26), the eye's model 0.87 (0.62), its map 0.73 (0.65); adult: reflex 0.72, neck's gain 1.49. GPU hottest
+62 C, the guard never paused. One life: seeds 1, 2 and the head-centred ones follow (these are born with the reflex).
