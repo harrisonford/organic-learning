@@ -2288,7 +2288,7 @@ experiments/orient_sim.py with `MIRROR=1`, otherwise the reader's guide's comman
 and the person's head as it now is in the real rooms (`organic-gaze-starss6-s0`: experiments/orient_gaze_starss.py,
 head-centred map as the last runs there; seeds 1 and 2 when memory allows).
 
-### 2026-12-05 08:06 — ears swapped, with the head as it now is: three lives of three back by the 120-minute exam
+### 2026-12-05 08:05 — ears swapped, with the head as it now is: three lives of three back by the 120-minute exam
 
 *`organic-gaze-swap2-s0..2`, complete* (eye-centred map; copies of the adult live on with the ears' wires swapped;
 exams at ages fixed beforehand: no time or rate of readaptation is claimed from them). Gaze on the talker in the

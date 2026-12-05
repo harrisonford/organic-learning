@@ -3726,3 +3726,12 @@ Still Kris's own:
   s0..2` (five bodies to come), `organic-neck-mirror-s0..2` (neck-only head, MIRROR=1), `organic-gaze-starss6-s0`
   (real rooms, this head), `isaac-gaze-m` (seed 2, this head; GPU 62 C). Next: read them; start starss6 seeds 1-2
   when memory allows; then compare the neck-only head with and without mirrored detectors.
+- 2026-12-05 08:05 Swap complete with this head: at once 0.01-0.02 in the dark (inverted), back at 0.27-0.31 at the
+  30-, 60-, 120-minute exam (one life each): three of three. Bodies so far: weaker eye absorbed 3/3; stronger eye
+  (failed 12-04) being absorbed 3/3. Neck-only head with MIRROR=1: with both senses 0.25-0.29 (as before). Real
+  rooms seed 0: reflex 0.97, neck's gain 1.03 after the eyes' life (was 0.45, 2.6); no sound map yet at 15
+  recordings. Running: `organic-gaze-bodies2-s0..2` (four bodies to come, about 2 h), `organic-neck-mirror-s0..2`,
+  `organic-gaze-starss6-s0` (cap raised to 3.5 GB; 2.3 GB in use), `organic-gaze-starss6-s12` (seeds 1, 2 in turn
+  after it), `isaac-gaze-m` (seed 2; GPU 60 C). Next: read them; PUBLISH.md entry when bodies and real rooms end;
+  then the open question (gaze on the talker did not rise: where is the time lost? read what the gaze is on
+  when it is not on the talker).
