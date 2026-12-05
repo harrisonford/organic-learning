@@ -135,7 +135,9 @@ if __name__ == "__main__":
     if E("SCAFFOLD"):
         # (2026-12-05 16:25; docs/RESEARCH_DEPTH.md D4 step 2) more routes from the ears to the map than will be used,
         # and pruning (organic/orient.py grow_scaffold): which does the life keep?
-        res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED)
+        res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED, supply=float(E("SCAFFOLD_SUPPLY")) if E("SCAFFOLD_SUPPLY") else None,
+                                                   stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1")
+        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after")}
         say("scaffold born", res["scaffold born"])
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
@@ -190,8 +192,9 @@ if __name__ == "__main__":
         sc = h.eye.scaffold
         A, B = h.eye.A, sc["B"]
         res["scaffold grown"] = {"direct": int(sc["m_dm"].sum()), "between to map": int(sc["m_im"].sum()), "units between alive": int(sc["alive"].sum()),
+                                 "silent, direct": int(sc["s_dm"].sum()), "silent, between to map": int(sc["s_im"].sum()),
                                  "weight on the sites, direct": round(float(np.abs(A).sum()), 3), "weight on the sites, through the units between": round(float(np.abs(B).sum()), 3),
-                                 "course (minute, direct, between to map, units alive)": [(int(st * DT / 60), a, b, n) for st, a, b, n in sc["pruned"][::10]]}
+                                 "course (minute, direct, between to map, units alive[, silent direct, silent between])": [(int(x[0] * DT / 60),) + tuple(x[1:]) for x in sc["pruned"][::10]]}
         say("scaffold grown", res["scaffold grown"])
         d = depth(graph_of_gaze_head(h), "ear")
         res["depth from the ear"] = {"to the effectors": d["to the effectors"], "first hop": {k: v["first"] for k, v in d.items() if v and "first" in v}}

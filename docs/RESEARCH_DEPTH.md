@@ -764,3 +764,23 @@ the right question is what each kept route is good for. The control with pruning
 6. A task that needs combining (old step 4), then sizes (old step 5).
 7. Metabolic state as a gate on consolidation (the body's signals of organic/body.py), with a cheap transient form
    of each change and a costly lasting one.
+
+### D9. Steps 3 and 4 started (2026-12-05 18:05)
+
+*The lesion with time* (experiments/orient_depth_lesion.py; `organic-depth-lesion-s0..2`): each of the three adults
+grown with the scaffold has its direct projection destroyed for good and lives on an hour with eyes and ears; dark
+exams before, at once, at 10, 30 and 60 minutes, and a control at the end; then, from the same kept adult, the
+other route destroyed instead. Expected from the owl: the route left takes over, not wholly. Stated before: at once
+0.16-0.22 (seen in D7); if sight goes on teaching the units-between-to-map synapses with the direct ones gone, it
+should rise; if it does not rise, those synapses were held down by the shared norm and not by lack of teaching.
+
+*Supply, delay, silence* (organic/orient.py grow_scaffold; `organic-gaze-scaf3-s0..2`, after the control lives):
+the same life with (a) a finite supply at each site, the summed strength of its working synapses bounded at 0.05
+(scarce: the grown adults' sites held 0.09-0.12 at the median, 0.2-0.24 at the ninth decile) and then at 0.1 (near
+what they held unbounded); (b) 10 ms lost at each synapse more than the direct route crosses (a blend of this
+step's signal and the last one's, the head's step being 50 ms); (c) weak synapses silenced, not removed, still
+taught, back if they grow, removed after 30 minutes silent. Expected from Harris, Ermentrout & Small and Elliott &
+Shadbolt: with scarce supply the routes should segregate site by site (a site held by one route or the other),
+with plenty they should coexist as in D7; from the coincidence literature: correlated inputs are spared, so the
+longer route should keep sites even when supply is scarce, and 10 ms of delay inside a 50 ms step should change
+little. What would surprise: the longer route taking over the behaviour.

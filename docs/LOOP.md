@@ -3928,3 +3928,10 @@ Still Kris's own:
   supply (delay per synapse, finite supply by strength x coincidence, upkeep, silent state); 4 the lesion with
   time; 5 branches and the template one stage back; 6 a task that needs combining, sizes; 7 metabolic gate on
   consolidation. Waiting: scaf0 control, curve240, g96, bodydim, isaac mhc.
+- 2026-12-05 18:05 Depth steps 3 and 4 running or queued (RESEARCH_DEPTH.md D9): `organic-depth-lesion-s0..2`
+  (out/tmp/lesion.sh: the direct route destroyed in the kept scaf64 adults, an hour of life, dark exams at 0, 10,
+  30, 60; then the other route), `organic-gaze-scaf3-s0..2` (out/tmp/scaffold3_lives.sh, waits for the scaf0
+  control: supply 0.05 then 0.1, delay 10 ms, silent synapses; KEEP_NAME scafT05_s*, scafT10_s*). A smoke line at
+  18:03 in out/bench/orient_gaze.jsonl (336 talk steps an exam) is not a result. Also running: scaf0 control,
+  curve240, g96, bodydim, isaac mhc. Load about 20 on 16 cores: everything is slow; nothing more to be started
+  until some end.

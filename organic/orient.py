@@ -165,7 +165,7 @@ class CollicularHead:
         s = np.maximum(self.Wd @ d + self.bd, 0)
         return s / (np.linalg.norm(s) + 1e-6)
 
-    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5):
+    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30):
         """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)
         More routes from the ears to the map than will be used, and pruning. Given: a place for every unit (the
         direction cells on the ears' side, depth 0; the map's sites at depth 1, each at its column; `n_inter` units
@@ -178,7 +178,19 @@ class CollicularHead:
         are held to one norm together (synaptic scaling), so the routes compete for it. Pruned: a synapse onto a
         site that stays under `prune_frac` of that site's strongest input for `patience` minutes is removed; a unit
         left with no output has no support and dies with its inputs (Levi-Montalcini's rule for neurons whose axons
-        find no target). Not given: which routes are kept. Read with organic/depth.py."""
+        find no target). Not given: which routes are kept. Read with organic/depth.py.
+
+        (2026-12-05 17:55; docs/RESEARCH_DEPTH.md part E and D8 step 3) Three things an animal's synapses have and
+        these lacked, each off unless asked for. `supply`: what a site can sustain, the summed strength of its
+        working synapses; over it, all are scaled back together, so a synapse grows only at the others' expense
+        (Hebbian growth with a limited factor at the target segregates inputs without any other normalisation:
+        Harris, Ermentrout & Small 1997; with plenty of it there is no competition). `stage_delay`: seconds a signal
+        loses at each synapse more than the direct route crosses (a few milliseconds a stage in a real pathway;
+        the head's step is 50 ms, so a delay is a blend of this step's signal and the last one's). `silent`: a
+        synapse that stays weak is silenced, not removed: it passes nothing and takes no supply, goes on being
+        taught, and comes back if it grows (silent synapses: Kerchner & Nicoll 2008; a quarter of an adult cortex's:
+        Vardalaki, Chung & Harnett 2022; the owl's old map: Zheng & Knudsen 1999); silent for `remove_after`
+        minutes on end, it is removed."""
         rng = np.random.default_rng(31_000 + seed)
         gx, gy = self.grid
         nd = self.Wd.shape[0]
@@ -192,7 +204,10 @@ class CollicularHead:
 
         m_ii = wire(pi, pi) & (pi[:, None, 0] < pi[None, :, 0])  # onward only: toward the map
         sc = {"lam": lam, "prune_frac": prune_frac, "patience": patience, "pos": (pd, pi, pm), "m_dm": wire(pd, pm), "m_di": wire(pd, pi), "m_ii": m_ii,
-              "m_im": wire(pi, pm), "alive": np.ones(n_inter, bool), "theta": np.zeros(n_inter, np.float32), "steps": 0, "pruned": []}
+              "m_im": wire(pi, pm), "alive": np.ones(n_inter, bool), "theta": np.zeros(n_inter, np.float32), "steps": 0, "pruned": [],
+              "supply": supply, "stage_delay": stage_delay, "silent": silent, "remove_after": remove_after}
+        sc["s_dm"], sc["s_im"] = np.zeros(sc["m_dm"].shape, bool), np.zeros(sc["m_im"].shape, bool)  # silenced synapses
+        sc["q_dm"], sc["q_im"] = np.zeros(sc["m_dm"].shape, np.int16), np.zeros(sc["m_im"].shape, np.int16)  # minutes silent
         sc["W1"] = (rng.random((nd, n_inter)) * sc["m_di"]).astype(np.float32)
         sc["W2"] = (0.5 * rng.random((n_inter, n_inter)) * sc["m_ii"]).astype(np.float32)
         sc["B"] = np.zeros((n_inter, self.n), np.float32)
@@ -205,10 +220,19 @@ class CollicularHead:
     def _scaffold_forward(self, s):
         """The units between, swept once from the ears' side to the map's (their order is their depth)."""
         sc = self.scaffold
-        drive, W2, th, alive = s @ sc["W1"], sc["W2"], sc["theta"], sc["alive"]
+        W2, th, alive = sc["W2"], sc["theta"], sc["alive"]
+        late = min(1.0, sc.get("stage_delay", 0.0) / self.dt)  # the part of a step lost at each synapse more
+        if late and sc.get("s_last") is not None:
+            drive = ((1 - late) * s + late * sc["s_last"]) @ sc["W1"]
+            h_last = sc["h_last"]
+        else:
+            drive, h_last = s @ sc["W1"], None
         h = np.zeros(len(th), np.float32)
         for i in np.nonzero(alive)[0]:
-            h[i] = max(float(drive[i] + h @ W2[:, i] - th[i]), 0.0)
+            pre = h if h_last is None else (1 - late) * h + late * h_last
+            h[i] = max(float(drive[i] + pre @ W2[:, i] - th[i]), 0.0)
+        if late:
+            sc["s_last"], sc["h_last"] = s.copy(), h.copy()
         if self.learning:
             th += 0.002 * ((h > 0) - 0.2) * alive  # each unit active about a fifth of the time
         return h / (np.linalg.norm(h) + 1e-6)
@@ -217,11 +241,19 @@ class CollicularHead:
         sc = self.scaffold
         A, B = self.A, sc["B"]
         top = np.maximum(np.abs(A).max(0), np.abs(B).max(0)) if len(B) else np.abs(A).max(0)
-        for W, m, c in ((A, sc["m_dm"], sc["c_dm"]), (B, sc["m_im"], sc["c_im"])):
+        for W, m, c, sl, q in ((A, sc["m_dm"], sc["c_dm"], sc.get("s_dm"), sc.get("q_dm")), (B, sc["m_im"], sc["c_im"], sc.get("s_im"), sc.get("q_im"))):
             weak = m & (np.abs(W) < sc["prune_frac"] * top[None, :]) & (top[None, :] > 0)
             c[weak] += 1
             c[~weak] = 0
-            gone = c >= sc["patience"]
+            if sc.get("silent"):
+                sl |= c >= sc["patience"]  # silenced: passes nothing, takes no supply, is still taught
+                sl &= weak                 # grown again: it speaks again
+                q[sl] += 1
+                q[~sl] = 0
+                gone = q >= sc["remove_after"]
+                sl[gone] = False
+            else:
+                gone = c >= sc["patience"]
             m[gone] = False
             W[gone] = 0
         while True:  # no output, no support
@@ -238,7 +270,7 @@ class CollicularHead:
             sc["m_ii"][:, dead] = False
             sc["W2"][dead, :] = 0
             sc["W2"][:, dead] = 0
-        sc["pruned"].append((sc["steps"], int(sc["m_dm"].sum()), int(sc["m_im"].sum()), int(sc["alive"].sum())))
+        sc["pruned"].append((sc["steps"], int(sc["m_dm"].sum()), int(sc["m_im"].sum()), int(sc["alive"].sum())) + ((int(sc["s_dm"].sum()), int(sc["s_im"].sum())) if sc.get("silent") else ()))
 
     def salience(self, change_map, ild):
         """Excitation of the sites: independent change seen there, and what the sound in the ears calls up there."""
@@ -259,9 +291,10 @@ class CollicularHead:
             # every route's synapses onto a site, held to one norm together; a route can be cut for an examination
             hn = self._hn = self._scaffold_forward(s)
             cut = getattr(self, "route_cut", None)
-            a = s @ self.A if cut != "direct" else 0.0
-            b = hn @ sc["B"] if cut != "between" else 0.0
-            snd = np.maximum((a + b) / (np.sqrt((self.A ** 2).sum(0) + (sc["B"] ** 2).sum(0)) + 1e-6), 0).astype(np.float32)
+            Aw, Bw = (self.A * ~sc["s_dm"], sc["B"] * ~sc["s_im"]) if sc.get("silent") else (self.A, sc["B"])
+            a = s @ Aw if cut != "direct" else 0.0
+            b = hn @ Bw if cut != "between" else 0.0
+            snd = np.maximum((a + b) / (np.sqrt((Aw ** 2).sum(0) + (Bw ** 2).sum(0)) + 1e-6), 0).astype(np.float32)
             if self.learning:
                 sc["steps"] += 1
                 if sc["steps"] % int(60 / self.dt) == 0:
@@ -596,6 +629,15 @@ class CollicularHead:
             self.A *= sc["m_dm"]
             sc["B"] += self.sound_rate * np.outer(self._hn, v) - self.sound_decay * sc["B"]
             sc["B"] *= sc["m_im"]
+            if sc.get("supply"):
+                wa, wb = (~sc["s_dm"], ~sc["s_im"]) if sc.get("silent") else (1.0, 1.0)
+                f = np.minimum(1.0, sc["supply"] / ((np.abs(self.A) * wa).sum(0) + (np.abs(sc["B"]) * wb).sum(0) + 1e-9)).astype(np.float32)
+                if sc.get("silent"):  # only working synapses draw on the supply
+                    self.A *= np.where(sc["s_dm"], 1.0, f[None, :]).astype(np.float32)
+                    sc["B"] *= np.where(sc["s_im"], 1.0, f[None, :]).astype(np.float32)
+                else:
+                    self.A *= f[None, :]
+                    sc["B"] *= f[None, :]
 
 
 class CameraNeck:
