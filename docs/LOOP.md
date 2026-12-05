@@ -3693,3 +3693,12 @@ Still Kris's own:
   (FIELD=5, step by step), `isaac-gaze-m` (seed 1 began before the change; GPU 60 C). Next: read v9 (all six alive?)
   and the field against one strength with experiments/orient_gaze_reflex_read.py (level / off level); then bodies
   and swap with the head that results; update docs/ORIENTING.md and docs/PUBLISH.md with the night's account.
+- 2026-12-05 05:01 v9 (felt turn, eye-centred): six of six orient, dark 0.27-0.32 / control 0.07-0.12. Seed 5 still
+  lost its eyes' life (under the ceiling by 30 s, reflex nil by 40 s, then followings back to back with sight and
+  spontaneous saccades shut) and was mended only by its life with ears. Options built, off: `neck_latency`,
+  `eye_free`. On seed 5 each avoids the trap, but that is another life (chaos), not a proof: so a controlled test,
+  experiments/orient_gaze_escape.py: every head is put into the state (stop, orbit's corner, reflex nil) and read.
+  Running: `organic-gaze-escape-2..5` (felt turn only; + latency; + eye free; + both; six seeds each),
+  `organic-gaze-v9-s*` (head-centred halves), `organic-gaze-v10-s*` (FIELD=5), `isaac-gaze-m` (seed 1; GPU 62 C).
+  To run when memory allows: the escape test with FEEL_TURN=0 and with FIELD=5. Next: choose by the escape test,
+  make it the default, six standard lives; then bodies and swap; docs/ORIENTING.md and PUBLISH.md.
