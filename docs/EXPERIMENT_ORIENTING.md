@@ -2443,3 +2443,45 @@ try. Six scenes of 30 s are being filmed (`isaac-film`); the swapped head after 
 another life of that seed): dark 0.29 before; 0.01 at once, 0.03 at 10 minutes, 0.01 at 30, 0.02 at 60 (map on the
 talker's side 0.18, 0.11, 0.24, 0.28), and **0.27 at 120 minutes, the map back on the talker's side (0.78)**. Four
 lives of four back by the 120-minute exam; found back at 30, 60, 120 and 120.
+
+### 2026-12-05 10:36 — the size in between; raised deaf; baselines on three seeds; the sluggish neck
+
+*The head of 84 units* (6 by 4 sites, 8 direction cells, 276 learned weights; `organic-gaze-size-s0..2`): gaze on
+the talker in the dark / control 0.26 / 0.07, 0.17 / 0.09, 0.14 / 0.09; with both senses 0.28, 0.16, 0.11; the
+sound's map on the talker's side 0.73, 0.69, 0.63; the eye's map after the eyes' life 0.81, 0.75, 0.73. So between
+the size that never orients (64 units: 0.08-0.09 at its control, three of three) and the size that always does (108:
+0.25-0.30, three of three) there is a size that does on one life fully and on two weakly (about one and a half times
+their control). The ability does not switch on at one size: it comes in by degrees and by lives.
+
+| units | learned weights | dark / control, three lives | sound map on the talker's side |
+|---|---|---|---|
+| 64 | 84 | 0.09 / 0.10, 0.09 / 0.06, 0.08 / 0.10 | 0.57, 0.51, 0.73 |
+| 84 | 276 | 0.26 / 0.07, 0.17 / 0.09, 0.14 / 0.09 | 0.73, 0.69, 0.63 |
+| 108 | 756 | 0.30 / 0.06, 0.28 / 0.08, 0.25 / 0.10 | 0.80, 0.78, 0.84 |
+| 244 | 5,476 | 0.27-0.31 / 0.06-0.13 (six lives) | 0.71-0.87 |
+| 756 | | running | |
+
+*Raised deaf, complete* (three lives of an hour with eyes and no ears; `organic-gaze-blind`'s second halves): the body
+is learned as in any life (the eye's map 0.76-0.81 after the first half-hour); with the ears switched on for the
+first time, gaze on the talker 0.09, 0.17, 0.15 with both senses (what sight alone gives: 0.09-0.14 for an adult with
+its ears off) and in the dark 0.08, 0.10, 0.09, the same as its control (0.08, 0.10, 0.09). A head that never heard
+has no map of sound: nothing is inborn there. With the blind lives: sight alone gives the body and no hearing;
+hearing alone gives nothing; the two together give orienting by ear.
+
+*Typical controllers, three seeds* (the third's last tests running):
+
+| system | camera dark | control | ears swapped |
+|---|---|---|---|
+| oracle | 0.66, 0.67, 0.67 | | |
+| cross-correlation + controller | 0.39, 0.49, 0.38 | 0.07, 0.07, 0.13 | 0.03, 0.01, 0.05 |
+| linear map with labels | 0.40, 0.44, 0.38 | 0.06, 0.07, 0.14 | 0.06, 0.01, 0.04 |
+| network with labels | 0.43, 0.46, 0.41 | 0.08, 0.10, running | 0.00, 0.00, running |
+| this head (six lives) | 0.27-0.31 | 0.06-0.13 | 0.01-0.02, then 0.27-0.31 |
+
+The typical controllers: 0.38 to 0.49 in the dark, 57 to 73% of the oracle's ceiling; this head 0.27 to 0.31, 40 to
+47%. None of them recovers from swapped ears (0.00-0.06).
+
+*Bodies, the sluggish neck, complete:* gaze with both senses 0.26-0.30 at once, 0.29-0.31 at 60 minutes; the neck's
+gain reads 1.07-1.10 at 60 minutes (a slower neck turns less for a command, and the gain follows), the reflex
+0.83-0.88: absorbed, three of three. Five bodies of six absorbed on three lives of three each; the narrower orbit is
+at 0.25-0.30 after 10 minutes and running.
