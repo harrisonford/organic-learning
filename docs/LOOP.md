@@ -3889,7 +3889,7 @@ Still Kris's own:
   with branches, the dendritic prediction rule, the map's template reaching one stage back; (4) a task that needs
   combining (ambiguous bands, ear asymmetry) and the swap with re-expression; (5) depth grown against size.
   Still running for the film's charts: curveL (at 60 of 120 min at 15:07), 444 units, 2,740, 6,004.
-- 2026-12-05 15:36 Kris on the paper's abstract: "a third of the strength of every movement" read as effort being
+- 2026-12-05 15:25 Kris on the paper's abstract: "a third of the strength of every movement" read as effort being
   fixed (it is where the gains are born; they are learned), and "six lives of six" is confusing: averages only in
   the abstract. Both changed in the draft and the Doc (with the life's curve sentence and the gap paragraph, which
   the Doc lacked). He asked what became of the pain/lactate mechanism: organic/body.py (metabolites, heat, fatigue;

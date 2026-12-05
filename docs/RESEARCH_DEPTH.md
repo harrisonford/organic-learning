@@ -565,7 +565,7 @@ not a reason to fall back to one layer.
 4. The task that needs combining (ambiguous bands; ear asymmetry for height), and the swap with re-expression.
 5. Sizes: depth grown against units, beside focus time against units.
 
-### D5. Step 1 done: the measure, on the present head (2026-12-05 15:35)
+### D5. Step 1 done: the measure, on the present head (2026-12-05 15:24)
 
 organic/depth.py (the larva study's signal cascade on a learner's own wiring; each projection scaled to its own
 strongest weight, connections under 2% of a unit's strongest input not counted) and experiments/orient_depth.py,
