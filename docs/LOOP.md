@@ -3805,3 +3805,11 @@ Still Kris's own:
   sizes (6x4 then 32x20), raised deaf, bodies (sluggish neck, narrower orbit), baselines seeds 1-2, real rooms
   seed 2. Next: bring the LEEME doc in the folder up to date (now editable in place); PUBLISH.md entry (size,
   baselines, blind, bodies, real rooms, Isaac); a PDF compiled from the Doc; the [running] cells as they end.
+- 2026-12-05 10:40 84-unit head: 0.26 / 0.17 / 0.14 dark (one life fully, two weakly): the ability comes in by
+  degrees between 64 and 108 units. Raised deaf: the body and no sound map (3 of 3). Baselines on three seeds
+  (0.38-0.49; none recovers from swapped ears). Sluggish neck absorbed (five bodies of six). The paper's Doc and
+  the LEEME doc both edited in place with all of it; PUBLISH.md entry written. Running: `isaac-gaze-mhc`
+  (head-centred, Isaac, seeds 0-1), size 32x20 (756 units), bodies (narrower orbit), baselines seed 2's last
+  tests, real rooms seed 2. Next: fill those cells as they end; compile a PDF from the Doc for the folder; then the
+  open questions: where the time off the talker goes (oracle ceiling 0.66, baselines 0.4, head 0.3: a baseline with
+  the head's learned body would split body from hearing), and which of map grain / direction cells sets the size.

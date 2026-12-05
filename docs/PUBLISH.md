@@ -701,3 +701,32 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the within-seed spread (the same seed run again) is a control to show beside the between-seed spread: so far they
   are about the same size, which says the spread between lives is mostly a life's own chance, not its room.
   Withdrawn: 03:50's "two runs of a seed are the same life until the ears open".
+- **2026-12-05 10:40, the paper rebuilt around a ladder of species, and what the first rung now holds** (Kris,
+  08:10 to 09:35: abilities emerging as the learner is scaled through species; say whether generalisable emergence
+  occurs and at what size; compare with typical controllers; explain the units' dynamics in depth; a film; all of it
+  where the team can comment). The working text is docs/paper/DRAFT_EMERGENCE.md, kept in step with a Google Doc
+  the colleagues comment and edit (edited in place; the PDF is only its compiled form). What may be claimed, each
+  with its control, on lives not seeds:
+  1. *It emerges*: six lives of six orient to a talker in the dark (0.27-0.31 against 0.06-0.13); newborn 0.08-0.12.
+  2. *A sense removed, changed, never had*: camera dark as good as both senses; ears swapped: away from the talker
+     at once, back by the 120-minute exam on four lives of four (found back at 30, 60, 120, 120; ages of exams, no
+     rate); raised blind: nothing learned (three of three); raised deaf: the body and no map of sound (three of
+     three). Sight alone gives the body, hearing alone nothing, the two together orienting by ear.
+  3. *A body never met*: five of six bodies absorbed on three lives of three each, the two that failed on
+     2026-12-04 among them; the narrower orbit running.
+  4. *Other worlds*: Isaac Sim three lives of three (0.29-0.35 against 0.06-0.13); recordings of real rooms two
+     lives of two (0.32 / 0.11, 0.24 / 0.10), where the head of 2026-12-04 was above its control on none of three.
+  5. *The size*: 64 units: no life orients (three); 84: one of three fully and two weakly; 108: three of three;
+     244: six of six; 756 running. The ability comes in by degrees between 64 and 108 units. Not separated: the
+     map's grain and the number of direction cells grow together in this sweep.
+  6. *Against typical controllers in the same room and measure* (three seeds): oracle 0.66-0.67; cross-correlation
+     plus a controller 0.38-0.49; a linear map and a small backprop network fitted with labels 0.38-0.46; this head
+     0.27-0.31. With the ears swapped all the typical ones stay at 0.00-0.06. *To say plainly*: the head is worse
+     than an engineered or supervised controller at the fixed task, and is the only one that needs neither the
+     microphones' geometry nor labels and that recovers; the baselines were also given a calibrated body.
+  7. *Beside the literature* (docs/RESEARCH_ORIENTING_BASELINES.md): closest is the owl model on a robot head of
+     Rucci, Edelman & Wray 1999 (value-gated learning, static targets, shifted image); no report found of a robot
+     readapting to swapped microphones. *A limit to state*: this head is far more plastic than animals (owls take
+     weeks; people mostly do not adapt to swapped ears without training); rates here are set for an hour's life.
+  Films for the team: MuJoCo (head's camera and the room from above) and Isaac Sim (the room from outside), seven
+  scenes each; silent (the voices are not published).
