@@ -3813,3 +3813,8 @@ Still Kris's own:
   tests, real rooms seed 2. Next: fill those cells as they end; compile a PDF from the Doc for the folder; then the
   open questions: where the time off the talker goes (oracle ceiling 0.66, baselines 0.4, head 0.3: a baseline with
   the head's learned body would split body from hearing), and which of map grain / direction cells sets the size.
+- 2026-12-05 11:28 Kris: the films should show the head doing well, and a typical controller for contrast. Done: the
+  best 45-second stretches found (experiments/orient_gaze_film_pick.py) and filmed in Isaac Sim, the classical
+  controller on the same moments, both with the ears swapped (controller 0.00 and stays; head 0.00 at once, 0.54
+  after 120 minutes); each chosen stretch is labelled chosen, with the examination's figure. In the team's folder.
+  `isaac-gaze-mhc` was stopped for it and restarted from seed 0. Next as at 10:40.

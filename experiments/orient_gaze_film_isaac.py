@@ -9,7 +9,7 @@ No sound is put in the film (the voices are recordings that are not published).
 
     ISAAC_OBSERVER=1 ~/isaac-sim/venv/bin/python experiments/orient_gaze_film_isaac.py out/film/isaac.mp4 "s0_adult|Adulta: ojos y oidos|both|nota" ...
 """
-import os, pickle, subprocess, sys
+import json, os, pickle, subprocess, sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -114,37 +114,72 @@ def frame_of(room, h, title, cond, on, talk, t, note):
     return im
 
 
-def scene(name, title, cond, out, note=""):
+def make_agent(name, cond):
+    if name == "ctrl_gcc":  # a typical controller with the head's body (experiments/orient_gaze_film_agents.py)
+        from experiments.orient_gaze_film_agents import GccAgent
+        return GccAgent()
     h = pickle.load(open(f"out/heads/gaze_{name}.pkl", "rb"))
     h.eye.vision, h.eye.hearing = cond in ("both", "deaf", "swap_both"), cond != "deaf"
-    h.neck_yaw, h.neck_pitch, h.prev, h.vn = 0.0, 0.0, None, np.zeros(2)
+    h.neck_pitch, h.prev, h.vn = 0.0, None, np.zeros(2)
     h.following, h.move = False, None
-    room = IR.IsaacRoom(seed=ROOM_SEED, H=144, W=264)
-    room.swap_ears = cond.startswith("swap")
+    return h
+
+
+def run(sc, out=None):
+    """One scene: the agent in room `room` from direction `start`; filmed from `t0` for `dur` seconds (the share on the
+    talker counted from t0). Without `out`: nothing is filmed and every step's (talking, on the talker) is returned."""
+    h = make_agent(sc["agent"], sc["cond"])
+    h.neck_yaw = float(sc.get("start", 0.0))
+    room = IR.IsaacRoom(seed=int(sc.get("room", ROOM_SEED)), H=144, W=264)
+    room.swap_ears = sc["cond"].startswith("swap")
+    t0, dur = float(sc.get("t0", 0.0)), float(sc.get("dur", SECONDS))
+    n0, n = int(t0 / DT), int((t0 + dur) / DT)
     on = talk = 0
-    n = int(SECONDS / DT)
+    F = []
     for i in range(n):
         h.step(room, learn=False)
         who = room.talking_now
+        hit = 0
         if who >= 0:
             v = np.array(room.pos[who]) - HEAD[:2]
             az = np.degrees(np.arctan2(v[1], v[0])) - (h.neck_yaw + h.eye.yaw)
-            talk += 1
-            on += abs((az + 180) % 360 - 180) <= 15.0
-        out.stdin.write(np.asarray(frame_of(room, h, title, cond, on, talk, (i + 1) / n, note)).tobytes())
-    return round(on / max(1, talk), 3), talk
+            hit = int(abs((az + 180) % 360 - 180) <= 15.0)
+        F.append((int(who >= 0), hit))
+        if i >= n0:
+            talk += who >= 0
+            on += hit
+            if out is not None:
+                out.stdin.write(np.asarray(frame_of(room, h, sc["title"], sc["cond"], on, talk, (i - n0 + 1) / (n - n0), sc.get("note", ""))).tobytes())
+    return round(on / max(1, talk), 3), int(talk), np.array(F)
 
 
 if __name__ == "__main__":
-    dst, scenes = sys.argv[1], [a.split("|") for a in sys.argv[2:]]
+    # scenes: a JSON list of {"agent", "title", "cond", "note", "room", "start", "t0", "dur"}; a scene may instead of a
+    # fixed place carry "pick": {"rooms": [...], "starts": [...], "run": seconds}: the stretch of `dur` seconds with
+    # the highest share on the talker is then looked for here, in Isaac Sim's own room (needed with the camera on,
+    # where the head's course depends on the picture), and that stretch is run again and filmed.
+    dst, scenes = sys.argv[1], json.load(open(sys.argv[2]))
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     IR.start()
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(int(1 / DT)), "-i", "-",
-                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", dst], stdin=subprocess.PIPE)
+                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "26", "-preset", "slow", dst], stdin=subprocess.PIPE)
     for sc in scenes:
-        name, title, cond = sc[:3]
-        r = scene(name, title, cond, ff, sc[3] if len(sc) > 3 else "")
-        print("FILM", name, cond, "gaze on the talker", r[0], "of", r[1], "talk steps", "| gpu hottest", IR._SC["hot"], flush=True)
+        if "pick" in sc:
+            from experiments.orient_gaze_film_pick import best_window
+            import experiments.orient_gaze_film_pick as PK
+            PK.WINDOW = float(sc.get("dur", SECONDS))
+            best = None
+            for r in sc["pick"]["rooms"]:
+                for st in sc["pick"]["starts"]:
+                    _, _, F = run({**sc, "room": r, "start": st, "t0": 0.0, "dur": float(sc["pick"].get("run", 120))})
+                    b = best_window(F)
+                    print("FILM pick", sc["agent"], sc["cond"], "room", r, "start", st, b, flush=True)
+                    if best is None or b["share"] > best[0]["share"]:
+                        best = (b, r, st)
+            sc = {**sc, "room": best[1], "start": best[2], "t0": best[0]["t0"]}
+            sc["note"] = sc.get("note", "").replace("{picked}", f"{best[0]['share']:.2f}".replace(".", ","))
+        r = run(sc, ff)
+        print("FILM", sc["agent"], sc["cond"], "room", sc.get("room"), "start", sc.get("start"), "t0", sc.get("t0"), "gaze on the talker", r[0], "of", r[1], "talk steps", "| gpu hottest", IR._SC["hot"], flush=True)
     ff.stdin.close()
     ff.wait()
     print("FILM written", dst, os.path.getsize(dst) // 1024, "kB", flush=True)

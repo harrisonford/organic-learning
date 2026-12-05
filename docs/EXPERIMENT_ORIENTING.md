@@ -2485,3 +2485,20 @@ The typical controllers: 0.38 to 0.49 in the dark, 57 to 73% of the oracle's cei
 gain reads 1.07-1.10 at 60 minutes (a slower neck turns less for a command, and the gain follows), the reflex
 0.83-0.88: absorbed, three of three. Five bodies of six absorbed on three lives of three each; the narrower orbit is
 at 0.25-0.30 after 10 minutes and running.
+
+### 2026-12-05 11:28 — a film of chosen stretches, and the classical controller filmed on the same moments
+
+Kris (11:15): the team should see a film where the head does well, and another of how a typical controller behaves.
+*Choosing* (experiments/orient_gaze_film_pick.py): the filmed life's adult, camera dark, in eight rooms never lived in
+from two starts, two minutes each: over a whole run 0.21 to 0.40 of the talk time on the talker; the best stretch of
+45 seconds in each run 0.23 to 0.50. The same for the head that lived 120 minutes with swapped ears: runs 0.18 to
+0.40, best stretches 0.23 to 0.54. Chosen: room 9005 from direction 0, from 39 s (adult, 0.50) and from 13 s (swapped,
+0.54). With the camera dark the course depends on the sound alone: filmed in Isaac Sim's room the two stretches gave
+0.50 and 0.54 again, to the digit. With the camera on the stretch is chosen in Isaac Sim's own room (two runs: best
+0.50) and run again to be filmed (0.48: Isaac Sim's picture is not exactly repeatable either).
+*The controller on the same moments* (experiments/orient_gaze_film_agents.py: cross-correlation of the microphones,
+their geometry known, a body with the right gains and a perfect reflex): 0.53 on the adult's chosen stretch (the head
+0.50); with the microphones swapped 0.00 on the other stretch, where the head just swapped is at 0.00 too and the head
+that lived 120 minutes with them is at 0.54. The film (experiments/orient_gaze_film_isaac.py with a list of scenes;
+out/film/mejor_caso_y_controlador.mp4) says of each stretch that it is chosen and gives the whole examination's
+figure beside it, the controller's better average included (0.38-0.49 against 0.27-0.31).
