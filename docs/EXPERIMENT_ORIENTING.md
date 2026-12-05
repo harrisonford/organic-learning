@@ -2677,7 +2677,7 @@ by thirty; the 60-minute exam and the lens are to come. (With both senses a head
 *The life's curve past two hours* (`organic-gaze-curve240-s3..5`, three new lives; dark): at 120 minutes 0.36,
 0.30, 0.30; at 150 minutes 0.32, 0.31, 0.27; at 180 (one life) 0.28. Level, as at 30 to 120. To 240 by tonight.
 
-### 2026-12-05 20:27 — lives to four hours; 6,004 units; the plugged ear and the lens; what is in the ears
+### 2026-12-05 20:26 — lives to four hours; 6,004 units; the plugged ear and the lens; what is in the ears
 
 *Lives examined to 240 minutes* (`organic-gaze-curve240-s3..5`; dark): at 120, 180 and 240 minutes 0.36, 0.28, 0.32;
 0.30, 0.27, 0.34; 0.30, 0.28, 0.27. With the six earlier lives: reached by 10 to 45 minutes, level to four hours.

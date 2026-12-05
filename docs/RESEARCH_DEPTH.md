@@ -841,7 +841,7 @@ the template is at fault, to be read in the units' tuning before anything is cha
 `organic-gaze-scafteach-s0..2` (the life, then the lesion with time; out/bench/orient_gaze_scafTeach_s*.log,
 orient_depth_lesion_teach_direct_s*.log).
 
-### D12. Supply, the taught stage, and why neither helped: there is nothing more in these ears to read (2026-12-05 20:27)
+### D12. Supply, the taught stage, and why neither helped: there is nothing more in these ears to read (2026-12-05 20:26)
 
 *A scarce supply at each site* (0.05, with 10 ms a synapse and silent synapses; `organic-gaze-scaf3`, three lives):
 dark 0.18, 0.17, 0.23 (controls 0.06, 0.06, 0.11), **worse than without a bound** (0.27, 0.26, 0.29); with the route

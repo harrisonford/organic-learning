@@ -30,7 +30,7 @@ WORDS = os.path.expanduser("~/datasets/spokencoco/words")
 BODY = {"ear_half": 0.09, "ear_gain": (1.0, 1.0), "fovy": 80.0}
 BODY_BORN = dict(BODY)
 
-# (2026-12-05 20:25; docs/RESEARCH_DEPTH.md D12) What ears give besides level: the timing between them. `EARS["taus"]`
+# (2026-12-05 20:20; docs/RESEARCH_DEPTH.md D12) What ears give besides level: the timing between them. `EARS["taus"]`
 # is None (levels only, as every result before this), or an array of delays in seconds, bands x cells: each cell is a
 # coincidence detector on one band, answering by how well the left ear's sound matches the right ear's shifted by
 # its delay (the cross-correlation of the band at that lag, between -1 and 1). `ear_code` builds the two codes found

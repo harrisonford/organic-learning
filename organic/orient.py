@@ -168,7 +168,7 @@ class CollicularHead:
         s = s / (np.linalg.norm(s) + 1e-6)
         if c is None:
             return s
-        # (2026-12-05 20:25) the ears' coincidence cells (organic/sim_room.py EARS), beside the cells of level: their
+        # (2026-12-05 20:20) the ears' coincidence cells (organic/sim_room.py EARS), beside the cells of level: their
         # answers as rates (nothing below zero), the two kinds weighing the same
         c = c.reshape(nb, -1)
         if self.swap_ears:
