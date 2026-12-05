@@ -243,8 +243,8 @@ The stronger eye and the weaker neck are the two bodies an earlier version of th
 reflex ran to twice the turn or lost its sign). With the weaker neck the reflex is wrong at once (1.3 to 1.7 of
 the turn: it was right for the old neck) and is learned again.
 
-**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: 0.29 in the dark against 0.06, and 0.35
-against 0.07, on the two lives run so far [a third running]. In recordings of real rooms (40 lived in, 8 never met
+**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: in the dark 0.29 against 0.06, 0.35
+against 0.07 and 0.30 against 0.13, on three lives of three. In recordings of real rooms (40 lived in, 8 never met
 for the examinations): gaze on the speaker with the camera dark **0.32 against 0.11 for the control, and 0.24
 against 0.10**, on the two lives finished [a third running]. The version of this head before the mends of section 6
 was above its control on none of three lives there.
@@ -326,7 +326,7 @@ Against the three conditions of section 1:
 | a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
 | a sense never had | raised blind, raised deaf | raised blind: nothing is learned, as expected with no teacher (three lives of three); raised deaf [running] |
 | the body changed | six bodies never met | four of six so far, each absorbed on three lives of three [running] |
-| another renderer | Isaac Sim | two lives of two so far |
+| another renderer | Isaac Sim | three lives of three |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | two lives of two so far (0.32 against 0.11; 0.24 against 0.10) [running]; the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after

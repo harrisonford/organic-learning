@@ -2423,3 +2423,18 @@ the head of 2026-12-04 was above it on none of three. Seed 2 has begun.
 
 *The film's life* (`organic-gaze-film-s0`, heads kept): ears swapped, still inverted at the 60-minute exam (0.02;
 map on the talker's side 0.28); the 120-minute exam to come. (The earlier three lives were back at 30, 60 and 120.)
+
+### 2026-12-05 10:17 — Isaac Sim's third life; the film in Isaac Sim
+
+*Isaac Sim's room, seed 2* (`isaac-gaze-m`; the head as it now is: felt turn, free eye; 211 minutes with the machine
+loaded): gaze on the talker 0.31 with both senses, 0.14 with the ears off, **0.30 in the dark, control 0.13**; the
+sound's map on the talker's side 0.83. GPU hottest 62 C; the guard never paused. With seeds 0 and 1 (0.29 / 0.06,
+0.35 / 0.07): three lives of three in that room with the mended head (the head as it was: 0.03 inverted, 0.35, 0.23).
+The two head-centred lives that were to follow are held back for the film (`organic-isaac-free` stopped the unit).
+
+*The film in Isaac Sim* (Kris, 09:35): organic/isaac_room.py has, off unless `ISAAC_OBSERVER=1`, a second camera in a
+corner of the room and a visible head (a box and two spheres for the microphones, behind the head's own lens and
+outside its field: its own picture is as in every life; drawn about twice a camera's size to be seen). The kept heads
+(which lived in the MuJoCo room) are replayed there without learning (experiments/orient_gaze_film_isaac.py); the
+gaze and the talker's mark are drawn on the outside picture by projection, not put in the room. It ran at the first
+try. Six scenes of 30 s are being filmed (`isaac-film`); the swapped head after 120 minutes will be added when kept.
