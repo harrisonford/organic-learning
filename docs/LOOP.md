@@ -3765,3 +3765,9 @@ Still Kris's own:
   film life (swap ages), starss6 seeds 1-2, isaac seed 2, baselines. Next: read baselines and the survey into the
   draft; the film's final cut when the swapped heads at 30/60/120 min are kept; fill [running] marks; draft 2 to
   the team (as a Doc; ask before trashing draft 1).
+- 2026-12-05 09:30 Kris connected Google Docs, Sheets and Slides in his account (a new process lists them); this
+  session's tool list does not have them yet: after `/mcp` or a resumed session, read the paper's Google Doc with
+  its comments and bring the new sections into it in place (ids in the local memory note). The literature survey is
+  in docs/RESEARCH_ORIENTING_BASELINES.md and in the draft. Baselines seed 0 so far: oracle 0.66, GCC-PHAT 0.39 in
+  the dark (the head: 0.27-0.31). If the session is closed: every run is in its systemd unit and goes on; the
+  loop's wake-up does not survive and has to be started again with /loop.
