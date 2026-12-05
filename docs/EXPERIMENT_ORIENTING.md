@@ -2438,3 +2438,8 @@ outside its field: its own picture is as in every life; drawn about twice a came
 (which lived in the MuJoCo room) are replayed there without learning (experiments/orient_gaze_film_isaac.py); the
 gaze and the talker's mark are drawn on the outside picture by projection, not put in the room. It ran at the first
 try. Six scenes of 30 s are being filmed (`isaac-film`); the swapped head after 120 minutes will be added when kept.
+
+*Ears swapped, a fourth life* (`organic-gaze-film-s0`, the life whose heads are kept for the film; seed 0 again, so
+another life of that seed): dark 0.29 before; 0.01 at once, 0.03 at 10 minutes, 0.01 at 30, 0.02 at 60 (map on the
+talker's side 0.18, 0.11, 0.24, 0.28), and **0.27 at 120 minutes, the map back on the talker's side (0.78)**. Four
+lives of four back by the 120-minute exam; found back at 30, 60, 120 and 120.

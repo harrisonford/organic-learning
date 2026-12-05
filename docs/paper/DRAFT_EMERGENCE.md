@@ -20,7 +20,7 @@ gaze while its head turns, and lets what it sees teach its ears where sounds are
 people who walk and talk, after an hour of life it brings its gaze to whoever is talking with its camera dark, on
 six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
 its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
-side at an examination 30, 60 or 120 minutes later, on three lives of three. It carries to rooms it never lived in,
+side at an examination 30, 60 or 120 minutes later, on four lives of four. It carries to rooms it never lived in,
 to a second renderer, to recordings of real rooms (two lives of two so far) and to bodies it never had (four bodies
 of six read so far, each absorbed on three lives of three) [running]. It has 244 units and about 5,500 learned
 connections: fewer units than the worm has neurons. A head of 108 units does the same and a head of 64 does not:
@@ -219,10 +219,11 @@ wires of the two ears exchanged, and are examined in the dark at ages fixed befo
 | 0 | 0.29 | 0.01 | 0.02 | 0.01 | 0.02 | 0.29 |
 | 1 | 0.31 | 0.02 | 0.02 | 0.02 | 0.31 | 0.27 |
 | 2 | 0.29 | 0.02 | 0.03 | 0.22 | 0.32 | 0.31 |
+| 3 (the life filmed) | 0.29 | 0.01 | 0.03 | 0.01 | 0.02 | 0.27 |
 
 At once every head looks *away* from the talker, below its own control (0.06 to 0.12): its map is the mirror of
 the ears it now has. The map is found back on the right side at the 30-minute examination in one life, at the
-60-minute one in another, at the 120-minute one in the third, and where it is back the gaze is back at its old
+60-minute one in another, at the 120-minute one in the other two, and where it is back the gaze is back at its old
 level. It does not pass through "no map": the map's agreement with the talker's direction stays near -0.6 and is
 then found near +0.6. This is the barn owl's prism experiment, run on a head of 244 units. We give the ages of the
 examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age at which a given
@@ -323,7 +324,7 @@ Against the three conditions of section 1:
 | grows with no signal that names it | maps and gaze from birth to adult; no label, no reward | yes |
 | rooms, people, voices never met | every examination is in rooms never lived in | yes |
 | a sense removed | camera dark: as good as both senses | yes |
-| a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
+| a sense changed | ears swapped: back by the 120-minute examination, four of four | yes |
 | a sense never had | raised blind, raised deaf | raised blind: nothing is learned, as expected with no teacher (three lives of three); raised deaf [running] |
 | the body changed | six bodies never met | four of six so far, each absorbed on three lives of three [running] |
 | another renderer | Isaac Sim | three lives of three |
