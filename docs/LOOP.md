@@ -3735,7 +3735,7 @@ Still Kris's own:
   after it), `isaac-gaze-m` (seed 2; GPU 60 C). Next: read them; PUBLISH.md entry when bodies and real rooms end;
   then the open question (gaze on the talker did not rise: where is the time lost? read what the gaze is on
   when it is not on the talker).
-- 2026-12-05 08:28 **Kris (08:10): rebuild the paper on these results, around abilities emerging as the learner is
+- 2026-12-05 08:27 **Kris (08:10): rebuild the paper on these results, around abilities emerging as the learner is
   scaled through species (the scale-and-capabilities chart); say whether generalisable emergence occurs and at what
   size; a video of the simulation (a sense removed, inverted, how it adapts); a folder in the team's Drive with
   experiment, results and video.** Done so far: docs/paper/DRAFT_EMERGENCE.md (draft 1: the ladder, the first rung,

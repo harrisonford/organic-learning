@@ -2326,3 +2326,44 @@ the last standard lives: 0.25, 0.27, 0.30 with both; dark 0.25-0.30). The dark a
 and the neck's gain 1.03 (the head as it was, same seed there: 0.45 and 2.6), the eye's map 0.72, its model 0.97.
 The sound's map after 5, 10, 15 recordings: on the speaker's side 0.53-0.54, r 0.0 (no map yet; before: 0.58, r -0.23).
 Seeds 1 and 2 follow it one at a time (`organic-gaze-starss6-s12`; a life there takes 2.3 GB).
+
+### 2026-12-05 08:58 — real rooms, the two bodies that failed, the neck-only head re-run, and a smaller head
+
+*Real rooms, the head as it now is, seed 0* (`organic-gaze-starss6-s0`; STARSS23 recordings, 40 lived in, 8 never
+met for the tests; head-centred map): gaze on the speaker 0.17 at birth, 0.17 after the eyes' life, **0.30 with both
+senses, 0.32 with the camera dark, control (ears from another recording) 0.11**. The reflex 0.97-0.98 of the turn,
+the neck's gain 1.03, the eye's map 0.88. The head as it was on 2026-12-04, same protocol, three lives: 0.06 / 0.12,
+0.13 / 0.13, 0.04 / 0.05 in the dark against the control: none above it (reflex 0.45-0.56, neck's gain 2-3, maps
+inverted or absent). One life; seeds 1 and 2 are running one after the other (a life there takes up to 3.3 GB). The
+sound's map read directly is weak along the life (on the speaker's side 0.41-0.54, r rising from 0.0 to 0.34 by the
+40th recording) while the behaviour is clear: the reading and the behaviour are not the same measure there, to be
+looked at when the three lives are in.
+
+*Bodies never met, four of six read* (`organic-gaze-bodies2-s0..2`; at once, then after 10, 30, 60 minutes of life
+in the new body; gaze with both senses):
+
+| body | what is misread at once | read again by | gaze at once -> at 60 min | lives |
+|---|---|---|---|---|
+| eye half as strong | eye's map 0.50 | 0.98-1.01 at 60 min | 0.26-0.28 -> 0.30-0.32 | 3 of 3 |
+| eye half again as strong | eye's map 1.49-1.53 | 1.13-1.15 at 60 min | 0.27-0.31 -> 0.29-0.34 | 3 of 3 |
+| neck half as strong | neck's gain 0.51 | 1.02-1.03 at 10 min | 0.23-0.26 -> 0.27-0.35 | 3 of 3 |
+| neck half again as strong | neck's gain 1.52-1.53 | (running) | 0.28-0.30 -> | running |
+
+The two that failed on 2026-12-04 (the stronger eye and the weaker neck: "the reflex does not relearn; it stays at
+twice the true turn or loses its sign and ruins the eye's own learning") are absorbed on three lives of three now.
+With a weaker neck the reflex reads 1.3-1.7 of the turn at once (it was right for the old neck) and 0.45-0.8 ten
+minutes later: it relearns. The neck's gain, taught by the turn felt, is right within 10 minutes. To come: the
+stronger neck's later exams, the sluggish neck, the narrower orbit.
+
+*The neck-only head with mirrored detectors, complete* (`organic-neck-mirror-s0..2`): on the talker in yaw with both
+senses 0.25, 0.29, 0.28; in the dark 0.26, 0.29, 0.27; control 0.06, 0.06, 0.08; its map 0.86-0.97. With the first
+detectors (the last standard lives): dark 0.25, 0.27, 0.30 against 0.05-0.07. So that head's standing results hold
+with the mended detectors. One difference to keep: ears swapped and 10 minutes lived, 0.02, 0.02, 0.03 (still
+inverted on all three), where with the first detectors it was read as realigned within ten minutes (0.15-0.33 at
+10 minutes, 2026-12-03 22:29). The person's head, above, is back at the 30-, 60- or 120-minute exam. The neck-only
+head's swap with mirrored detectors needs its own longer exams before that earlier sentence is repeated anywhere.
+
+*A smaller head* (`organic-gaze-size-s0..2`; the map 8 by 5 sites and 16 direction cells: 108 units, 756 learned
+weights, against 244 and 5,476): the eye's map 0.80-0.83 after the eyes' life, 1.05-1.07 adult; gaze on the talker
+0.26-0.31 with both senses, **0.25, 0.28, 0.30 in the dark** (controls to come). The other sizes (64, 84 and 756
+units) follow in turn.
