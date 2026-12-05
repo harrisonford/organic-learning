@@ -3878,3 +3878,14 @@ Still Kris's own:
   in for; depth with a biological ground would be two-compartment (pyramidal) units and a cortex-like sheet over
   the map. **Open direction, his to choose**: make "what does depth add, and at what size" the next rung
   (literature first: dendritic learning without backprop; then an organic check).
+- 2026-12-05 15:15 **Kris (15:05): the architecture must decide its own depth, biologically faithful; no
+  simplifying to save time, whether or not the simple one does the job** (memory: organic-self-decided-depth).
+  Literature read by three agents and written to docs/RESEARCH_DEPTH.md (A biology, B learning in depth with local
+  rules, C networks that grow their structure, D what follows). The finding: experience does not build stages, it
+  chooses and grows routes inside an exuberant scaffold; the owl's plastic stage is one back from the map and
+  taught by it; nobody has a local-rule learner that grows its wiring and reports its sense-to-effector path length.
+  **New first item of the queue (D4)**: (1) the cascade measure of depth on the present head; (2) an exuberant
+  scaffold in space with pruning, point units, present rule: is the direct route kept in this room?; (3) units
+  with branches, the dendritic prediction rule, the map's template reaching one stage back; (4) a task that needs
+  combining (ambiguous bands, ear asymmetry) and the swap with re-expression; (5) depth grown against size.
+  Still running for the film's charts: curveL (at 60 of 120 min at 15:07), 444 units, 2,740, 6,004.

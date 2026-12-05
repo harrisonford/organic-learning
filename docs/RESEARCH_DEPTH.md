@@ -466,7 +466,7 @@ credit per neuron across stages: best used as a gate (novelty, saccade, surprise
    near-symmetric feedback).
 7. Predictive coding (a settling loop per input; depth-limited). 8. Equilibrium propagation, Forward-Forward.
 
-## D. What follows for our design (2026-12-05 15:20)
+## D. What follows for our design (2026-12-05 15:14)
 
 ### D1. What "deciding its own depth" is in a real brain
 
