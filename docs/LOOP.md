@@ -3827,3 +3827,18 @@ Still Kris's own:
   estimator driving the head's own learned body, and the head's ears driving the ideal body; (2) what sets the
   smallest size: the map's grain or the direction cells (vary one at a time: 8x5 sites with 4 or 8 direction
   cells; 4x2 or 6x4 sites with 16). Then a noise test of the felt turn (`turn_noise_cv`) before the real neck.
+- 2026-12-05 12:14 **Kris (11:45): one film only, final in the folder's root and raw pieces in a folder of assets;
+  it should make a viewer think "it is getting there": the best head with all its senses; a sense removed, the ears
+  swapped; an animated chart of the units growing until the ability appears, among the animals' scale; a chart of
+  the adaptation to changed senses; an animated chart of the performance over time against a classical controller;
+  the architecture lighting up and its connections sprouting; little text, no filler** (memory: brief-and-clear).
+  The old PDF trashed at his word. Made so far (out/film/assets/): five clean clips filmed in Isaac Sim
+  (FILM_CLEAN=1: the outside view over the whole frame, a title, one number, the head's camera as an inset), all on
+  the same 25 seconds of room 9005 (both senses 0.46, dark 0.65, swapped at once 0.00, 120 minutes later 0.64, the
+  classical controller swapped 0.00), uploaded to the folder "assets del video"; grafico_tamano.mp4 and
+  grafico_adaptacion.mp4 (experiments/orient_film_charts.py); actividad.mp4 (experiments/orient_film_architecture.py:
+  the direction cells and the map lit by what they did during the dark clip, kept while it was filmed). Waiting on
+  three lives examined in the dark as they grow (`organic-gaze-curve-s0..2`, CURVE=2,5,10,15,20,30, heads kept at
+  each age; about 12:50) for the learning chart and the connections' growth; then
+  experiments/orient_film_assemble.py cuts the one film. Also running: `organic-gaze-sizeB-s*` (grain or direction
+  cells), `organic-gaze-keep-s1,2` then `organic-gaze-gap-s12`, `isaac-gaze-mhc` (restarted again after filming).

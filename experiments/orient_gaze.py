@@ -158,7 +158,19 @@ if __name__ == "__main__":
         live(h, Room(SEED), EYES_MIN, hearing=False)
         test("lived with eyes, tested with eyes", h, res, hearing=False)
         keep("eyes", h)
-        live(h, Room(SEED + 1), EARS_MIN)
+        if E("CURVE"):
+            # (2026-12-05 11:50) the course of the life with ears: examined in the dark at ages fixed beforehand (and
+            # the head kept at each, KEEP=1), for the curve of how orienting by ear comes about
+            room2, age = Room(SEED + 1), 0.0
+            test("ears' life: dark at 0 min", h, res, vision=False)
+            keep("ears0", h)
+            for a in [float(x) for x in E("CURVE").split(",")]:
+                live(h, room2, a - age)
+                age = a
+                test(f"ears' life: dark at {a:g} min", h, res, vision=False)
+                keep(f"ears{a:g}", h)
+        else:
+            live(h, Room(SEED + 1), EARS_MIN)
     keep("adult", h)
     test("lived with eyes and ears, tested with both", h, res)
     test("the same adult, ears off", h, res, hearing=False)
