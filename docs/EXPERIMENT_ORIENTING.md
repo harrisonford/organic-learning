@@ -2287,3 +2287,42 @@ stronger eye) are still to come.
 experiments/orient_sim.py with `MIRROR=1`, otherwise the reader's guide's command; out/bench/orient_sim_mirror_s*.log)
 and the person's head as it now is in the real rooms (`organic-gaze-starss6-s0`: experiments/orient_gaze_starss.py,
 head-centred map as the last runs there; seeds 1 and 2 when memory allows).
+
+### 2026-12-05 08:06 — ears swapped, with the head as it now is: three lives of three back by the 120-minute exam
+
+*`organic-gaze-swap2-s0..2`, complete* (eye-centred map; copies of the adult live on with the ears' wires swapped;
+exams at ages fixed beforehand: no time or rate of readaptation is claimed from them). Gaze on the talker in the
+dark, and the sound's map read directly (share of readings on the talker's side; r against the talker's direction
+from the eye):
+
+| seed | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| 0, gaze | 0.29 | 0.01 | 0.02 | 0.01 | 0.02 | 0.29 |
+| 0, map | 0.77, +0.62 | 0.23, -0.64 | 0.25, -0.62 | 0.32, -0.62 | 0.43, -0.43 | 0.74, +0.65 |
+| 1, gaze | 0.31 | 0.02 | 0.02 | 0.02 | 0.31 | 0.27 |
+| 1, map | 0.79, +0.58 | 0.20, -0.61 | 0.18, -0.59 | 0.23, -0.58 | 0.78, +0.49 | 0.86, +0.58 |
+| 2, gaze | 0.29 | 0.02 | 0.03 | 0.22 | 0.32 | 0.31 |
+| 2, map | 0.82, +0.68 | 0.18, -0.70 | 0.21, -0.59 | 0.77, +0.63 | 0.85, +0.70 | 0.87, +0.75 |
+
+Controls before the swap 0.06, 0.07, 0.12. At once every head looks away from the talker (0.01-0.02, below its
+control: the map is the mirror of the ears it now has). The map is found on the right side again at the 30-minute
+exam in one life, at the 60-minute exam in another, at the 120-minute exam in the third; where it is back, the gaze
+is back at the level before the swap (0.27-0.31). While inverted it does not pass through "no map": r stays near
+-0.6 and then is found near +0.5 to +0.7 (in seed 0 it is caught on the way at 60 minutes: -0.43, side 0.43). Three
+lives of three, as with the first detectors on 2026-12-04; here with no life lost on the way. Each life's exam of
+return differs (30, 60, 120): with what 07:11 showed, that order belongs to the lives, not to the seeds.
+
+*Bodies never met, so far* (`organic-gaze-bodies2-s0..2`): the eye half as strong, complete: its map 0.50 at once,
+0.98-1.01 at 60 minutes; gaze with both senses 0.26-0.28 at once, 0.30-0.32 at 60: absorbed, three of three. The eye
+half again as strong (one of the two that failed on 2026-12-04, where the reflex ran to twice the turn or lost its
+sign): its map 1.49-1.53 at once, 1.20-1.21 after 10 minutes, 1.12-1.18 after 30; gaze 0.27-0.31 at once, 0.28-0.32
+after 30; the reflex 0.46-0.81, the neck's gain 1.01-1.02: being absorbed on three of three (60 minutes to come).
+
+*The neck-only head with mirrored detectors, so far* (`organic-neck-mirror-s0..2`): gaze within 15 degrees of the
+talker in yaw 0.08-0.10 after the eyes' life, 0.25, 0.29, 0.28 with both senses; its map 0.86-0.97 (first detectors,
+the last standard lives: 0.25, 0.27, 0.30 with both; dark 0.25-0.30). The dark and the rest to come.
+
+*Real rooms, this head, seed 0, so far* (`organic-gaze-starss6-s0`): after the eyes' life the reflex 0.97 of the turn
+and the neck's gain 1.03 (the head as it was, same seed there: 0.45 and 2.6), the eye's map 0.72, its model 0.97.
+The sound's map after 5, 10, 15 recordings: on the speaker's side 0.53-0.54, r 0.0 (no map yet; before: 0.58, r -0.23).
+Seeds 1 and 2 follow it one at a time (`organic-gaze-starss6-s12`; a life there takes 2.3 GB).
