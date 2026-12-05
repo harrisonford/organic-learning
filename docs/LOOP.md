@@ -3784,3 +3784,15 @@ Still Kris's own:
   head's own lens so its own picture is unchanged), the kept heads replayed without learning; three panels (the room
   from outside, what the head's camera gives with the eye's window, the room from above with the score); the gaze
   drawn on the outside view by projection, not as an object in the room. Then restart the head-centred Isaac lives.
+- 2026-12-05 10:00 Results in: the ability appears between 64 and 108 units (64: dark at control on 3 of 3; 108:
+  0.25-0.30 on 3 of 3; 84 and 756 to come); baselines seed 0 complete (oracle 0.66; GCC-PHAT 0.39; ridge 0.40; MLP
+  0.43 in the dark; all 0.00-0.06 with the ears swapped) and seed 1 under way (0.67; 0.49); raised blind learns
+  nothing (3 of 3); bodies: four of six absorbed 3/3 each, sluggish neck and narrower orbit running; real rooms two
+  lives of two (0.32 / 0.11, 0.24 / 0.10), seed 2 running; Isaac seed 2: 0.30 dark, control running. All of it in
+  docs/EXPERIMENT_ORIENTING.md, the draft and, edited in place, the paper's Google Doc (text and table cells;
+  scratch tool: read_doc JSON -> requests from the highest index down). The Isaac film: organic/isaac_room.py has
+  an outside camera and a visible head behind the lens (ISAAC_OBSERVER=1; off for lives);
+  experiments/orient_gaze_film_isaac.py written, not yet run (Isaac busy until about 10:27; `organic-isaac-free`
+  stops `isaac-gaze-m` then and writes out/bench/isaac_free.txt). Next: test the Isaac film on 3 s, look at a
+  frame, fix the outside camera, film all scenes (the swapped head at 120 min when kept), put it in the folder;
+  restart the two head-centred Isaac lives after; PUBLISH.md entry for the size and baselines results.
