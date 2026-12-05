@@ -2554,3 +2554,27 @@ controller's 0.41. So most of what the head loses to an engineered controller it
 0.5-0.9 of the turn, its neck's following), not in knowing where the voice is. One life; the same on two more kept
 adults is queued (`organic-gaze-keep-s1`, `-s2`, then `organic-gaze-gap-s12`). If it holds, the next work on the
 head is its reflex (one strength for all poses), not its ears.
+
+### 2026-12-05 12:43 — the life's curve; the one film
+
+*Orienting by ear as the life with ears goes on* (`organic-gaze-curve-s0..2`: the standard life, examined in the dark
+at ages fixed beforehand, the head kept at each; gaze on the talker):
+
+| life | 0 min | 2 | 5 | 10 | 15 | 20 | 30 |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.08 | 0.16 | 0.03 | 0.08 | 0.15 | 0.25 | 0.29 |
+| 1 | 0.08 | 0.24 | 0.26 | 0.32 | 0.30 | 0.34 | 0.29 |
+| 2 | 0.08 | 0.23 | 0.19 | 0.21 | 0.27 | 0.30 | 0.28 |
+
+Before any sound is heard the head is at chance (0.08). Two minutes of hearing are enough for 0.16-0.24: the map
+begins at once. It is not smooth: one life is below chance at 5 minutes (0.03: its map pointing the wrong way for a
+while, as after a swap) and back above by 15. All three end at 0.28-0.29; the classical controller is at 0.38-0.49
+from its first step and learns nothing. (Exams every few minutes on three lives: a course, not a rate.)
+
+*The one film* (Kris, 11:45; experiments/orient_film_assemble.py; out/film/organic_orienting.mp4, 1 min 45 s, silent):
+a title; the adult with both senses (a chosen stretch, Isaac Sim, clean layout); its connections from direction
+cells to map as they are at 0 to 30 minutes of one life (experiments/orient_film_architecture.py, from kept heads);
+its units lit by what they did during the dark clip, beside that clip; the size chart opening onto the animals'
+scale; the life's curve beside the classical controller; the ears swapped; the adaptation chart; the same 25 seconds
+120 minutes later; an end card. Every clip is the same 25 seconds of one room, chosen as the adult's best (said on
+screen in two words). The pieces are in out/film/assets/ and in the team's folder.

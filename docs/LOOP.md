@@ -3842,3 +3842,8 @@ Still Kris's own:
   each age; about 12:50) for the learning chart and the connections' growth; then
   experiments/orient_film_assemble.py cuts the one film. Also running: `organic-gaze-sizeB-s*` (grain or direction
   cells), `organic-gaze-keep-s1,2` then `organic-gaze-gap-s12`, `isaac-gaze-mhc` (restarted again after filming).
+- 2026-12-05 12:43 The one film is cut and in the root of the team's folder; its pieces (five clips, three charts,
+  two architecture animations) and the three earlier videos are in "assets del video". The life's curve: 0.08 at 0
+  min of hearing, 0.16-0.24 at 2 min, 0.28-0.29 at 30 (one life below chance at 5 min, then back). Still to read:
+  `organic-gaze-sizeB-s*`, `organic-gaze-gap-s12`; running `isaac-gaze-mhc`. Next: those two readings into the
+  docs and the paper's Doc (also the life's curve as a figure); then the felt turn with noise before the real neck.
