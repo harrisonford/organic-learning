@@ -3872,3 +3872,9 @@ Still Kris's own:
   and the Doc (the Doc also lacks the life's curve sentence and the gap paragraph: in the draft since 13:50).
   **Paused**: the felt turn made imperfect (`out/tmp/turn_sense.sh <seed>`; restart when the machine is free).
   Waiting loops: `grep -q` on a log with ffmpeg's progress bytes fails; use `grep -aq`.
+- 2026-12-05 Kris asked (after the film) whether so simple an architecture is right when brains have pyramidal
+  neurons and depth, "las neuronas no son planas". Answered: this rung is a colliculus, not a cortex, and the size
+  sweep says nothing here asks for more; the real pathway has four or five stages that our one learned layer stands
+  in for; depth with a biological ground would be two-compartment (pyramidal) units and a cortex-like sheet over
+  the map. **Open direction, his to choose**: make "what does depth add, and at what size" the next rung
+  (literature first: dendritic learning without backprop; then an organic check).
