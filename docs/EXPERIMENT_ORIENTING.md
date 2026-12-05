@@ -2165,3 +2165,41 @@ So, in order: 1 of 6, 2 of 6 (felt turn), 6 of 6 (eye free, with or without the 
 
 *Isaac Sim, mended head, seed 1* (born with the reflex; followings as before 04:02), so far: gaze on the talker
 with both senses 0.35; the reflex 0.54 after the eyes' life, 0.58 adult. GPU 60 C, 91 W.
+
+### 2026-12-05 06:21 — standard lives with the free eye: six of six, every body learned in the eyes' life
+
+*`organic-gaze-v11`, eye-centred map (MuJoCo, 30 + 30 min; the head as it now is by default: mended detectors, born
+with the weak reflex, the neck feeling its turn, the eye free while the neck moves, one strength of reflex).*
+
+| seed | both senses | ears off | dark | control | after the eyes' life: eye's map, its model, reflex | adult: reflex, neck's gain | sound map on the talker's side |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.31 | 0.12 | 0.27 | 0.07 | 0.79, 0.95, 0.67 | 0.87, 1.04 | 0.87 |
+| 1 | 0.30 | 0.10 | 0.29 | 0.07 | 0.76, 0.96, 0.70 | 0.67, 1.01 | 0.78 |
+| 2 | 0.33 | 0.09 | 0.31 | 0.13 | 0.79, 0.94, 0.24 | 0.87, 1.02 | 0.85 |
+| 3 | 0.31 | 0.14 | 0.29 | 0.07 | 0.73, 0.97, 0.85 | 0.65, 1.01 | 0.81 |
+| 4 | 0.28 | 0.10 | 0.27 | 0.08 | 0.79, 0.96, 0.64 | 0.54, 1.01 | 0.86 |
+| 5 | 0.30 | 0.11 | 0.29 | 0.06 | 0.78, 0.97, 0.61 | 0.91, 1.01 | 0.71 |
+
+Six of six in the dark at 0.27-0.31 against 0.06-0.13, and for the first time no life of the six lost any part of
+itself: every eye's map at 0.73-0.79 after the eyes' life (v9: 0.64-0.78 in five and 0.33, as at birth, in the
+sixth). The night's standard lives side by side, dark, eye-centred map:
+
+| head | lives that orient | dark, those lives |
+|---|---|---|
+| as through 2026-12-04 (v6's protocol, 12:35) | 5 of 6 clearly | 0.31-0.36, one at 0.16 |
+| mended detectors and reflex teaching, born without the reflex (v7) | 5 of 6 | 0.30-0.36 |
+| + born with the weak reflex (v8) | 4 of 6 | 0.29-0.33 |
+| + the neck feels its turn (v9) | 6 of 6 (one with its eyes' life lost) | 0.27-0.32 |
+| + the eye free while the neck moves (v11) | 6 of 6 | 0.27-0.31 |
+
+What the mends bought is that no life is lost; what they did not buy is a higher share of the time on the talker
+(it is, if anything, a little lower than v7's living five: 0.29 against 0.33; not explained; the neck now turns as
+far as the eye was out, where before it turned 1.4-1.6 times that).
+
+*The reflex by elevation with the head-centred map* (`organic-gaze-v10-s*`, second halves; the eye not free): dark /
+control 0.23 / 0.06, 0.26 / 0.08, 0.30 / 0.13, 0.29 / 0.08, 0.29 / 0.14, 0.25 / 0.07.
+
+*Running, with this head, eye-centred map, seeds 0-2:* the six bodies never met (`organic-gaze-bodies2-s0..2`,
+BODIES=all, exams at once and after 10, 30, 60 minutes; out/bench/orient_gaze_bodies2_s*.log; about 3.5 hours) and
+the ears swapped (`organic-gaze-swap2-s0..2`, exams at once and after 10, 30, 60, 120 minutes;
+out/bench/orient_gaze_swap2_s*.log); v11's head-centred halves; Isaac Sim's seed 1.
