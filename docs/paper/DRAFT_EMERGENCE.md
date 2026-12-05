@@ -21,10 +21,11 @@ people who walk and talk, after an hour of life it brings its gaze to whoever is
 six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
 its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
 side at an examination 30, 60 or 120 minutes later, on four lives of four. It carries to rooms it never lived in,
-to a second renderer, to recordings of real rooms (two lives of two so far) and to bodies it never had (five bodies
-of six read so far, each absorbed on three lives of three) [running]. It has 244 units and about 5,500 learned
+to a second renderer, to recordings of real rooms (three lives of three) and to bodies it never had (six bodies,
+three lives each). It has 244 units and about 5,500 learned
 connections: fewer units than the worm has neurons. A head of 108 units does the same, a head of 64 does not, and
-a head of 84 does on one life in three: the ability comes in by degrees between those sizes. Typical controllers given the microphones' geometry, or labels, do better
+a head of 84 does on one life in three: the ability comes in by degrees between those sizes, and a head of 756
+units does no better than one of 108. Typical controllers given the microphones' geometry, or labels, do better
 in the dark (0.39 to 0.49) and cannot recover from swapped ears. We report what is given and what is learned, and
 the faults we found on the way, one of which sat under every earlier result.
 
@@ -232,7 +233,7 @@ then found near +0.6. This is the barn owl's prism experiment, run on a head of 
 examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age at which a given
 life is found readapted is that life's own chance.
 
-**A body never met** [running: six bodies, three lives each]. Copies of the adult wake in a changed body and live
+**A body never met** (six bodies, three lives each). Copies of the adult wake in a changed body and live
 on; examined at once and 10, 30 and 60 minutes later.
 
 | body | what is misread at once | read right again | gaze on the talker, at once -> an hour later | lives |
@@ -242,7 +243,7 @@ on; examined at once and 10, 30 and 60 minutes later.
 | neck half as strong | the neck's gain: 0.51 | 1.02-1.03 at 10 min | 0.23-0.26 -> 0.27-0.35 | 3 of 3 |
 | neck half again as strong | the neck's gain: 1.52 | 1.01-1.02 at 10 min | 0.28-0.30 -> 0.28-0.33 | 3 of 3 |
 | neck sluggish | nothing misread; the neck's gain follows (1.07-1.10) | | 0.26-0.30 -> 0.29-0.31 | 3 of 3 |
-| orbit narrower | | | | [running] |
+| orbit narrower | nothing misread | | 0.26-0.27 -> 0.23-0.33 | 3 of 3 |
 
 The stronger eye and the weaker neck are the two bodies an earlier version of this head could not absorb (its
 reflex ran to twice the turn or lost its sign). With the weaker neck the reflex is wrong at once (1.3 to 1.7 of
@@ -250,8 +251,8 @@ the turn: it was right for the old neck) and is learned again.
 
 **Another renderer, and real rooms.** In the same room drawn by Isaac Sim: in the dark 0.29 against 0.06, 0.35
 against 0.07 and 0.30 against 0.13, on three lives of three. In recordings of real rooms (40 lived in, 8 never met
-for the examinations): gaze on the speaker with the camera dark **0.32 against 0.11 for the control, and 0.24
-against 0.10**, on the two lives finished [a third running]. The version of this head before the mends of section 6
+for the examinations): gaze on the speaker with the camera dark **0.32 against 0.11 for the control, 0.24
+against 0.10 and 0.18 against 0.10**, on three lives of three. The version of this head before the mends of section 6
 was above its control on none of three lives there.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
@@ -285,7 +286,7 @@ part of the gap may be the body and not the hearing.
 | oracle | the talker's direction | 0.66, 0.67, 0.67 | | | |
 | cross-correlation + controller | microphone geometry, body's gains | 0.39, 0.49, 0.38 | 0.07, 0.07, 0.13 | 0.03, 0.01, 0.05 | cannot change |
 | linear map with labels | labels, body's gains | 0.40, 0.44, 0.38 | 0.06, 0.07, 0.14 | 0.06, 0.01, 0.04 | needs new labels |
-| network (backprop) with labels | labels, body's gains | 0.43, 0.46, 0.41 | 0.08, 0.10, [running] | 0.00, 0.00, [running] | needs new labels |
+| network (backprop) with labels | labels, body's gains | 0.43, 0.46, 0.41 | 0.08, 0.10, 0.12 | 0.00, 0.00, 0.03 | needs new labels |
 
 **Beside published systems.** Most published work reports an error in degrees toward a still or single source, not
 time on a talker among several people who walk, so the contrast is of kind (what is given, what adapts) more than
@@ -330,9 +331,9 @@ Against the three conditions of section 1:
 | a sense removed | camera dark: as good as both senses | yes |
 | a sense changed | ears swapped: back by the 120-minute examination, four of four | yes |
 | a sense never had | raised blind, raised deaf | as expected with one sense missing from birth: raised blind, nothing is learned; raised deaf, the body and no map of sound (three lives of three each) |
-| the body changed | six bodies never met | five of six so far, each absorbed on three lives of three [running] |
+| the body changed | six bodies never met | yes: six of six bodies, three lives each |
 | another renderer | Isaac Sim | three lives of three |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | two lives of two so far (0.32 against 0.11; 0.24 against 0.10) [running]; the robot is next |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: three lives of three above their control (0.32, 0.24, 0.18 against 0.10-0.11); the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
 the superior colliculus. What emerges is the calibration inside it and the use of a sense that was never rewarded.
@@ -349,13 +350,15 @@ map's sites and the ears' direction cells scaled together; everything else as it
 | 24 (6 x 4) | 8 | 84 | 276 | 0.26 / 0.07, 0.17 / 0.09, 0.14 / 0.09 | 1 of 3 fully, 2 weakly |
 | 40 (8 x 5) | 16 | 108 | 756 | 0.25-0.30 / 0.06-0.10 | 3 of 3 |
 | 160 (16 x 10) | 32 | 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
-| 640 (32 x 20) | 64 | 756 | [running] | [running] | [running] |
+| 640 (32 x 20) | 64 | 756 | 42,276 | 0.30-0.31 / 0.08-0.13 | 3 of 3 |
 
 (*Figure 5, `emergence/fig_size.png`*.) With 64 units the head learns part of its body (its eye's map asks for 0.69
 to 0.78 of the right turn) but does not come to look at a talker: in the dark it is at its control. With 108 it
 does, as well as with 244. With 84, between them, one life orients as well as the larger heads and two do so weakly
 (about one and a half times their control). So in this room the ability comes in between 64 and 108 units, by
-degrees and by lives, not at one size. Two things grow together
+degrees and by lives, not at one size. And above it, size adds nothing here: with 756 units the head does as the
+108-unit one does, and is slower to calibrate its eye (four times the sites, each taught a quarter as often). Two
+things grow together
 between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction cells (4 against 16),
 and this sweep does not say which of the two was missing. Two cautions about reading this against Figure 1. First, the
 animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
@@ -393,7 +396,7 @@ is, if anything, slightly lower than in the five good lives before (0.29 against
 
 ## 7. Limits
 
-- One simulated room of one shape; two lives in real rooms; the real robot is not yet in the claims.
+- One simulated room of one shape; three lives in recordings of real rooms; the real robot is not yet in the claims.
 - The reflex is one strength by default and is pulled between 0.5 and 0.9 of the turn by the head's pose; under a
   plain ceiling it is lost and learned again.
 - The teacher cannot tell "nothing to see" from "nothing moved".

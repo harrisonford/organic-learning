@@ -2502,3 +2502,36 @@ their geometry known, a body with the right gains and a perfect reflex): 0.53 on
 that lived 120 minutes with them is at 0.54. The film (experiments/orient_gaze_film_isaac.py with a list of scenes;
 out/film/mejor_caso_y_controlador.mp4) says of each stretch that it is chosen and gives the whole examination's
 figure beside it, the controller's better average included (0.38-0.49 against 0.27-0.31).
+
+### 2026-12-05 11:30 — the largest head, the last body, the third life in real rooms, the baselines complete
+
+*The head of 756 units* (32 by 20 sites, 64 direction cells, 42,276 learned weights; `organic-gaze-size-s0..2`): gaze
+on the talker in the dark / control 0.30 / 0.08, 0.31 / 0.08, 0.31 / 0.13; with both senses 0.31, 0.34, 0.34; the
+sound's map on the talker's side 0.77, 0.80, 0.81. Three of three, at the level of the heads of 108 and 244 units
+(0.25-0.30, 0.27-0.31): three times the units and eight times the weights add nothing that this room asks for. One
+thing it costs: after the eyes' life its eye's map asks for 0.56-0.60 of the right turn (0.73-0.83 in the smaller
+heads): with four times the sites each is taught a quarter as often. The whole sweep:
+
+| units | learned weights | dark / control, three lives (six at 244) | lives that orient |
+|---|---|---|---|
+| 64 | 84 | 0.09 / 0.10, 0.09 / 0.06, 0.08 / 0.10 | 0 of 3 |
+| 84 | 276 | 0.26 / 0.07, 0.17 / 0.09, 0.14 / 0.09 | 1 of 3 fully, 2 weakly |
+| 108 | 756 | 0.30 / 0.06, 0.28 / 0.08, 0.25 / 0.10 | 3 of 3 |
+| 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
+| 756 | 42,276 | 0.30 / 0.08, 0.31 / 0.08, 0.31 / 0.13 | 3 of 3 |
+
+*Bodies never met, complete* (`organic-gaze-bodies2-s0..2`): the narrower orbit (20 by 15 degrees for 26 by 20): gaze
+with both senses 0.26-0.27 at once; 0.25, 0.25, 0.30 at 10 minutes; 0.27, 0.30, 0.32 at 30; 0.23, 0.33, 0.30 at 60:
+it holds (one life a little lower at 60, within what lives differ by). All six bodies, three lives each: none is
+lost, none falls below where it was at once by more than lives differ; the four that misread something at once
+(the eye's or the neck's strength) read it right again within the hour. On 2026-12-04, with the first detectors and
+the neck's gain taught through the reflex, two of the six failed.
+
+*Real rooms, seed 2* (`organic-gaze-starss6-s12`): with both senses 0.20, in the dark 0.18, control 0.10 (newborn with
+both senses 0.19: in these recordings sight alone already finds speakers, who move). Three lives with this head: in
+the dark 0.32 / 0.11, 0.24 / 0.10, 0.18 / 0.10: above the control on three of three (by 2.9, 2.4 and 1.9 times); the
+head of 2026-12-04, on none of three. The reflex 0.97-1.0 and the neck's gain 1.03 on all three.
+
+*Typical controllers, complete* (three seeds): cross-correlation + controller 0.39, 0.49, 0.38 dark; 0.07, 0.07, 0.13
+control; 0.03, 0.01, 0.05 swapped. Linear map with labels 0.40, 0.44, 0.38; 0.06, 0.07, 0.14; 0.06, 0.01, 0.04.
+Network with labels 0.43, 0.46, 0.41; 0.08, 0.10, 0.12; 0.00, 0.00, 0.03. Oracle 0.66, 0.67, 0.67.
