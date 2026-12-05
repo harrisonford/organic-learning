@@ -2148,3 +2148,20 @@ kept for the bodies (where the reflex must relearn) and for the real neck.
 out/bench/orient_gaze_v11e_s*.log, v11h; starts when v9 ends), `organic-gaze-escape-1`, `-6`, v10's head-centred
 halves, `isaac-gaze-m` (seed 1 as at 02:49; seed 2 and the head-centred lives will begin with the felt turn and the
 free eye).
+
+### 2026-12-05 05:47 — the escape test's last two rows; v9 with the head-centred map
+
+| variant (escape test, as at 05:25) | leave the stop | after, seconds | reflex at the end |
+|---|---|---|---|
+| the head as through 03:50 (followings ended by the reflex alone, eye not free) | 1 of 6 | 44; five never (neck moving 1.00 of the time) | -0.02 to -0.31 in the five |
+| felt turn + eye free + reflex by elevation | 6 of 6 | 10, 11, 13, 23, 34, 48 | 0.21-0.92 (the set for +60 degrees 0.0-0.13 in all six) |
+
+So, in order: 1 of 6, 2 of 6 (felt turn), 6 of 6 (eye free, with or without the elevation sets or the latency).
+
+*v9, head-centred map, complete* (felt turn, eye not yet free): dark / control 0.28 / 0.06, 0.23 / 0.10, 0.26 / 0.13,
+0.29 / 0.07, 0.22 / 0.10, 0.27 / 0.09; sound maps on the talker's side 0.78-0.85. Eye-centred, the same lives:
+0.29, 0.28, 0.29, 0.29, 0.32, 0.27. Here the head-centred map is the lower on five lives of six (mean 0.26 against
+0.29); in v7 the two were level (0.28-0.35 and 0.30-0.36). Not a claim either way yet: v11 gives both again.
+
+*Isaac Sim, mended head, seed 1* (born with the reflex; followings as before 04:02), so far: gaze on the talker
+with both senses 0.35; the reflex 0.54 after the eyes' life, 0.58 adult. GPU 60 C, 91 W.
