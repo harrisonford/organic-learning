@@ -2661,3 +2661,18 @@ ferret's earplug), a lens that magnifies 1.3 times (spectacles: the picture move
 before the result: this head hears by level difference between two cardioids, so the distance between the ears
 changes almost nothing in what it hears (mean level difference 0.062 against 0.063 in a probe); the plug shifts
 every band by 0.69. Queued behind the 2,740-unit lives (`organic-gaze-bodydim-s0..2`).
+
+### 2026-12-05 18:55 — the body's own measures (first two); the life's curve past two hours (partial)
+
+*The ears half again as far apart* (three adults wake with them; gaze on the talker with both senses, adults
+before: 0.29-0.30 in the dark): at once 0.30, 0.32, 0.29; after 60 minutes 0.27, 0.34, 0.30. Nothing to absorb, as
+said beforehand: a head that hears by level difference between two cardioids does not notice the distance between
+its ears. (A head that used the delay between its ears would.)
+
+*One ear plugged by 10 dB*: at once 0.09, 0.08, 0.08 (every sound pulled to one side: the gaze at its control);
+after 10 minutes 0.15, 0.11, 0.15; after 30 minutes 0.15, 0.11, 0.16. A partial return in ten minutes and no more
+by thirty; the 60-minute exam and the lens are to come. (With both senses a head with no use of its ears is at
+0.09-0.14, so 0.15 is barely above sight alone: at 30 minutes the plug is not absorbed.)
+
+*The life's curve past two hours* (`organic-gaze-curve240-s3..5`, three new lives; dark): at 120 minutes 0.36,
+0.30, 0.30; at 150 minutes 0.32, 0.31, 0.27; at 180 (one life) 0.28. Level, as at 30 to 120. To 240 by tonight.

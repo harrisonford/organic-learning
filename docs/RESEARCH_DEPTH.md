@@ -784,3 +784,32 @@ Shadbolt: with scarce supply the routes should segregate site by site (a site he
 with plenty they should coexist as in D7; from the coincidence literature: correlated inputs are spared, so the
 longer route should keep sites even when supply is scarce, and 10 ms of delay inside a 50 ms step should change
 little. What would surprise: the longer route taking over the behaviour.
+
+### D10. The control and the lesion: the longer route adds nothing and does not take over (2026-12-05 18:55)
+
+*Pruning with no units between* (`SCAFFOLD=0`: the thinned direct projection alone; three lives): dark 0.28, 0.31,
+0.28 (controls 0.08, 0.10, 0.11); 2,067 to 2,191 direct synapses left of about 2,250. As good as the head with the
+units between (0.27, 0.26, 0.29) or a little better, and as the standard head (0.27-0.31) with fewer than half its
+synapses. **The 64 units between added nothing to the behaviour.**
+
+*The direct route destroyed in the adult, then an hour of life* (`organic-depth-lesion-s0..2`; dark):
+
+| life | before | at once | 10 min | 30 min | weight on the route left: at 10, at 30 min |
+|---|---|---|---|---|---|
+| 0 | 0.27 | 0.22 | 0.22 | 0.22 | 17.2, 19.6 |
+| 1 | 0.26 | 0.16 | 0.13 | 0.17 | 13.7, 16.6 |
+| 2 | 0.29 | 0.15 | 0.19 | 0.16 | 11.2, 13.8 |
+
+(the 60-minute exam and the control are to come.) **The route left does not take over.** Its synapses onto the
+sites go on being taught and grow by a third or more in half an hour, and the gaze stays where the lesion put it.
+So what limits that route is not teaching at the map: it is what the units between tell the map. They are random
+mixtures of the direction cells behind fixed thresholds; no synapse into them ever learns. The owl's second route
+recovers because it is a pathway with its own tuning; ours is noise that a teacher at the far end can only read as
+well as it is written.
+
+**What this settles for the design.** More routes and pruning, with the head's one rule at the last synapse only,
+does not grow useful depth: the last synapse reads a stage it cannot shape. Depth needs learning at the synapses
+*into* the units between, which is the owl's arrangement (the stage before the map is the plastic one, taught by the
+map's template) and the dendritic rule of part B. Steps 3 (supply, delay, silence) will run as queued and say how
+the routes share the sites; the step that can make a second stage worth having is the one D8 lists fifth, and it
+moves up: next to build.
