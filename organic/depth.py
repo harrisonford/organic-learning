@@ -153,8 +153,8 @@ def graph_of_gaze_head(h):
         if len(sc["alive"]):
             g.pop("between", len(sc["alive"]))
             g.link("between", "map", sc["B"], learned=True, scale=top)
-            g.link("dir", "between", sc["W1"], learned=False)
-            g.link("between", "between", sc["W2"], learned=False)
+            g.link("dir", "between", sc["W1"], learned=bool(sc.get("teach")))
+            g.link("between", "between", sc["W2"], learned=bool(sc.get("teach")))
     else:
         g.link("dir", "map", e.A if e.A.shape[1] == e.n else np.repeat(e.A, int(np.ceil(e.n / e.A.shape[1])), 1)[:, :e.n], learned=True)
     g.link("retina", "map", np.eye(e.n), learned=False)

@@ -3935,3 +3935,11 @@ Still Kris's own:
   17:54 in out/bench/orient_gaze.jsonl (336 talk steps an exam) is not a result. Also running: scaf0 control,
   curve240, g96, bodydim, isaac mhc. Load about 20 on 16 cores: everything is slow; nothing more to be started
   until some end.
+- 2026-12-05 19:08 Depth, read (RESEARCH_DEPTH.md D10): the pruning-only control does as well as the head with 64
+  units between (0.28-0.31 against 0.26-0.29); with the direct route destroyed the route left does not take over in
+  an hour (0.10-0.16; its weight grows). The last synapse cannot make use of a stage nobody teaches. **Running
+  (D11)**: `organic-gaze-scafteach-s0..2` (out/tmp/scaffold_teach_lives.sh): the synapses into the units between
+  taught by the map's template (two-compartment units), then the lesion with time. Also running: scaf3 (supply
+  0.05, then 0.1), curve240 (at 150-180 min), g96, bodydim (plugged ear at 30 min: 0.11-0.16 from 0.08; ears
+  apart: nothing to absorb), isaac mhc. Memory about 3 GB available: nothing more to start. Smoke lines in
+  out/bench/orient_gaze.jsonl at 18:58-19:06 (336 talk steps) are not results.

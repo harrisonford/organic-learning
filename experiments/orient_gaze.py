@@ -136,8 +136,10 @@ if __name__ == "__main__":
         # (2026-12-05 16:25; docs/RESEARCH_DEPTH.md D4 step 2) more routes from the ears to the map than will be used,
         # and pruning (organic/orient.py grow_scaffold): which does the life keep?
         res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED, supply=float(E("SCAFFOLD_SUPPLY")) if E("SCAFFOLD_SUPPLY") else None,
-                                                   stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1")
-        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after")}
+                                                   stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1", teach=E("SCAFFOLD_TEACH") == "1")
+        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after", "teach")}
+        if h.eye.scaffold["teach"]:
+            res["scaffold born"]["units between that the template reaches"] = int(h.eye.scaffold["taught"].sum())
         say("scaffold born", res["scaffold born"])
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation

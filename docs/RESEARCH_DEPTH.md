@@ -785,7 +785,7 @@ with plenty they should coexist as in D7; from the coincidence literature: corre
 longer route should keep sites even when supply is scarce, and 10 ms of delay inside a 50 ms step should change
 little. What would surprise: the longer route taking over the behaviour.
 
-### D10. The control and the lesion: the longer route adds nothing and does not take over (2026-12-05 18:55)
+### D10. The control and the lesion: the longer route adds nothing and does not take over (2026-12-05 18:52)
 
 *Pruning with no units between* (`SCAFFOLD=0`: the thinned direct projection alone; three lives): dark 0.28, 0.31,
 0.28 (controls 0.08, 0.10, 0.11); 2,067 to 2,191 direct synapses left of about 2,250. As good as the head with the
@@ -813,3 +813,30 @@ does not grow useful depth: the last synapse reads a stage it cannot shape. Dept
 map's template) and the dendritic rule of part B. Steps 3 (supply, delay, silence) will run as queued and say how
 the routes share the sites; the step that can make a second stage worth having is the one D8 lists fifth, and it
 moves up: next to build.
+
+*The lesion's last exams (19:00)*: at 60 minutes 0.10, 0.16, 0.13 (controls at the end 0.08, 0.07, 0.08), with the
+weight on the route left still growing (22, 18, 16). An hour of teaching at the last synapse made the route left no
+better, and in one life worse (0.22 at once, 0.10 at an hour). The lesion of the other route was stopped after its
+first exam (cutting it at once had cost nothing, D7), to free the machine for D11.
+
+### D11. The stage before the map is taught (2026-12-05 19:08; running)
+
+organic/orient.py grow_scaffold `teach` (SCAFFOLD_TEACH=1). The units between become two-compartment units
+(Urbanczik & Senn 2014): a dendrite that sums what comes from the ears' side and alone decides what the unit sends
+on, and a soma that the map's template also reaches. The template is what the head already uses to teach the last
+synapse (the sharpened place where something was seen changing while something sounded), sent back along axons
+from the sites that follow the same distance rule with a short reach (0.25), so each unit hears mostly from the
+sites of its own column, as the owl's tectum writes point to point into the stage before it. Every synapse on a
+dendrite changes by its own input times (what the template says at the soma minus what the dendrite said). No
+label, no reward, nothing but the two ends of the synapse and the unit's own two compartments. A rate has a ceiling
+of 1 (without one the taught chain of units ran away on the first try). Everything else as in step 2 (no supply
+bound, no delay, pruning that removes), to change one thing.
+
+Stated before the lives end: (1) with the direct route cut at once, the taught route should carry more than the
+untaught one did (0.16-0.22), because the units between are now tuned to places; (2) after a lesion of the direct
+route it should hold or recover, where the untaught one sank to 0.10-0.16; (3) whether the whole head does better
+than the direct route alone (0.28-0.31) is open: the taught stage is a second layer over the same 32 cells, and
+there may be nothing in this room that a second layer can tell and a first cannot. If (1) and (2) fail, the rule or
+the template is at fault, to be read in the units' tuning before anything is changed. Lives:
+`organic-gaze-scafteach-s0..2` (the life, then the lesion with time; out/bench/orient_gaze_scafTeach_s*.log,
+orient_depth_lesion_teach_direct_s*.log).

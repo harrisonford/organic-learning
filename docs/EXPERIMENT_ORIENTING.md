@@ -2662,7 +2662,7 @@ before the result: this head hears by level difference between two cardioids, so
 changes almost nothing in what it hears (mean level difference 0.062 against 0.063 in a probe); the plug shifts
 every band by 0.69. Queued behind the 2,740-unit lives (`organic-gaze-bodydim-s0..2`).
 
-### 2026-12-05 18:55 — the body's own measures (first two); the life's curve past two hours (partial)
+### 2026-12-05 18:52 — the body's own measures (first two); the life's curve past two hours (partial)
 
 *The ears half again as far apart* (three adults wake with them; gaze on the talker with both senses, adults
 before: 0.29-0.30 in the dark): at once 0.30, 0.32, 0.29; after 60 minutes 0.27, 0.34, 0.30. Nothing to absorb, as

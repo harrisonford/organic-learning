@@ -165,7 +165,7 @@ class CollicularHead:
         s = np.maximum(self.Wd @ d + self.bd, 0)
         return s / (np.linalg.norm(s) + 1e-6)
 
-    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30):
+    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30, teach=False, lam_back=0.25):
         """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)
         More routes from the ears to the map than will be used, and pruning. Given: a place for every unit (the
         direction cells on the ears' side, depth 0; the map's sites at depth 1, each at its column; `n_inter` units
@@ -190,7 +190,19 @@ class CollicularHead:
         synapse that stays weak is silenced, not removed: it passes nothing and takes no supply, goes on being
         taught, and comes back if it grows (silent synapses: Kerchner & Nicoll 2008; a quarter of an adult cortex's:
         Vardalaki, Chung & Harnett 2022; the owl's old map: Zheng & Knudsen 1999); silent for `remove_after`
-        minutes on end, it is removed."""
+        minutes on end, it is removed.
+
+        (2026-12-05 19:00; docs/RESEARCH_DEPTH.md D10) `teach`: the synapses *into* the units between learn. With
+        the last synapse alone taught, the route through them stayed a poor copy and could not take over after a
+        lesion: the map can only read what the stage before writes. In the owl the stage before the map is the
+        plastic one, and the map teaches it: a topographic template of what the eyes found, sent back point to
+        point (Knudsen 2002; Hyde & Knudsen 2002). Here: the sites send axons back by the same distance rule with
+        a short reach (`lam_back`), so a unit near the map hears from the sites of its own column and a unit far
+        from it from none. Each unit has two compartments (Urbanczik & Senn 2014): a dendrite, which sums what
+        comes from the ears' side and alone decides what the unit sends on; and a soma, which the template also
+        reaches. Every synapse on the dendrite changes by its own input times the difference between what the
+        template says at the soma and what the dendrite said: the dendrite learns to predict its soma. No template
+        (nothing seen standing out), no difference, no change."""
         rng = np.random.default_rng(31_000 + seed)
         gx, gy = self.grid
         nd = self.Wd.shape[0]
@@ -212,6 +224,11 @@ class CollicularHead:
         sc["W2"] = (0.5 * rng.random((n_inter, n_inter)) * sc["m_ii"]).astype(np.float32)
         sc["B"] = np.zeros((n_inter, self.n), np.float32)
         sc["c_dm"], sc["c_im"] = np.zeros(sc["m_dm"].shape, np.int16), np.zeros(sc["m_im"].shape, np.int16)
+        sc["teach"] = bool(teach)
+        if teach:
+            d_back = np.linalg.norm(pm[:, None, :] - pi[None, :, :], axis=2)
+            sc["m_fb"] = rng.random(d_back.shape) < np.exp(-d_back / lam_back)  # sites -> units between: the template's way back
+            sc["taught"] = sc["m_fb"].any(0)
         sc["born"] = {"direct": int(sc["m_dm"].sum()), "ear to between": int(sc["m_di"].sum()), "between to between": int(m_ii.sum()), "between to map": int(sc["m_im"].sum()), "units between": n_inter}
         self.A *= sc["m_dm"]
         self.scaffold, self._hn = sc, None
@@ -228,9 +245,14 @@ class CollicularHead:
         else:
             drive, h_last = s @ sc["W1"], None
         h = np.zeros(len(th), np.float32)
+        dend = np.zeros(len(th), np.float32)  # what each unit's dendrite sums, before its threshold
         for i in np.nonzero(alive)[0]:
             pre = h if h_last is None else (1 - late) * h + late * h_last
-            h[i] = max(float(drive[i] + pre @ W2[:, i] - th[i]), 0.0)
+            dend[i] = float(drive[i] + pre @ W2[:, i])
+            h[i] = max(dend[i] - float(th[i]), 0.0)
+            if sc.get("teach"):
+                h[i] = min(h[i], 1.0)  # a rate has a ceiling; without one the taught chain of units ran away (first try: NaN)
+        sc["dend"], sc["h_raw"], sc["s_in"] = dend, h.copy(), (s if not (late and sc.get("s_last") is not None) else (1 - late) * s + late * sc["s_last"])
         if late:
             sc["s_last"], sc["h_last"] = s.copy(), h.copy()
         if self.learning:
@@ -629,6 +651,12 @@ class CollicularHead:
             self.A *= sc["m_dm"]
             sc["B"] += self.sound_rate * np.outer(self._hn, v) - self.sound_decay * sc["B"]
             sc["B"] *= sc["m_im"]
+            if sc.get("teach") and sc.get("dend") is not None:
+                # the template reaches the somas of the units it is wired back to; their dendrites learn to predict it
+                tmpl = np.minimum(v @ sc["m_fb"], 1.0)
+                err = np.where(sc["taught"] & sc["alive"], tmpl - sc["dend"], 0.0).astype(np.float32)
+                sc["W1"] += self.sound_rate * np.outer(sc["s_in"], err) * sc["m_di"]
+                sc["W2"] += self.sound_rate * np.outer(sc["h_raw"], err) * sc["m_ii"]
             if sc.get("supply"):
                 wa, wb = (~sc["s_dm"], ~sc["s_im"]) if sc.get("silent") else (1.0, 1.0)
                 f = np.minimum(1.0, sc["supply"] / ((np.abs(self.A) * wa).sum(0) + (np.abs(sc["B"]) * wb).sum(0) + 1e-9)).astype(np.float32)
