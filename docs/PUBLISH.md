@@ -670,3 +670,26 @@ organic learner behaves and what each part does, measured honestly, not a score.
   nothing" (2026-12-04) only because the reflex was broken: a negative result that was a fault elsewhere; say so.
   The trap is reported, with what was given to leave it (an inborn weak reflex) and what is still open (a neck
   movement has no end of its own).
+- **2026-12-05 05:25, the trap was the design's, not one life's; a correction of 02:50, and a way of testing**:
+  born with the weak reflex, the life trapped before lived and two others were lost instead. Read step by step, all
+  three go the same way: the head looks up to its tilt's stop, and there the reflex is untaught within 20 seconds
+  and the neck follows the eye without end. Two causes under it, measured in the room with the head held: (1) the
+  neck's pan turns about the vertical, so the shift a turn gives the picture falls with the gaze's elevation (1.00
+  of the turn level, 0.77 at the stop, 0.57 with the eye up as well), and one strength of reflex was asked to fit
+  all; (2) the room's ceiling is plain, and what little can be seen there does not shift sideways, so the teacher
+  reads "no shift". A real pan-tilt neck under a real ceiling has both. Mended, each after being read: the neck
+  feels how far it has turned (a given sense, as a servo's angle or the neck's spindles), so a movement ends where
+  planned and the neck's gain is taught by the turn felt (it settles at 1.03; it was 1.4-1.6, being 1/reflex); and
+  the eye makes its spontaneous movements while the neck turns in both lives. Six standard lives of six then orient
+  (dark 0.27-0.32, controls 0.07-0.12, with the felt turn alone; the lives with the free eye are running).
+  *For the paper*: (a) 02:50's "an inborn weak reflex and that life lives" is withdrawn as a mend: it moved the
+  trap to other lives; (b) the method: since a life's course is chaotic, a change is not judged by "that seed lived
+  this time" but by putting every head into the state and reading what it does (experiments/orient_gaze_escape.py:
+  2 of 6 heads leave the trap with the felt turn alone, 6 of 6 with the eye free); (c) an emergent reading worth a
+  figure: given only that the reflex's weights may differ by the gaze's elevation (five sets born alike), the sets
+  learn the pan-tilt geometry from slip alone looking level and down (0.45, 0.8, 1.1 at -60, -30, 0 degrees; the
+  cosine gives 0.5, 0.87, 1.0; three lives) and nothing looking up at the plain ceiling; it makes the reflex twice
+  as exact near level and changes nothing in how often the gaze is on the talker (0.29 and 0.29), so it is reported
+  as a reading, not as an improvement; (d) limits to state: the reflex is still one strength by default and is
+  pulled between poses (0.6-0.9 in the lives' own tests); under a plain ceiling it is lost and learned again; the
+  teacher cannot tell "nothing to see" from "nothing moved".
