@@ -3818,7 +3818,7 @@ Still Kris's own:
   controller on the same moments, both with the ears swapped (controller 0.00 and stays; head 0.00 at once, 0.54
   after 120 minutes); each chosen stretch is labelled chosen, with the examination's figure. In the team's folder.
   `isaac-gaze-mhc` was stopped for it and restarted from seed 0. Next as at 10:40.
-- 2026-12-05 11:32 Everything launched this morning has ended except Isaac's head-centred lives: 756 units 0.30-0.31
+- 2026-12-05 11:30 Everything launched this morning has ended except Isaac's head-centred lives: 756 units 0.30-0.31
   dark (no better than 108; slower eye map); all six bodies hold on three lives each; real rooms three of three
   above control (0.32, 0.24, 0.18 / 0.10-0.11); baselines complete on three seeds. The paper's Doc and the LEEME
   edited in place (no [running] cell left in the paper), a PDF compiled from the Doc put in the folder. Running
