@@ -3648,3 +3648,8 @@ Still Kris's own:
   (weaker neck, stronger eye): the reflex does not relearn. Running: `isaac-gaze` (seeds 1, 2), the teacher's reading
   in both coordinate schemes `organic-gaze-teach0-s0..2`, `organic-gaze-teach1-s0..2`. Next: the reflex's relearning;
   the inversion's cause from the teacher's reading; then the swap and bodies again.
+- 2026-12-04 22:45 The teacher of the person's head's sound map read: weak (r 0.1-0.3 with the talker), talker in the
+  eye's field half the time, head-centred writing better in 16 parts of 18; inversions fit weak reflexes (eye leans
+  past the talker). Isaac Sim seed 1: gaze 0.34 with both senses (seed 0 inverted). Running: `isaac-gaze` (s1 tests,
+  then s2), then `isaac-gaze-hc` (head-centred, s0..2, waits for the first), `organic-gaze-v6-s0..5` (head-centred,
+  MuJoCo). Next: why the reflex learns slowly and does not relearn (count its teaching moments; its slip signal).

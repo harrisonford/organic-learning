@@ -1736,3 +1736,28 @@ modes are set by `/rtx/minimal/mode`.)
   become too large, or loses its sign), and a wrong reflex ruins what the eye sees while the neck moves. The reflex
   learns from nothing, but does not yet relearn. That is the next thing to mend in this head, and it is a failure
   worth keeping in the record as found.
+
+**22:35 — what teaches the person's head's sound map: a weak teacher, and a reason for the inversions.**
+(MuJoCo room, three seeds, the life with ears in ten-minute parts; at each teaching moment the talker's direction from
+the head, the eye's place in its orbit, the seen locus; out/bench/orient_gaze_teacher.jsonl)
+- The talker is inside the eye's 60-degree field at only 0.28-0.66 of the teaching moments (about half).
+- The locus as an eye-centred map takes it: its correlation with the talker's direction -0.08 to 0.23 (most parts
+  about 0.1), on the talker's side 0.54-0.71. As a head-centred map takes it (the locus plus the eye's place): -0.19 to
+  0.32 (most 0.1-0.3), on the talker's side 0.56-0.74: better in 16 parts of 18, and still weak.
+- The eye's place in its orbit goes with the talker's side (r 0.2-0.4 in most parts, the eye about 7 degrees from the
+  middle on average): the eye leans toward what it hears.
+- Yet the maps read at the end of each part are right in these lives (0.55-0.85 on the talker's side): a weak teacher,
+  right on balance, is enough here over an hour. That is also why the outcome can go either way elsewhere: when the
+  balance tips, nothing strong pulls it back.
+- A reason the balance tips, fitting what was seen: an eye-centred map is written at (talker's direction minus the
+  eye's place); if the eye leans further than the talker is off the head's front, that is the opposite side. The eye
+  leans further when the reflex is weak (the neck turns to the talker and the eye is not turned back enough). The
+  lives with inverted maps had weak reflexes: the Isaac Sim room's seed 0 (reflex 0.26 after the eyes' life, 0.48
+  after the ears'; map inverted) against its seed 1 (0.86; gaze on the talker 0.34 with both senses, as the MuJoCo
+  room's best); the real rooms (0.48-0.61; three lives of nine right); the MuJoCo room (0.68-0.92; right). Not shown
+  yet, only fitting.
+- So: the head-centred map is the better-founded one (the ears are on the head; its writing does not depend on how
+  far the eye leans) and the better teacher by this reading, and it is tried again now that its small fault is
+  mended (22:00): six seeds in the MuJoCo room (`organic-gaze-v6-s0..5`) and three in the Isaac Sim room after the
+  eye-centred ones end (`isaac-gaze-hc`). And the reflex is the root of this and of the two bodies that failed: its
+  learning is the next thing to work on.
