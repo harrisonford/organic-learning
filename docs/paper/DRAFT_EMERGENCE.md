@@ -21,9 +21,11 @@ people who walk and talk, after an hour of life it brings its gaze to whoever is
 six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
 its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
 side at an examination 30, 60 or 120 minutes later, on three lives of three. It carries to rooms it never lived in,
-to a second renderer, and to bodies it never had [running]. It has 244 units and about 5,500 learned connections:
-fewer units than the worm has neurons. We report the size at which the ability first appears [running], what is
-given and what is learned, and the faults we found on the way, one of which sat under every earlier result.
+to a second renderer, to recordings of real rooms (one life so far) and to bodies it never had (three bodies of six
+read so far, each absorbed on three lives of three) [running]. It has 244 units and about 5,500 learned
+connections: fewer units than the worm has neurons, and a head of 108 units does the same. We report the size at
+which the ability first appears [running], what is given and what is learned, and the faults we found on the way,
+one of which sat under every earlier result.
 
 ## 1. The idea: abilities that appear with size
 
@@ -144,16 +146,26 @@ then found near +0.6. This is the barn owl's prism experiment, run on a head of 
 examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age at which a given
 life is found readapted is that life's own chance.
 
-**A body never met** [running: six bodies, three lives each; so far]. An eye made half as strong: its map reads
-half at once and 0.98 to 1.01 an hour later, the gaze on the talker 0.30 to 0.32: absorbed on three lives of three.
-An eye made half again as strong, which a previous version of this head could not absorb: its map reads 1.5 at
-once and 1.12 to 1.18 at 30 minutes, the gaze holds at 0.28 to 0.32: being absorbed on three of three. To come: a
-weaker and a stronger neck, a sluggish neck, a narrower orbit.
+**A body never met** [running: six bodies, three lives each]. Copies of the adult wake in a changed body and live
+on; examined at once and 10, 30 and 60 minutes later.
+
+| body | what is misread at once | read right again | gaze on the talker, at once -> an hour later | lives |
+|---|---|---|---|---|
+| eye half as strong | the eye's map: 0.50 | 0.98-1.01 at 60 min | 0.26-0.28 -> 0.30-0.32 | 3 of 3 |
+| eye half again as strong | the eye's map: 1.5 | 1.13-1.15 at 60 min | 0.27-0.31 -> 0.29-0.34 | 3 of 3 |
+| neck half as strong | the neck's gain: 0.51 | 1.02-1.03 at 10 min | 0.23-0.26 -> 0.27-0.35 | 3 of 3 |
+| neck half again as strong | the neck's gain: 1.52 | [running] | 0.28-0.30 -> [running] | [running] |
+| neck sluggish; orbit narrower | | | | [running] |
+
+The stronger eye and the weaker neck are the two bodies an earlier version of this head could not absorb (its
+reflex ran to twice the turn or lost its sign). With the weaker neck the reflex is wrong at once (1.3 to 1.7 of
+the turn: it was right for the old neck) and is learned again.
 
 **Another renderer, and real rooms.** In the same room drawn by Isaac Sim: 0.29 in the dark against 0.06, and 0.35
-against 0.07, on the two lives run so far [a third running]. In recordings of real rooms: [running with the head as
-it now stands; with an earlier version, the neck-only head brought a speaker in front 0.21 to 0.30 of speech time
-in the dark against 0.06 to 0.13 on three lives].
+against 0.07, on the two lives run so far [a third running]. In recordings of real rooms (40 lived in, 8 never met
+for the examinations): gaze on the speaker 0.17 at birth, 0.30 with both senses, **0.32 with the camera dark, 0.11
+for the control**, on the one life finished [two more running]. The version of this head before the mends of
+section 6 was above its control on none of three lives there.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
 when the head is tilted, a turn of the neck shifts the picture by less: by the cosine of how high the gaze points.
@@ -177,9 +189,9 @@ Against the three conditions of section 1:
 | a sense removed | camera dark: as good as both senses | yes |
 | a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
 | a sense never had | raised blind, raised deaf | [running] |
-| the body changed | six bodies never met | two of six so far, both absorbed [running] |
+| the body changed | six bodies never met | three of six so far, each absorbed on three lives of three [running] |
 | another renderer | Isaac Sim | two lives of two so far |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | [running]; the robot is next |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | one life of one so far (0.32 against 0.11) [running]; the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
 the superior colliculus. What emerges is the calibration inside it and the use of a sense that was never rewarded.
@@ -194,7 +206,7 @@ map's sites and the ears' direction cells scaled together; everything else as it
 |---|---|---|---|---|---|
 | 8 (4 x 2) | 4 | 64 | [running] | [running] | [running] |
 | 24 (6 x 4) | 8 | 84 | [running] | [running] | [running] |
-| 40 (8 x 5) | 16 | 108 | 756 | [running] | [running] |
+| 40 (8 x 5) | 16 | 108 | 756 | 0.25-0.30 / [running] | 3 of 3 so far [controls running] |
 | 160 (16 x 10) | 32 | 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
 | 640 (32 x 20) | 64 | 756 | [running] | [running] | [running] |
 
@@ -234,7 +246,7 @@ is, if anything, slightly lower than in the five good lives before (0.29 against
 
 ## 7. Limits
 
-- One simulated room of one shape; real rooms and the real robot are not yet in the claims.
+- One simulated room of one shape; one life in real rooms; the real robot is not yet in the claims.
 - The reflex is one strength by default and is pulled between 0.5 and 0.9 of the turn by the head's pose; under a
   plain ceiling it is lost and learned again.
 - The teacher cannot tell "nothing to see" from "nothing moved".
