@@ -3638,3 +3638,8 @@ Still Kris's own:
   exact, no noise, current after 2 renders, 26 ms a step; now the default in organic/isaac_room.py. Running: the
   person's head in the Isaac Sim room, seeds 0, 1, 2 in turn (`isaac-gaze`, ~2 h a seed, standard protocol), and
   `organic-gaze-bodies-s0..2` (MuJoCo). Compare with the MuJoCo room's 0.27-0.34 in the dark (16:07) when they end.
+- 2026-12-04 21:02 Isaac Sim room, seed 0 so far: born 0.08; after the eyes' life the reflex 0.26, the eye's model
+  0.62, its map 0.65 (in the MuJoCo room 0.6-0.9, 0.82-0.9, 0.6-0.7 at that age): the body is learned more slowly from
+  Isaac Sim's picture. A suspect to test when seed 0 ends (only one Isaac Sim fits): its walls' fine random marks are
+  drawn unfiltered (speckle at the grain of a pixel), where MuJoCo's are filtered; reading the camera twice as fine
+  and pooling would mend that. `organic-gaze-bodies-s0..2` at 21-22 of 24 exams.
