@@ -258,7 +258,7 @@ and there is nothing there to learn from. Nobody told the head a cosine. This re
 exact near level and changes nothing in how often the gaze is on the talker (0.29 and 0.29), so we report it as a
 reading of what was learned, not as an improvement.
 
-**Against typical controllers** [running]. The same room, the same examinations and the same measure, for what an
+**Against typical controllers** [first of three seeds; the fitted models running]. The same room, the same examinations and the same measure, for what an
 engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
 a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
 talker's true direction: the ceiling for this body in this room, where talkers change, walk and stand behind the
@@ -266,13 +266,16 @@ head. (2) The classical controller: the delay between the microphones by general
 transform, turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
 small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
 16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
-swapped, where none of them can do anything: nothing in them learns while they run.
+swapped, where none of them can do anything: nothing in them learns while they run. So far: the oracle has the
+talker in its gaze 0.66 of the talk time, the classical controller 0.39, this head 0.27 to 0.31; with the ears
+swapped the classical controller looks away from the talker (0.03) and stays so, and this head is back by the
+120-minute examination.
 
 | system | given from outside | camera dark | control | ears swapped | after living with them |
 |---|---|---|---|---|---|
 | this head | the layout of section 2 | 0.27-0.31 | 0.06-0.13 | 0.01-0.02 | 0.27-0.31 (by the 120-minute examination) |
-| oracle | the talker's direction | [running] | | | |
-| cross-correlation + controller | microphone geometry, body's gains | [running] | [running] | [running] | cannot change |
+| oracle | the talker's direction | 0.66 | | | |
+| cross-correlation + controller | microphone geometry, body's gains | 0.39 | 0.07 | 0.03 | cannot change |
 | linear map with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
 | network (backprop) with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
 
