@@ -37,6 +37,7 @@ def make_head():
     if E("REAFF") == "1":  # (01:50) the honest eye: consecutive frames, its own movement told by the learned forward model,
         from organic.orient import Reafference
         h.reaff = Reafference()
+        h.reaff.mirror = E("MIRROR") == "1"  # (2026-12-05 07:33) mirrored motion detectors (nil on a still picture: organic/orient.py); the results through 2026-12-04 were obtained without
         h.calibrate_by_model = E("CALIB_MODEL", "1") == "1"  # and the map taught through it
         h.bind_at_rest = E("BIND_AT_REST", "0") == "1"  # (02:50) the sound's map taught only while the head is not turning
         if E("TEACH_UNEXPLAINED", "0") == "1":  # (04:25) the sound's map taught by the change its own movement does not account for
@@ -205,5 +206,6 @@ if __name__ == "__main__":
             test(f"{name}: after {a:g} min", hc, res, **kw)
         SimRoom.__init__ = orig
     os.makedirs("out/bench", exist_ok=True)
+    res["mirror"] = E("MIRROR") == "1"
     open("out/bench/orient_sim.jsonl", "a").write(json.dumps(res) + "\n")
     say("DONE")

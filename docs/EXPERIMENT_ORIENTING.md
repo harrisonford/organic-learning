@@ -2253,3 +2253,37 @@ the method (and replaces 07:05's "until it is found"):
    and their protocol up to the adult's tests; in the dark so far 0.27 / 0.29, 0.29 / 0.31, 0.31 / 0.29 (two runs
    each; the third when bodies2 reaches it): about as far apart as different seeds are (0.27-0.31).
 Not done: drawing on the CPU to have exact lives (slower, and exactness would only hide the dependence).
+
+### 2026-12-05 07:33 — v11 with the head-centred map; the swap and the bodies with this head, so far
+
+*`organic-gaze-v11`, head-centred map, complete:* dark / control 0.27 / 0.07, 0.28 / 0.10, 0.28 / 0.14, 0.27 / 0.09,
+0.27 / 0.10, 0.29 / 0.08; with both senses 0.23-0.29; sound maps on the talker's side 0.78-0.87. Eye-centred, the
+same batch: 0.27-0.31 / 0.06-0.13. With this head the two maps do the same (in v9 the head-centred was the lower,
+0.26 against 0.29: within what a life's chance gives, see 07:11).
+
+*The same seed three times* (v11, swap2, bodies2; one protocol to here), gaze on the talker in the dark: seed 0:
+0.27, 0.29, 0.29; seed 1: 0.29, 0.31, 0.30; seed 2: 0.31, 0.29, 0.26. Within a seed the runs span 0.02 to 0.05;
+across the six seeds of v11 the span is 0.04. The spread between lives is a life's own chance, not its room's.
+
+*Ears swapped* (`organic-gaze-swap2-s0..2`, eye-centred map; exams at ages fixed beforehand; no time or rate is
+claimed), gaze on the talker in the dark and the sound's map on the talker's side:
+
+| seed | before | at once | after 10 min | after 30 min | 60, 120 |
+|---|---|---|---|---|---|
+| 0 | 0.29, 0.77 | 0.01, 0.23 | 0.02, 0.25 | 0.01, 0.32 | running |
+| 1 | 0.31, 0.79 | 0.02, 0.20 | 0.02, 0.18 | 0.02, 0.23 | running |
+| 2 | 0.29, 0.82 | 0.02, 0.18 | 0.03, 0.21 | 0.22, 0.77 | running |
+
+At once the head looks away from every talker (0.01-0.02, under its control's 0.06-0.12: the map is inverted, as
+it should be). One life of three has its map back on the right side at the 30-minute exam.
+
+*Bodies never met* (`organic-gaze-bodies2-s0..2`), the first of six, an eye half as strong: the eye's map reads 0.50
+at once (half the turn it asks for), 0.84-0.85 after 10 minutes, 0.91-0.98 after 30; gaze on the talker with both
+senses 0.26-0.28 at once, 0.30-0.32 after 30 minutes; the reflex 0.72-0.83, the neck's gain 1.01-1.03 throughout.
+Absorbed on three lives of three so far (as on 2026-12-04). The two bodies that failed then (a weaker neck, a
+stronger eye) are still to come.
+
+*Started:* the neck-only head's standard lives with mirrored detectors (`organic-neck-mirror-s0..2`:
+experiments/orient_sim.py with `MIRROR=1`, otherwise the reader's guide's command; out/bench/orient_sim_mirror_s*.log)
+and the person's head as it now is in the real rooms (`organic-gaze-starss6-s0`: experiments/orient_gaze_starss.py,
+head-centred map as the last runs there; seeds 1 and 2 when memory allows).

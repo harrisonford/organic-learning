@@ -3718,3 +3718,11 @@ Still Kris's own:
   (seed 1 ending; seed 2 and head-centred 0-1 begin with this head). Next: read swap2 and bodies2 against
   2026-12-04's (first detectors); v11h; then the neck-only head with mirrored detectors; real rooms with this head.
   Open: gaze on the talker a little lower than v7's living five (0.29 / 0.33), unexplained; one strength of reflex.
+- 2026-12-05 07:33 v11 head-centred complete: dark 0.27-0.29 / control 0.07-0.14 (as the eye-centred: 0.27-0.31).
+  A seed is not a life (the GPU's drawing differs in its last digit on 0.7% of steps; chaos does the rest): the same
+  seed three times gives 0.27-0.29, 0.29-0.31, 0.26-0.31 in the dark; method notes in PUBLISH.md. Isaac Sim seed 1:
+  0.35 dark / 0.07. Swap so far: inverted at once in all three, one life back at 30 min. Bodies so far: the weaker
+  eye absorbed on three of three. Running: `organic-gaze-swap2-s0..2` (60, 120 min to come), `organic-gaze-bodies2-
+  s0..2` (five bodies to come), `organic-neck-mirror-s0..2` (neck-only head, MIRROR=1), `organic-gaze-starss6-s0`
+  (real rooms, this head), `isaac-gaze-m` (seed 2, this head; GPU 62 C). Next: read them; start starss6 seeds 1-2
+  when memory allows; then compare the neck-only head with and without mirrored detectors.
