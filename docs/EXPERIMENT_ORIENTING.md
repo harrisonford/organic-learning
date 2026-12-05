@@ -2020,3 +2020,27 @@ Learned as before: the neck's gain, the reflex. What this does not do: bring the
 orient_gaze_v9h_s*.log) and `organic-gaze-trapB-s0`, `-s2` (seeds 0 and 2 with every step kept). Isaac Sim
 (`isaac-gaze-m`): seed 1 began before this change (born with the reflex, followings as before); seed 2 and the
 head-centred lives begin after it.
+
+*The teacher's candidates, measured on the same poses before building any* (scratch script, turns of a degree, twelve
+directions; "wrong" = the slip read at the orbit's corner under the ceiling with the reflex at 0.5, which unteaches
+it; "right" = the slip read with the neck level and the reflex at 0.5, which teaches it):
+
+| teacher | no slip read at (level / stop, eye in the middle / stop, eye 17 up / stop, corner) | wrong | right |
+|---|---|---|---|
+| as now | 0.99 / 0.60 / 0.33 / 0.05 | +0.46 | -0.38 |
+| points weighed by the fovea (half at 5 degrees; at 2.5 the same) | 0.99 / 0.63 / 0.33 / 0.06 | +0.48 | -0.38 |
+| a contrast floor under the detectors' ratio, 0.01 | 0.99 / 0.59 / 0.27 / 0.08 | +0.19 | -0.30 |
+| the same, 0.03 | 0.99 / 0.57 / 0.25 / 0.09 | +0.10 | -0.21 |
+
+Weighing the fovea changes nothing (the ratio is carried by wherever there is contrast, however little it is
+weighed). A floor makes the wrong teaching smaller than the right (1.2 times it, then 0.6, then 0.5) but leaves where
+it points. And looking *down* at the stop, onto the chequered floor where there is plenty to read (five times the
+ceiling's), the detectors read no slip at 0.49-0.54: there the teacher is right and the answer is still half. So
+fault 3 (the plain ceiling) is the smaller part; fault 2 is the larger: a head tilted to its stop needs about half
+the reflex a level head needs, and one strength is asked to be both. That is also the likely reason the reflex read in
+the standard lives sits at 0.6-0.8 and wanders (left open at 01:35): it is pulled toward 1 while the head is level and
+toward a half while it is tilted. Neither candidate is built. What would mend fault 2 is the reflex's strength
+depending on where the gaze points in elevation (the shift across is the turn times cos(tilt + eye's elevation) /
+cos(eye's elevation), measured: 1.00, 0.94, 0.83, 0.77, 0.57): in animals the canals turn with the head, so the
+reflex is driven in the head's own axes and this comes with the sense; here the reflex is driven by the neck's
+command, whose pan axis stays upright. A real pan-tilt neck has exactly this geometry.
