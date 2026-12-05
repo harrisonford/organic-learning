@@ -2367,3 +2367,59 @@ head's swap with mirrored detectors needs its own longer exams before that earli
 weights, against 244 and 5,476): the eye's map 0.80-0.83 after the eyes' life, 1.05-1.07 adult; gaze on the talker
 0.26-0.31 with both senses, **0.25, 0.28, 0.30 in the dark** (controls to come). The other sizes (64, 84 and 756
 units) follow in turn.
+
+### 2026-12-05 09:55 — at what size it appears; typical controllers in the same room; raised blind; more bodies; real rooms
+
+*The head at other sizes* (`organic-gaze-size-s0..2`; the map's sites and the ears' direction cells scaled together,
+everything else as it is; the standard life, eye-centred map; three lives a size):
+
+| sites | direction cells | units | learned weights | eye's map after the eyes' life | both senses | dark / control | sound map on the talker's side |
+|---|---|---|---|---|---|---|---|
+| 8 (4 x 2) | 4 | 64 | 84 | 0.69, 0.69, 0.78 | 0.13, 0.07, 0.09 | 0.09 / 0.10, 0.09 / 0.06, 0.08 / 0.10 | 0.57, 0.51, 0.73 |
+| 24 (6 x 4) | 8 | 84 | 276 | running | | | |
+| 40 (8 x 5) | 16 | 108 | 756 | 0.81, 0.83, 0.80 | 0.31, 0.27, 0.26 | 0.30 / 0.06, 0.28 / 0.08, 0.25 / 0.10 | 0.80, 0.78, 0.84 |
+| 160 (16 x 10) | 32 | 244 | 5,476 | 0.73-0.79 | 0.28-0.33 | 0.27-0.31 / 0.06-0.13 (six lives) | 0.71-0.87 |
+| 640 (32 x 20) | 64 | 756 | | to run | | | |
+
+With 64 units the head does not orient to a talker (dark at its control on three lives of three: 0.08-0.09 against
+0.06-0.10), though it learns part of its body (the eye's map 0.69-0.78, born at 0.33); with 108 units it does, on
+three of three, as well as with 244. So the ability appears between 64 and 108 units; the 84-unit lives will say more
+closely where, and the 756-unit lives whether more size adds anything in this room. Two things change together
+between 64 and 108 (the map's grain, 15 against 7.5 degrees a site across; and the direction cells, 4 against 16),
+so which of the two is the limit is not known from this sweep.
+
+*Typical controllers, the same room, tests and measure* (experiments/orient_baselines.py; each is given a body with
+the right gains and a perfect reflex; seed 0 complete, seed 1 under way):
+
+| system | given from outside | camera dark | control | ears swapped |
+|---|---|---|---|---|
+| oracle (the talker's true direction) | the answer | 0.66, 0.67 | | |
+| cross-correlation of the two microphones (GCC-PHAT) + controller | microphones' spacing, speed of sound | 0.39, 0.49 | 0.07, 0.07 | 0.03, 0.01 |
+| linear map from the 16 bands' level differences, fitted with labels | 10,395 labelled samples | 0.40 | 0.06 | 0.06 |
+| small network (32 tanh units, backpropagation), the same labels | the same | 0.43 | 0.08 | 0.00 |
+| this head (six lives) | none of these | 0.27-0.31 | 0.06-0.13 | 0.01-0.02, then 0.27-0.31 by the 120-min exam |
+
+The oracle's 0.66 is this body's ceiling in this room (a talker behind the head takes seconds to reach at 60 degrees
+a second, and talkers take turns). The engineered and the supervised controllers reach 0.39-0.49, that is 60 to 75%
+of the ceiling; this head 0.27-0.31, 40 to 47% of it, with nothing told about its microphones and no label. With the
+ears swapped all of them look away from the talker (0.00-0.06) and, having nothing that learns while they run, stay
+so: the supervised ones would need new labels, the classical one a hand that swaps the sign. Note what the baselines
+were given that the head was not: right motor gains and a perfect reflex (its own are learned, the reflex 0.5-0.9).
+Part of the gap may be the body, not the hearing: a baseline with this head's learned body would say (not run).
+
+*Raised blind, complete* (three lives of an hour with the camera dark; `organic-gaze-blind`): with both senses on for
+the first time 0.07, 0.08, 0.10; in the dark 0.08, 0.08, 0.09; control 0.08, 0.08, 0.09; the eye's map 0.33 and the
+reflex 0.31-0.32, as at birth. Nothing is learned without sight: no slip to calibrate the body by, no teacher for
+the ears. (Raised deaf, running: the eye's map 0.76-0.81 after the first half-hour, as any life.)
+
+*Bodies never met, five of six read:* the neck half again as strong: its gain read 1.52-1.53 at once and 1.01-1.02
+ten minutes later; gaze with both senses 0.28-0.30 at once, 0.28-0.33 at 60 minutes: absorbed, three of three. The
+sluggish neck (each step 15% of the way to the commanded speed, not 30%): 0.26-0.30 at once, 0.25-0.31 at 10 minutes,
+the rest running. So far four bodies absorbed on three lives of three each, none failed.
+
+*Real rooms, seed 1* (`organic-gaze-starss6-s12`): with both senses 0.24, **in the dark 0.24, control 0.10**; the
+reflex 1.0, the neck's gain 1.03. With seed 0 (0.32 / 0.11): two lives of two above their control with this head;
+the head of 2026-12-04 was above it on none of three. Seed 2 has begun.
+
+*The film's life* (`organic-gaze-film-s0`, heads kept): ears swapped, still inverted at the 60-minute exam (0.02;
+map on the talker's side 0.28); the 120-minute exam to come. (The earlier three lives were back at 30, 60 and 120.)

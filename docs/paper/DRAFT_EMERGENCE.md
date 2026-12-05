@@ -21,11 +21,12 @@ people who walk and talk, after an hour of life it brings its gaze to whoever is
 six lives of six (0.27 to 0.31 of the talk time against 0.06 to 0.13 for a control that hears another room). With
 its ears swapped it looks away from every talker at once, and by sight alone its map of sound is back on the right
 side at an examination 30, 60 or 120 minutes later, on three lives of three. It carries to rooms it never lived in,
-to a second renderer, to recordings of real rooms (one life so far) and to bodies it never had (three bodies of six
-read so far, each absorbed on three lives of three) [running]. It has 244 units and about 5,500 learned
-connections: fewer units than the worm has neurons, and a head of 108 units does the same. We report the size at
-which the ability first appears [running], what is given and what is learned, and the faults we found on the way,
-one of which sat under every earlier result.
+to a second renderer, to recordings of real rooms (two lives of two so far) and to bodies it never had (four bodies
+of six read so far, each absorbed on three lives of three) [running]. It has 244 units and about 5,500 learned
+connections: fewer units than the worm has neurons. A head of 108 units does the same and a head of 64 does not:
+the ability appears between those sizes. Typical controllers given the microphones' geometry, or labels, do better
+in the dark (0.39 to 0.49) and cannot recover from swapped ears. We report what is given and what is learned, and
+the faults we found on the way, one of which sat under every earlier result.
 
 ## 1. The idea: abilities that appear with size
 
@@ -206,8 +207,8 @@ ear, and sight's part was to teach the ear.
 **A sense never had.** A head that lives its whole hour with the camera dark has ears and no teacher for them, and
 no slip to calibrate anything by. After that hour it is where it was born: its eye's map still asks for a third of
 the turn (0.33), its reflex is at its inborn third, and with both senses switched on for the first time it looks at
-a talker 0.07, 0.08 and 0.11 of the talk time, as a newborn does [three lives; their dark test and control, and
-three lives raised deaf, running]. Sound alone, in this head, teaches nothing: what a sound *means* (a place to
+a talker 0.07, 0.08 and 0.10 of the talk time, as a newborn does; in the dark 0.08, 0.08 and 0.09, the same as its
+control [three lives; three lives raised deaf running]. Sound alone, in this head, teaches nothing: what a sound *means* (a place to
 look) is given to it by sight.
 
 **A sense changed: the ears swapped** (*Figure 3, `emergence/fig_swap.png`*). Copies of the adult live on with the
@@ -235,7 +236,7 @@ on; examined at once and 10, 30 and 60 minutes later.
 | eye half as strong | the eye's map: 0.50 | 0.98-1.01 at 60 min | 0.26-0.28 -> 0.30-0.32 | 3 of 3 |
 | eye half again as strong | the eye's map: 1.5 | 1.13-1.15 at 60 min | 0.27-0.31 -> 0.29-0.34 | 3 of 3 |
 | neck half as strong | the neck's gain: 0.51 | 1.02-1.03 at 10 min | 0.23-0.26 -> 0.27-0.35 | 3 of 3 |
-| neck half again as strong | the neck's gain: 1.52 | [running] | 0.28-0.30 -> [running] | [running] |
+| neck half again as strong | the neck's gain: 1.52 | 1.01-1.02 at 10 min | 0.28-0.30 -> 0.28-0.33 | 3 of 3 |
 | neck sluggish; orbit narrower | | | | [running] |
 
 The stronger eye and the weaker neck are the two bodies an earlier version of this head could not absorb (its
@@ -244,9 +245,9 @@ the turn: it was right for the old neck) and is learned again.
 
 **Another renderer, and real rooms.** In the same room drawn by Isaac Sim: 0.29 in the dark against 0.06, and 0.35
 against 0.07, on the two lives run so far [a third running]. In recordings of real rooms (40 lived in, 8 never met
-for the examinations): gaze on the speaker 0.17 at birth, 0.30 with both senses, **0.32 with the camera dark, 0.11
-for the control**, on the one life finished [two more running]. The version of this head before the mends of
-section 6 was above its control on none of three lives there.
+for the examinations): gaze on the speaker with the camera dark **0.32 against 0.11 for the control, and 0.24
+against 0.10**, on the two lives finished [a third running]. The version of this head before the mends of section 6
+was above its control on none of three lives there.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
 when the head is tilted, a turn of the neck shifts the picture by less: by the cosine of how high the gaze points.
@@ -258,7 +259,7 @@ and there is nothing there to learn from. Nobody told the head a cosine. This re
 exact near level and changes nothing in how often the gaze is on the talker (0.29 and 0.29), so we report it as a
 reading of what was learned, not as an improvement.
 
-**Against typical controllers** [first of three seeds; the fitted models running]. The same room, the same examinations and the same measure, for what an
+**Against typical controllers** [one seed complete, two running]. The same room, the same examinations and the same measure, for what an
 engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
 a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
 talker's true direction: the ceiling for this body in this room, where talkers change, walk and stand behind the
@@ -266,18 +267,20 @@ head. (2) The classical controller: the delay between the microphones by general
 transform, turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
 small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
 16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
-swapped, where none of them can do anything: nothing in them learns while they run. So far: the oracle has the
-talker in its gaze 0.66 of the talk time, the classical controller 0.39, this head 0.27 to 0.31; with the ears
-swapped the classical controller looks away from the talker (0.03) and stays so, and this head is back by the
-120-minute examination.
+swapped, where none of them can do anything: nothing in them learns while they run. The oracle has the talker in
+its gaze 0.66 of the talk time: that is the ceiling. The engineered and the supervised controllers reach 0.39 to
+0.49, this head 0.27 to 0.31, with nothing told to it about its microphones and no label. With the ears swapped
+every one of them looks away from the talker (0.00 to 0.06) and stays so; this head is back by the 120-minute
+examination. The baselines were also given right motor gains and a perfect reflex, which the head has to learn, so
+part of the gap may be the body and not the hearing.
 
 | system | given from outside | camera dark | control | ears swapped | after living with them |
 |---|---|---|---|---|---|
 | this head | the layout of section 2 | 0.27-0.31 | 0.06-0.13 | 0.01-0.02 | 0.27-0.31 (by the 120-minute examination) |
-| oracle | the talker's direction | 0.66 | | | |
-| cross-correlation + controller | microphone geometry, body's gains | 0.39 | 0.07 | 0.03 | cannot change |
-| linear map with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
-| network (backprop) with labels | labels, body's gains | [running] | [running] | [running] | needs new labels |
+| oracle | the talker's direction | 0.66, 0.67 | | | |
+| cross-correlation + controller | microphone geometry, body's gains | 0.39, 0.49 | 0.07, 0.07 | 0.03, 0.01 | cannot change |
+| linear map with labels | labels, body's gains | 0.40 | 0.06 | 0.06 | needs new labels |
+| network (backprop) with labels | labels, body's gains | 0.43 | 0.08 | 0.00 | needs new labels |
 
 **Beside published systems.** Most published work reports an error in degrees toward a still or single source, not
 time on a talker among several people who walk, so the contrast is of kind (what is given, what adapts) more than
@@ -321,10 +324,10 @@ Against the three conditions of section 1:
 | rooms, people, voices never met | every examination is in rooms never lived in | yes |
 | a sense removed | camera dark: as good as both senses | yes |
 | a sense changed | ears swapped: back by the 120-minute examination, three of three | yes |
-| a sense never had | raised blind, raised deaf | raised blind: nothing is learned, as expected with no teacher (three lives; controls running); raised deaf [running] |
-| the body changed | six bodies never met | three of six so far, each absorbed on three lives of three [running] |
+| a sense never had | raised blind, raised deaf | raised blind: nothing is learned, as expected with no teacher (three lives of three); raised deaf [running] |
+| the body changed | six bodies never met | four of six so far, each absorbed on three lives of three [running] |
 | another renderer | Isaac Sim | two lives of two so far |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | one life of one so far (0.32 against 0.11) [running]; the robot is next |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | two lives of two so far (0.32 against 0.11; 0.24 against 0.10) [running]; the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
 the superior colliculus. What emerges is the calibration inside it and the use of a sense that was never rewarded.
@@ -337,13 +340,17 @@ map's sites and the ears' direction cells scaled together; everything else as it
 
 | sites | direction cells | units | learned connections | camera dark / control | lives that orient |
 |---|---|---|---|---|---|
-| 8 (4 x 2) | 4 | 64 | [running] | [running] | [running] |
-| 24 (6 x 4) | 8 | 84 | [running] | [running] | [running] |
-| 40 (8 x 5) | 16 | 108 | 756 | 0.25-0.30 / [running] | 3 of 3 so far [controls running] |
+| 8 (4 x 2) | 4 | 64 | 84 | 0.08-0.09 / 0.06-0.10 | 0 of 3 |
+| 24 (6 x 4) | 8 | 84 | 276 | [running] | [running] |
+| 40 (8 x 5) | 16 | 108 | 756 | 0.25-0.30 / 0.06-0.10 | 3 of 3 |
 | 160 (16 x 10) | 32 | 244 | 5,476 | 0.27-0.31 / 0.06-0.13 | 6 of 6 |
 | 640 (32 x 20) | 64 | 756 | [running] | [running] | [running] |
 
-(*Figure 5, `emergence/fig_size.png`*: [running].) Two cautions about reading this against Figure 1. First, the
+(*Figure 5, `emergence/fig_size.png`*.) With 64 units the head learns part of its body (its eye's map asks for 0.69
+to 0.78 of the right turn) but does not come to look at a talker: in the dark it is at its control. With 108 it
+does, as well as with 244. So in this room the ability appears between 64 and 108 units. Two things grow together
+between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction cells (4 against 16),
+and this sweep does not say which of the two was missing. Two cautions about reading this against Figure 1. First, the
 animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
 things; the comparison says how little the ability itself needs here, not how small an owl could be. Second, a
 larger head is not a better one unless something asks for the size: the ladder's next rungs are where size should
