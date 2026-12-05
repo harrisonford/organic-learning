@@ -3914,3 +3914,9 @@ Still Kris's own:
   draft and Doc. Lesson: a script file that running units execute must not be edited (bash reads it as it goes:
   the finished units exited with a syntax error after their work was done; no result lost): write a new file.
   Running: curve240 (s3-5), g64 s1-2 ending, g96, bodydim (s0 started), isaac mhc. Now: depth step 2.
+- 2026-12-05 16:28 **Depth step 2 running**: `organic-gaze-scaf-s0..2` (out/tmp/scaffold_lives.sh: SCAFFOLD=64,
+  then SCAFFOLD=0; KEEP_NAME scaf64_s*, scaf0_s*); organic/orient.py grow_scaffold, organic/depth.py reads it;
+  docs/RESEARCH_DEPTH.md D6 says what is given and what was expected before the lives end. Three smoke lines in
+  out/bench/orient_gaze.jsonl around 16:23-16:28 (very few talk steps) are not results. Next when they end: read
+  synapses left by route, depth, the two route-cut exams; then step 3 (units with branches, the dendritic rule, the
+  map's template one stage back). Also waiting: curve240, g96, bodydim, isaac mhc; the body's cost back in (queue).

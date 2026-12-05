@@ -165,6 +165,81 @@ class CollicularHead:
         s = np.maximum(self.Wd @ d + self.bd, 0)
         return s / (np.linalg.norm(s) + 1e-6)
 
+    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5):
+        """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)
+        More routes from the ears to the map than will be used, and pruning. Given: a place for every unit (the
+        direction cells on the ears' side, depth 0; the map's sites at depth 1, each at its column; `n_inter` units
+        of no assigned stage scattered between); axons that grow away from the ears and connect with a probability
+        that falls with distance, exp(-d / lam) (Kaiser & Hilgetag 2004); so at birth there is the direct projection
+        the head always had (direction cells to sites), and routes through one, two or more units between. The
+        units between are point units here, their inborn weights random (exuberant, tuned to nothing), each with a
+        threshold that keeps it active a fifth of the time. Learned, by the rule the head already has (what is seen
+        changing while something sounds): every synapse onto a site, whichever route it ends. Each site's inputs
+        are held to one norm together (synaptic scaling), so the routes compete for it. Pruned: a synapse onto a
+        site that stays under `prune_frac` of that site's strongest input for `patience` minutes is removed; a unit
+        left with no output has no support and dies with its inputs (Levi-Montalcini's rule for neurons whose axons
+        find no target). Not given: which routes are kept. Read with organic/depth.py."""
+        rng = np.random.default_rng(31_000 + seed)
+        gx, gy = self.grid
+        nd = self.Wd.shape[0]
+        pd = np.stack([np.zeros(nd), rng.uniform(-1, 1, nd)], 1)
+        pi = np.stack([np.sort(rng.uniform(0.2, 0.8, n_inter)), rng.uniform(-1, 1, n_inter)], 1)  # in the order of their depth
+        pm = np.stack([np.ones(self.n), np.tile(np.linspace(-1, 1, gx), gy)], 1)
+
+        def wire(a, b):
+            d = np.linalg.norm(a[:, None, :] - b[None, :, :], axis=2)
+            return rng.random(d.shape) < np.exp(-d / lam)
+
+        m_ii = wire(pi, pi) & (pi[:, None, 0] < pi[None, :, 0])  # onward only: toward the map
+        sc = {"lam": lam, "prune_frac": prune_frac, "patience": patience, "pos": (pd, pi, pm), "m_dm": wire(pd, pm), "m_di": wire(pd, pi), "m_ii": m_ii,
+              "m_im": wire(pi, pm), "alive": np.ones(n_inter, bool), "theta": np.zeros(n_inter, np.float32), "steps": 0, "pruned": []}
+        sc["W1"] = (rng.random((nd, n_inter)) * sc["m_di"]).astype(np.float32)
+        sc["W2"] = (0.5 * rng.random((n_inter, n_inter)) * sc["m_ii"]).astype(np.float32)
+        sc["B"] = np.zeros((n_inter, self.n), np.float32)
+        sc["c_dm"], sc["c_im"] = np.zeros(sc["m_dm"].shape, np.int16), np.zeros(sc["m_im"].shape, np.int16)
+        sc["born"] = {"direct": int(sc["m_dm"].sum()), "ear to between": int(sc["m_di"].sum()), "between to between": int(m_ii.sum()), "between to map": int(sc["m_im"].sum()), "units between": n_inter}
+        self.A *= sc["m_dm"]
+        self.scaffold, self._hn = sc, None
+        return sc["born"]
+
+    def _scaffold_forward(self, s):
+        """The units between, swept once from the ears' side to the map's (their order is their depth)."""
+        sc = self.scaffold
+        drive, W2, th, alive = s @ sc["W1"], sc["W2"], sc["theta"], sc["alive"]
+        h = np.zeros(len(th), np.float32)
+        for i in np.nonzero(alive)[0]:
+            h[i] = max(float(drive[i] + h @ W2[:, i] - th[i]), 0.0)
+        if self.learning:
+            th += 0.002 * ((h > 0) - 0.2) * alive  # each unit active about a fifth of the time
+        return h / (np.linalg.norm(h) + 1e-6)
+
+    def _scaffold_prune(self):
+        sc = self.scaffold
+        A, B = self.A, sc["B"]
+        top = np.maximum(np.abs(A).max(0), np.abs(B).max(0)) if len(B) else np.abs(A).max(0)
+        for W, m, c in ((A, sc["m_dm"], sc["c_dm"]), (B, sc["m_im"], sc["c_im"])):
+            weak = m & (np.abs(W) < sc["prune_frac"] * top[None, :]) & (top[None, :] > 0)
+            c[weak] += 1
+            c[~weak] = 0
+            gone = c >= sc["patience"]
+            m[gone] = False
+            W[gone] = 0
+        while True:  # no output, no support
+            if not len(B):
+                break
+            out = sc["m_im"].any(1) | (sc["m_ii"] & sc["alive"][None, :]).any(1)
+            dead = sc["alive"] & ~out
+            if not dead.any():
+                break
+            sc["alive"][dead] = False
+            sc["m_di"][:, dead] = False
+            sc["W1"][:, dead] = 0
+            sc["m_ii"][dead, :] = False
+            sc["m_ii"][:, dead] = False
+            sc["W2"][dead, :] = 0
+            sc["W2"][:, dead] = 0
+        sc["pruned"].append((sc["steps"], int(sc["m_dm"].sum()), int(sc["m_im"].sum()), int(sc["alive"].sum())))
+
     def salience(self, change_map, ild):
         """Excitation of the sites: independent change seen there, and what the sound in the ears calls up there."""
         sal = change_map.ravel().astype(np.float32).copy() if self.vision else np.zeros(self.n, np.float32)
@@ -179,7 +254,19 @@ class CollicularHead:
             # 0.75 of the time and the cells carry the side, r 0.44 held out)
             self.s_mean += getattr(self, "s_mean_rate", 0.01) * (s - self.s_mean)
             s = s - self.s_mean
-        if s is not None and getattr(self, "sound_scaling", False):
+        sc = getattr(self, "scaffold", None)
+        if s is not None and sc is not None:
+            # every route's synapses onto a site, held to one norm together; a route can be cut for an examination
+            hn = self._hn = self._scaffold_forward(s)
+            cut = getattr(self, "route_cut", None)
+            a = s @ self.A if cut != "direct" else 0.0
+            b = hn @ sc["B"] if cut != "between" else 0.0
+            snd = np.maximum((a + b) / (np.sqrt((self.A ** 2).sum(0) + (sc["B"] ** 2).sum(0)) + 1e-6), 0).astype(np.float32)
+            if self.learning:
+                sc["steps"] += 1
+                if sc["steps"] % int(60 / self.dt) == 0:
+                    self._scaffold_prune()
+        elif s is not None and getattr(self, "sound_scaling", False):
             # (2026-12-03 13:32) synaptic scaling: each site's incoming weights from the direction cells held to one norm
             # (Turrigiano et al. 1998), so the sites sight taught most (the middle: the head is mostly already looking at
             # what it hears) do not win the readout by the size of their weights. Read offline on six kept heads: the
@@ -504,6 +591,11 @@ class CollicularHead:
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise
         v = v / (np.linalg.norm(v) + 1e-6)
         self.A += self.sound_rate * np.outer(s, v) - self.sound_decay * self.A
+        sc = getattr(self, "scaffold", None)
+        if sc is not None and getattr(self, "_hn", None) is not None:
+            self.A *= sc["m_dm"]
+            sc["B"] += self.sound_rate * np.outer(self._hn, v) - self.sound_decay * sc["B"]
+            sc["B"] *= sc["m_im"]
 
 
 class CameraNeck:

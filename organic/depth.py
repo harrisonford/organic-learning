@@ -29,14 +29,17 @@ class Graph:
     def n(self):
         return sum(p[1] for p in self.pops.values())
 
-    def link(self, pre, post, W, learned=True):
+    def link(self, pre, post, W, learned=True, scale=None):
         # Each projection is scaled to its own strongest weight: the projections of a model are not in one unit (a
         # retinal patch drives its site with "1", a learned weight is some small number), and what the cascade needs
         # is, within a projection, which connections are there and how strong beside their neighbours. A projection
         # whose weights are all zero (the ears' map at birth) stays zero: no route.
         W = np.abs(np.asarray(W, np.float64))
         assert W.shape == (self.pops[pre][1], self.pops[post][1]), (pre, post, W.shape)
-        self.links.append((pre, post, W / W.max() if W.max() > 0 else W, bool(learned)))
+        # `scale`: projections that end on the same units and are in the same unit (two routes onto one site) are
+        # scaled together, by the strongest weight of either.
+        top = float(scale) if scale else float(W.max())
+        self.links.append((pre, post, W / top if top > 0 else W, bool(learned)))
 
     def matrix(self, floor=0.0):
         """The whole wiring, pre x post; weights under `floor` times the strongest input of their target are not
@@ -143,7 +146,17 @@ def graph_of_gaze_head(h):
     g.pop("eye's traces", e.reaff.F.shape[1])
     g.pop("neck's traces", h.re_n.F.shape[1])
     g.link("ear", "dir", e.Wd.T, learned=False)
-    g.link("dir", "map", e.A if e.A.shape[1] == e.n else np.repeat(e.A, int(np.ceil(e.n / e.A.shape[1])), 1)[:, :e.n], learned=True)
+    sc = getattr(e, "scaffold", None)
+    if sc is not None:  # the routes that were grown between the ears and the map, as they stand (organic/orient.py grow_scaffold)
+        top = max(float(np.abs(e.A).max()), float(np.abs(sc["B"]).max()) if sc["B"].size else 0.0)
+        g.link("dir", "map", e.A, learned=True, scale=top)
+        if len(sc["alive"]):
+            g.pop("between", len(sc["alive"]))
+            g.link("between", "map", sc["B"], learned=True, scale=top)
+            g.link("dir", "between", sc["W1"], learned=False)
+            g.link("between", "between", sc["W2"], learned=False)
+    else:
+        g.link("dir", "map", e.A if e.A.shape[1] == e.n else np.repeat(e.A, int(np.ceil(e.n / e.A.shape[1])), 1)[:, :e.n], learned=True)
     g.link("retina", "map", np.eye(e.n), learned=False)
     g.link("map", "eye motor", e.M, learned=True)
     g.link("eye motor", "neck motor", h.Wn, learned=True)

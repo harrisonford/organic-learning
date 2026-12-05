@@ -585,3 +585,30 @@ that was there from birth with all its weights at zero); and the loops (map, mot
 head's own commands) close only when the head has learned what its movements do to its picture. The larva's 3 to 6
 synapses and 41% in loops are in the same range, which says only that the head is not absurdly shallow in hops; its
 stages are fixed by us, and that is what the next steps change.
+
+### D6. Step 2 started: more routes than will be used, and pruning (2026-12-05 16:28)
+
+organic/orient.py `grow_scaffold` (SCAFFOLD=n in experiments/orient_gaze.py). Given: a place for every unit
+(direction cells at depth 0, the map's sites at depth 1 each at its column, 64 units of no assigned stage scattered
+between); axons that grow away from the ears and connect with probability exp(-d / 1.5); so the head is born with
+the direct projection it always had (2,277 of its 5,120 possible synapses, by the distance rule) and with 1,131
+synapses from direction cells to the units between, 1,250 among those units (onward only), and 5,654 from them to
+the sites. The units between are point units with random inborn weights and a threshold that keeps each active a
+fifth of the time. Learned by the head's one rule (what is seen changing while something sounds): every synapse
+onto a site, whichever route it ends; a site's inputs are held to one norm together, so routes compete for it.
+Pruned: a synapse onto a site under 2% of that site's strongest input for five minutes; a unit left with no output
+dies with its inputs. Read at the end: synapses and units left, weight on the sites by route, the cascade's depth
+from the ear, and the adult examined in the dark with the direct route cut and with the route through the units
+between cut.
+
+Stated before the lives end: in this room the direct route is enough (108 units do it), so if pruning decides
+anything the routes through the units between should thin out or carry little, and cutting them should cost little.
+If instead both routes carry the behaviour, or the longer one takes over, the head is deeper than it needs to be
+and the reason has to be found (my reading beforehand: the units between are random mixtures of random mixtures,
+no better informed than the direction cells, and there are more synapses from them, 5,654 against 2,277, so the
+norm they share may hand them the larger part without their being any use). Controls: the same life with pruning
+and no units between (SCAFFOLD=0: the thinned direct projection alone), and the standard head (0.27-0.31 in the
+dark). Lives: `organic-gaze-scaf-s0..2` (out/bench/orient_gaze_scaf64_s*.log, then scaf0).
+
+A first seven-minute smoke life is not a result (its line in out/bench/orient_gaze.jsonl, written 16:23 with
+"scaffold born" and 666 talk steps an exam, is to be ignored, as are two shorter ones after it).

@@ -132,6 +132,11 @@ if __name__ == "__main__":
     res["neck_latency"], res["eye_free"] = h.neck_latency, h.eye_free
     h.turn_noise_cv, h.turn_gain = float(E("TURN_NOISE", 0)), float(E("TURN_GAIN", 1))  # (2026-12-05 12:52) an imperfect sense of the neck's turn
     res["turn_noise_cv"], res["turn_gain"] = h.turn_noise_cv, h.turn_gain
+    if E("SCAFFOLD"):
+        # (2026-12-05 16:25; docs/RESEARCH_DEPTH.md D4 step 2) more routes from the ears to the map than will be used,
+        # and pruning (organic/orient.py grow_scaffold): which does the life keep?
+        res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED)
+        say("scaffold born", res["scaffold born"])
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
     res["reflex_field"] = E("FIELD")
@@ -180,6 +185,21 @@ if __name__ == "__main__":
     test("control: camera dark, ears in another room", h, res, vision=False, wrong_ears=True)
     res["sound map"] = sound_map(h, 21_000 + 100 * SEED)
     say("sound map", res["sound map"])
+    if E("SCAFFOLD"):
+        from organic.depth import depth, graph_of_gaze_head
+        sc = h.eye.scaffold
+        A, B = h.eye.A, sc["B"]
+        res["scaffold grown"] = {"direct": int(sc["m_dm"].sum()), "between to map": int(sc["m_im"].sum()), "units between alive": int(sc["alive"].sum()),
+                                 "weight on the sites, direct": round(float(np.abs(A).sum()), 3), "weight on the sites, through the units between": round(float(np.abs(B).sum()), 3),
+                                 "course (minute, direct, between to map, units alive)": [(int(st * DT / 60), a, b, n) for st, a, b, n in sc["pruned"][::10]]}
+        say("scaffold grown", res["scaffold grown"])
+        d = depth(graph_of_gaze_head(h), "ear")
+        res["depth from the ear"] = {"to the effectors": d["to the effectors"], "first hop": {k: v["first"] for k, v in d.items() if v and "first" in v}}
+        say("depth from the ear", res["depth from the ear"])
+        for cut in ("direct", "between"):  # the adult examined in the dark with one of its routes cut
+            hc = copy.deepcopy(h)
+            hc.eye.route_cut = cut
+            test(f"camera dark, the {cut} route cut", hc, res, vision=False)
     if E("SWAP_AGES"):
         # (2026-12-04 11:55) a sense changed: the ears' wires swapped; copies of the adult live on with them, examined
         # in the dark and by the sound's map read directly at ages fixed beforehand
