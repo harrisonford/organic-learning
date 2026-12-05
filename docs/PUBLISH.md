@@ -643,3 +643,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   six faults of mine found by reading learned structures and lives step by step (the eye's model at the neck's pace,
   the reflex taught at the orbit's stop, eye-place cells learning a bias, the reflex taught through the eye's own
   saccades, a neck that did not feel its stop, a map of places for the neck).
+- **2026-12-04 22:00, two things the person's head does not yet do, found by its own tests**: (1) *transfer to
+  bodies never met, rules fixed* (six bodies, three lives each): absorbed on every life for a weaker eye, a sluggish
+  neck and a narrower orbit; on two lives of three for a stronger neck; NOT for a weaker neck or a stronger eye, where
+  the vestibulo-ocular reflex does not relearn (it stays at twice the true turn, or loses its sign) and ruins the
+  eye's own learning. (2) *The sound map can settle inverted* and stay so: in real rooms (several lives) and in the
+  first life in the Isaac Sim room (gaze on the talker 0.03 in the dark, under its control). Both go in the paper as
+  found if they are not mended; neither is hidden by the lives that work. Also: the experiment now runs in Isaac Sim
+  (the same room behind one interface; its Minimal renderer for an exact picture), at Kris's wish.

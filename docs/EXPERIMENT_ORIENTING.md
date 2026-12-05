@@ -1702,3 +1702,37 @@ modes are set by `/rtx/minimal/mode`.)
   on the talker 0.10) and begun again with this one, the standard protocol (30 minutes with eyes, 30 with eyes and
   ears, tests of 2 minutes), seeds 0, 1, 2 one after another in one unit (`isaac-gaze`; only one Isaac Sim fits in
   the memory): logs out/bench/orient_gaze_isaac_s*.log, about two hours a seed.
+
+**21:47 — the first life in the Isaac Sim room, and the bodies never met.**
+- *Isaac Sim room, seed 0, complete* (83 minutes for the life and its tests; 187,200 pictures; the GPU at 61 C at its
+  hottest): the body is learned from Isaac Sim's picture (the eye's model 0.91 of its true turns, its map 0.62, the
+  reflex 0.48-0.50, the neck's gain 2.4), a little less than in the MuJoCo room at that age (0.80-0.93, 0.8-1.0,
+  0.68-0.92). But this life's sound map came out INVERTED (peak on the talker's side 0.38, r -0.36), and its gaze
+  avoids the talker: 0.04 with both senses and 0.03 in the dark, against 0.08 for the control and 0.11 with the ears
+  off (the MuJoCo room's seed 0: 0.27 in the dark). The experiment runs end to end in Isaac Sim; what it shows first
+  is the inverted state again (real rooms 17:53 and 19:01), now where the talker's place is known. Seeds 1 and 2 are
+  running in turn.
+- *Why a map inverts: read, not guessed* (experiments/orient_gaze_teacher.py, running in the MuJoCo room on three
+  seeds, with the map in the eye's columns and in the head's): at every teaching moment, the talker's direction from
+  the head, the eye's place in its orbit and the seen locus, in ten-minute parts of the life with ears. One thing
+  already clear on paper: with the map in the eye's columns, a talker 10 degrees to the head's left seen by an eye 20
+  degrees to the left is written 10 degrees to the RIGHT; an eye that runs ahead of the neck toward what it hears
+  writes the opposite side. A small fault found on the way in the head-centred map (the locus was written by where
+  the eye was AFTER it acted; a saccade just begun shifted it): mended (`yaw_seen`).
+- *Bodies never met* (the rules fixed beforehand; MuJoCo room, the sound map in the eye's columns; adults' gaze on
+  the talker with both senses 0.29 / 0.33 / 0.28; s0 / s1 / s2 at once → after 10 → 30 → 60 minutes):
+
+  | body | gaze on the talker | what was read of the body | verdict |
+  |---|---|---|---|
+  | eye half as strong | 0.21 / 0.32 / 0.23 → 0.23 / 0.33 / 0.27 → 0.32 / 0.34 / 0.35 → 0.26 / 0.35 / 0.34 | the eye's map 0.44-0.50 at once, 0.73 / 0.89 / 1.08 at 60 | relearned, 3 of 3 |
+  | eye half again as strong | 0.29 / 0.36 / 0.30 → 0.22 / 0.15 / 0.24 → 0.26 / 0.37 / 0.29 → 0.25 / 0.23 / 0.13 | the eye's map 1.33-1.51 → 1.13 / 0.92 / 0.78; the reflex lost its sign in s1 at 10 min and in s2 at 60 | the eye relearned; one life lost its reflex |
+  | neck half as strong | 0.22 / 0.27 / 0.31 → 0.08 / 0.23 / 0.30 → 0.10 / 0.13 / 0.09 → 0.09 / 0.25 / 0.07 | the reflex stays at 2-2.7 times the true turn in s0, the eye's map falls to -0.14 / - / 0.26 | FAILS in 2 of 3: the reflex does not unlearn its old strength, and what it does to the view takes the eye's map with it |
+  | neck half again as strong | 0.29 / 0.36 / 0.29 → 0.30 / 0.35 / 0.33 → 0.31 / 0.35 / 0.21 → 0.29 / 0.30 / 0.11 | - | holds in 2 of 3; one life worsens after 30 min |
+  | neck sluggish | 0.26 / 0.33 / 0.30 → 0.20 / 0.28 / 0.27 → 0.29 / 0.34 / 0.28 → 0.28 / 0.35 / 0.33 | - | holds, 3 of 3 |
+  | orbit narrower | 0.25 / 0.31 / 0.29 → 0.23 / 0.30 / 0.31 → 0.23 / 0.17 / 0.36 → 0.23 / 0.28 / 0.29 | - | holds, 3 of 3 (one dip) |
+
+  So with the rules fixed: three bodies are absorbed on every life, one on two lives of three, and two are not
+  (a weaker neck, a stronger eye): in both the reflex is what breaks (it does not come down from a gain that has
+  become too large, or loses its sign), and a wrong reflex ruins what the eye sees while the neck moves. The reflex
+  learns from nothing, but does not yet relearn. That is the next thing to mend in this head, and it is a failure
+  worth keeping in the record as found.

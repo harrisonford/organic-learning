@@ -74,7 +74,10 @@ class EyeInOrbit(CollicularHead):
             return
         gx, gy = self.grid
         prof = ((sal / sal.max()) ** 8).reshape(gy, gx).max(0)  # the locus's azimuth, in the eye's columns
-        v = np.interp(self.head_cols - self.yaw, self.cell_dx[0], prof, left=0.0, right=0.0)  # written where it is from the head
+        # where the eye WAS when it saw this (21:55: read after the eye had acted, a saccade just begun wrote the locus
+        # that saccade's first step further out)
+        seen_from = getattr(self, "yaw_seen", self.yaw)
+        v = np.interp(self.head_cols - seen_from, self.cell_dx[0], prof, left=0.0, right=0.0)  # written where it is from the head
         n = float(np.linalg.norm(v))
         if n < 1e-6:
             return
@@ -180,6 +183,7 @@ class GazeHead:
             self.floor = level if self.floor is None else min(level, self.floor + 0.002)
             if level < self.floor + 1.0:
                 ild = None
+        e.yaw_seen = win[0]
         sal, snd, sc = e.salience(cm if not neck_busy else np.zeros_like(cm), ild)
         y_before = float(e.yaw)
         cmd_e = e.act(sal, snd)

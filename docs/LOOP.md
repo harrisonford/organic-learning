@@ -3643,3 +3643,8 @@ Still Kris's own:
   Isaac Sim's picture. A suspect to test when seed 0 ends (only one Isaac Sim fits): its walls' fine random marks are
   drawn unfiltered (speckle at the grain of a pixel), where MuJoCo's are filtered; reading the camera twice as fine
   and pooling would mend that. `organic-gaze-bodies-s0..2` at 21-22 of 24 exams.
+- 2026-12-04 22:00 Isaac Sim room seed 0 complete (83 min): body learned, sound map inverted (gaze 0.03 in the dark
+  against control 0.08). Held-out bodies read (18 lives): 3 bodies absorbed on every life, 1 on two of three, 2 fail
+  (weaker neck, stronger eye): the reflex does not relearn. Running: `isaac-gaze` (seeds 1, 2), the teacher's reading
+  in both coordinate schemes `organic-gaze-teach0-s0..2`, `organic-gaze-teach1-s0..2`. Next: the reflex's relearning;
+  the inversion's cause from the teacher's reading; then the swap and bodies again.
