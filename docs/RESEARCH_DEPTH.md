@@ -765,7 +765,7 @@ the right question is what each kept route is good for. The control with pruning
 7. Metabolic state as a gate on consolidation (the body's signals of organic/body.py), with a cheap transient form
    of each change and a costly lasting one.
 
-### D9. Steps 3 and 4 started (2026-12-05 18:05)
+### D9. Steps 3 and 4 started (2026-12-05 17:56)
 
 *The lesion with time* (experiments/orient_depth_lesion.py; `organic-depth-lesion-s0..2`): each of the three adults
 grown with the scaffold has its direct projection destroyed for good and lives on an hour with eyes and ears; dark
