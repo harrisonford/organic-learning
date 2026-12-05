@@ -10,7 +10,8 @@ import numpy as np
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "emergence")
 os.makedirs(OUT, exist_ok=True)
-BG, FG, MUTED, FAINT, BLUE, ORANGE, GREEN = "#0b0c0e", "#f2f4f9", "#a9b0bd", "#26292e", "#3987e5", "#d95926", "#199e70"
+# (2026-12-05, Kris: a paper is white paper; figures in light mode)
+BG, FG, MUTED, FAINT, BLUE, ORANGE, GREEN = "#ffffff", "#14161a", "#5c6470", "#e2e5ea", "#1f6fd1", "#d2541e", "#128a61"
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": FG, "axes.labelcolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": FAINT, "font.size": 15, "font.family": "DejaVu Sans",
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -22,7 +23,7 @@ def save(fig, name):
 
 
 # 1. the ladder: neurons and what each animal does; our head as a line
-A = [("C. elegans", 302, "steers to food"), ("this head", 244, None), ("zebrafish larva", 9e4, "tracks prey\nwith its eyes"), ("fruit fly", 139255, "turns to\na sound"),
+A = [("C. elegans", 302, "steers to food"), ("our model", 244, None), ("zebrafish", 9e4, "tracks prey\nwith its eyes"), ("fruit fly", 139255, "turns to\na sound"),
      ("barn owl", 6.9e8, "re-aims hearing\nby sight"), ("cat", 1.2e9, "joins sight\nand sound"), ("human", 8.6e10, "language")]
 fig, ax = plt.subplots(figsize=(12, 6.2))
 for i, (n, c, lab) in enumerate(A):
@@ -34,7 +35,7 @@ for i, (n, c, lab) in enumerate(A):
         ax.scatter([i], [c], s=260, color=BLUE if i < 4 else ORANGE if i < 6 else GREEN, zorder=3)
         ax.text(i, c * 3.2, lab, ha="center", va="bottom", fontsize=13)
 ax.set_yscale("log"); ax.set_ylim(30, 3e12); ax.set_xlim(-0.6, len(A) - 0.4)
-ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons (units, for the head)")
+ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons (units, for our model)")
 ax.yaxis.grid(True, color=FAINT, lw=1); ax.set_axisbelow(True)
 save(fig, "fig_ladder.png")
 
@@ -119,7 +120,7 @@ fig, ax = plt.subplots(figsize=(14, 7.8)); ax.set_xlim(0, 14); ax.set_ylim(-0.2,
 BW, BH = 2.1, 0.95
 X = [0.2, 2.5, 4.8, 7.1, 9.4, 11.7]
 def box(c, y, text, learned=False, taught=None):
-    ax.add_patch(FancyBboxPatch((X[c], y), BW, BH, boxstyle="round,pad=0.03,rounding_size=0.12", fc="#14161a", ec=BLUE if learned else MUTED, lw=2.4 if learned else 1.3))
+    ax.add_patch(FancyBboxPatch((X[c], y), BW, BH, boxstyle="round,pad=0.03,rounding_size=0.12", fc="#f5f6f8", ec=BLUE if learned else MUTED, lw=2.4 if learned else 1.3))
     ax.text(X[c] + BW / 2, y + BH / 2, text, ha="center", va="center", fontsize=10.5, color=FG)
     if taught:
         ax.text(X[c] + BW / 2, y - 0.2, "taught by " + taught, ha="center", va="top", fontsize=9.5, color=ORANGE)

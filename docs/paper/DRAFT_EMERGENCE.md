@@ -1,15 +1,15 @@
 # Exploring Emergent Intelligence through Organic Learning
 
-**Draft 1 of the emergence paper, 2026-12-05. Not for circulation.** This replaces the language paper
-(DRAFT.md, draft 15) as the paper being written; the language results become a later rung of the same ladder. The full dated record,
+**Draft 1 of the emergence paper, 2026-12-05. Not for circulation.** The full dated record,
 with every number, correction and withdrawn claim, is docs/EXPERIMENT_ORIENTING.md; what may be claimed is kept in
 docs/PUBLISH.md.
 
 ## Abstract
 
-Animals with more neurons do more, and what they do appears in an order: a worm of 302 neurons steers toward food, a
-fish larva of a hundred thousand tracks prey with its eyes, a fly of the same size turns toward a sound, an owl
-re-aims its hearing by sight when its world is shifted, a cat joins sight and sound, a person talks. We ask whether
+Animals with more neurons do more, and what they do appears in an order: the nematode *Caenorhabditis elegans*, with 302
+neurons, steers toward food; a zebrafish larva (*Danio rerio*) of a hundred thousand tracks prey with its eyes; a
+fruit fly (*Drosophila melanogaster*) of the same size turns toward a sound; a barn owl (*Tyto alba*) re-aims its
+hearing by sight when its world is shifted; a cat joins sight and sound; a person talks. We ask whether
 abilities appear the same way in a machine that is grown rather than trained: a learner with local learning rules,
 no backpropagation, no labels and no reward for the ability in question, whose size we raise step by step along that
 ladder of species. This paper is the first rung. A head with a camera, two microphones, an eye that jumps inside the
@@ -21,8 +21,8 @@ brings its gaze to whoever is talking with its camera dark: 0.29 of the talk tim
 control that hears another room. With its ears swapped it looks away from every talker at once (0.02), and by sight
 alone it is back at 0.29 two hours later. It carries to rooms it never lived in, to a second renderer (0.31), to
 recordings of real rooms (0.25 against 0.10) and to bodies it never had. It has 244 units and about 5,500 learned
-connections: fewer units than the worm has neurons. The ability comes in by degrees with size: 0.09 with 64 units
-(its control's level), 0.19 with 84, 0.28 with 108, and no more with 756 (0.31). Typical controllers given the
+connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 108 units and does not
+improve with more. Typical controllers given the
 microphones' geometry, or labels, do better in the dark (0.42 on average) and cannot recover from swapped ears. We report what is given and what is learned, and
 the faults we found on the way, one of which sat under every earlier result.
 
@@ -30,7 +30,7 @@ the faults we found on the way, one of which sat under every earlier result.
 
 *Figure 1, `emergence/fig_ladder.png`, is the picture this paper starts from.* Across animals, counted neurons run
 over nine orders of magnitude, and abilities are not spread evenly along them. Some are there with a few hundred
-neurons (moving toward what is good: *C. elegans*, 302). Some need about a hundred thousand (tracking prey with the
+neurons (moving toward what is good: the nematode *Caenorhabditis elegans*, 302 in the adult hermaphrodite). Some need about a hundred thousand (tracking prey with the
 eyes: the zebrafish larva; turning toward a sound: the fruit fly, 139,255 neurons in its brain). Some are known
 only from brains of hundreds of millions and more (the barn owl, about 690 million, hunts in the dark by hearing and
 realigns its map of sound to its eyes when prisms shift its view; the cat, 1.2 billion, joins sight and sound in one
@@ -47,48 +47,40 @@ the controls (a newborn, a learner with its learning switched off, a head fed an
 over the learner's life with no signal that names it; (3) it generalises: to rooms, people and voices never met,
 after a sense is taken away or changed, after the body changes.
 
+There is another way to say what is at stake. The strongest systems of today are tall and narrow: one plays chess
+better than any person and does nothing else. Nervous systems are the other way about: at every size they do many
+things at once, and a larger one does more things and does each better. Training for an ability raises one column.
+A learner in which abilities emerge as it grows is a way to gain height without giving up breadth: to scale
+horizontally as well as vertically. This paper measures one ability at one rung; the claim to breadth rests on the
+rungs that follow.
+
 The plan is a ladder, each rung a species' ability and the size at which animals show it: orienting first (this
-paper), then the senses joined and re-aimed, then recognising, then the stage where our earlier work on hearing and
-speaking belongs (the language learner of 25,000 units reported before: its results stand as they were, and its
-place on the ladder is a later rung). At every rung the same three questions: does it emerge, does it generalise,
+paper), then the senses joined and re-aimed, then recognising, and on toward language. At every rung the same three questions: does it emerge, does it generalise,
 and how large did the learner have to be.
 
 ## 2. The first rung: a head that orients
 
 **The body.** A camera (113 by 80 degrees), two microphones 18 cm apart, an eye that is a window of 60 by 40
 degrees moving inside the camera's frame (within 26 degrees aside and 20 up or down of the frame's middle, as an
-eye in its orbit), and a neck that pans and tilts slowly (60 degrees a second at most, tilt to 40 degrees). This is
-a person's head, not an owl's: the eye moves fast and far, the neck follows.
+eye in its orbit), and a neck that pans and tilts slowly (60 degrees a second at most, tilt to 40 degrees). As in a person, the eye moves fast and the neck follows.
 
-**What is given** (the layout, as a newborn's is laid out before birth):
+**What is given and what is learned.** Each part is born rough, as a newborn's is laid out before birth, and is
+tuned by the head's own movement. Nothing is learned with a label or a reward.
 
-| given | what it is |
-|---|---|
-| a map of 160 sites over the eye's window, each holding a motor command | born as a rough topography with a third of the right strength, and noise |
-| competition on the map, and movements as saccades | a site must stand out for 0.2 s; then a jump; nothing seen during the jump drives or teaches |
-| a drive to look at what changes | the map's input from the eye is change, not objects |
-| spontaneous saccades | a jump in a random direction, then a hold of about 0.6 s |
-| 32 "direction cells" on the ears | random mixtures of the level difference between the ears in 16 bands; not tuned to anything |
-| the neck follows the eye | when the eye rests far from the middle of its orbit, the neck turns toward where it looks |
-| a reflex path from neck to eye | present at birth at a third of its strength (as the vestibulo-ocular reflex is present before sight) |
-| the neck feels how far it has turned | a sense, as a servo's angle or the neck's muscle spindles |
-
-**What is learned**, all by local rules from the head's own movement, none with a label or a reward:
-
-| learned | from what |
-|---|---|
-| each site's command (the eye's motor map) | what its own saccades did to the view |
-| a forward model of the eye's movement | the slip of the picture that its own command does not explain |
-| the reflex's strength | the slip left while the neck turns |
-| the neck's gain | the turn felt against the command sent |
-| where sounds are (a map from direction cells to sites) | what is seen changing while something sounds: sight teaches hearing, by coincidence |
+| part | given at birth | learned, and from what |
+|---|---|---|
+| the map: 160 sites over the eye's window, which compete; the winner moves the eye | a rough layout; each site's command a third of the turn it should make | each site's command, from what its own saccades did to the view |
+| the eye | it moves in jumps, makes spontaneous ones, and is drawn to what changes | what its own movement does to the picture, from the slip its command does not explain |
+| the reflex from neck to eye | there, at a third of its strength | its strength, from the slip left while the neck turns |
+| the neck | it follows the eye when the eye rests far from the middle; it feels how far it has turned | its gain, from the turn felt against the command sent |
+| the ears | 32 direction cells, random mixtures of the level difference in 16 bands, tuned to nothing | where sounds are on the map, from what is seen changing while something sounds |
 
 The motion signal that teaches the first three is a pair of mirrored correlators (Hassenstein and Reichardt's
 detector), which answers exactly nothing on a still picture. That sentence cost us a night; see section 6.
 
 **Its size, counted.** 160 sites, 32 direction cells, 32 ear channels, and 20 motor and model units: 244 units,
 and 5,476 learned connections. A unit here is a rate unit, not a neuron, and stands for many. Counted as it is, the
-head sits below the worm on Figure 1.
+head sits below *C. elegans* on Figure 1.
 
 ### The units and their dynamics
 
@@ -418,7 +410,9 @@ is, if anything, slightly lower than in the five good lives before (0.29 against
 ## 8. Next
 
 The real neck (two servos, a camera, two microphones), where the pictures are not drawn by us; the sizes below and
-above this head; and the next rung of the ladder, where sight and sound are joined for more than turning.
+above this head; a learner whose number of stages between sense and muscle is grown, not set; and the next rung of
+the ladder, where sight and sound are joined for more than turning. We have also made advances on a later rung,
+language (hearing and speaking), which will be reported on their own.
 
 ## Statement on the use of AI
 
