@@ -655,7 +655,7 @@ out/bench/probe_faces_head2_people_s*.log). The statements of 6.6 stand: with bo
 talker than without the answer; the outcome signal present in a tenth or more of the saccades that land on a
 talker facing the head; and the cost: more time on silent people who face the head.
 
-### 6.12 Read: lighter loads on the neck; the face answer over the middle of the field (2026-12-06 11:35)
+### 6.12 Read: lighter loads on the neck; the face answer over the middle of the field (2026-12-06 11:34)
 
 *Loads of 1.5 and 2* (out/tmp/probe_load.py; the kept adults of 6.7 wake with a heavier neck and live on;
 camera dark, time fatigued at once / after 10 / after 30 minutes):

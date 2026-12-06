@@ -44,7 +44,7 @@ default of experiments/orient_gaze.py), `SAC_SUM` 1 (default), levels. State of 
 | the plug with mammalian timing and with levels (map where the eye looks) | 6 running (v2plugM, v2plugL); to be run on the standard head after |
 | everything else in the first table | to run, on the standard head only |
 
-**2026-12-06 11:35.** Read on the standard head: seven standard lives (dark 0.37-0.44, mean 0.40; controls
+**2026-12-06 11:34.** Read on the standard head: seven standard lives (dark 0.37-0.44, mean 0.40; controls
 0.09-0.14) and the swap on four (all back at the 120-minute examination, 0.30-0.41; later than on the
 comparison head). Read on the comparison head: the swap (four of four by 120 minutes) and the plug with a
 person's ears. **Mind the ladder's reordering of 11:30** (docs/RESEARCH_LADDER_PREY.md): the first rung becomes

@@ -3068,7 +3068,7 @@ the same throughout (r 0.39-0.51). The owl's ears are no longer needed for this 
 further than with the first draft's head, 0.22-0.26 against 0.14-0.23 at two hours: not explained, one set
 of three.)
 
-### 2026-12-06 11:35 — the standard head: seven lives, and the swap to 120 minutes
+### 2026-12-06 11:34 — the standard head: seven lives, and the swap to 120 minutes
 
 The paper's standard head since 08:50 (the build-up, the sound's map in the head's coordinates with the shift
 by the eye's place given, a person's ears). `organic-std-swap-s3..6`, with v2levelsHC_s0..2 of 08:41:

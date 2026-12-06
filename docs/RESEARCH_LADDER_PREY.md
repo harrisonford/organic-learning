@@ -143,3 +143,66 @@ sets gains on what the map answers to and on how readily the head moves, not a r
 targets; what improves with experience is the hunt's efficiency; one's own kind comes later and promotes
 feeding as much as it competes with it.
 
+## 9. Design note for stage 1: a hunter that looks (2026-12-06 11:36; nothing built yet)
+
+The head is the standard head as it stands. What changes is the world, and that the head now has a need.
+
+**The world (given; properties of the room, of which the head has no word).**
+- The same room and furniture; no people. Three prey at a time: small things (a few centimetres) that move in
+  bouts, stopping and starting, anywhere in the room and at heights around the head's own (as an insect in a
+  room: the larva's prey moves in bouts too, Trivedi & Bollmann 2013).
+- Some prey sound while they move (a buzz, not speech: a noise with its own colour, on while the prey moves);
+  some are silent; the share is a property of the room that can be changed (0, a half, all).
+- *Catching.* Looking counts as hunting (Kris, section 8): a prey is caught when the gaze has held it in the
+  fovea, in both axes, for a second, and it is within reach (a toad snaps at what is centred and near). It
+  then vanishes and another appears somewhere else a little later. Being caught is the room's rule; the head
+  has no strike.
+
+**The body's economy (given).**
+- One store of energy. It falls slowly with time (living costs), and with the neck's effort (organic/body.py,
+  as now: the eye's saccades are cheap, the neck is not); it rises by a fixed amount with each prey caught.
+- Hunger is how empty the store is. Fatigue and ache are as in organic/body.py.
+
+**What hunger does (given, and only as the literature has it: a state that sets gains).**
+- It lowers the level at which a place on the map must stand out before the eye goes to it, and raises how
+  often the head moves with nothing in view; a full store does the opposite (Filosa et al. 2016: hunger shifts
+  a larva from avoiding to approaching small things and recruits more of the tectum's prey cells; the worm
+  roams more when starved).
+- A lasting ache counts for less while hungry (Alhadeff et al. 2018), its sharp onset as much as ever.
+- It does not pick targets, and there is no reward that teaches: nothing changes a synapse because a prey was
+  eaten.
+
+**What is learned (as now, by the rules the head already has).** The eye's map and its forward model, the
+reflex, the neck's gain, the map of sound from what is seen moving while it buzzes, and the eye's range before
+the neck follows. The range's rule (RESEARCH_VALUE_AND_COST.md 6.2-6.7) gets the cost it lacked: against the
+neck's fatigue and ache now stands prey lost while the eye waited at the edge of its orbit, weighed by hunger.
+Two costs that can balance inside the orbit, and move with hunger and with the neck's load.
+
+**What is not given.** No measure of "catches" reaches the head; no label of where a prey is; nothing says a
+buzz belongs to a prey (sight teaches the ears, as before).
+
+**What will be measured, fixed before building.** By sense (both, sight alone, camera dark, the control that
+hears another room), at ages fixed beforehand (10, 30, 60, 120 minutes of the life with both senses), three
+sizes, the classical controller beside it in the same rooms and the same body:
+1. prey caught a minute (needs sight: both axes), and its course over the life: the "hunting made better by
+   experience" of the larva, expected to rise from the newborn's;
+2. the share of time a sounding prey is within 15 degrees of the gaze in azimuth, in the dark (the measure of
+   every result so far, so that the two worlds can be compared), and the gaze's height error with the camera
+   on (the external review's first point);
+3. whether the head feeds itself: the store over the life, energy taken in against energy spent;
+4. the neck: travel, time fatigued and aching, per prey caught;
+5. hunger held high and held low in copies of one adult: saccades a minute, the eye's range, catches, neck
+   travel. Stated now: hungry heads move more and catch more at more fatigue; fed heads rest; the range is
+   narrower hungry than fed, and wider under a heavier neck, and comes back when the load or the hunger does
+   (the criterion the review asks for);
+6. the ears swapped and one ear plugged, as before.
+
+**Named as it is.** A hunter that fixates without approaching is the mantis's and the toad's way, or a held
+head; it is not an early fish (section 1). Prey that is heard as well as seen is the robot's second sense and
+unusual at this scale (section 2). Both go in the paper's table of what is given.
+
+**Order of building.** (1) `organic/prey_room.py`: the room with prey (movement, buzz, labels, the rule of
+catching), behind the same interface as the room with people, so the head and its examinations run unchanged;
+a look at its pictures and sounds. (2) The store, hunger and its gains in the head, off unless set. (3) Lives:
+first without hunger's effects (does the standard head hunt at all, by sense), then with them.
+

@@ -4277,4 +4277,14 @@ Still Kris's own:
   what is given and learned; what is measured, by sense and with the classical controller beside it), then
   the prey world as an option of organic/sim_room.py; meanwhile read `organic-probe-fh3-people-s0..2`, the
   load probe and the standard lives (std_s3..6), and answer the external review's points in order.
+- 2026-12-06 11:36 Read and recorded (EXPERIMENT_ORIENTING.md 11:34; RESEARCH_VALUE_AND_COST.md 6.12; PUBLISH
+  11:34): seven standard lives (dark 0.37-0.44) and the swap on the standard head (four of four back at 120
+  minutes, later than the comparison head); lighter loads (the wider range spares the neck at every load,
+  nothing changes with time: the range is at its stop); the face answer over the middle of the field (the
+  eye reaches faces and holds them; no gain on the talker): faces parked for the later rung. **Design note
+  for stage 1** written: docs/RESEARCH_LADDER_PREY.md section 9 (the prey world, catching by looking, one
+  store of energy, hunger as a state that sets gains, what is measured). Nothing runs. **Next**:
+  `organic/prey_room.py` (step 1 of section 9's order), a look at its pictures and sounds, a first life of
+  the standard head in it; then the store and hunger; the external review's points as they come up (the gaze
+  in two axes is point 1 and is in the design's measures).
 
