@@ -4324,4 +4324,14 @@ Still Kris's own:
   follow-up saccades toward what still moves near the fovea, (b) a hold that lasts seconds and yields to
   hunger, (c) cells for small dark moving things; the hunger cell made explicit as a unit with its given
   modulatory synapses (it is two constants in the code now), and drawn in the architecture figure.
+- 2026-12-06 13:14 Read the six lives with a store and hunger (docs/RESEARCH_LADDER_PREY.md section 14): with
+  half the prey buzzing the heads feed themselves (never empty more than 3 minutes; 30-49 prey in the hour
+  with ears); with all buzzing they are empty 29-41 minutes of 60. The learned range ends inside the orbit
+  (22.0, 16.0, 17.4) in the half-buzzing room. A bearing of 0.77 with nothing caught (the gaze 38-55 degrees
+  off in height) shows the azimuth measure's blind side. **Running**: `organic-probe-hunger-s0..2`
+  (out/tmp/probe_hunger.py: copies of the kept adults store_s0..2 with hunger held at 0.1, 0.5, 0.9, twenty
+  minutes of life, then examined; logs out/bench/probe_hunger_s*.log; about 45 min). **Next**: read it; the
+  need cell made explicit as a unit (hunger is two constants in the code); for sight: quicker follow-up
+  saccades, a hold that yields to hunger, cells for small dark moving things; the gaze's height (the neck's
+  tilt drifts; nothing brings it level); the classical controller in the prey room.
 

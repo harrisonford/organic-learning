@@ -376,3 +376,37 @@ fovea comes sooner (the larva's bouts; a chain, not a new decision each time); (
 was just seen keeps its hold for seconds while nothing else calls (the toad's facing), and gives it up sooner
 when hungry; (c) cells for small dark moving things, with their own level.
 
+## 14. The first lives with a store and hunger (2026-12-06 13:14)
+
+`organic-store-half-s0..2`, `organic-store-all-s0..2` (STORE=1, RANGE=1; half an hour with eyes, an hour with
+eyes and ears; the store every ten minutes, born at 0.6):
+
+| | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 min | prey eaten by 30 / 60 / 90 | minutes empty | the range at the end |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| half buzz, seed 0 | 0.48 | 0.50 | 0.30 | 0.20 | 0.27 | 0.05 | 0.26 | 0.44 | 0.64 | 9 / 25 / 58 | 3 | 22.0 |
+| seed 1 | 0.49 | 0.50 | 0.46 | 0.57 | 0.87 | 0.93 | 0.79 | 0.86 | 0.64 | 12 / 41 / 50 | 0 | 16.0 |
+| seed 2 | 0.42 | 0.42 | 0.38 | 0.34 | 0.25 | 0.37 | 0.12 | 0.14 | 0.16 | 10 / 25 / 40 | 0 | 17.4 |
+| all buzz, seed 0 | 0.48 | 0.36 | 0.40 | 0.00 | 0.00 | 0.05 | 0.00 | 0.00 | 0.00 | 10 / 23 / 34 | 40 | 24.0 |
+| seed 1 | 0.49 | 0.50 | 0.46 | 0.10 | 0.00 | 0.13 | 0.00 | 0.01 | 0.00 | 12 / 36 / 45 | 29 | 23.9 |
+| seed 2 | 0.42 | 0.42 | 0.38 | 0.08 | 0.01 | 0.03 | 0.00 | 0.01 | 0.04 | 10 / 21 / 29 | 41 | 24.0 |
+
+Against what was stated at 12:21. (1) Half the prey buzzing: the store falls through the eyes' half hour
+(to 0.30-0.46; I said 0.2-0.3) and the heads then feed themselves through the hour with ears: none is empty
+for more than three minutes, they eat 30 to 49 prey in that hour against 9 to 12 in the half hour before, and
+the three courses differ as three animals' would (one nearly starves at an hour and recovers to 0.64, one is
+full by an hour, one drifts down to 0.16). **Held.** (2) All prey buzzing: the store is gone within ten
+minutes of the ears being taught and the heads are empty 29 to 41 of the 60 minutes. **Held**, as the failure
+it was stated to be: hunger makes a head that jumps too much jump more, and its neck spends three times the
+energy (3.0-3.3 of the store against 0.6-1.2) for fewer prey. The fatigued neck widens the range to its stop
+(24) and that is not enough. (3) The range ends at 22.0, 16.0 and 17.4 in the half-buzzing room: for the
+first time inside the orbit and not at a stop, in the lives where hunger weighs the eye's side of the rule.
+Whether it is narrower hungry than fed cannot be read across three lives; the test with hunger held in copies
+of one adult is running (`organic-probe-hunger-s0..2`, out/tmp/probe_hunger.py).
+
+*Also in these logs, and a caution about the measure.* In the dark the bearing on a sounding prey is 0.56,
+0.77 and 0.53, and prey caught in the dark are 0.06, 0.00 and 0.56 a minute. Seed 1 has the best bearing ever
+seen (0.77) and catches nothing: its gaze is 38 to 55 degrees off in height. This is the external review's
+first point in one line: a bearing can be right while the eye looks far over the thing. Catching (both axes)
+is the measure that cannot be fooled this way, and the gaze's height is what this head has no sense for
+(these ears tell none) and no steady habit of (its neck's tilt drifts).
+
