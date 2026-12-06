@@ -4144,7 +4144,7 @@ Still Kris's own:
   probe and the sweep; from the sweep, build part 5 (the range learned from two opposed signals: the neck's
   effort raises it, a saccade cut short by the orbit's edge lowers it) or record why not; record in
   RESEARCH_VALUE_AND_COST.md; then parts 2-3.
-- 2026-12-06 07:58 Kris asked what "no gain, left off" means for the habituation (part 1), so that no
+- 2026-12-06 07:54 Kris asked what "no gain, left off" means for the habituation (part 1), so that no
   biological feature is cut that could matter later. Answer and rule applied (memory organic-biology-decides):
   nothing is cut; `habit_tau` is in organic/orient.py. It was read only as a switch on adults raised without
   it, at one size, with two pairs of times that are ours. It is not to be judged by that: **queued**, when the
