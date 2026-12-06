@@ -158,6 +158,13 @@ if __name__ == "__main__":
         SRF.WORLD["faces"] = True
         h.face_sense = E("FACE_SENSE") == "1"
         res["faces"] = {"in the room": True, "felt by the head": h.face_sense}
+    if E("STORE"):
+        # (2026-12-06 11:46; docs/RESEARCH_LADDER_PREY.md section 9) STORE=1: the head has a store of energy and so a
+        # hunger. Given, as properties of the body: what living costs a minute (STORE_BASAL), what the neck's
+        # movement costs a minute at full effort (STORE_MOVE), what a prey gives (STORE_PREY), and the store at birth
+        h.store = {"E": float(E("STORE_BORN", 0.6)), "basal": float(E("STORE_BASAL", 0.03)), "move": float(E("STORE_MOVE", 0.03)), "prey": float(E("STORE_PREY", 0.05)),
+                   "eaten": 0, "spent_moving": 0.0, "t": 0.0, "log": []}
+        res["store"] = {k: h.store[k] for k in ("E", "basal", "move", "prey")}
     if E("RANGE") or E("JOINT"):
         # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) JOINT=1: the head carries the neck's
         # body as afferents (nothing acts on them); RANGE=1: and learns from them how far the eye goes alone
@@ -257,6 +264,10 @@ if __name__ == "__main__":
             live(h, Room(SEED + 1), EARS_MIN)
     keep("adult", h)
     test("lived with eyes and ears, tested with both", h, res)
+    if getattr(h, "store", None) is not None:
+        res["store course"] = {"store and prey eaten so far, a reading a minute": h.store["log"], "eaten": int(h.store["eaten"]), "spent moving": round(h.store["spent_moving"], 3),
+                               "minutes empty": int(sum(1 for s, _ in h.store["log"] if s <= 0.001))}
+        say("store course", res["store course"])
     test("the same adult, ears off", h, res, hearing=False)
     test("camera dark", h, res, vision=False)
     test("control: camera dark, ears in another room", h, res, vision=False, wrong_ears=True)

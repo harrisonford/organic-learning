@@ -502,7 +502,15 @@ class CollicularHead:
             self.ei_E = E
             if E.max() > 0:
                 bump = E
-        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > 4 * np.median(e) + 0.05):
+        # (2026-12-06 11:46; docs/RESEARCH_LADDER_PREY.md section 9) `hunger` (0 fed to 1 empty; absent: a head with no
+        # store, as every head before): a state that sets gains and picks nothing. It lowers the level at which a
+        # place must stand out before the eye goes to it and shortens the holds between spontaneous saccades; a
+        # full store does the opposite (hunger shifts a larva from avoiding to approaching small things and
+        # recruits more of the tectum's prey cells: Filosa et al. 2016; the starved worm roams). At 0.5 nothing is
+        # changed.
+        hg = getattr(self, "hunger", None)
+        kh = 1.0 if hg is None else 1.5 - float(hg)
+        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * np.median(e) + 0.05) * kh):
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
@@ -533,7 +541,7 @@ class CollicularHead:
                 ang = self.rng.uniform(0, 2 * np.pi)
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_burst = self.T_REF
-                self.babble_left = self.T_REF + float(self.rng.exponential(0.6))
+                self.babble_left = self.T_REF + float(self.rng.exponential(0.6)) * kh  # hungry: shorter holds, more searching
             self.babble_burst = getattr(self, "babble_burst", 0.0) - self.dt
             cmd = self.babble_cmd if self.babble_burst > -1e-9 else np.zeros(2, np.float32)
         else:

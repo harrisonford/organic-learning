@@ -434,6 +434,23 @@ class GazeHead:
             # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) a room with prey: the gaze of this step is
             # the hunt (the room's rule decides what is caught; the head is told nothing unless it has a store)
             self.caught_now = room.hunt(e.yaw, e.pitch)
+        st = getattr(self, "store", None)
+        if st is not None:
+            # (2026-12-06 11:46; docs/RESEARCH_LADDER_PREY.md section 9) one store of energy: it falls with time and
+            # with the neck's movement and rises with each prey caught; hunger is how empty it is. It moves only
+            # while the head lives (in an examination it stays as it was, or at `hunger_clamp`). Nothing is taught
+            # by eating: hunger is a state that sets gains (organic/orient.py `hunger`) and weighs the two costs of
+            # the eye's range below.
+            if learn:
+                eff = float(np.abs(self.vn).sum()) / 120.0  # the neck's effort this step, as organic/body.py counts speed
+                st["E"] = float(np.clip(st["E"] - dt / 60.0 * (st["basal"] + st["move"] * eff) + st["prey"] * getattr(self, "caught_now", 0), 0.0, 1.0))
+                st["eaten"] += getattr(self, "caught_now", 0)
+                st["spent_moving"] += dt / 60.0 * st["move"] * eff
+                st["t"] += dt
+                if st["t"] >= 60.0 * (len(st["log"]) + 1):  # the store's course, a reading a minute
+                    st["log"].append((round(st["E"], 3), st["eaten"]))
+            clamp = getattr(self, "hunger_clamp", None)
+            e.hunger = float(1.0 - st["E"]) if clamp is None else float(clamp)
         body = getattr(self, "body", None)
         if body is not None:
             # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) the neck's body (organic/body.py:
@@ -453,6 +470,14 @@ class GazeHead:
                 # end in every life within the eyes' half hour, whatever the neck did
                 a_neck = float(body.chan[0, 1] > 0.5) + float(body.chan[0, 2] > 0.0)
                 a_eye = 1.0 if abs(e.yaw) >= self.orbit[0] - 2.0 else 0.0
+                hg = getattr(e, "hunger", None)
+                if hg is not None:
+                    # (2026-12-06 11:46) with a store: a lasting ache counts for less while hungry (hunger suppresses
+                    # lasting pain and leaves sharp pain: Alhadeff et al. 2018), and the eye held at the edge of its
+                    # orbit (prey beyond it are lost) counts by how hungry the head is. At hunger 0.5 the rule is
+                    # the one of 09:11; fed, the range widens and the neck rests; hungry, it narrows and the neck works.
+                    a_neck = float(body.chan[0, 1] > 0.5) + float(body.chan[0, 2] > 0.0) * (1.0 - float(hg))
+                    a_eye *= 2.0 * float(hg)
                 self.EYE_ONLY = float(np.clip(self.EYE_ONLY + dt / 60.0 * 3.0 * (a_neck - a_eye), 5.0, self.orbit[0] - 2.0))
         return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}
 
@@ -469,4 +494,5 @@ class GazeHead:
 "eye_model_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if len(P) > 30 else None,
                 "neck_gain_yaw": round(float(self.Wn[0, 0] * 60.0 * self.neck_gain * self.T_NECK), 2),
                 "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None,
-                **({"eye_only_range": round(float(self.EYE_ONLY), 1)} if getattr(self, "body", None) is not None else {})}
+                **({"eye_only_range": round(float(self.EYE_ONLY), 1)} if getattr(self, "body", None) is not None else {}),
+                **({"store": round(self.store["E"], 3), "eaten_in_life": int(self.store["eaten"])} if getattr(self, "store", None) is not None else {})}
