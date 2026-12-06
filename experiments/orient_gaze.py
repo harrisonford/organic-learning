@@ -260,15 +260,34 @@ if __name__ == "__main__":
                 "one ear plugged": lambda g: SRM.BODY.update(ear_gain=(0.316, 1.0)),
                 "a magnifying lens": lambda g: SRM.BODY.update(fovy=65.7)}
         import organic.sim_room as SRM
+
+        def by_kind(g, label):
+            # (2026-12-06 04:37) with ears that give timing beside level: the share of the map's synaptic weight on
+            # the cells of level, and the sound's map read with each kind of cell alone (its correlation with the
+            # talker's direction from the head), in the body as it now is: on which cells the map has come to rest
+            nl, A = g.eye.Wd.shape[0], g.eye.A
+            if A.shape[0] <= nl or getattr(g.eye, "scaffold", None) is not None:
+                return
+            out = {"share of the weight on the cells of level": round(float((A[:nl] ** 2).sum() / ((A ** 2).sum() + 1e-12)), 3)}
+            for k, rows in (("cells of level alone", slice(nl, None)), ("coincidence cells alone", slice(0, nl))):
+                g2 = copy.deepcopy(g)
+                g2.eye.A[rows] = 0
+                out[k] = sound_map(g2, 23_000 + 100 * SEED).get("r_from_the_head")
+            res[f"{label}: the map by kind of cell"] = out
+            say(f"{label}: the map by kind of cell", out)
+
         for bi, name in enumerate(E("BODIES").split(",") if E("BODIES") != "all" else list(BODY)):
             hc, age = copy.deepcopy(h), 0.0
             SRM.BODY.update(SRM.BODY_BORN)
+            by_kind(hc, f"{name}: before")
             BODY[name](hc)
             test(f"{name}: at once", hc, res)
+            by_kind(hc, f"{name}: at once")
             for a in [float(x) for x in E("BODY_AGES", "10,30,60").split(",")]:
                 live(hc, Room(SEED + 40 + 10 * bi + int(age)), a - age)
                 age = a
                 test(f"{name}: after {a:g} min", hc, res)
+                by_kind(hc, f"{name}: after {a:g} min")
         SRM.BODY.update(SRM.BODY_BORN)
     if E("ROOM") == "isaac":
         import organic.isaac_room as IR

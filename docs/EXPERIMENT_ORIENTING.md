@@ -2780,3 +2780,13 @@ left alone, as plugged ferrets and people come to rest on the cue their plug lea
 King 2013; Kumpik, Kacelnik & King 2010, above). Not read yet: the synapses' weights on the two kinds of cell
 before and after, which would show the reweighting itself; and the eye-centred map, where the first plug lives
 ran. Three lives a kind.
+
+*Running, stated before (2026-12-06 04:40)* (`organic-gaze-plugkind-s0..2`; out/tmp/plug_kind_lives.sh; logs
+out/bench/orient_gaze_plugKind_s*.log; about an hour and a half): the same three lives with timing and levels,
+the sound's map read by kind of cell before the plug, at once and at each age (experiments/orient_gaze.py
+`by_kind`: the share of the map's synaptic weight on the cells of level; the map's correlation with the talker's
+direction read with the cells of level alone and with the coincidence cells alone, in the plugged body). A head
+can come back two ways. If it leans on the cells the plug leaves alone, the coincidence cells alone read
+throughout as before the plug, the cells of level alone read wrong at once and stay wrong or lose their share
+of the weight. If it rewrites its level synapses, the cells of level alone come back to reading right. The
+first is what plugged animals are reported to do; nothing in the head prefers either.
