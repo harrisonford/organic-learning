@@ -898,3 +898,18 @@ of all in staying on a talker once found, toward the classical controller's leve
 the same timing; the mammal's code, being two broad cells a band, should add less. If the owl's code does not
 help, the map's own grain (3.75 degrees a site, read as two rows) or the body is the limit, as the gap analysis
 suggested for two adults of three.
+
+### D13. The owl's ears do not raise orienting; the rest of the day's readings (2026-12-05 21:15)
+
+- *Ears with timing, the owl's code* (three lives): dark 0.30, 0.28, 0.28 (controls 0.06, 0.08, 0.11); the sound's
+  map read directly, side right 0.74, 0.69, 0.84, r with the talker's place 0.56, 0.48, 0.72. **No better than with
+  levels alone** (0.27-0.31; side 0.71-0.87). What was said beforehand for this case: then the limit is the map or
+  the body. The first thing to rule out is ours: the sound's map is written in the eye's coordinates while the ears
+  sit on the head, and the eye wanders up to 26 degrees in its orbit; a place code cannot be sharper than that
+  wander unless the eye's place is taken into account, and the bound of D12 was measured from the head. With ears
+  that could not tell places apart this did not matter (the head-centred map gave the same as the eye-centred one
+  this morning); with ears that can, it may be the whole of it. Running: the owl's ears with the map kept in the
+  head's coordinates (`organic-gaze-earshc-s0..2`, HEAD_CENTRED=1). The mammal's code is running too.
+- *A plentiful supply* (0.1): dark 0.24, 0.19, 0.25; with the route through the units between cut 0.24, 0.26, 0.31;
+  with the direct cut 0.20, 0.05, 0.19. A milder form of the scarce case: sharing by strength alone costs.
+- *The taught head's lesion, at an hour*: 0.15, 0.18, 0.13 (controls 0.07, 0.11, 0.10). No recovery.

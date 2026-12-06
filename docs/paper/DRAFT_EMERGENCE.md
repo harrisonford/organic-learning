@@ -189,9 +189,10 @@ A newborn scores 0.08 to 0.12. With the camera dark the adult is on the talker t
 control, on six lives of six; a second set of six lives with the sound's map kept in the head's coordinates gives
 0.27 to 0.29 against 0.07 to 0.14. Read directly, the learned map points to the talker's side in 0.71 to 0.87 of
 readings. Nothing in the head was told what a voice is or where one was. Examined in the dark as its life with
-ears goes on (three lives, at ages fixed beforehand), it is at chance (0.08) before any sound, at 0.16 to 0.24
-after two minutes and at 0.28 to 0.29 at thirty; not smoothly: one life passes below chance at five minutes, its
-map pointing the wrong way for a while, and is back by fifteen.
+ears goes on (nine lives, at ages fixed beforehand), it starts at chance (0.07 to 0.12), is above it within two to
+ten minutes, reaches its level by 10 to 45 minutes and stays there to four hours (0.27 to 0.34 at 240 minutes,
+three lives); not smoothly: two lives pass below chance at five minutes, their map pointing the wrong way for a
+while, and are back by ten to fifteen.
 
 **A sense taken away.** Cut the camera of an adult and it orients as well by ear (0.27 to 0.31) as with both
 senses (0.28 to 0.33). Cut its ears and it falls to 0.09 to 0.14: in this room, orienting to a talker is done by
@@ -353,12 +354,13 @@ map's sites and the ears' direction cells scaled together; everything else as it
 | 96 (12 x 8) | 24 | 172 | 2,532 | 0.28 / 0.08, 0.32 / 0.07, 0.18 / 0.12 | 3 of 3 (one weakly) |
 | 360 (24 x 15) | 48 | 460 | 18,036 | 0.32 / 0.07, 0.30 / 0.08, 0.28 / 0.13 | 3 of 3 |
 | 2,560 (64 x 40) | 128 | 2,740 | 332,836 | 0.31 / 0.07, 0.32 / 0.10, 0.31 / 0.12 | 3 of 3 |
+| 5,760 (96 x 60) | 192 | 6,004 | 1,117,476 | 0.28 / 0.07, 0.28 / 0.08, 0.28 / 0.10 | 3 of 3 |
 
 (*Figure 5, `emergence/fig_size.png`*.) With 64 units the head learns part of its body (its eye's map asks for 0.69
 to 0.78 of the right turn) but does not come to look at a talker: in the dark it is at its control. With 108 it
 does, as well as with 244. With 84, between them, one life orients as well as the larger heads and two do so weakly
 (about one and a half times their control). So in this room the ability comes in between 64 and 108 units, by
-degrees and by lives, not at one size. And above it, size adds nothing here: from 108 units to 2,740 the head stays
+degrees and by lives, not at one size. And above it, size adds nothing here: from 108 units to 6,004 the head stays
 at the same level (0.28 to 0.31 on average), and the larger ones are slower to calibrate their eye (more sites,
 each taught less often). Two
 things grow together between those sizes, the map's grain (15 against 7.5 degrees a site) and the ears' direction

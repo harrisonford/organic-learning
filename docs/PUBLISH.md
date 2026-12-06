@@ -730,3 +730,28 @@ organic learner behaves and what each part does, measured honestly, not a score.
      weeks; people mostly do not adapt to swapped ears without training); rates here are set for an hour's life.
   Films for the team: MuJoCo (head's camera and the room from above) and Isaac Sim (the room from outside), seven
   scenes each; silent (the voices are not published).
+- **2026-12-05 21:15, the day's additions to the orienting paper (docs/EXPERIMENT_ORIENTING.md 12:43-20:26;
+  docs/RESEARCH_DEPTH.md)**. What may be said:
+  1. *Size*: level from 108 to 6,004 units (0.26-0.31 on average at 108, 172, 244, 460, 756, 2,740, 6,004; three
+     lives a size, six at 244). Varying the map's sites and the direction cells one at a time: neither alone sets
+     the smallest size.
+  2. *The life's course*: nine lives examined in the dark at ages fixed beforehand; above chance within 2-10
+     minutes of hearing, at their level by 10-45 minutes, level to four hours (three lives). Not a rate.
+  3. *The gap to the classical controller* (three adults): an ideal body under the head's hearing adds 0.08 on
+     each; the classical hearing on the head's body adds 0.05, 0.13, 0.06. Both parts, neither the whole.
+  4. *What is in the ears* (offline, ridge regression, a third held out; one adult's rooms): the talker's place read
+     linearly from the level difference in 16 bands R² about 0.5-0.64; a place field straight ahead 0.00-0.12; from
+     coincidence at delays in each band 0.64. **A measure of the input, not of the head.**
+  5. *Depth* (docs/RESEARCH_DEPTH.md D5-D12): a measure of depth on the head's own wiring (newborn: no route from
+     ear to muscle; adult: 3 synapses to the eye's motor, 4 to the neck's). A head born with a second, longer route
+     (64 units between) keeps its behaviour on the direct one; pruning thins the longer route by 61-70% and does
+     not remove it; after a lesion of the direct route the other does not take over in an hour; teaching the
+     units between by the map's template (a two-compartment rule) does not change this; a bound on each site's
+     synapses, shared by strength alone, lets the longer route crowd the direct one and lowers orienting.
+     **To say plainly**: in this task nothing is gained by depth, and the input explains why (4).
+  6. *Bodies*: ears half again as far apart: nothing to absorb (the head hears by level). One ear plugged by 10
+     dB: not absorbed within an hour (0.14-0.18 from 0.08-0.09 at once; adults 0.29-0.30). A magnifying lens: no
+     cost, and no test for this body (its eye is a window in the camera's frame).
+  *Not to be said*: that the head "chose" its depth (it was given a scaffold and three rules of ours; the claim is
+  what it did with them); that ears with timing help (the first three lives with the owl's code are at 0.28-0.30,
+  no better than levels: under study); anything about the plugged ear's recovery before longer lives.

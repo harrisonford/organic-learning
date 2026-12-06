@@ -3952,3 +3952,10 @@ Still Kris's own:
   EARS=owl then EARS=mammal; KEEP_NAME earsOwl_s*, earsMammal_s*), scaf3 T=0.1, the taught head's lesion (to 60),
   isaac mhc. **Next**: read the ears' lives; the paper's size table (6,004) and curve (to four hours) in the draft
   and the Doc; PUBLISH.md; if the owl's ears help, the swap and the baselines again with them.
+- 2026-12-05 21:16 The owl's ears: no rise (0.28-0.30). Suspect: the sound's map is eye-centred and the eye wanders
+  26 degrees; running `organic-gaze-earshc-s0..2` (out/tmp/ears_hc_lives.sh: EARS=owl HEAD_CENTRED=1); the
+  mammal's code still running in `organic-gaze-ears-s*`. Paper: the life's curve to four hours and the 6,004 row in
+  the draft and the Doc. PUBLISH.md has the day's entry (what may and may not be said). Next: read both; if the
+  head-centred map with the owl's ears rises, the swap and the baselines with it, and the gap analysis again; if
+  not, read the map's teaching moment by moment (what the map is taught against what the ears say) before
+  changing anything.
