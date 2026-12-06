@@ -4266,4 +4266,15 @@ Still Kris's own:
   running on prey capture, hunger and kin at small scale. **Nothing is rebuilt until Kris says**: the face
   work is left where it is (options, off), `organic-probe-fh3-people-s0..2` is read when it ends, the paper's
   re-run goes on.
+- 2026-12-06 11:38 **Kris's decisions on the ladder (about 11:35)** (docs/RESEARCH_LADDER_PREY.md section 8;
+  memory organic-ladder-prey-first): prey and hunger before people; the reward may name a need; a generic
+  animal with sight and audio; stage 1 simulated and on the robot as it is, looking counts as hunting; stage 2
+  moving toward the prey, a robot to be built; pain against hunger to be watched as it emerges. The literature
+  review is recorded there and corrects three things I had told him from memory. **Also done**: the research
+  records as Google Docs in a Drive folder for his NotebookLM (this session cannot reach his Chrome; the
+  folder's id is in the local memory note, not here). **Next**: a design note for stage 1 (the prey, what
+  "catching" is, hunger as a state that sets gains, energy as the one economy of eating, moving and aching;
+  what is given and learned; what is measured, by sense and with the classical controller beside it), then
+  the prey world as an option of organic/sim_room.py; meanwhile read `organic-probe-fh3-people-s0..2`, the
+  load probe and the standard lives (std_s3..6), and answer the external review's points in order.
 

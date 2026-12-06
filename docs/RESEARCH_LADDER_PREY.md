@@ -117,3 +117,29 @@ by sight; learning from capture of the dopamine kind; reliable conditioning befo
   at this rung sees, feels flow, and swims. Either the robot's body is kept and the ladder is read as tasks
   (then "sometimes heard" stays as the robot's own second sense, said to be unlike the fish's), or the first
   rungs get a body of their own in simulation.
+
+## 8. Kris's decisions (2026-12-06, about 11:35), and pain against hunger
+
+1. The reward may name a need: "aún no es recompensa en el sentido de la matemática de error y función de
+   costo; todo eso es orgánico". So eating, and hunger, may enter the head; no loss function does.
+2. The body: a generic animal of that scale with sight and audio; "no vamos a ser rigurosos con la anatomía de
+   un animal hasta que lleguemos al primate". So the head keeps its eye, neck and two ears, and the paper says
+   that sound for prey is the robot's second sense and unusual at this scale (section 2).
+3. Stage 1 is simulated and on the robot already assembled, and looking counts as hunting ("si podemos asumir
+   que mirar es cazar suficiente, acepto"): the review's name for it is the mantis's or the toad's case, a
+   hunter that fixates before it strikes, and that is how the paper will name it. Stage 2 (moving toward the
+   prey) is simulated and on a robot yet to be built.
+4. "Un punto interesante es la interacción entre el dolor y el hambre, cómo se regulará eso de manera
+   emergente." In the mouse the two meet: hunger-sensitive AgRP neurons suppress inflammatory pain through
+   neuropeptide Y in the parabrachial nucleus, leaving acute pain intact (Alhadeff et al. 2018, Cell 173:140,
+   https://doi.org/10.1016/j.cell.2018.02.057 [V, abstract and summaries]); and hunger suppresses other
+   drives mostly when food is at hand (Burnett et al. 2016, above). So one thing is documented and may be
+   given (a hungry animal's lasting ache counts for less; its sharp pain does not), and what is to be watched
+   as emerging is the rest: how much the head hunts as it tires, when it rests, and whether the eye's range
+   and the hunt's vigor settle differently hungry and fed.
+
+*What the review asks us to respect in building it* (sections 1-6): hunger is at the bottom, as a state that
+sets gains on what the map answers to and on how readily the head moves, not a reward circuit that picks
+targets; what improves with experience is the hunt's efficiency; one's own kind comes later and promotes
+feeding as much as it competes with it.
+
