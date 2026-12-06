@@ -158,6 +158,10 @@ if __name__ == "__main__":
         SRF.WORLD["faces"] = True
         h.face_sense = E("FACE_SENSE") == "1"
         res["faces"] = {"in the room": True, "felt by the head": h.face_sense}
+    if E("LEVEL"):  # (2026-12-06 13:56) the neck's tilt returns to level when nothing drives it (seconds)
+        h.level_tau = float(E("LEVEL"))
+    if E("RECENTRE"):  # (2026-12-06 13:56) spontaneous saccades lean toward the orbit's middle
+        h.eye.recentre = float(E("RECENTRE"))
     if E("STORE"):
         # (2026-12-06 11:46; docs/RESEARCH_LADDER_PREY.md section 9) STORE=1: the head has a store of energy and so a
         # hunger. Given, as properties of the body: what living costs a minute (STORE_BASAL), what the neck's

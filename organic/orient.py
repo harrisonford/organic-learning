@@ -550,7 +550,15 @@ class CollicularHead:
             self.babble_left -= self.dt
             if self.babble_left <= 0:
                 ang = self.rng.uniform(0, 2 * np.pi)
-                self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
+                way = np.array([np.cos(ang), np.sin(ang)])
+                rc = getattr(self, "recentre", 0.0)
+                if rc and hasattr(self, "yaw_limit"):
+                    # (2026-12-06 13:56; docs/RESEARCH_LADDER_PREY.md section 15) `recentre`: a spontaneous saccade
+                    # leans toward the middle of the orbit by how far out the eye is (the colliculus's saccades
+                    # carry a re-centring bias: Pare & Munoz 2001). Given. Without it nothing brought the eye back.
+                    way = way - rc * np.array([self.yaw / self.yaw_limit, self.pitch / self.pitch_limit])
+                    way = way / (np.linalg.norm(way) + 1e-9)
+                self.babble_cmd = way.astype(np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_burst = self.T_REF
                 self.babble_left = self.T_REF + float(self.rng.exponential(0.6)) * kh_hold  # hungry: shorter holds, more searching
             self.babble_burst = getattr(self, "babble_burst", 0.0) - self.dt

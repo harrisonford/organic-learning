@@ -410,7 +410,7 @@ first point in one line: a bearing can be right while the eye looks far over the
 is the measure that cannot be fooled this way, and the gaze's height is what this head has no sense for
 (these ears tell none) and no steady habit of (its neck's tilt drifts).
 
-## 15. Hungry against fed copies of one adult: a hint on the range; the gaze's height rules everything else (2026-12-06 13:57)
+## 15. Hungry against fed copies of one adult: a hint on the range; the gaze's height rules everything else (2026-12-06 13:55)
 
 `organic-probe-hunger-s0..2` (out/tmp/probe_hunger.py): each of the three adults of section 14 wakes with its
 hunger held at 0.1 (fed), 0.5 or 0.9 (hungry), lives twenty minutes so, and is examined with hunger still held.
@@ -441,9 +441,20 @@ seen and caught nothing. Until the head keeps its gaze near level, hunger's effe
 
 *What an animal has for this, and the head lacks.* A head knows which way is down (the otoliths) and is
 brought upright by reflexes that are there at birth; and the eye is drawn back toward the middle of its orbit
-(saccades are biased toward the centre in proportion to how far out the eye is: Paré & Munoz 2001, "Expression
-of a re-centering bias in saccade regulation by superior colliculus neurons", Exp Brain Res [S, from memory,
-to be verified]). Both are given in animals. Next: the neck's tilt returning to level when nothing drives it,
+(saccades toward the centre of the orbit are begun sooner, and the excitability of the colliculus's saccade
+cells changes with where the eye is: Paré & Munoz 2001, "Expression of a re-centering bias in saccade
+regulation by superior colliculus neurons", Exp Brain Res 137:354, https://doi.org/10.1007/s002210000647 [V,
+abstract]; what is shown is a bias in reaction times and in the cells, which we give as a lean of spontaneous
+saccades toward the middle). Both are given in animals. Next: the neck's tilt returning to level when nothing drives it,
 and spontaneous saccades biased toward the orbit's middle, each as an option, read on kept adults among prey
 and among people.
+
+*Built, as options* (13:56): organic/gaze_head.py `level_tau` (LEVEL: the neck's tilt returns to level over
+that many seconds when nothing else drives it), organic/orient.py `recentre` (RECENTRE: a spontaneous saccade
+leans toward the orbit's middle by how far out the eye is). *Being read* on kept adults, three among prey and
+three among people (out/tmp/probe_posture.py; `organic-probe-posture-prey-s0..2`, `-people-s0..2`; logs
+out/bench/probe_posture_*.log): as they are, with the tilt returning in 3 s, and with both. Stated before:
+among prey the height error falls under 15 degrees in every examination and prey caught rise where they were
+low because of it (the dark ones at 0.0-0.2); among people the bearing in the dark is not lower (0.37-0.44)
+and the height error falls.
 

@@ -4334,4 +4334,13 @@ Still Kris's own:
   need cell made explicit as a unit (hunger is two constants in the code); for sight: quicker follow-up
   saccades, a hold that yields to hunger, cells for small dark moving things; the gaze's height (the neck's
   tilt drifts; nothing brings it level); the classical controller in the prey room.
+- 2026-12-06 13:57 Read the test of hungry against fed copies (docs/RESEARCH_LADDER_PREY.md section 15): a hint
+  on the range (fed wider than hungry in three of three, two within a degree); nothing else follows hunger,
+  because the gaze's height error (9 to 49 degrees, an accident of where the neck's tilt was left) rules what
+  is caught. **Built** as options: `LEVEL` (the neck's tilt returns to level), `RECENTRE` (spontaneous
+  saccades lean to the orbit's middle; Paré & Munoz 2001 verified). The need cell is written as a unit with
+  four given synapses (13:13). **Running**: `organic-probe-posture-prey-s0..2`, `-people-s0..2` (about 15
+  min). **Next**: read them; if the height error falls and nothing else is lost, lives raised with both
+  reflexes among prey with a store (and the hunger test again on them); then sight (follow-up saccades; a
+  hold that yields to hunger; cells for small dark moving things).
 
