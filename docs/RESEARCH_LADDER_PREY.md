@@ -410,3 +410,40 @@ first point in one line: a bearing can be right while the eye looks far over the
 is the measure that cannot be fooled this way, and the gaze's height is what this head has no sense for
 (these ears tell none) and no steady habit of (its neck's tilt drifts).
 
+## 15. Hungry against fed copies of one adult: a hint on the range; the gaze's height rules everything else (2026-12-06 13:57)
+
+`organic-probe-hunger-s0..2` (out/tmp/probe_hunger.py): each of the three adults of section 14 wakes with its
+hunger held at 0.1 (fed), 0.5 or 0.9 (hungry), lives twenty minutes so, and is examined with hunger still held.
+
+| | fed (0.1) | 0.5 | hungry (0.9) |
+|---|---|---|---|
+| the eye's range after twenty minutes, seed 0 (22.0 before) | 23.9 | 21.3 | 22.9 |
+| seed 1 (16.0) | 15.9 | 22.0 | 15.4 |
+| seed 2 (17.4) | 21.1 | 16.5 | 16.6 |
+| saccades a second, both senses | 1.07, 0.59, 1.31 | 0.91, 0.91, 1.44 | 0.96, 0.69, 1.44 |
+| prey caught a minute, both senses | 0.31, 1.06, 1.62 | 1.31, 1.19, 0.81 | 1.12, 0.69, 0.44 |
+| in the dark | 0.00, 0.06, 1.00 | 0.81, 0.75, 0.06 | 0.69, 0.94, 0.19 |
+| the gaze's height error, both senses (degrees) | 42, 21, 14 | 12, 9, 28 | 12, 13, 29 |
+
+Against what was stated in section 9 (measure 5). *The range narrower hungry than fed*: in each of the three
+the fed copy's range ends wider than the hungry copy's (23.9 against 22.9, 15.9 against 15.4, 21.1 against
+16.6), but two of the three differences are within a degree and the middle value is out of order in one: **a
+hint, not shown**. *Hungry heads move more and catch more at more fatigue; fed heads rest*: **not seen**:
+saccades and neck travel do not follow hunger, and catching follows something else entirely.
+
+*What it follows.* Where the gaze's height error is 9 to 14 degrees a copy catches 0.7 to 1.6 prey a minute;
+where it is 20 to 49 it catches next to nothing in the dark, whatever its hunger and however good its bearing
+(0.56-0.75). The neck's tilt wanders during a life, nothing brings it back, and an examination begins with
+whatever tilt the copy woke with (the examinations reset the neck's bearing, never its tilt). So the largest
+thing in these numbers is an accident of posture. It is the fault the external review named first, the one
+that trapped lives at the ceiling on 2026-12-05, and the reason seed 1 of section 14 had the best bearing ever
+seen and caught nothing. Until the head keeps its gaze near level, hunger's effects cannot be read.
+
+*What an animal has for this, and the head lacks.* A head knows which way is down (the otoliths) and is
+brought upright by reflexes that are there at birth; and the eye is drawn back toward the middle of its orbit
+(saccades are biased toward the centre in proportion to how far out the eye is: Paré & Munoz 2001, "Expression
+of a re-centering bias in saccade regulation by superior colliculus neurons", Exp Brain Res [S, from memory,
+to be verified]). Both are given in animals. Next: the neck's tilt returning to level when nothing drives it,
+and spontaneous saccades biased toward the orbit's middle, each as an option, read on kept adults among prey
+and among people.
+
