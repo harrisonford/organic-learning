@@ -834,11 +834,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   map; six more lives running).
 
 
-- **2026-12-06 07:00, Kris's decision and the joint (docs/EXPERIMENT_ORIENTING.md 2026-12-06 07:00;
+- **2026-12-06 06:59, Kris's decision and the joint (docs/EXPERIMENT_ORIENTING.md 2026-12-06 06:59;
   docs/PAPER_DATA_V2.md).** The head with the build-up is the paper's standard head; all numbers are run again
   on it (the list is PAPER_DATA_V2.md). Until a set is run again the Doc keeps the first draft's number; the Doc
   is changed set by set, each with its date. The paper is the Google Doc and its PDF; no draft by mail.
   *The joint*: the head's neck travels a third further than the classical controller's and is fatigued a
   quarter to a third of the time against a tenth, for less time on the talker. **May be said as a limit**: the
   head pays more at its joint than an engineered controller, and feels none of it.
-\n

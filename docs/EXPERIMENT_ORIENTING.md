@@ -2927,7 +2927,7 @@ and `organic-gaze2-owl-s3..5` (the same without it: orient_gaze_owlHCB_s3..5.log
 counted in both groups, since one of three is too few to lay on the build-up. Twelve earlier lives of this kind
 without it were at 0.26-0.36 in the dark, none with a map lost.
 
-### 2026-12-06 07:00 — Kris: the build-up is the standard head; the neck's joint under the head and under the classical controller
+### 2026-12-06 06:59 — Kris: the build-up is the standard head; the neck's joint under the head and under the classical controller
 
 **Kris (about 06:50)**: starting the data again from zero is fine if the new head is better ("no nos tomó mucho
 tiempo acumularlos así que dale no más"). So from now on the standard head has the build-up over the saccade's
