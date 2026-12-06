@@ -423,6 +423,22 @@ class CollicularHead:
         # outweighed sight and the head chased the sound's column (it gives no height) and lost the target (0.01 on
         # target after the sound phase in one seed)
         snd_n = snd / (snd.max() + 1e-9) if snd.max() > 0 else snd
+        ht = getattr(self, "habit_tau", 0.0)
+        if ht and self.vision:
+            # (2026-12-06 07:20; docs/RESEARCH_VALUE_AND_COST.md section 6, part 1) `habit_tau`: a site's answer to what
+            # goes on changing at it falls, and recovers when the change stops (the colliculus's visual responses
+            # decrease with repetition and recover in seconds: Boehnke et al. 2011). Each site keeps one state, raised
+            # by its own share of the strongest change in view over `habit_tau` seconds and falling back over
+            # `habit_rec` seconds; what drives the saccade is the change less that share. The sites are the eye's
+            # (retinotopic), so the state stays with the site when the eye moves. What teaches the ears is not
+            # touched. Off unless set.
+            ha = getattr(self, "habit_a", None)
+            if ha is None or ha.shape != sal.shape:
+                ha = self.habit_a = np.zeros(sal.shape, np.float32)
+            drive = sal / (sal.max() + 1e-9) if sal.max() > 0 else sal
+            ha += self.dt / ht * drive * (1.0 - ha) - self.dt / getattr(self, "habit_rec", 5.0) * ha
+            np.clip(ha, 0.0, 1.0, out=ha)
+            sal = sal * (1.0 - ha)
         e = sal * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above

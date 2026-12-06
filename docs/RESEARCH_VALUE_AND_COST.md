@@ -246,3 +246,18 @@ between left small and pruned where it adds nothing.
 **Order.** Part 1 alone (a day's reading by sense). Then 5 with effort only (no value pathway needed: effort
 against the eye's eccentricity). Then 2-3. Then 4 and the depth lives. Each as an option that leaves the
 standard head as it is until read.
+
+### 6.1 Part 1 built and being read (2026-12-06 07:21)
+
+organic/orient.py `habit_tau`, `habit_rec` (off unless set): each site keeps one state, raised by its share of
+the strongest change in view and falling back when the change stops; the saccade is driven by the change less
+that share; the teacher of the ears is untouched. Read on the kept adults of the standard head, nothing learned
+again (out/tmp/probe_habit.py; `organic-probe-habit-s0..2`; logs out/bench/probe_habit_s*.log): with both
+senses and with sight alone, the share of talk time on the talker and on whoever walks, for two pairs of times
+(2 s to fall and 5 s to recover; 5 s and 10 s: Boehnke et al. report a fall over a few repetitions and recovery
+in seconds, no single figure). Stated before: with sight alone the time on the walker should fall (a walker's
+change stays on the site the eye has brought it to while the eye follows); whether the time on the talker
+rises or falls is not predicted (the talker's nod is the same change at one site, so its site tires too, and
+the fixation zone that holds the gaze on a talking face reads the same excitation). If it falls with both
+senses, the fall belongs before a value pathway that can protect what is worth holding, not instead of it.
+

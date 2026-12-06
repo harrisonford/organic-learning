@@ -4124,4 +4124,14 @@ Still Kris's own:
   further back at each age and the map's weight moves off the cells of level; if the two broad channels a band
   of the mammalian code tell too little for that, the heads with timing come back no further than levels
   alone, and that is the human answer.
+- 2026-12-06 07:21 Two literature reviews recorded with a design note (docs/RESEARCH_VALUE_AND_COST.md: newborn
+  orienting; value over the colliculus; intrinsic teachers; effort, fatigue, pain; eye-head economy; section 6
+  the design in five parts, with what is given and learned and what will be measured). Kris (07:15): the
+  examinations are by sense configuration, and with both senses the inborn draw takes part; keep researching
+  and improve the design, the reward circuit included. **Built**: part 1, `habit_tau` in organic/orient.py
+  (off unless set). **Running**: `organic-probe-habit-s0..2` (about 15 min; out/bench/probe_habit_s*.log);
+  the six owl lives of 06:46 (to be read once and closed); the first batch of the re-run (07:09 entry).
+  **Next**: read the habituation probe and the owl lives; part 5 of the design (the eye's range before the
+  neck follows, learned from effort) as the next build, with the joint meter beside it; then the value
+  pathway (parts 2-3) and the third factor (part 4).
 
