@@ -323,7 +323,7 @@ thing pulling the other way. If these heads do feed themselves there, pain and h
 better than I expect. (3) The learned range is narrower in hungry stretches than in fed ones (read from the
 log's course against the range at the end; a proper test with hunger held in copies follows).
 
-## 13. Why sight adds little to the hunt (2026-12-06 12:55)
+## 13. Why sight adds little to the hunt (2026-12-06 12:54)
 
 **Kris (12:25)**: "que la vista no sea útil para cazar está raro igual, no? revisar".
 
