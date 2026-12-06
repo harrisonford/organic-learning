@@ -4053,7 +4053,7 @@ Still Kris's own:
   the plug's weights on the two kinds of cell (were the plug adults kept? out/tmp/plug_cues_lives.sh); (3) the
   literature on blocking and on how converging inputs are weighed; (4) the morning report to Kris by email
   (the night: plug with timing cells; the eye's place; the second route's cost).
-- 2026-12-06 04:40 Started `organic-gaze-plugkind-s0..2` (out/tmp/plug_kind_lives.sh; logs
+- 2026-12-06 04:39 Started `organic-gaze-plugkind-s0..2` (out/tmp/plug_kind_lives.sh; logs
   out/bench/orient_gaze_plugKind_s*.log; about 1.5 h): the plug on heads with timing and levels, with the map
   read by kind of cell at each age (new in experiments/orient_gaze.py: `by_kind`, lines "the map by kind of
   cell"); statement in EXPERIMENT_ORIENTING.md (end). A smoke line at 04:39 in orient_gaze.jsonl is not a
