@@ -932,3 +932,36 @@ head's coordinates (`organic-gaze-mammalhc-s0..2`). It is far from what the inpu
 classical controller (0.38-0.49). The sound's map read directly is no sharper with timing (r with the talker's
 place 0.5-0.7 in every row), so the ears' better signal is not reaching the map as written: the next reading is of
 the map's teaching itself (what sight writes against what the ears say at that moment), on a kept adult.
+
+### D15. What limits the sound's map is its teacher (2026-12-05 22:12)
+
+Read on two kept adults with the owl's ears and the head-centred map (out/tmp/probe_teach.py; voices within 60
+degrees of the head's front; a third of the moments held out). The share of moments in which the map's strongest
+column is within 15 degrees of the talker (the behaviour's own criterion), and the correlation with the talker's
+place:
+
+| what reads the cells | within 15 degrees | r |
+|---|---|---|
+| a column at random | 0.24 | 0.00 |
+| the adult's own map (taught by sight in its life) | 0.58, 0.54 | 0.71, 0.65 |
+| the same rule, taught by the talker's true place | 0.72, 0.70 | 0.77, 0.77 |
+| that, from the cells of level only | 0.62, 0.57 | 0.77, 0.75 |
+| that, from the coincidence cells only | 0.67, 0.63 | 0.58, 0.53 |
+| ridge regression to place fields (what the cells allow) | 0.77, 0.79 | 0.79, 0.79 |
+
+Three steps down from what the cells allow: the head's rule (weights summed where the teacher points, a column
+held to one norm) loses 0.05-0.09 against a regression; **the head's teacher loses 0.14-0.16 against a true one**;
+and timing is worth 0.10-0.13 over levels when the teacher is true (0.72 against 0.62), which a poor teacher
+mostly throws away. So the order of what to mend is: the teacher first, then the ears, and the rule last; and
+depth nowhere.
+
+The teacher is "the strongest change in view while something sounds". In a room where three people walk and one
+talks, that is often someone walking (the reading of 2026-12-03, in real rooms; "only spatiotemporally concordant
+pairs instruct", Xu et al. 2012). A teacher by synchrony (what is seen teaches where its change rises and falls
+with the sound's level over the last second) was tried on 2026-12-03 in real rooms and gave nothing, under motion
+detectors we now know were faulty, and written in the eye's coordinates, where a second of covariance is smeared
+by every saccade. Tried again here with the mended head, in the head's columns (organic/gaze_head.py; BIND=sync):
+`organic-gaze-sync-s0..2`, with the owl's ears and then with levels only. Stated before: if the teacher is the
+limit, the map's "within 15 degrees" should rise toward 0.7 and the gaze on the talker in the dark with it; if
+synchrony picks no better than the strongest change (the talkers here only nod while they talk), nothing changes
+and the teacher's choice has to be read moment by moment.

@@ -132,6 +132,9 @@ if __name__ == "__main__":
     res["neck_latency"], res["eye_free"] = h.neck_latency, h.eye_free
     h.turn_noise_cv, h.turn_gain = float(E("TURN_NOISE", 0)), float(E("TURN_GAIN", 1))  # (2026-12-05 12:52) an imperfect sense of the neck's turn
     res["turn_noise_cv"], res["turn_gain"] = h.turn_noise_cv, h.turn_gain
+    if E("BIND") == "sync":
+        h.eye.bind_sync = True  # the sound's map taught by what moves in time with the sound (organic/gaze_head.py, organic/orient.py)
+    res["bind"] = E("BIND", "strongest change")
     if E("EARS"):
         # (2026-12-05 20:20; docs/RESEARCH_DEPTH.md D12) ears that also give the timing between them, in one of the two
         # codes animals use (organic/sim_room.py ear_code: "owl" or "mammal"); the sound's map takes them in beside the

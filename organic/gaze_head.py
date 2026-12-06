@@ -70,13 +70,35 @@ class EyeInOrbit(CollicularHead):
             return
         if getattr(self, "saccadic", False) and not getattr(self, "was_still", True):
             return
+        gx, gy = self.grid
+        seen_from = getattr(self, "yaw_seen", self.yaw)
+        if getattr(self, "bind_sync", False) and level is not None:
+            # (2026-12-05 22:10; docs/RESEARCH_DEPTH.md D15) the teacher by synchrony, in the head's columns: what is seen
+            # teaches the sound's place where its change rises and falls with the sound's level over the last second
+            # (the colliculus joins what coincides in time: Meredith, Nemitz & Stein 1987; only concordant pairs
+            # instruct: Xu et al. 2012), not wherever the strongest change happens to be while something sounds
+            raw = np.interp(self.head_cols - seen_from, self.cell_dx[0], sal.reshape(gy, gx).max(0), left=0.0, right=0.0)
+            a = self.dt / 1.0
+            if getattr(self, "sync_c", None) is None or len(self.sync_c) != len(raw):
+                self.sync_c, self.sync_l, self.sync_cov = raw.copy(), float(level), np.zeros_like(raw)
+            dc, dl = raw - self.sync_c, float(level) - self.sync_l
+            self.sync_c += a * dc
+            self.sync_l += a * dl
+            self.sync_cov += a * (dc * dl - self.sync_cov)
+            cov = np.maximum(self.sync_cov, 0.0)
+            if cov.max() <= 4 * np.median(cov) or cov.max() <= 1e-9:
+                return
+            v = (cov / cov.max()) ** 8
+            n = float(np.linalg.norm(v))
+            if n < 1e-6:
+                return
+            self.A += self.sound_rate * np.outer(s, v / n) - self.sound_decay * self.A
+            return
         if sal.max() <= 4 * np.median(sal) + 0.05 or sal.max() <= 0:
             return
-        gx, gy = self.grid
         prof = ((sal / sal.max()) ** 8).reshape(gy, gx).max(0)  # the locus's azimuth, in the eye's columns
         # where the eye WAS when it saw this (21:55: read after the eye had acted, a saccade just begun wrote the locus
         # that saccade's first step further out)
-        seen_from = getattr(self, "yaw_seen", self.yaw)
         v = np.interp(self.head_cols - seen_from, self.cell_dx[0], prof, left=0.0, right=0.0)  # written where it is from the head
         n = float(np.linalg.norm(v))
         if n < 1e-6:

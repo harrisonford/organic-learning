@@ -3966,3 +3966,8 @@ Still Kris's own:
   seed, about three hours). Nothing else runs; 11 GB were free before these. **Next**: read them; read the sound
   map's teaching moment by moment on a kept earsOwlHC adult (what sight writes against what the ears say); the
   paper needs nothing from these until they are firm.
+- 2026-12-05 22:13 Probe (RESEARCH_DEPTH.md D15): of the 0.77-0.79 the cells allow (map within 15 degrees of the
+  talker), the rule with a true teacher gets 0.70-0.72 and the head's own teacher 0.54-0.58: the teacher is the
+  limit. Started `organic-gaze-sync-s0..2` (out/tmp/sync_lives.sh: BIND=sync, head-centred; owl's ears, then
+  levels; KEEP_NAME syncOwlHC_s*, syncHC_s*). Fifteen lives run for the night (owlhc s3-5, mammalhc, plug, turn,
+  sync); 8 GB available. A smoke line at 22:10 in orient_gaze.jsonl (few talk steps) is not a result.
