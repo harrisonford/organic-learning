@@ -2967,7 +2967,7 @@ in a body whose fatigue has consequences (the fatigued motor gives less, as body
 which holds its gaze as the joint tires; and the head with the body's channels as senses again, now that its
 movements are calibrated (on 2026-12-03 they were not).
 
-### 2026-12-06 07:31 — the last lives with the owl's ears; human timing ears started
+### 2026-12-06 07:30 — the last lives with the owl's ears; human timing ears started
 
 Kris (about 07:05): the head is a person's; no more owl settings, owl studies stay as biology to cite. The six
 lives started at 06:46 were left to end and are the last of their kind (the owl's ear code, the head-centred
