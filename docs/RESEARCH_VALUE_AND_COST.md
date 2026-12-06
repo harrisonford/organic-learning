@@ -587,3 +587,58 @@ the head, and one where looking has nothing to do with talking (`LOOKS` and one 
 learns from faces the same in all three, it leans on something else; if what it learns follows the room, it is
 learning the room. And the last word is a world nobody scripted: the recordings of real rooms.
 
+### 6.10 The control rooms; the first reading in the head: the fovea is seldom on the face (2026-12-06 11:04)
+
+**Kris (about 10:50)**: go on with the control rooms; a walker looking ahead is fine for now unless research says
+otherwise. *Checked*: walkers look mostly at the near path and at people who are far, and look less at people
+close by than viewers of the same scene on video do (Foulsham, Walker & Kingstone 2011, Vision Res,
+https://doi.org/10.1016/j.visres.2011.07.002 [S]; Fotios, Uttley & Yang 2014: the near path under 4 m and
+distant people over 4 m are the pedestrian's critical fixations [S]). Everybody in this room is within 3.2 m
+of the head, so a walker who looks ahead is what the research gives; left as it is.
+
+*The control rooms* (organic/sim_room.py `WORLD["looks"]`): "never at the head" (a talker's listener is drawn
+among the other people only) and "unrelated to talking" (everybody who stands looks, in the same glances, at
+somebody drawn at random, whoever talks). Who faces the head in each (two rooms, three minutes each):
+
+| the room | the talker's face turned to the head, share of talk time | a silent standing person's | a silent person's turned to the talker |
+|---|---|---|---|
+| as people | 0.19 | 0.27 | 0.63 |
+| never at the head | 0.20 | 0.25 | 0.63 |
+| unrelated to talking | 0.33 | 0.36 | 0.38 |
+
+Two things not expected. The head sits in the middle of the room, so people who look at one another often
+face it by geometry alone: "never at the head" hardly differs from "as people" in what the head sees (two
+short rooms; to be measured on more before it is leaned on). And in the room "as people" a face turned to
+the head is more often a listener's than the talker's: a face is no mark of the talker there.
+
+*The first reading in the head* (`organic-probe-faceshead2-s0..2`; three kept adults of the standard head,
+both senses, the room "as people", nothing learned; share of talk time on the talker, split by whether the
+talker faces the head):
+
+| | on the talker | talker facing the head | facing away | on anybody else |
+|---|---|---|---|---|
+| no face answer | 0.39, 0.46, 0.34 | 0.45, 0.52, 0.40 | 0.37, 0.43, 0.32 | 0.24, 0.24, 0.16 |
+| the face answer | 0.36, 0.42, 0.34 | 0.45, 0.49, 0.39 | 0.33, 0.39, 0.32 | 0.22, 0.23, 0.17 |
+| with the fall of the answer to what repeats | 0.40, 0.42, 0.35 | 0.48, 0.55, 0.44 | 0.38, 0.38, 0.32 | 0.21, 0.26, 0.14 |
+
+Against what was stated in 6.6: (1) with the face answer alone the head does not gain (0.36, 0.42, 0.34
+against 0.39, 0.46, 0.34): **failed**; with the fall of the answer to what repeats beside it the time on a
+talker who faces the head is a little higher in all three (0.48, 0.55, 0.44 against 0.45, 0.52, 0.40), the
+first sign that the two parts belong together, and small. (2) The outcome signal after saccades is as rare as
+before (0.00-0.07, on two to nine saccades a head that landed on a talker facing it): **failed**.
+
+*Why, read from the same run.* The fovea's raw answer when the gaze is within 5 degrees of a person facing the
+head is 0.31-0.47, where the template gives 0.57-0.59 with the fovea on the face. The gaze reaches a talker by
+ear, and these ears tell no height (two ears without outer ears): the eye arrives at the right bearing at
+its own level, and a face 1 to 3 m away is 8 to 20 degrees above that. The fovea is on the person's chest.
+A person's saccade to a voice lands near the mouth because the outer ear gives height, and because a face seen
+a little off the fovea draws the eye the rest of the way. Our head has neither.
+
+*What follows.* The inborn answer should be to a face anywhere in the middle of the field, not only at its
+very centre: a wider picture at the fovea's grain (about 40 degrees), the template's answer at each place in
+it, handed to the eye's own sites there as something seen. Then the map's own competition makes the small
+saccade that brings the eye up onto the face (newborns do follow a face-like pattern with eyes and head: Goren
+et al. 1975; Johnson et al. 1991), and the fixation zone holds it. I had written in 6.6 that the answer "does
+not move the eye toward anything": that was the fault in the design. Height from the outer ear's spectrum
+stays the ladder's own later step.
+

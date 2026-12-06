@@ -56,6 +56,12 @@ WORLD = {"nod": "steady", "faces": False}
 FOVEA_N, FOVEA_DEG = 64, 15.0
 # Mean lengths (s) of glances at and away, by role, and how often a talker begins an utterance looking away
 LOOKS = {"talks at": 1.5, "talks away": 1.5, "talker begins away": 0.7, "listens at": 4.0, "listens away": 1.2}
+# (2026-12-06 10:59; Kris: "dale, sigue con las salas de control") Two control rooms, to read what a head's learning
+# from faces rests on. WORLD["looks"]: "as people" (above); "never at the head": a talker's listener is drawn among
+# the other people only, so the head is never addressed; "unrelated to talking": everybody who stands looks, in the
+# same glances, at somebody drawn at random among the others and the head whoever is talking, so a face turned to
+# the head says nothing about who talks.
+WORLD["looks"] = "as people"
 
 
 def head_z():
@@ -189,6 +195,7 @@ class SimRoom:
             self.addressed, self.addr_for = -2, -1  # whom the talker faces (-1: the head), and for which talker it was drawn
             self.look_at, self.look_left = np.ones(n_people, bool), np.zeros(n_people)
             self.look_side, self.look_role = np.zeros(n_people), [""] * n_people
+            self.look_any = np.full(n_people, -2)  # (the control "unrelated to talking") whom each person is looking at
             self.rf = self.mj.Renderer(self.m, FOVEA_N, FOVEA_N)
         # voices: each person a speaker; one talks at a time, turns pass on after pauses
         self.voices = _speakers(self.rng, n_people)
@@ -319,9 +326,13 @@ class SimRoom:
                 else:
                     role = "talks" if i == self.talker else ("listens" if self.talker >= 0 else "idle")
                     if role == "talks" and self.addr_for != (self.talker, id(self.utt)):  # a new utterance: one listener, the head among them
-                        self.addressed = int(r.choice([k for k in range(self.n) if k != i] + [-1]))
+                        self.addressed = int(r.choice([k for k in range(self.n) if k != i] + ([] if WORLD["looks"] == "never at the head" else [-1])))
                         self.addr_for = (self.talker, id(self.utt))
                         self.look_at[i], self.look_left[i] = bool(r.random() > LOOKS["talker begins away"]), 0.0
+                    if WORLD["looks"] == "unrelated to talking":  # the control: glances as a listener's, at anybody, whoever talks
+                        role = "listens"
+                        if self.look_left[i] - DT <= 0 and not self.look_at[i] or self.look_any[i] < -1:
+                            self.look_any[i] = int(r.choice([k for k in range(self.n) if k != i] + [-1]))
                     self.look_left[i] -= DT
                     if self.look_left[i] <= 0 and role != "idle":
                         if self.look_left[i] > -DT * 1.5 and self.look_role[i] == role:
@@ -333,7 +344,10 @@ class SimRoom:
                     if role == "idle":
                         want = float(self.facing[i])
                     else:
-                        to = (HEAD[:2] if self.addressed < 0 else self.pos[self.addressed]) if role == "talks" else self.pos[self.talker]
+                        if WORLD["looks"] == "unrelated to talking":
+                            to = HEAD[:2] if self.look_any[i] < 0 else self.pos[self.look_any[i]]
+                        else:
+                            to = (HEAD[:2] if self.addressed < 0 else self.pos[self.addressed]) if role == "talks" else self.pos[self.talker]
                         want = float(np.arctan2(to[1] - self.pos[i][1], to[0] - self.pos[i][0])) + (0.0 if self.look_at[i] else self.look_side[i])
                 turn = (want - self.facing[i] + np.pi) % (2 * np.pi) - np.pi
                 self.facing[i] += float(np.clip(turn, -np.radians(180.0) * DT, np.radians(180.0) * DT))  # a head turns at up to 180 degrees a second
