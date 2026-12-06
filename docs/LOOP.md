@@ -4078,7 +4078,7 @@ Still Kris's own:
   section. **Next**: read them; if they hold, the swapped ears and the plug on heads raised with it, and the
   question for Kris (the paper's standard head, PUBLISH 06:03); the sentence on the body's part of the gap
   into the draft and the Doc; the literature on blocking (D19); the morning report to Kris by email.
-- 2026-12-06 06:48 Read the nine lives of 06:02 (EXPERIMENT_ORIENTING.md 06:48): with the build-up the standard
+- 2026-12-06 06:47 Read the nine lives of 06:02 (EXPERIMENT_ORIENTING.md 06:47): with the build-up the standard
   life 0.32, 0.36, 0.36 against 0.31, 0.33, 0.29 beside it; owl's ears head-centred 0.18 (map lost), 0.44,
   0.40. Literature checked and recorded (RESEARCH_DEPTH.md, 06:07). **Running** (out/tmp/sacsum_lives2.sh,
   started 06:46, about 45 min): `organic-gaze2-owlsum-s3..5` (logs orient_gaze_sacsumOwlHC_s3..5.log),

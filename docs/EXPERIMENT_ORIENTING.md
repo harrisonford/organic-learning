@@ -2895,7 +2895,7 @@ them on average, controls alike; the owl's ears with it at 0.34 or more on avera
 head raised with a steadier eye also learns a better map of sound (its lessons fall after saccades that landed
 nearer), which would show as a gain larger than the adults' 0.04.
 
-### 2026-12-06 06:48 — lives raised with the build-up over the latency
+### 2026-12-06 06:47 — lives raised with the build-up over the latency
 
 Stated at 06:03: lives raised with it at 0.31-0.37 in the dark, 0.03 or more above the lives run beside them on
 average, controls alike; the owl's ears with it at 0.34 or more on average. Nine lives (out/tmp/sacsum_lives.sh;
