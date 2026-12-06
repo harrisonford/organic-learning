@@ -52,3 +52,22 @@ prey and hunger; what of this table is still to be run for people who talk is de
 first lives, since the same sets (the standard life by sense, the swap, the plug, the bodies, the sizes) are
 the ones to run there.
 
+**2026-12-06 19:01. The standard head changed twice today, and the sets are run on the last form.** (1) 14:41:
+two inborn reflexes of posture (a saccade with no reason to go up or down goes to the orbit's middle in
+height; the neck's tilt returns to level), after the external review's first point: the gaze's height error
+was 21-50 degrees and is 8-14 with them, the bearing unchanged in paired lives. (2) 18:59: each site of the
+eye's map reads its field at 3 x 3 points pooled by the largest instead of one point (found by
+experiments/orient_eye_exam.py; docs/RESEARCH_LADDER_PREY.md sections 25-26), the bearing among people
+unchanged in paired lives, prey caught by sight alone up from 0.9 to 1.3 a minute. **Every result in the
+tables above is from the head before these two and is kept as the record of that head; none is carried into
+the paper without its set run again.** With every bearing the height error is reported.
+
+| set | state on the standard head of 18:59 |
+|---|---|
+| the standard life (people), by sense, with the control | 3 read (std3f_s6..8: dark 0.41, 0.33, 0.38; both senses 0.41, 0.32, 0.45; control 0.06-0.10; height error 9-13 degrees); 4 running with the swap (`organic-v3-people-s10..13`, std4_s*) |
+| ears swapped to 120 minutes | 4 running (the same lives) |
+| prey, half buzzing, by sense, with the control | 3 read (prey3f_s6..8: both senses 1.44-2.62 a minute, ears off 1.06-1.56, dark 0.81-0.94, control 0.25-0.31) |
+| prey with a store and hunger, the range learned | 3 running (`organic-v3-preystore-s10..12`, store3_s*) |
+| the typical controllers among prey | read (experiments/orient_baselines_prey.py; they do not use the head) |
+| the curve, raised blind and deaf, the bodies, the plug, the renderer, real rooms, the sizes, the trapping state | to run |
+

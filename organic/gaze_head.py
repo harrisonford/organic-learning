@@ -153,6 +153,11 @@ class GazeHead:
         # (0.01 to 0.3 s): with the neck's (0.05 to 0.4 s) its model reached 0.2 of its true turns in 4.5 minutes and
         # stayed near 0.5-0.6 after an hour, with these 0.72 in 4.5 minutes
         e.reaff = Reafference(taus=(0.01, 0.03, 0.1, 0.3), scales=(1.0, 3.0, 6.0, 12.0), dt=dt)
+        # (2026-12-06 18:59; docs/RESEARCH_LADDER_PREY.md sections 25-26) a site of the eye's map reads its field at 3 x 3
+        # points and pools their changes by the largest (organic/orient.py `sub_n`), part of the standard head from
+        # this date: as first written a site read one point of the picture and a small moving thing was seen on four
+        # steps in ten. Heads kept before this read points and act as they did (SUBUNITS=0 gives that eye).
+        e.reaff.sub_n, e.reaff.sub_pool = 3, "max"
         e.calibrate_by_model = True
         self.eye, self.dt, self.orbit = e, dt, np.asarray(orbit, np.float64)
         self.rng = np.random.default_rng(seed + 77)

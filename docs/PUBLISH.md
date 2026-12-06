@@ -918,4 +918,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   reading its field at 3 x 3 points pooled by the largest (the retina's rectified subunits) the same prey is
   seen on most steps and the gaze is on it when it rests. **Paired lives are running; if they hold, this is
   a correction to the eye itself and every set of the paper is run on it. The Doc is not touched until then.**
+- **2026-12-06 19:01 (docs/RESEARCH_LADDER_PREY.md section 26; docs/PAPER_DATA_V2.md).** Receptive fields hold
+  in paired lives and are the standard eye: among prey 1.85 caught a minute against 1.21 (silent 0.81
+  against 0.48; sight alone 1.29 against 0.94), among people the bearing unchanged (0.37 against 0.36 in the
+  dark). **Every number in the Doc is from the eye that read points and from the head without the reflexes
+  of posture. The Doc is rewritten only from sets run again on the standard head of 18:59; the first two
+  sets are running.** To say in the paper, plainly: the first eye's sites read one point each; found by a
+  controlled examination; what changed and what did not.
 

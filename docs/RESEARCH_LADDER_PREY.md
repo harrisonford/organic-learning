@@ -953,3 +953,47 @@ people*: the bearing in the dark and with both senses is not lower with fields b
 group means. If the bearing falls, the sound's map is being taught by more things seen (every small movement
 now stands out) and its lessons are less clean: that is read from the weights.
 
+## 26 read: receptive fields hold in paired lives; they are the standard eye (2026-12-06 19:01)
+
+*Paired lives, seeds 6-8, started together* (with fields / with a point):
+
+| among prey | seed 6 | seed 7 | seed 8 | mean |
+|---|---|---|---|---|
+| caught a minute, both senses | 1.44 / 1.12 | 2.62 / 1.38 | 1.50 / 1.12 | 1.85 / 1.21 |
+| of them silent | 0.94 / 0.69 | 0.81 / 0.44 | 0.69 / 0.31 | 0.81 / 0.48 |
+| caught, ears off (sight alone) | 1.56 / 0.88 | 1.06 / 0.88 | 1.25 / 1.06 | 1.29 / 0.94 |
+| caught, camera dark | 0.94 / 0.44 | 0.88 / 1.06 | 0.81 / 0.56 | 0.88 / 0.69 |
+| newborn, both senses | 0.94 / 0.31 | 1.00 / 0.56 | 0.88 / 0.25 | 0.94 / 0.37 |
+| control (dark, ears elsewhere) | 0.25 / 0.25 | 0.31 / 0.12 | 0.25 / 0.19 | |
+
+| among people (bearing on the talker) | seed 6 | seed 7 | seed 8 | mean |
+|---|---|---|---|---|
+| both senses | 0.41 / 0.40 | 0.32 / 0.29 | 0.45 / 0.41 | 0.39 / 0.37 |
+| camera dark | 0.41 / 0.39 | 0.33 / 0.30 | 0.38 / 0.40 | 0.37 / 0.36 |
+| control | 0.10 / 0.09 | 0.07 / 0.08 | 0.06 / 0.07 | |
+
+*Kept adults given fields at the examination only* (a point / fields):
+
+| among prey | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| caught, both senses | 1.62 / 2.06 | 1.31 / 1.62 | 1.56 / 1.56 |
+| of them silent | 0.69 / 0.88 | 0.50 / 0.69 | 0.56 / 0.69 |
+| caught, ears off | 0.50 / 1.88 | 0.38 / 1.44 | 0.75 / 1.44 |
+| driven saccades a second, ears off | 0.07 / 0.19 | 0.06 / 0.27 | 0.09 / 0.33 |
+| among people: bearing, both senses (seeds 3-5) | 0.42 / 0.41 | 0.39 / 0.40 | 0.37 / 0.38 |
+
+- Both statements **held**. Among prey silent prey caught rise by 0.33 a minute on the means (0.2 was
+  stated) and more are caught with the ears off in three of three; among people the bearing is not lower
+  (0.39 against 0.37 with both senses, 0.37 against 0.36 in the dark).
+- **Sight alone now hunts**: with its ears off an adult catches 1.1-1.9 prey a minute (0.4-1.1 with a point;
+  chance 0.1-0.3), and a newborn with fields catches about one a minute before it has learned anything
+  about sound, by its inborn third of a map and prey that rest.
+- Among people one life in each group is low (seed 7: 0.29-0.33): the low life of section 19 is within what
+  lives differ by.
+- The cost: nine readings of the picture a site instead of one; a life takes about a quarter longer.
+
+**Receptive fields are part of the standard head from 18:59** (organic/gaze_head.py; SUBUNITS=0 gives the eye
+that read points). The standard head is now: the build-up over the latency; the sound's map in the head's
+coordinates (the shift by the eye's place given); a person's level ears; the two reflexes of posture; fields
+of 3 x 3 pooled by the largest. Every number read before 18:59 is from an eye that read points.
+

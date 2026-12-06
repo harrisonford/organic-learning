@@ -4427,4 +4427,15 @@ Still Kris's own:
   (`organic-fields-examprey-s0..2`, `-exampeople-s0..2`; out/bench/probe_fields_*.log; about 15 min).
   **Next**: read them against section 26; verify Victor & Shapley 1979, Demb et al. 2001 and Lettvin et al.
   1959; if the lives hold, fields become the standard eye and PAPER_DATA_V2 is run on it.
+- 2026-12-06 19:01 Read section 26 (docs/RESEARCH_LADDER_PREY.md): **receptive fields hold in paired lives**
+  (prey caught 1.85 against 1.21 a minute, silent 0.81 against 0.48, sight alone 1.29 against 0.94; the
+  bearing among people 0.37 against 0.36 in the dark) and **are part of the standard head from 18:59**
+  (organic/gaze_head.py; SUBUNITS=0 for the eye that read points). docs/PAPER_DATA_V2.md has the state of
+  the sets on this head. **Running** (out/tmp/v3_lives.sh, started 18:59): `organic-v3-people-s10..13`
+  (the standard life and the swap to 120 minutes; logs orient_gaze_std4_s*.log; about 3 h),
+  `organic-v3-preystore-s10..12` (prey with a store; orient_gaze_store3_s*.log; about 75 min). **Next**:
+  read them; the controlled eye examination on an adult raised with fields (fast prey land behind: the
+  lead's question again); the hunger test on store3 adults; then the next sets of PAPER_DATA_V2 (the curve,
+  raised blind and deaf, the bodies); the external review's points (the swap's rooms; the plug's cells
+  silenced with a matched control).
 
