@@ -285,7 +285,7 @@ than "a sense that does almost none of it": the head finds the talker by ear, an
 the ear. What a value pathway has to add is therefore not a correction of sight's choices but sight's use at
 all: with both senses the head is no better than in the dark (0.34-0.37 against 0.32-0.36).
 
-### 6.2 Before part 5: is there anything to learn in where the neck begins to follow? (2026-12-06 08:12)
+### 6.2 Before part 5: is there anything to learn in where the neck begins to follow? (2026-12-06 08:11)
 
 Three kept adults of the standard head, the eye-only range set by hand, the neck's joint read with the body as
 a meter (out/tmp/probe_eyeonly.py; means of the three; camera dark, then both senses):
@@ -311,7 +311,7 @@ at every examination (`neck_travel_deg_min`, `time_fatigued`, `time_aching`; `ey
 head knows) and has a new body never met, "neck three times heavier" (every movement asks three times the
 effort: people's heads were loaded 3.3 times in Sağlam et al. 2011).
 
-*Running, stated before* (out/tmp/range_lives.sh, started 08:12; three seeds each, the standard life, then the
+*Running, stated before* (out/tmp/range_lives.sh, started 08:11; three seeds each, the standard life, then the
 heavier neck examined at once and 10, 30, 60 minutes later): `organic-range-range-s0..2` (RANGE=1; logs
 out/bench/orient_gaze_range_s*.log) and `organic-range-fixed-s0..2` (JOINT=1: the same afferents felt, the
 range fixed; orient_gaze_rangeFixed_s*.log). (1) In the body it was born with, the learned range ends between
