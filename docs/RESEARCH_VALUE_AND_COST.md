@@ -247,7 +247,7 @@ between left small and pruned where it adds nothing.
 against the eye's eccentricity). Then 2-3. Then 4 and the depth lives. Each as an option that leaves the
 standard head as it is until read.
 
-### 6.1 Part 1 built and being read (2026-12-06 07:21)
+### 6.1 Part 1 built and being read (2026-12-06 07:20)
 
 organic/orient.py `habit_tau`, `habit_rec` (off unless set): each site keeps one state, raised by its share of
 the strongest change in view and falling back when the change stops; the saccade is driven by the change less
