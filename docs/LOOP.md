@@ -4100,3 +4100,19 @@ Still Kris's own:
   standard lives with the swap to 120 minutes (`SWAP_AGES=10,30,60,120 HEAD_CENTRED=0 KEEP=1`), the curve, the
   bodies, raised blind and deaf; the Doc changed set by set; then the joint with consequences (both
   controllers in a body that tires); depth waits for Kris's answer on the rule by difference (D19).
+- 2026-12-06 07:11 **Kris (about 07:05), direction** (memories organic-human-not-owl,
+  organic-pain-and-reward-not-ignored): (1) no more owl settings: the head is a person's; `EARS=owl` is not
+  used again, timing when needed is the mammalian code (`EARS=mammal`), and what was found with the owl's code
+  (the plug's recovery, 0.40-0.44 with the build-up) is repeated with human ears before it is claimed; the six
+  owl lives running since 06:46 are left to end (minutes) and read once, as the last of their kind. (2) Pain
+  and joint stress are not to be ignored: research the biology, build what is missing, and look for hints of
+  better control over time and scale, the classical controller beside it; it need not win now. (3) He
+  questions an innate, fixed salience ("me suena a trampa") and asks for the reward circuit; and whether, if
+  coincidence blocks depth, the architecture lacks something. **Started**: two literature agents (reward and
+  value in orienting, innate against learned, humans first; effort, fatigue and pain in motor control and its
+  economy with practice). **Next**: record their reports in a new docs/RESEARCH_VALUE_AND_COST.md; from them a
+  design note (what is given, what is learned) for a value circuit over the map (what is worth looking at;
+  the joint's cost; a third factor for the synapses) before anything is built; the re-run of the paper's data
+  (PAPER_DATA_V2.md) goes on beside it with the human ears of the standard head (levels); the plug with the
+  mammalian timing code.
+
