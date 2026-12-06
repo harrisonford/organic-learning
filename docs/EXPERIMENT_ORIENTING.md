@@ -2703,3 +2703,14 @@ cannot be read at all (R² 0.00 from the bands, 0.12 through the direction cells
 the timing between the ears, as coincidence at delays in each band, it can (0.64). The classical controller is
 built on that timing, which is the "hearing" part of its lead. Ears that give timing, in the owl's code and in the
 mammal's, are in the head as an option and three lives of each are running.
+
+### 2026-12-05 22:02 — Isaac Sim with the head-centred map (two lives); the night's lives
+
+*Isaac Sim, the sound's map in the head's coordinates* (`isaac-gaze-mhc`, restarted three times for filming; two
+lives): dark 0.29 against 0.06 for the control, and 0.13 against 0.07. One life as in MuJoCo, one weak. (The
+eye-centred lives in Isaac Sim were 0.29, 0.35, 0.30 against 0.06, 0.07, 0.13.)
+
+*Started for the night* (out/tmp/night_lives.sh): three more lives of the owl's ears with the head-centred map
+(seeds 3-5); the mammal's ears with it (seeds 0-2); one ear plugged, to two hours (`organic-gaze-plug-s0..2`); and
+the paused test of an imperfect sense of the neck's turn (`organic-gaze-turn-s0..2`: noise 0.3 and 1.0 a step, a
+constant misreading of 0.7 and 1.4; four lives a seed).

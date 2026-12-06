@@ -3959,3 +3959,10 @@ Still Kris's own:
   head-centred map with the owl's ears rises, the swap and the baselines with it, and the gap analysis again; if
   not, read the map's teaching moment by moment (what the map is taught against what the ears say) before
   changing anything.
+- 2026-12-05 22:02 Ears with timing read (RESEARCH_DEPTH.md D14): nothing with the eye-centred map (owl 0.28-0.30,
+  mammal 0.28-0.31); with the head-centred map and the owl's code 0.33, 0.36, 0.28: a hint. Isaac head-centred:
+  0.29 and 0.13 (two lives). **Running for the night** (out/tmp/night_lives.sh): `organic-gaze-owlhc-s3..5`,
+  `organic-gaze-mammalhc-s0..2`, `organic-gaze-plug-s0..2` (to 120 min), `organic-gaze-turn-s0..2` (four lives a
+  seed, about three hours). Nothing else runs; 11 GB were free before these. **Next**: read them; read the sound
+  map's teaching moment by moment on a kept earsOwlHC adult (what sight writes against what the ears say); the
+  paper needs nothing from these until they are firm.

@@ -913,3 +913,22 @@ suggested for two adults of three.
 - *A plentiful supply* (0.1): dark 0.24, 0.19, 0.25; with the route through the units between cut 0.24, 0.26, 0.31;
   with the direct cut 0.20, 0.05, 0.19. A milder form of the scarce case: sharing by strength alone costs.
 - *The taught head's lesion, at an hour*: 0.15, 0.18, 0.13 (controls 0.07, 0.11, 0.10). No recovery.
+
+### D14. Ears with timing: a small rise only with the map in the head's coordinates (2026-12-05 22:02)
+
+| ears | the sound's map in | dark / control, three lives | both senses |
+|---|---|---|---|
+| levels (as before) | the eye's coordinates | 0.27-0.31 / 0.06-0.13 (six lives) | 0.28-0.33 |
+| levels | the head's | 0.27-0.29 / 0.07-0.14 (six lives) | |
+| + the owl's code (13 delays a band) | the eye's | 0.30 / 0.06, 0.28 / 0.08, 0.28 / 0.11 | 0.28, 0.31, 0.29 |
+| + the mammal's code (two cells a band) | the eye's | 0.29 / 0.08, 0.31 / 0.09, 0.28 / 0.13 | 0.32, 0.35, 0.30 |
+| + the owl's code | the head's | **0.33 / 0.08, 0.36 / 0.08, 0.28 / 0.15** | 0.33, 0.38, 0.31 |
+
+With the map in the eye's coordinates timing adds nothing, in either code. With the map in the head's coordinates
+and the owl's code two lives of three are the highest this head has reached in the dark (0.33, 0.36) and the third
+is where it was (0.28, with the highest control, 0.15). A rise of about 0.03 on the mean over three lives is a
+hint, not a result: three more lives are running (`organic-gaze-owlhc-s3..5`), and the mammal's code with the
+head's coordinates (`organic-gaze-mammalhc-s0..2`). It is far from what the input allows (D12) and from the
+classical controller (0.38-0.49). The sound's map read directly is no sharper with timing (r with the talker's
+place 0.5-0.7 in every row), so the ears' better signal is not reaching the map as written: the next reading is of
+the map's teaching itself (what sight writes against what the ears say at that moment), on a kept adult.
