@@ -109,6 +109,140 @@ Models or behaviour only:
   Burda et al. 2018, arXiv:1808.04355 [S]); progress in learning as the remedy has no cellular confirmation;
   synchrony favours anything that moves and sounds, not talkers; contingency needs the learner's actions to
   change the scene; the inborn bias to faces may be a bias to top-heavy patterns and fades by the second month.
-- Nothing here is built yet. The design note follows the second review (the cost of movement), below.
+- Nothing here is built yet. The design note is section 6.
 
-## 5. Effort, fatigue and pain in motor control (to be filled from the second review)
+## 5. Effort, fatigue and pain in motor control (second review, 2026-12-06 07:23)
+
+*Does movement become cheaper with practice?* Yes in adults within a session; indirectly in infants.
+- Reaching in a force field: net metabolic power falls about 20% and keeps falling after muscle activity and
+  co-contraction have levelled (Huang, Kram & Ahmed 2012, J Neurosci 32:2182,
+  https://doi.org/10.1523/JNEUROSCI.4003-11.2012 [V]); "wasted contraction" jumps at first exposure and falls
+  from 54% to 35% in about 96 reaches (Thoroughman & Shadmehr 1999, J Neurosci 19:8573 [V]); activation rises
+  everywhere early and then relaxes, and in unstable fields stiffness stays, shaped by direction (Franklin et
+  al. 2003, J Neurophysiol 90:3270 [V]; Burdet et al. 2001, Nature 414:446 [V]). Contested: co-contraction
+  stays a sizeable share long after learning (Darainy & Ostry 2008, Exp Brain Res 190:153 [V]); reachers keep
+  habitual paths though a cheaper one exists (Kistemaker et al. 2010, J Neurophysiol 104:2985 [V]).
+- Gait: 3.78 to 3.05 W/kg over minutes on a split belt (Finley, Bastian & Gottschall 2013, J Physiol 591:1081
+  [V]); over 45 minutes the cost keeps falling after the kinematics have levelled (Sánchez et al. 2021, J
+  Neurophysiol 125:344 [V]); step frequency is re-optimised within minutes for savings under 5% (Selinger et
+  al. 2015, Curr Biol 25:2452 [V]). Over days: ten rowing sessions, economy up 9% (Lay et al. 2002, Hum Mov
+  Sci 21:807 [V]).
+- Infants: first reaches use co-activation and several movement units, and straighten toward two over months
+  (Thelen et al. 1993, Child Dev 64:1058 [V]; von Hofsten 1991, J Mot Behav 23:280 [V]); co-activation falls
+  over three months of walking (Chang et al. 2006, Infant Behav Dev 29:175 [V]); 2,368 steps and 17 falls an
+  hour (Adolph et al. 2012, Psychol Sci 23:1387 [V]). No metabolic data in infants were found.
+
+*What teaches economy?* **Not identified.**
+- The muscle's group III/IV afferents: blocked, central motor drive rises, peripheral fatigue is greater
+  (force loss 46% against 33%) and endurance shorter (Amann et al. 2009, J Physiol 587:271 [V]; 2011, J
+  Physiol 589:5299 [V]). They brake the drive and protect the muscle; nothing shows that they teach economy.
+- A faked blood-gas cost does not shift gait (Wong et al. 2017, J Neurophysiol 118:1425 [V]); neither natural
+  variability nor a steeper cost gradient starts optimisation, guided experience of cheaper gaits does (Wong
+  et al. 2019, J Neurophysiol 121:1848 [V]; Simha et al. 2021, J Neurophysiol 126:440 [V]).
+- The sense of effort follows the cortical motor potential, the command and not the muscle (de Morree, Klein &
+  Marcora 2012, Psychophysiology 49:1242 [V]); how much the afferents add is contested.
+- As a term of cost: the cost of reaching is convex in duration, utility is reward less energy, discounted
+  by time (Shadmehr, Huang & Ahmed 2016, Curr Biol 26:1929 [V]); subjective effort goes with force squared and
+  duration and is poorly explained by metabolic cost (Morel, Ulbrich & Gail 2017, PLoS Biol 15:e2001323 [V]).
+
+*Vigor.* Dopamine is the proposed carrier; the causal evidence is the monkey's caudate.
+- The average rate of reward as the cost of time, carried by tonic dopamine: a theory (Niv, Daw, Joel & Dayan
+  2007, Psychopharmacology 191:507 [V]). People with Parkinson's disease are as accurate, and their speed
+  depends more steeply on energy (Mazzoni, Hristova & Krakauer 2007, J Neurosci 27:7105 [V]). In people's
+  saccades, expected effort and low recent reward slow them, though not every prediction of the model holds
+  (Yoon, Geary, Ahmed & Shadmehr 2018, PNAS 115:E10476 [V]); contested by medication effects (Grogan et al.
+  2020, eLife 9:e58321 [V]).
+
+*Pain.* It reliably changes how a task is done and teaches avoidance; it does not reliably help or harm the
+learning of the task (small studies, mostly capsaicin on the skin).
+- Pain redistributes activity within and between muscles to unload the painful part: protective now, costly
+  later (Hodges & Tucker 2011, Pain 152:S90 [S]); discharge rates fall and other motor units are recruited
+  (Tucker et al. 2009, J Neurosci 29:10820 [V]); withdrawal reflexes are modular, one receptive field a muscle
+  (Andersen et al. 1999, Muscle Nerve 22:1520 [V]).
+- Learning under pain: acquisition normal and next-day retention impaired (Bouffard et al. 2014, J Neurosci
+  34:9190 [V]); no effect (Bilodeau et al. 2016, Exp Brain Res 234:475 [V]); slightly better (Mavromatis et
+  al. 2017, Brain Sci 7:15 [V]); slower early, the same final skill, and the pattern shaped by pain persists
+  without it (Salomoni et al. 2019, Med Sci Sports Exerc 51:2334 [V]). A movement paired with a shock acquires
+  fear and is begun more slowly (Meulders et al. 2011, Pain 152:2460 [V]).
+
+*Eye and head.* The part most directly about our head.
+- People make no head movement inside an eye-only range (35.8 +- 31.9 degrees) and beyond it the head's
+  amplitude grows with a slope of 0.77; the spread between people is huge and unrelated to how far they can
+  move (Stahl 1999, Exp Brain Res 126:41 [V]); "movers" and "non-movers" (Fuller 1992, Exp Brain Res 92:152
+  [V]).
+- **The range is plastic**: days in a neck collar widened the eye-only range from 27.6 to 66.1 degrees, for
+  weeks (Stahl 2001, Exp Brain Res 139:201 [V]; three people).
+- With the head's inertia raised 3.3 times, the head's contribution falls from 27.7 to 21.5 degrees and its
+  peak velocity from 203 to 143 degrees a second **within the first trials** (Sağlam, Lehnen & Glasauer 2011,
+  J Neurosci 31:16185 [V]; ten people); minimising the effect of noise explains it without a term for effort,
+  so the two accounts are not separated. A model minimising the squared command gives eye-only small shifts
+  (Kardamakis & Moschovakis 2009, J Neurosci 29:7723 [V]).
+- With neck pain the head contributed 6% of gaze shifts of 30-65 degrees (Johnston et al. 2017, Front Neurol
+  8:23 [V]; eight people). On neck fatigue nothing was found.
+
+*What would count as hints of better control* (the review's list, for a head that need not beat an engineered
+controller now): (1) energy or travel per success falls, and goes on falling after accuracy has levelled; (2)
+effort jumps on something new, then relaxes, not to nothing; (3) fewer sub-movements; (4) when the neck is
+made costlier (inertia, ache) the head's share shrinks and the eye's grows within a few trials; (5) speed
+rises with what looking pays and falls with expected effort; (6) under ache, the same success by another
+pattern, with positions avoided, persisting afterwards; (7) economy improves only after cheaper options have
+been experienced. On scale (number of units) no biological evidence was found; finer redistribution and less
+variability are plausible by analogy only.
+
+*Why the attempt of 2026-12-03 failed, read against this.* It asked the metabolite afferents to teach vigor.
+In the animal they brake the drive and protect the muscle, and nothing shows they teach economy; what people
+minimise looks like effort sensed from the command itself, and economy comes after cheaper ways have been
+tried. The null was the expected result of the wrong question.
+
+## 6. Design note: what the head lacks, and what to build (2026-12-06 07:23; nothing here is built yet)
+
+Three faults found on 2026-12-06 point at one missing organ. (a) What is worth looking at is fixed at birth
+(the draw to change); with sight alone the head looks at whoever walks, 0.09-0.14 on the talker. (b) The head
+loads its neck more than an engineered controller and feels none of it. (c) Every synapse learns by
+coincidence alone, so no route can be found unnecessary and none can learn only what another leaves
+unexplained (RESEARCH_DEPTH.md D19). In primates one circuit carries value to the colliculus, sets vigor
+against effort, and supplies the signal of "better or worse than predicted" that gates plasticity: the
+caudate, the nigra and dopamine (section 2; vigor above).
+
+**Proposed parts, each with what is given and what is learned.**
+
+1. *The answer to what repeats falls* (the colliculus's own cells: Boehnke et al. 2011). Given: each site's
+   excitation adapts to stimulation that goes on unchanged at that site and recovers in seconds. Learned:
+   nothing. Why first: it is the best supported, costs one state a site, and bears on (a) at once (a walker
+   crossing the view is new at each site; a talker's nod is the same change at one site: this may hurt before
+   it helps, and that is to be read, not assumed).
+2. *A value pathway onto the map* (caudate to nigra to colliculus). Given: a small population that hears
+   what the map hears (which sites are active, by sight, by sound, by both) and can only release or hold
+   sites (a gain on their excitation, never a place of its own); and the innate valences in 3. Learned: which
+   states of the map are worth releasing, by a prediction error.
+3. *Innate valences that name no ability.* For: sight and sound that begin together, arriving at the fovea
+   (newborns look longer at it: Lewkowicz, Leo & Simion 2010). Against: the neck's effort, sensed from its own
+   command, squared (Morel et al. 2017; de Morree et al. 2012), and ache (innate, aversive). The muscle's
+   afferents do what they do in the animal: brake the drive (already in organic/body.py), not teach. To be
+   said plainly in the paper: the first valence is close to the ability examined (a talker is something that
+   moves and sounds); it is the newborn's documented preference and no label of who talks, and the
+   examinations by sense show what it buys (with both senses the head should then pass its own level in the
+   dark, which it does not now).
+4. *The prediction error as the third factor of the synapses onto the map* (the rule of the rat's
+   corticostriatal synapse: Reynolds, Hyland & Wickens 2001; blocking in dopamine cells: Waelti et al. 2001).
+   Given: the form of the rule, coincidence times (outcome less what was predicted). Learned: the weights.
+   This is the part that bears on depth: a route whose answer is already predicted teaches nothing more.
+   Known cost: such rules read worse than plain coincidence with a few hundred lessons (D17, D19), so it is
+   to be judged over longer lives and larger heads, as Kris asks, not on the first hour.
+5. *How far the eye goes before the neck follows, learned* (people's eye-only range is individual and
+   plastic: Stahl 1999, 2001; it shifts within trials when the head is made heavier: Sağlam et al. 2011).
+   Given: that the neck follows the eye beyond a range. Learned: the range and the neck's vigor, from value
+   against effort. This is where "hints of better control" can be measured most directly.
+
+**What will be measured, fixed before anything is built.** By sense (both, ears off, camera dark, control), at
+ages fixed beforehand (30, 60, 120, 240 minutes) and at three sizes, with the classical controller beside it
+in the same body: (i) gaze on the talker; (ii) the neck's travel and time fatigued per unit of gaze on the
+talker, expected to fall with age if anything is learned about cost; (iii) with the neck made three times
+heavier or made to ache, the head's share of gaze shifts, expected to fall within minutes and the eye's range
+to widen, which the classical controller cannot do; (iv) with sight alone, time on the talker against time on
+the walker; (v) for depth, the scaffold's lives again under the rule of part 4: is the route through the units
+between left small and pruned where it adds nothing.
+
+**Order.** Part 1 alone (a day's reading by sense). Then 5 with effort only (no value pathway needed: effort
+against the eye's eccentricity). Then 2-3. Then 4 and the depth lives. Each as an option that leaves the
+standard head as it is until read.
