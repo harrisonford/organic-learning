@@ -261,3 +261,27 @@ rises or falls is not predicted (the talker's nod is the same change at one site
 the fixation zone that holds the gaze on a talking face reads the same excitation). If it falls with both
 senses, the fall belongs before a value pathway that can protect what is worth holding, not instead of it.
 
+### 6.1, read (2026-12-06 07:53): the fall of the answer to what repeats, alone, changes little
+
+Three kept adults of the standard head (share of talk time on the talker, on whoever walks; driven saccades a
+second):
+
+| | both senses | sight alone | camera dark |
+|---|---|---|---|
+| as now | 0.34, 0.35, 0.37 on the talker; 0.09, 0.06, 0.04 on the walker; 1.6-1.8 | 0.11, 0.13, 0.11; 0.07, 0.11, 0.05; 0.18-0.25 | 0.32, 0.36, 0.36; 0.08, 0.06, 0.04; 1.6-1.7 |
+| falls in 2 s, back in 5 s | 0.33, 0.37, 0.37; 0.09, 0.06, 0.04 | 0.08, 0.10, 0.11; 0.05, 0.09, 0.04; 0.10-0.22 | (unchanged: the state is of sight) |
+| falls in 5 s, back in 10 s | 0.35, 0.36, 0.37; 0.09, 0.06, 0.04 | 0.06, 0.09, 0.08; 0.05, 0.05, 0.06; 0.11-0.17 | |
+
+As stated, the time on the walker with sight alone falls a little; so does the time on the talker, and with
+both senses nothing moves. `habit_tau` stays in the code, off.
+
+**A correction that matters more than the reading.** The first row says what sight alone does in this head:
+it makes a driven saccade once in four or five seconds and is on the walker 0.05-0.11 of the talk time and on
+the talker 0.11-0.13. I had told Kris that by sight the gaze goes to whoever walks; it goes to nobody. The
+inborn draw to change is weak in this room: with the eye's own movement taken out of the picture and a place
+counted only when it stands four times above the map's median, a person walking three to five metres away
+seldom stands out. So Kris's question about a fixed draw is, for this head, less "a trick that does the work"
+than "a sense that does almost none of it": the head finds the talker by ear, and sight's part is to teach
+the ear. What a value pathway has to add is therefore not a correction of sight's choices but sight's use at
+all: with both senses the head is no better than in the dark (0.34-0.37 against 0.32-0.36).
+
