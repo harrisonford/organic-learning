@@ -2894,3 +2894,35 @@ averaged 0.32). Expected: lives raised with it at 0.31-0.37 in the dark, 0.03 or
 them on average, controls alike; the owl's ears with it at 0.34 or more on average. Open either way: whether a
 head raised with a steadier eye also learns a better map of sound (its lessons fall after saccades that landed
 nearer), which would show as a gain larger than the adults' 0.04.
+
+### 2026-12-06 06:48 — lives raised with the build-up over the latency
+
+Stated at 06:03: lives raised with it at 0.31-0.37 in the dark, 0.03 or more above the lives run beside them on
+average, controls alike; the owl's ears with it at 0.34 or more on average. Nine lives (out/tmp/sacsum_lives.sh;
+gaze on the talker in the dark / control / with both senses; the sound map's r with the talker's place from the
+eye):
+
+| | seed 0 | seed 1 | seed 2 | mean in the dark |
+|---|---|---|---|---|
+| the standard life, run beside them | 0.31 / 0.07 / 0.30 | 0.33 / 0.08 / 0.33 | 0.29 / 0.12 / 0.32 | 0.31 |
+| its map of sound | 0.66 | 0.62 | 0.64 | |
+| the standard life with the build-up | 0.32 / 0.09 / 0.34 | 0.36 / 0.09 / 0.35 | 0.36 / 0.12 / 0.37 | 0.35 |
+| its map of sound | 0.58 | 0.54 | 0.67 | |
+| owl's ears, head-centred map, with the build-up | 0.18 / 0.08 / 0.22 | 0.44 / 0.10 / 0.43 | 0.40 / 0.12 / 0.40 | 0.34 |
+| its map of sound | 0.05 | 0.61 | 0.70 | |
+
+Held, narrowly: with the build-up the standard life is at 0.32-0.36 in the dark, 0.04 above the lives beside it
+on average (and 0.04 with both senses); the controls differ by 0.01. The map of sound is no better in lives
+raised with it (0.54-0.67 against 0.62-0.66), so the gain is in where the saccade lands, as in the adults, and
+not in what was learned. With the owl's ears and the head-centred map two lives of three reach 0.40 and 0.44,
+the highest seen in any life and inside the classical controller's range (0.38-0.49); the third did not learn
+its map of sound at all (r 0.05) and stayed at 0.18. The mean (0.34) is where it was stated, but a mean of 0.18,
+0.40 and 0.44 says little. (Today's standard lives without the build-up are themselves at 0.29-0.33, the upper
+end of the 0.27-0.31 of earlier days: lives are compared with those run beside them.)
+
+*Running, stated before* (out/tmp/sacsum_lives2.sh, started 06:46; seeds 3-5, about 45 minutes):
+`organic-gaze2-owlsum-s3..5` (the owl's ears, head-centred, with the build-up: orient_gaze_sacsumOwlHC_s3..5.log)
+and `organic-gaze2-owl-s3..5` (the same without it: orient_gaze_owlHCB_s3..5.log). Expected: with the build-up
+0.03 or more above the lives beside them on average; lives whose map of sound is not learned (r under 0.2)
+counted in both groups, since one of three is too few to lay on the build-up. Twelve earlier lives of this kind
+without it were at 0.26-0.36 in the dark, none with a map lost.

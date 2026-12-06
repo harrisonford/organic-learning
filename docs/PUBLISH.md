@@ -825,4 +825,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   fresh lives beside them are running; if they hold, the paper's standard head changes (every number in it
   would have to be run again with the new head, or the build-up reported as one more result beside the
   standard head: Kris's call).
+- **2026-12-06 06:48, read (docs/EXPERIMENT_ORIENTING.md 2026-12-06 06:48).** Lives raised with the build-up
+  over the saccade's latency: the standard life 0.32, 0.36, 0.36 in the dark against 0.31, 0.33, 0.29 run
+  beside it; the owl's ears with the head-centred map 0.18 (its map of sound not learned), 0.44, 0.40.
+  **May be said, with care**: letting activity gather over the latency raises orienting by about 0.04 (three
+  adults, three lives); it is our reading of the colliculus's build-up, not a finding of the literature.
+  **Not to be said yet**: that the head reaches the classical controller (two lives of three did, one lost its
+  map; six more lives running).
 
