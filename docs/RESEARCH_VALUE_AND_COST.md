@@ -546,7 +546,7 @@ examined with both senses in rooms with faces, without the answer, with it, and 
 answer to what repeats; and the outcome signal with a face after driven saccades. The statements are those of
 6.6.
 
-### 6.9 Kris's two corrections: the hidden mouth mended; who looks at whom is by chance, as people do (2026-12-06 10:45)
+### 6.9 Kris's two corrections: the hidden mouth mended; who looks at whom is by chance, as people do (2026-12-06 10:44)
 
 **Kris (about 10:40)**: "arreglar esto, no ser flojos" (the mouth hidden by the body, which I had left), and: explain
 the rules of who faces whom again, "para convencerme que no son fixed rules que no deberían ser fixed".
