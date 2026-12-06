@@ -4115,7 +4115,7 @@ Still Kris's own:
   the joint's cost; a third factor for the synapses) before anything is built; the re-run of the paper's data
   (PAPER_DATA_V2.md) goes on beside it with the human ears of the standard head (levels); the plug with the
   mammalian timing code.
-- 2026-12-06 07:10 **Running, first batch of the re-run** (out/tmp/v2_batch1.sh; the standard head, the
+- 2026-12-06 07:09 **Running, first batch of the re-run** (out/tmp/v2_batch1.sh; the standard head, the
   eye-centred map, KEEP=1): `organic-v2-swap-s3..6` (the standard life, then `SWAP_AGES=10,30,60,120`; logs
   out/bench/orient_gaze_v2_s3..6.log; kept as v2_s*; about two hours), `organic-v2-plugm-s0..2` (`EARS=mammal`,
   one ear plugged to 120 minutes, the map read by kind of cell; orient_gaze_v2plugM_s*.log) and

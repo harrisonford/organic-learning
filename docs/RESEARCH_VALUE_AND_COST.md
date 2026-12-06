@@ -1,6 +1,6 @@
 # Value and cost: what is worth looking at, and what a movement costs
 
-Started 2026-12-06 07:15, after Kris's questions of that morning: a head whose draw to what changes is inborn and
+Started 2026-12-06 07:14, after Kris's questions of that morning: a head whose draw to what changes is inborn and
 fixed "sounds like a trick in the experiment and not emergent learning; is there no reward circuit studied here?";
 pain and joint stress are not to be ignored; and if learning by coincidence blocks depth, is the architecture
 missing something. The head is a person's: human and primate studies first, other animals as supporting
