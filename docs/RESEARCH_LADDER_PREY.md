@@ -814,3 +814,66 @@ lower by more than 0.02 on the means. If the lessons call for no lead (their mea
 read over 0.2 s at this eye's grain (sites 3.75 degrees apart) carries no news of where the prey will be, and
 that is the finding.
 
+## 23 read: the lead is not shown (2026-12-06 17:47)
+
+`organic-probe-lead-prey-s0..2`, `-people-s0..2` (thirty more minutes of life in two copies, then examined):
+
+| among prey | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| lead every five minutes (steps) | 0.4, 1.1, 1.4, 1.6, 1.8, 1.9 | 1.1, 1.2, 1.1, 1.8, 1.1, 0.3 | 0.4, 1.3, 1.4, 1.3, 2.5, 2.3 |
+| lessons in thirty minutes | 62 | 45 | 55 |
+| prey caught a minute, both senses (as it is / with the lead) | 1.06 / 1.62 | 1.31 / 1.56 | 1.69 / 1.38 |
+| of them silent | 0.50 / 0.44 | 0.50 / 0.75 | 0.44 / 0.38 |
+| ears off | 0.69 / 1.19 | 0.81 / 0.62 | 1.19 / 1.00 |
+
+| among people (bearing, both senses then dark) | seed 3 | seed 4 | seed 5 |
+|---|---|---|---|
+| as it is | 0.43, 0.44 | 0.41, 0.43 | 0.37, 0.39 |
+| with the lead | 0.38, 0.39 | 0.39, 0.39 | 0.37, 0.40 |
+
+- The lead ends at 1.9, 0.3 and 2.3 steps: above nothing, **not** between 1 and 10 in three of three, and it
+  wanders (the last lessons call for less). A saccade's whole delay is five or six steps: the drift read
+  over the latency says where the prey will be for a step or two of them and no more.
+- Silent prey caught are not fewer by more than 0.1 (held) and more in one adult of three (**failed**: two
+  were stated).
+- Among people the bearing is lower by 0.02 with both senses and 0.03 in the dark on the means (**failed** as
+  worded, by a hair). In the dark nothing leads, so that difference is either what thirty minutes of life
+  with the lead taught the sound's map or what two copies' lives differ by anyway; this test cannot tell.
+- The landings read in that test were taken 0.4 s after the launch, which is too late (below): they are not
+  used.
+
+**The lead stays off.** It is in the code as an option and nothing is claimed for it.
+
+## 24. What saccades called by sight aim at (2026-12-06 17:47)
+
+`organic-probe-sightsac2-s0..2` (out/tmp/probe_sightsac2.py): adults raised among prey, both senses, nothing
+learned, eight minutes each; every saccade begun with no buzz for half a second. For each: where the command
+would bring the gaze by the map's own reading, the prey nearest that place (the aim), and that prey's distance
+from the gaze 0.2 s after the launch (the landing).
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| saccades called by sight in eight minutes | 33 | 45 | 13 |
+| the gaze went, of what was asked | 0.98 | 0.98 | 0.96 |
+| aimed within 5 degrees of a prey | 0.39 | 0.38 | 0.38 |
+| aimed more than 10 degrees from any prey | 0.21 | 0.42 | 0.38 |
+| landed within 5 degrees of the aimed prey | 0.33 | 0.20 | 0.46 |
+| the aimed prey moving at launch | 0.97 | 0.67 | 0.77 |
+| amplitude asked / the aimed prey's distance from the gaze (medians, degrees) | 14.7 / 11.1 | 13.8 / 13.5 | 14.7 / 9.7 |
+
+- *The eye does what it is asked* (0.96-0.98 of the turn), and the map is right: read directly, a site's
+  command asks 1.0-1.1 times the site's place over the middle of the field and 0.7-0.9 at its edges.
+- *A fault of mine in the first reading*: I read the landing 0.4 s after the launch as if the eye's saccade
+  lasted 0.3 s. It lasts 0.1 s (0.3 s is the neck's), so by 0.4 s a second saccade had often begun, and the
+  gaze seemed to go 0.6 of what was asked. Read at 0.2 s it goes all of it.
+- *What is wrong is the aim*: the place the saccade is sent to is within 5 degrees of a prey in four
+  saccades of ten, and in two to four of ten it is more than 10 degrees from every prey. Sight calls few
+  saccades (two to six a minute) and most of them go to the wrong place before any question of leading.
+- Not known yet: what the misaimed ones are aimed at (the place a caught prey vanished from; what the head's
+  own slow movements leave in the picture; two prey averaged by the map's competition; the place where a
+  moving prey was over the latency), nor why the amplitude asked is larger than the prey's distance.
+
+*Next*: the eye examined as an optometrist would, not in the wild: the head still, one prey at a known place
+that steps or moves in a known way, and at each step the map's seen centre against the prey's true place
+(experiments/…: to write). Then one cause at a time.
+

@@ -908,4 +908,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   eye's range (nine of nine, by about a degree) and a hungry head with both senses catches at least as many
   (six of six); that hungry necks travel more did not repeat. **For the prey table: silent prey caught, by
   sense. Hunger: a modest sentence at most.**
+- **2026-12-06 17:47 (docs/RESEARCH_LADDER_PREY.md sections 23-24).** A learned lead of sight-called saccades
+  is not shown (it settles at one or two steps; no gain in prey caught; off). Saccades called by sight are
+  few and misaimed: within 5 degrees of a prey in four of ten. **Nothing for the paper; a limit to state if
+  the prey rung is written: this head hunts by ear and sight adds a third of a prey a minute.**
 
