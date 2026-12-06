@@ -67,7 +67,7 @@ the paper without its set run again.** With every bearing the height error is re
 | the standard life (people), by sense, with the control | 3 read (std3f_s6..8: dark 0.41, 0.33, 0.38; both senses 0.41, 0.32, 0.45; control 0.06-0.10; height error 9-13 degrees); 4 running with the swap (`organic-v3-people-s10..13`, std4_s*) |
 | ears swapped to 120 minutes | 4 running (the same lives) |
 | prey, half buzzing, by sense, with the control | 3 read (prey3f_s6..8: both senses 1.44-2.62 a minute, ears off 1.06-1.56, dark 0.81-0.94, control 0.25-0.31) |
-| prey with a store and hunger, the range learned | 3 running (`organic-v3-preystore-s10..12`, store3_s*) |
+| prey with a store and hunger, the range learned | 3 read (store3_s10..12: 2.00-2.38 a minute, never empty, the store full and the range at its stop: the world is too rich for this head, docs/RESEARCH_LADDER_PREY.md section 29); to run again in a poorer world |
 | the typical controllers among prey | read (experiments/orient_baselines_prey.py; they do not use the head) |
 | the curve, raised blind and deaf, the bodies, the plug, the renderer, real rooms, the sizes, the trapping state | to run |
 

@@ -925,4 +925,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   of posture. The Doc is rewritten only from sets run again on the standard head of 18:59; the first two
   sets are running.** To say in the paper, plainly: the first eye's sites read one point each; found by a
   controlled examination; what changed and what did not.
+- **2026-12-06 19:54 (docs/RESEARCH_LADDER_PREY.md sections 27-29).** *Anticipation.* The map reads a moving
+  prey's drift (0.8-1.0 of its true speed), and a head that has learned a lead of four steps of it lands
+  4.7 degrees from a prey crossing at 40 degrees a second where its copy lands 11.2 behind (within 5 degrees
+  in 0.72 of saccades against none). One adult of three so far; the lesson was unsteady and is mended; other
+  adults and lives from birth are running. **A candidate result for the prey rung (an ability that is
+  learned, measured by where the gaze lands), not yet shown on three.** The earlier "not shown" (17:42)
+  rested on prey caught and on landings read at the wrong moment: withdrawn.
 

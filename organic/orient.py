@@ -592,7 +592,13 @@ class CollicularHead:
             if self._lead_rest and cv_now is not None:
                 d = self.lead_d
                 if self.learning:
-                    more = float(np.clip((cv_now * d).sum() / ((d * d).sum() + 1e-9), -10.0, 10.0))
+                    # (2026-12-06 19:52) the lesson is weighed by the drift it came from: divided by the usual size
+                    # of a drift (a slow running mean, `lead_dd`), not by this one's. As first written every lesson
+                    # was divided by its own drift, so the least a thing moved the louder its lesson, and the weight
+                    # walked (read on three adults: to 4 steps and back to 0.4 within five minutes).
+                    dd = float((d * d).sum())
+                    self.lead_dd = dd if getattr(self, "lead_dd", None) is None else self.lead_dd + 0.02 * (dd - self.lead_dd)
+                    more = float(np.clip((cv_now * d).sum() / (self.lead_dd + 1e-9), -10.0, 10.0))
                     self.lead = float(np.clip(self.lead + getattr(self, "lead_rate", 0.05) * more, 0.0, 20.0))
                     self.lead_lessons = getattr(self, "lead_lessons", 0) + 1
                     self.lead_more = (getattr(self, "lead_more", []) + [round(more, 2)])[-400:]  # the last lessons, to read

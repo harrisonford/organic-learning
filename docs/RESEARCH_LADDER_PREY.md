@@ -1046,3 +1046,65 @@ than 0.15": the catch needs the prey still, and a head that lands on a moving pr
 the gaze on it. **The measure of anticipation from now on is the gaze's distance from the prey when the eye
 lands, not the catch.**
 
+## 27 read: with the weight there, the head anticipates; the lesson was unsteady (2026-12-06 19:54)
+
+`organic-probe-lead2-s6..8`: three adults raised with fields, each in two copies that lived thirty minutes more
+(without the lead / with it learned), then the controlled examination and the wild.
+
+| | seed 6 | seed 7 | seed 8 |
+|---|---|---|---|
+| the lead every five minutes (steps) | 2.5, 1.6, 1.6, 2.7, 1.5, **0.4** | 0.6, 2.8, 3.4, 4.1, 3.2, **4.1** | 1.1, 2.2, 2.2, 2.5, 4.3, **2.1** |
+| lessons in thirty minutes | 125 | 205 | 157 |
+| prey crossing at 40 degrees a second: distance at landing (without / with) | 10.7 / 10.4 | 11.2 / **4.7** | 11.1 / 6.3 |
+| ... landings within 5 degrees | 0.00 / 0.00 | 0.00 / **0.72** | 0.00 / 0.00 |
+| a second at 40, then rest: distance at landing | 9.2 / 8.6 | 9.5 / **3.5** | 9.0 / 5.4 |
+| ... landings within 5 degrees | 0.03 / 0.03 | 0.03 / **0.71** | 0.00 / 0.43 |
+| all conditions: landings within 5 degrees | 0.57 / 0.58 | 0.50 / 0.52 | 0.50 / 0.74 |
+| in the wild: prey caught a minute, both senses | 1.81 / 2.06 | 1.44 / 2.62 | 1.94 / 2.12 |
+| of them silent | 1.00 / 1.31 | 0.56 / 0.94 | 0.94 / 1.06 |
+| caught with the ears off | 1.31 / 1.81 | 1.50 / 1.44 | 1.88 / 2.12 |
+
+- **The head that has learned a lead of four steps lands on the prey**: 4.7 degrees from a prey crossing at
+  40 degrees a second where its copy without the lead lands 11.2 behind, and within 5 degrees in seven
+  saccades of ten against none. The distance follows the weight: 0.4 steps, 10.4 degrees; 2.1 steps, 6.3;
+  4.1 steps, 4.7.
+- Stated: the lead between 2 and 6 steps in three of three (**failed**: two, the third fell from 2.7 to 0.4
+  in its last ten minutes); landings at 40 degrees a second within 5 in more than half (**one of three**);
+  the share within 5 over all conditions higher than the copy's without (held, three of three, two by a
+  hair); silent prey not fewer (held: more in three of three).
+- *Not stated, a hint*: with both senses the copy with the lead catches more prey in three of three (1.73 to
+  2.27 a minute on the means). Stated and read again in section 28.
+- *Why the weight walks.* Every lesson was divided by the size of its own drift, so the less a thing had
+  moved the louder its lesson; one such lesson moved the weight by half a step. **Mended** (19:52): a lesson
+  is divided by the usual size of a drift (a slow running mean), so lessons from fast things, where the
+  lead matters and the drift is read well, weigh the most.
+
+## 28. The lead with the steadier lesson: other adults, and lives from birth (2026-12-06 19:54; running)
+
+- `organic-probe-lead3-s10..12` (out/tmp/tick1955.sh): the three adults raised among prey with a store on the
+  standard head (below), two copies each, thirty more minutes, then the controlled examination and the wild
+  (logs out/bench/probe_lead3_s*.log, probe_anticipate3_s*_lead.log / _nolead.log; about 45 min).
+- `organic-lead-lives-with-s20..22` and `-without-s20..22` (out/tmp/lead_lives.sh): six lives among prey on
+  the standard head, three with the lead learned from birth (LEAD=1) and three without, started together;
+  each adult then goes through the controlled examination (logs orient_gaze_prey4L/prey4N_s*.log,
+  probe_anticipate4_s*_lead.log / _nolead.log; about 70 min).
+
+Stated before. *The adults*: the lead ends between 2 and 6 steps in three of three and does not fall by more
+than a step between its last two readings; landings on a prey crossing at 40 degrees a second are within 5
+degrees in more than half of the saccades in at least two of three (none without); prey caught with both
+senses are more with the lead in at least two of three. *The lives*: the same three statements for the
+adults raised with the lead against those raised without, on the group means for prey caught.
+
+## 29. Prey with a store on the standard head (2026-12-06 19:54)
+
+`organic-v3-preystore-s10..12` (the head with its reflexes and fields; half the prey buzzing; an hour with
+ears): adults catch 2.00, 2.38 and 2.25 prey a minute with both senses (1.19-1.50 on the head of section 18),
+1.75-2.12 by sight alone, 0.44-1.50 in the dark (control 0.31-0.50); 140 to 154 prey eaten in ninety minutes
+(70-86 before); no life is ever empty and the store sits at 0.99 from the twentieth minute.
+
+**The eye's range ran to its stop again** (24.0, 24.0, 23.4 degrees). With this eye the head is never
+hungry, and a head that is never hungry never counts the eye at its orbit's edge (that synapse is the need
+cell's): nothing narrows the range. The economy of section 14 (0.05 of the store a prey) was set for a head
+that caught half as much. To read hunger on this head the world must be poorer (fewer prey, or less in each):
+a parameter of the world, to be set once and stated, not tuned to a result.
+
