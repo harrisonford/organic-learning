@@ -537,7 +537,16 @@ class CollicularHead:
                     wv = Ev if Ev.max() > 0 else None
                 elif self.vision and sal.max() > 4 * np.median(sal) + 0.05:
                     wv = (sal / sal.max()) ** 8
-                cmd = np.array([cmd[0], float((wv * self.M[:, 1]).sum() / wv.sum()) if wv is not None else 0.0], np.float32)
+                up = float((wv * self.M[:, 1]).sum() / wv.sum()) if wv is not None else 0.0
+                if wv is None and getattr(self, "recentre_v", False) and hasattr(self, "pitch"):
+                    # (2026-12-06 14:29; docs/RESEARCH_LADDER_PREY.md section 17) `recentre_v`: a saccade that has no
+                    # reason to go up or down (a sound tells no height, and nothing seen stands out) goes toward the
+                    # middle of the orbit in height: the command the map itself holds for the place that far up or
+                    # down (the re-centring bias is in the saccade cells, for all saccades: Pare & Munoz 2001).
+                    # Given: that it leans to the middle. Not given: how far a command moves the eye (the map's own).
+                    k = int(np.argmin(np.abs(self.cell_dx.ravel()) + np.abs(self.cell_dy.ravel() + float(self.pitch))))
+                    up = float(self.M[k, 1])
+                cmd = np.array([cmd[0], up], np.float32)
         elif holding:
             cmd = np.zeros(2, np.float32)
         elif getattr(self, "babble_saccades", False):

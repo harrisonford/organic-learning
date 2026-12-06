@@ -386,16 +386,19 @@ class GazeHead:
             self.neck_moves += 1
         else:
             cmd_n = np.zeros(2)
-        lt = getattr(self, "level_tau", 0.0)
-        if lt and not self.following and getattr(self, "neck_left", 0.0) <= 1e-9 and float(np.hypot(cmd_n[0], cmd_n[1])) == 0.0:
-            # (2026-12-06 13:56; docs/RESEARCH_LADDER_PREY.md section 15) `level_tau`: the head knows which way is
-            # down and, when nothing else drives the neck, its tilt returns toward level over `level_tau` seconds
-            # (the righting of the head by the otoliths, there at birth). Given. Without it the tilt wandered through
-            # a life and stayed wherever it was: an examination's catches followed that accident of posture.
-            cmd_n = np.array([0.0, -(self.neck_pitch / lt) / (60.0 * self.neck_gain)])
         cmd_n = cmd_n + self.rng.normal(0, 1.0, 2) * self.motor_noise_cv * float(np.hypot(cmd_n[0], cmd_n[1]))
         lag = getattr(self, "neck_lag", 0.7)
-        self.vn = lag * self.vn + (1.0 - lag) * cmd_n * 60.0 * self.neck_gain
+        cmd_r = np.zeros(2)
+        lt = getattr(self, "level_tau", 0.0)
+        if lt:
+            # (2026-12-06 13:56, 14:29; docs/RESEARCH_LADDER_PREY.md sections 15-17) `level_tau`: the head knows which
+            # way is down and its tilt returns toward level over `level_tau` seconds (the righting of the head by
+            # the otoliths, there at birth). Given. It is added to whatever else drives the neck and is not sent to
+            # the reflex that holds the gaze: the gaze goes down with the head (as first built, 13:56, it acted only
+            # when the neck was idle and the reflex turned the eye the other way; the eye then called the neck
+            # back, the two fought, and the neck turned toward talkers less: section 16).
+            cmd_r = np.array([0.0, -(self.neck_pitch / lt) / (60.0 * self.neck_gain)])
+        self.vn = lag * self.vn + (1.0 - lag) * (cmd_n + cmd_r) * 60.0 * self.neck_gain
         sp = float(np.linalg.norm(self.vn))
         if sp > self.neck_speed:
             self.vn *= self.neck_speed / sp

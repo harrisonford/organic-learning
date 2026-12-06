@@ -502,3 +502,19 @@ saccades: Paré & Munoz 2001), so that every saccade called by sound also brings
 return to level should then be slow and unopposed, because the eye is no longer left far out. Height from the
 ears themselves (the outer ear's spectrum) remains the ladder's own later step.
 
+## 17. The gaze's height, second attempt (2026-12-06 14:30)
+
+*Built* (options, off unless set): organic/orient.py `recentre_v` (RECENTRE_V=1): a saccade that has no reason
+to go up or down (called by sound, nothing seen standing out) takes for its vertical part the command the map
+itself holds for the place as far down as the eye is up in its orbit: every such saccade also brings the eye
+to the orbit's middle in height. organic/gaze_head.py `level_tau` rewritten: the tilt's return to level is
+added to whatever else drives the neck and is not sent to the gaze-holding reflex, so the gaze comes down
+with the head and the eye is not pushed out of its orbit's middle.
+
+*Being read, stated before* (out/tmp/probe_posture2.py; `organic-probe-posture2-prey-s0..2`, `-people-s0..2`;
+the kept adults of section 16; as they are, with the first, with both at 5 s): among people the height error
+falls under 15 degrees in the dark with both, and the bearing is not lower than as it is by more than 0.02;
+among prey the height error is under 15 degrees in every examination with both, and prey caught in the dark
+are not fewer. If the bearing falls again, the tilt's return still disturbs the neck's turning and is the
+part to read; if the height error stays, the eye's place in its orbit is not what carries the error.
+
