@@ -932,7 +932,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   adults and lives from birth are running. **A candidate result for the prey rung (an ability that is
   learned, measured by where the gaze lands), not yet shown on three.** The earlier "not shown" (17:42)
   rested on prey caught and on landings read at the wrong moment: withdrawn.
-- **2026-12-06 20:42 (docs/RESEARCH_LADDER_PREY.md section 28; docs/PAPER_DATA_V2.md).**
+- **2026-12-06 20:41 (docs/RESEARCH_LADDER_PREY.md section 28; docs/PAPER_DATA_V2.md).**
   1. *Anticipation is learned.* Nine heads with the lead all land nearer a fast prey than their pairs
      without (2.7-10.4 degrees against 10.0-11.2), in proportion to the weight each has learned (0.4 to 4.1
      steps); four of nine land within 5 degrees in more than half their saccades, none of the nine without.

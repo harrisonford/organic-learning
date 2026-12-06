@@ -1108,7 +1108,7 @@ cell's): nothing narrows the range. The economy of section 14 (0.05 of the store
 that caught half as much. To read hunger on this head the world must be poorer (fewer prey, or less in each):
 a parameter of the world, to be set once and stated, not tuned to a result.
 
-## 28 read: anticipation is learned in every head, as far as its weight has grown (2026-12-06 20:42)
+## 28 read: anticipation is learned in every head, as far as its weight has grown (2026-12-06 20:41)
 
 *Three more adults* (`organic-probe-lead3-s10..12`: raised with a store, thirty more minutes in two copies,
 without the lead / with it, the steadier lesson):
@@ -1162,7 +1162,7 @@ adult of three; the lives' means 1.38 against 1.54): section 27's hint does not 
   and Kris's to say.
 - In the three lives the weight was still rising at an hour (1.0 to 1.3, 2.0 to 2.5, 1.9 to 3.9):
 
-## 30. The lead over a longer life (2026-12-06 20:42; running)
+## 30. The lead over a longer life (2026-12-06 20:41; running)
 
 `organic-probe-lead-ages-s20..22` (out/tmp/tick2043.sh): the three adults raised with the lead live on in one
 room to two hours and to four; the weight every ten minutes; the controlled examination at each age (logs
