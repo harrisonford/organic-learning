@@ -436,7 +436,7 @@ detector of "the talker".
 
 Part 5 (the cost side: the neck's afferents and the eye's range) does not depend on sight and goes on.
 
-### 6.6 An inborn draw to face-like patterns: Kris's go, and a first check outside the head (2026-12-06 10:25)
+### 6.6 An inborn draw to face-like patterns: Kris's go, and a first check outside the head (2026-12-06 10:23)
 
 **Kris (about 10:15)**, on the proposal that sight be given at birth a coarse preference for top-heavy patterns,
 as is discussed for newborns: "concuerdo, intentemos eso".

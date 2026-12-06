@@ -4195,7 +4195,7 @@ Still Kris's own:
   the standard lives with the swap (std_s3..6) and the range lives (range2, range2Fixed, rangeFixed); the Doc's
   first sets once the standard lives are in; the classical controller under the heavier neck with the meter;
   lives raised with the habituation when the machine is free.
-- 2026-12-06 10:25 **Kris (about 10:15): "concuerdo, intentemos eso"** (an inborn, coarse draw to top-heavy,
+- 2026-12-06 10:23 **Kris (about 10:15): "concuerdo, intentemos eso"** (an inborn, coarse draw to top-heavy,
   face-like patterns). Checked outside the head first (RESEARCH_VALUE_AND_COST.md 6.6; out/tmp/probe_face2.py):
   with eyes drawn on people and a fovea of 15 degrees at 64 x 64, a three-blob template from the literature
   answers 0.43-0.48 to a person facing the head, 0.20-0.26 to one seen from the side or behind, 0.32 to the
