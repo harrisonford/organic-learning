@@ -3025,3 +3025,46 @@ the standard head: `organic-std-swap-s3..6` (out/tmp/v2_std_swap.sh: the standar
 to 120 minutes; logs out/bench/orient_gaze_std_s*.log; kept as std_s*). With v2levelsHC_s0..2 they make seven
 standard lives.
 
+### 2026-12-06 10:36 — the re-run, first sets read: the swap, and the plug with human ears
+
+Both on the head with the build-up and the map where the eye looks (the comparison head, nothing given about
+the eye's place); the same sets on the standard head are running (`organic-std-swap-s3..6`).
+
+*Ears swapped* (`organic-v2-swap-s3..6`; gaze on the talker in the dark):
+
+| life | both senses | before / control | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.33 | 0.30 / 0.10 | 0.02 | 0.04 | 0.32 | 0.39 | 0.34 |
+| 4 | 0.33 | 0.30 / 0.12 | 0.01 | 0.02 | 0.01 | 0.31 | 0.34 |
+| 5 | 0.34 | 0.35 / 0.09 | 0.02 | 0.02 | 0.02 | 0.02 | 0.32 |
+| 6 | 0.35 | 0.33 / 0.08 | 0.01 | 0.02 | 0.02 | 0.36 | 0.35 |
+
+As in the first draft: at once every head looks away from the talker, below its control; one is back at the
+30-minute examination, two at 60, one at 120; four of four by 120 minutes, at or above their level before
+(0.32-0.35 against 0.30-0.35).
+
+*One ear plugged, with a person's ears* (`organic-v2-plugm-s0..2`: levels and the mammalian timing code, two
+broad channels a band; `organic-v2-plugl-s0..2`: levels alone; both senses). Stated at 07:09: at once both fall
+alike; with timing the head is further back at each age and the map's weight moves off the cells of level; or
+the two broad channels tell too little and the heads with timing come back no further.
+
+| | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| levels and timing, seed 0 | 0.38 | 0.08 | 0.34 | 0.29 | 0.28 | 0.29 |
+| seed 1 | 0.35 | 0.07 | 0.34 | 0.36 | 0.31 | 0.31 |
+| seed 2 | 0.36 | 0.09 | 0.27 | 0.26 | 0.26 | 0.31 |
+| levels alone, seed 0 | 0.35 | 0.08 | 0.08 | 0.16 | 0.17 | 0.22 |
+| seed 1 | 0.37 | 0.07 | 0.10 | 0.18 | 0.18 | 0.24 |
+| seed 2 | 0.37 | 0.10 | 0.12 | 0.20 | 0.30 | 0.26 |
+| share of the map's weight on the cells of level (with timing), seed 0 | 0.50 | 0.50 | 0.44 | 0.31 | 0.27 | 0.26 |
+| seed 1 | 0.44 | 0.44 | 0.37 | 0.25 | 0.17 | 0.14 |
+| seed 2 | 0.48 | 0.48 | 0.43 | 0.33 | 0.29 | 0.26 |
+
+It holds with a person's ears, and faster than with the owl's: at once both kinds fall to where sight leaves
+them (0.07-0.10); with timing the head is back to 0.27-0.34 at the first examination, ten minutes later, and
+stays at 0.26-0.36 (0.35-0.38 before); with levels alone it is at 0.08-0.12 at ten minutes and 0.22-0.26 at
+two hours. The map's weight moves off the cells of level (0.44-0.50 to 0.14-0.26) while the timing cells read
+the same throughout (r 0.39-0.51). The owl's ears are no longer needed for this result. (Levels alone come back
+further than with the first draft's head, 0.22-0.26 against 0.14-0.23 at two hours: not explained, one set
+of three.)
+

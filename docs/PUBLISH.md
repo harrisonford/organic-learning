@@ -847,4 +847,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   chosen the standard**, and only with what is given: that map's shift by the eye's place is laid out, not
   learned. **Not to be said**: that the head equals an engineered controller without that sentence beside it;
   anything from the owl's ears.
+- **2026-12-06 10:36 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.7).**
+  1. *The swap on the comparison head* (build-up, map where the eye looks): four lives of four back by 120
+     minutes (0.32-0.35), as in the first draft. The standard head's swap is running.
+  2. *The plug with a person's ears*: with mammalian timing beside levels the head is back within ten minutes
+     (0.27-0.34 of 0.35-0.38) and the map's weight moves off the cells of level; with levels alone 0.22-0.26 at
+     two hours. **May be said** (three lives a kind; the comparison head): no owl's ears are needed.
+  3. *The joint*: a head that learns its eye's range from its neck's afferents ends with a neck that is almost
+     never fatigued (0.00-0.02 against 0.07-0.21 with the range fixed; the classical controller 0.03-0.11) and
+     no loss of gaze. **May be said with its limits**: one rule of two inborn costs; the range ran to the end of
+     the orbit, so it is a drift to a stop and not yet a balance; three lives.
 

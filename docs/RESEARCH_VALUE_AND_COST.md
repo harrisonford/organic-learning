@@ -499,3 +499,31 @@ lacks; if (2) fails, the value pathway still has no teacher.
 default: every life so far has no faces); the template and its two uses in the head (off by default); the
 probe of 6.5 again; then lives beside lives without.
 
+### 6.7 Part 5 read on the standard head: the range runs to its end again, and the neck is spared (2026-12-06 10:36)
+
+`organic-range2-s0..2` (the range learned, the rule mended) and `organic-range2fixed-s0..2` (fixed at 15
+degrees), the standard head, at the end of their hour (camera dark):
+
+| | gaze on the talker | neck travel, degrees a minute | time fatigued | time aching | the range |
+|---|---|---|---|---|---|
+| range learned | 0.38, 0.39, 0.35 | 690, 570, 681 | 0.00, 0.00, 0.02 | 0, 0, 0 | 23.8, 23.8, 24.0 |
+| range fixed | 0.37, 0.44, 0.28 | 884, 764, 732 | 0.21, 0.14, 0.07 | 0.05, 0.04, 0.00 | 15 |
+| (the classical controller, 15 degrees, at 07:00) | 0.41, 0.48, 0.40 | 710, 671, 630 | 0.11, 0.08, 0.03 | 0, 0, 0 | 15 |
+
+Against what was stated (08:11, 09:11). The range between 17 and 24 "and not at either end": **failed**: it is
+at its upper end (24) in all three, with the mended rule too. With the two costs weighed alike the neck's
+afferents outweigh the eye's time at its orbit's edge at every range the orbit allows, so this body, by this
+rule, moves its neck only when the eye can go no further: the far end of what people do (their eye-only range
+is on average two thirds of their orbit and for some nearly all of it: Stahl 1999). The neck fatigued under
+0.20 with the gaze within 0.02: **held**, and by more than stated: the neck is fatigued almost never (0.00-0.02
+against 0.07-0.21), it travels a fifth less, and the gaze on the talker is not lower (means 0.37 and 0.36).
+Read beside the classical controller: with the range learned the head's neck now works less than the
+controller's (fatigued 0.00-0.02 against 0.03-0.11; travel 570-690 against 630-710), where this morning it
+worked a third more. That is the first sign asked for of the head's control of its joint getting better by
+something it learned from the joint; it is one rule, three lives, and a balance that ended at a stop.
+
+*The neck three times heavier, so far* (examined at once and after 10 minutes; the later ages are running).
+Under that load every head is fatigued 0.85-0.92 of the time and aching 0.78-0.88, the learner with its range
+of 24 as much as the fixed heads: the load is past what the range can relieve (the range is already at its
+end), so this body does not test the learning. A load of half again or twice is the one to run.
+
