@@ -4186,4 +4186,13 @@ Still Kris's own:
   under load); `organic-range-fixed-s0..2`, `organic-std-swap-s3..6`, `organic-v2-swap-s3..6`,
   `organic-v2-plugm/plugl-s0..2`. **Next**: read the swap and plug lives (about 10:30) and the standard lives;
   the Doc's first sets; parts 2-3 of the design written out in full before they are built.
+- 2026-12-06 09:41 Read the outcome probe (RESEARCH_VALUE_AND_COST.md 6.5): after a saccade onto the talker the
+  fovea sees something standing out 2 times in 100 (elsewhere 0.5-0.8): three to one in the right direction
+  and too rare to teach. Parts 2 and 4 of the design are not built as written; they wait on what sight is
+  given at birth (the newborn's bias to face-like patterns), to be put to Kris. Part 5 runs on. Note: the
+  three probes were started at Nice=10 by mistake and reniced to 15 by their PIDs. **Running**: as the 09:12
+  entry. **Next**: at about 10:30 the swap lives (v2_s3..6), the plug lives (v2plugM, v2plugL); about 11:30
+  the standard lives with the swap (std_s3..6) and the range lives (range2, range2Fixed, rangeFixed); the Doc's
+  first sets once the standard lives are in; the classical controller under the heavier neck with the meter;
+  lives raised with the habituation when the machine is free.
 

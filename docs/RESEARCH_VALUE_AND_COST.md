@@ -403,3 +403,36 @@ is a driven saccade followed by sight and sound together at the fovea; by sense;
 sight-driven saccades): if it does not tell a saccade to the talker from one to a walker or to nothing, parts
 2 and 4 have no teacher and the outcome must be thought again. Then part 2. Then part 4 with the depth lives.
 
+### 6.5 The outcome signal read before building: too rare to teach (2026-12-06 09:41)
+
+Three kept adults of the standard head, both senses, nothing learned; 254-283 driven saccades each
+(out/tmp/probe_outcome.py). Over the half second after the eye comes to rest, r1 = something seen stands out
+at the fovea while something sounds; r2 = what is seen at the fovea times what the sound's own map says there:
+
+| the saccade landed on | share of saccades | r1 | r2 |
+|---|---|---|---|
+| the talker (within 10 degrees) | 0.07-0.08 | 0.019-0.025 | 0.003-0.008 |
+| another person | 0.34-0.35 | 0.002-0.008 | 0.002-0.003 |
+| nobody | 0.58-0.59 | 0.005-0.007 | 0.002-0.003 |
+
+(Four saccades of five are called by sound, one by sight; those called by sight never show either outcome.
+"Another person" includes everyone while nobody talks, so the shares are not a score.) The first outcome is
+about three times as frequent on the talker as elsewhere, which is the right direction, and it is there two
+times in a hundred: after a saccade that lands on a talking person, the fovea sees something standing out one
+fiftieth of the time. A signal that rare cannot teach three weights or gate a map in a life of an hour.
+
+**What it shows about the head, more than about the signal.** Sight in this head is change that the eye's own
+movement does not explain, counted only when one place stands four times above the map's median. A person
+talking three to five metres away moves their head by two centimetres. The head finds them by ear and then
+sees almost nothing of them. A newborn's sight is not like that: what is documented at birth is a draw to
+face-like, top-heavy patterns with dark eyes and mouth, to biological motion and to direct gaze (section 1),
+by a route thought to be subcortical. Our head has none of it, so with the camera on it has nothing that
+says "a face is here", and nothing for a value pathway to hold on to. Parts 2 and 4 are therefore not built
+as designed. What they wait for is on the side of sight: something given at birth that answers to a person
+at the fovea whether or not they move (the newborn's bias), which is also where the ladder's next rung
+(recognising) begins. That is a larger change than a weight, and what exactly would be given has to be chosen
+with Kris: a coarse inborn template is a gift of ours in a room of our own figures, and must not be a
+detector of "the talker".
+
+Part 5 (the cost side: the neck's afferents and the eye's range) does not depend on sight and goes on.
+
