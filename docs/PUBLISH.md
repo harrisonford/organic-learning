@@ -872,4 +872,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
      on the talker does not rise. **Not for this paper**: it belongs to a later rung.
   5. *The ladder* is reordered (prey and hunger first: docs/RESEARCH_LADDER_PREY.md). The paper's frame and
      its first rung's name change with it; nothing in the Doc is changed until the prey world's first lives.
+- **2026-12-06 14:09 (docs/RESEARCH_LADDER_PREY.md sections 12-16).**
+  1. *The measure hides the gaze's height.* The standard head, on the talker's bearing 0.37-0.44 of the time,
+     is 21 to 50 degrees off the talker's face in height (three adults). **The paper must say "turns toward"
+     and not "brings its gaze to"**, give the height error beside every bearing, and name it as a limit: the
+     head has nothing that aims in height. Two inborn reflexes tried for it did not mend it (one lowered the
+     bearing).
+  2. *Prey* (the ladder's first rung as reordered): the standard head hunts by ear (about one prey a minute
+     against 0.1-0.3 for newborns and controls; half the prey buzzing), is frantic and starves when every prey
+     buzzes, and with a store of energy feeds itself in the first room. Sight adds little, for four reasons
+     read step by step (section 13). **Not for the Doc yet**: the paper's frame changes with the ladder and is
+     rewritten once the first rung's sets are run in the prey world.
+  3. *Hunger*: a need cell with four given synapses; with it the eye's range ends inside the orbit; hungry
+     against fed copies give a hint on the range and nothing else, because of item 1. **Nothing to claim.**
 

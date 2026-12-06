@@ -458,3 +458,47 @@ among prey the height error falls under 15 degrees in every examination and prey
 low because of it (the dark ones at 0.0-0.2); among people the bearing in the dark is not lower (0.37-0.44)
 and the height error falls.
 
+## 16. The two reflexes of posture read: neither does it, and the standard head's gaze is far off in height (2026-12-06 14:09)
+
+`organic-probe-posture-prey-s0..2`, `-people-s0..2` (out/tmp/probe_posture.py; nothing learned again; both
+senses / camera dark):
+
+| | as it is | the tilt returns to level (3 s) | and spontaneous saccades lean to the orbit's middle |
+|---|---|---|---|
+| among prey: caught a minute, seed 0 | 0.88 / 0.69 | 1.56 / 0.69 | 1.25 / 0.31 |
+| seed 1 | 1.25 / 0.75 | 0.25 / 0.88 | 0.56 / 0.88 |
+| seed 2 | 1.06 / 0.94 | 0.81 / 0.56 | 1.31 / 0.56 |
+| height error (degrees), seed 0 | 23 / 17 | 12 / 14 | 11 / 18 |
+| seed 1 | 10 / 14 | 27 / 11 | 27 / 11 |
+| seed 2 | 13 / 13 | 14 / 14 | 10 / 14 |
+| among people: bearing on the talker, seed 0 | 0.39 / 0.37 | 0.32 / 0.30 | 0.32 / . |
+| seed 1 | 0.44 / 0.44 | 0.32 / 0.30 | 0.32 / . |
+| seed 2 | 0.40 / 0.39 | 0.33 / 0.30 | 0.33 / . |
+| height error (degrees), seed 0 | 50 / 47 | 42 / 41 | 42 |
+| seed 1 | 21 / 28 | 21 / 22 | 21 |
+| seed 2 | 43 / 48 | 38 / 35 | 38 |
+
+Both statements of 13:56 **failed**. Among prey the height error does not fall under 15 degrees in every
+examination (27 in one) and catches move both ways. Among people the tilt's return **lowers** the bearing in
+all three adults (0.30-0.33 against 0.37-0.44) and hardly touches the height error. Both options stay off.
+
+*Why the first fails as built.* The return to level acts only when nothing drives the neck, and with a talker
+in the room the neck is nearly always driven; when it does act, the reflex that holds the gaze turns the eye
+the other way in its orbit, the eye is then far from the orbit's middle in height, and the neck is called to
+follow it back. The two fight, and the neck's turns toward the talker are fewer for it (neck travel 555-670
+degrees a minute against 740-870). The lean of spontaneous saccades does nothing among people because with a
+voice in the room the head makes no spontaneous saccades.
+
+*What the table shows that matters more.* The paper's standard head, with a talker "in its gaze" 0.37 to 0.44
+of the time, has its gaze 21 to 50 degrees off the talker's face in height. The measure counts the bearing
+only (the external review's first point), and the head has nothing that aims in height: these ears tell none,
+so a saccade called by sound has no vertical part at all, the reflex then holds the gaze wherever it is, and
+the tilt is whatever the last things seen left it. **The paper's sentence "brings its gaze to whoever is
+talking" must be "turns toward whoever is talking" until this is mended, and the height error reported.**
+
+*What would be right, for the next attempt* (not built): a saccade that has no reason to go up or down should
+go toward the orbit's middle in height (the re-centring bias is in the saccade cells themselves, for all
+saccades: Paré & Munoz 2001), so that every saccade called by sound also brings the eye level; and the neck's
+return to level should then be slow and unopposed, because the eye is no longer left far out. Height from the
+ears themselves (the outer ear's spectrum) remains the ladder's own later step.
+

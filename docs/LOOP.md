@@ -4343,4 +4343,13 @@ Still Kris's own:
   min). **Next**: read them; if the height error falls and nothing else is lost, lives raised with both
   reflexes among prey with a store (and the hunger test again on them); then sight (follow-up saccades; a
   hold that yields to hunger; cells for small dark moving things).
+- 2026-12-06 14:09 Read the two posture reflexes (docs/RESEARCH_LADDER_PREY.md section 16): neither mends the
+  gaze's height; the tilt's return lowers the bearing among people (0.30-0.33 against 0.37-0.44) by fighting
+  the gaze-holding reflex; both stay off. The standard head among people is 21-50 degrees off the talker's
+  face in height: the paper's wording must change (PUBLISH 14:09). Nothing runs. **Next**: the vertical part
+  of saccades called by sound (toward the orbit's middle in height, read from the map's own commands), then
+  the neck's slow return to level, read on kept adults by caught prey and height error; then lives among prey
+  with a store on a head that keeps level, and the hunger test again; sight (follow-up saccades, a hold that
+  yields to hunger, cells for small dark moving things); the classical controller in the prey room; the
+  external review's points (paired rooms for the controller; the swap's rooms; the plug's cells silenced).
 
