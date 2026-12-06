@@ -2754,3 +2754,29 @@ Read 40% high (gain 1.4): 0.28 / 0.06, 0.28 / 0.08, 0.25 / 0.12. The standard li
 noisy as the turn itself costs a little (mean 0.26); a constant misreading of 30-40% costs little or nothing:
 the reflex and the maps are learned against whatever the sense says. The robot's servo read-out need not be
 calibrated for this.
+
+### 2026-12-06 02:09 — the plugged ear, with and without cells of timing
+
+Stated at 00:32: if the rule that binds sound to place leans on whichever cells still agree with sight, heads
+whose ears also give timing (the owl's code, untouched by a plug) should lose less at once and be further back
+at each age than heads with levels alone. Six lives, the head-centred map, one ear plugged by 10 dB, tested
+with both senses (out/bench/orient_gaze_plugOwlHC_s*.log, plugHC_s*.log):
+
+| | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| timing and levels, seed 0 | 0.31 | 0.11 | 0.26 | 0.26 | 0.24 | 0.29 |
+| seed 1 | 0.22 | 0.11 | 0.29 | 0.29 | 0.26 | 0.29 |
+| seed 2 | 0.30 | 0.09 | 0.19 | 0.27 | 0.27 | 0.26 |
+| levels alone, seed 0 | 0.28 | 0.08 | 0.14 | 0.15 | 0.18 | 0.16 |
+| seed 1 | 0.35 | 0.08 | 0.13 | 0.18 | 0.15 | 0.23 |
+| seed 2 | 0.25 | 0.10 | 0.08 | 0.08 | 0.12 | 0.14 |
+
+Half of the statement held. At once the two kinds of head fall alike, to where sight alone leaves them
+(0.09-0.11 and 0.08-0.10): the map's synapses from the cells of level mislead it at first whatever else it
+hears. After that the heads with timing are further back at every age in every seed: at 30 minutes 0.26-0.29
+against 0.08-0.18, and at two hours 0.26-0.29 (their level before: 0.22-0.31) against 0.14-0.23 (before:
+0.25-0.35). Nothing was added for it: the same binding, taught by sight, comes to rest on the cells the plug
+left alone, as plugged ferrets and people come to rest on the cue their plug leaves alone (Keating, Dahmen &
+King 2013; Kumpik, Kacelnik & King 2010, above). Not read yet: the synapses' weights on the two kinds of cell
+before and after, which would show the reweighting itself; and the eye-centred map, where the first plug lives
+ran. Three lives a kind.

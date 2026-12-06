@@ -139,13 +139,18 @@ def graph_of_gaze_head(h):
     e, g = h.eye, Graph()
     g.pop("ear", e.Wd.shape[1], "sense")
     g.pop("retina", e.n, "sense")
-    g.pop("dir", e.Wd.shape[0])
+    nd, nb = e.A.shape[0] if getattr(e, "scaffold", None) is not None else e.Wd.shape[0], e.Wd.shape[1]
+    g.pop("dir", nd)  # with the ears of timing (2026-12-06 02:00) the coincidence cells stand beside the cells of level
     g.pop("map", e.n)
     g.pop("eye motor", 2, "effector")
     g.pop("neck motor", 2, "effector")
     g.pop("eye's traces", e.reaff.F.shape[1])
     g.pop("neck's traces", h.re_n.F.shape[1])
-    g.link("ear", "dir", e.Wd.T, learned=False)
+    W_ed = e.Wd.T
+    if nd > W_ed.shape[1]:  # each band's own coincidence cells: one given hop from the ears, as the cells of level
+        k = (nd - W_ed.shape[1]) // nb
+        W_ed = np.concatenate([W_ed, np.kron(np.eye(nb), np.ones((1, k))).astype(W_ed.dtype)], 1)
+    g.link("ear", "dir", W_ed, learned=False)
     sc = getattr(e, "scaffold", None)
     if sc is not None:  # the routes that were grown between the ears and the map, as they stand (organic/orient.py grow_scaffold)
         top = max(float(np.abs(e.A).max()), float(np.abs(sc["B"]).max()) if sc["B"].size else 0.0)

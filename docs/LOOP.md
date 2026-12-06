@@ -3995,3 +3995,24 @@ Still Kris's own:
   route cuts, the control); then the fixed-eye body as the last control; C's map into the D16 table; the
   plugged-ear lives; the morning report to Kris. Seen on the way and not mended: the adult's eye sits beyond 15
   degrees of its orbit's middle 61% of the time someone talks (the neck does not recentre it as a person's).
+- 2026-12-06 02:10 Read. **Plug with timing cells** (EXPERIMENT_ORIENTING.md 02:09): at once alike (0.08-0.11);
+  with timing back to 0.26-0.29 by two hours, levels alone 0.14-0.23. **D17 in a life did not hold**
+  (RESEARCH_DEPTH.md D17, read): dark 0.20, 0.15, 0.11 against the plain scaffold's 0.27, 0.26, 0.29; the map
+  goes with the eye; with the eye-place synapses taken out of the adults the level comes back (0.25-0.28).
+  Cause read offline (out/tmp/probe_eyeplace4.py, 5.py): in a life the eye is where the talker is at a lesson
+  (r 0.2-0.3, spread 10 degrees), and that alone removes the gain; a rule by difference and ridge do not mend
+  it with a life's lessons. **My error**: nine of the twelve lives of 00:52 (all with the owl's ears) died at
+  birth, the scaffold counted 32 direction cells; mended in organic/orient.py and organic/depth.py. C's map is
+  in the D16 table. **Running** (out/tmp/scafeye2_lives.sh, started 02:06, about 40 min a life with levels,
+  longer with the owl's ears): `organic-gaze2-levelsnd-s0..2` (logs out/bench/orient_gaze_scafEyeND_s*.log),
+  `organic-gaze2-owlnd64-s0..2` (scafEyeOwlND64_s*), `organic-gaze2-owlnd-s0..2` (scafEyeOwlND_s*),
+  `organic-gaze2-owl0-s0..2` (scafOwl_s*, the control); what they should show is stated at the end of D17,
+  read. A smoke line at 02:00 in orient_gaze.jsonl (336 talk steps, owl's ears) is not a result. The figure
+  `eye_place_compensation` is unsteady (a ratio of slopes): read the two slopes with
+  out/tmp/probe_scafeye_diag.py's `slopes` instead. **Next**: read the twelve lives against the statement;
+  then leave the eye's place on this rung and choose between (a) the neck bringing the eye back to the middle
+  as a person's (the known fault: beyond 15 degrees 61% of the time), which is the body's own answer to this
+  job, and (b) a later rung where one synapse cannot do the job and the lessons do carry it (height from the
+  outer ear's spectrum; which of two moving things sounds); read the plug's weights on the two kinds of cell;
+  the morning report to Kris.
+

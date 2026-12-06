@@ -1007,7 +1007,7 @@ plain teacher on the same seeds: 0.33, 0.36, 0.28 in the dark, map 0.54-0.58 on 
 |---|---|---|
 | A, no lesson while the neck feels itself turning | 0.30 / 0.06, 0.34 / 0.10, 0.28 / 0.11 | 0.55, 0.51, 0.42 |
 | B, A in a world whose talkers move with their voice | 0.31 / 0.06, 0.32 / 0.08, 0.24 / 0.10 | 0.51, 0.44, 0.41 |
-| C, B taught by synchrony | 0.17 / 0.03, 0.16 / 0.09, 0.21 / 0.12 | being read |
+| C, B taught by synchrony | 0.17 / 0.03, 0.16 / 0.09, 0.21 / 0.12 | 0.33, 0.32, 0.45 (read 2026-12-06 02:09; the same rule taught by the true place 0.72, 0.69, 0.65) |
 
 Against what was stated: A was to raise the map a little and did not; B was to change little and did not (if
 anything lower); C was to bring the map toward 0.7 and is far below A. C does form a map where the first form of
@@ -1095,3 +1095,97 @@ the body gives it work and not where it does not. (4) If (1) fails in the head t
 lessons in a life differ from the probe's (the eye's place at a lesson is not spread evenly: the eye has just
 jumped to what it saw), and that is the next reading. The last control, a body whose eye stays in the middle
 (the owl's), where the route should carry nothing, is run after these.
+
+### D17, read (2026-12-06 02:09): in a life the eye-place route is not learned, and why
+
+*An error of mine first.* Of the twelve lives started at 00:52, the nine with the owl's ears died at birth: the
+scaffold counted the direction cells from the cells of level (32) and the owl's ears bring 208 more. Only the
+three with levels ran. Mended (organic/orient.py `grow_scaffold`: the cells that reach the map are counted from
+the map's own synapses; organic/depth.py: the coincidence cells stand beside the cells of level, one given hop
+from the ears), a short life with the owl's ears and the scaffold runs through.
+
+*The three lives with levels* (64 units between, seven eye-place cells with synapses onto the units and
+straight onto the sites; gaze on the talker in the dark / control; the scaffold without the eye's place, D10,
+was 0.27, 0.26, 0.29):
+
+| seed | dark / control | direct route cut | units between cut | the map's peak: slope on the talker's direction, on the eye's place |
+|---|---|---|---|---|
+| 0 | 0.20 / 0.09 | 0.12 | 0.18 | +0.20, +0.49 |
+| 1 | 0.15 / 0.10 | 0.07 | 0.14 | +0.23, +1.02 |
+| 2 | 0.11 / 0.09 | 0.10 | 0.13 | +0.17, +0.84 |
+
+Against what was stated: (1) fails: with full compensation the second slope is minus the first; here it is
+positive and larger than the first, the map's peak goes *with* the eye. (The figure `eye_place_compensation` in
+the lives' logs is the ratio of the two slopes and is unsteady when the first is small: it read -2.4 to -5.6
+here and 1.2, 1.1, -0.2 in three heads whose remapping is given; the two slopes are read apart from now on.)
+(2) fails: cutting the units between costs 0.01-0.02 or nothing. (3) was too kind: not a small gain but a loss of
+0.07 to 0.18.
+
+*What lost it* (out/tmp/probe_scafeye_diag.py on the three kept adults; dark, and the map's two slopes):
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| as it is | 0.20 (+0.20, +0.49) | 0.15 (+0.23, +1.02) | 0.11 (+0.17, +0.84) |
+| eye-place synapses onto the sites taken out | 0.25 (+0.29, +0.08) | 0.20 (+0.42, +0.35) | 0.17 (+0.22, +0.32) |
+| eye-place synapses onto the units between taken out | 0.17 (+0.16, +0.54) | 0.14 (+0.29, +1.11) | 0.10 (+0.02, +1.00) |
+| both taken out | 0.28 (+0.28, +0.05) | 0.26 (+0.25, +0.06) | 0.25 (+0.18, +0.07) |
+
+With both out the head is the plain scaffold's again. The synapses from the eye-place cells straight onto the
+sites did most of the harm: they learned that what is seen lies the way the eye has gone, which is true with
+eyes open (the eye is on its way to what stood out, or follows a walker) and misleads in the dark, where it
+pushes the eye further the way it already is. They were also not the animal's: the eye's place changes the
+answers to sound, it does not by itself excite a place on the map. The route through the units between
+learned a weaker form of the same thing and no compensation.
+
+*The lessons of a life* (the same adults living twelve minutes with both senses; statement 4). Of 5,200-6,300
+steps with someone talking, 109-196 were lessons (about ten a minute). At lessons the eye's place has a spread
+of 9-11 degrees, against 17 at all moments of talk (lessons fall when all is still, and then the eye is nearer
+the middle); it goes with the talker's direction from the head (r 0.20-0.32); the lesson's site is within 15
+degrees of the talker in 0.44-0.73 of lessons.
+
+*Which of these properties matters* (out/tmp/probe_eyeplace4.py; the offline reading of D17 again, 64 and 256
+units, three draws; the test is always the eye drawn evenly and apart from the talker; within 15 degrees, and
+the map's two slopes; levels, the owl's ears alike):
+
+| lessons | direct alone | with the units between |
+|---|---|---|
+| as the first reading's: the eye even, 2,600, true teacher | 0.63 (+0.47, -0.02) | 0.68-0.70 (+0.60, -0.28 to -0.33) |
+| the eye narrow (sd 10) | 0.64 | 0.65 (+0.58, -0.15) |
+| the eye narrow and going with the talker (r 0.3) | 0.64 | 0.63-0.64 (+0.56, -0.01 to +0.06) |
+| 400 lessons | 0.63 | 0.68-0.69 (+0.55, -0.16 to -0.20) |
+| the teacher right in six of ten | 0.62 | 0.66-0.67 (+0.63, -0.27 to -0.29) |
+| all of a life's together | 0.64 | 0.63-0.64 (+0.46, -0.05 to +0.04) |
+
+Few lessons and a teacher wrong four times in ten do not take the gain away. What takes it away is that in a
+life the eye is where the talker is: the lessons cover only a narrow band of pairs (sound's direction, eye's
+place), and a read-out taught by coincidence cannot tell "the eye is to the right" from "the sound is to the
+right". Even with the first reading's lessons the compensation was half (slope -0.3 against +0.6), which is
+what the monkey's colliculus shows at a sound's onset (Lee & Groh 2012, above); that likeness is noted, not
+claimed.
+
+*A rule by difference does not mend it* (out/tmp/probe_eyeplace5.py: the synapses taught by the input times
+what is seen minus what the sound itself called up, each lesson once: in the owl the visual signal reaches the
+auditory map through a gate, as a template in the map's own places that the auditory answer can be compared
+with, Gutfreund, Zheng & Knudsen 2002, Science 297:1556, https://doi.org/10.1126/science.1073712 (the record
+found; the finding as later reviews tell it [S]); ridge regression as the most a linear read-out can do). With a life's lessons, 400 of them: coincidence 0.63-0.66, difference 0.54-0.55, ridge
+0.53-0.59. With 2,000: 0.63-0.65, 0.54-0.58, 0.65-0.68. With 2,770 true lessons whose eye goes with the talker:
+0.63-0.66, 0.59-0.73, 0.68-0.75. The information is thin in the lessons themselves; no rule on these units gets
+it from the four hundred lessons of a life.
+
+*What this says about depth.* The job is real (the animal has cells for it), units wired at random can do it
+from lessons that cover the eye's places, and the gain to be had on this rung is small (0.03 at most with the
+remapping given). In this head's life the lessons do not cover them, so the life cannot choose the longer
+route; given eye-place synapses anyway, it learns a habit of its own gaze and is worse in the dark. For the
+third time the limit is in the lessons, not in the units or the rule (D15: the teacher; D16: three mends of
+the teacher; here: where the eye is when a lesson falls). A body whose eye comes back to the middle after each
+gaze shift, as a person's does (ours stays beyond 15 degrees 61% of the time someone talks), would need this
+route less, as the owl does not need it at all: that is the body deciding depth from the other side, and it is
+a mend of a known fault, not a new route.
+
+*Running, stated before* (out/tmp/scafeye2_lives.sh, started 02:06; three seeds each, the eye-centred map):
+`organic-gaze2-levelsnd-s*` (levels, 64 units, the eye-place cells reaching only the units between),
+`organic-gaze2-owlnd64-s*` and `organic-gaze2-owlnd-s*` (the owl's ears, 64 and 128 units, the same),
+`organic-gaze2-owl0-s*` (the owl's ears, a scaffold without the eye's place: the control). Expected from the
+readings above: no compensation (the slope on the eye's place not below zero by more than 0.1), gaze in the
+dark at the control's level or 0.02-0.05 under it, the cut of the units between costing nothing. If instead a
+life grown without the direct eye-place synapses compensates, the lesions on adults grown with them misled.

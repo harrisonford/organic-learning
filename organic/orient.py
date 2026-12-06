@@ -226,7 +226,7 @@ class CollicularHead:
         the time each unit between is active (its threshold follows it)."""
         rng = np.random.default_rng(31_000 + seed)
         gx, gy = self.grid
-        nd = self.Wd.shape[0]
+        nd = self.A.shape[0]  # the cells that reach the map (with the ears of timing more than the level cells: 2026-12-06 01:57)
         pd = np.stack([np.zeros(nd), rng.uniform(-1, 1, nd)], 1)
         pi = np.stack([np.sort(rng.uniform(0.2, 0.8, n_inter)), rng.uniform(-1, 1, n_inter)], 1)  # in the order of their depth
         pm = np.stack([np.ones(self.n), np.tile(np.linspace(-1, 1, gx), gy)], 1)

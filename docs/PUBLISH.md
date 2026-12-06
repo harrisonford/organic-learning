@@ -773,3 +773,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
      the lives are read: that the head uses a longer route. If they hold, the paper's sentence on depth changes
      from "nothing is gained by depth in this task" to "the longer route is kept in use where the body gives it
      work (an eye that moves in its orbit) and not where it does not", with the owl's fixed eye as the control.
+- **2026-12-06 02:10, read (docs/EXPERIMENT_ORIENTING.md 2026-12-06 02:09; docs/RESEARCH_DEPTH.md D17, read).**
+  1. *The plugged ear with cells of timing*: at once both kinds of head fall alike (0.08-0.11); heads whose ears
+     also give timing are back to 0.26-0.29 by two hours (before: 0.22-0.31), heads with levels alone are at
+     0.14-0.23 (before: 0.25-0.35). **May be said**, three lives a kind, head-centred map: with a cue the plug
+     leaves alone the head comes back by itself, as animals do; without one it does not within two hours. **Not
+     yet**: that it "reweights" the cues (the weights have not been read).
+  2. *Depth, the eye's place*: the lives did not hold. With eye-place cells the head is worse in the dark
+     (0.11-0.20 against 0.26-0.29) and its map goes with the eye instead of compensating; the cause is in the
+     lessons of a life (the eye is where the talker is when a lesson falls), read offline one property at a
+     time. **The paper's sentence on depth stays** "nothing is gained by depth in this task"; one more line
+     may be added: a job that needs a longer route exists on this rung (the eye's place), units wired at
+     random can learn it from lessons that cover the eye's places, and a life's lessons do not. **Not to be
+     said**: that the head uses, keeps or chooses a longer route. Nine of the twelve lives announced at 00:54
+     had died at birth (a fault in the scaffold with the owl's ears, mended); twelve corrected lives run.
