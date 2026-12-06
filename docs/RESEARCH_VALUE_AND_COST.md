@@ -261,7 +261,7 @@ rises or falls is not predicted (the talker's nod is the same change at one site
 the fixation zone that holds the gaze on a talking face reads the same excitation). If it falls with both
 senses, the fall belongs before a value pathway that can protect what is worth holding, not instead of it.
 
-### 6.1, read (2026-12-06 07:53): the fall of the answer to what repeats, alone, changes little
+### 6.1, read (2026-12-06 07:52): the fall of the answer to what repeats, alone, changes little
 
 Three kept adults of the standard head (share of talk time on the talker, on whoever walks; driven saccades a
 second):
