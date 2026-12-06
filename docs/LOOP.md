@@ -4377,4 +4377,10 @@ Still Kris's own:
   `organic-probe-hunger2-s0..2` (about 25 min; out/bench/probe_hunger2_s*.log). **Next**: read them against
   section 19's statements; if the reflexes cost bearing, find which of the two and mend it before the
   standard head's lives are re-run; then sight in the hunt; the classical controller among prey.
+- 2026-12-06 15:50 The new adults keep their bearing with the reflexes taken away at the examination
+  (section 18's end): if the reflexes cost bearing, it is in what a life learns; the paired lives decide.
+  **Written and running**: experiments/orient_baselines_prey.py (the typical controller among prey: a still
+  gaze, GCC-PHAT, two oracles), `organic-baseline-prey-s0..2` (logs out/bench/orient_baselines_prey_s*.log;
+  section 20 has what was stated before). Still running: `organic-pair-with-s3..5`,
+  `organic-pair-without-s3..5` (to about 16:15), `organic-probe-hunger2-s0..2` (to about 16:05).
 

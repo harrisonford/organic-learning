@@ -603,7 +603,8 @@ and the range of the fed copy is at least the hungry one's in three of three; no
 
 *The new adults without their reflexes (15:50).* `organic-probe-posture3-s0..2`: taking both reflexes away at
 the examination leaves the bearing where it was (both senses 0.38, 0.26, 0.36 against 0.39, 0.27, 0.36 with
-them; the dark the same) and puts the height error back to 27-29 degrees. So the reflexes cost nothing in the
+them; the dark the same) and puts the height error back to 27-29 degrees with both senses and 15-30 in the
+dark. So the reflexes cost nothing in the
 acting; if the lower bearing is theirs it was learned over the life. What these three lives learned differs
 from the three before in two readings: the eye's map turns the eye less than the place asks (slope 0.92,
 0.85, 0.89 against 0.93, 0.94, 0.98) and the eye is nearer its orbit's middle after the neck has moved (0.27-
