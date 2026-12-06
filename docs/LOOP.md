@@ -4394,7 +4394,7 @@ Still Kris's own:
   **Next**: read them against section 21; then sight in the hunt, read by silent prey caught (follow-up
   saccades toward what still moves near the fovea; cells for small dark moving things); PAPER_DATA_V2 on the
   head with its reflexes; the external review's points (the swap's rooms; the plug's cells silenced).
-- 2026-12-06 16:32 Read section 21 (docs/RESEARCH_LADDER_PREY.md): **sight catches the silent prey** (0.50-
+- 2026-12-06 16:31 Read section 21 (docs/RESEARCH_LADDER_PREY.md): **sight catches the silent prey** (0.50-
   0.69 a minute with both senses against 0.25 in the dark; GCC at chance); hunger's order of the range holds
   (nine of nine), of the neck's travel does not (failed on other lives), hungry copies catch at least as many
   with both senses (six of six). Literature for the next step verified (Borghuis & Leonardo 2015; Berry et

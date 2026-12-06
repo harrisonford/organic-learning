@@ -903,7 +903,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
      rewritten.**
   3. *Hunger*: fed copies end with a wider eye's range than hungry ones in six of six; hungry necks travel
      more (a hint, being read again). **Nothing to claim yet.**
-- **2026-12-06 16:32 (docs/RESEARCH_LADDER_PREY.md section 21).** Sight is what catches the prey that make no
+- **2026-12-06 16:31 (docs/RESEARCH_LADDER_PREY.md section 21).** Sight is what catches the prey that make no
   sound (0.5-0.7 a minute against 0.25 in the dark and for GCC-PHAT; three of three); hunger narrows the
   eye's range (nine of nine, by about a degree) and a hungry head with both senses catches at least as many
   (six of six); that hungry necks travel more did not repeat. **For the prey table: silent prey caught, by

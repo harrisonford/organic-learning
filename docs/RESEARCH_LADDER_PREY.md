@@ -713,7 +713,7 @@ The room now counts the silent prey caught and the share of prey present that ar
 - `organic-probe-classical-1618-s0..2`: the typical controllers again with the count of silent prey (and a
   check that the examination repeats: the prey's chance is seeded).
 
-## 21 read: sight catches the silent prey; hunger's order of the range holds, the neck's does not (2026-12-06 16:32)
+## 21 read: sight catches the silent prey; hunger's order of the range holds, the neck's does not (2026-12-06 16:31)
 
 *Which prey are caught* (`organic-probe-silent-1618-s0..2`; adults raised among prey with the reflexes; prey
 caught a minute, of them silent, share of the prey in the room that are silent):
@@ -757,7 +757,7 @@ fed / hungry):
   hungry head with its eyes open catches somewhat more; by which path is not known (not by more saccades,
   not reliably by more neck).
 
-## 22. Next for sight: a saccade that leads a moving thing (2026-12-06 16:32; not built)
+## 22. Next for sight: a saccade that leads a moving thing (2026-12-06 16:31; not built)
 
 Section 13 found that a saccade called by sight lands where the prey was (within 5 degrees of it in 18-27% of
 landings): the activity gathered over the latency is centred behind a thing that moves, and the eye then
