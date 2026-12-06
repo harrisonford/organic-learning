@@ -4163,7 +4163,7 @@ Still Kris's own:
   are not results. **Next**: read `organic-v2-mammalhc/levelshc` (about 08:30), the swap and plug lives
   (about 09:15), the range lives (about 10:15); queued when the machine is free: lives raised with the
   habituation (07:54 entry); then parts 2-3 of the design (the value pathway and its inborn valences).
-- 2026-12-06 08:42 Read the human-ear lives with the head-centred map (EXPERIMENT_ORIENTING.md 08:42): levels
+- 2026-12-06 08:41 Read the human-ear lives with the head-centred map (EXPERIMENT_ORIENTING.md 08:41): levels
   alone 0.37, 0.44, 0.39 in the dark, with mammalian timing 0.39, 0.45, 0.35; the eye-centred map today
   0.32-0.36. The ear's code does not matter; where the map is kept does, since the build-up. Two forms of the
   standard head are carried until Kris chooses (PAPER_DATA_V2.md). The machine is saturated (load 26, 21

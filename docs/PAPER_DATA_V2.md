@@ -26,7 +26,7 @@ The first draft's numbers (the head through 2026-12-05) stay in the record and a
 Order: the standard life and the swap first (they carry the abstract), then the curve, the bodies and the
 raised lives, then the renderer and the real rooms, then the sizes.
 
-**2026-12-06 08:42.** Two forms of the standard head are carried through the first sets until Kris says which
+**2026-12-06 08:41.** Two forms of the standard head are carried through the first sets until Kris says which
 is the paper's: the sound's map where the eye looks (`HEAD_CENTRED=0`: nothing given about the eye's place;
 0.32-0.36 in the dark, three lives) and in the head's coordinates (`HEAD_CENTRED=1`: the shift by the eye's
 place given; 0.37-0.44, three lives, the classical controller's level). Running for the first: `organic-v2-swap-s3..6`

@@ -2989,7 +2989,7 @@ out/bench/orient_gaze_v2mammalHC_s*.log, v2levelsHC_s*.log). Expected: less than
 2026-12-05 the mammalian code with this map was at 0.27-0.33 against the owl's 0.28-0.36 without the build-up;
 if the build-up adds to both alike, 0.33-0.40.
 
-### 2026-12-06 08:42 — human ears with the sound's map in the head's coordinates: 0.40 in the dark
+### 2026-12-06 08:41 — human ears with the sound's map in the head's coordinates: 0.40 in the dark
 
 Stated at 07:30 for the mammalian timing code with this map and the build-up: 0.33-0.40 if the build-up adds to
 it as to the others. Six lives of the standard head (`organic-v2-mammalhc-s0..2`, `organic-v2-levelshc-s0..2`;

@@ -841,7 +841,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   *The joint*: the head's neck travels a third further than the classical controller's and is fatigued a
   quarter to a third of the time against a tenth, for less time on the talker. **May be said as a limit**: the
   head pays more at its joint than an engineered controller, and feels none of it.
-- **2026-12-06 08:42 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 08:42).** With a person's ears (levels alone),
+- **2026-12-06 08:41 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 08:41).** With a person's ears (levels alone),
   the build-up and the sound's map kept in the head's coordinates, three lives are at 0.37, 0.44, 0.39 in the
   dark: the classical controller's level (0.38-0.49). **May be said once the swap is run on it and Kris has
   chosen the standard**, and only with what is given: that map's shift by the eye's place is laid out, not
