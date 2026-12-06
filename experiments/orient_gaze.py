@@ -178,7 +178,6 @@ if __name__ == "__main__":
         # what the eye's strain at its orbit's edge counts for. None of the four is learned.
         h.eye.need_w, h.need_w = {"level": -1.0, "hold": -1.0}, {"ache": -1.0, "edge": 2.0}
         res["store"]["need cell"] = {"units": 1, "given synapses": {**h.eye.need_w, **h.need_w}, "learned synapses": 0}
-        res["size"]["units"] += 1
     if E("RANGE") or E("JOINT"):
         # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) JOINT=1: the head carries the neck's
         # body as afferents (nothing acts on them); RANGE=1: and learns from them how far the eye goes alone
@@ -193,6 +192,8 @@ if __name__ == "__main__":
     res["size"] = {"grid": list(e_.grid), "sites": int(e_.n), "direction_cells": int(e_.Wd.shape[0]), "ear_bands": int(e_.Wd.shape[1]),
                    "units": int(e_.n + e_.Wd.shape[0] + 2 * e_.Wd.shape[1] + 2 + 2 + h.re_n.F.shape[1] + e_.reaff.F.shape[1]),
                    "learned_weights": int(e_.M.size + e_.A.size + h.re_n.F.size + e_.reaff.F.size + h.Wn.size)}
+    if getattr(h, "store", None) is not None:
+        res["size"]["units"] += 1  # the need cell (2026-12-06 13:13)
     say("size", res["size"])
     res["born_reflex"] = E("BORN_REFLEX", "as the other maps (a third)")
     res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
