@@ -4446,7 +4446,7 @@ Still Kris's own:
   both copies; logs out/bench/probe_lead2_s*.log, probe_anticipate2_s*_lead.log / _nolead.log; to about 20:10).
   Still running: `organic-v3-people-s10..13`, `organic-v3-preystore-s10..12`. The measure of anticipation is
   the gaze's distance from the prey at landing, not the catch.
-- 2026-12-06 19:54 Read the learned lead on the eye with fields (docs/RESEARCH_LADDER_PREY.md section 27):
+- 2026-12-06 19:53 Read the learned lead on the eye with fields (docs/RESEARCH_LADDER_PREY.md section 27):
   **the adult whose lead reached four steps lands on fast prey** (4.7 degrees against 11.2; within 5 in 0.72
   of saccades against none); the weight walked in the other two (0.4, 2.1): the lesson was divided by its
   own drift; mended (divided by the usual drift). Read the store lives on the standard head (section 29):

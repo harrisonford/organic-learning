@@ -1046,7 +1046,7 @@ than 0.15": the catch needs the prey still, and a head that lands on a moving pr
 the gaze on it. **The measure of anticipation from now on is the gaze's distance from the prey when the eye
 lands, not the catch.**
 
-## 27 read: with the weight there, the head anticipates; the lesson was unsteady (2026-12-06 19:54)
+## 27 read: with the weight there, the head anticipates; the lesson was unsteady (2026-12-06 19:53)
 
 `organic-probe-lead2-s6..8`: three adults raised with fields, each in two copies that lived thirty minutes more
 (without the lead / with it learned), then the controlled examination and the wild.
@@ -1079,7 +1079,7 @@ lands, not the catch.**
   is divided by the usual size of a drift (a slow running mean), so lessons from fast things, where the
   lead matters and the drift is read well, weigh the most.
 
-## 28. The lead with the steadier lesson: other adults, and lives from birth (2026-12-06 19:54; running)
+## 28. The lead with the steadier lesson: other adults, and lives from birth (2026-12-06 19:53; running)
 
 - `organic-probe-lead3-s10..12` (out/tmp/tick1955.sh): the three adults raised among prey with a store on the
   standard head (below), two copies each, thirty more minutes, then the controlled examination and the wild
@@ -1095,7 +1095,7 @@ degrees in more than half of the saccades in at least two of three (none without
 senses are more with the lead in at least two of three. *The lives*: the same three statements for the
 adults raised with the lead against those raised without, on the group means for prey caught.
 
-## 29. Prey with a store on the standard head (2026-12-06 19:54)
+## 29. Prey with a store on the standard head (2026-12-06 19:53)
 
 `organic-v3-preystore-s10..12` (the head with its reflexes and fields; half the prey buzzing; an hour with
 ears): adults catch 2.00, 2.38 and 2.25 prey a minute with both senses (1.19-1.50 on the head of section 18),
