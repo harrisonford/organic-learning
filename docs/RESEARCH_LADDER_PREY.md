@@ -778,3 +778,39 @@ is **learned** from where the thing is found after the saccade, as the map's com
 map carries the drift. Read on the kept adults by silent prey caught and by the share of sight-called
 saccades landing within 5 degrees, stated before.
 
+## 23. The lead, built and being read (2026-12-06 16:56)
+
+*Built* (an option, off unless set: organic/orient.py `lead`; LEAD=1 in experiments/orient_gaze.py). Over a
+saccade's latency the place where what is **seen** stands out has a centre at each step, as a command of the
+map. If it was read at three steps or more and drifted, the saccade adds that drift a step times `lead`: one
+weight, nothing at first. Its lesson comes with the eye at rest again after such a saccade: the thing is found
+somewhere in the map, and the part of that place lying along the drift it had says how many more steps of
+drift the saccade should have added, or fewer; `lead` moves a twentieth of that. Nothing found within about
+half a second of landing: no lesson.
+
+- *Given*: that the map reads the drift of what is seen (a formula here, where the tectum has direction-
+  selective cells), and that the drift adds to the saccade.
+- *Learned*: by how much; the error left after a saccade changes the next ones, as in saccadic adaptation
+  (McLaughlin 1967 [S, from memory]).
+- A sound's place has no drift here: these ears have no cells for a sound's movement. In the dark nothing
+  leads and nothing teaches.
+- The rule that teaches the eye's own map (reafference: the fovea's content now against each site's content
+  before a turn) is untouched.
+
+A smoke run of three minutes among prey gave five lessons: about a hundred an hour. The lesson is rare
+because it needs the thing seen at three steps of the latency and again after landing.
+
+*Being read* (out/tmp/probe_lead.py; `organic-probe-lead-prey-s0..2` on the adults of section 18 raised among
+prey, `organic-probe-lead-people-s0..2` on the paired lives' adults raised among people, seeds 3-5; logs
+out/bench/probe_lead_*.log). Each adult in two copies that live thirty minutes more in one room, one as it is
+and one with the lead; then where saccades called by sight land (no buzz for half a second before; the prey
+nearest the gaze at launch, how far it is from the gaze then and 0.4 s later), and the examinations.
+
+Stated before. *Among prey*: the lead ends above nothing in three of three (between 1 and 10 steps); of the
+saccades begun while the nearest prey was moving, the share ending within 5 degrees of it is higher with the
+lead in three of three; silent prey caught with both senses are not fewer by more than 0.1 a minute in any
+adult and are more in two of three. *Among people*: the bearing with both senses and in the dark is not
+lower by more than 0.02 on the means. If the lessons call for no lead (their mean near nothing), the drift
+read over 0.2 s at this eye's grain (sites 3.75 degrees apart) carries no news of where the prey will be, and
+that is the finding.
+

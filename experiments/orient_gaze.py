@@ -166,6 +166,8 @@ if __name__ == "__main__":
     if E("RECENTRE_V"):  # (2026-12-06 14:29, 14:41) a saccade with no reason to go up or down goes to the orbit's middle in height (on in the standard head; 0: off)
         h.eye.recentre_v = E("RECENTRE_V") == "1"
     res["posture"] = {"tilt returns to level (s)": getattr(h, "level_tau", 0.0), "sound saccades go to the orbit's middle in height": bool(getattr(h.eye, "recentre_v", False))}
+    if E("LEAD") == "1":  # (2026-12-06 16:53) a saccade to a thing seen moving goes ahead of it, by a lead it learns (organic/orient.py `lead`)
+        h.eye.lead = 0.0
     if E("RECENTRE"):  # (2026-12-06 13:56) spontaneous saccades lean toward the orbit's middle
         h.eye.recentre = float(E("RECENTRE"))
     if E("STORE"):

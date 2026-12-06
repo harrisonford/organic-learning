@@ -4402,4 +4402,11 @@ Still Kris's own:
   (read the rule that teaches the eye's map first, organic/orient.py after line 600; the lead learned, the
   drift given), on kept adults by silent prey caught; then PAPER_DATA_V2 on the head with its reflexes; the
   external review's points (the swap's rooms; the plug's cells silenced with a matched control).
+- 2026-12-06 16:56 **Built** the lead (docs/RESEARCH_LADDER_PREY.md section 23): a saccade called by sight
+  adds the drift of what is seen over its latency times one learned weight (organic/orient.py `lead`,
+  LEAD=1; off by default; heads kept before act as they did). **Running** (out/tmp/tick1657.sh, started
+  16:55, about 40 min): `organic-probe-lead-prey-s0..2` (out/bench/probe_lead_prey_s*.log),
+  `organic-probe-lead-people-s0..2` (out/bench/probe_lead_people_s3..5.log). **Next**: read them against
+  section 23; if the lead helps, lives raised with it among prey; then PAPER_DATA_V2 on the head with its
+  reflexes; the external review's points (the swap's rooms; the plug's cells silenced with a matched control).
 

@@ -496,6 +496,7 @@ class CollicularHead:
             # view: with its ears off the adult stared at one place for the whole examination, prey behind it; in
             # the room with people something always moved). Heads kept before this have no floor and act as they did.
             holding = self.fix_in > self.fix_all and self.fix_in > getattr(self, "hold_floor", 0.0)
+        self._lead_rest = sac_now is None  # no saccade under way and the eye at rest: what is seen now can teach the lead
         bump = None
         if getattr(self, "ei_map", False):
             # (2026-12-03 15:06) the map's competition as a circuit, not a formula: each site is an excitatory unit
@@ -521,6 +522,7 @@ class CollicularHead:
         nw = getattr(self, "need_w", None) or {"level": -1.0, "hold": -1.0}
         kh = 1.0 if hg is None else 1.0 + nw["level"] * (float(hg) - 0.5)
         kh_hold = 1.0 if hg is None else 1.0 + nw["hold"] * (float(hg) - 0.5)
+        cv_now = None
         if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * np.median(e) + 0.05) * kh):
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
@@ -538,6 +540,7 @@ class CollicularHead:
                 elif self.vision and sal.max() > 4 * np.median(sal) + 0.05:
                     wv = (sal / sal.max()) ** 8
                 up = float((wv * self.M[:, 1]).sum() / wv.sum()) if wv is not None else 0.0
+                cv_now = (wv[:, None] * self.M).sum(0) / wv.sum() if wv is not None else None  # where what is seen stands out, as a command (`lead`, below)
                 if wv is None and getattr(self, "recentre_v", False) and hasattr(self, "pitch"):
                     # (2026-12-06 14:29; docs/RESEARCH_LADDER_PREY.md section 17) `recentre_v`: a saccade that has no
                     # reason to go up or down (a sound tells no height, and nothing seen stands out) goes toward the
@@ -579,6 +582,22 @@ class CollicularHead:
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_left = 0.4
             cmd = self.babble_cmd
+        if getattr(self, "lead_d", None) is not None:
+            # the lead's lesson: with the eye at rest again, the thing is found somewhere in the map; the part of
+            # that place that lies along the drift it had says how many more steps of drift the saccade should have
+            # added (or fewer). The error left after a saccade changes the next ones (saccadic adaptation:
+            # McLaughlin 1967). Nothing found within about half a second of landing: no lesson.
+            self.lead_age += 1
+            if self._lead_rest and cv_now is not None:
+                d = self.lead_d
+                if self.learning:
+                    more = float(np.clip((cv_now * d).sum() / ((d * d).sum() + 1e-9), -10.0, 10.0))
+                    self.lead = float(np.clip(self.lead + getattr(self, "lead_rate", 0.05) * more, 0.0, 20.0))
+                    self.lead_lessons = getattr(self, "lead_lessons", 0) + 1
+                    self.lead_more = (getattr(self, "lead_more", []) + [round(more, 2)])[-400:]  # the last lessons, to read
+                self.lead_d = None
+            elif self.lead_age > 16:
+                self.lead_d = None
         if sac:
             if sac_now is not None:
                 cmd = sac_now  # a saccade under way, or the neck still coming to rest
@@ -596,11 +615,32 @@ class CollicularHead:
                     # not a finding (literature checked 2026-12-06 06:07, docs/RESEARCH_DEPTH.md). Before, the four
                     # steps of the latency only counted time and the last step's answer alone chose the place.
                     # `sac_sum`: what is kept of the gathered activity from one step to the next (1: all of it).
+                    if getattr(self, "sac_w", None) is None or not hasattr(self, "sac_cv"):
+                        self.sac_cv = []
+                    if cv_now is not None:
+                        self.sac_cv.append(cv_now)
                     self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w
                 if self.sac_build >= 1.0 - 1e-9:
                     if ssum:
                         cs = (self.sac_w[:, None] * self.M).sum(0) / self.sac_w.sum()
                         cmd = np.array([cs[0], cmd[1] if getattr(self, "sound_yaw_only", False) else cs[1]], np.float32)
+                        self.lead_d = None
+                        cvs = getattr(self, "sac_cv", [])
+                        if getattr(self, "lead", None) is not None and len(cvs) >= 3:
+                            # (2026-12-06 16:53; docs/RESEARCH_LADDER_PREY.md sections 22-23) `lead`: a saccade to a thing
+                            # that moves goes ahead of it. Over the latency the place where what is seen stands out
+                            # drifts across the map (`cvs`: its centre at each step, as a command); the saccade adds
+                            # that drift a step times `lead`, a single weight that starts at nothing and is taught
+                            # after each such saccade by where the thing is then found (below). Animals at this scale
+                            # aim ahead by their own delay (the salamander's tongue: Borghuis & Leonardo 2015; the
+                            # retina's activity runs at a moving thing's leading edge: Berry et al. 1999). Given: that
+                            # the map reads the drift of what is seen (a formula here, where the tectum has
+                            # direction-selective cells) and that it adds to the saccade. Learned: by how much. A
+                            # sound's place has no drift here (these ears have no cells for it).
+                            d = (cvs[-1] - cvs[0]) / (len(cvs) - 1)
+                            if float(np.hypot(d[0], d[1])) > 0.01 * float(np.abs(self.M[:, 0]).mean()):
+                                cmd = cmd + (float(self.lead) * d).astype(np.float32)
+                                self.lead_d, self.lead_age = d, 0
                         self.sac_w = None
                     self.sac_cmd, self.sac_left, self.sac_build = np.array(cmd, np.float32), self.T_REF - self.dt, 0.0
                     self.sac_count = getattr(self, "sac_count", 0) + 1

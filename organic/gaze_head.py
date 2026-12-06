@@ -521,4 +521,5 @@ class GazeHead:
                 "neck_gain_yaw": round(float(self.Wn[0, 0] * 60.0 * self.neck_gain * self.T_NECK), 2),
                 "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None,
                 **({"eye_only_range": round(float(self.EYE_ONLY), 1)} if getattr(self, "body", None) is not None else {}),
+                **({"saccade_lead_steps": round(float(e.lead), 2), "lead_lessons": int(getattr(e, "lead_lessons", 0))} if getattr(e, "lead", None) is not None else {}),
                 **({"store": round(self.store["E"], 3), "eaten_in_life": int(self.store["eaten"])} if getattr(self, "store", None) is not None else {})}
