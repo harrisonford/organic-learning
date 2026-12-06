@@ -3980,7 +3980,7 @@ Still Kris's own:
   turn (four lives a seed). Smoke lines at 23:2x in orient_gaze.jsonl are not results. **Next**: read A, B, C with
   out/tmp/probe_teach.py (map within 15 degrees) beside the exams; the turn-sense and plug results into
   EXPERIMENT_ORIENTING.md; then the morning report to Kris.
-- 2026-12-06 00:56 Read: teacher mends A, B no better than the plain teacher (dark 0.28-0.34, 0.24-0.32; map
+- 2026-12-06 00:54 Read: teacher mends A, B no better than the plain teacher (dark 0.28-0.34, 0.24-0.32; map
   0.42-0.55, 0.41-0.51), C worse (0.16-0.21) (RESEARCH_DEPTH.md D16, read); plug to two hours 0.16-0.19 from 0.32;
   turn sense: noise 1.0 costs a little, a wrong gain nothing (EXPERIMENT_ORIENTING.md 2026-12-06 00:32). **New
   step on depth (D17)**: the sound's site on the eye's map depends on the eye's place in its orbit; one synapse

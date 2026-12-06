@@ -755,7 +755,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   *Not to be said*: that the head "chose" its depth (it was given a scaffold and three rules of ours; the claim is
   what it did with them); that ears with timing help (the first three lives with the owl's code are at 0.28-0.30,
   no better than levels: under study); anything about the plugged ear's recovery before longer lives.
-- **2026-12-06 00:56, the night's readings (docs/EXPERIMENT_ORIENTING.md 2026-12-06 00:32; docs/RESEARCH_DEPTH.md
+- **2026-12-06 00:54, the night's readings (docs/EXPERIMENT_ORIENTING.md 2026-12-06 00:32; docs/RESEARCH_DEPTH.md
   D16 read, D17).**
   1. *One ear plugged, to two hours*: 0.16, 0.19, 0.19 from 0.32 (at once 0.07-0.09): part of the way back, none
      back. **May be said** as it is, as a limit, beside the animals' way of recovering (by the cue the plug leaves
