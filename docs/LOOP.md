@@ -4241,4 +4241,29 @@ Still Kris's own:
   `organic-probe-load-*`, `organic-std-swap-s3..6`. **Next**: read them; the same probe in the two control
   rooms (`out/tmp/probe_faces_head2.sh <seed> "never at the head" never`, `... "unrelated to talking"
   unrelated`); then the outcome signal and part 2.
+- 2026-12-06 11:22 **A second external review** (Codex, cut at 11:00): docs/revisiones_externas/2026-12-06-orientacion.md.
+  What it asks, to be answered in order: (1) the measure counts azimuth only, so the gaze can be "on the
+  talker" while the camera looks over or under the face: report the gaze in two axes (it agrees with 6.10: the
+  fovea is on the chest); (2) the standard head against the classical controller paired in the same rooms
+  before any word of equivalence; (3) the swap on the standard head looks slower than on the eye-centred one
+  (60 minutes: 0.08, 0.10, 0.33, 0.02; the 120-minute point was open at its cut): counterbalance the rooms of
+  the life with swapped ears or keep one room, and separate time to recover, final level, retention; (4) the
+  plug: silence the timing cells in copies of the adult before and after, with a control that removes as much
+  activity; (5) the learned range: compare with a fixed 24 degrees, alternate two loads in one adult, the
+  strong criterion being that the range leaves its stop and returns; (6) faces: a test of immediate expression
+  only; raise lives with and without the predisposition in rooms with a still talker, a moving distractor and
+  listeners who also face the head; report counts of events; (7) a frozen head and a reserved set of scenes
+  (talker changes, silent faces, occlusions), latency of the first correct turn, time of continuous fixation,
+  recovery after occlusion; a condition where two people are close in azimuth and only sight can tell who
+  talks. Its figures for std_s3..6 at its cut: both senses 0.42, 0.39, 0.39, 0.40; dark 0.41, 0.39, 0.39,
+  0.42; sight alone 0.14, 0.12, 0.09, 0.10; control 0.09, 0.11, 0.09, 0.09.
+- 2026-12-06 11:22 **Kris's question (about 11:15): are we ahead of ourselves?** At the scale between worm and
+  zebrafish animals find food and hunt; the head follows people. His proposal: stage 1 the head follows prey
+  that is seen and sometimes sounds; stage 2 it also moves toward it; stage 3 its own kind is added and the
+  reward circuit puts prey first when hungry and kin first when not. My answer is in the session (in short:
+  yes; the reward becomes honest (eating), cost and reward meet in one economy, and faces belong to stage 3;
+  what must be decided is the emergence criterion, since the reward now names a need). A literature agent is
+  running on prey capture, hunger and kin at small scale. **Nothing is rebuilt until Kris says**: the face
+  work is left where it is (options, off), `organic-probe-fh3-people-s0..2` is read when it ends, the paper's
+  re-run goes on.
 
