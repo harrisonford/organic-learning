@@ -323,3 +323,30 @@ a little in the learner (the eye waits longer at its edge). (3) If the range run
 stays, the two costs do not balance inside the orbit for that body, and that is recorded as the answer. The
 classical controller under the same heavier neck is read afterwards with the meter (it cannot change).
 
+### 6.3 Part 5, first lives read at adulthood: a fault of mine in the rule, mended (2026-12-06 09:12)
+
+The six lives of 08:11 at the end of their hour (the map where the eye looks; gaze on the talker / neck travel
+/ time fatigued / time aching, camera dark):
+
+| | seed 0 | seed 1 | seed 2 | the range |
+|---|---|---|---|---|
+| range learned | 0.31 / 874 / 0.24 / 0.04 | 0.35 / 834 / 0.24 / 0.07 | 0.33 / 801 / 0.08 / 0.00 | 24, 24, 24 |
+| range fixed | 0.35 / 938 / 0.36 / 0.15 | 0.38 / 922 / 0.41 / 0.12 | 0.35 / 814 / 0.14 / 0.04 | 15 |
+
+The range ran to its upper end in all three, and it was there already after the eyes' half hour, when the
+neck hardly moved (120-190 degrees a minute, never fatigued). That is not a balance learned. The cause is
+mine: the rule used the raw level of the fatigue channel, which rests at 0.17 whenever any metabolite is
+present (organic/body.py: a sigmoid with an offset), against an eye that is at its orbit's edge a tenth of
+the time; the range could only rise. The statement of 08:11 had been worked out from the sweep's figures,
+which count the afferents over their thresholds. Mended to that (the fatigue channel over a half, any ache).
+What these lives do show, as a second sweep on other adults: a range of 24 degrees against 15 gives a neck
+fatigued a third to a half less, and aching a third as often, for 0.03 of gaze on the talker.
+
+*Running again, stated before* (out/tmp/range2_lives.sh and range2_fixed.sh, started 09:11, on the standard
+head, three seeds each: `organic-range2-s0..2`, logs out/bench/orient_gaze_range2_s*.log;
+`organic-range2fixed-s0..2`, orient_gaze_range2Fixed_s*.log; the three flawed learners were stopped, the three
+fixed lives of 08:11 run on). The statements of 08:11 stand as written, now for the rule they were worked out
+for: the learned range between 17 and 24 degrees and not at either end; the neck fatigued under 0.20 of the
+time in the dark; with the neck three times heavier, the range wider within 10 to 30 minutes and the time
+fatigued falling at each age.
+

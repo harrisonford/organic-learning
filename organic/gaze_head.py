@@ -426,7 +426,11 @@ class GazeHead:
             self._bf.v, self._bf.pitch = np.array(self.vn, np.float64), float(self.neck_pitch)
             body.after(self._bf, 0.0)
             if learn and getattr(self, "learn_range", False):
-                a_neck = float(body.chan[0, 1] + body.chan[0, 2])
+                # (2026-12-06 09:11) the afferents count when they are over their thresholds (fatigue over a half, any
+                # ache), as the joint is read in the examinations. As first built (08:08) their raw level was used,
+                # and the fatigue channel rests at 0.17 whenever any metabolite is there: the range ran to its upper
+                # end in every life within the eyes' half hour, whatever the neck did
+                a_neck = float(body.chan[0, 1] > 0.5) + float(body.chan[0, 2] > 0.0)
                 a_eye = 1.0 if abs(e.yaw) >= self.orbit[0] - 2.0 else 0.0
                 self.EYE_ONLY = float(np.clip(self.EYE_ONLY + dt / 60.0 * 3.0 * (a_neck - a_eye), 5.0, self.orbit[0] - 2.0))
         return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}

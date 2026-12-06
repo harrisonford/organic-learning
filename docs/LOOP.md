@@ -4177,4 +4177,13 @@ Still Kris's own:
   orient_gaze_std_s*.log; about 2.5 h under load) beside everything of the 08:41 and 08:11 entries.
   PAPER_DATA_V2.md has the state. Mind: the range lives (08:11) and the plug lives (07:09) were started with
   the eye-centred map; they are read as they are and the plug is repeated on the standard head.
+- 2026-12-06 09:12 Read the range lives at adulthood (RESEARCH_VALUE_AND_COST.md 6.3): the learned range ran to
+  24 in all three within the eyes' half hour: **a fault of mine** (the rule used the fatigue channel's raw
+  level, which rests at 0.17); mended in organic/gaze_head.py (afferents over their thresholds). Stopped
+  `organic-range-range-s0..2` (exact unit names). **Running**: `organic-range2-s0..2` (RANGE=1) and
+  `organic-range2fixed-s0..2` (JOINT=1), the standard head, the neck three times heavier at the end
+  (out/tmp/range2_lives.sh, range2_fixed.sh; logs orient_gaze_range2_s*.log, range2Fixed_s*.log; about 2.5 h
+  under load); `organic-range-fixed-s0..2`, `organic-std-swap-s3..6`, `organic-v2-swap-s3..6`,
+  `organic-v2-plugm/plugl-s0..2`. **Next**: read the swap and plug lives (about 10:30) and the standard lives;
+  the Doc's first sets; parts 2-3 of the design written out in full before they are built.
 
