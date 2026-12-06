@@ -4304,12 +4304,12 @@ Still Kris's own:
   result. **Next**: read the nine as adults (12:20); set the economy's values from them; lives with `STORE=1
   RANGE=1` beside lives without; the test of hungry against fed copies (`hunger_clamp`); the classical
   controller in the prey room.
-- 2026-12-06 12:23 Read the nine first lives among prey (docs/RESEARCH_LADDER_PREY.md section 12): with half
+- 2026-12-06 12:21 Read the nine first lives among prey (docs/RESEARCH_LADDER_PREY.md section 12): with half
   the prey buzzing adults catch 0.88-1.25 a minute (newborns and controls 0.1-0.3) and their bearing in the
   dark is 0.52-0.60; with all prey buzzing the head is frantic (2.3 saccades a second, the neck fatigued two
   thirds of the time) and catches 0.19-0.38; silent prey 0.44-0.56 by sight. Three of my four statements were
   wrong (recorded). The body's economy set from them (STORE_BASAL 0.02, STORE_MOVE 0.36, STORE_PREY 0.05).
-  **Running**: `organic-store-half-s0..2`, `organic-store-all-s0..2` (out/tmp/store_lives.sh, 12:23; STORE=1
+  **Running**: `organic-store-half-s0..2`, `organic-store-all-s0..2` (out/tmp/store_lives.sh, 12:21; STORE=1
   RANGE=1, EARS_MIN=60; logs out/bench/orient_gaze_store*_s*.log; about an hour). To read lives of this kind:
   out/tmp/read_prey.py <glob>. **Next**: read them (the store's course; minutes empty; the range); the test
   of hungry against fed copies (`hunger_clamp` on kept adults); what holds a gaze against the next sound (the

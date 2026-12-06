@@ -270,7 +270,7 @@ as standing out, and seldom has one in view. Two things follow, neither built fo
 to bring the eye to prey it cannot see (as they brought it to talkers), and hunger's gain acts exactly where
 it matters, on a level that prey pass half the time.
 
-## 12. The standard head's first lives among prey (2026-12-06 12:23)
+## 12. The standard head's first lives among prey (2026-12-06 12:21)
 
 Nine lives (out/tmp/prey_lives.sh; no store, no hunger; the range fixed; prey caught a minute, and for a
 sounding prey the share of its sounding time with the gaze's bearing within 15 degrees):
@@ -312,7 +312,7 @@ half-buzzing room (one prey a minute, 300-600 degrees a minute) about feeds itse
 prey a minute) empties a full store in an hour and a half; the frantic head of the all-buzzing room (1,100
 degrees a minute for a fifth of a prey) loses 0.06 a minute and is empty in ten minutes.
 
-*Running, stated before* (out/tmp/store_lives.sh, started 12:23; `STORE=1 RANGE=1`, the life with ears an hour;
+*Running, stated before* (out/tmp/store_lives.sh, started 12:21; `STORE=1 RANGE=1`, the life with ears an hour;
 three seeds each): `organic-store-half-s0..2` (logs out/bench/orient_gaze_store_s*.log) and
 `organic-store-all-s0..2` (storeAll_s*). Expected: (1) in the half-buzzing room the store falls through the
 eyes' half hour (to about 0.2-0.3) and stops falling or recovers once the ears are taught; no life spends
