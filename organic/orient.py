@@ -597,7 +597,7 @@ class CollicularHead:
                     self.lead_lessons = getattr(self, "lead_lessons", 0) + 1
                     self.lead_more = (getattr(self, "lead_more", []) + [round(more, 2)])[-400:]  # the last lessons, to read
                 self.lead_d = None
-            elif self.lead_age > 16:
+            elif self.lead_age > getattr(self, "lead_wait", 16):  # (2026-12-06 19:22) `lead_wait`: how many steps after the launch the thing may be found for the lesson
                 self.lead_d = None
         if sac:
             if sac_now is not None:

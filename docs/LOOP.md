@@ -4438,4 +4438,12 @@ Still Kris's own:
   lead's question again); the hunger test on store3 adults; then the next sets of PAPER_DATA_V2 (the curve,
   raised blind and deaf, the bodies); the external review's points (the swap's rooms; the plug's cells
   silenced with a matched control).
+- 2026-12-06 19:23 **Kris asked whether the lead had really failed or was measured wrongly: it was measured
+  wrongly** (docs/RESEARCH_LADDER_PREY.md section 27). On scripted prey the drift the map reads is 0.8-1.0 of
+  the true speed and the right way in 80-88% of saccades; three to five steps of it would raise landings
+  within 5 degrees from 0.38-0.59 to 0.69-0.78 (at 40 degrees a second from none to 0.74-1.00). **Running**:
+  `organic-probe-lead2-s6..8` (the learned lead on the eye with fields, then the controlled examination of
+  both copies; logs out/bench/probe_lead2_s*.log, probe_anticipate2_s*_lead.log / _nolead.log; to about 20:10).
+  Still running: `organic-v3-people-s10..13`, `organic-v3-preystore-s10..12`. The measure of anticipation is
+  the gaze's distance from the prey at landing, not the catch.
 

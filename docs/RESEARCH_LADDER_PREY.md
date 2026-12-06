@@ -997,3 +997,52 @@ that read points). The standard head is now: the build-up over the latency; the 
 coordinates (the shift by the eye's place given); a person's level ears; the two reflexes of posture; fields
 of 3 x 3 pooled by the largest. Every number read before 18:59 is from an eye that read points.
 
+## 27. The lead read again, by where the saccade lands: the map does read where the prey is going (2026-12-06 19:23)
+
+Kris, 19:05: leading the target is read in the literature as a mark of mastery; was the lead really not
+working, or was it measured wrongly, so that a saccade that did predict the prey was counted as a miss? **He
+was right.** Section 23's verdict rested on three weak things: (1) the landings were read 0.4 s after the
+launch, when the eye's saccade lasts 0.1 s, and were thrown away; (2) what was left was prey *caught*, and the
+room's rule (the prey held within 5 degrees for a second) cannot see a saccade that lands on a prey still
+moving, because nothing in this head follows a moving thing afterwards; (3) the eye then read one point a
+site, so the drift it read was poor and lessons were rare.
+
+*Measured properly* (out/tmp/probe_anticipate.py; the controlled examination, the prey's path known): the
+lead switched on at nothing, so each saccade to a thing seen moving records the drift it read and goes
+unchanged; where the prey truly is when the eye lands, against where the saccade would have landed with a
+lead of L steps of that drift. Three adults raised with fields (and, for contrast, three with the eye that
+read points):
+
+| eye with fields | saccades | the drift read / the true speed | the right way | within 5 degrees at landing: no lead | with the best lead |
+|---|---|---|---|---|---|
+| crosses at 10 degrees a second | 29-71 | 0.2-1.7 | 0.52-0.80 | 0.83-1.00 | (0-2 steps) 0.86-0.97 |
+| crosses at 20 | 10-20 | 0.1-0.9 | 0.70-1.00 | 0.15-0.60 | (5-6 steps) 0.65-0.70 |
+| crosses at 40 | 12 | 0.8-1.1 | 0.92-1.00 | 0.00 | (5-6 steps) 0.58-1.00 |
+| a second at 20, then rests | 39-43 | 0.8-1.3 | 0.79-0.90 | 0.49-0.60 | (2-3 steps) 0.72-0.75 |
+| a second at 40, then rests | 37-39 | 0.9-1.0 | 1.00 | 0.00-0.05 | (4-5 steps) 0.74-0.95 |
+| all | 133-179 | 0.8-1.0 | 0.80-0.88 | 0.38-0.59 | (3-4 steps) 0.69-0.78 |
+
+- **The map reads the prey's movement**: over all saccades the drift it reads is 0.8-1.0 of the true speed
+  and the right way in 80-88% (every time at 40 degrees a second).
+- **A lead of that drift would put the gaze on the prey**: at 40 degrees a second the saccade as it goes
+  lands 9-11 degrees behind and never within 5; with five steps of lead it lands 2-3 degrees away and within
+  5 in 74-100% of saccades. Over everything, within 5 degrees rises from 0.38-0.59 to 0.69-0.78.
+- At 10 degrees a second no lead is needed and the drift is noisy (it is under a site a step): a lead of
+  three steps there costs a degree.
+- With the eye that read points the same holds for fast prey (best lead 2-5 steps, within 5 degrees 0.00 to
+  0.64-1.00 at 40 degrees a second) and the drift is worthless at 10 (the wrong way more often than not).
+
+So the information for anticipating is in the map, and the learned lead of section 23 found only a step or
+two of it (0.3-2.3) on the old eye. Whether the lesson can find the rest is being read:
+
+*Running* (out/tmp/tick1925.sh, `organic-probe-lead2-s6..8`, started 19:22, about 45 min): the three adults
+raised with fields, each in two copies that live thirty minutes more, as it is and with the lead learned
+(the lesson now taken only if the thing is found within 0.4 s of the launch: `lead_wait` 8); both copies kept
+and put through the controlled examination, and examined in the wild. *Stated before*: the lead ends between
+2 and 6 steps in three of three; with it the saccades to prey at 40 degrees a second land within 5 degrees
+in more than half (none without) and over all conditions the share within 5 degrees is higher than the
+copy's without the lead in three of three. No statement on prey caught beyond "silent prey not fewer by more
+than 0.15": the catch needs the prey still, and a head that lands on a moving prey has nothing yet to keep
+the gaze on it. **The measure of anticipation from now on is the gaze's distance from the prey when the eye
+lands, not the catch.**
+
