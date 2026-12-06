@@ -100,7 +100,7 @@ def _layout(rng):
     return out
 
 
-def _xml(n_people, rng):
+def _xml(n_people, rng, bodies=None):
     walls = []
     colours = [(".62 .58 .52", ".25 .22 .2"), (".5 .56 .6", ".2 .24 .28"), (".6 .55 .5", ".3 .2 .15"), (".55 .6 .52", ".22 .28 .2")]
     W, D, H = ROOM
@@ -144,7 +144,7 @@ def _xml(n_people, rng):
 <asset>{tex}</asset><worldbody>{lamps}
 <geom type="plane" pos="{W / 2} {D / 2} 0" size="{W / 2} {D / 2} 0.1" material="floor"/>
 <geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
-{''.join(walls)}{''.join(furniture)}{''.join(people)}
+{''.join(walls)}{''.join(furniture)}{''.join(people) if bodies is None else bodies}
 <body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="{BODY['fovy']:g}"/></body>
 {f'<body name="foveab" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="fovea" fovy="{FOVEA_DEG:g}"/><camera name="centre" fovy="{CENTRE_DEG:g}"/></body>' if WORLD["faces"] else ""}
 </worldbody></mujoco>"""
@@ -200,7 +200,7 @@ class SimRoom:
             self.rf = self.mj.Renderer(self.m, FOVEA_N, FOVEA_N)
             self.rc = self.mj.Renderer(self.m, CENTRE_N, CENTRE_N)
         # voices: each person a speaker; one talks at a time, turns pass on after pauses
-        self.voices = _speakers(self.rng, n_people)
+        self.voices = self._voices(n_people)
         self.talker, self.utt, self.upos, self.pause = -1, None, 0, self.rng.uniform(0.5, 2.0)
         self.noise = noise
         e, mo = __import__("pyroomacoustics").inverse_sabine(rt60, list(ROOM))
@@ -212,11 +212,19 @@ class SimRoom:
         self.mount_yaw = 0.0  # (stage 1 tests) the camera turned on its mount, degrees
         self.mujoco_set_head()
 
+    def _bodies_xml(self, n_people):
+        """(2026-12-06 11:35) What stands in the room besides walls and furniture, as mocap bodies in the order of
+        `self.pos`; None: the people (organic/prey_room.py puts prey there)."""
+        return None
+
+    def _voices(self, n_people):
+        return _speakers(self.rng, n_people)
+
     def _build(self, n_people):
         import mujoco
         os.environ.setdefault("MUJOCO_GL", "egl")
         self.mj = mujoco
-        self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng))
+        self.m = mujoco.MjModel.from_xml_string(_xml(n_people, self.rng, self._bodies_xml(n_people)))
         self.d = mujoco.MjData(self.m)
         self.ss = int(os.environ.get("SIM_SUPERSAMPLE", 1))  # (07:15) each point pools the light of its patch (see look)
         self.r = mujoco.Renderer(self.m, self.H * self.ss, self.W * self.ss)

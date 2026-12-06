@@ -430,6 +430,10 @@ class GazeHead:
                     self.Wn += 0.1 * np.outer(C - self.Wn @ D, D) / float(D @ D)
                 self.recentre = (self.recentre + [(self.move["from"], float(np.hypot(e.yaw, e.pitch)))])[-300:]
                 self.move = None
+        if hasattr(room, "hunt"):
+            # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) a room with prey: the gaze of this step is
+            # the hunt (the room's rule decides what is caught; the head is told nothing unless it has a store)
+            self.caught_now = room.hunt(e.yaw, e.pitch)
         body = getattr(self, "body", None)
         if body is not None:
             # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) the neck's body (organic/body.py:

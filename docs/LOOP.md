@@ -4287,4 +4287,11 @@ Still Kris's own:
   `organic/prey_room.py` (step 1 of section 9's order), a look at its pictures and sounds, a first life of
   the standard head in it; then the store and hunger; the external review's points as they come up (the gaze
   in two axes is point 1 and is in the design's measures).
+- 2026-12-06 11:39 **Built**: organic/prey_room.py (docs/RESEARCH_LADDER_PREY.md section 10), `ROOM=prey` in
+  experiments/orient_gaze.py, the hunt called from organic/gaze_head.py, `height_error_deg` at every
+  examination. An oracle's gaze catches 36 a minute, a random one none. **Running**: `organic-prey-half-s0..2`,
+  `organic-prey-all-s0..2`, `organic-prey-none-s0..2` (out/tmp/prey_lives.sh; logs
+  out/bench/orient_gaze_prey*_s*.log; about 40 min); statements in section 10. Smoke lines at 11:38 in
+  orient_gaze.jsonl are not results. **Next**: read them; then the store of energy and hunger (section 9,
+  step 2) as an option; the classical controller in the prey room.
 

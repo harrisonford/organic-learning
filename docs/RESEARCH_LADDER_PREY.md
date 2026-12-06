@@ -206,3 +206,30 @@ catching), behind the same interface as the room with people, so the head and it
 a look at its pictures and sounds. (2) The store, hunger and its gains in the head, off unless set. (3) Lives:
 first without hunger's effects (does the standard head hunt at all, by sense), then with them.
 
+## 10. Built: the room with prey; first lives running (2026-12-06 11:39)
+
+organic/prey_room.py `PreyRoom` (on organic/sim_room.py by two small hooks, the room with people unchanged):
+three dark prey of 12 cm that move in bouts (0.3-1.5 s at 0.3-1.0 m/s, rests of 0.3-2.5 s) anywhere a person
+could stand, at 0.8-1.7 m; a share of them (a half unless set) buzz while they move, each with a noise of its
+own colour; one is heard at a time. `room.hunt(eye_yaw, eye_pitch)`: a prey held within 5 degrees of the gaze
+in both axes for one second, within 2.5 m, is caught, vanishes, and another appears elsewhere 1 to 4 s later.
+organic/gaze_head.py calls it at every step; experiments/orient_gaze.py `ROOM=prey`, `PREY_SOUNDING`, and at
+every examination `caught_per_min`, `prey_in_reach`, and (for people too: the external review's first point)
+`height_error_deg`, the gaze's distance in height from the sounding thing when its bearing is right.
+
+*Checked on the room alone*: a gaze put by hand on the nearest prey catches 36 a minute (the room's ceiling:
+one second of holding and the wait for the next); a gaze thrown at random every 0.6 s catches none in a
+minute; something sounds 0.29 of the time, at a level of 6.1 against 0.1 in silence.
+
+*Running, stated before* (out/tmp/prey_lives.sh, started 11:39; the standard head, no hunger yet, the joint
+read; three seeds each; about 40 minutes): `organic-prey-half-s0..2` (half the prey buzz; logs
+out/bench/orient_gaze_prey_s*.log), `organic-prey-all-s0..2` (preyAll_s*), `organic-prey-none-s0..2` (silent
+prey; preyNone_s*). The head was made for people who nod and talk for seconds; prey are a twelfth of a
+person's width, move faster and buzz for a second at a time. Expected: (1) newborns catch nothing; adults
+with both senses catch some, far under the ceiling: 0.5 to 3 a minute; with silent prey fewer, by sight
+alone. (2) In the dark, a sounding prey is within 15 degrees of the gaze's bearing less often than a talker
+was (0.37-0.44): 0.15-0.30, and almost nothing is caught, since these ears tell no height. (3) The height
+error with the camera on is under 8 degrees when prey are caught at all. If adults catch nothing with the
+camera on, the eye does not see prey of this size, and that is the first thing to read (the sites are 3.75
+degrees apart; a prey at 2 m is 3.4 degrees wide).
+

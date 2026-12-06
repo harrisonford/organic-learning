@@ -1,0 +1,156 @@
+"""A room with prey: stage 1 of the ladder as reordered on 2026-12-06 (docs/RESEARCH_LADDER_PREY.md section 9).
+
+The same room, furniture, acoustics, camera and ears as organic/sim_room.py, behind the same interface; where the
+people stood there are prey: small dark things that move in bouts, stopping and starting, anywhere a person could
+stand and at heights around the head's own (the zebrafish larva's prey moves in bouts and is told by its size and
+speed: Trivedi & Bollmann 2013; Semmelhack et al. 2014). Some of them sound while they move (a buzz with a colour of
+its own, not speech); some are silent. Prey that is heard as well as seen is this robot's second sense and unusual at
+this scale (docs/RESEARCH_LADDER_PREY.md section 2).
+
+Looking counts as hunting (Kris, 2026-12-06): a prey is caught when the gaze has held it in the fovea, in both axes,
+for `hold` seconds while it is within `reach` metres of the head, as a toad snaps at what is centred and near (Ewert
+1987). It then vanishes and another appears somewhere else a little later. Being caught is the room's rule; the head
+has no word of it.
+
+    room = PreyRoom(seed=0)
+    room.set_head(yaw, pitch); before, after = room.step()      # as SimRoom
+    room.people_from_head()         # [(azimuth, elevation, sounding now)] for each prey (labels, for scoring)
+    n = room.hunt(eye_yaw, eye_pitch)   # the gaze this step; returns how many prey were caught by it
+    room.caught, room.prey_seconds      # the count so far; seconds with at least one prey within reach
+"""
+import numpy as np
+
+from organic.sim_room import DT, HEAD, ROOM, SR, SimRoom
+
+PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2.5), "height": (0.8, 1.7), "back": (1.0, 4.0)}
+
+
+class PreyRoom(SimRoom):
+    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, **kw):
+        self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
+        self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
+        super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
+        n = self.n
+        self.z = self.prng.uniform(*PREY["height"], n)
+        self.sounds = self.prng.random(n) < self.share  # which prey buzz when they move
+        self.vel = np.zeros((n, 3))
+        self.bout, self.rest = np.zeros(n), self.prng.uniform(*PREY["rest"], n)
+        self.gone = np.zeros(n)  # seconds until a caught prey's successor appears
+        self.held = np.zeros(n)  # seconds the gaze has held each prey
+        self.colour = [self._colour() for _ in range(n)]
+        self.buzz_i = np.zeros(n, np.int64)
+        self.caught, self.prey_seconds, self.caught_at = 0, 0.0, []
+        self.talking_now = -1
+        for i in range(n):
+            self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])
+
+    # ------------------------------------------------------------------ what stands in the room, what sounds
+    def _bodies_xml(self, n):
+        return "".join(f'<body name="p{p}" mocap="true" pos="1 1 1"><geom type="sphere" size="{PREY["radius"]}" rgba=".08 .07 .06 1"/></body>' for p in range(n))
+
+    def _voices(self, n):
+        return None
+
+    def _colour(self):
+        """A prey's buzz: two seconds of noise through a resonance of its own, fluttering (it is looped)."""
+        n = 2 * SR
+        f = np.fft.rfftfreq(n, 1 / SR)
+        fc, q = float(np.exp(self.prng.uniform(np.log(400.0), np.log(3500.0)))), float(self.prng.uniform(1.0, 3.0))
+        shape = 1.0 / np.sqrt(1.0 + (q * (f / fc - fc / np.maximum(f, 1.0))) ** 2)
+        x = np.fft.irfft(np.fft.rfft(self.prng.normal(0, 1, n)) * shape, n)
+        t = np.arange(n) / SR
+        x *= 0.6 + 0.4 * np.sin(2 * np.pi * float(self.prng.uniform(15.0, 40.0)) * t)  # the wings' flutter
+        return (x / (np.abs(x).max() + 1e-9) * 0.5).astype(np.float32)
+
+    def _spawn(self, i):
+        for _ in range(50):
+            g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
+            if np.linalg.norm(g - HEAD[:2]) > 1.0:
+                break
+        self.pos[i], self.z[i] = g, float(self.prng.uniform(*PREY["height"]))
+        self.sounds[i] = self.prng.random() < self.share
+        self.colour[i] = self._colour()
+        self.bout[i], self.rest[i], self.held[i] = 0.0, float(self.prng.uniform(*PREY["rest"])), 0.0
+
+    def _move_people(self):
+        for i in range(self.n):
+            if self.gone[i] > 0:  # caught: nothing there until its successor appears
+                self.gone[i] -= DT
+                if self.gone[i] <= 0:
+                    self._spawn(i)
+                else:
+                    self.d.mocap_pos[i] = [0.4, 0.4 + 0.3 * i, -5.0]
+                    continue
+            if self.bout[i] > 0:
+                self.bout[i] -= DT
+                p = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) + self.vel[i] * DT
+                lo, hi = np.array([0.5, 0.5, PREY["height"][0]]), np.array([ROOM[0] - 0.5, ROOM[1] - 0.5, PREY["height"][1]])
+                out = (p < lo) | (p > hi)
+                self.vel[i][out] *= -1.0  # it turns at a wall
+                p = np.clip(p, lo, hi)
+                if np.linalg.norm(p[:2] - HEAD[:2]) < 0.8:  # and keeps off the head itself
+                    away = p[:2] - HEAD[:2]
+                    p[:2] = HEAD[:2] + away / (np.linalg.norm(away) + 1e-9) * 0.8
+                    self.vel[i][:2] *= -1.0
+                self.pos[i], self.z[i] = p[:2], float(p[2])
+                if self.bout[i] <= 0:
+                    self.rest[i] = float(self.prng.uniform(*PREY["rest"]))
+            else:
+                self.rest[i] -= DT
+                if self.rest[i] <= 0:  # a new bout: some way, at some speed
+                    a, sp = self.prng.uniform(0, 2 * np.pi), self.prng.uniform(*PREY["speed"])
+                    self.vel[i] = [sp * np.cos(a), sp * np.sin(a), self.prng.uniform(-0.3, 0.3)]
+                    self.bout[i] = float(self.prng.uniform(*PREY["bout"]))
+            self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])
+
+    def _talk(self):
+        """50 ms of the room's sound: one prey at a time is heard, the buzzing one that has been moving longest."""
+        n = int(SR * DT)
+        moving = [i for i in range(self.n) if self.sounds[i] and self.gone[i] <= 0 and self.bout[i] > 0]
+        if self.talker not in moving:
+            self.talker = moving[0] if moving else -1
+        if self.talker < 0:
+            return -1, np.zeros(n, np.float32)
+        i, c = self.talker, self.colour[self.talker]
+        k = int(self.buzz_i[i])
+        chunk = np.take(c, np.arange(k, k + n), mode="wrap")
+        self.buzz_i[i] = (k + n) % len(c)
+        return i, chunk
+
+    # ------------------------------------------------------------------ labels, and the rule of catching
+    def people_from_head(self):
+        """[(azimuth, elevation, sounding now)] of each prey relative to where the head points (degrees); a caught
+        prey that has not come back is far below (elevation -90)."""
+        out = []
+        for i in range(self.n):
+            if self.gone[i] > 0:
+                out.append((0.0, -90.0, False))
+                continue
+            v = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - HEAD
+            az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw - self.mount_yaw
+            el = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
+            out.append((float((az + 180) % 360 - 180), float(el - self.pitch), i == self.talking_now))
+        return out
+
+    def hunt(self, eye_yaw=0.0, eye_pitch=0.0):
+        """The gaze this step (the eye's place in its orbit, degrees): a prey held in the fovea in both axes for
+        `hold` seconds, within `reach`, is caught. Returns how many were caught by this step."""
+        got, near = 0, False
+        P = self.people_from_head()
+        for i in range(self.n):
+            if self.gone[i] > 0:
+                continue
+            d = float(np.linalg.norm(np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - HEAD))
+            near = near or d <= self.reach
+            on = d <= self.reach and abs(P[i][0] - eye_yaw) <= self.fov and abs(P[i][1] - eye_pitch) <= self.fov
+            self.held[i] = self.held[i] + DT if on else 0.0
+            if self.held[i] >= self.hold:
+                got += 1
+                self.caught += 1
+                self.caught_at.append(round(self.t, 2))
+                self.gone[i], self.held[i] = float(self.prng.uniform(*PREY["back"])), 0.0
+                self.d.mocap_pos[i] = [0.4, 0.4 + 0.3 * i, -5.0]
+                if self.talker == i:
+                    self.talker = -1
+        self.prey_seconds += DT if near else 0.0
+        return got

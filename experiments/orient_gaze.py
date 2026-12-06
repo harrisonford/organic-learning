@@ -30,6 +30,11 @@ if E("ROOM") == "isaac":
     Room = lambda seed, ears_only=False: IsaacRoom(seed=seed, H=144, W=264, ears_only=ears_only)  # noqa: E731
 else:
     Room = lambda seed, ears_only=False: SimRoom(seed=seed, H=144, W=264)  # noqa: E731  (a finer camera: the eye's sites are 3.75 degrees apart)
+if E("ROOM") == "prey":
+    # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) the room with prey in place of people; PREY_SOUNDING:
+    # the share of prey that buzz when they move (a half)
+    from organic.prey_room import PreyRoom
+    Room = lambda seed, ears_only=False: PreyRoom(seed=seed, H=144, W=264, sounding=float(E("PREY_SOUNDING", 0.5)))  # noqa: E731
 
 
 JOINT_METER = bool(E("RANGE") or E("JOINT"))
@@ -79,9 +84,14 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
                 if talk:
                     c["talk"] += 1
                     c["gaze"] += abs(talk[0][0] - hd.eye.yaw) <= 15.0
+                    if abs(talk[0][0] - hd.eye.yaw) <= 15.0:  # (2026-12-06 11:38; the external review) the gaze's height when its bearing is right
+                        c.setdefault("hgt", []).append(abs(talk[0][1] - hd.eye.pitch))
                     c["head"] += abs(talk[0][0]) <= 15.0
             c["sac"] += getattr(hd.eye, "sac_count", 0)
             c["neck"] += hd.neck_moves
+            if hasattr(room, "caught"):
+                c["caught"] = c.get("caught", 0) + room.caught
+                c["reach_s"] = c.get("reach_s", 0.0) + room.prey_seconds
             if "J" in c:
                 c["J"].append((c["jt"] / (int(TEST_MIN * 60 / DT) * DT / 60), c["jf"] / int(TEST_MIN * 60 / DT), c["ja"] / int(TEST_MIN * 60 / DT)))
     P = np.array(c["pred"]) if len(c["pred"]) > 30 else None
@@ -89,6 +99,8 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
            "all_at_rest": round(c["still"] / c["steps"], 2), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
            "neck_moves_per_min": round(c["neck"] / (c["steps"] * DT / 60), 1),
            "reflex_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if P is not None else None, **h.knowledge(),
+           **({"height_error_deg": round(float(np.mean(c["hgt"])), 1)} if c.get("hgt") else {}),
+           **({"caught_per_min": round(c["caught"] / (c["steps"] * DT / 60), 2), "prey_in_reach": round(c["reach_s"] / (c["steps"] * DT), 2)} if "caught" in c else {}),
            **({"neck_travel_deg_min": round(float(np.mean([j[0] for j in c["J"]])), 0), "time_fatigued": round(float(np.mean([j[1] for j in c["J"]])), 3),
                "time_aching": round(float(np.mean([j[2] for j in c["J"]])), 3)} if c.get("J") else {})}
     res[name] = out
