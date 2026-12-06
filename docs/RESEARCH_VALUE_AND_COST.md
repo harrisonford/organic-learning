@@ -111,7 +111,7 @@ Models or behaviour only:
   change the scene; the inborn bias to faces may be a bias to top-heavy patterns and fades by the second month.
 - Nothing here is built yet. The design note is section 6.
 
-## 5. Effort, fatigue and pain in motor control (second review, 2026-12-06 07:23)
+## 5. Effort, fatigue and pain in motor control (second review, 2026-12-06 07:19)
 
 *Does movement become cheaper with practice?* Yes in adults within a session; indirectly in infants.
 - Reaching in a force field: net metabolic power falls about 20% and keeps falling after muscle activity and
@@ -194,7 +194,7 @@ In the animal they brake the drive and protect the muscle, and nothing shows the
 minimise looks like effort sensed from the command itself, and economy comes after cheaper ways have been
 tried. The null was the expected result of the wrong question.
 
-## 6. Design note: what the head lacks, and what to build (2026-12-06 07:23; nothing here is built yet)
+## 6. Design note: what the head lacks, and what to build (2026-12-06 07:19; nothing here is built yet)
 
 Three faults found on 2026-12-06 point at one missing organ. (a) What is worth looking at is fixed at birth
 (the draw to change); with sight alone the head looks at whoever walks, 0.09-0.14 on the talker. (b) The head
