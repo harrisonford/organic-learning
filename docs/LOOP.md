@@ -4059,7 +4059,7 @@ Still Kris's own:
   cell"); statement in EXPERIMENT_ORIENTING.md (end). A smoke line at 04:39 in orient_gaze.jsonl is not a
   result. **Next**: the neck and the eye's place in its orbit (item 1 of 04:36); read these lives when done;
   the literature on blocking; the morning report.
-- 2026-12-06 05:41 Read (EXPERIMENT_ORIENTING.md 05:40): the plug by kind of cell (weight on the cells of level
+- 2026-12-06 05:40 Read (EXPERIMENT_ORIENTING.md 05:40): the plug by kind of cell (weight on the cells of level
   0.6 to 0.1-0.2 in two hours; coincidence cells unchanged); the body's 0.08 is the price of saccades, not the
   reflex or the neck (out/tmp/probe_body_gap.py); the eye beyond 15 degrees is the same with an ideal body
   (0.66-0.70): the neck item is closed. Seeds do not repeat a life exactly. **Built**: organic/orient.py
@@ -4068,6 +4068,6 @@ Still Kris's own:
   / gathered / gathered with a leak; about 20 min; logs out/bench/probe_sacsum_s*.log); statement at the end of
   the 05:40 section. **Next**: read it; if the dark rises, lives raised with it (does the sound's map, taught
   by a steadier eye, differ?) and the swapped ears and plug on them; the paper's sentence on the body's part
-  of the gap (PUBLISH 05:41, item 2) into the draft and the Doc; the literature on blocking (D19); the morning
+  of the gap (PUBLISH 05:40, item 2) into the draft and the Doc; the literature on blocking (D19); the morning
   report to Kris.
 
