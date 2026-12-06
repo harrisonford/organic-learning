@@ -233,3 +233,40 @@ error with the camera on is under 8 degrees when prey are caught at all. If adul
 camera on, the eye does not see prey of this size, and that is the first thing to read (the sites are 3.75
 degrees apart; a prey at 2 m is 3.4 degrees wide).
 
+## 11. Built: the store of energy and hunger; a first look at whether the eye sees prey (2026-12-06 11:52)
+
+**Kris (11:45)**: go on with the store of energy and hunger.
+
+*Built, as an option* (`STORE=1` in experiments/orient_gaze.py; organic/gaze_head.py, organic/orient.py; off
+unless set, so no head so far has it):
+- One store between 0 and 1, born at 0.6. Given, as properties of the body: living costs 0.03 of it a minute
+  (STORE_BASAL), the neck's movement 0.03 a minute at full effort (STORE_MOVE), a prey gives 0.05 (STORE_PREY).
+  These are first values, to be set once the head's own catch rate is known, so that a head that hunts about
+  as an adult does can just feed itself.
+- Hunger is how empty the store is. It sets two gains on the map and nothing else (organic/orient.py
+  `hunger`): the level a place must pass before the eye goes to it is multiplied by 1.5 less the hunger (half
+  as high when empty, half again as high when full), and so are the holds between spontaneous saccades. At
+  hunger 0.5 nothing is changed.
+- With a body (JOINT/RANGE), hunger weighs the two costs of the eye's range: the lasting ache counts by one
+  less the hunger (Alhadeff et al. 2018), and the eye's time at the edge of its orbit by twice the hunger.
+  Fed, the range widens and the neck rests; hungry, it narrows and the neck works.
+- The store moves only while the head lives; in examinations it stays as it was, or is held where
+  `hunger_clamp` says (for the test of hungry against fed copies of one adult).
+- Nothing is taught by eating: no synapse changes because a prey was caught.
+- After a life the log gives the store's course a minute, prey eaten, energy spent moving, minutes empty.
+
+*A first look at the lives running since 11:39* (newborns and after the eyes' half hour; not yet adults):
+newborns catch 0.12-0.31 prey a minute, by chance (a gaze that rests somewhere for a second sometimes rests
+on a prey); I had stated "nothing". After half an hour with eyes alone: 0.12-0.56. The eye makes 0.04-0.06
+saccades a second called by sight.
+
+*Does the eye see prey?* (out/tmp/probe_prey_seen.py; a kept adult of the standard head in the room with prey,
+sight alone, 4,627 moments with the eye at rest.) A prey is moving inside the eye's window in 104 of them, 2
+in 100: the window is 60 by 40 degrees and the prey are anywhere around the head. When one does move there,
+the strongest change on the map has a median of 0.048 and the level it must pass a median of 0.051: it passes
+about half the time (0.48), and when it passes the strongest site is on the prey 0.86 of the time; with no
+prey moving it passes 0.02 of the time. So the eye sees prey of this size at the very edge of what it counts
+as standing out, and seldom has one in view. Two things follow, neither built for the purpose: the ears have
+to bring the eye to prey it cannot see (as they brought it to talkers), and hunger's gain acts exactly where
+it matters, on a level that prey pass half the time.
+

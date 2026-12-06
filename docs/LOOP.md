@@ -4294,4 +4294,14 @@ Still Kris's own:
   out/bench/orient_gaze_prey*_s*.log; about 40 min); statements in section 10. Smoke lines at 11:38 in
   orient_gaze.jsonl are not results. **Next**: read them; then the store of energy and hunger (section 9,
   step 2) as an option; the classical controller in the prey room.
+- 2026-12-06 11:52 **Kris (11:45): go on with the store and hunger.** **Built** (docs/RESEARCH_LADDER_PREY.md
+  section 11): `STORE=1` (one store of energy; hunger sets the map's standing-out level and the holds between
+  spontaneous saccades, and weighs the two costs of the eye's range; nothing taught by eating), with
+  `hunger_clamp` for tests and the store's course in the log. First values of the body's economy
+  (STORE_BASAL 0.03, STORE_MOVE 0.03, STORE_PREY 0.05) are to be set from the adults' own catch rate. Read on
+  the way: a prey moves inside the eye's window 2 moments in 100, and then passes the standing-out level half
+  the time. **Running**: the nine prey lives of 11:39. A smoke line at 11:48 in orient_gaze.jsonl is not a
+  result. **Next**: read the nine as adults (12:20); set the economy's values from them; lives with `STORE=1
+  RANGE=1` beside lives without; the test of hungry against fed copies (`hunger_clamp`); the classical
+  controller in the prey room.
 
