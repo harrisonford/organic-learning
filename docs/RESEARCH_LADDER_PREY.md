@@ -814,7 +814,7 @@ lower by more than 0.02 on the means. If the lessons call for no lead (their mea
 read over 0.2 s at this eye's grain (sites 3.75 degrees apart) carries no news of where the prey will be, and
 that is the finding.
 
-## 23 read: the lead is not shown (2026-12-06 17:47)
+## 23 read: the lead is not shown (2026-12-06 17:42)
 
 `organic-probe-lead-prey-s0..2`, `-people-s0..2` (thirty more minutes of life in two copies, then examined):
 
@@ -844,7 +844,7 @@ that is the finding.
 
 **The lead stays off.** It is in the code as an option and nothing is claimed for it.
 
-## 24. What saccades called by sight aim at (2026-12-06 17:47)
+## 24. What saccades called by sight aim at (2026-12-06 17:42)
 
 `organic-probe-sightsac2-s0..2` (out/tmp/probe_sightsac2.py): adults raised among prey, both senses, nothing
 learned, eight minutes each; every saccade begun with no buzz for half a second. For each: where the command

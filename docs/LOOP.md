@@ -4409,7 +4409,7 @@ Still Kris's own:
   `organic-probe-lead-people-s0..2` (out/bench/probe_lead_people_s3..5.log). **Next**: read them against
   section 23; if the lead helps, lives raised with it among prey; then PAPER_DATA_V2 on the head with its
   reflexes; the external review's points (the swap's rooms; the plug's cells silenced with a matched control).
-- 2026-12-06 17:47 Read the lead (docs/RESEARCH_LADDER_PREY.md section 23): **not shown**, stays off (it
+- 2026-12-06 17:42 Read the lead (docs/RESEARCH_LADDER_PREY.md section 23): **not shown**, stays off (it
   settles at 0.3-2.3 steps; silent prey caught unchanged; the bearing among people 0.02-0.03 lower, within
   what two copies differ by). Measured what sight-called saccades aim at (section 24): the eye goes 0.96-0.98
   of what is asked and the map is right, but **the aim is within 5 degrees of a prey in four saccades of
