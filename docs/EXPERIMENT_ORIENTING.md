@@ -2862,3 +2862,32 @@ three (the emulation's gain is uneven, and the head's own saccades already lose 
 the control (ears in another room) unchanged; with both senses not lower. If the dark does not rise, the
 last moment's answer is as good as four moments' in the living head (its map's answer changes slowly) and the
 saccade's price is in its refractory time, not in what it aims at.
+
+### 2026-12-06 06:03 — the build-up over the saccade's latency, on kept adults
+
+Stated at 05:40: gaze in the dark up by 0.02 to 0.06, the control unchanged, both senses not lower.
+`organic-probe-sacsum-s0..2` (out/tmp/probe_sacsum.py; the three standard adults, nothing learned again; gaze on
+the talker in the dark / control / with both senses):
+
+| the saccade goes where | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| the map's answer stands at the last moment (as until now) | 0.29 / 0.06 / 0.29 | 0.30 / 0.10 / 0.30 | 0.29 / 0.12 / 0.29 |
+| its activity has gathered over the latency (`sac_sum` 1) | 0.30 / 0.08 / 0.30 | 0.34 / 0.12 / 0.36 | 0.36 / 0.13 / 0.36 |
+| gathered, 0.7 kept from step to step | 0.31 / 0.09 / 0.32 | 0.35 / 0.10 / 0.37 | 0.35 / 0.12 / 0.36 |
+
+Held: in the dark +0.02, +0.05, +0.07 (mean 0.29 to 0.33), the control within 0.02, both senses higher by as
+much. The eye makes as many saccades as before (1.6 a second); they land better. The head's own hearing with an
+ideal body gave 0.36-0.38, so on these three adults half of the body's part of the gap is closed by letting the
+latency do what it does in the colliculus. Given: that activity gathers at a site while it waits (one line; no
+number of ours beyond the latency already there). Not given: where it gathers. The two forms do not differ
+beyond the spread; the plain one (all of it kept) has no number to choose and is the one taken.
+
+*Running, stated before* (out/tmp/sacsum_lives.sh, started 06:02; three seeds each, about 45 minutes):
+`organic-gaze-stdsum-s*` (the paper's standard life raised with the build-up; logs
+out/bench/orient_gaze_sacsum_s*.log), `organic-gaze-std-s*` (the same life without it, run beside them,
+because a seed does not repeat a life: orient_gaze_stdB_s*.log), `organic-gaze-owlsum-s*` (the owl's ears, the
+head-centred map, with the build-up: orient_gaze_sacsumOwlHC_s*.log; six earlier lives of that kind without it
+averaged 0.32). Expected: lives raised with it at 0.31-0.37 in the dark, 0.03 or more above the lives beside
+them on average, controls alike; the owl's ears with it at 0.34 or more on average. Open either way: whether a
+head raised with a steadier eye also learns a better map of sound (its lessons fall after saccades that landed
+nearer), which would show as a gain larger than the adults' 0.04.

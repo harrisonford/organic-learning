@@ -4070,4 +4070,12 @@ Still Kris's own:
   by a steadier eye, differ?) and the swapped ears and plug on them; the paper's sentence on the body's part
   of the gap (PUBLISH 05:40, item 2) into the draft and the Doc; the literature on blocking (D19); the morning
   report to Kris.
+- 2026-12-06 06:03 Read (EXPERIMENT_ORIENTING.md 06:03): `sac_sum` on the kept adults: dark 0.29, 0.30, 0.29 to
+  0.30, 0.34, 0.36; control within 0.02; both senses up alike. **Running** (out/tmp/sacsum_lives.sh, started
+  06:02, about 45 min): `organic-gaze-stdsum-s0..2` (SAC_SUM=1; logs orient_gaze_sacsum_s*.log; kept as
+  sacsum_s*), `organic-gaze-std-s0..2` (fresh controls: orient_gaze_stdB_s*.log), `organic-gaze-owlsum-s0..2`
+  (owl's ears, head-centred, SAC_SUM=1: orient_gaze_sacsumOwlHC_s*.log). Statement at the end of the 06:03
+  section. **Next**: read them; if they hold, the swapped ears and the plug on heads raised with it, and the
+  question for Kris (the paper's standard head, PUBLISH 06:03); the sentence on the body's part of the gap
+  into the draft and the Doc; the literature on blocking (D19); the morning report to Kris by email.
 

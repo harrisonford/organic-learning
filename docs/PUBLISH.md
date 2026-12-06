@@ -819,4 +819,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   3. *Seeds*: the same seed run again gives another adult (differences up to 0.12 in one life). **To say in
      the methods**: lives are compared as groups; a seed is a name.
   4. *A build-up during the saccade's latency*: built as an option, being read on kept adults. Nothing to say yet.
+- **2026-12-06 06:03, read (docs/EXPERIMENT_ORIENTING.md 2026-12-06 06:03).** Letting the map's activity gather
+  over the saccade's latency raises the three standard adults in the dark from 0.29, 0.30, 0.29 to 0.30, 0.34,
+  0.36 with nothing learned again, controls unchanged. **Not for the paper yet**: lives raised with it and
+  fresh lives beside them are running; if they hold, the paper's standard head changes (every number in it
+  would have to be run again with the new head, or the build-up reported as one more result beside the
+  standard head: Kris's call).
 
