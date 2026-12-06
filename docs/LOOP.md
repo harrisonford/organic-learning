@@ -4352,4 +4352,13 @@ Still Kris's own:
   with a store on a head that keeps level, and the hunger test again; sight (follow-up saccades, a hold that
   yields to hunger, cells for small dark moving things); the classical controller in the prey room; the
   external review's points (paired rooms for the controller; the swap's rooms; the plug's cells silenced).
+- 2026-12-06 14:42 **The gaze's height mended** (docs/RESEARCH_LADDER_PREY.md section 17): sound-called
+  saccades go to the orbit's middle in height (`recentre_v`), the neck's tilt returns to level in 5 s
+  unopposed by the gaze-holding reflex (`level_tau`); on six kept adults the height error falls from 21-50 to
+  8-14 degrees among people with the bearing unchanged, and under 9 among prey with more caught. **Both are
+  on by default from 14:41** (LEVEL=0, RECENTRE_V=0 for the head as it was). **Running** (out/tmp/level_lives.sh,
+  14:42): `organic-level-preystore-s0..2` (logs orient_gaze_store2_s*.log; about 55 min),
+  `organic-level-prey-s0..2` (prey2_s*; about 40 min), `organic-level-people-s0..2` (std2_s*; about 40 min).
+  Read with out/tmp/read_prey.py. **Next**: read them; the hunger test again on store2 adults
+  (out/tmp/probe_hunger.py with the name changed); then sight; the classical controller among prey.
 

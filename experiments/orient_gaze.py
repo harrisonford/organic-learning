@@ -158,10 +158,11 @@ if __name__ == "__main__":
         SRF.WORLD["faces"] = True
         h.face_sense = E("FACE_SENSE") == "1"
         res["faces"] = {"in the room": True, "felt by the head": h.face_sense}
-    if E("LEVEL"):  # (2026-12-06 13:56) the neck's tilt returns to level when nothing drives it (seconds)
+    if E("LEVEL"):  # (2026-12-06 13:56, 14:41) the neck's tilt returns to level over this many seconds (5 in the standard head; 0: never)
         h.level_tau = float(E("LEVEL"))
-    if E("RECENTRE_V") == "1":  # (2026-12-06 14:29) a saccade with no reason to go up or down goes to the orbit's middle in height
-        h.eye.recentre_v = True
+    if E("RECENTRE_V"):  # (2026-12-06 14:29, 14:41) a saccade with no reason to go up or down goes to the orbit's middle in height (on in the standard head; 0: off)
+        h.eye.recentre_v = E("RECENTRE_V") == "1"
+    res["posture"] = {"tilt returns to level (s)": getattr(h, "level_tau", 0.0), "sound saccades go to the orbit's middle in height": bool(getattr(h.eye, "recentre_v", False))}
     if E("RECENTRE"):  # (2026-12-06 13:56) spontaneous saccades lean toward the orbit's middle
         h.eye.recentre = float(E("RECENTRE"))
     if E("STORE"):

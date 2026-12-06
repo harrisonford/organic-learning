@@ -885,4 +885,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
      rewritten once the first rung's sets are run in the prey world.
   3. *Hunger*: a need cell with four given synapses; with it the eye's range ends inside the orbit; hungry
      against fed copies give a hint on the range and nothing else, because of item 1. **Nothing to claim.**
+- **2026-12-06 14:42 (docs/RESEARCH_LADDER_PREY.md section 17).** Two inborn reflexes bring the gaze near
+  level: the height error among people falls from 21-50 degrees to 8-14 with the bearing unchanged; among
+  prey under 9 degrees with more caught. They are part of the standard head from 14:41. **For the paper**:
+  the table of what is given gains two lines (the head rights itself; a saccade with no reason to go up or
+  down goes to the orbit's middle); "brings its gaze to" may stand once lives raised with them are read, with
+  the height error beside the bearing; and the sentence that the head has no aim in height at a thing stays.
 

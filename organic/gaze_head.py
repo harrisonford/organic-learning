@@ -139,6 +139,13 @@ class GazeHead:
         # 0.31, 0.31 a minute against 0.50, 0.62, 0.50; in the dark 0.62, 0.50, 0.69 against 0.69, 0.75, 0.94). Holding
         # the gaze where the last thing was sensed is this head's way of sitting and waiting, and prey come back.
         e.hold_floor = 0.0
+        # (2026-12-06 14:41; docs/RESEARCH_LADDER_PREY.md section 17) two inborn reflexes that keep the gaze near level,
+        # part of the standard head from this date (read on six kept adults: the gaze's height error from 21-50
+        # degrees to 8-14 among people with the bearing unchanged, and under 9 among prey with more caught): a
+        # saccade with no reason to go up or down goes to the orbit's middle in height, and the neck's tilt
+        # returns to level over five seconds. Heads kept before this have neither and act as they did.
+        e.recentre_v = True
+        self.level_tau = 5.0
         for k in ("babble_saccades", "fixation_hold", "proprio", "sound_horizon", "sound_yaw_only", "sound_scaling", "saccadic"):
             setattr(e, k, True)
         e.s_mean_rate, e.motor_noise_cv = 0.001, motor_noise_cv

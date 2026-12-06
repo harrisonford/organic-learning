@@ -518,3 +518,41 @@ among prey the height error is under 15 degrees in every examination with both, 
 are not fewer. If the bearing falls again, the tilt's return still disturbs the neck's turning and is the
 part to read; if the height error stays, the eye's place in its orbit is not what carries the error.
 
+*Read (14:42): both statements held.* Six kept adults, as they are / with sound-called saccades going to the
+orbit's middle in height / and the tilt returning to level in 5 s (both senses, then camera dark):
+
+| | as it is | saccades to the middle in height | and the tilt returns to level |
+|---|---|---|---|
+| among people: height error (degrees), seed 0 | 50, 47 | 38, 22 | 8, 9 |
+| seed 1 | 21, 28 | 16, 21 | 12, 14 |
+| seed 2 | 43, 48 | 43, 39 | 12, 13 |
+| bearing on the talker, seed 0 | 0.39, 0.37 | 0.38, 0.38 | 0.37, 0.37 |
+| seed 1 | 0.44, 0.44 | 0.44, 0.43 | 0.46, 0.43 |
+| seed 2 | 0.40, 0.39 | 0.38, 0.40 | 0.41, 0.38 |
+| among prey: height error, seed 0 | 23, 17 | 14, 22 | 6, 8 |
+| seed 1 | 10, 14 | 7, 10 | 7, 8 |
+| seed 2 | 13, 13 | 11, 9 | 6, 8 |
+| prey caught a minute, seed 0 | 0.88, 0.69 | 0.88, 0.31 | 1.50, 1.38 |
+| seed 1 | 1.25, 0.75 | 1.44, 1.00 | 1.12, 0.88 |
+| seed 2 | 1.06, 0.94 | 1.06, 0.94 | 1.44, 0.88 |
+
+Among people the gaze's height error falls from 21-50 degrees to 8-14 with the bearing as it was (within
+0.02); among prey it is under 9 degrees in every examination and prey caught rise in four examinations of six
+(means 1.06 to 1.35 with both senses, 0.79 to 1.05 in the dark). The first reflex alone does part of it; the
+two together do it. Both are given, both are documented in animals, and neither names what the head is
+examined on. **They are part of the standard head from 14:41** (organic/gaze_head.py; LEVEL=0 and RECENTRE_V=0
+give the head as it was). What they do not give is aim in height at a particular thing: the gaze is brought
+near level, where people's faces and this room's prey happen to be.
+
+## 18. Lives of the standard head with its reflexes of posture (2026-12-06 14:42; running)
+
+out/tmp/level_lives.sh, three seeds each: `organic-level-preystore-s0..2` (prey, half buzzing, a store and
+hunger, the range learned, an hour with ears; logs out/bench/orient_gaze_store2_s*.log), `organic-level-prey-s0..2`
+(prey, half buzzing, no store; prey2_s*), `organic-level-people-s0..2` (the room with people: the paper's
+standard life, with the joint read; std2_s*). Stated before: among prey adults catch 1.2 prey a minute or more
+with both senses (0.88-1.25 before) and their height error is under 10 degrees; with a store the heads feed
+themselves as before or better (no life empty more than 3 minutes) ; among people the bearing in the dark is
+0.37-0.44 as before and the height error under 15 degrees. If lives raised with the reflexes are worse than
+adults given them, the reflexes change what a life learns (the eye's map is taught by its own saccades, and
+these now include ones that go to the middle), and that is read from the maps.
+
