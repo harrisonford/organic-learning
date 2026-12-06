@@ -1327,7 +1327,7 @@ later rung should be built on the scaffold: every later rung adds routes.
 | mean | 0.30 | 0.27 | 0.27 | 0.25 | 0.22 | 0.27 |
 
 The cost grows with the route's weight, and with the units' rows shuffled (what each unit says about place
-destroyed, the sizes kept) the head is no worse than with the route as it grew (better in four of six). The
+destroyed, the sizes kept) the head is on average no worse than with the route as it grew (better in three of six, the same in one, worse in two). The
 route does not pull the eye anywhere in particular: it adds to every answer something that is not about the
 sound's place, in proportion to its weight. With the route taken out altogether the six adults are at
 0.29-0.32, the level of heads born without a scaffold (0.27-0.31; the owl's ears 0.28-0.30).
