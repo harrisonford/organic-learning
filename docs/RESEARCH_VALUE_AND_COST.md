@@ -403,7 +403,7 @@ is a driven saccade followed by sight and sound together at the fovea; by sense;
 sight-driven saccades): if it does not tell a saccade to the talker from one to a walker or to nothing, parts
 2 and 4 have no teacher and the outcome must be thought again. Then part 2. Then part 4 with the depth lives.
 
-### 6.5 The outcome signal read before building: too rare to teach (2026-12-06 09:41)
+### 6.5 The outcome signal read before building: too rare to teach (2026-12-06 09:40)
 
 Three kept adults of the standard head, both senses, nothing learned; 254-283 driven saccades each
 (out/tmp/probe_outcome.py). Over the half second after the eye comes to rest, r1 = something seen stands out

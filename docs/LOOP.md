@@ -4186,7 +4186,7 @@ Still Kris's own:
   under load); `organic-range-fixed-s0..2`, `organic-std-swap-s3..6`, `organic-v2-swap-s3..6`,
   `organic-v2-plugm/plugl-s0..2`. **Next**: read the swap and plug lives (about 10:30) and the standard lives;
   the Doc's first sets; parts 2-3 of the design written out in full before they are built.
-- 2026-12-06 09:41 Read the outcome probe (RESEARCH_VALUE_AND_COST.md 6.5): after a saccade onto the talker the
+- 2026-12-06 09:40 Read the outcome probe (RESEARCH_VALUE_AND_COST.md 6.5): after a saccade onto the talker the
   fovea sees something standing out 2 times in 100 (elsewhere 0.5-0.8): three to one in the right direction
   and too rare to teach. Parts 2 and 4 of the design are not built as written; they wait on what sight is
   given at birth (the newborn's bias to face-like patterns), to be put to Kris. Part 5 runs on. Note: the
