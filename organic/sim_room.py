@@ -54,6 +54,7 @@ WORLD = {"nod": "steady", "faces": False}
 # 15 degrees and 64 x 64 points along its gaze (on a robot, the middle of the camera's picture at its own
 # resolution). Off by default: every life before this date was lived among people with no faces.
 FOVEA_N, FOVEA_DEG = 64, 15.0
+CENTRE_N, CENTRE_DEG = 128, 40.0  # (2026-12-06 11:03) the middle of the field at the fovea's grain: where a face can be told
 # Mean lengths (s) of glances at and away, by role, and how often a talker begins an utterance looking away
 LOOKS = {"talks at": 1.5, "talks away": 1.5, "talker begins away": 0.7, "listens at": 4.0, "listens away": 1.2}
 # (2026-12-06 10:59; Kris: "dale, sigue con las salas de control") Two control rooms, to read what a head's learning
@@ -145,7 +146,7 @@ def _xml(n_people, rng):
 <geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
 {''.join(walls)}{''.join(furniture)}{''.join(people)}
 <body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="{BODY['fovy']:g}"/></body>
-{f'<body name="foveab" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="fovea" fovy="{FOVEA_DEG:g}"/></body>' if WORLD["faces"] else ""}
+{f'<body name="foveab" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="fovea" fovy="{FOVEA_DEG:g}"/><camera name="centre" fovy="{CENTRE_DEG:g}"/></body>' if WORLD["faces"] else ""}
 </worldbody></mujoco>"""
 
 
@@ -197,6 +198,7 @@ class SimRoom:
             self.look_side, self.look_role = np.zeros(n_people), [""] * n_people
             self.look_any = np.full(n_people, -2)  # (the control "unrelated to talking") whom each person is looking at
             self.rf = self.mj.Renderer(self.m, FOVEA_N, FOVEA_N)
+            self.rc = self.mj.Renderer(self.m, CENTRE_N, CENTRE_N)
         # voices: each person a speaker; one talks at a time, turns pass on after pauses
         self.voices = _speakers(self.rng, n_people)
         self.talker, self.utt, self.upos, self.pause = -1, None, 0, self.rng.uniform(0.5, 2.0)
@@ -240,7 +242,7 @@ class SimRoom:
         self.d.mocap_quat[self.n] = q
         self.d.mocap_pos[self.n] = HEAD
 
-    def fovea(self, eye_yaw=0.0, eye_pitch=0.0):
+    def fovea(self, eye_yaw=0.0, eye_pitch=0.0, wide=False):
         """The fovea's picture (FOVEA_N x FOVEA_N grey, 0 to 1) along the gaze: the head's pose turned by the eye's place
         in its orbit (degrees). Only in a world with faces."""
         y, p = np.radians(self.yaw + self.mount_yaw + eye_yaw), np.radians(self.pitch + eye_pitch)
@@ -250,8 +252,9 @@ class SimRoom:
         self.mj.mju_mat2Quat(q, np.column_stack([right, np.cross(right, fwd), -fwd]).ravel())
         self.d.mocap_quat[self.n + 1], self.d.mocap_pos[self.n + 1] = q, HEAD
         self.mj.mj_forward(self.m, self.d)
-        self.rf.update_scene(self.d, camera="fovea")
-        return self.rf.render().astype(np.float32).mean(axis=2) / 255.0
+        r = self.rc if wide else self.rf  # `wide`: the middle CENTRE_DEG degrees of the field at the same grain
+        r.update_scene(self.d, camera="centre" if wide else "fovea")
+        return r.render().astype(np.float32).mean(axis=2) / 255.0
 
     def look(self):
         self.mj.mj_forward(self.m, self.d)

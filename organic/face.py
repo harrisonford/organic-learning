@@ -41,3 +41,37 @@ def face_answer(img):
         c, h = r.shape[0] // 2, max(1, n // 6)
         best = max(best, float(r[max(0, c - h): c + h + 1, max(0, c - h): c + h + 1].max()))
     return best
+
+
+def face_map(img):
+    """The template's best answer at every place of the picture (the same shape; 0 near the borders)."""
+    img = np.asarray(img, np.float64)
+    n = img.shape[0]
+    out = np.zeros_like(img)
+    for t in _TS:
+        k = t.shape[0]
+        if k >= n:
+            continue
+        num = fftconvolve(img, t[::-1, ::-1], mode="valid")
+        ones = np.ones_like(t)
+        s1, s2 = fftconvolve(img, ones, mode="valid"), fftconvolve(img ** 2, ones, mode="valid")
+        r = num / np.sqrt(np.maximum(s2 - s1 ** 2 / t.size, 1e-9))
+        o = k // 2
+        out[o: o + r.shape[0], o: o + r.shape[1]] = np.maximum(out[o: o + r.shape[0], o: o + r.shape[1]], r)
+    return out
+
+
+def face_at_sites(fmap, dx, dy, half_deg):
+    """The answer handed to the eye's sites: for a site `dx` degrees to the left and `dy` up of the gaze, the best
+    answer within its own patch of the picture (a picture of 2 x half_deg degrees, a pinhole); 0 outside it."""
+    n = fmap.shape[0]
+    f = (n / 2) / np.tan(np.radians(half_deg))
+    out = np.zeros(dx.shape, np.float32)
+    step = max(1, int(round(f * np.tan(np.radians(2.0)))))  # half a site: about two degrees
+    for i in range(dx.size):
+        ax, ay = float(dx.flat[i]), float(dy.flat[i])
+        if abs(ax) > half_deg - 2 or abs(ay) > half_deg - 2:
+            continue
+        x, y = int(round(n / 2 - f * np.tan(np.radians(ax)))), int(round(n / 2 - f * np.tan(np.radians(ay))))
+        out.flat[i] = float(fmap[max(0, y - step): y + step + 1, max(0, x - step): x + step + 1].max())
+    return out

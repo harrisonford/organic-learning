@@ -4228,7 +4228,7 @@ Still Kris's own:
   face probes were stopped (old figures) and started again: `organic-probe-faceshead2-s0..2` (logs
   out/bench/probe_faces_head_s*.log; about 25 min). **Next**: read them; the two control rooms (nobody looks
   at the head; looking unrelated to talking) as options before any life with faces; then as the 10:38 entry.
-- 2026-12-06 11:04 Kris (about 10:50): go on with the control rooms; walkers looking ahead stays (the research
+- 2026-12-06 11:03 Kris (about 10:50): go on with the control rooms; walkers looking ahead stays (the research
   agrees, 6.10). **Built**: `WORLD["looks"]` = "as people" | "never at the head" | "unrelated to talking".
   **Read** (RESEARCH_VALUE_AND_COST.md 6.10): the face answer at the fovea's centre does not help (0.36, 0.42,
   0.34 on the talker against 0.39, 0.46, 0.34) and the outcome signal stays rare, because the gaze arrives by
@@ -4236,4 +4236,9 @@ Still Kris's own:
   face answer over the middle of the field (a 40-degree picture at the fovea's grain, the template's answer
   at each place handed to the eye's sites there), so that the map itself brings the eye onto the face; the
   probe again; the control rooms measured on more rooms; then the load probe (10:34), the standard lives.
+- 2026-12-06 11:05 **Built** (RESEARCH_VALUE_AND_COST.md 6.11): the face answer over the middle 40 degrees of
+  the field, handed to the eye's sites. **Running**: `organic-probe-fh3-people-s0..2` (about 30 min),
+  `organic-probe-load-*`, `organic-std-swap-s3..6`. **Next**: read them; the same probe in the two control
+  rooms (`out/tmp/probe_faces_head2.sh <seed> "never at the head" never`, `... "unrelated to talking"
+  unrelated`); then the outcome signal and part 2.
 

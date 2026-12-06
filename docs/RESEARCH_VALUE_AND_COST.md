@@ -587,7 +587,7 @@ the head, and one where looking has nothing to do with talking (`LOOKS` and one 
 learns from faces the same in all three, it leans on something else; if what it learns follows the room, it is
 learning the room. And the last word is a world nobody scripted: the recordings of real rooms.
 
-### 6.10 The control rooms; the first reading in the head: the fovea is seldom on the face (2026-12-06 11:04)
+### 6.10 The control rooms; the first reading in the head: the fovea is seldom on the face (2026-12-06 11:03)
 
 **Kris (about 10:50)**: go on with the control rooms; a walker looking ahead is fine for now unless research says
 otherwise. *Checked*: walkers look mostly at the near path and at people who are far, and look less at people
@@ -641,4 +641,17 @@ saccade that brings the eye up onto the face (newborns do follow a face-like pat
 et al. 1975; Johnson et al. 1991), and the fixation zone holds it. I had written in 6.6 that the answer "does
 not move the eye toward anything": that was the fault in the design. Height from the outer ear's spectrum
 stays the ladder's own later step.
+
+### 6.11 Built: the face answer over the middle of the field (2026-12-06 11:05)
+
+organic/sim_room.py `room.fovea(..., wide=True)`: 128 x 128 over 40 degrees along the gaze (the fovea's grain).
+organic/face.py `face_map`, `face_at_sites`: the template's answer at every place, handed to the eye's own
+sites within 18 degrees of the gaze. organic/gaze_head.py, organic/orient.py: each of those sites' answer, as a
+departure from the sites' slow average in units of their spread, counts there as a seen change of the eye's
+usual size. Checked on single faces: a face 10 degrees left and 12 up excites most the site at (+9.4, +14.0)
+with 0.61, the other sites' median 0.27; 7-11 ms a step. Being read as in 6.10
+(`organic-probe-fh3-people-s0..2`, out/tmp/probe_faces_head2.py; logs
+out/bench/probe_faces_head2_people_s*.log). The statements of 6.6 stand: with both senses more time on the
+talker than without the answer; the outcome signal present in a tenth or more of the saccades that land on a
+talker facing the head; and the cost: more time on silent people who face the head.
 
