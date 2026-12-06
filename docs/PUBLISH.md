@@ -805,4 +805,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
   **May be said in the limits**, with D12: on this rung there is nothing for a second route to add, and a
   head that weighs converging routes by the size of their synapses pays for carrying one. **Not to be said**:
   that a rule of ours finds a route unnecessary (three forms tried offline, none does).
+- **2026-12-06 05:41, read (docs/EXPERIMENT_ORIENTING.md 2026-12-06 05:40).**
+  1. *The plugged ear, by kind of cell*: the map's weight on the cells of level falls from 0.56-0.60 to
+     0.09-0.20 in two hours while the coincidence cells read as before; the level synapses are rewritten in
+     part in two lives of three. **May be said** (three lives, head-centred map): the head comes back from a
+     plug as animals do, by moving its weight to the cue the plug leaves alone, and nothing was added for it.
+     Six lives now show the recovery (0.26-0.30 at two hours).
+  2. *The body's part of the gap to the classical controller*: it is the price of moving the eye by saccades
+     (0.2 s of latency, one answer held for half a second), not the reflex or the neck. **The paper's sentence
+     must change** where it says the head loses "in its reflex and its neck's following": a reflex at half
+     strength costs nothing in the same test. **To say**: an eye that moves as an animal's pays about 0.08
+     against an eye that is steered at every step.
+  3. *Seeds*: the same seed run again gives another adult (differences up to 0.12 in one life). **To say in
+     the methods**: lives are compared as groups; a seed is a name.
+  4. *A build-up during the saccade's latency*: built as an option, being read on kept adults. Nothing to say yet.
 

@@ -517,13 +517,27 @@ class CollicularHead:
                 cmd = sac_now  # a saccade under way, or the neck still coming to rest
             elif driven:
                 self.sac_build = getattr(self, "sac_build", 0.0) + self.dt / 0.2
+                ssum = getattr(self, "sac_sum", 0.0)
+                if ssum:
+                    # (2026-12-06 05:38; docs/EXPERIMENT_ORIENTING.md) `sac_sum`: the latency is a build-up at the sites,
+                    # not only a wait. The colliculus's build-up cells rise at the place the saccade will go to, over
+                    # the 0.2 s before it (Hanes & Schall 1996; Carpenter & Williams 1995, as above): the saccade goes
+                    # where activity has gathered over the latency, not where it stood at its last moment. Before, the
+                    # four steps of the latency only counted time and the last step's answer alone chose the place.
+                    # `sac_sum`: what is kept of the gathered activity from one step to the next (1: all of it).
+                    self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w
                 if self.sac_build >= 1.0 - 1e-9:
+                    if ssum:
+                        cs = (self.sac_w[:, None] * self.M).sum(0) / self.sac_w.sum()
+                        cmd = np.array([cs[0], cmd[1] if getattr(self, "sound_yaw_only", False) else cs[1]], np.float32)
+                        self.sac_w = None
                     self.sac_cmd, self.sac_left, self.sac_build = np.array(cmd, np.float32), self.T_REF - self.dt, 0.0
                     self.sac_count = getattr(self, "sac_count", 0) + 1
                 else:
                     cmd = np.zeros(2, np.float32)
             else:
                 self.sac_build = 0.0
+                self.sac_w = None
                 if getattr(self, "babble_saccades", False) and getattr(self, "babble_burst", 0.0) > 1e-9 and not holding:
                     self.sac_cmd, self.sac_left = np.array(cmd, np.float32), float(self.babble_burst)  # a spontaneous saccade runs its course too
         cv = getattr(self, "motor_noise_cv", None)

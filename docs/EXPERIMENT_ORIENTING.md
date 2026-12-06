@@ -2790,3 +2790,75 @@ can come back two ways. If it leans on the cells the plug leaves alone, the coin
 throughout as before the plug, the cells of level alone read wrong at once and stay wrong or lose their share
 of the weight. If it rewrites its level synapses, the cells of level alone come back to reading right. The
 first is what plugged animals are reported to do; nothing in the head prefers either.
+
+### 2026-12-06 05:40 — the plugged ear: the map moves its weight to the cells the plug leaves alone; what in the body costs
+
+*The plug, read by kind of cell* (`organic-gaze-plugkind-s0..2`; stated at 04:39; timing and levels, the
+head-centred map, both senses; before the plug these three adults were at 0.34, 0.35, 0.29):
+
+| | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| gaze on the talker, seed 0 | 0.34 | 0.11 | 0.23 | 0.27 | 0.24 | 0.27 |
+| seed 1 | 0.35 | 0.09 | 0.27 | 0.29 | 0.28 | 0.30 |
+| seed 2 | 0.29 | 0.09 | 0.27 | 0.26 | 0.28 | 0.30 |
+| share of the map's weight on the cells of level, seed 0 | 0.60 | 0.60 | 0.49 | 0.36 | 0.25 | 0.19 |
+| seed 1 | 0.56 | 0.56 | 0.47 | 0.29 | 0.15 | 0.09 |
+| seed 2 | 0.58 | 0.58 | 0.53 | 0.38 | 0.27 | 0.20 |
+| the map read with the cells of level alone (r with the talker's direction), seed 0 | 0.65 | 0.27 | 0.34 | 0.43 | 0.50 | 0.48 |
+| seed 1 | 0.47 | 0.27 | 0.28 | 0.26 | 0.27 | 0.30 |
+| seed 2 | 0.64 | 0.34 | 0.49 | 0.39 | 0.46 | 0.50 |
+| with the coincidence cells alone, seed 0 | 0.41 | 0.42 | 0.34 | 0.33 | 0.43 | 0.43 |
+| seed 1 | 0.33 | 0.33 | 0.31 | 0.34 | 0.35 | 0.33 |
+| seed 2 | 0.42 | 0.42 | 0.43 | 0.46 | 0.40 | 0.44 |
+
+Both ways of coming back are there, the first the larger. The coincidence cells read the same throughout
+(the plug does not touch them), and the map's weight moves onto them: the cells of level carry three fifths of
+it before and a tenth to a fifth after two hours. The level synapses are also rewritten in part (two seeds of
+three come back to 0.48-0.50 from 0.27-0.34; one does not). Nothing in the head prefers one way: the same
+binding by sight, with its slow decay, lets the synapses that no longer agree with sight fade and feeds the
+ones that still do. This is the reweighting toward the unaltered cue reported in plugged ferrets and people
+(Keating, Dahmen & King 2013; Kumpik, Kacelnik & King 2010, above), here shown in the synapses. Two cautions:
+three lives; and the same seeds run again gave other adults than at 00:54 (0.34, 0.35, 0.29 against 0.31,
+0.22, 0.30 with both senses): a seed names a life, it does not repeat it exactly (the rooms' pictures are drawn
+on the GPU), so lives are compared as groups, never one against its own earlier run.
+
+*What in the body costs 0.08* (out/tmp/probe_body_gap.py; the head's own learned hearing driving the ideal
+body of experiments/orient_gap.py, which is then made like the head's one property at a time; three kept
+adults; gaze on the talker in the dark):
+
+| the body | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| ideal (the eye tracks its target at every step; a perfect reflex) | 0.37 | 0.38 | 0.36 |
+| the reflex at 0.75 of the turn | 0.36 | 0.38 | 0.36 |
+| the reflex at 0.5 | 0.37 | 0.38 | 0.34 |
+| the neck follows beyond 7.5 degrees, not 15 | 0.36 | 0.38 | 0.36 |
+| the neck waits for the eye to rest, and ends when it has turned as planned | 0.34 | 0.35 | 0.32 |
+| the eye moves by saccades (0.2 s of latency, then 0.3 s before the next) | 0.29 | 0.25 | 0.21 |
+| saccades, the neck waiting, the reflex at 0.75 | 0.25 | 0.22 | 0.23 |
+| (the head itself) | 0.29 | 0.30 | 0.28 |
+
+The reading of 2026-12-05 ("the reflex is the first thing to mend in the body") was wrong. A reflex at half
+strength costs nothing here; where the neck begins to follow costs nothing; the neck's waiting costs 0.03. What
+costs is that the eye moves by saccades: it commits to one answer of the map for half a second, where the
+engineer's eye corrects itself twenty times a second. That is the animal's way of moving, asked for on
+2026-12-04, and the gap to the classical controller's body is mostly its price, not a fault of calibration.
+Also read: in the ideal body the eye is beyond 15 degrees of its orbit's middle 0.66-0.70 of the talk time, so
+the head's 0.61 (seen at 00:54 and listed as a fault of its neck) is what this map and this orbit give with any
+body; that item is closed. (The emulated saccades are harsher than the head's own, 0.22-0.25 against
+0.28-0.30: a guide to which property matters, not a copy of the head.)
+
+*A build-up during the latency* (out/tmp/probe_body_gap2.py, the same emulation). The head's eye waits 0.2 s
+before a saccade and then goes where the map's answer stands at that last moment; the four steps of waiting
+only count time. In the colliculus the latency is a rise of activity at the place the saccade will go to
+(Hanes & Schall 1996; Carpenter & Williams 1995, cited in organic/orient.py since 2026-12-04). With the map's
+answer summed at each site while the eye is at rest: 0.30, 0.33, 0.27 against 0.29, 0.25, 0.21; summed with a
+leak: 0.33, 0.30, 0.30; with the neck waiting and the reflex at 0.75: 0.27, 0.31, 0.22 against 0.25, 0.22, 0.23.
+
+*Built, and running on the head itself, stated before* (organic/orient.py `sac_sum`: while a place stands out
+during the latency its activity gathers at the sites, and the saccade goes where it has gathered; off unless
+set. out/tmp/probe_sacsum.py on the kept adults s0, s1, s2: `organic-probe-sacsum-s0..2`, logs
+out/bench/probe_sacsum_s*.log; nothing is learned again). Expected: gaze in the dark up by 0.02 to 0.06 on the
+three (the emulation's gain is uneven, and the head's own saccades already lose less than the emulation's);
+the control (ears in another room) unchanged; with both senses not lower. If the dark does not rise, the
+last moment's answer is as good as four moments' in the living head (its map's answer changes slowly) and the
+saccade's price is in its refractory time, not in what it aims at.
