@@ -436,3 +436,66 @@ detector of "the talker".
 
 Part 5 (the cost side: the neck's afferents and the eye's range) does not depend on sight and goes on.
 
+### 6.6 An inborn draw to face-like patterns: Kris's go, and a first check outside the head (2026-12-06 10:25)
+
+**Kris (about 10:15)**, on the proposal that sight be given at birth a coarse preference for top-heavy patterns,
+as is discussed for newborns: "concuerdo, intentemos eso".
+
+*What it needs, and none of it exists yet in the head or the room.* (a) People in the room are a capsule with
+a plain sphere on top: there is no face to be drawn to. (b) The eye's sites are 3.75 degrees apart and a head
+at two metres is six degrees wide: no pattern inside it can be seen. (c) Nothing in the head answers to a
+pattern at all.
+
+*Checked first, outside the head* (out/tmp/probe_face.py, probe_face2.py; a copy of the room, nothing of the
+head changed). The world: each person gets two dark eyes and a dark mouth on the front of the head's sphere
+(the mouth turns out hidden by the body's capsule, which reaches the middle of the head: left so, not tuned).
+The body: a fovea, a second small camera of 15 degrees and 64 x 64 points along the gaze (on a robot, the
+middle of the camera's picture at its own resolution). The inborn template: three dark blobs in a lighter
+patch, two side by side above one (the "config" of Morton & Johnson 1991; top-heavy, Macchi Cassia, Turati &
+Simion 2004; dark on light, Farroni et al. 2005), matched at five sizes near the patch's middle by normalised
+correlation. Six rooms, people anywhere a person may stand (1 to 3.2 m from the head, which is in the room's
+middle):
+
+| the fovea is on | n | the template's answer, mean (middle half) | above the room's 95th percentile (0.41) |
+|---|---|---|---|
+| a person facing the head, 1-2 m | 188 | 0.43 (0.43-0.47) | 0.82 |
+| a person facing the head, 2-3.2 m | 107 | 0.48 (0.47-0.50) | 1.00 |
+| a person from the side | 295 | 0.21-0.26 | 0.00 |
+| a person from behind | 295 | 0.20-0.21 | 0.00 |
+| a person's body, not the head | 295 | 0.12 | 0.00 |
+| walls, furniture, floor | 885 | 0.32 (0.28-0.35) | 0.07 |
+
+So a template taken from the literature, not fitted to these figures, answers more to a face turned toward
+the head than to anything else in the room, by a margin that is real and not wide (0.43-0.48 against 0.32).
+That suits what it is meant to be: a graded draw, not a detector.
+
+*The design that follows (what is given, what is learned).*
+- **The world (given, a property of the room, as the talker's nod is).** People have eyes. Who they face has
+  to be laid down, and it decides what can be learned, so it is said here before it is built: someone who
+  walks faces where they walk; someone who listens faces whoever talks; someone who talks faces one listener
+  for the length of an utterance, chosen at random among the others and the head. So the head is sometimes
+  addressed (a face and a voice from one place), sometimes sees a talker from the side, and sees listeners'
+  faces only when they happen to be turned its way. A face is not a mark of the talker.
+- **The body (given).** A fovea: 15 degrees at 64 x 64 along the gaze, beside the eye's window as it is.
+- **Inborn in the head (given).** The template's answer at the fovea, as a departure from its own slow
+  average (as every other input of the head), in two places: it adds to the excitation of the fovea's sites,
+  so that the fixation zone holds the gaze on a face as it already holds it on what changes (one-month-olds'
+  "sticky fixation": Atkinson et al. 1992); and it is the "good" of part 3: a face at the fovea while a sound
+  comes from where the eye looks. It does not move the eye toward anything: in the periphery nothing of a
+  face can be seen at this grain.
+- **Learned.** Parts 2 and 4 as written in 6.4, now with a teacher that is not rare: the three weights of the
+  map's evidence, and the lessons of the sound's map weighed by outcome against prediction.
+
+*Stated before building.* (1) With the face and the fovea alone (no value pathway), the gaze stays longer on
+a talker who faces the head: with both senses the head passes its own level in the dark, which it does not
+do now (0.39-0.44 against 0.37-0.44 on the standard head); in the dark nothing changes. (2) The outcome
+signal with a face (a face at the fovea times the sound's map there) is present in a tenth or more of the
+saccades that land on a talker who faces the head, against 2 in 100 for the signal of 6.5, and stays rare
+elsewhere. (3) It does not make the head a face-follower: with sight alone, time on a silent person who faces
+the head rises, and that is the cost to be read, not hidden. If (1) fails, holding is not what the head
+lacks; if (2) fails, the value pathway still has no teacher.
+
+*Order.* The room with faces and facing rules, and the fovea, as options of organic/sim_room.py (off by
+default: every life so far has no faces); the template and its two uses in the head (off by default); the
+probe of 6.5 again; then lives beside lives without.
+

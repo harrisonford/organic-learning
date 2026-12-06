@@ -4195,4 +4195,13 @@ Still Kris's own:
   the standard lives with the swap (std_s3..6) and the range lives (range2, range2Fixed, rangeFixed); the Doc's
   first sets once the standard lives are in; the classical controller under the heavier neck with the meter;
   lives raised with the habituation when the machine is free.
+- 2026-12-06 10:25 **Kris (about 10:15): "concuerdo, intentemos eso"** (an inborn, coarse draw to top-heavy,
+  face-like patterns). Checked outside the head first (RESEARCH_VALUE_AND_COST.md 6.6; out/tmp/probe_face2.py):
+  with eyes drawn on people and a fovea of 15 degrees at 64 x 64, a three-blob template from the literature
+  answers 0.43-0.48 to a person facing the head, 0.20-0.26 to one seen from the side or behind, 0.32 to the
+  room (95th percentile 0.41). The design (the world's facing rules, the fovea, the template's two uses, what
+  is stated beforehand) is in 6.6. **Next, in this order**: (1) `FACES` in organic/sim_room.py: eyes on
+  people, who faces whom, the fovea camera, all off by default; (2) the template in the head (holds the
+  gaze at the fovea; the outcome of part 3), off by default; (3) the probe of 6.5 again with them; (4) lives.
+  Beside it: read the swap, plug, standard and range lives as they end.
 
