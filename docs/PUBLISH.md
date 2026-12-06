@@ -799,4 +799,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   of twelve). **May be said in the limits**: given a longer route on this rung, the head does not use it, a
   life's lessons cannot teach it the one job found for it, and it is the worse for having it; its pruning (by
   weight) does not see that. **Not to be said**: why (under study), or that any rule of ours removes a route.
+- **2026-12-06 04:36, read (docs/RESEARCH_DEPTH.md D19, read).** The longer route's cost is graded with its
+  weight (dark 0.30 with it out, 0.25 as grown, 0.22 doubled; six adults) and is the same or less with the
+  units shuffled: it is noise in proportion to its weight; its own synapses read the sound's place at chance.
+  **May be said in the limits**, with D12: on this rung there is nothing for a second route to add, and a
+  head that weighs converging routes by the size of their synapses pays for carrying one. **Not to be said**:
+  that a rule of ours finds a route unnecessary (three forms tried offline, none does).
 

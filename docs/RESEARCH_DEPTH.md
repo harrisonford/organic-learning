@@ -1311,3 +1311,59 @@ use it (D7-D12), cannot be taught the one job found for it by a life's lessons (
 having it (twenty-three of the twenty-four lives of 02:06 and 03:10), which its pruning does not see. The survey (E) had
 said an animal keeps a dispensable route; it did not say the route would cost. Until the cost is understood no
 later rung should be built on the scaffold: every later rung adds routes.
+
+### D19, read (2026-12-06 04:36): the second route is noise in proportion to its weight
+
+*The units' synapses scaled, in six kept adults* (out/tmp/probe_bscale.py; gaze on the talker in the dark):
+
+| the units' synapses onto the sites | x0 | x1/4 | x1/2 | x1 | x2 | rows shuffled |
+|---|---|---|---|---|---|---|
+| levels, seed 0 | 0.29 | 0.30 | 0.28 | 0.27 | 0.25 | 0.28 |
+| seed 1 | 0.32 | 0.28 | 0.28 | 0.26 | 0.25 | 0.31 |
+| seed 2 | 0.31 | 0.28 | 0.30 | 0.29 | 0.27 | 0.24 |
+| owl's ears, seed 0 | 0.30 | 0.26 | 0.22 | 0.19 | 0.17 | 0.29 |
+| seed 1 | 0.29 | 0.25 | 0.24 | 0.22 | 0.18 | 0.22 |
+| seed 2 | 0.29 | 0.27 | 0.29 | 0.29 | 0.22 | 0.27 |
+| mean | 0.30 | 0.27 | 0.27 | 0.25 | 0.22 | 0.27 |
+
+The cost grows with the route's weight, and with the units' rows shuffled (what each unit says about place
+destroyed, the sizes kept) the head is no worse than with the route as it grew (better in four of six). The
+route does not pull the eye anywhere in particular: it adds to every answer something that is not about the
+sound's place, in proportion to its weight. With the route taken out altogether the six adults are at
+0.29-0.32, the level of heads born without a scaffold (0.27-0.31; the owl's ears 0.28-0.30).
+
+*What the units say, in the living adult* (out/tmp/probe_units_say.py; twelve adults living six minutes with
+both senses, not learning; the sound's place from the eye within 15 degrees, a third held out in blocks; chance
+0.41-0.48 here, because the eye is mostly near the talker):
+
+| | the head's own synapses | taught by the true place (coincidence) |
+|---|---|---|
+| direction cells (the direct route) | 0.48-0.61, mean 0.56 | 0.53-0.64, mean 0.59 |
+| units between | 0.40-0.55, mean 0.47 | 0.38-0.59, mean 0.50 |
+| both | | 0.52-0.62, mean 0.57 |
+
+The head's own synapses from the units read the place at chance. And the units' activity itself says less than
+the direction cells' (random sums of them over a threshold lose some of what they carry), so even with a true
+teacher adding the units to the direction cells gives nothing. This is D12 again from the other side: there is
+nothing more in these ears to read, and a relay can only lose. The first offline reading of D17 had the units
+as good as the cells because it built them on the cells' long-run mean, on moments spread evenly; in the head
+the cells come as departures from a mean of the last seconds.
+
+*Two more forms of teaching the units only what is not already said* (out/tmp/probe_cascade2.py: the units'
+synapses changed by their input times the place sight says minus what all the site's synapses together already
+say, as a graded profile). The units' share of the weight falls from 0.9 to 0.6-0.75; nine tenths of their
+synapses would still be kept by the pruning; whole is 0.00-0.07 under the direct route alone with a life's
+lessons. Not a mend.
+
+*Where this stands.* Three things are now measured about a second route on this rung: it has nothing to add
+(the units are a lossy copy), it is taught nothing by a life (its own synapses read at chance), and it is
+given a say at each site in proportion to the size of its synapses, which by coincidence grow with how active a
+unit is and not with what it tells. The fault is therefore not in how routes are grown or pruned but in how a
+site weighs what converges on it. Not built, to be thought through with the literature before anything is
+tried in a life: in animals a cue that tells nothing beyond one already learned gains no strength (blocking:
+Kamin 1969; Rescorla & Wagner 1972 [S, from memory, to be verified]); that is learning by what is not yet
+predicted, at the site, and it is the one known behaviour that makes "this route is unnecessary" visible to a
+local rule. The offline forms tried tonight (a one-pass difference rule on every synapse, D17; on the units
+alone, sharp and graded, above) all read worse than coincidence with the few hundred lessons of a life, so
+the question is as much how many lessons a life has as which rule; neither is to be changed in the paper's
+head without Kris.

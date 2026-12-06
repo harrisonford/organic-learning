@@ -4041,4 +4041,16 @@ Still Kris's own:
   later rung on the scaffold until the cost is understood. Still open from 02:10: the neck bringing the eye
   back to the middle; a later rung (height from the outer ear's spectrum; which of two moving things sounds);
   the plug's weights on the two kinds of cell; the morning report to Kris.
+- 2026-12-06 04:36 Read (RESEARCH_DEPTH.md D19, read): the units' route costs in proportion to its weight (x0
+  0.30, x1 0.25, x2 0.22; shuffled 0.27); in living adults its synapses read the sound's place at chance and
+  the units' activity says less than the direction cells'; a graded "teach only what is not already said" rule
+  is no mend offline (out/tmp/probe_cascade2.py). Nothing runs. **Decided for now**: no more rules tried on
+  the scaffold tonight; the open point (how a site weighs converging routes; blocking) is written at the end
+  of D19 for Kris and needs the literature first (verify Kamin 1969, Rescorla & Wagner 1972, and what is known
+  of blocking at the level of synapses). **Next**: (1) the neck bringing the eye back to the middle as a
+  person's (the adult's eye is beyond 15 degrees 61% of the time someone talks): read organic/gaze_head.py's
+  neck rule against the literature on eye-head gaze shifts, state what a mend would change, run lives; (2)
+  the plug's weights on the two kinds of cell (were the plug adults kept? out/tmp/plug_cues_lives.sh); (3) the
+  literature on blocking and on how converging inputs are weighed; (4) the morning report to Kris by email
+  (the night: plug with timing cells; the eye's place; the second route's cost).
 
