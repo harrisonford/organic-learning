@@ -458,7 +458,7 @@ among prey the height error falls under 15 degrees in every examination and prey
 low because of it (the dark ones at 0.0-0.2); among people the bearing in the dark is not lower (0.37-0.44)
 and the height error falls.
 
-## 16. The two reflexes of posture read: neither does it, and the standard head's gaze is far off in height (2026-12-06 14:09)
+## 16. The two reflexes of posture read: neither does it, and the standard head's gaze is far off in height (2026-12-06 14:08)
 
 `organic-probe-posture-prey-s0..2`, `-people-s0..2` (out/tmp/probe_posture.py; nothing learned again; both
 senses / camera dark):

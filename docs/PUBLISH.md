@@ -872,7 +872,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
      on the talker does not rise. **Not for this paper**: it belongs to a later rung.
   5. *The ladder* is reordered (prey and hunger first: docs/RESEARCH_LADDER_PREY.md). The paper's frame and
      its first rung's name change with it; nothing in the Doc is changed until the prey world's first lives.
-- **2026-12-06 14:09 (docs/RESEARCH_LADDER_PREY.md sections 12-16).**
+- **2026-12-06 14:08 (docs/RESEARCH_LADDER_PREY.md sections 12-16).**
   1. *The measure hides the gaze's height.* The standard head, on the talker's bearing 0.37-0.44 of the time,
      is 21 to 50 degrees off the talker's face in height (three adults). **The paper must say "turns toward"
      and not "brings its gaze to"**, give the height error beside every bearing, and name it as a limit: the
