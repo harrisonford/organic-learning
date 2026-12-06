@@ -33,3 +33,14 @@ place given; 0.37-0.44, three lives, the classical controller's level). Running 
 (the standard life and the swap). Read for the second: v2levelsHC_s0..2 (the standard life); its swap is to
 run. Human ears only (levels; the mammalian timing code where timing is wanted): no owl settings.
 
+**2026-12-06 08:55, Kris: the standard head is the one more faithful to the primate.** `HEAD_CENTRED=1` (the
+default of experiments/orient_gaze.py), `SAC_SUM` 1 (default), levels. State of the sets on it:
+
+| set | state |
+|---|---|
+| the standard life | 3 read (v2levelsHC_s0..2: dark 0.37, 0.44, 0.39; control 0.09, 0.09, 0.14; both senses 0.39, 0.44, 0.40); 4 running (std_s3..6) |
+| ears swapped to 120 minutes | 4 running (std_s3..6) |
+| the same two sets with the map where the eye looks (nothing given) | standard life 3 read (sacsum_s0..2); with the swap 4 running (v2_s3..6) |
+| the plug with mammalian timing and with levels (map where the eye looks) | 6 running (v2plugM, v2plugL); to be run on the standard head after |
+| everything else in the first table | to run, on the standard head only |
+

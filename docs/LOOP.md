@@ -4171,4 +4171,10 @@ Still Kris's own:
   **Next**: when the six head-centred lives end, their controls and maps into the table, and
   `SWAP_AGES=10,30,60,120 HEAD_CENTRED=1` on three seeds; then as the 08:11 entry (range lives, habituation
   lives, parts 2-3 of the design).
+- 2026-12-06 08:55 **Kris (08:50): "está bien ser más fiel al primate"**: the standard head has the sound's map
+  in the head's coordinates (HEAD_CENTRED=1, the script's default), the build-up, levels; the eye-centred head
+  is the comparison with nothing given. **Running**: `organic-std-swap-s3..6` (out/tmp/v2_std_swap.sh;
+  orient_gaze_std_s*.log; about 2.5 h under load) beside everything of the 08:41 and 08:11 entries.
+  PAPER_DATA_V2.md has the state. Mind: the range lives (08:11) and the plug lives (07:09) were started with
+  the eye-centred map; they are read as they are and the plug is repeated on the standard head.
 

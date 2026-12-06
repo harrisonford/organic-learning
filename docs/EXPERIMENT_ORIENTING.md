@@ -2999,7 +2999,7 @@ running when this was read, their controls and maps are added when they end):
 | | seed 0 | seed 1 | seed 2 | mean in the dark |
 |---|---|---|---|---|
 | levels alone (the paper's ears), head-centred map | 0.39 / 0.37 / 0.09 | 0.44 / 0.44 / 0.09 | 0.40 / 0.39 / 0.14 | 0.40 |
-| levels and mammalian timing, head-centred map | 0.40 / 0.39 / . | 0.45 / 0.45 / . | 0.35 / 0.35 / . | 0.40 |
+| levels and mammalian timing, head-centred map | 0.40 / 0.39 / 0.08 | 0.45 / 0.45 / 0.07 | 0.35 / 0.35 / 0.13 | 0.40 |
 | (today, levels alone, the eye-centred map, with the build-up) | 0.34 / 0.32 / 0.09 | 0.35 / 0.36 / 0.09 | 0.37 / 0.36 / 0.12 | 0.35 |
 | (the classical controller, camera dark) | 0.39 | 0.49 | 0.38 | 0.42 |
 
@@ -3015,4 +3015,13 @@ sounds do take the eye's place into account, and the cells that carry it are the
 al. 2001). So the paper has two heads to report: one with nothing given about the eye's place (0.35) and one
 with that remapping given (0.40). Which is the standard for the rest of the re-run is Kris's to say; until
 then the sets that carry the abstract (the standard life, the swap) are run for both.
+
+**08:55.** The six lives ended: the controls are in the table (0.07-0.14), and the maps of sound read alike in
+both kinds (r with the talker's place from the eye 0.64-0.68). **Kris (08:50): "está bien ser más fiel al
+primate".** The paper's standard head is therefore: the build-up over the saccade's latency, the sound's map in
+the head's coordinates with the shift by the eye's place given, a person's ears (levels). The head with the
+map where the eye looks is reported beside it as the one with nothing given about the eye's place. Started on
+the standard head: `organic-std-swap-s3..6` (out/tmp/v2_std_swap.sh: the standard life, then the ears swapped
+to 120 minutes; logs out/bench/orient_gaze_std_s*.log; kept as std_s*). With v2levelsHC_s0..2 they make seven
+standard lives.
 
