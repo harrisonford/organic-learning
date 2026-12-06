@@ -877,3 +877,73 @@ from the gaze 0.2 s after the launch (the landing).
 that steps or moves in a known way, and at each step the map's seen centre against the prey's true place
 (experiments/…: to write). Then one cause at a time.
 
+## 25. The eye examined: each site read one point of the picture (2026-12-06 18:12)
+
+experiments/orient_eye_exam.py (results out/bench/orient_eye_exam.jsonl): a kept adult, free to act and
+learning nothing, with one silent prey 1.5 m away on a scripted path; at every step the place where what it
+sees stands out (the eye's own reading) against the prey's true place. Three adults raised among prey.
+
+*As the eye was:*
+
+| | seen while moving (share of steps) | a saccade is called (share of trials) | the gaze within 5 degrees at the end |
+|---|---|---|---|
+| nothing in view, 20 s | 0.00-0.01 | none | |
+| the prey appears and stays | 0.00-0.03 | 0 of 18, each adult | 0.06-0.11 |
+| crosses at 5 degrees a second | 0.10-0.22 | 0.17-0.50 | |
+| at 10 | 0.34-0.47 | 0.83-1.0, two seconds after it began | |
+| at 20 | 0.49-0.52 | 0.17-0.33 | |
+| at 40 | 0.47-0.86 | 0.5-1.0, at once; lands 11-14 degrees behind | |
+| half a second at 10, then rests | 0.40-0.47 | 0.00-0.11 | 0.11-0.28 |
+| half a second at 20, then rests | 0.55-0.57 | 0.00-0.11 | 0.06-0.22 |
+| half a second at 40, then rests | 0.80-1.0 | 0.72-0.94 | 0.06-0.22 |
+
+- Nothing in the room, no saccade: the head's own slow movements call none.
+- When the prey is seen, the seen place is right (2-2.5 degrees off, under a site's width; not behind).
+- **But a prey moving at the speeds prey move is seen on four or five steps in ten**, a saccade needs it
+  seen through four steps running, and so a bout of half a second calls a saccade in one trial of ten or
+  none. Fast prey call one at once and it lands where the prey was six steps before.
+- A prey that is still is not seen at all: this eye answers to change. That is as it should be at this scale
+  (the frog starves among flies that do not move: Lettvin et al. 1959 [S, from memory]).
+
+*Why.* Each of the map's 160 sites read the picture at **one point** at its centre, under a degree wide, the
+sites 3.75 degrees apart. A thing 3 to 5 degrees wide changes the light at such a point only when one of its
+edges passes over it. A site was a pinhole, not a receptive field. This was mine, from the first eye, and
+every life so far saw through it.
+
+*The mend, an option* (organic/orient.py `sub_n`, `sub_pool`; SUBUNITS, SUB_POOL): a site reads its field at
+3 x 3 points spread over it, each point's change is taken by itself, and the site pools them. The retina's
+transient cells do this: they sum rectified subunits and so answer to movement anywhere inside their field
+(Victor & Shapley 1979; Demb et al. 2001 [S, from memory, to verify]). Read on the same examination:
+
+| | a point | 3 x 3, the mean | 3 x 3, the largest |
+|---|---|---|---|
+| crosses at 5: seen | 0.10-0.22 | 0.00-0.01 | 0.54-0.91 |
+| crosses at 10: seen | 0.34-0.47 | 0.00-0.02 | 0.71-0.85 |
+| crosses at 10: a saccade, when | 0.83-1.0, at 3.0 s | none | every trial, at 1.2-2.6 s |
+| half a second at 10 then rest: a saccade | 0.00-0.11 | none | every trial (two adults) |
+| ... the gaze within 5 degrees of the resting prey at the end | 0.11-0.28 | 0.00-0.22 | 0.67 and 0.94 |
+| half a second at 20 then rest: at the end | 0.06-0.22 | 0.00-0.11 | 0.06 and 0.67 |
+| nothing in view: saccades | 0 | 0 | 0 |
+
+- Pooled by the mean, a small thing is diluted under the map's threshold and the eye sees less than before.
+  Pooled by the largest, a slow prey is seen on most steps, a short bout calls a saccade every time, and the
+  gaze is on the prey when it rests in two trials of three or more (one in five before).
+- Fast prey are still landed behind (the lead's question, section 23, comes back once prey are seen).
+- The third adult, with fields, was already turning (a spontaneous saccade past its eye's range, the neck
+  following) when the prey came in the bout trials, and read nothing there: a head busy with its own
+  movement does not see, as before.
+
+## 26. Lives with receptive fields, paired (2026-12-06 18:12; running)
+
+out/tmp/tick1822.sh, twelve lives started together at 18:09, seeds 6-8: among prey with fields
+(`organic-fields-prey-s6..8`, logs orient_gaze_prey3f_s*.log) and without (`-preyoff-`, prey3p), among people
+with (`-people-`, std3f) and without (`-peopleoff-`, std3p); and the kept adults examined with fields given at
+the examination only (`organic-fields-examprey-s0..2`, `-exampeople-s0..2`; out/bench/probe_fields_*.log;
+what they learned of their own movement's leftovers was learned on points, so a first reading).
+
+Stated before. *Among prey*: adults with fields catch more silent prey a minute with both senses than those
+without, by 0.2 or more on the group means, and more prey with the ears off on the group means. *Among
+people*: the bearing in the dark and with both senses is not lower with fields by more than 0.03 on the
+group means. If the bearing falls, the sound's map is being taught by more things seen (every small movement
+now stands out) and its lessons are less clean: that is read from the weights.
+

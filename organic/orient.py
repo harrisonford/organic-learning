@@ -582,6 +582,7 @@ class CollicularHead:
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_left = 0.4
             cmd = self.babble_cmd
+        self.cv_seen = cv_now  # (2026-12-06 18:04) a tap for experiments/orient_eye_exam.py: where what is seen stands out, as a command; None: nothing does
         if getattr(self, "lead_d", None) is not None:
             # the lead's lesson: with the eye at rest again, the thing is found somewhere in the map; the part of
             # that place that lies along the drift it had says how many more steps of drift the saccade should have
@@ -1079,6 +1080,30 @@ class Reafference:
         prev, m0 = sample_prev(dx + s0, dy + s1)
         m = m0 & m1
         cm = np.abs(now - prev) * m
+        sn = int(getattr(self, "sub_n", 0) or 0)
+        if sn > 1:
+            # (2026-12-06 18:07; docs/RESEARCH_LADDER_PREY.md section 25) `sub_n`: a site is a receptive field, not a
+            # point. As first written each site read the picture at its centre alone (a point under a degree wide,
+            # the sites 3.75 degrees apart), so a small thing moving through the field changed a site's light only
+            # when one of its edges passed that point: a prey crossing at 10 degrees a second was seen on four steps
+            # in ten (experiments/orient_eye_exam.py). Here the field is read at sub_n x sub_n points spread over
+            # it, each point's change is taken by itself, and the site pools them (`sub_pool`: their mean, or the
+            # largest): the retina's transient cells pool rectified subunits and so answer to movement anywhere
+            # inside their field (Victor & Shapley 1979; Demb et al. 2001). Heads kept before read points, as they did.
+            ux, uy = np.unique(np.round(dx, 3)), np.unique(np.round(dy, 3))
+            px = float(np.median(np.diff(ux))) if len(ux) > 1 else 3.75
+            py = float(np.median(np.diff(uy))) if len(uy) > 1 else px
+            off = (np.arange(sn) - (sn - 1) / 2.0) / sn
+            acc, cnt, top = np.zeros(len(dx)), np.zeros(len(dx)), np.zeros(len(dx))
+            for a_ in off:
+                for b_ in off:
+                    n_, k1_ = sample_now(dx + a_ * px, dy + b_ * py)
+                    p_, k0_ = sample_prev(dx + a_ * px + s0, dy + b_ * py + s1)
+                    k_ = k0_ & k1_
+                    c_ = np.abs(n_ - p_) * k_
+                    acc, cnt, top = acc + c_, cnt + k_, np.maximum(top, c_)
+            m = cnt > 0
+            cm = (top if getattr(self, "sub_pool", "mean") == "max" else acc / np.maximum(cnt, 1)).astype(np.float32) * m
         self.left = float(cm.sum() / max(1, m.sum()))
         if getattr(self, "suppress", False):
             # (2026-12-03 23:42) what prediction cannot cancel is expected, and turned down: each site keeps the usual

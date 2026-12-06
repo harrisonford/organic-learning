@@ -4418,4 +4418,13 @@ Still Kris's own:
   Kris. Nothing runs. **Next**: the optometrist's test (head still, one prey at a known place stepping or
   moving in a known way; the map's seen centre against the true place at each step), then one cause at a
   time; PAPER_DATA_V2 on the head with its reflexes; the external review's points.
+- 2026-12-06 18:12 **The eye's sites read one point of the picture each** (docs/RESEARCH_LADDER_PREY.md
+  section 25): found with the new controlled examination, experiments/orient_eye_exam.py. Mend as an option:
+  `sub_n` x `sub_n` points a site, pooled by the largest (SUBUNITS=3 SUB_POOL=max); pooled by the mean is
+  worse than a point. **Running** (out/tmp/tick1822.sh, started 18:09): twelve paired lives, seeds 6-8,
+  about 45 min (`organic-fields-prey-`, `-preyoff-`, `-people-`, `-peopleoff-s6..8`; logs
+  orient_gaze_prey3f/prey3p/std3f/std3p_s*.log) and six examinations of kept adults with fields
+  (`organic-fields-examprey-s0..2`, `-exampeople-s0..2`; out/bench/probe_fields_*.log; about 15 min).
+  **Next**: read them against section 26; verify Victor & Shapley 1979, Demb et al. 2001 and Lettvin et al.
+  1959; if the lives hold, fields become the standard eye and PAPER_DATA_V2 is run on it.
 
