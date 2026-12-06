@@ -52,7 +52,7 @@ prey and hunger; what of this table is still to be run for people who talk is de
 first lives, since the same sets (the standard life by sense, the swap, the plug, the bodies, the sizes) are
 the ones to run there.
 
-**2026-12-06 19:01. The standard head changed twice today, and the sets are run on the last form.** (1) 14:41:
+**2026-12-06 19:00. The standard head changed twice today, and the sets are run on the last form.** (1) 14:41:
 two inborn reflexes of posture (a saccade with no reason to go up or down goes to the orbit's middle in
 height; the neck's tilt returns to level), after the external review's first point: the gaze's height error
 was 21-50 degrees and is 8-14 with them, the bearing unchanged in paired lives. (2) 18:59: each site of the

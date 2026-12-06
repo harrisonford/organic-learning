@@ -953,7 +953,7 @@ people*: the bearing in the dark and with both senses is not lower with fields b
 group means. If the bearing falls, the sound's map is being taught by more things seen (every small movement
 now stands out) and its lessons are less clean: that is read from the weights.
 
-## 26 read: receptive fields hold in paired lives; they are the standard eye (2026-12-06 19:01)
+## 26 read: receptive fields hold in paired lives; they are the standard eye (2026-12-06 19:00)
 
 *Paired lives, seeds 6-8, started together* (with fields / with a point):
 

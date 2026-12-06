@@ -4427,7 +4427,7 @@ Still Kris's own:
   (`organic-fields-examprey-s0..2`, `-exampeople-s0..2`; out/bench/probe_fields_*.log; about 15 min).
   **Next**: read them against section 26; verify Victor & Shapley 1979, Demb et al. 2001 and Lettvin et al.
   1959; if the lives hold, fields become the standard eye and PAPER_DATA_V2 is run on it.
-- 2026-12-06 19:01 Read section 26 (docs/RESEARCH_LADDER_PREY.md): **receptive fields hold in paired lives**
+- 2026-12-06 19:00 Read section 26 (docs/RESEARCH_LADDER_PREY.md): **receptive fields hold in paired lives**
   (prey caught 1.85 against 1.21 a minute, silent 0.81 against 0.48, sight alone 1.29 against 0.94; the
   bearing among people 0.37 against 0.36 in the dark) and **are part of the standard head from 18:59**
   (organic/gaze_head.py; SUBUNITS=0 for the eye that read points). docs/PAPER_DATA_V2.md has the state of
