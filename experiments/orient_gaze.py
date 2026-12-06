@@ -165,7 +165,7 @@ if __name__ == "__main__":
         h.store = {"E": float(E("STORE_BORN", 0.6)), "basal": float(E("STORE_BASAL", 0.03)), "move": float(E("STORE_MOVE", 0.03)), "prey": float(E("STORE_PREY", 0.05)),
                    "eaten": 0, "spent_moving": 0.0, "t": 0.0, "log": []}
         res["store"] = {k: h.store[k] for k in ("E", "basal", "move", "prey")}
-        # (2026-12-06 13:15) the need cell and its four given synapses, said as units and connections: one cell whose
+        # (2026-12-06 13:13) the need cell and its four given synapses, said as units and connections: one cell whose
         # activity is how empty the store is (a sense of the body, as the neck's afferents are), projecting onto the
         # level of the map's competition, the rhythm of spontaneous saccades, what the neck's ache counts for and
         # what the eye's strain at its orbit's edge counts for. None of the four is learned.

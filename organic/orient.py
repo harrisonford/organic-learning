@@ -514,7 +514,7 @@ class CollicularHead:
         # full store does the opposite (hunger shifts a larva from avoiding to approaching small things and
         # recruits more of the tectum's prey cells: Filosa et al. 2016; the starved worm roams). At 0.5 nothing is
         # changed.
-        # (13:15) Written as what it is: one need cell whose activity is the hunger, with two modulatory synapses
+        # (13:13) Written as what it is: one need cell whose activity is the hunger, with two modulatory synapses
         # here (`need_w`: onto the level of the map's competition, and onto the rhythm of spontaneous saccades),
         # both given and both -1: the cell's departure from half activity lowers each by as much.
         hg = getattr(self, "hunger", None)
