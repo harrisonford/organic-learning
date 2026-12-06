@@ -527,7 +527,7 @@ Under that load every head is fatigued 0.85-0.92 of the time and aching 0.78-0.8
 of 24 as much as the fixed heads: the load is past what the range can relieve (the range is already at its
 end), so this body does not test the learning. A load of half again or twice is the one to run.
 
-### 6.8 Built: the room with faces, the fovea, the inborn answer (2026-12-06 10:39; all off by default)
+### 6.8 Built: the room with faces, the fovea, the inborn answer (2026-12-06 10:38; all off by default)
 
 - organic/sim_room.py `WORLD["faces"]`: eyes (and a mostly hidden mouth) on each person; who faces whom as
   laid down in 6.6, each head turning at up to 180 degrees a second, drawn from a random stream of its own so
