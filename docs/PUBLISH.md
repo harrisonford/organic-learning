@@ -857,4 +857,19 @@ organic learner behaves and what each part does, measured honestly, not a score.
      never fatigued (0.00-0.02 against 0.07-0.21 with the range fixed; the classical controller 0.03-0.11) and
      no loss of gaze. **May be said with its limits**: one rule of two inborn costs; the range ran to the end of
      the orbit, so it is a drift to a stop and not yet a balance; three lives.
+- **2026-12-06 11:35 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 11:35; docs/RESEARCH_VALUE_AND_COST.md 6.12).**
+  1. *The standard head*: seven lives of seven at 0.37-0.44 in the dark (mean 0.40; controls 0.09-0.14); with
+     the ears swapped four of four are back at the 120-minute examination (0.30-0.41), later than the head
+     with nothing given about the eye's place. **May be said**, with the given remapping named. **Not to be
+     said**: "equal to the classical controller" before the two are examined in the same rooms (the external
+     review's point); a rate of readaptation.
+  2. *The measure* counts azimuth only: a gaze "on the talker" may be on the chest (6.10). **To say in the
+     methods**, and the gaze's height to be reported from now on.
+  3. *The learned range under heavier necks*: less fatigue than the fixed range at every load, no change with
+     time (the range is at its stop). **May be said** only as: a wider range spares the neck; not as
+     regulation.
+  4. *Faces*: an inborn answer to face-like patterns brings the eye onto faces and holds it there, and time
+     on the talker does not rise. **Not for this paper**: it belongs to a later rung.
+  5. *The ladder* is reordered (prey and hunger first: docs/RESEARCH_LADDER_PREY.md). The paper's frame and
+     its first rung's name change with it; nothing in the Doc is changed until the prey world's first lives.
 

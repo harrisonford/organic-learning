@@ -3068,3 +3068,38 @@ the same throughout (r 0.39-0.51). The owl's ears are no longer needed for this 
 further than with the first draft's head, 0.22-0.26 against 0.14-0.23 at two hours: not explained, one set
 of three.)
 
+### 2026-12-06 11:35 — the standard head: seven lives, and the swap to 120 minutes
+
+The paper's standard head since 08:50 (the build-up, the sound's map in the head's coordinates with the shift
+by the eye's place given, a person's ears). `organic-std-swap-s3..6`, with v2levelsHC_s0..2 of 08:41:
+
+| life | both senses | ears off | camera dark | control |
+|---|---|---|---|---|
+| 0 | 0.39 | . | 0.37 | 0.09 |
+| 1 | 0.44 | . | 0.44 | 0.09 |
+| 2 | 0.40 | . | 0.39 | 0.14 |
+| 3 | 0.42 | 0.14 | 0.41 | 0.09 |
+| 4 | 0.39 | 0.12 | 0.39 | 0.11 |
+| 5 | 0.39 | 0.09 | 0.39 | 0.09 |
+| 6 | 0.40 | 0.10 | 0.42 | 0.09 |
+
+Seven lives of seven: 0.37 to 0.44 in the dark (mean 0.40) against controls of 0.09 to 0.14. (Ears off was not
+copied from the first three logs when they were read; it is in them.)
+
+*Ears swapped* (gaze on the talker in the dark):
+
+| life | before | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|---|
+| 3 | 0.41 | 0.04 | 0.04 | 0.05 | 0.08 | 0.41 |
+| 4 | 0.39 | 0.02 | 0.02 | 0.02 | 0.10 | 0.36 |
+| 5 | 0.39 | 0.03 | 0.02 | 0.06 | 0.33 | 0.37 |
+| 6 | 0.42 | 0.02 | 0.02 | 0.02 | 0.02 | 0.30 |
+
+Four of four are back at the 120-minute examination (0.30-0.41 against 0.39-0.42 before), and later than the
+head with the map where the eye looks, run beside them this morning (found back at 30, 60, 60 and 120 minutes;
+here at 60 in one and at 120 in three, one of those not yet at its old level). The external review of 11:00
+saw the same at its cut and names two readings that these lives cannot tell apart: the given geometry slows
+the rewriting, or the lives differ by chance and by the rooms they lived in after the swap (each stretch
+between examinations is lived in another room). To separate them: the same rooms in another order, and one
+room throughout. As always: ages of examinations, not rates.
+

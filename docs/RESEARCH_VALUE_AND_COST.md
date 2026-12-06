@@ -655,3 +655,46 @@ out/bench/probe_faces_head2_people_s*.log). The statements of 6.6 stand: with bo
 talker than without the answer; the outcome signal present in a tenth or more of the saccades that land on a
 talker facing the head; and the cost: more time on silent people who face the head.
 
+### 6.12 Read: lighter loads on the neck; the face answer over the middle of the field (2026-12-06 11:35)
+
+*Loads of 1.5 and 2* (out/tmp/probe_load.py; the kept adults of 6.7 wake with a heavier neck and live on;
+camera dark, time fatigued at once / after 10 / after 30 minutes):
+
+| | load 1 | load 1.5 | load 2 |
+|---|---|---|---|
+| range learned (at 24 degrees), seed 0 | 0.00 / 0.02 / 0.05 | 0.52 / 0.65 / 0.61 | 0.75 / 0.78 / 0.76 |
+| seed 1 | 0.00 / 0.03 / 0.02 | 0.32 / 0.41 / 0.53 | 0.56 / 0.62 / 0.63 |
+| seed 2 | 0.02 / 0.03 / 0.00 | 0.44 / 0.40 / 0.30 | 0.76 / 0.71 / 0.72 |
+| range fixed (15 degrees), seed 0 | 0.21 / 0.21 / 0.15 | 0.74 / 0.76 / 0.73 | 0.84 / 0.82 / 0.83 |
+| seed 1 | 0.14 / 0.13 / 0.08 | 0.61 / 0.64 / 0.61 | 0.79 / 0.80 / 0.80 |
+| seed 2 | 0.07 / 0.06 / 0.08 | 0.51 / 0.54 / 0.48 | 0.79 / 0.81 / 0.86 |
+
+Under every load the head with the wider range is fatigued less than the head with the fixed one (at 1.5:
+0.30-0.65 against 0.48-0.76), and nothing changes with time in either: the learner's range is already at its
+stop and has nowhere to go. So what was stated at 08:11 for a heavier neck (the range wider within 10 to 30
+minutes, the time fatigued falling at each age) cannot be seen in this body: **not shown**. The external
+review's stronger criterion (the range leaves its stop under one load and returns under another) needs two
+costs that balance inside the orbit; with the eye's time at its edge as the only cost against the neck, they
+do not. In the prey ladder (docs/RESEARCH_LADDER_PREY.md) the cost against the neck becomes prey lost, in
+energy: that is where this is taken up again.
+
+*The face answer over the middle of the field* (`organic-probe-fh3-people-s0..2`; three kept adults, both
+senses, the room "as people", nothing learned; share of talk time on the talker):
+
+| | on the talker | talker facing the head | facing away | driven saccades read |
+|---|---|---|---|---|
+| no face answer | 0.40, 0.44, 0.33 | 0.48, 0.52, 0.38 | 0.37, 0.41, 0.32 | (about 280 a head at 6.5) |
+| the face answer | 0.33, 0.42, 0.33 | 0.43, 0.51, 0.46 | 0.30, 0.38, 0.28 | 42, 83, 42 |
+| with the fall of the answer to what repeats | 0.36, 0.40, 0.37 | 0.43, 0.51, 0.47 | 0.34, 0.36, 0.34 | 113, 125, 117 |
+
+The eye now reaches faces: within 5 degrees of a person who faces the head in both axes the fovea's raw answer
+is 0.58-0.61 on about a thousand moments a head, where at 6.10 it was 0.31-0.47 on a few dozen. And then it
+stays: the head makes a sixth to a half as many driven saccades and is on the talker no more than before
+(0.33, 0.42, 0.33 against 0.40, 0.44, 0.33). Statement (1) of 6.6 **fails again**, now for the reason stated
+there as its cost (3): the head holds a face, any face, and a face in this room is as often a listener's as
+the talker's. The outcome signal cannot be read (one or two saccades a head land on a talker who faces it).
+As the external review says, this is a test of what an inborn answer does at once in adults raised without
+faces, with nothing learned; what a life would make of it is not known. **It is left here**: by Kris's
+reordering of the ladder (11:30) faces and people belong to the rung with one's own kind, after prey; the
+room with faces, the fovea and the template stay in the code, off.
+
