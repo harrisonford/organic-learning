@@ -1,0 +1,119 @@
+# The ladder's first rungs: food, prey, hunger, one's own kind
+
+Started 2026-12-06 11:31, after Kris's question of 11:15: at the scale between the worm and the zebrafish larva
+animals find food and hunt, and our head follows people who talk; should the first rungs be prey (seen,
+sometimes heard), then moving toward it, then one's own kind with a reward circuit that puts prey first when
+hungry and kin first when not? A search agent with generic queries; [V] abstract or full text read at Europe
+PMC, PMC or the publisher; [S] record or snippet only. Where the review corrects what I had told Kris from
+memory, it is marked **correction**.
+
+## 1. Orienting and approach at small scale
+
+- *The worm.* It alternates runs and sharp turns ("pirouettes") triggered by the rate of change of
+  concentration (Pierce-Shimomura, Morse & Lockery 1999, J Neurosci 19:9557,
+  https://doi.org/10.1523/JNEUROSCI.19-21-09557.1999 [V]), and also steers gradually; both run in parallel
+  (Iino & Yoshida 2009, J Neurosci 29:5370 [V]). Without its dopamine neurons it no longer searches the area
+  where food was (Hills, Brockie & Maricq 2004, J Neurosci 24:1217 [V]).
+- *The zebrafish larva.* Small moving spots evoke eye convergence and J-turns; every hunt begins with
+  convergence (Bianco, Kampff & Engert 2011, Front Syst Neurosci 5:101 [V]); hunts are chains of discrete
+  bouts with narrow tuning to size and speed (Trivedi & Bollmann 2013, Front Neural Circuits 7:86 [V]); the
+  turn's size follows the prey's azimuth (Patterson et al. 2013, J Exp Biol 216:3071 [V]). Lesions of the
+  tectum's neuropil abolish orienting to prey (Gahtan, Tanger & Baier 2005, J Neurosci 25:9294 [V]); a small
+  visual area answers to prey-like stimuli and its ablation reduces hunting (Semmelhack et al. 2014, eLife
+  3:e04878 [V]); small tectal assemblies fire just before a hunt begins (Bianco & Engert 2015, Curr Biol
+  25:831 [V]); pursuit is a sustained closed loop, aborted if the prey is removed (Henriques et al. 2019, Curr
+  Biol 29:1771 [V]; Mearns et al. 2020, Curr Biol 30:54 [V]). Naive larvae already hunt; experience of live
+  prey raises capture success and how often hunts begin, and recruits the forebrain (Lagogiannis, Diana &
+  Meyer 2020, eLife 9:e55119 [V]; Oldfield et al. 2020, eLife 9:e56619 [V]).
+- **Correction: orienting and approach come together.** In the worm they are one process; in the larva the
+  first orienting turn is already a swim bout, and the whole sequence is there without experience. Tracking
+  without approach is natural only in predators that sit and wait: the mantis's head saccades fixate prey
+  while its body is still (Rossel 1980, J Comp Physiol 139:307 [S]); the toad turns toward prey before it
+  stalks and snaps (Ewert 1987, Behav Brain Sci 10:337 [S]). A head that only follows is a mantis or a toad,
+  or a preparation with its head held; it is not an early fish.
+
+## 2. Sound
+
+- A parasitoid fly localises a cricket's song within 2 degrees (Mason, Oshinsky & Hoy 2001, Nature 410:686
+  [V]); midges find frogs by their calls (Bernal, Rand & Ryan 2006, Behav Ecol 17:709 [S]); blind cavefish
+  approach vibrating sources by the lateral line (Yoshizawa et al. 2010, Curr Biol 20:1631 [V]); zebrafish
+  forage in the dark by lateral line, juveniles ten times better than hatchlings, apparently by learning
+  (Carrillo & McHenry 2016, J Exp Biol 219:582 [V]); the worm senses airborne sound through its skin (Iliff et
+  al. 2021, Neuron 109:3633 [V]).
+- **Correction.** Localising by sound does not need a large brain; it needs a specialised ear and a loud
+  target, and the known small cases are specialists that seek a host. Zebrafish larvae hunt by sight, with the
+  flow of water near them as their second channel. No small-brained example of prey found by sight and sound
+  together was found. Prey that is "seen and sometimes heard" is unusual at this scale; "seen, and felt as
+  flow nearby" is the faithful form.
+
+## 3. Hunger
+
+- Zebrafish larva: hunger shifts choices from avoidance to approach and recruits more prey-responsive neurons
+  of the tectum, through the stress axis and serotonin (Filosa, Barker, Dal Maschio & Baier 2016, Neuron
+  90:596, https://doi.org/10.1016/j.neuron.2016.03.014 [V]); the pretectum's prey detectors project to the
+  hypothalamic feeding centre (Muto et al. 2017, Nat Commun 8:15029 [V]); a serotonergic part of the
+  hypothalamus is active in deprivation and another in feeding, opposed (Wee et al. 2019, eLife 8:e43775 [V]);
+  larvae alternate by themselves between exploiting and exploring (Marques et al. 2020, Nature 577:239 [V]).
+- The worm: dopamine slows it on food and serotonin slows it more after starvation (Sawin, Ranganathan &
+  Horvitz 2000, Neuron 26:619 [V]); food deprivation suppresses a threat pathway, so hungry worms cross a
+  dangerous barrier (Ghosh et al. 2016, Neuron 92:1049 [V]).
+- **In both, the mechanism is a neuromodulator that changes the gain of a sense or the threshold of a threat.
+  Neither has a separate reward circuit that selects targets.** State is there at 302 neurons: it belongs at
+  the bottom of the ladder, not at a third stage.
+
+## 4. Reward and learning
+
+- In flies, sweet taste drives octopamine onto dopamine neurons that reinforce short-term memory (Burke et al.
+  2012, Nature 492:433 [V]); long-term memory needs a later signal of the nutrient through other dopamine
+  neurons, and hunger (Huetteroth et al. 2015, Curr Biol 25:751 [V]; Musso, Tchenio & Preat 2015, Cell Rep
+  10:1023 [V]); hunger releases an inhibition so that appetitive memory is expressed (Krashes et al. 2009, Cell
+  139:416 [V]). In worms, pairing food with an odour raises the odour's preference (Schwartz et al. 2021, Front
+  Physiol 12:783359 [V]; one study). Zebrafish conditioning is reliable only from about three weeks (Valente
+  et al. 2012, Learn Mem 19:170 [V]). Reward as the reduction of a need: a theory (Keramati & Gutkin 2014,
+  eLife 3:e04811 [V]).
+- **Correction.** I told Kris that with prey "the reward is honest: eating". In the larva, experience does
+  improve hunting, but no evidence was found that this depends on dopamine or on ingestion as a reward. The
+  unconditioned reward is established in flies (taste, then nutrient), not at the fish's first weeks.
+
+## 5. One's own kind
+
+- No social preference at one week, strong at three, visual and matched in size (Dreosti et al. 2015, Front
+  Neural Circuits 9:39 [V]); larvae turn toward each other from seven days, more by three weeks (Hinz & de
+  Polavieja 2017, PNAS 114:2295 [V]); at one week the measurable reaction is avoidance, by the lateral line
+  (Groneberg et al. 2020, Curr Biol 30:4009 [V]); juveniles shoal for hours with dots that move like fish
+  (Larsch & Baier 2018, Curr Biol 28:3523 [V]); kin are learned by smell on day 6 (Gerlach et al. 2008, Proc R
+  Soc B 275:2165 [V]; largely one group).
+- Isolated larvae of 7-8 days eat less, and water conditioned by kin restores feeding (Wee et al. 2022, Nat
+  Commun 13:2573 [V]); hungry zebrafish choose well-fed shoals and forage better there (Krause, Hartmann &
+  Pritchard 1999, Anim Behav 57:771 [V]); in mice hunger suppresses thirst, anxiety, fear and social
+  interaction, often only when food is at hand (Burnett et al. 2016, Neuron 92:187 [V]).
+- **Correction: "prey when hungry, kin when not" is too simple.** Hunger lowers the weight of grouping without
+  switching it off, and only when food is there; in larvae the presence of their kind promotes feeding, the
+  opposite of a competition; shoaling is with one's species, kin recognition is a separate preference by smell;
+  no study was found that tests hunger against a preference for kin.
+
+## 6. A more faithful order (the review's, for Kris to decide)
+
+1. A need (hunger) that modulates search and movement: the worm.
+2. Orienting and approach as one loop, with hunger setting approach against avoidance: the larva at first
+   feeding. A head that follows without approaching is to be called what it is: the mantis's or the toad's
+   case, or a held head.
+3. Hunting made better by experience.
+4. Attraction to one's own kind (one to three weeks in the fish), with hunger lowering its weight.
+
+Not to be expected at these scales, on what was found: prey localised by sound in a generalist; kin recognised
+by sight; learning from capture of the dopamine kind; reliable conditioning before about three weeks.
+
+## 7. What this means for our head (my reading)
+
+- Kris's instinct holds: food and prey come before people, and people and faces were ahead of the ladder.
+- Three things I said in support of it do not hold as said: the reward of eating is not shown to teach at
+  this scale; a stage of following without approaching is not the fish's; "hungry: prey, sated: kin" is not
+  what animals do. And one thing the review adds against our present design: sound for prey is the exception.
+- What the biology offers instead of a reward circuit at this rung is simpler and fits what the head already
+  has: an inner state (hunger, and the body's fatigue) that sets gains on what the map answers to and on how
+  readily it moves. No teacher is needed for that; what is learned by experience is the hunt's efficiency.
+- The body is a question again. Our head has two ears, an eye in an orbit and a neck: a primate's. A hunter
+  at this rung sees, feels flow, and swims. Either the robot's body is kept and the ladder is read as tasks
+  (then "sometimes heard" stays as the robot's own second sense, said to be unlike the fish's), or the first
+  rungs get a body of their own in simulation.
