@@ -155,6 +155,11 @@ def graph_of_gaze_head(h):
             g.link("between", "map", sc["B"], learned=True, scale=top)
             g.link("dir", "between", sc["W1"], learned=bool(sc.get("teach")))
             g.link("between", "between", sc["W2"], learned=bool(sc.get("teach")))
+            if sc.get("pos_c") is not None:  # cells of the eye's place in its orbit (D17): a sense of the body, beside the ears
+                g.pop("eye's place", len(sc["pos_c"]), "sense")
+                g.link("eye's place", "between", sc["Wp"], learned=False)
+                if sc["m_pm"].any():
+                    g.link("eye's place", "map", sc["P"], learned=True, scale=max(top, float(np.abs(sc["P"]).max())))
     else:
         g.link("dir", "map", e.A if e.A.shape[1] == e.n else np.repeat(e.A, int(np.ceil(e.n / e.A.shape[1])), 1)[:, :e.n], learned=True)
     g.link("retina", "map", np.eye(e.n), learned=False)

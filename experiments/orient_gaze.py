@@ -156,8 +156,9 @@ if __name__ == "__main__":
         # (2026-12-05 16:25; docs/RESEARCH_DEPTH.md D4 step 2) more routes from the ears to the map than will be used,
         # and pruning (organic/orient.py grow_scaffold): which does the life keep?
         res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED, supply=float(E("SCAFFOLD_SUPPLY")) if E("SCAFFOLD_SUPPLY") else None,
-                                                   stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1", teach=E("SCAFFOLD_TEACH") == "1")
-        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after", "teach")}
+                                                   stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1", teach=E("SCAFFOLD_TEACH") == "1",
+                                                   eye_place=int(E("SCAFFOLD_EYE", 0)), eye_direct=E("SCAFFOLD_EYE_DIRECT", "1") == "1", active=float(E("SCAFFOLD_ACTIVE", 0.2)))
+        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after", "teach", "active")}
         if h.eye.scaffold["teach"]:
             res["scaffold born"]["units between that the template reaches"] = int(h.eye.scaffold["taught"].sum())
         say("scaffold born", res["scaffold born"])
@@ -215,6 +216,8 @@ if __name__ == "__main__":
         A, B = h.eye.A, sc["B"]
         res["scaffold grown"] = {"direct": int(sc["m_dm"].sum()), "between to map": int(sc["m_im"].sum()), "units between alive": int(sc["alive"].sum()),
                                  "silent, direct": int(sc["s_dm"].sum()), "silent, between to map": int(sc["s_im"].sum()),
+                                 **({"eye's place to map": int(sc["m_pm"].sum()), "eye's place to units alive": int((sc["m_pi"] & sc["alive"][None, :]).sum()),
+                                     "weight on the sites, from the eye-place cells": round(float(np.abs(sc["P"]).sum()), 3)} if sc.get("P") is not None else {}),
                                  "weight on the sites, direct": round(float(np.abs(A).sum()), 3), "weight on the sites, through the units between": round(float(np.abs(B).sum()), 3),
                                  "course (minute, direct, between to map, units alive[, silent direct, silent between])": [(int(x[0] * DT / 60),) + tuple(x[1:]) for x in sc["pruned"][::10]]}
         say("scaffold grown", res["scaffold grown"])

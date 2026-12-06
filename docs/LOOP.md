@@ -3980,3 +3980,18 @@ Still Kris's own:
   turn (four lives a seed). Smoke lines at 23:2x in orient_gaze.jsonl are not results. **Next**: read A, B, C with
   out/tmp/probe_teach.py (map within 15 degrees) beside the exams; the turn-sense and plug results into
   EXPERIMENT_ORIENTING.md; then the morning report to Kris.
+- 2026-12-06 00:56 Read: teacher mends A, B no better than the plain teacher (dark 0.28-0.34, 0.24-0.32; map
+  0.42-0.55, 0.41-0.51), C worse (0.16-0.21) (RESEARCH_DEPTH.md D16, read); plug to two hours 0.16-0.19 from 0.32;
+  turn sense: noise 1.0 costs a little, a wrong gain nothing (EXPERIMENT_ORIENTING.md 2026-12-06 00:32). **New
+  step on depth (D17)**: the sound's site on the eye's map depends on the eye's place in its orbit; one synapse
+  cannot say it, units between hearing from both can (offline 0.70-0.74 against 0.63-0.65, by the head's own
+  rule); built as `grow_scaffold(eye_place=7)` (SCAFFOLD_EYE). **Running**: `organic-gaze-scafeyelevels-s0..2`,
+  `-scafeyeowl-`, `-scafeyeowl0-` (control), `-scafeyeowlnd-` (out/tmp/scafeye_lives.sh; logs
+  out/bench/orient_gaze_scafEye*_s*.log, scafOwl_s*.log; about an hour); `organic-gaze-plugowl-s0..2` and
+  `organic-gaze-pluglevels-s0..2` (out/tmp/plug_cues_lives.sh; plugged ear with and without timing cells,
+  head-centred, to 120 min; logs orient_gaze_plugOwlHC_s*, plugHC_s*; about two hours); `organic-probe-teachC`
+  (out/bench/probe_teachC.log). Smoke lines at 00:48-00:52 in orient_gaze.jsonl (1,914 talk steps) are not
+  results. **Next**: read the scafEye lives against what D17 states (the map's eye_place_compensation, the two
+  route cuts, the control); then the fixed-eye body as the last control; C's map into the D16 table; the
+  plugged-ear lives; the morning report to Kris. Seen on the way and not mended: the adult's eye sits beyond 15
+  degrees of its orbit's middle 61% of the time someone talks (the neck does not recentre it as a person's).

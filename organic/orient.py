@@ -176,7 +176,8 @@ class CollicularHead:
         c = np.maximum(c, 0).ravel()
         return np.concatenate([s, c / (np.linalg.norm(c) + 1e-6)]) / np.sqrt(2.0)
 
-    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30, teach=False, lam_back=0.25):
+    def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30, teach=False, lam_back=0.25,
+                      eye_place=0, eye_direct=True, active=0.2):
         """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)
         More routes from the ears to the map than will be used, and pruning. Given: a place for every unit (the
         direction cells on the ears' side, depth 0; the map's sites at depth 1, each at its column; `n_inter` units
@@ -213,7 +214,16 @@ class CollicularHead:
         comes from the ears' side and alone decides what the unit sends on; and a soma, which the template also
         reaches. Every synapse on the dendrite changes by its own input times the difference between what the
         template says at the soma and what the dendrite said: the dendrite learns to predict its soma. No template
-        (nothing seen standing out), no difference, no change."""
+        (nothing seen standing out), no difference, no change.
+
+        (2026-12-06 00:47; docs/RESEARCH_DEPTH.md D17) `eye_place`: that many cells telling where the eye is in its
+        orbit (broad, across the orbit: the eye's place reaches the colliculi and changes the answers to sound there,
+        Jay & Sparks 1984; Groh et al. 2001), on the ears' side beside the direction cells, their axons growing by
+        the same rule: onto the units between, and (`eye_direct`) straight onto the sites. The ears are on the head
+        and the map is where the eye looks, so a sound's site depends on both; one synapse from either kind of
+        cell cannot say it, a unit that hears from both and answers over a threshold can (read offline first, on
+        kept adults: out/tmp/probe_eyeplace3.py). Nothing says which route the life keeps. `active`: the share of
+        the time each unit between is active (its threshold follows it)."""
         rng = np.random.default_rng(31_000 + seed)
         gx, gy = self.grid
         nd = self.Wd.shape[0]
@@ -241,6 +251,18 @@ class CollicularHead:
             sc["m_fb"] = rng.random(d_back.shape) < np.exp(-d_back / lam_back)  # sites -> units between: the template's way back
             sc["taught"] = sc["m_fb"].any(0)
         sc["born"] = {"direct": int(sc["m_dm"].sum()), "ear to between": int(sc["m_di"].sum()), "between to between": int(m_ii.sum()), "between to map": int(sc["m_im"].sum()), "units between": n_inter}
+        sc["active"] = float(active)
+        if eye_place:  # drawn last, so that a scaffold without them is born as it was before
+            k = int(eye_place)
+            pe = np.stack([np.zeros(k), rng.uniform(-1, 1, k)], 1)
+            sc["pos_c"] = np.linspace(-float(getattr(self, "yaw_limit", 26.0)), float(getattr(self, "yaw_limit", 26.0)), k)
+            sc["m_pi"] = wire(pe, pi)
+            sc["Wp"] = (rng.random((k, n_inter)) * sc["m_pi"]).astype(np.float32)
+            sc["m_pm"] = wire(pe, pm) if eye_direct else np.zeros((k, self.n), bool)
+            sc["P"] = np.zeros((k, self.n), np.float32)  # the eye-place cells' own synapses onto the sites, taught as the others
+            sc["c_pm"], sc["s_pm"], sc["q_pm"] = np.zeros((k, self.n), np.int16), np.zeros((k, self.n), bool), np.zeros((k, self.n), np.int16)
+            sc["p_mean"] = None
+            sc["born"].update({"eye-place cells": k, "eye's place to between": int(sc["m_pi"].sum()), "eye's place to map": int(sc["m_pm"].sum())})
         self.A *= sc["m_dm"]
         self.scaffold, self._hn = sc, None
         return sc["born"]
@@ -255,6 +277,15 @@ class CollicularHead:
             h_last = sc["h_last"]
         else:
             drive, h_last = s @ sc["W1"], None
+        if sc.get("pos_c") is not None:  # where the eye is in its orbit, as a few broad cells
+            c = sc["pos_c"]
+            pc = np.exp(-0.5 * ((float(self.yaw) - c) / (c[1] - c[0])) ** 2).astype(np.float32)
+            pc /= np.linalg.norm(pc) + 1e-6
+            drive = drive + pc @ sc["Wp"]
+            if sc["p_mean"] is None:
+                sc["p_mean"] = pc.copy()
+            sc["p_mean"] += 0.01 * (pc - sc["p_mean"])
+            sc["p_in"] = pc - sc["p_mean"]  # for their own synapses onto the sites: the departure from the usual, as for the direction cells
         h = np.zeros(len(th), np.float32)
         dend = np.zeros(len(th), np.float32)  # what each unit's dendrite sums, before its threshold
         for i in np.nonzero(alive)[0]:
@@ -267,14 +298,18 @@ class CollicularHead:
         if late:
             sc["s_last"], sc["h_last"] = s.copy(), h.copy()
         if self.learning:
-            th += 0.002 * ((h > 0) - 0.2) * alive  # each unit active about a fifth of the time
+            th += 0.002 * ((h > 0) - sc.get("active", 0.2)) * alive  # each unit active about a fifth of the time (`active`)
         return h / (np.linalg.norm(h) + 1e-6)
 
     def _scaffold_prune(self):
         sc = self.scaffold
         A, B = self.A, sc["B"]
         top = np.maximum(np.abs(A).max(0), np.abs(B).max(0)) if len(B) else np.abs(A).max(0)
-        for W, m, c, sl, q in ((A, sc["m_dm"], sc["c_dm"], sc.get("s_dm"), sc.get("q_dm")), (B, sc["m_im"], sc["c_im"], sc.get("s_im"), sc.get("q_im"))):
+        routes = [(A, sc["m_dm"], sc["c_dm"], sc.get("s_dm"), sc.get("q_dm")), (B, sc["m_im"], sc["c_im"], sc.get("s_im"), sc.get("q_im"))]
+        if sc.get("P") is not None:
+            top = np.maximum(top, np.abs(sc["P"]).max(0))
+            routes.append((sc["P"], sc["m_pm"], sc["c_pm"], sc["s_pm"], sc["q_pm"]))
+        for W, m, c, sl, q in routes:
             weak = m & (np.abs(W) < sc["prune_frac"] * top[None, :]) & (top[None, :] > 0)
             c[weak] += 1
             c[~weak] = 0
@@ -297,6 +332,9 @@ class CollicularHead:
             if not dead.any():
                 break
             sc["alive"][dead] = False
+            if sc.get("m_pi") is not None:
+                sc["m_pi"][:, dead] = False
+                sc["Wp"][:, dead] = 0
             sc["m_di"][:, dead] = False
             sc["W1"][:, dead] = 0
             sc["m_ii"][dead, :] = False
@@ -327,7 +365,12 @@ class CollicularHead:
             Aw, Bw = (self.A * ~sc["s_dm"], sc["B"] * ~sc["s_im"]) if sc.get("silent") else (self.A, sc["B"])
             a = s @ Aw if cut != "direct" else 0.0
             b = hn @ Bw if cut != "between" else 0.0
-            snd = np.maximum((a + b) / (np.sqrt((Aw ** 2).sum(0) + (Bw ** 2).sum(0)) + 1e-6), 0).astype(np.float32)
+            sq = (Aw ** 2).sum(0) + (Bw ** 2).sum(0)
+            if sc.get("P") is not None:  # the eye-place cells' own synapses onto the sites: one synapse, cut with the direct route
+                Pw = sc["P"] * ~sc["s_pm"] if sc.get("silent") else sc["P"]
+                a = a + (sc["p_in"] @ Pw if cut != "direct" else 0.0)
+                sq = sq + (Pw ** 2).sum(0)
+            snd = np.maximum((a + b) / (np.sqrt(sq) + 1e-6), 0).astype(np.float32)
             if self.learning:
                 sc["steps"] += 1
                 if sc["steps"] % int(60 / self.dt) == 0:
@@ -662,6 +705,9 @@ class CollicularHead:
             self.A *= sc["m_dm"]
             sc["B"] += self.sound_rate * np.outer(self._hn, v) - self.sound_decay * sc["B"]
             sc["B"] *= sc["m_im"]
+            if sc.get("P") is not None and sc.get("p_in") is not None:
+                sc["P"] += self.sound_rate * np.outer(sc["p_in"], v) - self.sound_decay * sc["P"]
+                sc["P"] *= sc["m_pm"]
             if sc.get("teach") and sc.get("dend") is not None:
                 # the template reaches the somas of the units it is wired back to; their dendrites learn to predict it
                 tmpl = np.minimum(v @ sc["m_fb"], 1.0)

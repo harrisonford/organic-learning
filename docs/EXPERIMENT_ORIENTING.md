@@ -2714,3 +2714,43 @@ eye-centred lives in Isaac Sim were 0.29, 0.35, 0.30 against 0.06, 0.07, 0.13.)
 (seeds 3-5); the mammal's ears with it (seeds 0-2); one ear plugged, to two hours (`organic-gaze-plug-s0..2`); and
 the paused test of an imperfect sense of the neck's turn (`organic-gaze-turn-s0..2`: noise 0.3 and 1.0 a step, a
 constant misreading of 0.7 and 1.4; four lives a seed).
+
+### 2026-12-06 00:32 — the plugged ear to two hours; an imperfect sense of the neck's turn
+
+*One ear plugged by 10 dB, to two hours* (`organic-gaze-plug-s0..2`; eye-centred map, levels; tested with both
+senses; three adults at 0.32, 0.32, 0.32 before, and 0.08, 0.08, 0.13 with sight alone):
+
+| | at once | 10 min | 30 min | 60 min | 120 min |
+|---|---|---|---|---|---|
+| seed 0 | 0.09 | 0.09 | 0.10 | 0.12 | 0.16 |
+| seed 1 | 0.07 | 0.16 | 0.14 | 0.21 | 0.19 |
+| seed 2 | 0.09 | 0.15 | 0.18 | 0.17 | 0.19 |
+
+Part of the way back in two hours (0.16-0.19 from 0.32), none of the three back. The swapped ears were back in
+three lives of four by two hours; the plug, which is the smaller change to the eye of an engineer, is the harder
+one for this head. A reading of why, not yet tested: swapped ears turn every sound's pattern into another
+pattern the map already has cells for, so only the map's columns have to be rewritten; a plug shifts every level
+difference by one amount, pushes the direction cells toward one end of their range, and leaves fewer cells
+telling places apart. Animals with one ear plugged recover mostly by leaning on a cue the plug leaves alone, the
+open ear's spectrum: ferrets raised with a plug (Keating, Dahmen & King 2013, Curr Biol 23:1291,
+https://doi.org/10.1016/j.cub.2013.05.045 [V]) and adult people plugged for a week, who recovered with daily
+training, not with shuffled spectra, and showed no clear adaptation of the timing or level cues themselves
+(Kumpik, Kacelnik & King 2010, J Neurosci 30:4883, https://doi.org/10.1523/JNEUROSCI.5488-09.2010 [V]). This
+head had no cue the plug leaves alone.
+
+*Running, stated before* (`organic-gaze-plugowl-s0..2`, `organic-gaze-pluglevels-s0..2`; out/tmp/plug_cues_lives.sh;
+head-centred map, exams at 10, 30, 60, 120 minutes): the same plug on heads whose ears also give timing (the
+owl's code: its coincidence cells are untouched by a plug, checked in organic/sim_room.py: they are normalised
+by both ears' levels), beside heads with levels alone and the same map. If the rule that binds sound to place
+leans on whichever cells still agree with sight, the heads with timing should lose less at once and be further
+back at each age; nothing was added for it. If they are no better, the binding is not reweighting cues and the
+next reading is of the weights on the two kinds of cell after the plug.
+
+*An imperfect sense of the neck's turn* (`organic-gaze-turn-s0..2`; eye-centred map; dark / control, three
+lives each). The head feels its own turn (the inner ear; on a robot, the servo's angle); in the simulation that
+sense was exact. With noise of 30% a step: 0.29 / 0.07, 0.33 / 0.10, 0.26 / 0.12. With noise of 100% a step:
+0.26 / 0.08, 0.22 / 0.09, 0.29 / 0.12. Read 30% low throughout (gain 0.7): 0.30 / 0.09, 0.35 / 0.09, 0.30 / 0.12.
+Read 40% high (gain 1.4): 0.28 / 0.06, 0.28 / 0.08, 0.25 / 0.12. The standard lives are 0.27-0.31. A sense as
+noisy as the turn itself costs a little (mean 0.26); a constant misreading of 30-40% costs little or nothing:
+the reflex and the maps are learned against whatever the sense says. The robot's servo read-out need not be
+calibrated for this.

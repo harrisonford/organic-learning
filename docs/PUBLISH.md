@@ -755,3 +755,21 @@ organic learner behaves and what each part does, measured honestly, not a score.
   *Not to be said*: that the head "chose" its depth (it was given a scaffold and three rules of ours; the claim is
   what it did with them); that ears with timing help (the first three lives with the owl's code are at 0.28-0.30,
   no better than levels: under study); anything about the plugged ear's recovery before longer lives.
+- **2026-12-06 00:56, the night's readings (docs/EXPERIMENT_ORIENTING.md 2026-12-06 00:32; docs/RESEARCH_DEPTH.md
+  D16 read, D17).**
+  1. *One ear plugged, to two hours*: 0.16, 0.19, 0.19 from 0.32 (at once 0.07-0.09): part of the way back, none
+     back. **May be said** as it is, as a limit, beside the animals' way of recovering (by the cue the plug leaves
+     alone: Keating et al. 2013; Kumpik et al. 2010). The same plug on heads whose ears also give timing is
+     running; nothing about it until read.
+  2. *An imperfect sense of the neck's turn*: noise as large as the turn costs a little (0.22-0.29); a constant
+     misreading of 30-40% costs little or nothing (0.25-0.35). **May be said**: the read-out of the neck need not
+     be calibrated.
+  3. *The sound map's teacher*: three mends tried, none better than the plain teacher; a teacher by synchrony
+     failed twice. **Not for the paper** beyond one line in the limits (the teacher points at the talker in about
+     half its lessons).
+  4. *Depth*: a job was found on this rung that one synapse cannot do (the sound's site on the eye's map depends
+     on where the eye is in its orbit); offline, units between wired at random and read by the head's own rule
+     carry it (0.70-0.74 against 0.63-0.65; the given remapping 0.69-0.79). Lives running. **Not to be said** until
+     the lives are read: that the head uses a longer route. If they hold, the paper's sentence on depth changes
+     from "nothing is gained by depth in this task" to "the longer route is kept in use where the body gives it
+     work (an eye that moves in its orbit) and not where it does not", with the owl's fixed eye as the control.

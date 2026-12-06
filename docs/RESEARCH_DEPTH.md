@@ -997,3 +997,101 @@ strongest change is still often a walker); C is the test of whether a teacher th
 sound" finds the talker when the world gives it the means: the map's "within 15 degrees" toward 0.7, and the gaze
 on the talker with it. If C is no better than A, synchrony over a second is too slow a measure against walkers
 and the next reading is of what the covariance picks.
+
+### D16, read (2026-12-06 00:54): none of the three mends raises the map
+
+(dark / control, seeds 0-2; "map": the sound's map within 15 degrees of the talker, out/tmp/probe_teach.py; the
+plain teacher on the same seeds: 0.33, 0.36, 0.28 in the dark, map 0.54-0.58 on the two adults read.)
+
+| | dark / control | map |
+|---|---|---|
+| A, no lesson while the neck feels itself turning | 0.30 / 0.06, 0.34 / 0.10, 0.28 / 0.11 | 0.55, 0.51, 0.42 |
+| B, A in a world whose talkers move with their voice | 0.31 / 0.06, 0.32 / 0.08, 0.24 / 0.10 | 0.51, 0.44, 0.41 |
+| C, B taught by synchrony | 0.17 / 0.03, 0.16 / 0.09, 0.21 / 0.12 | being read |
+
+Against what was stated: A was to raise the map a little and did not; B was to change little and did not (if
+anything lower); C was to bring the map toward 0.7 and is far below A. C does form a map where the first form of
+that teacher formed none (the map's r with the talker's place from the head 0.44, 0.36, 0.46; first form 0.03,
+0.14; the plain teacher 0.52-0.62), so the gate and the world were both part of the first failure, and are not
+the whole of it. Levels with the first form of the synchrony teacher, which were still running: 0.14, 0.18, 0.06,
+the same failure. So: lessons while the neck coasts were not what held the map back (taking them out removes 40%
+of the lessons and leaves the map where it was), and the lessons that point at a walker, a third of them, are
+still there. The teacher stays as it was (the plain one); the synchrony teacher stays in the code as an option
+that failed twice. Open, not next: what its covariance picks, moment by moment, in the new world.
+
+*Seen on the way* (out/tmp/probe_eyewander.py; one adult, six minutes, both senses and dark): while someone
+talks the eye is 16 degrees from the middle of its orbit on average and beyond 15 degrees 61% of the time. A
+person's eye is mostly within 10-15 degrees and the head brings it back. This head's neck is not recentring the
+eye as a person's does. Not mended; it is what makes the next section matter.
+
+### D17. A job on this rung that one synapse cannot do: the eye's place (2026-12-06 00:54)
+
+*Where depth is needed, in the animal.* The ears are on the head; the colliculus's map is where the eye looks. A
+sound's site on that map is its place from the head minus the eye's place in its orbit. No single synapse from
+a cell that knows the sound's direction, or from a cell that knows the eye's place, can say that: it takes a
+cell that hears from both and answers to the two together. Animals whose eyes move have such cells on the way:
+auditory fields in the monkey's colliculus move with the eyes (Jay & Sparks 1984); the eye's place changes the
+answers to sound in a third of the cells of the inferior colliculus, one synapse before, in part as a gain
+(Groh et al. 2001, Neuron 29:509, https://doi.org/10.1016/S0896-6273(01)00222-7 [V]); in the colliculus the
+auditory answers are mostly in between the head's frame and the eye's at the sound's onset (64%) and mostly in
+the eye's by the time of the saccade (69%) (Lee & Groh 2012, J Neurophysiol 108:227,
+https://doi.org/10.1152/jn.00706.2011 [V]). Cells that answer to two things together are what a population
+wired at random with thresholds gives (mixed selectivity: Rigotti et al. 2013, Nature 497:585,
+https://doi.org/10.1038/nature12160 [V]), and a map read from such cells can be learned with no error signal
+(Salinas & Abbott 1995, J Neurosci 15:6461 [V]; Zipser & Andersen 1988 trained theirs by backpropagation). The
+barn owl, whose eyes move one to four degrees at most (Steinbach & Money 1973; du Lac & Knudsen 1990, as cited
+in later papers [S]), has no such problem, and its map of sound goes straight to the tectum. So the animal's
+own body says whether the longer route has work to do. That is a test of "deciding its own depth" that D7-D11
+did not have: there the longer route was a second copy of the same information (D12), and the head kept it
+without using it.
+
+*Where our head stood.* Its two forms both had the answer given: `EYE_POS` multiplies every direction cell by
+every eye-place cell (given gain fields), and `HEAD_CENTRED` keeps the map in the head's frame and shifts it by
+the eye's place (a given remapping). The eye-centred head of the paper has neither and smears its map over
+where the eye happens to be, which is far from the middle most of the time (above).
+
+*Read offline before building* (out/tmp/probe_eyeplace2.py, probe_eyeplace3.py; two kept adults, 8,189 moments
+heard in ten rooms, the eye's place drawn evenly across its orbit, which is close to how the adult's eye is;
+the sound's place on the eye's map within 15 degrees, a third held out; chance 0.41). Read by the head's own
+rule, as the head with a scaffold does it:
+
+| | owl's ears | levels |
+|---|---|---|
+| direction cells, one synapse (the direct route) | 0.65 | 0.63 |
+| direction cells and eye-place cells, both one synapse, no units between | 0.62 | 0.60 |
+| 64 units between hearing from both, wired at random, active a fifth of the time, with the direct route | 0.70-0.71 | 0.69-0.70 |
+| 128-512 such units | 0.72-0.74 | 0.70-0.71 |
+| the same, the direct route cut | 0.66-0.76 | 0.69-0.75 |
+| the same, the units between cut | 0.58-0.60 | 0.56-0.58 |
+| given: the place from the head, shifted by the eye's place | 0.79 | 0.69-0.72 |
+
+Half to all of what the given remapping gives is reached by units wired at random and read by the rule the head
+already has; ridge regression on the same units reaches 0.77-0.80 (owl's ears), so the rule leaves some of it.
+It does not depend on the share of the time the units are active (0.05 to 0.2), on the number of eye-place cells
+(5 to 11) or on balancing the two inputs. Units that multiply instead of summing over a threshold are no better
+by the head's rule (0.64-0.68). Eye-place cells with synapses straight onto the sites as well cost a little
+(0.70 against 0.73; 0.65 against 0.70).
+
+*Built* (organic/orient.py `grow_scaffold(eye_place=7)`; experiments/orient_gaze.py SCAFFOLD_EYE,
+SCAFFOLD_EYE_DIRECT, SCAFFOLD_ACTIVE; organic/depth.py reads it): seven broad cells of the eye's place on the
+ears' side beside the direction cells, their axons growing by the same distance rule as every other: onto the
+units between and straight onto the sites. Given: those cells (the eye's place is a sense of the body), the
+rule of growth, the units' thresholds. Not given: which synapses the life keeps, and which route carries the
+sound. Every synapse onto a site is taught by the same lesson as before and pruned by the same rule.
+
+*Running* (out/tmp/scafeye_lives.sh; the eye-centred map, three seeds each): `organic-gaze-scafeyelevels-s*`
+(64 units, levels), `organic-gaze-scafeyeowl-s*` (64 units, the owl's ears), `organic-gaze-scafeyeowl0-s*`
+(the owl's ears, a scaffold without the eye's place: the control), `organic-gaze-scafeyeowlnd-s*` (the owl's
+ears, 128 units, the eye-place cells reaching only the units between).
+
+*Stated before.* (1) The map's compensation for the eye's place (the sound's map read with the eye held at -15,
+0 and +15 degrees; 1 is full, the eye-centred heads are at about 0) rises well above 0 with the eye's place and
+stays near 0 in the control. (2) Cutting the units between costs gaze on the talker in the dark in the heads
+with the eye's place, where in D10 it cost nothing; in the control it costs nothing again. (3) The gain in gaze
+on the talker itself is small or none: the given remapping gave 0.28 against 0.27-0.31 with levels and 0.32
+against 0.28-0.30 with the owl's ears, so 0.03 is the most to expect, and with three lives that is within the
+spread. The claim, if (1) and (2) hold, is about structure: the same rules keep and use a longer route where
+the body gives it work and not where it does not. (4) If (1) fails in the head though it held offline, the
+lessons in a life differ from the probe's (the eye's place at a lesson is not spread evenly: the eye has just
+jumped to what it saw), and that is the next reading. The last control, a body whose eye stays in the middle
+(the owl's), where the route should carry nothing, is run after these.
