@@ -2989,3 +2989,30 @@ out/bench/orient_gaze_v2mammalHC_s*.log, v2levelsHC_s*.log). Expected: less than
 2026-12-05 the mammalian code with this map was at 0.27-0.33 against the owl's 0.28-0.36 without the build-up;
 if the build-up adds to both alike, 0.33-0.40.
 
+### 2026-12-06 08:42 — human ears with the sound's map in the head's coordinates: 0.40 in the dark
+
+Stated at 07:30 for the mammalian timing code with this map and the build-up: 0.33-0.40 if the build-up adds to
+it as to the others. Six lives of the standard head (`organic-v2-mammalhc-s0..2`, `organic-v2-levelshc-s0..2`;
+gaze on the talker with both senses / in the dark / control; the last examinations of four lives were still
+running when this was read, their controls and maps are added when they end):
+
+| | seed 0 | seed 1 | seed 2 | mean in the dark |
+|---|---|---|---|---|
+| levels alone (the paper's ears), head-centred map | 0.39 / 0.37 / 0.09 | 0.44 / 0.44 / 0.09 | 0.40 / 0.39 / 0.14 | 0.40 |
+| levels and mammalian timing, head-centred map | 0.40 / 0.39 / . | 0.45 / 0.45 / . | 0.35 / 0.35 / . | 0.40 |
+| (today, levels alone, the eye-centred map, with the build-up) | 0.34 / 0.32 / 0.09 | 0.35 / 0.36 / 0.09 | 0.37 / 0.36 / 0.12 | 0.35 |
+| (the classical controller, camera dark) | 0.39 | 0.49 | 0.38 | 0.42 |
+
+Two things. The kind of ear does not matter here: levels alone do as well as levels with timing, so what the
+last owl lives showed (0.40-0.45) was not the owl's ears. What matters is where the sound's map is kept: in
+the head's coordinates, shifted by the eye's place, the head with the build-up is at 0.37-0.45 in the dark
+with a person's ears, the classical controller's level, where the same head with the map kept where the eye
+looks is at 0.32-0.36. Before the build-up the two maps did not differ (0.27-0.29 and 0.27-0.31, the paper's
+first draft): a saccade that lands where the map's activity has gathered gains more from a map that does not
+smear with the eye's place. **What is given must be said with it**: the shift of the head's map by the eye's
+place is laid out, not learned (D17 found that a life's lessons do not teach it); in primates saccades to
+sounds do take the eye's place into account, and the cells that carry it are there (Jay & Sparks 1984; Groh et
+al. 2001). So the paper has two heads to report: one with nothing given about the eye's place (0.35) and one
+with that remapping given (0.40). Which is the standard for the rest of the re-run is Kris's to say; until
+then the sets that carry the abstract (the standard life, the swap) are run for both.
+
