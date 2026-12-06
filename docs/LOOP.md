@@ -4153,4 +4153,14 @@ Still Kris's own:
   circuit unless it harms, since what it is for (making what is new stand out, and leaving the holding of what
   is worth holding to the value pathway) cannot show before that pathway exists. The paper's data go on with
   the present standard head meanwhile; the parts of section 6 gather into one next head, not one restart each.
+- 2026-12-06 08:12 Read the sweep of the eye-only range (RESEARCH_VALUE_AND_COST.md 6.2): from 15 to 24 degrees
+  the neck's time fatigued falls 0.29 to 0.08 for 0.01 of gaze. **Built part 5**: `JOINT=1` / `RANGE=1`
+  (organic/gaze_head.py: the neck's body as afferents; the range learned from fatigue and ache against the
+  eye at its orbit's edge), the joint read at every examination, the body "neck three times heavier".
+  **Running**: `organic-range-range-s0..2`, `organic-range-fixed-s0..2` (out/tmp/range_lives.sh, 08:12; about
+  two hours under the present load; logs out/bench/orient_gaze_range_s*.log, rangeFixed_s*.log), with the
+  human-ear lives (07:30) and the first batch of the re-run (07:09). Smoke lines at 08:10 in orient_gaze.jsonl
+  are not results. **Next**: read `organic-v2-mammalhc/levelshc` (about 08:30), the swap and plug lives
+  (about 09:15), the range lives (about 10:15); queued when the machine is free: lives raised with the
+  habituation (07:54 entry); then parts 2-3 of the design (the value pathway and its inborn valences).
 

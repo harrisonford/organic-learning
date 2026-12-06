@@ -128,6 +128,7 @@ class NeckBody:
         self.v_prev = v.copy()
         hold = np.array([0.0, 0.08 * np.cos(np.radians(head.pitch))])  # the tilt holds the head against gravity
         effort = np.abs(v) / 120.0 + accel / 2400.0 + hold
+        effort = effort * getattr(self, "load", 1.0)  # (2026-12-06 08:08) a heavier head: every movement asks more of the motor
         effort = np.minimum(effort, 2.0)
         # activity, metabolites
         self.A += dt / self.tau_A * (effort - self.A)

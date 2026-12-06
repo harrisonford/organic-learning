@@ -413,6 +413,22 @@ class GazeHead:
                     self.Wn += 0.1 * np.outer(C - self.Wn @ D, D) / float(D @ D)
                 self.recentre = (self.recentre + [(self.move["from"], float(np.hypot(e.yaw, e.pitch)))])[-300:]
                 self.move = None
+        body = getattr(self, "body", None)
+        if body is not None:
+            # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) the neck's body (organic/body.py:
+            # activity, metabolites, fatigue, ache), driven by the neck's own movement. With `learn_range` the range
+            # the eye covers alone before the neck follows is no longer fixed: it widens while the pan motor's
+            # afferents of fatigue and ache are active and narrows while the eye is held at the edge of its orbit
+            # (two opposed costs of equal weight; in people the range is individual and plastic, wider after days in
+            # a neck collar, Stahl 2001, and the head's share falls within trials when the head is made heavier,
+            # Saglam et al. 2011; the muscle's afferents brake the drive, Amann et al. 2011). Given: the two costs
+            # and their weight, the rate (three degrees a minute at full imbalance). Learned: the range.
+            self._bf.v, self._bf.pitch = np.array(self.vn, np.float64), float(self.neck_pitch)
+            body.after(self._bf, 0.0)
+            if learn and getattr(self, "learn_range", False):
+                a_neck = float(body.chan[0, 1] + body.chan[0, 2])
+                a_eye = 1.0 if abs(e.yaw) >= self.orbit[0] - 2.0 else 0.0
+                self.EYE_ONLY = float(np.clip(self.EYE_ONLY + dt / 60.0 * 3.0 * (a_neck - a_eye), 5.0, self.orbit[0] - 2.0))
         return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}
 
     def knowledge(self):
@@ -427,4 +443,5 @@ class GazeHead:
                 "eye_map_r_yaw": round(float(np.corrcoef(turn_e[:, 0], e.cell_dx.ravel())[0, 1]), 2),
 "eye_model_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if len(P) > 30 else None,
                 "neck_gain_yaw": round(float(self.Wn[0, 0] * 60.0 * self.neck_gain * self.T_NECK), 2),
-                "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None}
+                "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None,
+                **({"eye_only_range": round(float(self.EYE_ONLY), 1)} if getattr(self, "body", None) is not None else {})}

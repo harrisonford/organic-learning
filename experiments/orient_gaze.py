@@ -32,6 +32,9 @@ else:
     Room = lambda seed, ears_only=False: SimRoom(seed=seed, H=144, W=264)  # noqa: E731  (a finer camera: the eye's sites are 3.75 degrees apart)
 
 
+JOINT_METER = bool(E("RANGE") or E("JOINT"))
+
+
 def say(*a):
     print(f"[{time.time() - T0:6.0f}s]", *a, flush=True)
 
@@ -55,6 +58,18 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
             for _ in range(int(TEST_MIN * 60 / DT)):
                 y0 = hd.neck_yaw
                 o = hd.step(room, learn=False, ears_from=other)
+                if JOINT_METER:  # the pan motor read by a fresh body at every examination (a meter: organic/body.py)
+                    if c["steps"] % int(TEST_MIN * 60 / DT) == 0:
+                        import types
+                        from organic.body import NeckBody
+                        c.setdefault("J", [])
+                        c["jm"], c["jfake"], c["jt"], c["jf"], c["ja"] = NeckBody(learn=False, consequences=False, brake=False), types.SimpleNamespace(v=np.zeros(2), pitch=0.0), 0.0, 0, 0
+                        c["jm"].load = getattr(getattr(hd, "body", None), "load", 1.0)
+                    c["jfake"].v, c["jfake"].pitch = np.array(hd.vn, np.float64), float(hd.neck_pitch)
+                    c["jm"].after(c["jfake"], 0.0)
+                    c["jt"] += abs(float(hd.vn[0])) * DT
+                    c["jf"] += c["jm"].chan[0, 1] > 0.5
+                    c["ja"] += c["jm"].chan[0, 2] > 0
                 d = (hd.neck_yaw - y0 + 180.0) % 360.0 - 180.0
                 if abs(d) > 0.2:
                     c["pred"].append((d, float(hd.re_n.s[0])))
@@ -67,11 +82,15 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
                     c["head"] += abs(talk[0][0]) <= 15.0
             c["sac"] += getattr(hd.eye, "sac_count", 0)
             c["neck"] += hd.neck_moves
+            if "J" in c:
+                c["J"].append((c["jt"] / (int(TEST_MIN * 60 / DT) * DT / 60), c["jf"] / int(TEST_MIN * 60 / DT), c["ja"] / int(TEST_MIN * 60 / DT)))
     P = np.array(c["pred"]) if len(c["pred"]) > 30 else None
     out = {"talk_steps": c["talk"], "gaze_on_talker": round(c["gaze"] / max(1, c["talk"]), 3), "head_on_talker": round(c["head"] / max(1, c["talk"]), 3),
            "all_at_rest": round(c["still"] / c["steps"], 2), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
            "neck_moves_per_min": round(c["neck"] / (c["steps"] * DT / 60), 1),
-           "reflex_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if P is not None else None, **h.knowledge()}
+           "reflex_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if P is not None else None, **h.knowledge(),
+           **({"neck_travel_deg_min": round(float(np.mean([j[0] for j in c["J"]])), 0), "time_fatigued": round(float(np.mean([j[1] for j in c["J"]])), 3),
+               "time_aching": round(float(np.mean([j[2] for j in c["J"]])), 3)} if c.get("J") else {})}
     res[name] = out
     say(name, out)
 
@@ -119,6 +138,14 @@ if __name__ == "__main__":
     # now on; SAC_SUM=0 is the head as it was through 2026-12-05 (the paper's first draft)
     h.eye.sac_sum = float(E("SAC_SUM", 1))
     res["sac_sum"] = h.eye.sac_sum
+    if E("RANGE") or E("JOINT"):
+        # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) JOINT=1: the head carries the neck's
+        # body as afferents (nothing acts on them); RANGE=1: and learns from them how far the eye goes alone
+        import types
+        from organic.body import NeckBody
+        h.body, h._bf = NeckBody(seed=SEED, learn=False, consequences=False, brake=False), types.SimpleNamespace(v=np.zeros(2), pitch=0.0)
+        h.learn_range = E("RANGE") == "1"
+        res["joint"] = {"felt": True, "range learned": h.learn_range}
     # (2026-12-05 08:18) the head's size, counted: units (the map's sites, the ears' direction cells and bands, the
     # eye's and neck's motor and model units) and learned weights
     e_ = h.eye
@@ -263,7 +290,10 @@ if __name__ == "__main__":
                 # (the ferret's earplug); a lens that magnifies 1.3 times (spectacles: the picture moves more for a turn)
                 "ears half again as far apart": lambda g: SRM.BODY.update(ear_half=0.135),
                 "one ear plugged": lambda g: SRM.BODY.update(ear_gain=(0.316, 1.0)),
-                "a magnifying lens": lambda g: SRM.BODY.update(fovy=65.7)}
+                "a magnifying lens": lambda g: SRM.BODY.update(fovy=65.7),
+                # (2026-12-06 08:08) a head three times heavier: every neck movement asks three times the effort of
+                # its motor (people's heads loaded 3.3 times: Saglam, Lehnen & Glasauer 2011). Needs JOINT=1 or RANGE=1
+                "neck three times heavier": lambda g: setattr(g.body, "load", 3.0)}
         import organic.sim_room as SRM
 
         def by_kind(g, label):

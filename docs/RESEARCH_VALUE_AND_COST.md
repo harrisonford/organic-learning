@@ -285,3 +285,41 @@ than "a sense that does almost none of it": the head finds the talker by ear, an
 the ear. What a value pathway has to add is therefore not a correction of sight's choices but sight's use at
 all: with both senses the head is no better than in the dark (0.34-0.37 against 0.32-0.36).
 
+### 6.2 Before part 5: is there anything to learn in where the neck begins to follow? (2026-12-06 08:12)
+
+Three kept adults of the standard head, the eye-only range set by hand, the neck's joint read with the body as
+a meter (out/tmp/probe_eyeonly.py; means of the three; camera dark, then both senses):
+
+| eye-only range | gaze on the talker | neck travel, degrees a minute | time fatigued | time aching | eye at its orbit's edge |
+|---|---|---|---|---|---|
+| 7.5 degrees | 0.36 / 0.36 | 987 / 1,025 | 0.42 / 0.52 | 0.20 / 0.27 | 0.08 / 0.08 |
+| 15 (as now) | 0.34 / 0.34 | 901 / 951 | 0.29 / 0.40 | 0.07 / 0.15 | 0.11 / 0.10 |
+| 20 | 0.33 / 0.35 | 824 / 875 | 0.14 / 0.24 | 0.04 / 0.06 | 0.13 / 0.12 |
+| 24 | 0.33 / 0.33 | 786 / 823 | 0.08 / 0.17 | 0.01 / 0.03 | 0.14 / 0.15 |
+
+There is a trade to settle, and the fixed 15 degrees does not settle it well: from 15 to 24 degrees the neck's
+time fatigued falls from 0.29 to 0.08 and its aching nearly ends, for 0.01 of gaze on the talker; from 15 to
+7.5 the gaze gains 0.02 and the neck is fatigued half again as long. The classical controller is at 0.03-0.11
+fatigued with its fixed 15 degrees because its eye lands better.
+
+*Built (part 5)*: organic/gaze_head.py with a body (`JOINT=1`: the neck's body of organic/body.py carried as
+afferents, nothing acting on them; `RANGE=1`: the range learned). The range widens while the pan motor's
+afferents of fatigue and ache are active and narrows while the eye is held within 2 degrees of its orbit's
+edge, three degrees a minute at full imbalance, between 5 and 24 degrees; learning off in examinations. Given:
+the two costs, their equal weight, the rate. Learned: the range. experiments/orient_gaze.py reads the joint
+at every examination (`neck_travel_deg_min`, `time_fatigued`, `time_aching`; `eye_only_range` among what the
+head knows) and has a new body never met, "neck three times heavier" (every movement asks three times the
+effort: people's heads were loaded 3.3 times in Sağlam et al. 2011).
+
+*Running, stated before* (out/tmp/range_lives.sh, started 08:12; three seeds each, the standard life, then the
+heavier neck examined at once and 10, 30, 60 minutes later): `organic-range-range-s0..2` (RANGE=1; logs
+out/bench/orient_gaze_range_s*.log) and `organic-range-fixed-s0..2` (JOINT=1: the same afferents felt, the
+range fixed; orient_gaze_rangeFixed_s*.log). (1) In the body it was born with, the learned range ends between
+17 and 24 degrees (the sweep puts the balance of the two costs near 22), with the neck fatigued under 0.20 of
+the time in the dark against 0.26-0.35 beside it, and the gaze within 0.02. (2) With the neck three times
+heavier both kinds are loaded at once; the learner's range widens within 10 to 30 minutes and its time
+fatigued falls at each age, where the fixed heads stay as loaded as at once; the gaze on the talker may fall
+a little in the learner (the eye waits longer at its edge). (3) If the range runs to its upper end (24) and
+stays, the two costs do not balance inside the orbit for that body, and that is recorded as the answer. The
+classical controller under the same heavier neck is read afterwards with the meter (it cannot change).
+
