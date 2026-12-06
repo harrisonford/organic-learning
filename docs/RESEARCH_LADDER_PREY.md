@@ -143,7 +143,7 @@ sets gains on what the map answers to and on how readily the head moves, not a r
 targets; what improves with experience is the hunt's efficiency; one's own kind comes later and promotes
 feeding as much as it competes with it.
 
-## 9. Design note for stage 1: a hunter that looks (2026-12-06 11:36; nothing built yet)
+## 9. Design note for stage 1: a hunter that looks (2026-12-06 11:35; nothing built yet)
 
 The head is the standard head as it stands. What changes is the world, and that the head now has a need.
 
