@@ -17,6 +17,7 @@ has no word of it.
     room.people_from_head()         # [(azimuth, elevation, sounding now)] for each prey (labels, for scoring)
     n = room.hunt(eye_yaw, eye_pitch)   # the gaze this step; returns how many prey were caught by it
     room.caught, room.prey_seconds      # the count so far; seconds with at least one prey within reach
+    room.caught_silent                  # how many of them made no sound (an ear alone cannot find those)
 """
 import numpy as np
 
@@ -40,6 +41,7 @@ class PreyRoom(SimRoom):
         self.colour = [self._colour() for _ in range(n)]
         self.buzz_i = np.zeros(n, np.int64)
         self.caught, self.prey_seconds, self.caught_at = 0, 0.0, []
+        self.caught_silent, self.silent_sum, self.silent_n = 0, 0.0, 0  # (2026-12-06 16:16) silent prey caught; the share of prey there that are silent
         self.talking_now = -1
         for i in range(n):
             self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])
@@ -147,10 +149,14 @@ class PreyRoom(SimRoom):
             if self.held[i] >= self.hold:
                 got += 1
                 self.caught += 1
+                self.caught_silent += int(not self.sounds[i])
                 self.caught_at.append(round(self.t, 2))
                 self.gone[i], self.held[i] = float(self.prng.uniform(*PREY["back"])), 0.0
                 self.d.mocap_pos[i] = [0.4, 0.4 + 0.3 * i, -5.0]
                 if self.talker == i:
                     self.talker = -1
         self.prey_seconds += DT if near else 0.0
+        here = [not self.sounds[i] for i in range(self.n) if self.gone[i] <= 0]
+        if here:
+            self.silent_sum, self.silent_n = self.silent_sum + float(np.mean(here)), self.silent_n + 1
         return got

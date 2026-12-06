@@ -92,6 +92,8 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
             if hasattr(room, "caught"):
                 c["caught"] = c.get("caught", 0) + room.caught
                 c["reach_s"] = c.get("reach_s", 0.0) + room.prey_seconds
+                c["silent"] = c.get("silent", 0) + getattr(room, "caught_silent", 0)
+                c["sil_sum"], c["sil_n"] = c.get("sil_sum", 0.0) + getattr(room, "silent_sum", 0.0), c.get("sil_n", 0) + getattr(room, "silent_n", 0)
             if "J" in c:
                 c["J"].append((c["jt"] / (int(TEST_MIN * 60 / DT) * DT / 60), c["jf"] / int(TEST_MIN * 60 / DT), c["ja"] / int(TEST_MIN * 60 / DT)))
     P = np.array(c["pred"]) if len(c["pred"]) > 30 else None
@@ -100,7 +102,8 @@ def test(name, h, res, vision=True, hearing=True, wrong_ears=False, swap=False):
            "neck_moves_per_min": round(c["neck"] / (c["steps"] * DT / 60), 1),
            "reflex_slope": round(float(np.polyfit(P[:, 0], P[:, 1], 1)[0]), 2) if P is not None else None, **h.knowledge(),
            **({"height_error_deg": round(float(np.mean(c["hgt"])), 1)} if c.get("hgt") else {}),
-           **({"caught_per_min": round(c["caught"] / (c["steps"] * DT / 60), 2), "prey_in_reach": round(c["reach_s"] / (c["steps"] * DT), 2)} if "caught" in c else {}),
+           **({"caught_per_min": round(c["caught"] / (c["steps"] * DT / 60), 2), "prey_in_reach": round(c["reach_s"] / (c["steps"] * DT), 2),
+               "caught_silent_per_min": round(c["silent"] / (c["steps"] * DT / 60), 2), "prey_silent_share": round(c["sil_sum"] / max(1, c["sil_n"]), 2)} if "caught" in c else {}),
            **({"neck_travel_deg_min": round(float(np.mean([j[0] for j in c["J"]])), 0), "time_fatigued": round(float(np.mean([j[1] for j in c["J"]])), 3),
                "time_aching": round(float(np.mean([j[2] for j in c["J"]])), 3)} if c.get("J") else {})}
     res[name] = out

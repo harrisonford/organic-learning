@@ -891,4 +891,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the table of what is given gains two lines (the head rights itself; a saccade with no reason to go up or
   down goes to the orbit's middle); "brings its gaze to" may stand once lives raised with them are read, with
   the height error beside the bearing; and the sentence that the head has no aim in height at a thing stays.
+- **2026-12-06 16:17 (docs/RESEARCH_LADDER_PREY.md sections 18-20).**
+  1. *The reflexes of posture cost no bearing*: paired lives among people, 0.40 with them and 0.41 without in
+     the dark; the height error 10-12 degrees with them and 9-39 without. **The standard head has them; the
+     paper's sets are run on it (docs/PAPER_DATA_V2.md), and "brings its gaze to" may stand with the height
+     error beside each bearing.** One life of six with them reads 0.28: to be reported with the others.
+  2. *Among prey*: the head raised with its reflexes catches 1.3-1.6 prey a minute with both senses; GCC-PHAT
+     with a level gaze 0.75-1.25 in the same rooms (a better pointer, no better hunter); a perfect bearing
+     1.25; a perfect bearing and height 1.9. In the dark the head and GCC are level. A hunter by ear empties
+     the room of the prey it can hear. **A row for the prey table; not for the Doc before the frame is
+     rewritten.**
+  3. *Hunger*: fed copies end with a wider eye's range than hungry ones in six of six; hungry necks travel
+     more (a hint, being read again). **Nothing to claim yet.**
 

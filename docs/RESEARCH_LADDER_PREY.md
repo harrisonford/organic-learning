@@ -625,3 +625,91 @@ reflexes (1.31-1.62 with both senses, 0.75-1.38 in the dark), because it cannot 
 never looks up or down; the true bearing with a level gaze catches about what the head does in the dark; the
 true bearing and height catch 3 a minute or more.
 
+## 19 read: the reflexes cost no bearing; hunger moves the neck, not the saccades (2026-12-06 16:17)
+
+*Paired lives among people* (`organic-pair-with-s3..5`, `-without-s3..5`; both senses / camera dark):
+
+| | with the reflexes | without |
+|---|---|---|
+| bearing on the talker, seed 3 | 0.41 / 0.41 | 0.42 / 0.39 |
+| seed 4 | 0.39 / 0.40 | 0.43 / 0.46 |
+| seed 5 | 0.37 / 0.39 | 0.38 / 0.39 |
+| height error (degrees), seed 3 | 8 / 10 | 17 / 9 |
+| seed 4 | 10 / 12 | 39 / 39 |
+| seed 5 | 8 / 11 | 27 / 15 |
+
+The bearing statement **held**: the mean in the dark is 0.40 with the reflexes and 0.41 without. The height
+statement held for the group with them (10-12 degrees) and **failed** for the other as worded: without the
+reflexes the height error is not always large, it is whatever the life left (9 to 39 degrees). Six lives
+raised with the reflexes now read 0.41, 0.28, 0.35, 0.41, 0.40, 0.39 in the dark; thirteen without read
+0.37-0.46. One life of the six (section 18, seed 1) is low, with a neck that travels less, and stays low with
+the reflexes taken away; it is one life, kept (out/heads/gaze_std2_s1_adult.pkl) and not explained. **The
+reflexes stay in the standard head.**
+
+*Hungry against fed copies, on adults whose gaze is level* (`organic-probe-hunger2-s0..2`; hunger held at 0.1
+/ 0.9; both senses, then dark):
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| driven saccades a second, both senses | 0.78 / 0.74 | 0.37 / 0.69 | 1.17 / 1.08 |
+| in the dark | 0.91 / 1.00 | 0.44 / 0.42 | 0.95 / 1.17 |
+| eye's range after twenty minutes (degrees) | 23.9 / 22.7 | 19.6 / 15.4 | 23.3 / 15.4 |
+| neck travel (degrees a minute), both senses | 285 / 319 | 188 / 295 | 371 / 466 |
+| in the dark | 302 / 370 | 135 / 169 | 304 / 422 |
+| prey caught a minute, both senses | 1.44 / 1.62 | 1.25 / 1.56 | 1.12 / 1.38 |
+| in the dark | 0.75 / 0.88 | 0.75 / 1.25 | 1.00 / 0.62 |
+
+- The saccade statement **failed** (hungry above fed in one of three with both senses, two of three in the
+  dark): the need cell's synapse on what it takes to call a saccade does not show in the count. With a
+  buzzing prey in the room nearly every saccade is called by a sound far over the threshold.
+- The range statement **held**, now six of six over the two tests (fed wider than hungry by 1.2, 4.2 and 7.9
+  degrees here). The copies held at 0.5 do not fall between the two (20.5, 22.0, 14.2): an order of the two
+  ends, not a graded reading.
+- *Not stated before, so a hint only*: the hungry copy's neck travels more in six examinations of six, and it
+  catches more with both senses in three of three (two of three in the dark). This is what the given synapses
+  on the range would do (a hungry head counts the eye at its orbit's edge for more and its neck's ache for
+  less, so its neck follows sooner), and it is the first reading where the need changes how the body is
+  spent. Stated and read again on other lives in section 21.
+
+## 20 read: the typical controller among prey; an ear alone empties the room of what it can find (2026-12-06 16:17)
+
+`organic-baseline-prey-s0..2` (prey caught a minute; the same examination rooms as the head of that seed):
+
+| | seed 0 | seed 1 | seed 2 | mean |
+|---|---|---|---|---|
+| a still, level gaze (chance) | 0.25 | 0.25 | 0.62 | 0.37 |
+| GCC-PHAT, gaze level | 0.75 | 0.94 | 1.25 | 0.98 |
+| the true bearing, gaze level | 1.44 | 0.81 | 1.50 | 1.25 |
+| the true bearing and height | 1.88 | 0.94 | 3.00 | 1.94 |
+| the head raised with its reflexes, in the dark | 1.38 | 0.75 | 1.00 | 1.04 |
+| the head, both senses | 1.62 | 1.31 | 1.56 | 1.50 |
+
+- Stated: the still gaze 0.1-0.5 (one of three over); GCC under the head (**held with both senses** in three
+  of three, **not in the dark**: one of three, the means the same); the true bearing with a level gaze about
+  what the head does in the dark (held on the means, 1.25 and 1.04); the true bearing and height at 3 a
+  minute or more (**failed**: 0.94 to 3.0).
+- GCC is on the buzzing prey's bearing 0.55-0.72 of the time, the head 0.38-0.65: the classical controller
+  is the better pointer, as among people, and catches no more with it.
+- *Why even the ceiling is low.* Whoever hunts by ear takes the buzzing prey out of the room; each one that
+  comes back is silent half the time, and silent ones are never taken. The room fills with prey that make no
+  sound (the time a buzz was heard fell from 6,100-8,800 steps for the still gaze to 480-2,000 for the
+  oracle) and the hunter by ear starves among them. This is the world's own reason for sight, and it was
+  not designed: it follows from prey that are caught and replaced.
+
+## 21. Which prey are caught; hunger on other lives (2026-12-06 16:17; running)
+
+The room now counts the silent prey caught and the share of prey present that are silent (organic/prey_room.py
+`caught_silent`; reported by the examinations as `caught_silent_per_min`, `prey_silent_share`).
+
+- `organic-probe-silent-1618-s0..2` (out/tmp/probe_silent.py): the adults raised among prey with the reflexes,
+  examined with both senses, in the dark and with the ears off. *Stated before*: in the dark the silent prey
+  caught are at the still gaze's level (under 0.3 a minute) and the share of silent prey in the room is over
+  0.6; with both senses more silent prey are caught than in the dark in three of three, and that difference
+  is most of what sight adds (1.50 against 1.04 a minute).
+- `organic-probe-hunger-1618-s0..2` (out/tmp/probe_hunger3.py): the store adults of section 14, other lives,
+  given the reflexes, hunger held at 0.1 or 0.9 for twenty minutes. *Stated before*: the hungry copy's neck
+  travels more than the fed one's in three of three with both senses, its range is narrower in three of
+  three, and it catches at least as many with both senses in two of three or more.
+- `organic-probe-classical-1618-s0..2`: the typical controllers again with the count of silent prey (and a
+  check that the examination repeats: the prey's chance is seeded).
+

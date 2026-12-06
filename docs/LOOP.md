@@ -4377,10 +4377,21 @@ Still Kris's own:
   `organic-probe-hunger2-s0..2` (about 25 min; out/bench/probe_hunger2_s*.log). **Next**: read them against
   section 19's statements; if the reflexes cost bearing, find which of the two and mend it before the
   standard head's lives are re-run; then sight in the hunt; the classical controller among prey.
-- 2026-12-06 15:50 The new adults keep their bearing with the reflexes taken away at the examination
+- 2026-12-06 15:49 The new adults keep their bearing with the reflexes taken away at the examination
   (section 18's end): if the reflexes cost bearing, it is in what a life learns; the paired lives decide.
   **Written and running**: experiments/orient_baselines_prey.py (the typical controller among prey: a still
   gaze, GCC-PHAT, two oracles), `organic-baseline-prey-s0..2` (logs out/bench/orient_baselines_prey_s*.log;
   section 20 has what was stated before). Still running: `organic-pair-with-s3..5`,
   `organic-pair-without-s3..5` (to about 16:15), `organic-probe-hunger2-s0..2` (to about 16:05).
+- 2026-12-06 16:17 Read section 19 and 20 (docs/RESEARCH_LADDER_PREY.md): **the reflexes of posture cost no
+  bearing** in paired lives (0.40 against 0.41 in the dark) and stay in the standard head; hunger does not
+  change the count of saccades (failed) but fed copies keep a wider range (six of six) and hungry necks
+  travel more (hint); among prey GCC-PHAT catches 0.75-1.25 a minute against the head's 1.3-1.6 with both
+  senses and 0.75-1.4 in the dark; **a hunter by ear fills the room with silent prey**. The room counts
+  silent prey caught. **Running** (out/tmp/tick1618.sh, started 16:16): `organic-probe-silent-1618-s0..2`
+  (about 10 min; out/bench/probe_silent_s*.log), `organic-probe-hunger-1618-s0..2` (about 20 min;
+  probe_hunger3_s*.log), `organic-probe-classical-1618-s0..2` (about 20 min; orient_baselines_prey2_s*.log).
+  **Next**: read them against section 21; then sight in the hunt, read by silent prey caught (follow-up
+  saccades toward what still moves near the fovea; cells for small dark moving things); PAPER_DATA_V2 on the
+  head with its reflexes; the external review's points (the swap's rooms; the plug's cells silenced).
 

@@ -93,8 +93,10 @@ def test(name, estimate, res, wrong_ears=False):
                         c["hgt"].append(abs(b[1] - eye[1]))
             c["caught"] += room.caught
             c["reach"] += room.prey_seconds
+            c["silent"] = c.get("silent", 0) + room.caught_silent
+            c["sil_sum"], c["sil_n"] = c.get("sil_sum", 0.0) + room.silent_sum, c.get("sil_n", 0) + room.silent_n
     mins = c["steps"] * DT / 60
-    res[name] = {"buzz_steps": c["talk"], "caught_per_min": round(c["caught"] / mins, 2), "gaze_on_buzzing_prey": round(c["gaze"] / max(1, c["talk"]), 3),
+    res[name] = {"buzz_steps": c["talk"], "caught_per_min": round(c["caught"] / mins, 2), "caught_silent_per_min": round(c["silent"] / mins, 2), "prey_silent_share": round(c["sil_sum"] / max(1, c["sil_n"]), 2), "gaze_on_buzzing_prey": round(c["gaze"] / max(1, c["talk"]), 3),
                  "height_error_deg": round(float(np.mean(c["hgt"])), 1) if c["hgt"] else None, "prey_in_reach": round(c["reach"] / (c["steps"] * DT), 2),
                  "neck_travel_deg_min": round(c["travel"] / mins, 0)}
     say(name, res[name])
