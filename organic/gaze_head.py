@@ -130,6 +130,9 @@ class GazeHead:
         topo = np.stack([e.cell_dx.ravel(), e.cell_dy.ravel()], 1) / (60.0 * e.T_REF)
         e.M = (topo * born_gain + e.rng.normal(0, 0.05, (e.n, 2))).astype(np.float32)
         e.plant_lag, e.yaw_limit, e.pitch_limit = 0.2, orbit[0], orbit[1]
+        # (2026-12-06 06:57) the saccade goes where the map's activity has gathered over its latency (organic/orient.py
+        # `sac_sum`): the standard head from this date; heads kept before it have no such attribute and act as they did
+        e.sac_sum = 1.0
         for k in ("babble_saccades", "fixation_hold", "proprio", "sound_horizon", "sound_yaw_only", "sound_scaling", "saccadic"):
             setattr(e, k, True)
         e.s_mean_rate, e.motor_noise_cv = 0.001, motor_noise_cv

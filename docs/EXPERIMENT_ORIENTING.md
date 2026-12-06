@@ -2926,3 +2926,43 @@ and `organic-gaze2-owl-s3..5` (the same without it: orient_gaze_owlHCB_s3..5.log
 0.03 or more above the lives beside them on average; lives whose map of sound is not learned (r under 0.2)
 counted in both groups, since one of three is too few to lay on the build-up. Twelve earlier lives of this kind
 without it were at 0.26-0.36 in the dark, none with a map lost.
+
+### 2026-12-06 07:00 — Kris: the build-up is the standard head; the neck's joint under the head and under the classical controller
+
+**Kris (about 06:50)**: starting the data again from zero is fine if the new head is better ("no nos tomó mucho
+tiempo acumularlos así que dale no más"). So from now on the standard head has the build-up over the saccade's
+latency (organic/gaze_head.py sets `sac_sum` 1; experiments/orient_gaze.py SAC_SUM, 0 for the head as it was
+through 2026-12-05). Every number of the paper is run again on it, with whatever it is compared to run beside
+it; the list and its state are kept in docs/PAPER_DATA_V2.md. He also asked: what became of joint stress (pain,
+lactate), can its control be measured against the classical control, how the head learns to follow at all, and
+whether anything came of an architecture deeper than two stages; and that the paper's draft need not be mailed
+(the Google Doc and its PDF are the paper), and that the Doc's references ran together (now one a paragraph).
+
+*The joint* (out/tmp/probe_joint.py; `organic-probe-joint-s0..2`). The body of 2026-12-03 (organic/body.py:
+activity, fast metabolites "lactate" cleared in about 40 s, two-node heat as a servo's, motor-unit fatigue after
+Xia & Frey Law 2008, an ache channel above a high level of metabolites) was built for the neck-only head and its
+learned vigor ended as a negative (yoked controls matched the learner); the present head does not carry it. Here
+it is used as a meter only: driven by the neck's movement, feeding nothing back. Three adults raised with the
+build-up, and the classical controller (cross-correlation, the ideal body), in the standard examination's rooms:
+
+| the pan motor | the head, camera dark | the head, both senses | classical controller, camera dark |
+|---|---|---|---|
+| gaze on the talker | 0.32, 0.36, 0.33 | 0.32, 0.35, 0.37 | 0.41, 0.48, 0.40 |
+| neck travel, degrees a minute | 907, 886, 910 | 955, 962, 936 | 710, 671, 630 |
+| neck movements a minute | 18, 25, 19 | 20, 27, 21 | 25, 19, 26 |
+| rms speed, degrees a second | 21.5, 21.6, 21.8 | 22.0, 22.4, 21.9 | 18.8, 18.7, 17.4 |
+| rms acceleration, degrees a second squared | 51, 60, 53 | 52, 62, 54 | 67, 60, 69 |
+| metabolites, mean | 0.55, 0.55, 0.55 | 0.57, 0.59, 0.57 | 0.45, 0.43, 0.39 |
+| share of time fatigued | 0.27, 0.35, 0.26 | 0.40, 0.49, 0.31 | 0.11, 0.08, 0.03 |
+| share of time aching | 0.05, 0.08, 0.07 | 0.14, 0.22, 0.09 | 0, 0, 0 |
+| housing heat, highest (1 = shutdown) | 0.42, 0.43, 0.44 | 0.44, 0.46, 0.44 | 0.34, 0.32, 0.30 |
+
+No prediction was made. The head loads its joint more than the classical controller and has the talker in its
+gaze less: its neck travels a third further (about 900 against 670 degrees a minute), is fatigued a quarter to
+a third of the time against a tenth or less, and aches at times where the controller's never does. Neither
+comes near the heat at which a servo shuts down. Two readings, not yet tested: the head's eye lands less
+exactly, so it rests far from the middle of its orbit more often and the neck is asked to follow more; and
+nothing in the present head feels the joint, so nothing can spare it. What can be run next: both controllers
+in a body whose fatigue has consequences (the fatigued motor gives less, as body.py already models), to see
+which holds its gaze as the joint tires; and the head with the body's channels as senses again, now that its
+movements are calibrated (on 2026-12-03 they were not).

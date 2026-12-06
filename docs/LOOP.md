@@ -4088,3 +4088,16 @@ Still Kris's own:
   sentence on the body's part of the gap into the draft and the Doc; the morning report was sent by email at
   about 06:50 (if the send failed, send it).
 
+
+- 2026-12-06 07:00 **Kris (about 06:50)**: the build-up is the standard head, the data start again from zero
+  (docs/PAPER_DATA_V2.md is the list and its state; `sac_sum` 1 is now the default in organic/gaze_head.py and
+  experiments/orient_gaze.py, SAC_SUM=0 for the old head); no draft by mail, the Google Doc and its PDF are the
+  paper (memory: organic-no-draft-emails); the Doc's references are now one a paragraph (done, verified). He
+  asked about joint stress: measured (EXPERIMENT_ORIENTING.md 07:00: the head's neck travels a third further
+  and is fatigued 0.26-0.35 of the time against 0.03-0.11 for the classical controller). **Running**:
+  `organic-gaze2-owl-s3..5`, `organic-gaze2-owlsum-s3..5` (started 06:46; note: started before the default
+  changed, each with its own setting). **Next**: read those six; then PAPER_DATA_V2.md in its order: three more
+  standard lives with the swap to 120 minutes (`SWAP_AGES=10,30,60,120 HEAD_CENTRED=0 KEEP=1`), the curve, the
+  bodies, raised blind and deaf; the Doc changed set by set; then the joint with consequences (both
+  controllers in a body that tires); depth waits for Kris's answer on the rule by difference (D19).
+\n

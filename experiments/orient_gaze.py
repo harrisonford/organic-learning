@@ -114,10 +114,11 @@ if __name__ == "__main__":
     if E("N_DIR"):
         size["n_dir"] = int(E("N_DIR"))
     h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None, **size)
-    if E("SAC_SUM"):
-        # (2026-12-06 06:02) the map's activity gathered at the sites over a saccade's latency (organic/orient.py `sac_sum`)
-        h.eye.sac_sum = float(E("SAC_SUM"))
-        res["sac_sum"] = h.eye.sac_sum
+    # (2026-12-06 06:02) the map's activity gathered at the sites over a saccade's latency (organic/orient.py `sac_sum`).
+    # (2026-12-06 06:57, Kris: "está bien empezar los datos desde cero si estos son mejores") the standard head from
+    # now on; SAC_SUM=0 is the head as it was through 2026-12-05 (the paper's first draft)
+    h.eye.sac_sum = float(E("SAC_SUM", 1))
+    res["sac_sum"] = h.eye.sac_sum
     # (2026-12-05 08:18) the head's size, counted: units (the map's sites, the ears' direction cells and bands, the
     # eye's and neck's motor and model units) and learned weights
     e_ = h.eye
