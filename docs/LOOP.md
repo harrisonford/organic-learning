@@ -4394,4 +4394,12 @@ Still Kris's own:
   **Next**: read them against section 21; then sight in the hunt, read by silent prey caught (follow-up
   saccades toward what still moves near the fovea; cells for small dark moving things); PAPER_DATA_V2 on the
   head with its reflexes; the external review's points (the swap's rooms; the plug's cells silenced).
+- 2026-12-06 16:32 Read section 21 (docs/RESEARCH_LADDER_PREY.md): **sight catches the silent prey** (0.50-
+  0.69 a minute with both senses against 0.25 in the dark; GCC at chance); hunger's order of the range holds
+  (nine of nine), of the neck's travel does not (failed on other lives), hungry copies catch at least as many
+  with both senses (six of six). Literature for the next step verified (Borghuis & Leonardo 2015; Berry et
+  al. 1999; Trivedi & Bollmann 2013). Nothing runs. **Next**: section 22, a saccade that leads a moving thing
+  (read the rule that teaches the eye's map first, organic/orient.py after line 600; the lead learned, the
+  drift given), on kept adults by silent prey caught; then PAPER_DATA_V2 on the head with its reflexes; the
+  external review's points (the swap's rooms; the plug's cells silenced with a matched control).
 

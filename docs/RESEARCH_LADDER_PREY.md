@@ -713,3 +713,68 @@ The room now counts the silent prey caught and the share of prey present that ar
 - `organic-probe-classical-1618-s0..2`: the typical controllers again with the count of silent prey (and a
   check that the examination repeats: the prey's chance is seeded).
 
+## 21 read: sight catches the silent prey; hunger's order of the range holds, the neck's does not (2026-12-06 16:32)
+
+*Which prey are caught* (`organic-probe-silent-1618-s0..2`; adults raised among prey with the reflexes; prey
+caught a minute, of them silent, share of the prey in the room that are silent):
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| both senses | 1.62, 0.69 silent, share 0.64 | 1.31, 0.50, 0.82 | 1.56, 0.56, 0.65 |
+| camera dark | 1.38, 0.25, 0.80 | 0.75, 0.25, 0.88 | 1.00, 0.25, 0.58 |
+| ears off | 0.50, 0.44, 0.58 | 0.38, 0.25, 0.74 | 0.75, 0.25, 0.54 |
+| typical: GCC-PHAT, gaze level | 0.75, 0.06, 0.80 | 0.94, 0.31, 0.88 | 1.25, 0.19, 0.70 |
+| typical: a still gaze | 0.25, 0.19, 0.62 | 0.25, 0.25, 0.71 | 0.62, 0.38, 0.52 |
+
+- Held: in the dark the silent prey caught are at chance (0.25 a minute; the still gaze 0.19-0.38); with both
+  senses twice as many or more in three of three (0.50-0.69). The silent share in the dark is over 0.6 in two
+  of three (0.58 in the third). Of what sight adds to the catch (0.45 a minute on the means), silent prey are
+  0.33: held on the means, in two seeds of three.
+- So section 13's "sight adds little" is read again: **sight is what catches the prey that make no sound**,
+  about a third of a prey a minute over chance, and with the ears off the head makes almost no saccades (0.06
+  -0.09 a second) and still catches at chance. Sight helps a head that the ears keep moving.
+- The typical controllers' second run repeats the first to the digit (the examination is seeded), and GCC
+  catches silent prey at chance (0.06-0.31).
+
+*Hunger on other lives* (`organic-probe-hunger-1618-s0..2`; the store adults of section 14 given the reflexes;
+fed / hungry):
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| neck travel, both senses | 307 / 403 | 155 / 248 | 524 / 452 |
+| in the dark | 380 / 262 | 251 / 204 | 379 / 321 |
+| eye's range after twenty minutes | 23.8 / 22.7 | 15.9 / 15.3 | 18.4 / 17.1 |
+| prey caught a minute, both senses | 1.25 / 1.38 | 0.94 / 0.94 | 1.00 / 1.62 |
+| in the dark | 1.00 / 0.81 | 0.88 / 1.06 | 0.88 / 0.88 |
+
+- The neck statement **failed** (two of three with both senses, none of three in the dark): section 19's hint
+  that hungry necks travel more does not repeat on other lives.
+- The range statement **held**: the fed copy's range is the wider in nine of nine over the three tests,
+  often by a degree.
+- The catch statement **held**: with both senses the hungry copy catches at least as many in six of six over
+  the two tests with a level gaze (more in five). In the dark there is no order.
+- What can be said of hunger now: it narrows the eye's range a little, as its given synapses would, and a
+  hungry head with its eyes open catches somewhat more; by which path is not known (not by more saccades,
+  not reliably by more neck).
+
+## 22. Next for sight: a saccade that leads a moving thing (2026-12-06 16:32; not built)
+
+Section 13 found that a saccade called by sight lands where the prey was (within 5 degrees of it in 18-27% of
+landings): the activity gathered over the latency is centred behind a thing that moves, and the eye then
+takes 0.3 s to get there. Animals at this scale aim ahead:
+
+- The salamander's tongue is aimed at where the fly will be, a linear extrapolation over its own delay (about
+  230 ms); its misses, when the fly turns, hit the place the earlier path pointed to (Borghuis & Leonardo
+  2015, J Neurosci 35:15430, https://doi.org/10.1523/JNEUROSCI.3189-15.2015 [V, abstract]).
+- The retina's own activity runs at the leading edge of a moving bar, not behind it, from its gain control
+  (Berry, Brivanlou, Jordan & Meister 1999, Nature 398:334, https://doi.org/10.1038/18678 [V, abstract]).
+- The zebrafish larva closes on its prey in successive bouts, each reducing the angle (Trivedi & Bollmann
+  2013, Front Neural Circuits 7:86 [V, abstract]; halving it each bout: Bolton et al. 2019 [S, by a later
+  paper's citation]).
+
+*To design at the next step*: the map reads how its own locus has drifted over the latency (the first steps'
+centre against the last ones'), and the saccade goes ahead of the last centre by that drift times a lead that
+is **learned** from where the thing is found after the saccade, as the map's commands are. Given: that the
+map carries the drift. Read on the kept adults by silent prey caught and by the share of sight-called
+saccades landing within 5 degrees, stated before.
+
