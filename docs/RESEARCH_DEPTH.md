@@ -1361,9 +1361,45 @@ given a say at each site in proportion to the size of its synapses, which by coi
 unit is and not with what it tells. The fault is therefore not in how routes are grown or pruned but in how a
 site weighs what converges on it. Not built, to be thought through with the literature before anything is
 tried in a life: in animals a cue that tells nothing beyond one already learned gains no strength (blocking:
-Kamin 1969; Rescorla & Wagner 1972 [S, from memory, to be verified]); that is learning by what is not yet
+Kamin 1969; Rescorla & Wagner 1972 [S]; in cells and circuits: Waelti et al. 2001, Kim et al. 1998 [V], below); that is learning by what is not yet
 predicted, at the site, and it is the one known behaviour that makes "this route is unnecessary" visible to a
 local rule. The offline forms tried tonight (a one-pass difference rule on every synapse, D17; on the units
 alone, sharp and graded, above) all read worse than coincidence with the few hundred lessons of a life, so
 the question is as much how many lessons a life has as which rule; neither is to be changed in the paper's
 head without Kris.
+
+### Literature checked (2026-12-06 06:08; a search agent with generic queries; [V] abstract or full text read)
+
+- *Blocking.* Kamin 1969, "Predictability, surprise, attention, and conditioning", in Campbell & Church (eds),
+  Punishment and Aversive Behavior, pp. 279-296 (a book chapter [S]); Rescorla & Wagner 1972, in Black & Prokasy
+  (eds), Classical Conditioning II, pp. 64-99 (a book chapter [S]): each cue changes by the outcome minus the
+  summed prediction of all cues present. At the level of cells: dopamine neurons in a blocking design answer by
+  the error of reward prediction, not by pairing, and learning goes with that error (Waelti, Dickinson & Schultz
+  2001, Nature 412:43, https://doi.org/10.1038/35083500 [V]); in the rabbit's eyeblink conditioning the
+  cerebellum's own output inhibits the inferior olive as learning proceeds, and disrupting that inhibition
+  prevents blocking (Kim, Krupa & Thompson 1998, Science 279:570, https://doi.org/10.1126/science.279.5350.570
+  [V, abstract]). So "a teaching signal that is cancelled by what is already predicted" is a circuit found in
+  animals, not only a rule on paper.
+- *The owl's instructive signal* (D17, D19). Gutfreund, Zheng & Knudsen 2002 (Science 297:1556 [V, full text]):
+  with inhibition lifted in the tectum, visual responses appear in the external nucleus, with small fields
+  aligned with the auditory tuning (r2 0.98); the visual response is much reduced when the sound's timing nears
+  the value the visual field predicts; the authors conclude it encodes the mismatch. The sentence in D17 on this
+  paper stands and is now [V].
+- *How converging routes are weighed.* People combine cues by their reliability (Ernst & Banks 2002, Nature
+  415:429 [V]; behaviour only). In the monkey's area MSTd the answer to two cues is a weighted sum of the
+  answers to each, and the weight of a cue falls when it is degraded (Morgan, DeAngelis & Angelaki 2008, Neuron
+  59:662 [V]; Fetsch et al. 2012, Nat Neurosci 15:146 [V]); divisive normalisation at the stage where they meet
+  reproduces this in a model (Ohshiro, Angelaki & DeAngelis 2011, Nat Neurosci 14:775 [V]). Measured in cortex,
+  not in the colliculus. Nothing found on a synapse-level rule that sets those weights.
+- *The sliding threshold*: Bienenstock, Cooper & Munro 1982, J Neurosci 2:32,
+  https://doi.org/10.1523/JNEUROSCI.02-01-00032.1982 [V] (a theory).
+- *The saccade's latency* (organic/orient.py `sac_sum`). Rise to a threshold: Hanes & Schall 1996, Science
+  274:427 [V]; Carpenter & Williams 1995, Nature 377:59 [V] (people's latencies and a model, no recordings); a
+  fixed threshold is the exception in later recordings (Jantz et al. 2013, J Neurophysiol 109:2767 [V]). In the
+  colliculus: a third of saccade cells build up before the movement (Munoz & Wurtz 1995, J Neurophysiol
+  73:2313 [V]); activity at the target's place before it appears tells the latency and the chance of a saccade
+  there (Dorris, Pare & Munoz 1997, J Neurosci 17:8566 [V]; Dorris & Munoz 1998, J Neurosci 18:7015 [V]; Basso
+  & Wurtz 1997, 1998 [V]: it tells latency, not endpoint); prelude activity tells which saccade is chosen
+  (Glimcher & Sparks 1992, Nature 355:542 [V]); the saccade's vector is the average of the active population
+  (Lee, Rohrer & Sparks 1988, Nature 332:357 [V]). **Not shown**: that the endpoint is set by activity summed
+  over the latency. Our `sac_sum` is a reading of these together and must be worded so.

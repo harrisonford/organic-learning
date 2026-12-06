@@ -520,10 +520,14 @@ class CollicularHead:
                 ssum = getattr(self, "sac_sum", 0.0)
                 if ssum:
                     # (2026-12-06 05:38; docs/EXPERIMENT_ORIENTING.md) `sac_sum`: the latency is a build-up at the sites,
-                    # not only a wait. The colliculus's build-up cells rise at the place the saccade will go to, over
-                    # the 0.2 s before it (Hanes & Schall 1996; Carpenter & Williams 1995, as above): the saccade goes
-                    # where activity has gathered over the latency, not where it stood at its last moment. Before, the
-                    # four steps of the latency only counted time and the last step's answer alone chose the place.
+                    # not only a wait: while a place stands out its activity gathers there, and the saccade goes where
+                    # it has gathered. What is shown in the colliculus: activity builds at a place of the map before a
+                    # saccade there and tells when and how likely it is (Munoz & Wurtz 1995; Dorris, Pare & Munoz 1997;
+                    # Dorris & Munoz 1998), prelude activity tells which saccade is chosen (Glimcher & Sparks 1992), and
+                    # the saccade's vector is the average of the whole active population (Lee, Rohrer & Sparks 1988).
+                    # That the endpoint is set by activity summed over the latency is our reading of these together,
+                    # not a finding (literature checked 2026-12-06 06:08, docs/RESEARCH_DEPTH.md). Before, the four
+                    # steps of the latency only counted time and the last step's answer alone chose the place.
                     # `sac_sum`: what is kept of the gathered activity from one step to the next (1: all of it).
                     self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w
                 if self.sac_build >= 1.0 - 1e-9:

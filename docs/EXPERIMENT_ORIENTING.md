@@ -2849,8 +2849,10 @@ body; that item is closed. (The emulated saccades are harsher than the head's ow
 
 *A build-up during the latency* (out/tmp/probe_body_gap2.py, the same emulation). The head's eye waits 0.2 s
 before a saccade and then goes where the map's answer stands at that last moment; the four steps of waiting
-only count time. In the colliculus the latency is a rise of activity at the place the saccade will go to
-(Hanes & Schall 1996; Carpenter & Williams 1995, cited in organic/orient.py since 2026-12-04). With the map's
+only count time. In the colliculus activity builds at a place of the map before a saccade there (Munoz &
+Wurtz 1995; Dorris, Pare & Munoz 1997) and the saccade's vector is the average of the active population (Lee,
+Rohrer & Sparks 1988); that the endpoint follows activity summed over the latency is our reading of the two
+together, not a finding (docs/RESEARCH_DEPTH.md, literature checked 2026-12-06 06:08). With the map's
 answer summed at each site while the eye is at rest: 0.30, 0.33, 0.27 against 0.29, 0.25, 0.21; summed with a
 leak: 0.33, 0.30, 0.30; with the neck waiting and the reflex at 0.75: 0.27, 0.31, 0.22 against 0.25, 0.22, 0.23.
 
@@ -2878,7 +2880,8 @@ the talker in the dark / control / with both senses):
 Held: in the dark +0.02, +0.05, +0.07 (mean 0.29 to 0.33), the control within 0.02, both senses higher by as
 much. The eye makes as many saccades as before (1.6 a second); they land better. The head's own hearing with an
 ideal body gave 0.36-0.38, so on these three adults half of the body's part of the gap is closed by letting the
-latency do what it does in the colliculus. Given: that activity gathers at a site while it waits (one line; no
+latency gather activity where it waits (in the colliculus activity does build before a saccade; that it sets
+the endpoint is our reading, see 05:40). Given: that activity gathers at a site while it waits (one line; no
 number of ours beyond the latency already there). Not given: where it gathers. The two forms do not differ
 beyond the spread; the plain one (all of it kept) has no number to choose and is the one taken.
 
