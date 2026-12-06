@@ -514,8 +514,13 @@ class CollicularHead:
         # full store does the opposite (hunger shifts a larva from avoiding to approaching small things and
         # recruits more of the tectum's prey cells: Filosa et al. 2016; the starved worm roams). At 0.5 nothing is
         # changed.
+        # (13:15) Written as what it is: one need cell whose activity is the hunger, with two modulatory synapses
+        # here (`need_w`: onto the level of the map's competition, and onto the rhythm of spontaneous saccades),
+        # both given and both -1: the cell's departure from half activity lowers each by as much.
         hg = getattr(self, "hunger", None)
-        kh = 1.0 if hg is None else 1.5 - float(hg)
+        nw = getattr(self, "need_w", None) or {"level": -1.0, "hold": -1.0}
+        kh = 1.0 if hg is None else 1.0 + nw["level"] * (float(hg) - 0.5)
+        kh_hold = 1.0 if hg is None else 1.0 + nw["hold"] * (float(hg) - 0.5)
         if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * np.median(e) + 0.05) * kh):
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
@@ -547,7 +552,7 @@ class CollicularHead:
                 ang = self.rng.uniform(0, 2 * np.pi)
                 self.babble_cmd = np.array([np.cos(ang), np.sin(ang)], np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_burst = self.T_REF
-                self.babble_left = self.T_REF + float(self.rng.exponential(0.6)) * kh  # hungry: shorter holds, more searching
+                self.babble_left = self.T_REF + float(self.rng.exponential(0.6)) * kh_hold  # hungry: shorter holds, more searching
             self.babble_burst = getattr(self, "babble_burst", 0.0) - self.dt
             cmd = self.babble_cmd if self.babble_burst > -1e-9 else np.zeros(2, np.float32)
         else:

@@ -482,8 +482,11 @@ class GazeHead:
                     # lasting pain and leaves sharp pain: Alhadeff et al. 2018), and the eye held at the edge of its
                     # orbit (prey beyond it are lost) counts by how hungry the head is. At hunger 0.5 the rule is
                     # the one of 09:11; fed, the range widens and the neck rests; hungry, it narrows and the neck works.
-                    a_neck = float(body.chan[0, 1] > 0.5) + float(body.chan[0, 2] > 0.0) * (1.0 - float(hg))
-                    a_eye *= 2.0 * float(hg)
+                    # (13:15) the need cell's two other synapses (`need_w`, given): -1 onto what the ache counts for,
+                    # +2 onto what the eye's strain counts for
+                    nw = getattr(self, "need_w", None) or {"ache": -1.0, "edge": 2.0}
+                    a_neck = float(body.chan[0, 1] > 0.5) + float(body.chan[0, 2] > 0.0) * (1.0 + nw["ache"] * float(hg))
+                    a_eye *= nw["edge"] * float(hg)
                 self.EYE_ONLY = float(np.clip(self.EYE_ONLY + dt / 60.0 * 3.0 * (a_neck - a_eye), 5.0, self.orbit[0] - 2.0))
         return {"eye_still": eye_resting, "neck_busy": neck_busy, "sal": sal, "sc": sc}
 

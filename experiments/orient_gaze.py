@@ -165,6 +165,13 @@ if __name__ == "__main__":
         h.store = {"E": float(E("STORE_BORN", 0.6)), "basal": float(E("STORE_BASAL", 0.03)), "move": float(E("STORE_MOVE", 0.03)), "prey": float(E("STORE_PREY", 0.05)),
                    "eaten": 0, "spent_moving": 0.0, "t": 0.0, "log": []}
         res["store"] = {k: h.store[k] for k in ("E", "basal", "move", "prey")}
+        # (2026-12-06 13:15) the need cell and its four given synapses, said as units and connections: one cell whose
+        # activity is how empty the store is (a sense of the body, as the neck's afferents are), projecting onto the
+        # level of the map's competition, the rhythm of spontaneous saccades, what the neck's ache counts for and
+        # what the eye's strain at its orbit's edge counts for. None of the four is learned.
+        h.eye.need_w, h.need_w = {"level": -1.0, "hold": -1.0}, {"ache": -1.0, "edge": 2.0}
+        res["store"]["need cell"] = {"units": 1, "given synapses": {**h.eye.need_w, **h.need_w}, "learned synapses": 0}
+        res["size"]["units"] += 1
     if E("RANGE") or E("JOINT"):
         # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) JOINT=1: the head carries the neck's
         # body as afferents (nothing acts on them); RANGE=1: and learns from them how far the eye goes alone

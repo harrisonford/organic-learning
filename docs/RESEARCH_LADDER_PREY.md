@@ -376,7 +376,7 @@ fovea comes sooner (the larva's bouts; a chain, not a new decision each time); (
 was just seen keeps its hold for seconds while nothing else calls (the toad's facing), and gives it up sooner
 when hungry; (c) cells for small dark moving things, with their own level.
 
-## 14. The first lives with a store and hunger (2026-12-06 13:14)
+## 14. The first lives with a store and hunger (2026-12-06 13:13)
 
 `organic-store-half-s0..2`, `organic-store-all-s0..2` (STORE=1, RANGE=1; half an hour with eyes, an hour with
 eyes and ears; the store every ten minutes, born at 0.6):
