@@ -264,6 +264,19 @@ class GazeHead:
         e.learning = learn
         room.set_head(self.neck_yaw, self.neck_pitch)
         before, after = room.step()
+        if getattr(self, "face_sense", False) and getattr(room, "faces", False) and self.eye.vision:
+            # (2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.6) the fovea's inborn answer to a face-like pattern
+            # (organic/face.py), as a departure from its own slow average in units of its own spread, between 0 and 1
+            from organic.face import face_answer
+            fr = face_answer(room.fovea(self.eye.yaw, self.eye.pitch))
+            if getattr(self, "f_mean", None) is None:
+                self.f_mean, self.f_var = fr, 0.05 ** 2
+            self.f_mean += 0.002 * (fr - self.f_mean)
+            self.f_var += 0.002 * ((fr - self.f_mean) ** 2 - self.f_var)
+            self.eye.face_f = float(np.clip((fr - self.f_mean) / (3.0 * np.sqrt(self.f_var) + 1e-6), 0.0, 1.0))
+            self.face_raw = fr
+        else:
+            self.eye.face_f = 0.0
         if ears_from is not None:
             ears_from.set_head(self.neck_yaw, self.neck_pitch)
             ears_from.step()

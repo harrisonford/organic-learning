@@ -138,6 +138,14 @@ if __name__ == "__main__":
     # now on; SAC_SUM=0 is the head as it was through 2026-12-05 (the paper's first draft)
     h.eye.sac_sum = float(E("SAC_SUM", 1))
     res["sac_sum"] = h.eye.sac_sum
+    if E("FACES"):
+        # (2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.6) FACES=1: the room's people have eyes and face
+        # somebody, and the head has a fovea (organic/sim_room.py WORLD["faces"]); FACE_SENSE=1: the head has the
+        # inborn answer to face-like patterns at its fovea (organic/face.py)
+        import organic.sim_room as SRF
+        SRF.WORLD["faces"] = True
+        h.face_sense = E("FACE_SENSE") == "1"
+        res["faces"] = {"in the room": True, "felt by the head": h.face_sense}
     if E("RANGE") or E("JOINT"):
         # (2026-12-06 08:08; docs/RESEARCH_VALUE_AND_COST.md section 6, part 5) JOINT=1: the head carries the neck's
         # body as afferents (nothing acts on them); RANGE=1: and learns from them how far the eye goes alone

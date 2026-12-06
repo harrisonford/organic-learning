@@ -4214,4 +4214,11 @@ Still Kris's own:
   the kept adults with loads 1, 1.5, 2, examined in the dark at once and 10, 30 minutes; logs
   out/bench/probe_load_*.log; about 40 min). Still running: `organic-std-swap-s3..6`. **Next**: the room with
   faces and the fovea (6.6), built as options; read the load probe and the standard lives; the Doc's first sets.
+- 2026-12-06 10:39 **Built** (RESEARCH_VALUE_AND_COST.md 6.8; all off by default): faces and facing rules and
+  a fovea in organic/sim_room.py (`WORLD["faces"]`; env FACES=1), the inborn template organic/face.py, the
+  head's `face_sense` (env FACE_SENSE=1). **Running**: `organic-probe-faceshead-s0..2`
+  (out/tmp/probe_faces_head.py; about 25 min), `organic-probe-load-*` (10:34), `organic-std-swap-s3..6`.
+  **Next**: read the three; if the face answer holds the gaze on a talker who faces the head and the outcome
+  signal is no longer rare, build part 2 (the three weights) and part 3's outcome, then lives raised with
+  faces beside lives without; the Doc's first sets when the standard lives end (about 11:45).
 

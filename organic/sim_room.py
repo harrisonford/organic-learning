@@ -45,7 +45,14 @@ EARS = {"taus": None}
 # voice over the last tenth of a second, up to 3 cm, as a talker's mouth and head do (the mouth's opening follows the
 # speech envelope at 2-7 Hz: Chandrasekaran et al. 2009; the head's movement follows loudness and pitch: Munhall et
 # al. 2004). A property of the world, not of the head; it gives sight and sound something that goes together in time.
-WORLD = {"nod": "steady"}
+WORLD = {"nod": "steady", "faces": False}
+# (2026-12-06 10:35; docs/RESEARCH_VALUE_AND_COST.md 6.6; Kris: "concuerdo, intentemos eso") "faces": people have eyes
+# (two dark spheres on the front of the head, and a mouth that the body's shape mostly hides) and face somebody:
+# who walks faces where they walk; who listens faces whoever talks; who talks faces, for the length of an utterance,
+# one listener chosen at random among the others and the head. And the head has a fovea: a second small camera of
+# 15 degrees and 64 x 64 points along its gaze (on a robot, the middle of the camera's picture at its own
+# resolution). Off by default: every life before this date was lived among people with no faces.
+FOVEA_N, FOVEA_DEG = 64, 15.0
 
 
 def ear_code(kind, n_owl=13, span=0.6e-3):
@@ -91,8 +98,10 @@ def _xml(n_people, rng):
     tint = [(".8 .3 .2", ".9 .7 .6"), (".2 .4 .8", ".8 .65 .5"), (".3 .7 .3", ".6 .45 .35"), (".7 .6 .2", ".85 .7 .55")]
     for p in range(n_people):
         body, face = tint[p % len(tint)]
+        features = ('<geom type="sphere" pos="0.095 0.042 1.53" size="0.022" rgba=".08 .06 .05 1"/><geom type="sphere" pos="0.095 -0.042 1.53" size="0.022" rgba=".08 .06 .05 1"/>'
+                    '<geom type="ellipsoid" pos="0.1 0 1.452" size="0.014 0.036 0.013" rgba=".2 .08 .08 1"/>') if WORLD["faces"] else ""
         people.append(f'<body name="p{p}" mocap="true" pos="1 1 0"><geom type="capsule" pos="0 0 0.9" size="0.18 0.42" rgba="{body} 1"/>'
-                      f'<geom type="sphere" pos="0 0 1.5" size="0.11" rgba="{face} 1"/></body>')
+                      f'<geom type="sphere" pos="0 0 1.5" size="0.11" rgba="{face} 1"/>{features}</body>')
     tex = "".join(f'<texture name="w{i}" type="2d" builtin="flat" rgb1="{c}" mark="random" markrgb="{m}" random="0.2" width="256" height="256"/>'
                   f'<material name="wall{i}" texture="w{i}" texrepeat="3 2"/>' for i, (c, m) in enumerate(colours))
     tex += ('<texture name="floor" type="2d" builtin="checker" rgb1=".45 .42 .38" rgb2=".35 .32 .3" width="256" height="256"/>'
@@ -116,6 +125,7 @@ def _xml(n_people, rng):
 <geom type="box" pos="{W / 2} {D / 2} {H + 0.05}" size="{W / 2} {D / 2} 0.05" rgba=".7 .7 .68 1"/>
 {''.join(walls)}{''.join(furniture)}{''.join(people)}
 <body name="head" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="eye" fovy="{BODY['fovy']:g}"/></body>
+{f'<body name="foveab" mocap="true" pos="{HEAD[0]} {HEAD[1]} {HEAD[2]}"><camera name="fovea" fovy="{FOVEA_DEG:g}"/></body>' if WORLD["faces"] else ""}
 </worldbody></mujoco>"""
 
 
@@ -158,6 +168,12 @@ class SimRoom:
         self.wait = self.rng.uniform(1, 6, n_people)
         self.t = 0.0
         self.yaw = self.pitch = 0.0
+        self.faces = bool(WORLD["faces"])
+        if self.faces:
+            self.rng_face = np.random.default_rng(seed + 7_700)  # its own stream: the room's other draws are as before
+            self.facing = self.rng_face.uniform(-np.pi, np.pi, n_people)  # where each person faces (radians)
+            self.addressed, self.addr_for = -2, -1  # whom the talker faces (-1: the head), and for which talker it was drawn
+            self.rf = self.mj.Renderer(self.m, FOVEA_N, FOVEA_N)
         # voices: each person a speaker; one talks at a time, turns pass on after pauses
         self.voices = _speakers(self.rng, n_people)
         self.talker, self.utt, self.upos, self.pause = -1, None, 0, self.rng.uniform(0.5, 2.0)
@@ -200,6 +216,19 @@ class SimRoom:
         self.mj.mju_mat2Quat(q, mat)
         self.d.mocap_quat[self.n] = q
         self.d.mocap_pos[self.n] = HEAD
+
+    def fovea(self, eye_yaw=0.0, eye_pitch=0.0):
+        """The fovea's picture (FOVEA_N x FOVEA_N grey, 0 to 1) along the gaze: the head's pose turned by the eye's place
+        in its orbit (degrees). Only in a world with faces."""
+        y, p = np.radians(self.yaw + self.mount_yaw + eye_yaw), np.radians(self.pitch + eye_pitch)
+        fwd = np.array([np.cos(p) * np.cos(y), np.cos(p) * np.sin(y), np.sin(p)])
+        right = -np.array([-np.sin(y), np.cos(y), 0.0])
+        q = np.zeros(4)
+        self.mj.mju_mat2Quat(q, np.column_stack([right, np.cross(right, fwd), -fwd]).ravel())
+        self.d.mocap_quat[self.n + 1], self.d.mocap_pos[self.n + 1] = q, HEAD
+        self.mj.mj_forward(self.m, self.d)
+        self.rf.update_scene(self.d, camera="fovea")
+        return self.rf.render().astype(np.float32).mean(axis=2) / 255.0
 
     def look(self):
         self.mj.mj_forward(self.m, self.d)
@@ -261,6 +290,23 @@ class SimRoom:
             if nod and WORLD["nod"] == "voice":
                 nod = 0.03 * min(1.0, getattr(self, "env", 0.0) / (getattr(self, "env_top", 0.0) + 1e-9))
             self._place(i, self.pos[i][0], self.pos[i][1], nod)
+            if self.faces:
+                if dist > 0.05:
+                    want = float(np.arctan2(d[1], d[0]))  # walking: where they walk
+                elif i == self.talker:
+                    if self.addr_for != (self.talker, id(self.utt)):  # a new utterance: one listener, the head among them
+                        self.addressed = int(self.rng_face.choice([k for k in range(self.n) if k != i] + [-1]))
+                        self.addr_for = (self.talker, id(self.utt))
+                    to = HEAD[:2] if self.addressed < 0 else self.pos[self.addressed]
+                    want = float(np.arctan2(to[1] - self.pos[i][1], to[0] - self.pos[i][0]))
+                elif self.talker >= 0:
+                    to = self.pos[self.talker]  # listening: whoever talks
+                    want = float(np.arctan2(to[1] - self.pos[i][1], to[0] - self.pos[i][0]))
+                else:
+                    want = float(self.facing[i])
+                turn = (want - self.facing[i] + np.pi) % (2 * np.pi) - np.pi
+                self.facing[i] += float(np.clip(turn, -np.radians(180.0) * DT, np.radians(180.0) * DT))  # a head turns at up to 180 degrees a second
+                self.d.mocap_quat[i] = [np.cos(self.facing[i] / 2), 0.0, 0.0, np.sin(self.facing[i] / 2)]
 
     def _talk(self):
         """50 ms of the room's voices: (who talks or -1, the samples)."""

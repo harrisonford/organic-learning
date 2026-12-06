@@ -423,6 +423,22 @@ class CollicularHead:
         # outweighed sight and the head chased the sound's column (it gives no height) and lost the target (0.01 on
         # target after the sound phase in one seed)
         snd_n = snd / (snd.max() + 1e-9) if snd.max() > 0 else snd
+        ff = getattr(self, "face_f", 0.0)
+        if self.vision and getattr(self, "sal_usual", None) is not None or ff > 0:
+            # (2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.6) a face at the fovea counts, at the fovea's
+            # sites, as much as the changes this eye usually sees standing out (`sal_usual`, its own running level):
+            # it enters the map as something seen there, so a sound from the same place enhances it and the
+            # fixation zone holds the gaze on it as on anything that goes on changing. It draws the eye nowhere:
+            # in the periphery nothing of a face can be told at this grain. Given: the template (organic/face.py)
+            # and that it counts as a seen change. The teacher of the ears is not touched.
+            if getattr(self, "sal_usual", None) is None:
+                self.sal_usual = 0.2
+            if sal.max() > 4 * np.median(sal) + 0.05:
+                self.sal_usual += 0.01 * (float(sal.max()) - self.sal_usual)
+            if ff > 0 and self.vision:
+                fovm = ((np.abs(self.cell_dx) <= self.fovea) & (np.abs(self.cell_dy) <= self.fovea)).ravel()
+                sal = sal.copy()
+                sal[fovm] += ff * self.sal_usual
         ht = getattr(self, "habit_tau", 0.0)
         if ht and self.vision:
             # (2026-12-06 07:20; docs/RESEARCH_VALUE_AND_COST.md section 6, part 1) `habit_tau`: a site's answer to what

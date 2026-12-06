@@ -527,3 +527,22 @@ Under that load every head is fatigued 0.85-0.92 of the time and aching 0.78-0.8
 of 24 as much as the fixed heads: the load is past what the range can relieve (the range is already at its
 end), so this body does not test the learning. A load of half again or twice is the one to run.
 
+### 6.8 Built: the room with faces, the fovea, the inborn answer (2026-12-06 10:39; all off by default)
+
+- organic/sim_room.py `WORLD["faces"]`: eyes (and a mostly hidden mouth) on each person; who faces whom as
+  laid down in 6.6, each head turning at up to 180 degrees a second, drawn from a random stream of its own so
+  that the room's other draws are as before; `room.fovea(eye_yaw, eye_pitch)`: 64 x 64 over 15 degrees along
+  the gaze.
+- organic/face.py `face_answer`: the three-blob template of 6.6.
+- organic/gaze_head.py `face_sense`: the fovea's answer at every step, as a departure from its own slow
+  average in units of its own spread, between 0 and 1. organic/orient.py: that answer counts at the fovea's
+  sites as much as the changes this eye usually sees standing out (its own running level), entering the map
+  as something seen there. The teacher of the ears is not touched; nothing is learned from it yet.
+- experiments/orient_gaze.py: `FACES=1` (the room), `FACE_SENSE=1` (the head).
+
+*Being read* (out/tmp/probe_faces_head.py; `organic-probe-faceshead-s0..2`; logs
+out/bench/probe_faces_head_s*.log): three kept adults of the standard head, raised among people with no faces,
+examined with both senses in rooms with faces, without the answer, with it, and with it and the fall of the
+answer to what repeats; and the outcome signal with a face after driven saccades. The statements are those of
+6.6.
+
