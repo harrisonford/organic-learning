@@ -350,3 +350,56 @@ for: the learned range between 17 and 24 degrees and not at either end; the neck
 time in the dark; with the neck three times heavier, the range wider within 10 to 30 minutes and the time
 fatigued falling at each age.
 
+### 6.4 Parts 2 to 4 written out for this head (2026-12-06 09:14; not built)
+
+*Where the head already has a fixed "value".* The map joins what it sees and hears by a formula of ours
+(organic/orient.py `act`): excitation = change x (1 + sound) + 0.3 x sound. The three numbers in it (sight
+alone 1, sound alone 0.3, the two together 1) say how much each kind of evidence counts for choosing where to
+look, and they never change. That is the place a value pathway belongs: not a new map, but a learned weight
+on each kind of evidence at a site, shared over the sites (the caudate holds the value of kinds of things and
+releases the colliculus's sites accordingly; it has no place of its own).
+
+*Part 2, as it would be built.* Three weights (sight alone, sound alone, both together), born at the present
+numbers, multiply the three terms of the map's excitation. Given: the three kinds, their birth values, that
+they only scale what the senses bring. Learned: the weights.
+
+*Part 3, the outcome that teaches them.* After each driven saccade, when the eye has come to rest: is there,
+at the fovea, something that changes while something sounds (sight and sound together where the eye now
+looks)? That is the one inborn "good" (the newborn's longer look at sight and sound that begin together), a
+number between 0 and 1 read from the fovea's own sites. The inborn "bad" is the neck's effort and ache since
+the saccade (part 5 already uses the afferents; here they enter the same sum). A slow prediction of the
+outcome for the kind of evidence that won the saccade (three numbers) is kept, and the difference between
+outcome and prediction is the teaching signal. Each weight moves by that difference times its own share in
+the excitation of the site that won.
+
+*What this can and cannot do in the present room.* By sight alone the head makes a driven saccade once in
+four or five seconds and lands on nobody in particular, so raising or lowering sight's weight changes little:
+the gain to expect with both senses is small. The honest reason to build it is not the room's score but that
+the three numbers stop being ours, and that it gives the signal part 4 needs.
+
+*Part 4, the same signal as the third factor of the sound's map.* Now the ears are taught whenever one place
+in view stands out while something sounds, whoever it is (a walker in a third of lessons, D16), and every
+lesson counts the same. With the signal of part 3, a lesson would count by how much better or worse the
+saccade's outcome was than predicted: a saccade the sound's map called for that found sight and sound
+together where it landed, as predicted, teaches little more; one that found nothing weakens the synapses
+that called for it; one that did better than predicted strengthens them. This is learning from the head's own
+sound-driven saccades and their outcomes, where now it learns only from what stands out in view. It is the
+kind of rule under which a second route learns only what the first leaves unexplained (D19), and the closest
+earlier work is the value-gated map of Rucci, Tononi & Edelman (1997), where a signal released on foveating
+the target gates the alignment of the auditory map; ours would differ in that the outcome is compared with a
+prediction and can be negative.
+
+*Risks, said before building.* (1) The first design of this project (2026-12-02) taught its movements by
+reward alone and did not learn; here the reward signal modulates a rule that already works, and the option
+leaves that rule in place when the signal is flat. (2) The outcome can only be read with the camera on, so
+nothing is learned in the dark; the examinations are with learning off as always. (3) The inborn good is
+close to the ability examined (a talker moves and sounds): the paper must give it in the table of what is
+given, and the examinations by sense must show what it bought. (4) Rules by difference read worse than
+coincidence with a life's few hundred lessons (D17, D19): judged at 60, 120 and 240 minutes and at three
+sizes, not at one.
+
+*Order of building.* Part 3's outcome signal first, read on kept adults without changing anything (how often
+is a driven saccade followed by sight and sound together at the fovea; by sense; after sound-driven and
+sight-driven saccades): if it does not tell a saccade to the talker from one to a walker or to nothing, parts
+2 and 4 have no teacher and the outcome must be thought again. Then part 2. Then part 4 with the depth lives.
+
