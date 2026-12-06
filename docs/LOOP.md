@@ -4361,4 +4361,10 @@ Still Kris's own:
   `organic-level-prey-s0..2` (prey2_s*; about 40 min), `organic-level-people-s0..2` (std2_s*; about 40 min).
   Read with out/tmp/read_prey.py. **Next**: read them; the hunger test again on store2 adults
   (out/tmp/probe_hunger.py with the name changed); then sight; the classical controller among prey.
+- 2026-12-06 14:45 **A fault of mine**: the need cell's count in the head's size was added before the size
+  existed, so every life with STORE=1 since 13:13 died at birth (none had been started until 14:42), and my
+  first mend broke experiments/orient_gaze.py for two minutes (written before it was parsed). Mended and
+  parsed; the lives already running had loaded the script before. The store lives run as
+  `organic-level-preystore3-s0..2` (logs out/bench/orient_gaze_store2_s*.log, started 14:44). Rule for me:
+  parse an edited script before writing it, and smoke-test an option after touching its block.
 
