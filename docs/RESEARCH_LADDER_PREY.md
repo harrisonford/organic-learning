@@ -323,3 +323,56 @@ thing pulling the other way. If these heads do feed themselves there, pain and h
 better than I expect. (3) The learned range is narrower in hungry stretches than in fed ones (read from the
 log's course against the range at the end; a proper test with hunger held in copies follows).
 
+## 13. Why sight adds little to the hunt (2026-12-06 12:55)
+
+**Kris (12:25)**: "que la vista no sea útil para cazar está raro igual, no? revisar".
+
+*Read step by step* (out/tmp/probe_prey_sight.py, probe_prey_sight2.py; three adults of the half-buzzing room,
+ears off, four rooms of three minutes each):
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| a prey inside the eye's window, share of the time | 0.09 | 0.09 | 0.06 |
+| (the same room with the head held level and still) | 0.4-0.8 | | |
+| a prey moving in the window passes the map's level | 0.45 | 0.47 | 0.29 |
+| saccades called by sight, a minute | 2.2 | 2.7 | 2.3 |
+| they land within 5 degrees of a prey | 0.27 | 0.22 | 0.18 |
+| after landing, the gaze stays on that prey (median) | 0.00 s | 0.00 s | 0.00 s |
+
+Four things, in the order they bite.
+1. *With its ears off the head does not search.* It stays where it last looked for the whole examination (in
+   one run: neck at -96 degrees, tilted 26 up, the eye still, for over a minute, the prey behind it). The cause
+   is in the fixation zone (organic/orient.py): the fovea's pool and the map's are leaky sums of one rate, so
+   when nothing changes they fall together and keep their order for ever; whichever was ahead when the last
+   thing was seen stays ahead, and the gaze is held on nothing. In the room with people something always
+   moved, and this never showed.
+2. *A prey of this size is at the edge of what the eye counts as standing out*: it passes the level a third
+   to a half of the times it moves in view.
+3. *The saccade goes where the prey was.* Half a second passes between a place standing out and the eye
+   arriving (0.2 s of latency, 0.3 s of burst), and a prey in a bout covers 4 to 14 degrees in that time: a
+   quarter of the saccades called by sight land within 5 degrees of a prey.
+4. *The eye cannot stay on what it has reached.* A prey that goes on moving leaves the fovea at once, and
+   nothing in the head follows it; a prey that stops is no longer seen at all, because the eye sees only
+   change. A second on the prey, which the room asks for a catch, does not happen by sight.
+
+*The first fault mended, and the mend withdrawn* (out/tmp/probe_holdfloor.py; `hold_floor`: the fixation zone
+holds only while the fovea's own pool is active). With it the head moves again with its ears off (neck travel
+170-183 degrees a minute against 38-79) and catches **less**: 0.06, 0.31, 0.31 a minute against 0.50, 0.62,
+0.50; in the dark 0.62, 0.50, 0.69 against 0.69, 0.75, 0.94; with both senses 0.69, 0.81, 1.06 against 0.88,
+1.25, 1.06. Staring at the place where the last thing was sensed is how this head sits and waits, and prey
+come back to where they were; a gaze that wanders off after a silence holds nothing for a second. So the
+floor is left at zero (the head as it always was) and stays as an option. What is wrong is not that it
+holds, but that it holds for ever and facing a wall: giving up should take time and depend on hunger, which is
+what the starved worm and the hungry larva do (they roam; section 3).
+
+*What sight lacks for hunting, against the animals of section 1.* The larva's hunt is a chain of short bouts,
+each aimed again at where the prey now is; its eyes converge on the prey and stay; a small moving dark thing
+has cells of its own (Semmelhack et al. 2014), as the frog's eye has (Lettvin et al. 1959, "What the frog's
+eye tells the frog's brain" [S, from memory]); and a toad that has turned to a prey keeps facing it when it
+stops. Our eye has one kind of sight (change above a level set for a whole room), one kind of saccade (half
+a second, to where the thing was) and no way to stay. Three things would be given by the biology, to be built
+one at a time and read: (a) after a saccade called by sight, the next one toward what still moves near the
+fovea comes sooner (the larva's bouts; a chain, not a new decision each time); (b) a place where something
+was just seen keeps its hold for seconds while nothing else calls (the toad's facing), and gives it up sooner
+when hungry; (c) cells for small dark moving things, with their own level.
+

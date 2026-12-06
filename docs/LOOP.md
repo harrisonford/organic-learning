@@ -4314,4 +4314,14 @@ Still Kris's own:
   out/tmp/read_prey.py <glob>. **Next**: read them (the store's course; minutes empty; the range); the test
   of hungry against fed copies (`hunger_clamp` on kept adults); what holds a gaze against the next sound (the
   fault of the all-buzzing room); the classical controller in the prey room.
+- 2026-12-06 12:55 **Kris (12:25)**: go on; sight not helping the hunt is odd, check it; and explain how hunger
+  and reward sit in the architecture of units. **Read** (docs/RESEARCH_LADDER_PREY.md section 13): with ears
+  off the head does not search (the fixation zone holds for ever on a still scene), a prey passes the map's
+  level a third to a half of the time, saccades land where the prey was, and nothing keeps the eye on it.
+  `hold_floor` built and **left at 0**: with it the head searches and catches less (its stare is its sitting
+  and waiting). **Running**: `organic-store-half-s0..2`, `organic-store-all-s0..2` (12:21; they were born
+  before the floor existed). **Next**: read them at about 13:15; then for sight, one at a time: (a) quicker
+  follow-up saccades toward what still moves near the fovea, (b) a hold that lasts seconds and yields to
+  hunger, (c) cells for small dark moving things; the hunger cell made explicit as a unit with its given
+  modulatory synapses (it is two constants in the code now), and drawn in the architecture figure.
 

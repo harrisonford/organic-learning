@@ -489,7 +489,13 @@ class CollicularHead:
             a = self.dt / 1.0
             self.fix_in = getattr(self, "fix_in", 0.0) + a * (float(e[fov].mean()) - getattr(self, "fix_in", 0.0))
             self.fix_all = getattr(self, "fix_all", 0.0) + a * (float(e.mean()) - getattr(self, "fix_all", 0.0))
-            holding = self.fix_in > self.fix_all
+            # (2026-12-06 12:40) and only while the fovea's pool is itself active (`hold_floor`). Both pools are leaky
+            # sums of the same rate, so in a scene where nothing changes they fall together and keep their order for
+            # ever: whichever was ahead when the last thing was seen stayed ahead, and a head that had last seen
+            # something at its fovea held its gaze there without end (found among prey, most of which are out of
+            # view: with its ears off the adult stared at one place for the whole examination, prey behind it; in
+            # the room with people something always moved). Heads kept before this have no floor and act as they did.
+            holding = self.fix_in > self.fix_all and self.fix_in > getattr(self, "hold_floor", 0.0)
         bump = None
         if getattr(self, "ei_map", False):
             # (2026-12-03 15:06) the map's competition as a circuit, not a formula: each site is an excitatory unit

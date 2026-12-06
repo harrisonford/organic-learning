@@ -133,6 +133,12 @@ class GazeHead:
         # (2026-12-06 06:57) the saccade goes where the map's activity has gathered over its latency (organic/orient.py
         # `sac_sum`): the standard head from this date; heads kept before it have no such attribute and act as they did
         e.sac_sum = 1.0
+        # (2026-12-06 12:40, 12:55) `hold_floor` (organic/orient.py): a floor under the fixation zone's hold, so that it
+        # cannot hold for ever on a scene where nothing changes. Left at 0 (no floor, the head as it always was):
+        # read on three adults among prey, the head with the floor searches more and catches less (sight alone 0.06,
+        # 0.31, 0.31 a minute against 0.50, 0.62, 0.50; in the dark 0.62, 0.50, 0.69 against 0.69, 0.75, 0.94). Holding
+        # the gaze where the last thing was sensed is this head's way of sitting and waiting, and prey come back.
+        e.hold_floor = 0.0
         for k in ("babble_saccades", "fixation_hold", "proprio", "sound_horizon", "sound_yaw_only", "sound_scaling", "saccadic"):
             setattr(e, k, True)
         e.s_mean_rate, e.motor_noise_cv = 0.001, motor_noise_cv
