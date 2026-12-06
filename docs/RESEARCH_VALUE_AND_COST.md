@@ -546,3 +546,44 @@ examined with both senses in rooms with faces, without the answer, with it, and 
 answer to what repeats; and the outcome signal with a face after driven saccades. The statements are those of
 6.6.
 
+### 6.9 Kris's two corrections: the hidden mouth mended; who looks at whom is by chance, as people do (2026-12-06 10:45)
+
+**Kris (about 10:40)**: "arreglar esto, no ser flojos" (the mouth hidden by the body, which I had left), and: explain
+the rules of who faces whom again, "para convencerme que no son fixed rules que no deberían ser fixed".
+
+*The figures.* In the world with faces the head now stands on a neck, clear of the body (the head's middle at
+1.64 m; without faces the figures are as they always were, 1.5 m). The voice comes from that height and the
+labels use it (`head_z()`). With the whole face in view the template, unchanged, answers more and with a wide
+margin (out/tmp/probe_face3.py, the room as built, six rooms):
+
+| the fovea is on | n | answer, mean (middle half) | above the room's 95th percentile (0.41) |
+|---|---|---|---|
+| a person facing the head, 1-2 m | 199 | 0.57 (0.55-0.59) | 1.00 |
+| facing, 2-3.2 m | 94 | 0.59 (0.57-0.61) | 1.00 |
+| turned 45 degrees | 293 | 0.40-0.44 | 0.58-0.76 |
+| from the side | 293 | 0.24-0.29 | 0.00 |
+| from behind | 293 | 0.24-0.29 | 0.00 |
+| the body, not the head | 293 | 0.12 | 0.01 |
+| the room | 879 | 0.32 (0.28-0.36) | 0.05 |
+
+*Who looks at whom.* As first built it was three rules that always held (a listener faces the talker; a talker
+faces one listener for a whole utterance). Kris is right that this should not be fixed: no person does that,
+and a head could lean on a regularity that exists only in our script. Now it is by chance and in glances, with
+what is reported for people in conversation: speakers look at a listener 20-65% of the time, in glances at and
+away of about equal length, and mostly begin an utterance looking away; listeners look at the speaker 30-80%
+of the time, in long gazes broken by short glances away (Kendon 1967, Acta Psychologica 26:22, and the reviews
+that follow it [S]: the ranges were read in a review, the original not opened). In the room
+(organic/sim_room.py `LOOKS`): a talker's glances at and away last 1.5 s on average each, 70 in 100 utterances
+begin looking away; a listener's gazes at the talker last 4 s and the glances away 1.2 s; an averted gaze goes
+30 to 90 degrees to a side; for each utterance one listener is drawn among the others and the head; who walks
+faces where they walk. Measured in a room of three: the talker's face is turned to the head 0.25 of the talk
+time, and a standing listener's to the talker 0.64.
+
+*What is still ours, said plainly.* These are properties of the world, not of the head: the head has no word
+of them, only its fovea and its template. But three choices in them are ours and matter: the middle of the
+reported ranges was taken; the head is addressed as often as any listener; a walker never looks at anyone.
+The way to show that nothing rests on them is to change them and read again: a room where nobody looks at
+the head, and one where looking has nothing to do with talking (`LOOKS` and one line make either). If the head
+learns from faces the same in all three, it leans on something else; if what it learns follows the room, it is
+learning the room. And the last word is a world nobody scripted: the recordings of real rooms.
+

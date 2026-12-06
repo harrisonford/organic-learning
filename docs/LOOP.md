@@ -4221,4 +4221,11 @@ Still Kris's own:
   **Next**: read the three; if the face answer holds the gaze on a talker who faces the head and the outcome
   signal is no longer rare, build part 2 (the three weights) and part 3's outcome, then lives raised with
   faces beside lives without; the Doc's first sets when the standard lives end (about 11:45).
+- 2026-12-06 10:45 **Kris (about 10:40)**: mend the hidden mouth; the facing rules must not be fixed rules.
+  Done (RESEARCH_VALUE_AND_COST.md 6.9): heads on necks in the world with faces (`head_z()` 1.64 m; the
+  template now answers 0.57-0.59 to a facing person, 0.24-0.29 from the side or behind, 0.32 to the room);
+  looking is by chance and in glances with the proportions reported for conversation (`LOOKS`). The first
+  face probes were stopped (old figures) and started again: `organic-probe-faceshead2-s0..2` (logs
+  out/bench/probe_faces_head_s*.log; about 25 min). **Next**: read them; the two control rooms (nobody looks
+  at the head; looking unrelated to talking) as options before any life with faces; then as the 10:38 entry.
 
