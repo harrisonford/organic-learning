@@ -233,7 +233,7 @@ error with the camera on is under 8 degrees when prey are caught at all. If adul
 camera on, the eye does not see prey of this size, and that is the first thing to read (the sites are 3.75
 degrees apart; a prey at 2 m is 3.4 degrees wide).
 
-## 11. Built: the store of energy and hunger; a first look at whether the eye sees prey (2026-12-06 11:52)
+## 11. Built: the store of energy and hunger; a first look at whether the eye sees prey (2026-12-06 11:50)
 
 **Kris (11:45)**: go on with the store of energy and hunger.
 
