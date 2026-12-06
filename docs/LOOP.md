@@ -4418,7 +4418,7 @@ Still Kris's own:
   Kris. Nothing runs. **Next**: the optometrist's test (head still, one prey at a known place stepping or
   moving in a known way; the map's seen centre against the true place at each step), then one cause at a
   time; PAPER_DATA_V2 on the head with its reflexes; the external review's points.
-- 2026-12-06 18:12 **The eye's sites read one point of the picture each** (docs/RESEARCH_LADDER_PREY.md
+- 2026-12-06 18:11 **The eye's sites read one point of the picture each** (docs/RESEARCH_LADDER_PREY.md
   section 25): found with the new controlled examination, experiments/orient_eye_exam.py. Mend as an option:
   `sub_n` x `sub_n` points a site, pooled by the largest (SUBUNITS=3 SUB_POOL=max); pooled by the mean is
   worse than a point. **Running** (out/tmp/tick1822.sh, started 18:09): twelve paired lives, seeds 6-8,

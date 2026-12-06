@@ -912,7 +912,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   is not shown (it settles at one or two steps; no gain in prey caught; off). Saccades called by sight are
   few and misaimed: within 5 degrees of a prey in four of ten. **Nothing for the paper; a limit to state if
   the prey rung is written: this head hunts by ear and sight adds a third of a prey a minute.**
-- **2026-12-06 18:12 (docs/RESEARCH_LADDER_PREY.md section 25).** *The eye's sites read one point each.*
+- **2026-12-06 18:11 (docs/RESEARCH_LADDER_PREY.md section 25).** *The eye's sites read one point each.*
   Found by a controlled examination (one prey on a scripted path): a prey moving at ordinary speeds was seen
   on four or five steps in ten and a half-second bout called a saccade one time in ten. With each site
   reading its field at 3 x 3 points pooled by the largest (the retina's rectified subunits) the same prey is

@@ -877,7 +877,7 @@ from the gaze 0.2 s after the launch (the landing).
 that steps or moves in a known way, and at each step the map's seen centre against the prey's true place
 (experiments/…: to write). Then one cause at a time.
 
-## 25. The eye examined: each site read one point of the picture (2026-12-06 18:12)
+## 25. The eye examined: each site read one point of the picture (2026-12-06 18:11)
 
 experiments/orient_eye_exam.py (results out/bench/orient_eye_exam.jsonl): a kept adult, free to act and
 learning nothing, with one silent prey 1.5 m away on a scripted path; at every step the place where what it
@@ -903,7 +903,9 @@ sees stands out (the eye's own reading) against the prey's true place. Three adu
   seen through four steps running, and so a bout of half a second calls a saccade in one trial of ten or
   none. Fast prey call one at once and it lands where the prey was six steps before.
 - A prey that is still is not seen at all: this eye answers to change. That is as it should be at this scale
-  (the frog starves among flies that do not move: Lettvin et al. 1959 [S, from memory]).
+  (the frog's "bug detectors" answer to a small dark thing that enters the field, stops and moves again, and
+  "a form deprived of movement seems to be behaviorally meaningless": Lettvin, Maturana, McCulloch & Pitts
+  1959, Proc. IRE 47:1940 [V, the paper and lecture notes on it]).
 
 *Why.* Each of the map's 160 sites read the picture at **one point** at its centre, under a degree wide, the
 sites 3.75 degrees apart. A thing 3 to 5 degrees wide changes the light at such a point only when one of its
@@ -913,7 +915,11 @@ every life so far saw through it.
 *The mend, an option* (organic/orient.py `sub_n`, `sub_pool`; SUBUNITS, SUB_POOL): a site reads its field at
 3 x 3 points spread over it, each point's change is taken by itself, and the site pools them. The retina's
 transient cells do this: they sum rectified subunits and so answer to movement anywhere inside their field
-(Victor & Shapley 1979; Demb et al. 2001 [S, from memory, to verify]). Read on the same examination:
+(the cat's Y cells have a nonlinear pathway of rectified subunits beside the linear one: Victor & Shapley
+1979, J Gen Physiol 74:671 [V, abstract]; in the mammal's brisk-transient cell the subunits are rectifying
+bipolar cells: Demb, Zaghloul, Haarsma & Sterling 2001, J Neurosci 21:7447 [V, abstract]). Those cells *sum*
+their subunits; summed and divided by their number a small thing fell under this map's threshold, and the
+largest subunit is what is used here, which is our choice and not the retina's rule. Read on the same examination:
 
 | | a point | 3 x 3, the mean | 3 x 3, the largest |
 |---|---|---|---|
@@ -933,7 +939,7 @@ transient cells do this: they sum rectified subunits and so answer to movement a
   following) when the prey came in the bout trials, and read nothing there: a head busy with its own
   movement does not see, as before.
 
-## 26. Lives with receptive fields, paired (2026-12-06 18:12; running)
+## 26. Lives with receptive fields, paired (2026-12-06 18:11; running)
 
 out/tmp/tick1822.sh, twelve lives started together at 18:09, seeds 6-8: among prey with fields
 (`organic-fields-prey-s6..8`, logs orient_gaze_prey3f_s*.log) and without (`-preyoff-`, prey3p), among people

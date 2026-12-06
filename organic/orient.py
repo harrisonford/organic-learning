@@ -1089,7 +1089,8 @@ class Reafference:
             # in ten (experiments/orient_eye_exam.py). Here the field is read at sub_n x sub_n points spread over
             # it, each point's change is taken by itself, and the site pools them (`sub_pool`: their mean, or the
             # largest): the retina's transient cells pool rectified subunits and so answer to movement anywhere
-            # inside their field (Victor & Shapley 1979; Demb et al. 2001). Heads kept before read points, as they did.
+            # inside their field (Victor & Shapley 1979; Demb et al. 2001; they sum the subunits: taking the largest is
+            # our choice, the mean lost small things under the map's threshold). Heads kept before read points, as they did.
             ux, uy = np.unique(np.round(dx, 3)), np.unique(np.round(dy, 3))
             px = float(np.median(np.diff(ux))) if len(ux) > 1 else 3.75
             py = float(np.median(np.diff(uy))) if len(uy) > 1 else px
