@@ -1259,3 +1259,55 @@ pruned away where it carries nothing, the head has for the first time removed a 
 it is kept and still costs nothing or helps, it is at least no burden. (4) The eye's place is still not
 compensated (the lessons are the same). If (1) fails, the fault is not in the rule and the next reading is of
 what the units between answer to (their drive is a random sum over 240 cells with the owl's ears).
+
+### D18, read (2026-12-06 04:08): one rule for every synapse does not take the cost away
+
+Twelve lives (out/tmp/scafcentre_lives.sh; gaze on the talker in the dark, whole / the units between cut / the
+direct route cut; the units' synapses onto the sites left of those born):
+
+| | seed 0 | seed 1 | seed 2 | synapses left |
+|---|---|---|---|---|
+| levels | 0.23 / 0.28 / 0.20 | 0.25 / 0.30 / 0.17 | 0.21 / 0.29 / 0.14 | 4,670-4,950 of 5,650-5,700 |
+| owl's ears | 0.20 / 0.24 / 0.11 | 0.17 / 0.26 / 0.13 | 0.24 / 0.30 / 0.11 | 4,560-5,080 of 5,730-5,780 |
+| levels, eye's place | 0.28 / 0.27 / 0.15 | 0.14 / 0.23 / 0.09 | 0.22 / 0.29 / 0.15 | 4,680-5,000 |
+| owl's ears, eye's place | 0.11 / 0.28 / 0.09 | 0.25 / 0.30 / 0.17 | 0.17 / 0.26 / 0.11 | 3,890-4,740 |
+
+All four statements of 03:10 failed. (1) Cutting the units between still raises gaze, in eleven lives of
+twelve, by 0.04 to 0.17 (more than before, not less). (2) The owl's ears with the scaffold are at 0.17-0.24, not
+back at 0.28-0.30. (3) Fewer synapses are pruned, not more (then 2,000-2,700 were left): as departures the units
+give synapses of both signs and larger size, and fewer fall under 2% of a site's strongest. (4) was not read
+(the eye's place is closed). So the cause of the cost is not that the two kinds of synapse were taught by two
+rules; `centre` stays in the code as an option, off.
+
+### D19. Looking for why a second route costs (2026-12-06 04:08; in progress)
+
+Three readings offline on the moments kept for D17 (the read-out as the head does it, lessons with a life's
+properties and lessons that cover the eye's places, the test with the eye even):
+
+- *The static read-out shows little of the cost* (out/tmp/probe_zscore.py). With a life's lessons, whole
+  against the same read-out with the units cut: from 0.03 over to 0.03 under (0.60-0.69 against 0.60-0.67),
+  whether the units reach the sites as they are, as departures, or as departures in units of their own spread;
+  in the lives the cut gained 0.04-0.17. Yet the units' part is nine tenths of what reaches a site (their
+  activity is held to a norm of one; the direction cells' departures are small), falling to four or five
+  tenths as departures. So in a kept, still map the second route is at most a small burden; most of the cost
+  is made in the living head (its own lessons, its closed loop in the dark, or the units' thresholds and the
+  cells' running means, which move with the sound).
+- *Teaching the units only what the direct route leaves unexplained* (out/tmp/probe_cascade.py: the units'
+  synapses taught by their input times the place sight says minus the place the direct route's own answer
+  peaks at, lesson by lesson; meant to let a route that says nothing new stay small and be pruned). It fails
+  as built: the direct route's answer is at the lesson's very site in 3-5% of lessons, so nearly every lesson
+  is "unexplained", the units learn as much as before plus a push away from the direct answer, and the whole
+  falls (0.56-0.62 against 0.61-0.65). A comparison of sharp peaks is too strict a test of agreement.
+- (D17, above) ridge and the one-pass difference rule: no better with a life's lessons.
+
+*Running* (out/tmp/probe_bscale.py, started 04:08, on the kept adults scaf64_s0..2 and scafOwl_s0..2;
+out/bench/probe_bscale_*.log): the dark examination with the units' synapses onto the sites scaled by 0, 1/4,
+1/2, 1, 2 and with the units' rows shuffled. If the cost grows with the weight and is the same with the rows
+shuffled, the route adds noise to the answer and its size alone does the harm; if shuffling makes it worse,
+the route says something, and what it says pulls the eye somewhere in particular (to be read next: where).
+
+*Where this leaves depth on this rung.* Given a longer route between the ears and the map, the head does not
+use it (D7-D12), cannot be taught the one job found for it by a life's lessons (D17), and is the worse for
+having it (twenty-three of the twenty-four lives of 02:06 and 03:10), which its pruning does not see. The survey (E) had
+said an animal keeps a dispensable route; it did not say the route would cost. Until the cost is understood no
+later rung should be built on the scaffold: every later rung adds routes.

@@ -794,4 +794,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   onto a site were taught by two rules). **For the paper, nothing changes**; the sentence in the limits may
   say that the head, given a longer route, keeps it even when it costs, and that its pruning does not see cost.
   **Not to be said** until the lives of 03:10 are read: that one rule mends it, or that the head removes a route.
+- **2026-12-06 04:09, read (docs/RESEARCH_DEPTH.md D18 read, D19).** One rule for every synapse onto a site did
+  not take away the cost of the route through the units between (the cut still gains 0.04-0.17 in eleven lives
+  of twelve). **May be said in the limits**: given a longer route on this rung, the head does not use it, a
+  life's lessons cannot teach it the one job found for it, and it is the worse for having it; its pruning (by
+  weight) does not see that. **Not to be said**: why (under study), or that any rule of ours removes a route.
 

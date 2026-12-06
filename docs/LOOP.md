@@ -4030,4 +4030,15 @@ Still Kris's own:
   if the route is pruned or stops costing, the same on the 128-unit scaffold and the lesion of D10; then the
   choice left open at 02:10 (the neck bringing the eye back to the middle, or a later rung); the plug's
   weights on the two kinds of cell; the morning report to Kris.
+- 2026-12-06 04:09 Read the twelve lives of 03:10 (RESEARCH_DEPTH.md D18, read): all four statements failed; the
+  cut of the units between still raises gaze (eleven of twelve, 0.04-0.17), fewer synapses pruned.
+  `centre` stays as an option, off. Offline (D19): the static read-out shows little of the cost
+  (out/tmp/probe_zscore.py); teaching the units by what the direct route leaves unexplained fails as built
+  (out/tmp/probe_cascade.py). **Running** (started 04:08, about 15 min): `organic-probe-bscale-scaf64-s0..2`,
+  `organic-probe-bscale-scafOwl-s0..2` (out/tmp/probe_bscale.py; logs out/bench/probe_bscale_*.log): dark with
+  the units' synapses scaled 0, 1/4, 1/2, 1, 2 and rows shuffled. **Next**: read them (graded with weight? the
+  same when shuffled?); then where the route pulls the eye (the map's peak with each route, over sites); no
+  later rung on the scaffold until the cost is understood. Still open from 02:10: the neck bringing the eye
+  back to the middle; a later rung (height from the outer ear's spectrum; which of two moving things sounds);
+  the plug's weights on the two kinds of cell; the morning report to Kris.
 
