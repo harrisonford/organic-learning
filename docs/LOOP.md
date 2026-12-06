@@ -4367,4 +4367,14 @@ Still Kris's own:
   parsed; the lives already running had loaded the script before. The store lives run as
   `organic-level-preystore3-s0..2` (logs out/bench/orient_gaze_store2_s*.log, started 14:44). Rule for me:
   parse an edited script before writing it, and smoke-test an option after touching its block.
+- 2026-12-06 15:37 Read the nine lives with the reflexes of posture (docs/RESEARCH_LADDER_PREY.md section 18):
+  among prey adults catch 1.31-1.62 a minute (0.88-1.25 before), height error 5-6 degrees; with a store no
+  life is ever empty and the range ends inside the orbit (21.0, 14.9, 14.6); among people the height error
+  is 10 degrees but **the bearing in the dark is 0.41, 0.28, 0.35** (0.37-0.44 before): not decided by three
+  lives. **Running** (out/tmp/tick1537.sh, started 15:35-15:37): `organic-pair-with-s3..5` and
+  `organic-pair-without-s3..5` (paired lives among people, about 40 min; logs orient_gaze_std2_s3..5.log,
+  orient_gaze_std2off_s3..5.log), `organic-probe-posture3-s0..2` (about 10 min; out/bench/probe_posture3_s*.log),
+  `organic-probe-hunger2-s0..2` (about 25 min; out/bench/probe_hunger2_s*.log). **Next**: read them against
+  section 19's statements; if the reflexes cost bearing, find which of the two and mend it before the
+  standard head's lives are re-run; then sight in the hunt; the classical controller among prey.
 

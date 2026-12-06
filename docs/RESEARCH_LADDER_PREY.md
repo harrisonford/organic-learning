@@ -556,3 +556,48 @@ themselves as before or better (no life empty more than 3 minutes) ; among peopl
 adults given them, the reflexes change what a life learns (the eye's map is taught by its own saccades, and
 these now include ones that go to the middle), and that is read from the maps.
 
+*Read (15:36).* Nine lives of the head with its two reflexes of posture (both senses / camera dark; the
+control is the dark with the ears in another room):
+
+| | caught a minute | bearing | height error (degrees) | control, caught |
+|---|---|---|---|---|
+| among prey, seed 0 | 1.62 / 1.38 | 0.45 / 0.62 | 5 / 7 | 0.31 |
+| seed 1 | 1.31 / 0.75 | 0.53 / 0.65 | 6 / 8 | 0.12 |
+| seed 2 | 1.56 / 1.00 | 0.47 / 0.38 | 6 / 9 | 0.31 |
+| among prey with a store, seed 0 | 1.25 / 0.69 | 0.47 / 0.34 | 6 / 8 | 0.50 |
+| seed 1 | 1.19 / 0.69 | 0.53 / 0.62 | 6 / 8 | 0.31 |
+| seed 2 | 1.50 / 0.88 | 0.46 / 0.54 | 6 / 8 | 0.38 |
+| among people, seed 0 | | 0.39 / 0.41 | 8 / 10 | (bearing 0.08) |
+| seed 1 | | 0.27 / 0.28 | 8 / 10 | (0.11) |
+| seed 2 | | 0.36 / 0.35 | 8 / 10 | (0.13) |
+
+- *Among prey*: held. Adults catch 1.31-1.62 a minute with both senses (0.88-1.25 in the lives without the
+  reflexes, section 12) and their height error is 5-6 degrees (10-23). Newborns catch 0.5-0.7.
+- *With a store*: held. No life is ever empty (up to 3 minutes before); 70 to 86 prey eaten in ninety
+  minutes; the store ends at 0.87-0.95. The eye's range ends at 21.0, 14.9 and 14.6 degrees (22.0, 16.0, 17.4
+  before): inside the orbit again.
+- *Among people*: the height error held (10 degrees in the dark, against 21-50), **the bearing did not**:
+  0.41, 0.28 and 0.35 in the dark against 0.37-0.44 in the seven lives before. One life is well under the
+  earlier range and its neck travels less (490 degrees a minute against about 800). Three lives against
+  seven raised at another time say nothing by themselves (a seed names a life, it does not repeat it), so:
+
+## 19. Is the bearing among people lower with the reflexes? Paired lives, and the new adults without them (2026-12-06 15:37; running)
+
+- `organic-pair-with-s3..5` and `organic-pair-without-s3..5` (out/tmp/tick1537.sh): six lives among people
+  started together, three with the two reflexes and three with LEVEL=0 RECENTRE_V=0 (logs
+  out/bench/orient_gaze_std2_s3..5.log and orient_gaze_std2off_s3..5.log).
+- `organic-probe-posture3-s0..2` (out/tmp/probe_posture3.py): the three adults of section 18 examined as
+  they are and with both reflexes taken away.
+- `organic-probe-hunger2-s0..2` (out/tmp/probe_hunger2.py): hungry against fed copies again (section 15), on
+  the store adults whose gaze is level.
+
+Stated before. *Paired lives*: the group with the reflexes has a height error under 15 degrees and the group
+without over 20; the mean bearing in the dark of the group with them is not more than 0.03 under the other's.
+If it is lower by more, the reflexes cost bearing over a life and the examination of the adults says where:
+if taking the reflexes away at the examination brings the bearing back, the cost is in the acting (the
+neck's return to level or the eye's return to the middle takes time from turning); if it stays, the life
+learned less with them. *Hunger*: with the gaze level in every copy, the copy held hungry makes more driven
+saccades a second than the copy held fed in three of three (the need cell lowers what it takes to call one),
+and the range of the fed copy is at least the hungry one's in three of three; no statement on prey caught
+(more saccades can break the second of holding that a catch needs).
+
