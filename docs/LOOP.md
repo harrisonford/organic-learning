@@ -4455,4 +4455,12 @@ Still Kris's own:
   `-without-s20..22` (to about 21:05), `organic-v3-people-s10..13` (the standard life and the swap; to about
   22:00). **Next**: read them against section 28; a poorer prey world for the store (state the parameter
   once); the next sets of PAPER_DATA_V2.
+- 2026-12-06 20:42 Read section 28 (docs/RESEARCH_LADDER_PREY.md): **anticipation is learned in every head
+  with the lead, in proportion to its weight** (nine heads: 2.7-10.4 degrees from a fast prey at landing
+  against 10.0-11.2 without); the weight differs between lives and was still rising at an hour; prey caught
+  do not follow it. Read the first two sets on the standard head (docs/PAPER_DATA_V2.md): the standard life
+  among people, seven lives, 0.38 in the dark; the swap back in four of four by 120 minutes. **Running**:
+  `organic-probe-lead-ages-s20..22` (the lead to four hours; to about 22:00). **Next**: read it against
+  section 30; ask Kris whether a strike (the gaze on the prey at landing) should count as a catch; a poorer
+  prey world for the store; the next sets of PAPER_DATA_V2 (the curve, raised blind and deaf, the bodies).
 

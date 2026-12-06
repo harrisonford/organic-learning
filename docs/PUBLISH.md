@@ -932,4 +932,15 @@ organic learner behaves and what each part does, measured honestly, not a score.
   adults and lives from birth are running. **A candidate result for the prey rung (an ability that is
   learned, measured by where the gaze lands), not yet shown on three.** The earlier "not shown" (17:42)
   rested on prey caught and on landings read at the wrong moment: withdrawn.
+- **2026-12-06 20:42 (docs/RESEARCH_LADDER_PREY.md section 28; docs/PAPER_DATA_V2.md).**
+  1. *Anticipation is learned.* Nine heads with the lead all land nearer a fast prey than their pairs
+     without (2.7-10.4 degrees against 10.0-11.2), in proportion to the weight each has learned (0.4 to 4.1
+     steps); four of nine land within 5 degrees in more than half their saccades, none of the nine without.
+     Not yet reliable between lives; the weight to four hours of life is running. **May be said as: the
+     ability appears with experience and is graded; not as: the head anticipates.** Prey caught do not
+     follow it (the room's rule cannot see it): say so.
+  2. *The first two sets on the standard head of 18:59*: the standard life among people, seven lives, 0.38
+     in the dark (0.33-0.44), control 0.05-0.10, height error 9-13 degrees; the ears swapped, back in four
+     of four by 120 minutes (0.38-0.41), none by 30. **These two may replace the Doc's numbers for the
+     standard life and the swap; the Doc is edited when the remaining sets of the abstract are in.**
 

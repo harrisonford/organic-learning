@@ -64,8 +64,8 @@ the paper without its set run again.** With every bearing the height error is re
 
 | set | state on the standard head of 18:59 |
 |---|---|
-| the standard life (people), by sense, with the control | 3 read (std3f_s6..8: dark 0.41, 0.33, 0.38; both senses 0.41, 0.32, 0.45; control 0.06-0.10; height error 9-13 degrees); 4 running with the swap (`organic-v3-people-s10..13`, std4_s*) |
-| ears swapped to 120 minutes | 4 running (the same lives) |
+| the standard life (people), by sense, with the control | **7 read** (std3f_s6..8, std4_s10..13): dark 0.41, 0.33, 0.38, 0.44, 0.35, 0.40, 0.38 (mean 0.38); both senses 0.32-0.45; control 0.05-0.10; height error in the dark 9-13 degrees; by sight alone (ears off) 0.11-0.19 |
+| ears swapped to 120 minutes | **4 read** (std4_s10..13): at once 0.01-0.03; after 10 and 30 min 0.01-0.02; after 60 min 0.19, 0.32, 0.36, 0.25; after 120 min 0.40, 0.38, 0.40, 0.41: back in four of four by 120 minutes, none by 30 |
 | prey, half buzzing, by sense, with the control | 3 read (prey3f_s6..8: both senses 1.44-2.62 a minute, ears off 1.06-1.56, dark 0.81-0.94, control 0.25-0.31) |
 | prey with a store and hunger, the range learned | 3 read (store3_s10..12: 2.00-2.38 a minute, never empty, the store full and the range at its stop: the world is too rich for this head, docs/RESEARCH_LADDER_PREY.md section 29); to run again in a poorer world |
 | the typical controllers among prey | read (experiments/orient_baselines_prey.py; they do not use the head) |

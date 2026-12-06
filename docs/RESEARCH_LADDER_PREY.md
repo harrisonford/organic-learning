@@ -1108,3 +1108,66 @@ cell's): nothing narrows the range. The economy of section 14 (0.05 of the store
 that caught half as much. To read hunger on this head the world must be poorer (fewer prey, or less in each):
 a parameter of the world, to be set once and stated, not tuned to a result.
 
+## 28 read: anticipation is learned in every head, as far as its weight has grown (2026-12-06 20:42)
+
+*Three more adults* (`organic-probe-lead3-s10..12`: raised with a store, thirty more minutes in two copies,
+without the lead / with it, the steadier lesson):
+
+| | seed 10 | seed 11 | seed 12 |
+|---|---|---|---|
+| the lead every five minutes (steps) | 1.4, 2.2, 3.1, 2.1, 2.1, **3.4** | 3.3, 1.5, 2.5, 1.4, 2.0, **1.6** | 1.3, 2.2, 4.2, 3.0, 1.2, **2.4** |
+| prey crossing at 40 degrees a second: distance at landing | 10.1 / **2.7** | 11.2 / 7.0 | 10.3 / **4.8** |
+| ... landings within 5 degrees | 0.00 / 0.75 | 0.00 / 0.07 | 0.00 / 0.53 |
+| a second at 40, then rest: landings within 5 degrees | 0.04 / 0.91 | 0.09 / 0.34 | 0.06 / 0.62 |
+| crossing at 10: landings within 5 degrees | 0.95 / 0.73 | 0.92 / 0.90 | 0.95 / 0.88 |
+| all conditions: landings within 5 degrees | 0.54 / 0.76 | 0.55 / 0.69 | 0.52 / 0.76 |
+| in the wild: prey caught a minute, both senses | 2.12 / 1.69 | 1.44 / 2.31 | 2.00 / 1.50 |
+
+*Three lives with the lead from birth against three without, started together* (`organic-lead-lives-*`):
+
+| | seed 20 | seed 21 | seed 22 |
+|---|---|---|---|
+| the lead at 30 and at 60 minutes of life (steps) | 1.0, **1.3** | 2.0, **2.5** | 1.9, **3.9** |
+| prey crossing at 40: distance at landing (the life without / with) | 10.3 / 7.7 | 10.3 / 5.0 | 10.0 / **3.3** |
+| ... landings within 5 degrees | 0.00 / 0.00 | 0.00 / 0.50 | 0.00 / 0.75 |
+| a second at 40, then rest: landings within 5 degrees | 0.00 / 0.05 | 0.00 / 0.59 | 0.00 / 0.90 |
+| all conditions: landings within 5 degrees | 0.55 / 0.61 | 0.53 / 0.73 | 0.64 / 0.74 |
+| prey caught a minute, both senses | 1.25 / 0.75 | 2.12 / 2.50 | 1.25 / 0.88 |
+| by sight alone | 1.38 / 1.44 | 1.44 / 1.25 | 1.62 / 1.38 |
+
+Against what was stated: the lead between 2 and 6 steps in three of three **failed** twice (two of three each
+time: 1.6 and 1.3); it did not fall by more than a step between its last readings (held); landings on prey
+crossing at 40 within 5 degrees in more than half, in at least two of three: **held** for the adults (0.75,
+0.53), **failed** for the lives (0.75, and 0.50 which is not more than half); over all conditions the share
+within 5 degrees is higher with the lead in six of six; prey caught are **not** more with the lead (one
+adult of three; the lives' means 1.38 against 1.54): section 27's hint does not repeat.
+
+**What nine heads say together.** Every head with the lead lands nearer a fast prey than its pair without
+(2.7 to 10.4 degrees against 10.0 to 11.2), and by how much follows the weight it has learned:
+
+| lead learned (steps) | 0.4 | 1.3 | 1.6 | 2.1 | 2.4 | 2.5 | 3.4 | 3.9 | 4.1 |
+|---|---|---|---|---|---|---|---|---|---|
+| distance from a prey crossing at 40 degrees a second, at landing (degrees) | 10.4 | 7.7 | 7.0 | 6.3 | 4.8 | 5.0 | 2.7 | 3.3 | 4.7 |
+
+- The ability is there and it is learned: nothing of it at birth, a weight that grows with lessons, and a
+  gaze that lands where the prey will be in proportion to it. It is not yet reliable: the weight differs
+  between lives (0.4 to 4.1 after thirty to sixty minutes) and moves by a step or two within ten minutes.
+- At slow speeds the lead costs a little (crossing at 10: within 5 degrees 0.73-0.90 against 0.92-0.95): the
+  drift of a slow thing is under a site a step and is read noisily.
+- **Prey caught do not follow anticipation**, as Kris supposed: the room's rule wants the prey within 5
+  degrees for a second, and a prey moving at 40 degrees a second leaves that in a quarter of a second
+  wherever the gaze landed. Animals at this scale strike at the place foreseen (the salamander's tongue);
+  this head lands there and has nothing to do next. The catch stays as the room's rule; landings are
+  reported beside it. Whether a strike should count (the gaze on the prey at landing) is a rule of the world
+  and Kris's to say.
+- In the three lives the weight was still rising at an hour (1.0 to 1.3, 2.0 to 2.5, 1.9 to 3.9):
+
+## 30. The lead over a longer life (2026-12-06 20:42; running)
+
+`organic-probe-lead-ages-s20..22` (out/tmp/tick2043.sh): the three adults raised with the lead live on in one
+room to two hours and to four; the weight every ten minutes; the controlled examination at each age (logs
+out/bench/probe_lead_ages_s*.log, probe_anticipate5_s*_age120.log / _age240.log; about 80 min). *Stated
+before*: at four hours the weight is higher than at one in three of three and over 2 steps in three of
+three, and the gaze lands under 5 degrees from a prey crossing at 40 degrees a second in three of three.
+If the weight only wanders, the lesson is too noisy to settle and the lesson is what to work on.
+
