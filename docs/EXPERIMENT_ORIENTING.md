@@ -2852,7 +2852,7 @@ before a saccade and then goes where the map's answer stands at that last moment
 only count time. In the colliculus activity builds at a place of the map before a saccade there (Munoz &
 Wurtz 1995; Dorris, Pare & Munoz 1997) and the saccade's vector is the average of the active population (Lee,
 Rohrer & Sparks 1988); that the endpoint follows activity summed over the latency is our reading of the two
-together, not a finding (docs/RESEARCH_DEPTH.md, literature checked 2026-12-06 06:08). With the map's
+together, not a finding (docs/RESEARCH_DEPTH.md, literature checked 2026-12-06 06:07). With the map's
 answer summed at each site while the eye is at rest: 0.30, 0.33, 0.27 against 0.29, 0.25, 0.21; summed with a
 leak: 0.33, 0.30, 0.30; with the neck waiting and the reflex at 0.75: 0.27, 0.31, 0.22 against 0.25, 0.22, 0.23.
 

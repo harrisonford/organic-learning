@@ -526,7 +526,7 @@ class CollicularHead:
                     # Dorris & Munoz 1998), prelude activity tells which saccade is chosen (Glimcher & Sparks 1992), and
                     # the saccade's vector is the average of the whole active population (Lee, Rohrer & Sparks 1988).
                     # That the endpoint is set by activity summed over the latency is our reading of these together,
-                    # not a finding (literature checked 2026-12-06 06:08, docs/RESEARCH_DEPTH.md). Before, the four
+                    # not a finding (literature checked 2026-12-06 06:07, docs/RESEARCH_DEPTH.md). Before, the four
                     # steps of the latency only counted time and the last step's answer alone chose the place.
                     # `sac_sum`: what is kept of the gathered activity from one step to the next (1: all of it).
                     self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w

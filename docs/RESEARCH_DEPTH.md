@@ -1368,7 +1368,7 @@ alone, sharp and graded, above) all read worse than coincidence with the few hun
 the question is as much how many lessons a life has as which rule; neither is to be changed in the paper's
 head without Kris.
 
-### Literature checked (2026-12-06 06:08; a search agent with generic queries; [V] abstract or full text read)
+### Literature checked (2026-12-06 06:07; a search agent with generic queries; [V] abstract or full text read)
 
 - *Blocking.* Kamin 1969, "Predictability, surprise, attention, and conditioning", in Campbell & Church (eds),
   Punishment and Aversive Behavior, pp. 279-296 (a book chapter [S]); Rescorla & Wagner 1972, in Black & Prokasy
