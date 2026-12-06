@@ -40,6 +40,13 @@ BODY_BORN = dict(BODY)
 # McAlpine, Jiang & Palmer 2001; Grothe & Pecka 2014). Given, as the brainstem is; nothing here is learned.
 EARS = {"taus": None}
 
+# (2026-12-05 23:28; docs/RESEARCH_DEPTH.md D16) How a talker moves while talking. "steady": the head bobs 2 cm at 4 Hz
+# whatever is being said (every result before this). "voice": the head rises and falls with the loudness of the
+# voice over the last tenth of a second, up to 3 cm, as a talker's mouth and head do (the mouth's opening follows the
+# speech envelope at 2-7 Hz: Chandrasekaran et al. 2009; the head's movement follows loudness and pitch: Munhall et
+# al. 2004). A property of the world, not of the head; it gives sight and sound something that goes together in time.
+WORLD = {"nod": "steady"}
+
 
 def ear_code(kind, n_owl=13, span=0.6e-3):
     if kind in (None, "", "0", "levels"):
@@ -251,6 +258,8 @@ class SimRoom:
                             break
                     self.goal[i], self.wait[i] = g, (self.rng.uniform(0.5, 2) if self.scene == "conflict" else self.rng.uniform(2, 10))
             nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if (i == self.talker and self.nod) else 0.0  # a speaker's head moves as they talk
+            if nod and WORLD["nod"] == "voice":
+                nod = 0.03 * min(1.0, getattr(self, "env", 0.0) / (getattr(self, "env_top", 0.0) + 1e-9))
             self._place(i, self.pos[i][0], self.pos[i][1], nod)
 
     def _talk(self):
@@ -267,6 +276,9 @@ class SimRoom:
             return -1, np.zeros(n, np.float32)
         chunk = self.utt[self.upos: self.upos + n]
         self.upos += n
+        loud = float(np.sqrt(np.mean(chunk ** 2))) if len(chunk) else 0.0  # for a talker who moves with the voice (WORLD)
+        self.env = 0.5 * getattr(self, "env", 0.0) + 0.5 * loud
+        self.env_top = max(0.9995 * getattr(self, "env_top", 0.0), self.env)
         who = self.talker
         if self.upos >= len(self.utt):
             self.utt, self.pause = None, self.rng.uniform(0.4, 3.0)

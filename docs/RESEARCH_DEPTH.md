@@ -965,3 +965,35 @@ by every saccade. Tried again here with the mended head, in the head's columns (
 limit, the map's "within 15 degrees" should rise toward 0.7 and the gaze on the talker in the dark with it; if
 synchrony picks no better than the strongest change (the talkers here only nod while they talk), nothing changes
 and the teacher's choice has to be read moment by moment.
+
+### D16. The teacher, read moment by moment; three mends running (2026-12-05 23:30)
+
+*More lives of the ears with timing* (head-centred map; dark / control): the owl's code on seeds 3-5: 0.35 / 0.09,
+0.29 / 0.13, 0.29 / 0.09; with the first three (0.33, 0.36, 0.28) six lives average 0.32 against 0.28 for levels
+with the same map: three lives at 0.33-0.36, three at 0.28-0.29. The mammal's code: 0.27 / 0.07, 0.30 / 0.08, 0.33
+/ 0.12. A small gain from the owl's code, in half the lives.
+
+*The teacher by synchrony, first form* (D15): much worse, 0.16, 0.14, 0.16 in the dark (controls 0.08-0.11), the
+sound's map at chance (side right 0.54-0.59). Read moment by moment on two adults (out/tmp/probe_teacher.py): it
+taught four to nine times as often as the strongest change does and pointed at the talker in 0.26 and 0.16 of its
+lessons (the strongest change: 0.44 and 0.55), at nobody in 0.64-0.71. Two causes found: its gate let anything
+through, and **there was nothing in this world for it to find**: the talkers' heads bobbed 2 cm at 4 Hz whatever
+they were saying, so nothing seen went up and down with the voice.
+
+*The strongest-change teacher, read* (out/tmp/probe_teacher2.py; two adults, 15 minutes each): the map gets a
+lesson on 2-3% of steps (300-500 in 15 minutes). The taught column is within 10 degrees of some person in 0.68-0.71
+of lessons and within 20 in 0.9: it points at people. At the talker (within 10 degrees) in 0.43 and 0.56; more
+than 20 degrees from the talker in 0.37: it is teaching the place of someone walking. And 40-45% of lessons fall
+while the neck is still coasting after a move (the gate was on the neck's command, not on the turn it feels),
+where the talker is hit 0.35 and 0.53 of the time against 0.50 and 0.60 with the neck at rest.
+
+*Three mends, each from the reading, running on three seeds* (`organic-gaze-teacher-s0..2`; the owl's ears and
+the head-centred map throughout): **A** no lesson while the neck feels itself turning (`teach_still`); **B** A in
+a world whose talkers move with their voice's loudness (organic/sim_room.py WORLD "voice": 3 cm with the envelope
+of the last tenth of a second, as mouths and heads do; a change to the world, said as such); **C** B taught by
+synchrony (its gate now asks that one place stand out among the columns, and it starts over when the neck moves).
+Stated before: A should raise the map a little (fewer, cleaner lessons); B alone should change little (the
+strongest change is still often a walker); C is the test of whether a teacher that asks "what moves with the
+sound" finds the talker when the world gives it the means: the map's "within 15 degrees" toward 0.7, and the gaze
+on the talker with it. If C is no better than A, synchrony over a second is too slow a measure against walkers
+and the next reading is of what the covariance picks.

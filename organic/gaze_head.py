@@ -86,7 +86,7 @@ class EyeInOrbit(CollicularHead):
             self.sync_l += a * dl
             self.sync_cov += a * (dc * dl - self.sync_cov)
             cov = np.maximum(self.sync_cov, 0.0)
-            if cov.max() <= 4 * np.median(cov) or cov.max() <= 1e-9:
+            if cov.max() <= 6 * cov.mean() or cov.max() <= 1e-6:  # one place must stand out among the columns
                 return
             v = (cov / cov.max()) ** 8
             n = float(np.linalg.norm(v))
@@ -310,8 +310,14 @@ class GazeHead:
             self.eye_pred = (self.__dict__.get("eye_pred", []) + [(e.yaw - y_before, float(e.reaff.s[0]))])[-400:]
         if learn:
             e.calibrate(None, cmd_e)
-            if not neck_busy:
+            # (2026-12-05 23:28; D16) `teach_still`: the sound's map is not taught while the neck still feels itself
+            # turning (after a command ends the neck coasts, and what the eye sees is written at a head's column that
+            # is moving in the room: read on two adults, 45% of the map's lessons fell in such moments and pointed at
+            # the talker 0.35 of the time against 0.50 with the neck at rest)
+            if not neck_busy and not (getattr(self, "teach_still", False) and float(np.abs(self.vn).max()) > 1.0):
                 e.bind_sound(sal, sc, level if e.hearing else None)
+            elif getattr(e, "bind_sync", False):
+                e.sync_c = None  # the head's columns have moved: what was seen moving in time with the sound starts over
         # the neck: one slow movement toward where the eye looks, when the eye rests far from its orbit's middle
         orb = np.array([e.yaw, e.pitch], np.float64)
         eye_resting = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9

@@ -3971,3 +3971,12 @@ Still Kris's own:
   limit. Started `organic-gaze-sync-s0..2` (out/tmp/sync_lives.sh: BIND=sync, head-centred; owl's ears, then
   levels; KEEP_NAME syncOwlHC_s*, syncHC_s*). Fifteen lives run for the night (owlhc s3-5, mammalhc, plug, turn,
   sync); 8 GB available. A smoke line at 22:10 in orient_gaze.jsonl (few talk steps) is not a result.
+- 2026-12-05 23:31 Read (RESEARCH_DEPTH.md D16): owl's ears head-centred, six lives 0.32 on average (levels 0.28);
+  mammal 0.27-0.33; synchrony teacher in its first form much worse (0.14-0.16): a lax gate and a world whose
+  talkers did not move with their voice. The plain teacher points at the talker in 0.43-0.56 of lessons, at a
+  walker in a third, and 40% of lessons fall while the neck coasts. **Running**: `organic-gaze-teacher-s0..2`
+  (out/tmp/teacher_lives.sh: A TEACH_STILL, B + NOD=voice, C + BIND=sync; KEEP_NAME teachA/B/C_s*; about 2.5 h),
+  `organic-gaze-sync-s*` (levels with the first synchrony teacher: expect the same failure), plug (to 120 min),
+  turn (four lives a seed). Smoke lines at 23:2x in orient_gaze.jsonl are not results. **Next**: read A, B, C with
+  out/tmp/probe_teach.py (map within 15 degrees) beside the exams; the turn-sense and plug results into
+  EXPERIMENT_ORIENTING.md; then the morning report to Kris.

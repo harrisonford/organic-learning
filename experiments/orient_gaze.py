@@ -135,6 +135,12 @@ if __name__ == "__main__":
     if E("BIND") == "sync":
         h.eye.bind_sync = True  # the sound's map taught by what moves in time with the sound (organic/gaze_head.py, organic/orient.py)
     res["bind"] = E("BIND", "strongest change")
+    h.teach_still = E("TEACH_STILL") == "1"  # (2026-12-05 23:28) no lesson for the sound's map while the neck feels itself turning
+    res["teach_still"] = h.teach_still
+    if E("NOD"):
+        import organic.sim_room as SRM3
+        SRM3.WORLD["nod"] = E("NOD")  # "voice": the talkers move with their voice's loudness (organic/sim_room.py WORLD)
+    res["world nod"] = E("NOD", "steady")
     if E("EARS"):
         # (2026-12-05 20:20; docs/RESEARCH_DEPTH.md D12) ears that also give the timing between them, in one of the two
         # codes animals use (organic/sim_room.py ear_code: "owl" or "mammal"); the sound's map takes them in beside the
