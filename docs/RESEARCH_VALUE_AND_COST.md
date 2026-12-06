@@ -350,7 +350,7 @@ for: the learned range between 17 and 24 degrees and not at either end; the neck
 time in the dark; with the neck three times heavier, the range wider within 10 to 30 minutes and the time
 fatigued falling at each age.
 
-### 6.4 Parts 2 to 4 written out for this head (2026-12-06 09:14; not built)
+### 6.4 Parts 2 to 4 written out for this head (2026-12-06 09:12; not built)
 
 *Where the head already has a fixed "value".* The map joins what it sees and hears by a formula of ours
 (organic/orient.py `act`): excitation = change x (1 + sound) + 0.3 x sound. The three numbers in it (sight
