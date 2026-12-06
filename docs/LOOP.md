@@ -4204,4 +4204,14 @@ Still Kris's own:
   people, who faces whom, the fovea camera, all off by default; (2) the template in the head (holds the
   gaze at the fovea; the outcome of part 3), off by default; (3) the probe of 6.5 again with them; (4) lives.
   Beside it: read the swap, plug, standard and range lives as they end.
+- 2026-12-06 10:34 Read (EXPERIMENT_ORIENTING.md 10:33; RESEARCH_VALUE_AND_COST.md 6.7): the swap on the
+  comparison head (four of four back by 120 minutes); the plug with human ears (with mammalian timing back in
+  ten minutes, 0.27-0.34; levels alone 0.22-0.26 at two hours); the learned range on the standard head runs to
+  24 degrees again and leaves the neck almost never fatigued (0.00-0.02 against 0.07-0.21 fixed, 0.03-0.11
+  the classical controller), gaze not lower. The neck three times heavier saturates every head (0.85-0.92
+  fatigued): stopped `organic-range2-s0..2` and `organic-range2fixed-s0..2` in that phase (exact names), and
+  started `organic-probe-load-range2-s0..2`, `organic-probe-load-range2Fixed-s0..2` (out/tmp/probe_load.py:
+  the kept adults with loads 1, 1.5, 2, examined in the dark at once and 10, 30 minutes; logs
+  out/bench/probe_load_*.log; about 40 min). Still running: `organic-std-swap-s3..6`. **Next**: the room with
+  faces and the fovea (6.6), built as options; read the load probe and the standard lives; the Doc's first sets.
 

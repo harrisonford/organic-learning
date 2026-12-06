@@ -499,7 +499,7 @@ lacks; if (2) fails, the value pathway still has no teacher.
 default: every life so far has no faces); the template and its two uses in the head (off by default); the
 probe of 6.5 again; then lives beside lives without.
 
-### 6.7 Part 5 read on the standard head: the range runs to its end again, and the neck is spared (2026-12-06 10:36)
+### 6.7 Part 5 read on the standard head: the range runs to its end again, and the neck is spared (2026-12-06 10:33)
 
 `organic-range2-s0..2` (the range learned, the rule mended) and `organic-range2fixed-s0..2` (fixed at 15
 degrees), the standard head, at the end of their hour (camera dark):

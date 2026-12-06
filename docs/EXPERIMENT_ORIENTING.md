@@ -3025,7 +3025,7 @@ the standard head: `organic-std-swap-s3..6` (out/tmp/v2_std_swap.sh: the standar
 to 120 minutes; logs out/bench/orient_gaze_std_s*.log; kept as std_s*). With v2levelsHC_s0..2 they make seven
 standard lives.
 
-### 2026-12-06 10:36 — the re-run, first sets read: the swap, and the plug with human ears
+### 2026-12-06 10:33 — the re-run, first sets read: the swap, and the plug with human ears
 
 Both on the head with the build-up and the map where the eye looks (the comparison head, nothing given about
 the eye's place); the same sets on the standard head are running (`organic-std-swap-s3..6`).

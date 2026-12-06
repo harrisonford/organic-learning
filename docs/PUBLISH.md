@@ -847,7 +847,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   chosen the standard**, and only with what is given: that map's shift by the eye's place is laid out, not
   learned. **Not to be said**: that the head equals an engineered controller without that sentence beside it;
   anything from the owl's ears.
-- **2026-12-06 10:36 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.7).**
+- **2026-12-06 10:33 (docs/EXPERIMENT_ORIENTING.md 2026-12-06 10:33; docs/RESEARCH_VALUE_AND_COST.md 6.7).**
   1. *The swap on the comparison head* (build-up, map where the eye looks): four lives of four back by 120
      minutes (0.32-0.35), as in the first draft. The standard head's swap is running.
   2. *The plug with a person's ears*: with mammalian timing beside levels the head is back within ten minutes
