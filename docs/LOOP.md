@@ -4100,7 +4100,7 @@ Still Kris's own:
   standard lives with the swap to 120 minutes (`SWAP_AGES=10,30,60,120 HEAD_CENTRED=0 KEEP=1`), the curve, the
   bodies, raised blind and deaf; the Doc changed set by set; then the joint with consequences (both
   controllers in a body that tires); depth waits for Kris's answer on the rule by difference (D19).
-- 2026-12-06 07:11 **Kris (about 07:05), direction** (memories organic-human-not-owl,
+- 2026-12-06 07:09 **Kris (about 07:05), direction** (memories organic-human-not-owl,
   organic-pain-and-reward-not-ignored): (1) no more owl settings: the head is a person's; `EARS=owl` is not
   used again, timing when needed is the mammalian code (`EARS=mammal`), and what was found with the owl's code
   (the plug's recovery, 0.40-0.44 with the build-up) is repeated with human ears before it is claimed; the six
@@ -4115,4 +4115,13 @@ Still Kris's own:
   the joint's cost; a third factor for the synapses) before anything is built; the re-run of the paper's data
   (PAPER_DATA_V2.md) goes on beside it with the human ears of the standard head (levels); the plug with the
   mammalian timing code.
+- 2026-12-06 07:10 **Running, first batch of the re-run** (out/tmp/v2_batch1.sh; the standard head, the
+  eye-centred map, KEEP=1): `organic-v2-swap-s3..6` (the standard life, then `SWAP_AGES=10,30,60,120`; logs
+  out/bench/orient_gaze_v2_s3..6.log; kept as v2_s*; about two hours), `organic-v2-plugm-s0..2` (`EARS=mammal`,
+  one ear plugged to 120 minutes, the map read by kind of cell; orient_gaze_v2plugM_s*.log) and
+  `organic-v2-plugl-s0..2` (levels alone, beside them; orient_gaze_v2plugL_s*.log). Expected for the plug, from
+  the lives with the owl's code: at once both kinds fall alike; with the mammalian timing cells the head is
+  further back at each age and the map's weight moves off the cells of level; if the two broad channels a band
+  of the mammalian code tell too little for that, the heads with timing come back no further than levels
+  alone, and that is the human answer.
 
