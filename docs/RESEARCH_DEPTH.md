@@ -1189,3 +1189,73 @@ a mend of a known fault, not a new route.
 readings above: no compensation (the slope on the eye's place not below zero by more than 0.1), gaze in the
 dark at the control's level or 0.02-0.05 under it, the cut of the units between costing nothing. If instead a
 life grown without the direct eye-place synapses compensates, the lesions on adults grown with them misled.
+
+### D17, the second set read (2026-12-06 03:10): no compensation, as stated
+
+Twelve lives (out/tmp/scafeye2_lives.sh; the eye-place cells reaching only the units between; gaze on the
+talker in the dark / control; then with each route cut; the map's peak read with the eye held at -15, 0, +15
+degrees by out/tmp/probe_slopes2.py: its slope on the talker's direction from the head, and on the eye's place):
+
+| | dark / control | direct cut | units between cut | map, whole | map, through the units alone |
+|---|---|---|---|---|---|
+| levels, eye's place, 64 units | 0.25 / 0.07 | 0.11 | 0.28 | +0.24, +0.17 | +0.03, +0.20 |
+| | 0.26 / 0.08 | 0.10 | 0.34 | +0.32, +0.25 | +0.12, +0.68 |
+| | 0.26 / 0.11 | 0.15 | 0.29 | +0.31, -0.11 | +0.19, -0.10 |
+| owl's ears, eye's place, 64 units | 0.20 / 0.05 | 0.09 | 0.28 | +0.24, +0.59 | +0.09, +0.63 |
+| | 0.18 / 0.06 | 0.08 | 0.25 | +0.21, -0.05 | +0.01, +0.16 |
+| | 0.20 / 0.11 | 0.13 | 0.26 | +0.18, +0.10 | +0.13, +0.13 |
+| owl's ears, eye's place, 128 units | 0.25 / 0.06 | 0.14 | 0.28 | +0.25, -0.03 | +0.09, +0.08 |
+| | 0.19 / 0.07 | 0.14 | 0.22 | +0.32, +0.03 | +0.31, +0.35 |
+| | 0.20 / 0.12 | 0.09 | 0.26 | +0.22, +0.17 | +0.10, +0.22 |
+| owl's ears, no eye's place (control) | 0.19 / 0.05 | 0.12 | 0.29 | +0.18, +0.07 | +0.00, -0.10 |
+| | 0.22 / 0.10 | 0.07 | 0.25 | +0.30, +0.03 | -0.05, -0.10 |
+| | 0.29 / 0.14 | 0.11 | 0.30 | +0.22, -0.03 | +0.06, -0.01 |
+
+(The plain scaffold with levels, D10: dark 0.27, 0.26, 0.29; map, whole +0.29, +0.02; +0.26, +0.02; +0.26,
++0.05.)
+
+Against what was stated at 02:09. *No compensation*: held. In none of nine lives is the slope on the eye's
+place near minus the slope on the direction; where the route through the units carries the eye's place at all
+it carries it the wrong way (+0.13 to +0.68 in seven of nine). *Gaze at the control's level or 0.02-0.05 under*:
+held with levels (0.25-0.26 against 0.26-0.29), and with the owl's ears the means are 0.19 and 0.21 against the
+control's 0.23, inside the spread of three lives. *The cut of the units between costing nothing*: wrong the
+other way: the cut **raises** gaze in all twelve, by 0.01 to 0.11.
+
+So the eye's place is closed on this rung for this body: a life does not teach it, with or without the direct
+synapses, with either kind of ear.
+
+### D18. The route through the units between blunts the map: two rules on one site (2026-12-06 03:10)
+
+*Seen in the table above, and not looked for.* With the units between cut the head is better in the dark in
+all twelve lives, and the map through the direct route alone is the sharper one (its slope on the talker's
+direction +0.24 to +0.45, against +0.18 to +0.32 whole and -0.05 to +0.31 through the units alone). With the
+owl's ears this is what put the scaffold's lives (0.19, 0.22, 0.29) under the same ears without a scaffold
+(0.28-0.30, D13). The head keeps a route that costs it, and the rule that prunes (the weakest synapses onto a
+site) cannot see it, because those synapses are not weak.
+
+*A reading of why, to be tested.* The two kinds of synapse onto a site are not taught alike. The direction
+cells reach the site as departures from their usual activity ("what every sound shares maps nowhere",
+2026-12-02), so their synapses hold how a cell's answer goes with a place. The units between reach it as they
+are, never below zero, each active a fifth of the time whatever the sound; their synapses therefore also hold
+where lessons mostly fall, whatever the sound, and that part is added to every sound's answer: a pull toward
+the sites taught most. Nothing in an animal's synapse is taught by its input alone: a synapse whose input is on
+while the cell is driven elsewhere is weakened (homosynaptic and heterosynaptic depression; the sliding
+threshold of Bienenstock, Cooper & Munro 1982 [S]), which is what taking the usual activity off does. The
+offline readings of D17 did not show the fault because their lessons were spread evenly over the sites.
+
+*Built* (organic/orient.py `grow_scaffold(centre=True)`; SCAFFOLD_CENTRE=1): the units between reach the
+sites as departures from their own running mean, at the rate the direction cells use. One rule for every
+synapse onto a site. Nothing else is changed; the pruning stays by weight, and a weight now says how much a
+unit's answer goes with a place.
+
+*Running, stated before* (out/tmp/scafcentre_lives.sh, started 03:10; three seeds each, the eye-centred map,
+64 units): `organic-gaze3-levels-s*` (logs out/bench/orient_gaze_scafC_s*.log), `organic-gaze3-owl-s*`
+(scafCOwl_s*), `organic-gaze3-levelseye-s*` (scafCEye_s*), `organic-gaze3-owleye-s*` (scafCEyeOwl_s*).
+(1) Cutting the units between no longer raises gaze: whole within 0.02 of the cut, either way. (2) The owl's
+ears with a scaffold come back to the level without one (0.28-0.30) or within 0.03 of it. (3) More synapses of
+the units between are pruned than before (then 2,000-2,700 of 5,650 were left with levels), because a route
+that says nothing of its own now has small weights: this is the part that bears on depth. If the route is
+pruned away where it carries nothing, the head has for the first time removed a route by its own rules; if
+it is kept and still costs nothing or helps, it is at least no burden. (4) The eye's place is still not
+compensated (the lessons are the same). If (1) fails, the fault is not in the rule and the next reading is of
+what the units between answer to (their drive is a random sum over 240 cells with the owl's ears).

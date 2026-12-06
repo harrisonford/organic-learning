@@ -787,3 +787,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
      random can learn it from lessons that cover the eye's places, and a life's lessons do not. **Not to be
      said**: that the head uses, keeps or chooses a longer route. Nine of the twelve lives announced at 00:54
      had died at birth (a fault in the scaffold with the owl's ears, mended); twelve corrected lives run.
+- **2026-12-06 03:11, read (docs/RESEARCH_DEPTH.md D17 second set, D18).** The twelve corrected lives: no
+  compensation for the eye's place with either kind of ear, as stated beforehand; the eye's place is closed on
+  this rung. Seen on the way: in all twelve, cutting the route through the units between *raises* gaze in the
+  dark (by 0.01-0.11); the head keeps a route that costs it. A cause is being tested (the two kinds of synapse
+  onto a site were taught by two rules). **For the paper, nothing changes**; the sentence in the limits may
+  say that the head, given a longer route, keeps it even when it costs, and that its pruning does not see cost.
+  **Not to be said** until the lives of 03:10 are read: that one rule mends it, or that the head removes a route.
+

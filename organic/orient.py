@@ -177,7 +177,7 @@ class CollicularHead:
         return np.concatenate([s, c / (np.linalg.norm(c) + 1e-6)]) / np.sqrt(2.0)
 
     def grow_scaffold(self, n_inter=64, lam=1.5, seed=0, prune_frac=0.02, patience=5, supply=None, stage_delay=0.0, silent=False, remove_after=30, teach=False, lam_back=0.25,
-                      eye_place=0, eye_direct=True, active=0.2):
+                      eye_place=0, eye_direct=True, active=0.2, centre=False):
         """(2026-12-05 16:25; docs/RESEARCH_DEPTH.md D3-D4, step 2; Kris: the architecture has to decide its own depth)
         More routes from the ears to the map than will be used, and pruning. Given: a place for every unit (the
         direction cells on the ears' side, depth 0; the map's sites at depth 1, each at its column; `n_inter` units
@@ -252,6 +252,7 @@ class CollicularHead:
             sc["taught"] = sc["m_fb"].any(0)
         sc["born"] = {"direct": int(sc["m_dm"].sum()), "ear to between": int(sc["m_di"].sum()), "between to between": int(m_ii.sum()), "between to map": int(sc["m_im"].sum()), "units between": n_inter}
         sc["active"] = float(active)
+        sc["centre"] = bool(centre)
         if eye_place:  # drawn last, so that a scaffold without them is born as it was before
             k = int(eye_place)
             pe = np.stack([np.zeros(k), rng.uniform(-1, 1, k)], 1)
@@ -299,7 +300,17 @@ class CollicularHead:
             sc["s_last"], sc["h_last"] = s.copy(), h.copy()
         if self.learning:
             th += 0.002 * ((h > 0) - sc.get("active", 0.2)) * alive  # each unit active about a fifth of the time (`active`)
-        return h / (np.linalg.norm(h) + 1e-6)
+        hn = h / (np.linalg.norm(h) + 1e-6)
+        if sc.get("centre"):
+            # (2026-12-06 03:08; docs/RESEARCH_DEPTH.md D18) one rule for every synapse onto a site: the units between
+            # as departures from their usual activity, as the direction cells are (what every sound shares maps
+            # nowhere). Without it their synapses also learned where lessons mostly fall, whatever the sound, and
+            # the route through them blunted the map (cutting it raised gaze in the dark in all twelve lives of 02:06)
+            if sc.get("h_mean") is None:
+                sc["h_mean"] = hn.copy()
+            sc["h_mean"] += getattr(self, "s_mean_rate", 0.01) * (hn - sc["h_mean"])
+            hn = hn - sc["h_mean"]
+        return hn
 
     def _scaffold_prune(self):
         sc = self.scaffold

@@ -157,8 +157,8 @@ if __name__ == "__main__":
         # and pruning (organic/orient.py grow_scaffold): which does the life keep?
         res["scaffold born"] = h.eye.grow_scaffold(int(E("SCAFFOLD")), lam=float(E("SCAFFOLD_LAM", 1.5)), seed=SEED, supply=float(E("SCAFFOLD_SUPPLY")) if E("SCAFFOLD_SUPPLY") else None,
                                                    stage_delay=float(E("SCAFFOLD_DELAY", 0)), silent=E("SCAFFOLD_SILENT") == "1", teach=E("SCAFFOLD_TEACH") == "1",
-                                                   eye_place=int(E("SCAFFOLD_EYE", 0)), eye_direct=E("SCAFFOLD_EYE_DIRECT", "1") == "1", active=float(E("SCAFFOLD_ACTIVE", 0.2)))
-        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after", "teach", "active")}
+                                                   eye_place=int(E("SCAFFOLD_EYE", 0)), eye_direct=E("SCAFFOLD_EYE_DIRECT", "1") == "1", active=float(E("SCAFFOLD_ACTIVE", 0.2)), centre=E("SCAFFOLD_CENTRE") == "1")
+        res["scaffold rules"] = {k: h.eye.scaffold[k] for k in ("lam", "supply", "stage_delay", "silent", "prune_frac", "patience", "remove_after", "teach", "active", "centre")}
         if h.eye.scaffold["teach"]:
             res["scaffold born"]["units between that the template reaches"] = int(h.eye.scaffold["taught"].sum())
         say("scaffold born", res["scaffold born"])

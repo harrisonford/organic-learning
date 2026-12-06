@@ -4015,4 +4015,19 @@ Still Kris's own:
   job, and (b) a later rung where one synapse cannot do the job and the lessons do carry it (height from the
   outer ear's spectrum; which of two moving things sounds); read the plug's weights on the two kinds of cell;
   the morning report to Kris.
+- 2026-12-06 03:11 Read the twelve lives of 02:06 (RESEARCH_DEPTH.md D17, the second set): no compensation for
+  the eye's place, gaze at the control's level or a little under; the eye's place is closed on this rung. Seen:
+  cutting the units between raises gaze in the dark in all twelve (0.01-0.11), and with the owl's ears the
+  scaffold costs 0.05 on average. **D18**: the units between reached the sites as they are while the direction
+  cells reach them as departures from their usual activity; built `grow_scaffold(centre=True)`
+  (SCAFFOLD_CENTRE=1), one rule for every synapse onto a site. **Running** (out/tmp/scafcentre_lives.sh,
+  started 03:10, about 50 min): `organic-gaze3-levels-s0..2` (out/bench/orient_gaze_scafC_s*.log),
+  `organic-gaze3-owl-s0..2` (scafCOwl_s*), `organic-gaze3-levelseye-s0..2` (scafCEye_s*),
+  `organic-gaze3-owleye-s0..2` (scafCEyeOwl_s*); four statements at the end of D18. Smoke lines at 02:00 and
+  03:09 in orient_gaze.jsonl (336 talk steps) are not results. To read a kept adult's map: out/tmp/probe_slopes2.py
+  (with EARS=owl in the environment for the owl's ears: out/tmp/probe_slopes_owl2.sh). **Next**: read the
+  twelve against D18's statements (dark whole against the between cut; the synapses left in "scaffold grown");
+  if the route is pruned or stops costing, the same on the 128-unit scaffold and the lesion of D10; then the
+  choice left open at 02:10 (the neck bringing the eye back to the middle, or a later rung); the plug's
+  weights on the two kinds of cell; the morning report to Kris.
 
