@@ -4266,7 +4266,7 @@ Still Kris's own:
   running on prey capture, hunger and kin at small scale. **Nothing is rebuilt until Kris says**: the face
   work is left where it is (options, off), `organic-probe-fh3-people-s0..2` is read when it ends, the paper's
   re-run goes on.
-- 2026-12-06 11:38 **Kris's decisions on the ladder (about 11:35)** (docs/RESEARCH_LADDER_PREY.md section 8;
+- 2026-12-06 11:32 **Kris's decisions on the ladder (about 11:30)** (docs/RESEARCH_LADDER_PREY.md section 8;
   memory organic-ladder-prey-first): prey and hunger before people; the reward may name a need; a generic
   animal with sight and audio; stage 1 simulated and on the robot as it is, looking counts as hunting; stage 2
   moving toward the prey, a robot to be built; pain against hunger to be watched as it emerges. The literature

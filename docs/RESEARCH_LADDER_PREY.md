@@ -118,7 +118,7 @@ by sight; learning from capture of the dopamine kind; reliable conditioning befo
   (then "sometimes heard" stays as the robot's own second sense, said to be unlike the fish's), or the first
   rungs get a body of their own in simulation.
 
-## 8. Kris's decisions (2026-12-06, about 11:35), and pain against hunger
+## 8. Kris's decisions (2026-12-06, about 11:30), and pain against hunger
 
 1. The reward may name a need: "aún no es recompensa en el sentido de la matemática de error y función de
    costo; todo eso es orgánico". So eating, and hunger, may enter the head; no loss function does.
