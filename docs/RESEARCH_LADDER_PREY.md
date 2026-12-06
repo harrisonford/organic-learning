@@ -270,3 +270,56 @@ as standing out, and seldom has one in view. Two things follow, neither built fo
 to bring the eye to prey it cannot see (as they brought it to talkers), and hunger's gain acts exactly where
 it matters, on a level that prey pass half the time.
 
+## 12. The standard head's first lives among prey (2026-12-06 12:23)
+
+Nine lives (out/tmp/prey_lives.sh; no store, no hunger; the range fixed; prey caught a minute, and for a
+sounding prey the share of its sounding time with the gaze's bearing within 15 degrees):
+
+| | newborn | after the eyes' half hour | adult, both senses | adult, ears off | adult, camera dark | control (dark, another room's sound) |
+|---|---|---|---|---|---|---|
+| half the prey buzz: caught | 0.12, 0.31, 0.25 | 0.56, 0.25, 0.62 | 0.88, 1.25, 1.06 | 0.50, 0.62, 0.50 | 0.69, 0.75, 0.94 | 0.06, 0.19, 0.31 |
+| bearing on the sounding prey | 0.07, 0.04, 0.07 | | 0.43, 0.44, 0.34 | 0.15, 0.08, 0.11 | 0.56, 0.60, 0.52 | 0.11, 0.11, 0.09 |
+| all prey buzz: caught | 0.12, 0.31, 0.25 | 0.50, 0.31, 0.62 | 0.38, 0.19, 0.19 | 0.31, 0.19, 0.44 | 0.31, 0.06, 0.25 | 0.06, 0.00, 0.00 |
+| bearing | 0.09, 0.06, 0.07 | | 0.33, 0.28, 0.30 | 0.12, 0.12, 0.09 | 0.29, 0.27, 0.32 | 0.10, 0.10, 0.04 |
+| silent prey: caught | 0.12, 0.31, 0.25 | 0.12, 0.25, 0.31 | 0.44, 0.56, 0.44 | (the same) | 0.00, 0.00, 0.56 | |
+
+Against what was stated at 11:39. (1) "Newborns catch nothing": **wrong**: 0.12-0.31 a minute, because a gaze
+that rests anywhere for a second sometimes rests on a prey, and a head that does not move at all caught 0.56
+a minute in one dark examination (prey come to it: sitting and waiting is a way of hunting). Chance is
+therefore 0.1 to 0.5 a minute, and every figure is to be read against it. "Adults with both senses 0.5 to 3":
+held with half the prey buzzing (0.88-1.25, three to four times the newborn and the control), **not** with
+all of them buzzing (0.19-0.38, no better than a newborn). (2) "In the dark the bearing 0.15-0.30 and almost
+nothing caught": **wrong both ways**: the bearing is 0.52-0.60, higher than it ever was on people who talk
+(0.37-0.44) and higher than with the camera on, and 0.69-0.94 prey a minute are caught in the dark, nearly as
+many as with sight: prey fly near the head's own height, so a bearing is often enough. (3) "The height error
+under 8 degrees": **wrong**: 10 to 23 degrees with both senses.
+
+What the three rooms say together.
+- *The head hunts by ear.* Sight alone adds little over chance (silent prey: 0.44-0.56 against 0.12-0.31; a
+  prey is in the eye's window 2 moments in 100, section 11). What makes an adult a hunter here is the map of
+  sound that sight taught, as with talkers.
+- *With every prey buzzing the head is frantic and catches nothing.* It makes 2.3 saccades a second, its neck
+  travels 1,100 degrees a minute and is fatigued two thirds of the time, and it catches 0.19-0.38: a sound
+  from somewhere new arrives before the gaze has held anything for a second. Nothing in the head holds on to
+  what it has against the next thing that sounds. That is a fault this world shows and people who talk for
+  seconds did not.
+- *Sitting still catches prey too.* The cheapest hunter in this room does not move. Whether moving pays is a
+  question of energy, which is what the store is for.
+
+*The body's economy, set from these lives* (given): a prey gives 0.05 of the store; living costs 0.02 a
+minute; the neck's travel costs 0.02 a minute at 400 degrees a minute (STORE_MOVE 0.36). So an adult of the
+half-buzzing room (one prey a minute, 300-600 degrees a minute) about feeds itself; a newborn (a quarter of a
+prey a minute) empties a full store in an hour and a half; the frantic head of the all-buzzing room (1,100
+degrees a minute for a fifth of a prey) loses 0.06 a minute and is empty in ten minutes.
+
+*Running, stated before* (out/tmp/store_lives.sh, started 12:23; `STORE=1 RANGE=1`, the life with ears an hour;
+three seeds each): `organic-store-half-s0..2` (logs out/bench/orient_gaze_store_s*.log) and
+`organic-store-all-s0..2` (storeAll_s*). Expected: (1) in the half-buzzing room the store falls through the
+eyes' half hour (to about 0.2-0.3) and stops falling or recovers once the ears are taught; no life spends
+more than a few minutes empty. (2) In the all-buzzing room the store is empty within minutes of the ears
+being taught and stays empty: hunger lowers the standing-out level and shortens holds, which is the wrong way
+for a head that already jumps too much, and the widening of the eye's range by a fatigued neck is the only
+thing pulling the other way. If these heads do feed themselves there, pain and hunger regulate each other
+better than I expect. (3) The learned range is narrower in hungry stretches than in fed ones (read from the
+log's course against the range at the end; a proper test with hunger held in copies follows).
+
