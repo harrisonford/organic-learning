@@ -2966,3 +2966,26 @@ nothing in the present head feels the joint, so nothing can spare it. What can b
 in a body whose fatigue has consequences (the fatigued motor gives less, as body.py already models), to see
 which holds its gaze as the joint tires; and the head with the body's channels as senses again, now that its
 movements are calibrated (on 2026-12-03 they were not).
+
+### 2026-12-06 07:31 — the last lives with the owl's ears; human timing ears started
+
+Kris (about 07:05): the head is a person's; no more owl settings, owl studies stay as biology to cite. The six
+lives started at 06:46 were left to end and are the last of their kind (the owl's ear code, the head-centred
+map; gaze on the talker in the dark / control):
+
+| | seed 3 | seed 4 | seed 5 |
+|---|---|---|---|
+| without the build-up | 0.36 / 0.06 | 0.32 / 0.12 | 0.26 / 0.10 |
+| with the build-up | 0.45 / 0.09 | 0.45 / 0.13 | 0.40 / 0.07 |
+
+Against what was stated at 06:47: with the build-up 0.12 above the lives beside them on average (0.03 or more
+was stated); no life lost its map of sound in either group, so the life lost at 06:02 (0.18) is one of six
+and not laid on the build-up. Five lives of six with timing cells, the head-centred map and the build-up are at
+0.40-0.45, inside the classical controller's range (0.38-0.49). **Not claimed**: these are owl's ears. What it
+asks of the human head is whether the mammalian timing code (two broad channels a band, as in people) with the
+same map does as much: `organic-v2-mammalhc-s0..2` and, beside them, levels alone with the same map
+`organic-v2-levelshc-s0..2` (out/tmp/v2_mammal_hc.sh, started 07:30; logs
+out/bench/orient_gaze_v2mammalHC_s*.log, v2levelsHC_s*.log). Expected: less than the owl's code gave, since on
+2026-12-05 the mammalian code with this map was at 0.27-0.33 against the owl's 0.28-0.36 without the build-up;
+if the build-up adds to both alike, 0.33-0.40.
+

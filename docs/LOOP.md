@@ -4134,4 +4134,14 @@ Still Kris's own:
   **Next**: read the habituation probe and the owl lives; part 5 of the design (the eye's range before the
   neck follows, learned from effort) as the next build, with the joint meter beside it; then the value
   pathway (parts 2-3) and the third factor (part 4).
+- 2026-12-06 07:31 Read the last six owl lives (EXPERIMENT_ORIENTING.md 07:31): 0.45, 0.45, 0.40 with the
+  build-up against 0.36, 0.32, 0.26 beside them; no map lost; closed, not claimed. **Running**:
+  `organic-v2-mammalhc-s0..2` and `organic-v2-levelshc-s0..2` (out/tmp/v2_mammal_hc.sh, 07:30: human timing
+  ears with the head-centred map, and levels beside them; about 50 min); `organic-probe-eyeonly-s0..2`
+  (out/tmp/probe_eyeonly.py: the eye-only range swept 7.5, 15, 20, 24 degrees on kept adults with the joint
+  meter, before part 5 of the design; logs out/bench/probe_eyeonly_s*.log; about 15 min);
+  `organic-probe-habit-s0..2` (part 1); the first batch of the re-run (07:09). **Next**: read the habituation
+  probe and the sweep; from the sweep, build part 5 (the range learned from two opposed signals: the neck's
+  effort raises it, a saccade cut short by the orbit's edge lowers it) or record why not; record in
+  RESEARCH_VALUE_AND_COST.md; then parts 2-3.
 
