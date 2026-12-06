@@ -601,3 +601,26 @@ saccades a second than the copy held fed in three of three (the need cell lowers
 and the range of the fed copy is at least the hungry one's in three of three; no statement on prey caught
 (more saccades can break the second of holding that a catch needs).
 
+*The new adults without their reflexes (15:50).* `organic-probe-posture3-s0..2`: taking both reflexes away at
+the examination leaves the bearing where it was (both senses 0.38, 0.26, 0.36 against 0.39, 0.27, 0.36 with
+them; the dark the same) and puts the height error back to 27-29 degrees. So the reflexes cost nothing in the
+acting; if the lower bearing is theirs it was learned over the life. What these three lives learned differs
+from the three before in two readings: the eye's map turns the eye less than the place asks (slope 0.92,
+0.85, 0.89 against 0.93, 0.94, 0.98) and the eye is nearer its orbit's middle after the neck has moved (0.27-
+0.37 of the range against 0.48-0.61). Not a finding until the paired lives are read.
+
+## 20. The typical controller among prey (2026-12-06 15:53; running)
+
+experiments/orient_baselines_prey.py: the body of the typical controllers of the people's room (right gains
+and a perfect gaze-holding reflex, given) in the prey room, examined as the head is. Four ways of deciding
+where to look: none (the gaze level where it starts: what the room's rule gives by chance); GCC-PHAT for the
+bearing with the gaze level (two microphones side by side tell no height); the buzzing prey's true bearing
+with the gaze level; its true bearing and height (the ceiling for this body among prey that buzz). None of
+them sees. `organic-baseline-prey-s0..2`, logs out/bench/orient_baselines_prey_s*.log, results
+out/bench/orient_baselines_prey.jsonl (half the prey buzzing, as in the lives).
+
+Stated before: the still gaze catches 0.1-0.5 a minute; GCC catches fewer than the head raised with its
+reflexes (1.31-1.62 with both senses, 0.75-1.38 in the dark), because it cannot tell front from back and
+never looks up or down; the true bearing with a level gaze catches about what the head does in the dark; the
+true bearing and height catch 3 a minute or more.
+
