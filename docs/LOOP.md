@@ -4656,3 +4656,17 @@ Still Kris's own:
   **Next**: start the prey-by-sense probe, then the swap's other two adults; read the field lives, the
   third renderer life, 6,004; literature for depth as organisms at our level have it (queue c) and for how
   the worth of a sense is learned; the Doc from the draft when the renderer and 6,004 are read.
+- 2026-12-07 10:49 Read the reflex by elevation (statement 1 held; 2 failed by 0.009 through one life; 3
+  failed in its first part: the upper sets are learned too, the cosine on both sides; in PAPER_DATA_V2, the
+  draft and PUBLISH). Literature in (RESEARCH_DEPTH.md D20: depth is grown and learning sits at few gated
+  synapses; prey record 38: trust and mapping are separate, consistency is what is learned; a doubt on
+  statement 1 of section 38 written before reading). Started the prey-by-sense probe on two adults
+  (`organic-preysenses-s6-as-raised`, `-silent`, `-small`, `-decoy`, the same for s7; logs
+  orient_prey_senses_s*_*.log, out/bench/orient_prey_senses.jsonl; about two hours; **s8 still to start**:
+  out/tmp/tick1030.sh 8 "<world>"). The decoy was checked in the room itself (the buzz comes from 35 to 175
+  degrees away from its prey; small prey drawn at half width). Running besides: swap rooms s10, s11 (at
+  their 10-minute stage), live-on 2,740 x3, 96x60 x3 (still in the eyes' life), isaac's third life.
+  Memory 2.7 GB available with eight new units still growing: **no launch until units end**. **Next**: read
+  the prey-by-sense probe against section 38; start prey adult s8 and swap adults s12, s13 as memory
+  frees; the live-on, 6,004, the renderer's third life; write stage 2's design from D20 (each part given or
+  learned) before any code; the Doc from the draft once the renderer and 6,004 are read.

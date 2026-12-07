@@ -1068,3 +1068,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   both leans on the cue left whole and is taught the plugged one anew.** *Not to be said*: that the timing
   cells are necessary after adapting (silenced, the head stays at 0.24-0.40); why the level cells are taught
   again faster here than in lives with levels alone (one of three in two hours there).
+- **2026-12-07 10:49 (docs/PAPER_DATA_V2.md, the standard head).** *The reflex by elevation*: three lives with
+  the reflex in five sets by the gaze's elevation, three without, side by side. The sets come to 0.40-0.48 at
+  60 degrees down, 0.85-0.93 at 30 down, 0.99-1.12 level, 0.77-0.93 at 30 up, 0.38-0.44 at 60 up; the cosine
+  gives 0.50, 0.87, 1.00, 0.87, 0.50. **May be said: the head learns the geometry of its own neck, the cosine
+  of the gaze's elevation, on both sides, three lives of three** (the earlier head learned the lower half
+  only; I had stated the upper sets would stay near nil). *To be said with it*: it does not raise the bearing
+  (0.40, 0.41, 0.25 with the sets; 0.45, 0.39, 0.39 without), so the option stays off. *Not to be said*: that
+  it costs bearing (one life of three; my statement of "within 0.05" failed by 0.009).
+  *The renderer*, two lives of three: 0.37 / 0.10, 0.40 / 0.11.
+  *Literature read through a search agent* (docs/RESEARCH_DEPTH.md D20; docs/RESEARCH_LADDER_PREY.md 38):
+  nothing from it is in the paper until each source is opened.

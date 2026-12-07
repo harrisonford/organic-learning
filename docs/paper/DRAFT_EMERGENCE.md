@@ -304,14 +304,23 @@ the speaker's bearing with the camera dark **0.37 against 0.09 for the control, 
 same life raised by sight alone (0.21), though its map of sound formed: its eight test recordings are the hard ones
 of the set.
 
-**An emergent reading: the head learns the geometry of its own neck.** [To be read again on this head: three lives
-with the reflex in five sets by elevation and three without are running. On the head of draft 1:] A pan-tilt neck
-turns about the vertical, so when the head is tilted, a turn of the neck shifts the picture by less: by the cosine of
-how high the gaze points. If the reflex is allowed one strength per range of elevation (five sets of weights, born
-identical, taught by the same slip), then looking level and down the sets come to 1.07 to 1.13 at 0 degrees, 0.79 to
-0.85 at 30 degrees down and 0.39 to 0.46 at 60 down, on three lives; the cosine gives 1.00, 0.87, 0.50 (*Figure 4,
-`emergence/fig_geometry.png`*). Nobody told the head a cosine. It changed nothing in how often the gaze is on the
-talker, so we report it as a reading of what was learned, not as an improvement.
+**An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
+when the gaze points up or down, a turn of the neck shifts the picture by less: by the cosine of how high the gaze
+points. If the reflex is allowed one strength per range of elevation (five sets of weights, born identical, taught by
+the same slip), the sets come to these shares of the neck's turn, on three lives:
+
+| gaze | 60 down | 30 down | level | 30 up | 60 up |
+|---|---|---|---|---|---|
+| life 1 | 0.42 | 0.93 | 0.99 | 0.93 | 0.38 |
+| life 2 | 0.48 | 0.90 | 1.04 | 0.77 | 0.40 |
+| life 3 | 0.40 | 0.85 | 1.12 | 0.77 | 0.44 |
+| the cosine | 0.50 | 0.87 | 1.00 | 0.87 | 0.50 |
+
+(*Figure 4, `emergence/fig_geometry.png`*.) Nobody told the head a cosine. On the head of draft 1 only the lower half
+was learned (its gaze lived at the tilt's stop under a plain ceiling); kept near level by its reflexes of posture, it
+learns both. This does not bring the gaze to the talker more often: three lives with the sets read 0.40, 0.41 and
+0.25 in the dark and three without, run beside them, 0.45, 0.39 and 0.39. So the sets stay an option, off in the
+standard head, and we report them as a reading of what was learned, not as an improvement.
 
 **Against typical controllers** (three seeds). The same room, the same examinations and the same measure, for what an
 engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
