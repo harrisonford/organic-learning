@@ -2120,3 +2120,17 @@ in 101 saccades).
 - *The swap, the third adult, at 60 minutes*: 0.34 as before, 0.39 reversed, 0.32 in one room: back in all
   three orders at 60 minutes.
 Started 16:53: `organic-preyneed-s7-decoy`, `organic-preyneed-s6-dusk`, `organic-preyfloor-s7-as-raised`.
+
+*Read 17:24: an hour at dusk leaves a mark, and not the same one in each adult* (no option; s6, s7; caught a
+minute with both senses / ears off / camera dark).
+- At dusk after 60 minutes: 0.38 / 0.25 / 0.25 and 0.69 / 0.38 / 1.12.
+- Put back in full light: 1.75 / 1.19 / 0.25 and 0.88 / 0.94 / 1.12 (their control copies, which lived the
+  hour in full light: 1.88 / 1.19 / 0.69 and 2.31 / 1.50 / 0.88).
+The first adult comes back hunting by sight as before and has lost most of its catch in the dark (0.25
+against 0.94 before the hour); the second keeps its catch in the dark and hunts by sight far worse than its
+control (0.88 against 2.31 with both senses). With `own_floor` the first adult's catch in the dark after 30
+minutes at dusk is 0.06. So an hour of a noisy picture damages what was learned, by hearing in one adult and
+by sight in the other; which learned part in each is not read. The probe now reads the sound's map directly
+at each stage when asked (`READ_MAP=1`) and writes the body's readings; a copy at dusk with both is the next
+thing to run for this. A candidate, to be tested and not assumed: at dusk a peak of the picture's noise
+sometimes stands out enough to pass for a seen change, and it then teaches the ears a place where nothing was.

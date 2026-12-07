@@ -4764,3 +4764,7 @@ Still Kris's own:
   version at 30 minutes: the right order, slowly. Started preyneed-s7-decoy, preyneed-s6-dusk,
   preyfloor-s7-as-raised. **Next**: read the 60-minute stages; a plain copy at dusk with the body's
   readings (s8) to see what an hour of noise does to the calibrations; swap s13; s8 with `need`.
+- 2026-12-07 17:24 Read dusk's hour and put-back without options (prey record): the hour at dusk damages what
+  was learned, differently in the two adults. The probe gains `READ_MAP=1`. Memory 2.4 GB, 19 units: no
+  launch. **Next to start**: plain dusk on s8 with `READ_MAP=1` (out/tmp/tick1540.sh 8 "dusk:0.3" duskread
+  READ_MAP=1) and on s6 again the same way; then swap s13, s8 with `need`.

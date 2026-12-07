@@ -47,6 +47,11 @@ def set_world(w):
 
 def exam(stage, w):
     set_world(w)
+    if os.environ.get("READ_MAP") == "1":  # (2026-12-07 17:30) the sound's map read directly at each stage (full light does not matter: it is read by ear)
+        m = G.sound_map(h, 21_000 + 100 * seed)
+        out = {"adult": name, "world lived in": world, "stage": stage, "sound map": m}
+        print(json.dumps(out), flush=True)
+        open(OUT.replace(".jsonl", "_maps.jsonl"), "a").write(json.dumps(out) + "\n")
     for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False})):
         res = {}
         G.test("x", h, res, **kw)
