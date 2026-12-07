@@ -997,4 +997,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   nothing measurable; a narrower orbit stays 0.02-0.04 under. The one not absorbed in an hour is an ear
   plugged when the ears have levels alone (0.08 at once, 0.18, 0.18, 0.41 after 60 minutes), and with timing
   cells it is (the entry above). *Limits*: three lives, the simulated room, changes of ours.
-
+- **2026-12-07 05:44 (docs/PAPER_DATA_V2.md, the standard head).** *The smallest sizes* (three lives each, bearing in
+  the dark / control). 64 units: 0.07-0.13 / 0.08-0.14, at its control; 84 units: 0.28, 0.29, 0.42 / 0.07-0.10;
+  108 units: 0.36-0.41 / 0.08-0.10, the level of the 244-unit head (0.38). **May be said: on this head the
+  ability comes in between 64 and 84 units** (the earlier head: between 64 and 108, one life of three at 84),
+  and what the 64-unit head lacks is on the side of hearing: it learns its eye's map but its sound map barely
+  follows the sound's place and it hardly turns to a sound. The statements for 64 and 108 held; none was made
+  for 84 before reading it. *Not yet*: sizes above 108 and the side sizes (statements written, running).
+  *Limits*: three lives a size, one exam each, one room.

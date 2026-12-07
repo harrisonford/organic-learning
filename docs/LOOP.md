@@ -4557,4 +4557,11 @@ Still Kris's own:
   plug with levels alone the exception). Size 84 started (`organic-size4-6x4-s30..32`). **Running**:
   `organic-size4-4x2-`, `-6x4-`, `-8x5-s30..32`, `organic-real-std4b` (to about 08:10), `organic-isaac-std4`.
   **Next**: read the sizes (about 06:30), then 172, 460, 756; real rooms and the renderer as they end.
-
+- 2026-12-07 05:44 Sizes 64, 84 and 108 read into docs/PAPER_DATA_V2.md and PUBLISH (they took 45 minutes, not
+  110): 64 at its control, 84 and 108 orient in three of three: **the ability comes in between 64 and 84
+  units on this head**; both statements held. Real rooms: the first life read (dark 0.37, control 0.09).
+  **Running**: `organic-size4-12x8-s30..32` (172 units), `organic-size4b-4x2d16-s30..32` (76),
+  `organic-size4b-8x5d4-s30..32` (96) (out/tmp/tick0548.sh; statements in PAPER_DATA_V2; to about 06:35),
+  `organic-real-std4b` (second life; its control peaks at 2.8 GB of its 3 GB), `organic-isaac-std4`. Memory
+  3.8 GB available: nothing more until the nine end. **Next**: read them; then 6x4 d16, 8x5 d8, 460, 756;
+  then 2,740 and 6,004 one at a time; real rooms and the renderer as they end.
