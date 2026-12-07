@@ -4675,3 +4675,15 @@ Still Kris's own:
   stages laid out (map, premotor, pattern), learning at the last synapses at a movement's end, each part
   marked given or learned; it does not by itself ask for size; **for Kris**: legs in the simulator or a
   body that advances in bouts until the robot's model is here. Nothing built. Sources not opened by me.
+- 2026-12-07 11:18 **Kris, on stage 2's design**: (1) build the weighing of the senses, biologically; (2) the
+  body first advances in bouts, then the robot that walks: the stage of movement is two steps (2a, 2b);
+  (3) depth and complexity that do not help at this scale are right to put in; what matters is whether
+  they become useful as the organism's life grows more complex. Design and four statements for (1):
+  docs/RESEARCH_LADDER_PREY.md section 40 (`trust`: a worth for each sense, taught at a saccade's landing
+  by what is found less what was foretold).
+  **Kept with no gain yet, to be read again at every new rung** (Kris's point 3; add to it, never prune it
+  for lack of gain): the reflex in sets by elevation (learns the cosine; no gain in bearing); the ears'
+  timing cells (no gain unplugged; the way back from a plug); a second route through units between (D6-D19:
+  a lossy copy here); the need cell and hunger (moves the eye's range under hold only); the lead of a
+  saccade (learned; pays among fast prey under strike); habituation at the sites; the fovea and the face
+  template; size above 108 units.

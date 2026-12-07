@@ -454,7 +454,23 @@ class CollicularHead:
             ha += self.dt / ht * drive * (1.0 - ha) - self.dt / getattr(self, "habit_rec", 5.0) * ha
             np.clip(ha, 0.0, 1.0, out=ha)
             sal = sal * (1.0 - ha)
-        e = sal * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
+        # (2026-12-07 11:25; docs/RESEARCH_LADDER_PREY.md section 40; Kris: build the weighing of the senses,
+        # biologically) `trust` (absent: the head as it was): each sense's projection onto the map has one strength,
+        # its worth (`q`), the two normalised between them: the more worthy sense speaks at full strength and the
+        # other in proportion. The worths are taught where a saccade lands (below). What animals have: concordant
+        # pairs teach the colliculus to join sight and sound and random ones do not (Xu et al. 2012); in the fly
+        # dopamine at a turn strengthens a cue's hold on the heading cells (Fisher et al. 2022) and its dopamine
+        # cells take feedback from the output cells, so the lesson is an error (Eschbach et al. 2020); the weight
+        # shows as a gain with normalisation between cues (Ohshiro, Angelaki & DeAngelis 2011). Given: that each
+        # sense has a worth, born equal, and that they are normalised. Learned: the worths.
+        tr = getattr(self, "trust", None)
+        g_s = g_v = 1.0
+        if tr is not None:
+            top = max(tr["s"], tr["v"], 1e-6)
+            g_s, g_v = tr["s"] / top, tr["v"] / top
+            e = sal * g_v * (1.0 + g_s * snd_n) + 0.3 * g_s * snd_n if self.vision else g_s * snd_n
+        else:
+            e = sal * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
         # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
@@ -605,11 +621,43 @@ class CollicularHead:
                 self.lead_d = None
             elif self.lead_age > getattr(self, "lead_wait", 16):  # (2026-12-06 19:22) `lead_wait`: how many steps after the launch the thing may be found for the lesson
                 self.lead_d = None
+        if tr is not None and getattr(self, "tr_share", None) is not None:
+            # `trust`, the lesson: when the eye has landed from a saccade that the map called, what it finds is the
+            # outcome: something seen standing out at the fovea within `wait` steps of the saccade's end (1), or
+            # nothing (0). The outcome less what the two worths foretold, each by its share in calling the saccade,
+            # is one signal sent to both, and each worth moves by its share times that signal: a sense that calls
+            # the eye to places where nothing is loses, and one whose calls the other already foretells gains
+            # nothing more. The landing is the signal of when to learn. In the dark nothing is found or learned.
+            if sac_now is not None:
+                self.tr_moved = True
+            elif getattr(self, "tr_moved", False) and self._lead_rest:
+                self.tr_age = getattr(self, "tr_age", 0) + 1
+                found = False
+                if self.vision and sal.max() > 4 * np.median(sal) + 0.05:
+                    fv = (np.abs(self.cell_dx) <= self.fovea).ravel() & (np.abs(self.cell_dy) <= self.fovea).ravel()
+                    if not fv.any():
+                        dd_ = np.hypot(self.cell_dx, self.cell_dy).ravel()
+                        fv = dd_ <= dd_.min() + 1e-6
+                    found = float(sal[fv].max()) >= 0.5 * float(sal.max())
+                if found or self.tr_age >= tr.get("wait", 6):
+                    if self.learning and self.vision:
+                        sh = self.tr_share
+                        err = (1.0 if found else 0.0) - (sh[0] * tr["s"] + sh[1] * tr["v"])
+                        tr["s"] = float(np.clip(tr["s"] + tr.get("rate", 0.05) * sh[0] * err, 0.02, 1.0))
+                        tr["v"] = float(np.clip(tr["v"] + tr.get("rate", 0.05) * sh[1] * err, 0.02, 1.0))
+                        tr["n"] = tr.get("n", 0) + 1
+                        tr["found"] = tr.get("found", 0) + int(found)
+                        if tr["n"] % 25 == 0:  # the course of the two worths, a reading every 25 lessons (to read, not used)
+                            tr.setdefault("log", []).append((tr["n"], round(tr["s"], 3), round(tr["v"], 3)))
+                    self.tr_share = None
         if sac:
             if sac_now is not None:
                 cmd = sac_now  # a saccade under way, or the neck still coming to rest
             elif driven:
                 self.sac_build = getattr(self, "sac_build", 0.0) + self.dt / 0.2
+                if tr is not None and self.vision:  # `trust`: each sense's share in calling this saccade, gathered over the latency
+                    part = np.array([float((w * (sal * g_v * g_s * snd_n + 0.3 * g_s * snd_n)).sum()), float((w * sal * g_v).sum())])
+                    self.tr_acc = part if getattr(self, "tr_acc", None) is None else self.tr_acc + part
                 ssum = getattr(self, "sac_sum", 0.0)
                 if ssum:
                     # (2026-12-06 05:38; docs/EXPERIMENT_ORIENTING.md) `sac_sum`: the latency is a build-up at the sites,
@@ -651,11 +699,16 @@ class CollicularHead:
                         self.sac_w = None
                     self.sac_cmd, self.sac_left, self.sac_build = np.array(cmd, np.float32), self.T_REF - self.dt, 0.0
                     self.sac_count = getattr(self, "sac_count", 0) + 1
+                    if tr is not None:
+                        acc = getattr(self, "tr_acc", None)
+                        self.tr_share = acc / acc.sum() if acc is not None and acc.sum() > 1e-9 else None
+                        self.tr_acc, self.tr_moved, self.tr_age = None, False, 0
                 else:
                     cmd = np.zeros(2, np.float32)
             else:
                 self.sac_build = 0.0
                 self.sac_w = None
+                self.tr_acc = None
                 if getattr(self, "babble_saccades", False) and getattr(self, "babble_burst", 0.0) > 1e-9 and not holding:
                     self.sac_cmd, self.sac_left = np.array(cmd, np.float32), float(self.babble_burst)  # a spontaneous saccade runs its course too
         cv = getattr(self, "motor_noise_cv", None)

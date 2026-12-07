@@ -1774,3 +1774,55 @@ catch by tuning gains and not by a new sequence; a changed body (legs half as st
 absorbed as the neck's and eye's changes are; in the dark the approach by sound alone ends near the prey.
 The world for it: the prey room with the reach brought down from 2.5 m to about half a metre, so that
 looking is no longer enough.
+
+## 40. The worth of a sense, learned: design and statements (2026-12-07 11:18)
+
+Kris, 2026-12-07, on section 39: (1) build the weighing of the senses, biologically; (2) the body in two
+steps: first one that advances in bouts, then the robot that walks (the stage of movement is split in two);
+(3) it is right to put in depth and complexity that do not help at this scale, where life is still simple:
+what is of interest is whether they become useful as the organism's life grows more complex. So mechanisms
+kept with no gain are listed (docs/LOOP.md, "kept with no gain yet") and read again at every new rung.
+
+*What animals have* (sections 38 and 39, sources there; from a search agent unless marked). Where a cue's
+weight is learned, it follows how consistently the cue goes with what is found: concordant pairs teach the
+colliculus to join sight and sound and random ones do not (Xu et al. 2012); in the fly, dopamine at a turn
+strengthens a visual cue's hold on the heading cells and is a signal of when to learn (Fisher et al. 2022);
+the fly's dopamine cells take feedback from the output cells, which makes the lesson an error and not a
+bare coincidence (Eschbach et al. 2020; a model of it gives blocking: Bennett, Philippides & Nowotny 2021);
+and the weight shows as a gain, with normalisation between the cues (Ohshiro, Angelaki & DeAngelis 2011).
+From my own memory, to be opened: in the monkey the basal ganglia change the gain of the colliculus's
+responses by what a saccade there has earned (Ikeda & Hikosaka 2003; Hikosaka, Nakamura & Nakahara 2006).
+
+*The design* (`trust`, an option of the eye's map, organic/orient.py; off unless asked for).
+- **Given**: each sense's projection onto the map has one strength (its worth), born equal (0.5 each); the
+  two are normalised between them (the more worthy sense speaks at full strength, the other in proportion);
+  and what the eye finds where it lands is an outcome: something seen standing out at the fovea within 0.3
+  seconds of a saccade's end, or nothing.
+- **Learned**: the two worths. While a saccade is called, each sense's share in calling it is kept (how
+  much of the gathered excitation at the winning place came through sight, how much through sound). When the
+  eye has landed, the outcome less what the two worths together foretold is one signal, sent to both, and
+  each worth moves by its share times that signal (rate 0.05): `q <- q + 0.05 x share x (found - (share_s
+  q_s + share_v q_v))`. A sense that calls the eye to places where nothing is gains nothing and loses; a
+  sense whose calls are already foretold by the other gains nothing more (blocking).
+- The map's excitation becomes `g_v x change x (1 + g_s x sound) + 0.3 x g_s x sound` (in the dark `g_s x
+  sound`), with `g = q / the larger q`. Born equal, the head acts exactly as the standard head.
+- Not touched: where sounds are (the sound's map, taught by coincidence as before). In the dark nothing is
+  found and nothing is learned about worth. The landing is the signal of when to learn that D20 asks for.
+- *To be said in the paper if this is used*: the first draft set this head against the owl model of Rucci
+  and colleagues by its having no value signal. With `trust` it has one for the worth of a sense (what is
+  found at the fovea), and still none for where a sound is.
+
+*Stated before any run* (copies of the kept hunters prey3f_s6..8 with the option switched on as the hour
+begins, in the worlds of section 38, read beside the copies without it):
+1. *Decoy*: the sound's worth falls under half of sight's within 30 minutes, in at least two adults of
+   three; and at 60 minutes the catch with both senses is within 0.3 a minute of the same copy's with its
+   ears off (it has stopped following the liar).
+2. *As raised*: the sound's worth stays at half of sight's or above, in at least two of three, and the catch
+   with both senses is not more than 0.3 a minute under the copy without the option.
+3. *Small prey*: sight's worth falls against the world as raised (its calls find less), by any amount, in at
+   least two of three. Held weakly: a small prey that is seen at all is still found where it was seen.
+4. *Among people, from birth* (three lives with the option, three without, side by side): the sound's worth
+   falls in the first minutes of the ears' life (its map is empty and its calls find nothing) and is back at
+   half of sight's or above by the end; in the dark the two groups' means within 0.05.
+What the option cannot do, known beforehand: keep the map from being written over by pairings that mean
+nothing (statement 2 of section 38), and tell a sense that lies from one that is only absent.
