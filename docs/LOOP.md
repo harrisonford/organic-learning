@@ -4599,3 +4599,20 @@ Still Kris's own:
   docs/PAPER_DATA_V2.md; about an hour). The smoke run wrote to out/tmp/plugsil_smoke.jsonl only.
   Memory 4.4 GB available. **Next**: read it; 2,740, 6,004, the renderer; the swap with rooms
   counterbalanced; the reflex by elevation; the paper's Doc.
+- 2026-12-07 09:37 Read the first two stages of the silencing probe (statement 1 held; at once after the
+  plug the head with its cells of level silenced reads as before the plug: PAPER_DATA_V2) and **2,740 units:
+  0.12, 0.14, 0.16 in the dark, at the control: my statement failed** (the eye's map half calibrated at the
+  hour's end). Started: the reflex by elevation, three lives with and three without, side by side
+  (`organic-field4-on-s50..52`, `-off-`, out/tmp/tick0930.sh; statements in PAPER_DATA_V2; about an hour);
+  the gap experiment on the three kept adults of 2,740 units to tell body from hearing
+  (`organic-gap-size64-s30..32`, out/tmp/tick0940.sh; statement in the sizes row). Written and smoke-tested,
+  **not started** (memory): experiments/orient_swap_rooms.py, the swap with the rooms as before, reversed and
+  one room, then the wires put back (four statements in PAPER_DATA_V2; launch script out/tmp/tick0945.sh
+  `<seed> "<order>"`, adults std4_s10..13; start two adults' three orders when the silencing probe ends, the
+  other two when the field lives end; 200 MB each; smoke lines only in out/tmp/swaprooms_smoke.jsonl).
+  docs/paper/DRAFT_EMERGENCE.md rewritten on the standard head (draft 2, [running] marks; the Doc untouched).
+  A unit started by systemd-run needs the script's full path (the first launch failed for that).
+  Running: plugsil s30..32 (60-minute stage), size 64x40 s31 (its control), 96x60 s30..32, isaac (second
+  life), field4 x6, gap-size64 x3. **Next**: read the silencing probe's last stage against statements 2 and 3;
+  start the swap probe; read the gap on 2,740, the field lives, 6,004, the renderer; then the Doc from the
+  draft; if the body is the limit at 2,740, a longer childhood stated beforehand.

@@ -1034,3 +1034,23 @@ organic learner behaves and what each part does, measured honestly, not a score.
   said*: that the gap is made of a hearing part and a body part: on this head neither part put in alone helps,
   and the reading of the head's hearing on an ideal body rests on a read-out of mine (the map's peak).
   *Sizes*: 756 units 0.37, 0.37, 0.47 / 0.07-0.10: flat from 108 to 756. 2,740 and 6,004 running.
+- **2026-12-07 09:37 (docs/PAPER_DATA_V2.md, the standard head).** *2,740 units do not orient in the hour*:
+  bearing in the dark 0.12, 0.14, 0.16 against controls of 0.09 (756 units: 0.37, 0.37, 0.47; the earlier head
+  at 2,740: 0.31-0.32). My statement (level with the smaller heads) failed. Beside it: the eye's map is half
+  calibrated at the end of the hour (0.49-0.51 of the turn; 0.71-0.74 at 756, 0.91-0.98 at 244), the sound's
+  map read directly points to the right side (0.73, 0.77), the head makes as many saccades to sound. **May be
+  said: on this head the ability comes in between 64 and 84 units, is whole by 108 and flat to 756.** *Not to
+  be said*: "size adds nothing up to 6,004 units" (that was the earlier head); nor why the largest fail (body
+  or hearing: the gap experiment on the three kept adults is running, with its statement); nor that a larger
+  head is worse (its life was the same hour, with sixteen times the sites to teach).
+  *The plug with one set of cells silenced, first two stages* (three adults raised with timing cells, dark).
+  Before the plug either set alone orients (timing silenced 0.35, 0.39, 0.46; level silenced 0.25, 0.28, 0.37;
+  whole 0.37, 0.39, 0.48): statement 1 held, three of three. At once after the plug: whole 0.10, 0.09, 0.07;
+  level silenced 0.26, 0.28, 0.35, what the same copies read before the plug. **May be said: the plug breaks
+  the cells of level only; the timing cells still point right at once, and the whole head does not follow
+  them.** *Not yet*: that adapting is leaning off the plugged code (the 60-minute stage is being lived; a
+  random half silenced is the control there).
+  *The paper's draft* (docs/paper/DRAFT_EMERGENCE.md) is rewritten on the standard head's numbers, with what
+  is given said plainly (the remapping of sound by the eye's place, the reflexes of posture, the build-up) and
+  [running] marks for the sets not read; the Doc is not changed until those are read, and its frame (prey
+  first) is still to be written.
