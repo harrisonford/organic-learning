@@ -1014,3 +1014,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   said with it*: a site of the 4 x 2 map (about 28 degrees) is wider than the measure's 15-degree window, so
   that map could hardly pass on this measure. *The other renderer*: first life of three 0.37 in the dark
   against 0.10; *real rooms*: first life 0.37 against 0.09. Nothing said of either until the three are read.
+- **2026-12-07 07:32 (docs/PAPER_DATA_V2.md, the standard head).** *Sizes, third reading* (three lives each, dark /
+  control). 460 units: 0.40, 0.40, 0.45 / 0.08-0.10; 6 x 4 map with 16 cells (92 units): 0.34, 0.24, 0.37 /
+  0.07-0.09; 8 x 5 map with 8 cells (100 units): 0.29, 0.33, 0.38 / 0.08-0.10. The three statements held.
+  **The picture so far, by units**: 64 and 76 at their control; 96 by life; 84 to 100 at 0.32-0.33; 108 to
+  460 at 0.38-0.42. **May be said: the ability comes in between 64 and 84 units and is whole by 108; above
+  that, to 460, size adds nothing in this room.** *Not yet*: 756, 2,740 (running), 6,004.
+  *Real rooms*: two lives of three read, 0.37 in the dark against 0.09 and 0.11: the statement made before
+  (above the control in at least two of three) holds already; the third is running.

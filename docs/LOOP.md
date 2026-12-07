@@ -4574,3 +4574,10 @@ Still Kris's own:
   sizes are done), `organic-isaac-std4` (second life; about three hours a life). Memory 3.5 GB available.
   **Next**: read these; then 756 (32,20 d64), then 2,740 and 6,004 one at a time; real rooms and the
   renderer as they end; then the gap crossed on kept adults and the paper's Doc from the sets read.
+- 2026-12-07 07:32 Read 92, 100 and 460 units (all orient; three statements held) and the second real-room life
+  (0.37 / 0.11; the statement holds with two) into docs/PAPER_DATA_V2.md and PUBLISH. **Running**:
+  `organic-size4-32x20-s30..32` (756 units, out/tmp/tick0728.sh, to about 08:25), `organic-size4-64x40-s30..32`
+  (2,740, out/tmp/tick0732.sh, hours), `organic-real-std4b` (third life, to about 08:35), `organic-isaac-std4`
+  (second life of three, about three hours a life). **Next**: read 756 and the third real-room life; then
+  6,004 (three lives if memory allows); then the gap crossed on kept adults (experiments/orient_gap.py) and
+  the paper's Doc from the sets read on this head.
