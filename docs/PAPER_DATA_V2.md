@@ -69,5 +69,6 @@ the paper without its set run again.** With every bearing the height error is re
 | prey, half buzzing, by sense, with the control | 3 read (prey3f_s6..8: both senses 1.44-2.62 a minute, ears off 1.06-1.56, dark 0.81-0.94, control 0.25-0.31) |
 | prey with a store and hunger, the range learned | 3 read (store3_s10..12: 2.00-2.38 a minute, never empty, the store full and the range at its stop: the world is too rich for this head, docs/RESEARCH_LADDER_PREY.md section 29); to run again in a poorer world |
 | the typical controllers among prey | read (experiments/orient_baselines_prey.py; they do not use the head) |
-| the curve, raised blind and deaf, the bodies, the plug, the renderer, real rooms, the sizes, the trapping state | to run |
+| the curve to 120 minutes; raised blind; raised deaf; six bodies never met | 3 lives each running since 21:35 (`organic-v3-curve-`, `-blind-`, `-deaf-`, `-bodies-s30..32`; logs orient_gaze_curve4/blind4/deaf4/bodies4_s*.log) |
+| the plug, the renderer, real rooms, the sizes, the trapping state | to run |
 

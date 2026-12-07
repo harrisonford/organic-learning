@@ -11,6 +11,8 @@ Looking counts as hunting (Kris, 2026-12-06): a prey is caught when the gaze has
 for `hold` seconds while it is within `reach` metres of the head, as a toad snaps at what is centred and near (Ewert
 1987). It then vanishes and another appears somewhere else a little later. Being caught is the room's rule; the head
 has no word of it.
+Three rules of catching (`rule`, 2026-12-06 21:37): "hold" as above; "strike": the prey is in the fovea in the tenth
+of a second after a saccade lands; "touch": the gaze is on the prey at any step.
 
     room = PreyRoom(seed=0)
     room.set_head(yaw, pitch); before, after = room.step()      # as SimRoom
@@ -27,9 +29,15 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 
 class PreyRoom(SimRoom):
-    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, **kw):
+    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
+        # (2026-12-06 21:37; Kris: play with what counts as hunting, and watch what the gaze does under each) the rule of
+        # catching. "hold": the prey kept in the fovea for `hold` seconds (the toad that fixes, then snaps); "strike":
+        # the prey in the fovea in the tenth of a second after the gaze comes to rest from a saccade (the salamander's
+        # tongue goes where it was aimed: a prey that has moved on is missed); "touch": the gaze on the prey at any
+        # step, moving or not (passing over it is enough).
+        self.rule, self._gz, self._mv = str(rule), None, []
         super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
         n = self.n
         self.z = self.prng.uniform(*PREY["height"], n)
@@ -139,6 +147,10 @@ class PreyRoom(SimRoom):
         `hold` seconds, within `reach`, is caught. Returns how many were caught by this step."""
         got, near = 0, False
         P = self.people_from_head()
+        gz = np.array([self.yaw + self.mount_yaw + eye_yaw, self.pitch + eye_pitch])
+        mv = 0.0 if self._gz is None else float(np.hypot((gz[0] - self._gz[0] + 180.0) % 360.0 - 180.0, gz[1] - self._gz[1]))
+        landed = mv < 1.0 and max(self._mv[-3:] or [0.0]) >= 3.0  # the gaze at rest again, within a tenth of a second of a saccade
+        self._gz, self._mv = gz, (self._mv + [mv])[-4:]
         for i in range(self.n):
             if self.gone[i] > 0:
                 continue
@@ -146,7 +158,7 @@ class PreyRoom(SimRoom):
             near = near or d <= self.reach
             on = d <= self.reach and abs(P[i][0] - eye_yaw) <= self.fov and abs(P[i][1] - eye_pitch) <= self.fov
             self.held[i] = self.held[i] + DT if on else 0.0
-            if self.held[i] >= self.hold:
+            if (self.held[i] >= self.hold) if self.rule == "hold" else (on and (landed or self.rule == "touch")):
                 got += 1
                 self.caught += 1
                 self.caught_silent += int(not self.sounds[i])

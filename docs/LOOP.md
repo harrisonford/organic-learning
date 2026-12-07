@@ -4463,4 +4463,14 @@ Still Kris's own:
   `organic-probe-lead-ages-s20..22` (the lead to four hours; to about 22:00). **Next**: read it against
   section 30; ask Kris whether a strike (the gaze on the prey at landing) should count as a catch; a poorer
   prey world for the store; the next sets of PAPER_DATA_V2 (the curve, raised blind and deaf, the bodies).
+- 2026-12-06 21:39 Read the lead to four hours (docs/RESEARCH_LADDER_PREY.md section 30): **the weight wanders
+  and does not settle** (all three statements failed); the landing still follows the weight. Kris (21:30):
+  play with what counts as hunting and watch the gaze under each rule; he wants studies of predators' gaze.
+  **Built**: three rules of catching in organic/prey_room.py (`rule`: hold, strike, touch; PREY_RULE).
+  **Running**: `organic-probe-rules-1..8` (kept heads under the three rules; about 15 min),
+  `organic-probe-slowlead-s20..22` (the lesson at a fifth of its rate; about 50 min), a literature agent on
+  predators' gaze, and twelve lives of the paper's sets on the standard head (`organic-v3-curve-`, `-blind-`,
+  `-deaf-`, `-bodies-s30..32`; one to three hours). **Next**: read them against sections 31 and 32; record
+  the literature (verified or not) in section 32; lives under each rule with a store in a poorer world
+  (state the world's parameter once) when the machine is free.
 

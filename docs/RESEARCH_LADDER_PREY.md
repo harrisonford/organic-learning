@@ -1171,3 +1171,66 @@ before*: at four hours the weight is higher than at one in three of three and ov
 three, and the gaze lands under 5 degrees from a prey crossing at 40 degrees a second in three of three.
 If the weight only wanders, the lesson is too noisy to settle and the lesson is what to work on.
 
+## 30 read: over four hours the weight wanders; the lesson is what to work on (2026-12-06 21:39)
+
+`organic-probe-lead-ages-s20..22` (the three adults raised with the lead, living on to four hours):
+
+| | seed 20 | seed 21 | seed 22 |
+|---|---|---|---|
+| the lead at 1, 2 and 4 hours (steps) | 1.3, 2.6, **5.4** | 2.5, 3.5, **1.9** | 3.9, 0.9, **0.0** |
+| its range over the ten-minute readings | 0.8 to 5.4 | 1.4 to 5.6 | 0.0 to 1.5 |
+| distance from a prey crossing at 40 degrees a second at landing, at 2 and 4 hours | 6.1, **2.6** | 5.5, 6.7 | 8.9, 11.1 |
+| ... landings within 5 degrees | 0.08, 0.81 | 0.36, 0.00 | 0.00, 0.00 |
+
+All three statements **failed** (the weight higher at four hours than at one: one of three; over 2 steps: one
+of three; landing under 5 degrees: one of three). The weight does not settle: it moves by a step or more
+between readings ten minutes apart, and in one life it sat near nothing from the second hour while that head
+took ten times as many lessons as the others (about a hundred a minute against ten; not found again in a
+fresh copy of its room, so a state of that long life's room, not read). What does hold, on fifteen readings
+now, is that the landing follows the weight: 5.4 steps, 2.6 degrees; 3.5, 5.5; 2.6, 6.1; 1.9, 6.7; 0.9, 8.9;
+0.0, 11.1.
+
+*Why it wanders.* One lesson moves the weight by up to half a step (its rate 0.05, a lesson up to ten), and
+a lesson is noisy: the drift of a slow thing is read badly, and a prey found after the landing has turned or
+gone on. Two copies watched for two minutes moved from 5.4 to 2.6 and from 0.0 to 0.9. The pull is toward
+about two steps, less than a fast prey needs (four or five), because a noisy reading of the drift deserves
+less trust than a clean one (the weight a regression gives a noisy measure is smaller).
+
+## 31. A slower lesson (2026-12-06 21:39; running)
+
+`organic-probe-slowlead-s20..22` (out/tmp/probe_lead_rate.py): the three adults raised without the lead live
+an hour with it, the lesson's rate a fifth (0.01); the weight every five minutes; the controlled examination
+after (logs out/bench/probe_lead_rate_s*.log, probe_anticipate6_s*.log). *Stated before*: over the last
+thirty minutes the weight stays within 0.75 of its own mean in three of three, and that mean is between 1.5
+and 4 steps; the gaze lands 4 to 8 degrees from a prey crossing at 40 degrees a second. If so the head
+anticipates steadily but by half of what a fast prey asks, and the rest is the drift's reading (a longer
+look at the drift, or more than one weight), not the rate.
+
+## 32. What counts as hunting: three rules of the room (2026-12-06 21:39; running)
+
+Kris, 21:30: he cannot say whether the gaze landing on a prey should count as catching it; his intuition is
+that hunting needs prediction; play with the definition (must it get ahead of the prey, as the salamander's
+tongue, or is passing over the prey enough) and watch whether the gaze and the head's behaviour change with
+it: that would say something about how a species' gaze answers to how its prey behaves. He wants a few
+studies of predators' gaze before answering (a literature check is running; from memory there are at least
+three families: strikers that aim ahead, pursuers that steer by feedback, and those that fix a prey and then
+strike; to be verified).
+
+*Built*: organic/prey_room.py `rule` (PREY_RULE):
+- **hold** (the rule so far): the prey in the fovea (5 degrees, both axes, within reach) for a second. The
+  toad that fixes, then snaps.
+- **strike**: the prey in the fovea in the tenth of a second after the gaze comes to rest from a saccade. The
+  tongue goes where the gaze was sent; a prey that has moved on is missed. Spontaneous saccades strike too.
+- **touch**: the gaze on the prey at any step, moving or not. Passing over it is enough.
+
+A rule can change the head only through what it changes in the world: which prey vanish (and so which are
+left), and, with a store, when the head is fed. So two readings: (1) *now*, kept heads examined under each
+rule, nothing learned (`organic-probe-rules-1..8`, out/tmp/probe_rules.py: four heads with a learned lead of
+2.4 to 5.4 steps and their four pairs without; logs out/bench/probe_rules_*.log); (2) *next*, lives raised
+under each rule with a store in a poorer world, with and without the lead, where the rule feeds the hunger
+and the hunger feeds the gaze.
+
+*Stated before, for (1)*: under **strike** the head with the lead catches more than its pair in three of four
+or four; under **hold** there is no order (as found); under **touch** every head catches more than under
+either other rule, and the lead helps less than under strike.
+
