@@ -4670,3 +4670,8 @@ Still Kris's own:
   the prey-by-sense probe against section 38; start prey adult s8 and swap adults s12, s13 as memory
   frees; the live-on, 6,004, the renderer's third life; write stage 2's design from D20 (each part given or
   learned) before any code; the Doc from the draft once the renderer and 6,004 are read.
+- 2026-12-07 11:02 Stage 2's design written before any code (docs/RESEARCH_LADDER_PREY.md section 39), from a
+  second literature search (the larva's bouts, the fly's descending commands, approach to sound): three
+  stages laid out (map, premotor, pattern), learning at the last synapses at a movement's end, each part
+  marked given or learned; it does not by itself ask for size; **for Kris**: legs in the simulator or a
+  body that advances in bouts until the robot's model is here. Nothing built. Sources not opened by me.

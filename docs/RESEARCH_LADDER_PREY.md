@@ -1693,3 +1693,84 @@ every site alike and no longer picks a place: the head would then stop following
 weighing it down but by its map of it going flat. If statement 1 fails at 60 minutes while statement 2 holds
 (the map is gone when put back), that is what happened: this head can unlearn where a sound is and so lose a
 liar, and it cannot keep a map while trusting it less, which is what the ferrets do.
+
+## 39. Stage 2, the head that advances and hunts: what animals give and what they learn; a design before code (2026-12-07 11:02)
+
+Kris, 2026-12-07: stage 2 is the robot that advances and hunts (legs, neck, hearing, sight); see whether the
+architecture needs a leap and at which animal's scale we stand. Nothing here is built. The literature is from
+a search agent with generic queries ([V] abstract or full text read by it, numbers as its reader extracted
+them; [S] snippet only); each source is to be opened before it carries weight.
+
+*The animal at this scale that advances and hunts by sight: the zebrafish larva (about 10^5 neurons).*
+- A hunt is a short chain of discrete bouts, the prey read again between them: about 4 to 5 bouts and 1.2
+  seconds (Trivedi & Bollmann 2013 [V]; Patterson et al. 2013 [V]; Bolton et al. 2019 [V]). Each bout takes
+  away a share of what is left: the prey's bearing times about 0.53 and its distance times about 0.84 a bout,
+  ending in a strike zone (Bolton [V]); turns grow with the prey's bearing and mostly fall short (Patterson
+  [V]). The bouts aim at where the prey will be (its velocity times the bout's duration: Bolton [V]). Take
+  the prey away and the chain stops at once (Mearns et al. 2020 [V]).
+- The route: the tectum's map, two descending bundles (approach and escape), the approach one keeping the
+  prey's place as an orderly projection onto premotor groups (Helmbrecht et al. 2018 [V]); a few identified
+  cells of the nMLF set a bout's duration, beat and direction (Severi et al. 2014 [V]; Thiele, Donovan &
+  Baier 2014 [V]); hindbrain cells add a graded turn to an otherwise straight swim (Huang et al. 2013 [V]);
+  the cord alone makes the swimming rhythm (Wiggin et al. 2012 [V]).
+- Given and learned: larvae never fed hunt as often as fed ones, with turns already scaled to the prey's
+  bearing, and catch 21% against 32% (Lagogiannis, Diana & Meyer 2020 [V]). Experience tunes the first
+  turn's gain, the strike's speed and distance, and how readily a hunt begins (Lagogiannis [V]; Oldfield et
+  al. 2020 [V]); it does not build the sequence. The larva also adapts its bouts to what they do to its view
+  within seconds, with the cerebellum for the slow part (Portugues & Engert 2011 [V]; Ahrens et al. 2012
+  [V]; Markov et al. 2021 [V]).
+
+*With legs (the fly, about 10^5 neurons).* The brain sends few commands (go, speed, a turn's bias, stop)
+through identified descending cells (Bidaye et al. 2014, 2020 [V]; Sapkal et al. 2024 [V]); turning is an
+asymmetry laid on a rhythm that goes on (Yang et al. 2024 [V]); the legs' pattern is made below, by
+generators shaped by the legs' own feedback and by rules between neighbouring legs (Bidaye, Bockemuhl &
+Buschges 2018 [V]; Schilling et al. 2013 [V]). What is known to be learned is the body's scale: how far it
+can reach, from what is seen while walking (Krause et al. 2019 [V]).
+
+*Toward a sound.* A cricket steers by reflex to each pulse of sound within 55 to 60 ms, and knowing the song
+raises the gain of that steering over seconds (Hedwig & Poulet 2004, 2005 [V]; Poulet & Hedwig 2005 [V]).
+*Ormia* flies to a sound in the dark and lands 8 cm from it after four metres, even if the sound stops on
+the way (Muller & Robert 2001 [V]). Where small animals use two senses on the way, one gates or overrides
+the other (a mosquito's hearing gates its steering by sight: Gupta et al. 2024 [V]; a cricket's antenna
+overrides its hearing: Haberkern & Hedwig 2016 [V]); **the agent found no study of a small animal learning
+how much to weigh hearing against sight**. That is known from owls, ferrets and people (section 38).
+
+*What follows: the design, each part marked.*
+
+| part | given | learned, and from what |
+|---|---|---|
+| the pattern for advancing (bouts, or steps) | all of it: a generator below the head, with its own feedback | nothing |
+| the head's commands to it | their kinds: go for so long, a turn's bias, stop; born weak, as the eye's and the neck's are | their gains: what a command does to the body, from the turn and the advance felt against the command sent, at the movement's end (the neck's rule, as it stands) |
+| a sense of its own advance | that it has one (as the neck feels its turn): from the legs, and from how the view opens | nothing at first |
+| the map to the premotor stage | the layout: a place on the map goes to a turn that way and an advance; a prey in the strike zone triggers the catch | how much turn and how much advance for a place, from what the last bout left |
+| the chain | closed loop: look again after each bout; a share of the error a bout, not all of it | nothing |
+| where the prey will be | nothing (the head already learns a lead for its saccades: sections 22-23) | the same lead for a bout, by the same lesson |
+| readiness to begin | a threshold, and the need cell's hand on it (section 36) | where the threshold sits, from hunts that fed |
+| hearing on the way | the sound's map as it is; a sound calls a turn of the body as it calls a saccade | where sounds are (as now) |
+
+Three stages then stand between sense and movement (map, premotor, pattern), **laid out and not learned**,
+with learning at the last synapses of each route and a signal of when to learn that this head already has
+in one place: the neck's gain is taught at the end of a movement by the turn felt. That is D20's reading
+(docs/RESEARCH_DEPTH.md) made concrete. It is not a leap in the kind of architecture; it is the same kind
+with a body that moves through the room.
+
+*What it does not answer, said plainly.*
+1. **Size.** The premotor stage is tens of units. Stage 2 as designed adds units by the dozen, not by the
+   thousand, so it does not make the head scale; and this morning's reading stands (flat from 108 to 756
+   units, unfinished at 2,740). What would ask for size is not approach but what comes with it: telling
+   kinds of prey apart, remembering where prey were, more than one thing wanted at a time. Those are rungs
+   after this one, and the question of scale is theirs.
+2. **Trust in a sense.** At this scale animals gate one sense by another; learned weighing is known from
+   larger brains. Whether this head should learn it now is to be decided after section 38 is read.
+3. **Legs.** For the brain the interface is the same whether the body rolls or steps (go, turn, stop; the
+   pattern is below). For the body it is not: steps slip, sway the camera and can fall. **For Kris**: the
+   robot's model decides this (still owed: its 3D model and its camera's field); until then the choice is
+   between a legged body in the simulator with a given generator, slower to build and nearer the robot, and
+   a body that advances in bouts with noise and weak gains, enough to test everything in the table.
+
+*What would be stated before the first lives* (to be written with numbers when the world is built): a head
+with only the given parts hunts at once and catches less (the larva: 21% against 32%); experience raises the
+catch by tuning gains and not by a new sequence; a changed body (legs half as strong, a longer stride) is
+absorbed as the neck's and eye's changes are; in the dark the approach by sound alone ends near the prey.
+The world for it: the prey room with the reach brought down from 2.5 m to about half a metre, so that
+looking is no longer enough.
