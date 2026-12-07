@@ -4703,3 +4703,4 @@ Still Kris's own:
   out/bench/orient_prey_senses_trust.jsonl) and out/tmp/tick1146.sh `on|off <seed>` (lives among people,
   trust4_on/off_s<seed>; seeds 60..62).
 - 2026-12-07 12:24 Nothing ended (load 51, 2.1 GB available: no launch). The swap is at its 60-minute stage (not set against statements until the six units end); the prey-by-sense probe at 30 to 60 minutes; the live-on at its first stretch; 6,004 units through the eyes' life; the renderer's third life just born.
+- 2026-12-07 13:10 The two silent-world units ended; the rest are in their last stages (load 45, 2.4 GB available: no launch yet). Partial, not set against statements until whole: the swap back at 120 minutes in every order read so far (0.34-0.41) and at 0.01-0.02 at once with the wires put back; the live-on of 2,740 units after 30 minutes more reads 0.24, 0.11, 0.41.
