@@ -30,9 +30,11 @@ AGES = [float(x) for x in os.environ.get("SENSE_AGES", "30,60").split(",")]
 OUT = os.environ.get("PREYSENSES_OUT", "out/bench/orient_prey_senses.jsonl")
 G.SEED = seed
 h = copy.deepcopy(pickle.load(open(f"out/heads/gaze_{name}_adult.pkl", "rb")))
-TRUST = os.environ.get("TRUST") == "1"
-if TRUST:  # (section 40) the worth of each sense, born equal as the hour begins and taught where saccades land
+TRUST = os.environ.get("TRUST") in ("1", "need")
+if os.environ.get("TRUST") == "1":  # (section 40) the worth of each sense, born equal as the hour begins and taught where saccades land
     h.eye.trust = {"s": 0.5, "v": 0.5, "rate": 0.05, "n": 0, "found": 0}
+if os.environ.get("TRUST") == "need":  # (section 41) the second version: taught by prey eaten within four seconds of a saccade
+    h.eye.trust = {"rule": "need", "s": 0.05, "v": 0.05, "rate": 0.003, "window": 4.0, "n": 0, "found": 0}
 
 
 def set_world(w):
@@ -47,7 +49,7 @@ def exam(stage, w):
         res = {}
         G.test("x", h, res, **kw)
         r = res["x"]
-        out = {"adult": name, "world lived in": world, "trust": {k: v for k, v in h.eye.trust.items() if k != "log"} if TRUST else None, "trust course": list(h.eye.trust.get("log", []))[-12:] if TRUST else None, "stage": stage, "examined in": w, "sense": sense,
+        out = {"adult": name, "world lived in": world, "trust": {k: v for k, v in h.eye.trust.items() if k not in ("log", "pending")} if TRUST else None, "trust course": list(h.eye.trust.get("log", []))[-12:] if TRUST else None, "stage": stage, "examined in": w, "sense": sense,
                **{k: r.get(k) for k in ("caught_per_min", "caught_silent_per_min", "prey_in_reach", "prey_silent_share", "gaze_on_talker", "driven_saccades_per_s", "height_error_deg")}}
         print(json.dumps(out), flush=True)
         open(OUT, "a").write(json.dumps(out) + "\n")

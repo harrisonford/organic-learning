@@ -621,7 +621,7 @@ class CollicularHead:
                 self.lead_d = None
             elif self.lead_age > getattr(self, "lead_wait", 16):  # (2026-12-06 19:22) `lead_wait`: how many steps after the launch the thing may be found for the lesson
                 self.lead_d = None
-        if tr is not None and getattr(self, "tr_share", None) is not None:
+        if tr is not None and tr.get("rule") != "need" and getattr(self, "tr_share", None) is not None:
             # `trust`, the lesson: when the eye has landed from a saccade that the map called, what it finds is the
             # outcome: something seen standing out at the fovea within `wait` steps of the saccade's end (1), or
             # nothing (0). The outcome less what the two worths foretold, each by its share in calling the saccade,
@@ -655,8 +655,9 @@ class CollicularHead:
                 cmd = sac_now  # a saccade under way, or the neck still coming to rest
             elif driven:
                 self.sac_build = getattr(self, "sac_build", 0.0) + self.dt / 0.2
-                if tr is not None and self.vision:  # `trust`: each sense's share in calling this saccade, gathered over the latency
-                    part = np.array([float((w * (sal * g_v * g_s * snd_n + 0.3 * g_s * snd_n)).sum()), float((w * sal * g_v).sum())])
+                if tr is not None and (self.vision or tr.get("rule") == "need"):  # `trust`: each sense's share in calling this saccade, gathered over the latency
+                    part = (np.array([float((w * (sal * g_v * g_s * snd_n + 0.3 * g_s * snd_n)).sum()), float((w * sal * g_v).sum())]) if self.vision
+                            else np.array([float((w * g_s * snd_n).sum()), 0.0]))
                     self.tr_acc = part if getattr(self, "tr_acc", None) is None else self.tr_acc + part
                 ssum = getattr(self, "sac_sum", 0.0)
                 if ssum:
@@ -702,6 +703,9 @@ class CollicularHead:
                     if tr is not None:
                         acc = getattr(self, "tr_acc", None)
                         self.tr_share = acc / acc.sum() if acc is not None and acc.sum() > 1e-9 else None
+                        if tr.get("rule") == "need" and self.tr_share is not None:
+                            tr.setdefault("pending", []).append([self.tr_share, 0.0])  # read by the head, which knows when it has eaten (organic/gaze_head.py)
+                            self.tr_share = None
                         self.tr_acc, self.tr_moved, self.tr_age = None, False, 0
                 else:
                     cmd = np.zeros(2, np.float32)

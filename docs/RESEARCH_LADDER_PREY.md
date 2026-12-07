@@ -1954,3 +1954,49 @@ here drowns a good one. Nothing in `trust` can mend that (it weighs what calls s
 none): what animals have for it is weighing by reliability at each moment (normalisation by a sense's own
 noise: Ohshiro, Angelaki & DeAngelis 2011; Fetsch et al. 2012), which is a different mechanism from the
 slow worth and is to be designed on its own.
+
+## 41. The worth of a sense, second version: the judge is the prey eaten (2026-12-07 15:20)
+
+*What the first version showed at 60 minutes (two adults; its runs go on to their end and are then set against
+section 40's statements in full).* Among decoys the head stopped losing to the liar (1.44 and 1.62 a minute
+with both senses against 1.25 and 1.38 with ears off; without the option 0.62 and 0.50). But among honest prey
+the sound's worth fell as well, to 0.05 against sight's 0.52 in one adult (0.29 against 0.56 in the other),
+and that adult then hunted exactly as with its ears off (1.44 and 1.44; its copy without the option 1.88).
+And at dusk, 35 saccades called by sound found nothing in 35 and the sound's worth fell to 0.08: the judge
+was blind. Three faults, all in what I chose and none in the idea:
+1. *The judge was sight.* "Something seen changing at the fovea" is nearly certain after a saccade that sight
+   called (it was called by a change seen) and uncertain after one that sound called. The outcome favoured
+   sight by construction, and at dusk it could not see at all.
+2. *The credit was shared wrongly* (the note of 14:42).
+3. *The rate was fast for so loose a judge* (the worth moved within a minute).
+
+*The second version* (`trust` with `rule: "need"`; organic/gaze_head.py; `TRUST=need`).
+- **The outcome is the need met: a prey eaten**, the same judge for both senses. What animals have: the
+  signal that teaches in the fly's mushroom body and heading ring is dopamine tied to reward and to the act
+  (Aso & Rubin 2016; Fisher et al. 2022), and the larva's hunting is tuned by hunts that fed (Lagogiannis,
+  Diana & Meyer 2020; Oldfield et al. 2020). It is what Kris set down on 2026-12-06: a reward may name a need.
+- Every saccade the map called is kept for four seconds with each sense's share in calling it (under the
+  rule of holding a catch takes a second and more after the gaze arrives). A prey eaten in that time is its
+  outcome, 1; none, 0. Each worth moves toward the outcome of the saccades it shared in, by its share:
+  `q <- q + 0.003 x share x (outcome - q)`. Each sense foretells for itself, so neither is paid for the
+  other's part beyond its own share. A worth is then the chance that a saccade this sense called ends in a
+  meal.
+- Born equal at 0.05 (near what a saccade is worth in these rooms, so that the first minutes are not a fall
+  from a height that the sense with more calls takes faster). Rate 0.003: a worth follows the last three
+  hundred or so of its saccades, a few minutes. The gains as before (`q` over the larger `q`).
+- **Given**: that eating is felt and reaches the two worths; the four seconds; that the two are normalised.
+  **Learned**: the two worths. It learns in the dark too (a meal is felt without eyes). Among people, where
+  nothing is eaten, nothing is learned and the head is the standard head: a worth is the worth for a need.
+- Set once and not to be tuned to a result: 0.05, 0.003, four seconds.
+
+*Stated before any run* (copies of prey3f_s6..8 with the option as the hour begins, beside the copies
+without it):
+1. *Decoy*: at 60 minutes the sound's worth is under half of sight's and the catch with both senses is within
+   0.3 a minute of the catch with ears off, in at least two adults of three.
+2. *As raised*: at 60 minutes the sound's worth is at half of sight's or above, and the catch with both
+   senses is not more than 0.3 a minute under the copy without the option, in at least two of three.
+3. *Dusk*: the sound's worth does not fall under half of sight's (the judge no longer needs to see), in at
+   least two of three. The catch at dusk is *not* expected to rise: what drowns the sound there is sight's
+   noise in the map's competition, which no worth mends.
+I hold 2 at about even. The catch is finished by sight after the sound has brought the prey into view, and
+whether four seconds reach back to the saccade the sound called is what I do not know.

@@ -462,6 +462,31 @@ class GazeHead:
             # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) a room with prey: the gaze of this step is
             # the hunt (the room's rule decides what is caught; the head is told nothing unless it has a store)
             self.caught_now = room.hunt(e.yaw, e.pitch)
+            tr = getattr(e, "trust", None)
+            if tr is not None and tr.get("rule") == "need":
+                # (2026-12-07 15:30; docs/RESEARCH_LADDER_PREY.md section 41) `trust`, second version: the outcome that
+                # teaches the worth of a sense is the need met (a prey eaten), the same judge for both senses, not
+                # something seen at the fovea (that judge is sight itself: it favoured sight's own calls and was
+                # blind at dusk). Every saccade the map called is kept for `window` seconds with each sense's share
+                # in calling it; a prey eaten in that time is its outcome (1), none (0), and each worth moves toward
+                # the outcome by its share: `q <- q + rate x share x (outcome - q)`, each sense foretelling for
+                # itself. Given: that eating is felt, and that it reaches the two worths. Learned: the worths.
+                pend, keep = tr.get("pending", []), []
+                ate = self.caught_now > 0
+                for sh, age in pend:
+                    age += self.dt
+                    if ate or age >= tr.get("window", 4.0):
+                        if learn:
+                            o = 1.0 if ate else 0.0
+                            tr["s"] = float(np.clip(tr["s"] + tr.get("rate", 0.003) * sh[0] * (o - tr["s"]), 0.002, 1.0))
+                            tr["v"] = float(np.clip(tr["v"] + tr.get("rate", 0.003) * sh[1] * (o - tr["v"]), 0.002, 1.0))
+                            tr["n"] = tr.get("n", 0) + 1
+                            tr["found"] = tr.get("found", 0) + int(ate)
+                            if tr["n"] % 250 == 0:
+                                tr.setdefault("log", []).append((tr["n"], round(tr["s"], 4), round(tr["v"], 4)))
+                    else:
+                        keep.append([sh, age])
+                tr["pending"] = keep
         st = getattr(self, "store", None)
         if st is not None:
             # (2026-12-06 11:46; docs/RESEARCH_LADDER_PREY.md section 9) one store of energy: it falls with time and
