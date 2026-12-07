@@ -958,4 +958,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
   against 0.84-0.95). **The clearest statement of the prey rung so far: anticipation is learned from the
   prey, and it is a specialisation. Three heads; whole lives under two rules and two speeds are running
   (section 35). Not for the Doc until those are read.**
-
+- **2026-12-07 00:30 (docs/RESEARCH_LADDER_PREY.md section 35 read, 33a).** *Twelve whole lives under two
+  rules of catching and two prey speeds, with a store* (three a cell; four of five statements written
+  beforehand hold, one half). The lead learned follows the prey's speed in every life (1.1-2.5 steps among
+  slow, 4.5-5.2 among fast) and the adult then lands 2.4-3.6 degrees from a fast prey against 5.5-8.0, and
+  worse on a slow one: the specialisation of section 34 in whole lives. The same fast prey starves the
+  head that must hold (store empty at the end in three of three, the most saccades, twice the neck travel,
+  fatigued a seventh of the time, the narrowest eye range) and feeds the head that strikes (store full,
+  6.6 caught a minute). **May be said: what a life leaves in the head (how far ahead it aims, how far the
+  eye reaches alone, how much it moves) follows the prey and the room's rule together; anticipation is
+  learned wherever prey are fast and pays only where the gaze must arrive.** *To be said with it*: three
+  lives a cell, one hour, one pair of speeds; under strike the control is high (0.6-1.9 a minute by
+  chance), so strike counts are read above it and the dark's count among fast prey is not above it; hunger
+  and prey speed are not separated in the hold-fast head. Fast prey are struck more because more saccades
+  are made, not better ones (33a; from rates). *The life's curve on the standard head* is read
+  (docs/PAPER_DATA_V2.md): 0.31 by 5 minutes, about 0.42 from 30 minutes on, three lives.

@@ -4502,4 +4502,15 @@ Still Kris's own:
   0.025, the lead; logs orient_gaze_rule*_s4*.log and probe_anticipate8_*.log); `organic-v3-curve-s30..32`,
   `organic-v3-bodies-s30..32`. **Next**: read them against section 35's five statements; the curve and the
   bodies into PAPER_DATA_V2; why fast prey are struck more.
+- 2026-12-07 00:31 Read section 35's twelve lives (docs/RESEARCH_LADDER_PREY.md "35 read"; four statements of
+  five hold, the fourth by half): **the lead follows the prey's speed in every life** (1.1-2.5 steps among
+  slow, 4.5-5.2 among fast) **and the same fast prey starves the head that must hold and feeds the head that
+  strikes**; under strike the control is high (read strike counts above it). Fast prey are struck more
+  because more saccades are made (33a, from rates). The life's curve on the standard head is in
+  docs/PAPER_DATA_V2.md (0.31 by 5 minutes, about 0.42 from 30). **Running** (out/tmp/tick0030.sh, started
+  00:30, about 65 and 150 min): `organic-hunger-w0025-s43..45` and `-w01-s43..45` (section 36: the hold-fast
+  head unfed and fed, logs orient_gaze_hunger_w*_s4*.log; read with out/tmp/read35.py's keys),
+  `organic-plug4-levels-s30..32` and `-mammal-s30..32` (logs orient_gaze_plug4_*.log),
+  `organic-v3-bodies-s30..32`. **Next**: read section 36 against its four statements; the bodies and the
+  plug into PAPER_DATA_V2; then the renderer, real rooms, the sizes, the trapping state.
 

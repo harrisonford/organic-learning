@@ -1366,6 +1366,25 @@ stop often, and the head learns the lead its prey call for. In the controlled ex
 and 6.8 degrees from a prey crossing at 40 degrees a second (4 to 8 was stated: held; about 10.5 without a
 lead), never within 5: a steady lead of a step or two takes a third off the miss.
 
+## 33a. Why fast prey are struck more than slow: more saccades, not better ones (2026-12-07 00:21)
+
+Left open in section 33: under the strike rule the same eight kept heads strike more prey when the prey are
+three times faster (5.77 a minute against 4.36). Read from the same logs (probe_rules_*.log slow,
+probe_rules2_*.log fast), nothing new run:
+
+| | slow prey | fast prey |
+|---|---|---|
+| struck a minute (mean of 8 heads) | 4.36 | 5.77 |
+| driven saccades a second | 0.84 | 1.06 |
+| prey struck per driven saccade | 0.086 | 0.092 |
+
+The saccades are more (in 7 heads of 8), each is worth about the same (per saccade up in 5 heads, down in
+3). A fast prey makes more change in the eye, more change calls more saccades, and under this rule each
+landing is a chance: the room pays for looking often. *What this rests on*: rates over the whole
+examination, not a record of each saccade; whether a saccade aimed at a fast prey lands on it as often as
+one aimed at a slow one is not read here (section 34's controlled examination is the measure of that: it
+does not, without the lead).
+
 ## 34. Does the lead a head learns go with its prey's speed? (2026-12-06 22:17; running)
 
 `organic-probe-fastlead-s20..22` (out/tmp/tick2218.sh): fresh copies of the same three adults live the same
@@ -1403,7 +1422,7 @@ same lesson, the same hour, among the prey of every room so far and among prey t
   when the thing is slow. A head's gaze fits the prey it grew up with and fits others worse.
 - Three heads, one hour, one pair of worlds: to be run as whole lives (section 35).
 
-## 35. Lives under two rules and two prey speeds, with a store (2026-12-06 23:20; running)
+## 35. Lives under two rules and two prey speeds, with a store (2026-12-06 23:20)
 
 Kris's question in full: does the gaze, and the head's behaviour, change with what counts as hunting and
 with how the prey moves? Now the rule can reach the head, through its store: out/tmp/rule_lives.sh, twelve
@@ -1427,4 +1446,89 @@ reading.
    than under hold, at each speed;
 5. in the controlled examination the gaze lands nearer a prey crossing at 40 degrees a second after a life
    among fast prey than after one among slow, under both rules.
+
+## 35 read: the same fast prey starves the head that must hold and feeds the head that strikes (2026-12-07 00:30)
+
+Twelve lives, all finished (out/tmp/read35.py; logs as in section 35). Three seeds in each cell, each value a
+life; the means in brackets.
+
+| | hold, slow prey | hold, fast prey | strike, slow prey | strike, fast prey |
+|---|---|---|---|---|
+| lead learned (steps) | 1.7, 2.5, 1.9 (2.1) | 5.2, 5.1, 4.9 (5.0) | 1.4, 1.1, 1.2 (1.2) | 4.5, 4.9, 4.6 (4.7) |
+| store at the end of the life | 0.98, 0.71, 1.00 | 0.00, 0.00, 0.02 | 1.00, 0.99, 1.00 | 0.99, 1.00, 0.99 |
+| minutes with the store empty | 0, 0, 0 | 26, 11, 8 | 0, 0, 0 | 0, 0, 0 |
+| prey eaten in the life | 159, 149, 167 | 112, 145, 144 | 243, 255, 265 | 434, 414, 432 |
+| eye's range learned (degrees) | 21.7, 23.5, 23.9 | 21.5, 16.7, 19.0 | 19.4, 24.0, 24.0 | 24.0, 24.0, 24.0 |
+| adult, both senses: caught a minute | 2.25, 2.81, 2.94 (2.67) | 1.31, 1.88, 0.81 (1.33) | 4.94, 4.00, 3.44 (4.13) | 7.25, 6.56, 6.06 (6.62) |
+| driven saccades a second | 0.90, 0.84, 0.75 (0.83) | 1.49, 1.34, 1.50 (1.44) | 0.91, 0.63, 0.68 (0.74) | 1.17, 1.01, 0.99 (1.06) |
+| neck travel (degrees a minute) | 335, 317, 313 (322) | 678, 672, 627 (659) | 477, 267, 337 (360) | 591, 501, 535 (542) |
+| share of the time fatigued | 0.03, 0, 0 | 0.14, 0.13, 0.16 | 0.04, 0, 0.07 | 0.05, 0.03, 0.07 |
+| gaze on the buzzing prey (bearing) | 0.43, 0.47, 0.52 | 0.41, 0.37, 0.42 | 0.33, 0.39, 0.28 | 0.22, 0.24, 0.24 |
+| by sight alone: caught a minute | 1.19, 1.56, 1.69 | 1.19, 1.12, 1.25 | 1.25, 1.62, 1.94 | 4.56, 4.69, 4.31 |
+| in the dark: caught a minute | 1.12, 1.25, 1.50 | 0.75, 1.00, 0.94 | 2.00, 2.12, 1.19 | 1.75, 1.38, 1.62 |
+| control (dark, ears in another room) | 0.50, 0.25, 0.38 | 0.38, 0.44, 0.38 | 0.75, 0.56, 1.12 | 1.06, 1.25, 1.88 |
+| controlled: degrees from a prey at 40 deg/s at landing (within 5) | 7.1, 5.5, 5.8 (0.05, 0.38, 0.31) | 3.6, 2.8, 2.4 (0.64, 0.60, 0.89) | 8.0, 7.8, 6.2 (0.00, 0.08, 0.29) | 3.0, 3.4, 3.5 (0.97, 0.81, 0.75) |
+| controlled: the same at 10 deg/s | 2.8, 4.3, 3.0 (0.82, 0.58, 0.91) | 4.3, 6.6, 3.8 (0.57, 0.30, 0.65) | 2.6, 3.1, 3.0 (0.96, 0.72, 0.96) | 5.1, 5.4, 4.3 (0.49, 0.44, 0.59) |
+
+*Against what was stated*:
+1. **Holds**: the lead is higher among fast prey under both rules, in every life (the lowest among fast
+   4.5, the highest among slow 2.5).
+2. **Holds**: under strike no life is ever empty and the store ends at 0.99-1.00 in six of six; under hold
+   among fast prey the three lives end with nothing (empty for 26, 11 and 8 minutes), under hold among slow
+   prey none is ever empty.
+3. **Holds**: among fast prey the range ends at 24 degrees in three of three under strike and at 16.7-21.5
+   under hold. Among slow prey the two rules do not differ (22.5 against 23.0).
+4. **Half, failed as stated**: among fast prey the striker makes fewer saccades (1.06 against 1.44) and
+   travels less (542 against 659), in each of three; among slow prey the saccades are not told apart (0.74
+   against 0.83, the lives overlap) and the travel is not lower (360 against 322).
+5. **Holds**: after a life among fast prey the gaze lands 2.4-3.6 degrees from a prey crossing at 40
+   degrees a second, after a life among slow 5.5-8.0, under both rules, with no overlap. And the reverse on
+   a slow prey (2.6-4.3 against 3.8-6.6, one life of six out of order): section 34's specialisation, now in
+   twelve whole lives.
+
+*Not stated, and seen*:
+- **The prey's speed turns round with the rule.** Under hold fast prey are worse for the head than slow
+  (1.33 against 2.67 caught a minute, and the life ends starving); under strike they are better (6.62
+  against 4.13, the store always full). The same prey is a hard world or an easy one by what the room asks
+  of the gaze.
+- **One of the four worlds makes a different animal**: the head that must hold fast prey. It is empty for
+  a quarter of its life, makes the most saccades, its neck travels twice as far as among slow prey, it is
+  fatigued for a seventh of the time (the others 0-0.07) and its eye's range is the narrowest. *Not
+  separated here*: how much of this is hunger and how much the fast prey themselves (the striker among
+  fast prey also moves more than among slow, 542 against 360, without ever being hungry).
+- **The rule reaches the lesson, through the room**: at each speed the lead is a little higher under hold
+  than under strike (slow: 1.7-2.5 against 1.1-1.4, no overlap; fast: 4.9-5.2 against 4.5-4.9). The
+  parenthesis in statement 1 ("the lesson does not know the rule") was wrong: under hold the prey live
+  longer and give more lessons (585 and 695 against 213 and 453).
+- **Under strike the count has a high floor.** With the camera dark and the ears in another room the
+  striker still "catches" 0.6-1.9 a minute (a gaze that jumps often lands on something); among fast prey
+  the dark's count (1.4-1.8) is not above that floor, so of those heads it cannot be said from this count
+  that they hunt by ear. Under hold the floor is 0.25-0.5 and the dark is two to four times it. A strike
+  count is to be read above its control, always.
+- The striker's gaze is on the buzzing prey less of the time (0.24-0.33 against 0.40-0.47): what it lands
+  on is gone.
+
+*What this says to Kris's question*: yes, the gaze and the whole head change with what counts as hunting
+and with the prey, and the two cannot be read apart: what a life leaves in the head (how far ahead it
+aims, how far its eye reaches alone, how much it moves and tires) follows the prey's speed and the room's
+rule together. The anticipation is learned in every world with fast prey; only where the gaze must arrive
+(strike) does it feed the head. *Limits*: three lives a cell, one hour of the ears' life, one pair of
+speeds, one value of a prey (set once, section 35); the hold rule's second is ours.
+
+## 36. Hunger or the prey's speed? The head that must hold fast prey, fed and unfed (2026-12-07 00:30; running)
+
+Section 35 could not say whether the hold-fast head moves and tires so much because it is hungry or because
+its prey are fast. Six lives side by side (out/tmp/tick0030.sh; `organic-hunger-w<worth>-s43..45`; logs
+out/bench/orient_gaze_hunger_w*_s4*.log): the hold rule, prey three times faster, the lead, a store and the
+range learned, everything as section 35; a prey worth 0.025 of the store (the unfed world of section 35) or
+0.1 (four times that). Here the prey's worth is the thing varied, stated now, and not changed after reading.
+
+*Stated before* (group means of three; the adult examined with both senses):
+1. the fed lives are never empty and end with the store over 0.9; the unfed end under 0.1, as in section 35;
+2. the eye's range ends wider in the fed lives (fed copies kept a wider range in nine of nine, section 21);
+3. driven saccades and neck travel do not differ by more than the lives' own spread (under 0.15 a second
+   and under 60 degrees a minute between the means): the restless head is the fast prey's and the rule's
+   doing, not hunger's ("hungry necks travel more" failed before, section 21);
+4. the lead learned is the same in both (between 4.5 and 5.5 steps in six of six).
+If 3 fails, hunger moves this head, and that is the first sign of it.
 
