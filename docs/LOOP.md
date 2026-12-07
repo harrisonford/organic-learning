@@ -4807,4 +4807,4 @@ Still Kris's own:
   (its control). **Next**: read those against sections 41-43 and 42; literature on how a motion-taught
   model is protected from noise (what gates the lesson when the slip is unsure); 6,004 units living on
   (stated beforehand: level with the small heads by about six hours? decide the ages first).
-- 2026-12-07  Started more life for the 6,004-unit adults (organic-liveon-size96-s30..32, out/tmp/tick1905.sh, ages 60, 120, 240 minutes more; statements in the sizes row; about twenty hours; the readings go to out/bench/orient_live_on.jsonl).
+- 2026-12-07 19:02 Started more life for the 6,004-unit adults (organic-liveon-size96-s30..32, out/tmp/tick1905.sh, ages 60, 120, 240 minutes more; statements in the sizes row; about twenty hours; the readings go to out/bench/orient_live_on.jsonl).
