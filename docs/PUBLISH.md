@@ -990,4 +990,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the loss at once would be smaller with timing cells failed. *The trapping state*: on the standard head
   every one of six leaves the stop in 1.6 seconds: **the way out is now a given reflex of posture and the
   paper must say so**; the earlier numbers are a head without it.
+- **2026-12-07 04:41 (docs/PAPER_DATA_V2.md, the standard head).** *Ten bodies never met* (three lives, each
+  body to 60 minutes, bearing in the dark, 0.35-0.46 before). **May be said: nine of ten changes of body are
+  absorbed**: a weaker eye and a weaker neck cost at once (0.32 and 0.34 against 0.41) and are back by 10
+  minutes in three of three; a stronger eye or neck, a sluggish or heavier neck, wider ears and a lens cost
+  nothing measurable; a narrower orbit stays 0.02-0.04 under. The one not absorbed in an hour is an ear
+  plugged when the ears have levels alone (0.08 at once, 0.18, 0.18, 0.41 after 60 minutes), and with timing
+  cells it is (the entry above). *Limits*: three lives, the simulated room, changes of ours.
 

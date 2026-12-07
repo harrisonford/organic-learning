@@ -4553,4 +4553,8 @@ Still Kris's own:
   took 23 min): hours. Memory: 4.1 GB available; the real-room control peaks near 2.5 GB, so no more than
   three small lives may be added (84 or 172 units) once the bodies end. **Next**: the bodies; sizes 84 and
   172; read real rooms, the renderer, the sizes as they end.
+- 2026-12-07 04:41 The bodies are read into docs/PAPER_DATA_V2.md and PUBLISH (**nine of ten absorbed**, the
+  plug with levels alone the exception). Size 84 started (`organic-size4-6x4-s30..32`). **Running**:
+  `organic-size4-4x2-`, `-6x4-`, `-8x5-s30..32`, `organic-real-std4b` (to about 08:10), `organic-isaac-std4`.
+  **Next**: read the sizes (about 06:30), then 172, 460, 756; real rooms and the renderer as they end.
 
