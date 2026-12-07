@@ -1,6 +1,6 @@
 """Figures of the emergence paper (docs/paper/DRAFT_EMERGENCE.md): black, few things, big labelled points.
     .venv/bin/python docs/paper/fig_emergence.py
-Numbers are those of docs/EXPERIMENT_ORIENTING.md (2026-12-05); the size figure reads the lives' logs as they end."""
+Numbers are those of docs/PAPER_DATA_V2.md (the standard head of 2026-12-06; draft 2, 2026-12-07); the size figure reads the lives' logs."""
 import ast, glob, os, re
 
 import matplotlib
@@ -39,41 +39,40 @@ ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylab
 ax.yaxis.grid(True, color=FAINT, lw=1); ax.set_axisbelow(True)
 save(fig, "fig_ladder.png")
 
-# 2. six lives: gaze on the talker with the camera dark, and the control
-dark, ctrl, born = [0.27, 0.29, 0.31, 0.29, 0.27, 0.29], [0.07, 0.07, 0.13, 0.07, 0.08, 0.06], [0.11, 0.12, 0.12, 0.12, 0.08, 0.09]
-fig, ax = plt.subplots(figsize=(9, 5.5))
-x = np.arange(6)
+# 2. seven lives: gaze on the talker with the camera dark, and the control
+dark, ctrl, born = [0.41, 0.33, 0.38, 0.44, 0.35, 0.40, 0.38], [0.10, 0.07, 0.06, 0.08, 0.05, 0.07, 0.10], [0.13, 0.12, 0.10, 0.14, 0.10, 0.07, 0.12]
+fig, ax = plt.subplots(figsize=(9.5, 5.5))
+x = np.arange(7)
 ax.scatter(x, dark, s=260, color=BLUE, zorder=3, label="camera dark: by ear alone")
 ax.scatter(x, ctrl, s=260, color=MUTED, zorder=3, label="control: another room's sound")
 ax.scatter(x, born, s=90, color=FAINT, edgecolor=MUTED, zorder=2, label="at birth")
 for i in x:
     ax.plot([i, i], [ctrl[i], dark[i]], color=FAINT, lw=2, zorder=1)
-ax.set_ylim(0, 0.4); ax.set_xticks(x); ax.set_xticklabels([f"life {i + 1}" for i in x]); ax.set_ylabel("share of talk time with the gaze on the talker")
+ax.set_ylim(0, 0.6); ax.set_xticks(x); ax.set_xticklabels([f"life {i + 1}" for i in x]); ax.set_ylabel("share of talk time with the gaze on the talker")
 ax.legend(frameon=False, loc="upper right", fontsize=13)
 save(fig, "fig_dark.png")
 
 # 3. ears swapped: the gaze in the dark at the ages examined
 ages = ["before", "at once", "10", "30", "60", "120 min"]
-S = [[0.29, 0.01, 0.02, 0.01, 0.02, 0.29], [0.31, 0.02, 0.02, 0.02, 0.31, 0.27], [0.29, 0.02, 0.03, 0.22, 0.32, 0.31]]
+S = [[0.44, 0.01, 0.01, 0.02, 0.19, 0.40], [0.35, 0.02, 0.02, 0.02, 0.32, 0.38], [0.40, 0.01, 0.02, 0.02, 0.36, 0.40], [0.38, 0.03, 0.02, 0.02, 0.25, 0.41]]
 fig, ax = plt.subplots(figsize=(9.5, 5.5))
-ax.axhspan(0.06, 0.12, color=FAINT, zorder=0)
-ax.text(5.05, 0.085, "controls", color=MUTED, fontsize=12, va="center")
-for s, c in zip(S, (BLUE, ORANGE, GREEN)):
+ax.axhspan(0.05, 0.10, color=FAINT, zorder=0)
+ax.text(5.05, 0.075, "controls", color=MUTED, fontsize=12, va="center")
+for s, c in zip(S, (BLUE, ORANGE, GREEN, MUTED)):
     ax.plot(range(6), s, color=c, lw=2.5, zorder=2)
     ax.scatter(range(6), s, s=200, color=c, zorder=3)
-ax.axvline(0.5, color=MUTED, lw=1, ls="--"); ax.text(0.55, 0.37, "ears swapped", color=MUTED, fontsize=13)
-ax.set_ylim(0, 0.4); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on the talker, camera dark")
+ax.axvline(0.5, color=MUTED, lw=1, ls="--"); ax.text(0.55, 0.47, "ears swapped", color=MUTED, fontsize=13)
+ax.set_ylim(0, 0.5); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on the talker, camera dark")
 save(fig, "fig_swap.png")
 
 # 4. the reflex's strength by the gaze's elevation, three lives, and the cosine
 el = np.array([-60, -30, 0, 30, 60])
-G = [[0.46, 0.85, 1.07, 0.75, 0.10], [0.39, 0.81, 1.13, 0.73, -0.03], [0.45, 0.79, 1.11, 0.80, 0.03]]
+G = [[0.42, 0.93, 0.99, 0.93, 0.38], [0.48, 0.90, 1.04, 0.77, 0.40], [0.40, 0.85, 1.12, 0.77, 0.44]]
 fig, ax = plt.subplots(figsize=(9, 5.5))
 xx = np.linspace(-65, 65, 100)
 ax.plot(xx, np.cos(np.radians(xx)), color=MUTED, lw=2, ls="--"); ax.text(-63, 0.30, "cosine\n(the geometry)", color=MUTED, fontsize=13)
 for g, c in zip(G, (BLUE, ORANGE, GREEN)):
     ax.plot(el, g, color=c, lw=2); ax.scatter(el, g, s=200, color=c, zorder=3)
-ax.text(34, 0.05, "plain ceiling:\nnothing to learn from", color=MUTED, fontsize=13)
 ax.set_xticks(el); ax.set_xlabel("how high the gaze points (degrees)"); ax.set_ylabel("learned strength of the reflex (1 = the whole turn)"); ax.set_ylim(-0.1, 1.25)
 save(fig, "fig_geometry.png")
 
@@ -99,7 +98,7 @@ def read(f):
                 pass
     return o
 pts = {244: (dark, ctrl)}
-for f in sorted(glob.glob("out/bench/orient_gaze_size_*_s*.log")):
+for f in sorted(glob.glob("out/bench/orient_gaze_size4_*_s*.log")):
     r = read(f)
     if "control: camera dark, ears in another room" in r and "size" in r:
         d, c = pts.setdefault(r["size"]["units"], ([], []))
@@ -108,15 +107,19 @@ if len(pts) > 1:
     fig, ax = plt.subplots(figsize=(9, 5.5))
     for u, (d, c) in sorted(pts.items()):
         ax.scatter([u] * len(d), d, s=200, color=BLUE, zorder=3); ax.scatter([u] * len(c), c, s=200, color=MUTED, zorder=2)
-    ax.scatter([], [], s=200, color=BLUE, label="camera dark"); ax.scatter([], [], s=200, color=MUTED, label="control")
-    ax.set_xscale("log"); ax.set_xticks(sorted(pts)); ax.set_xticklabels([str(u) for u in sorted(pts)]); ax.minorticks_off()
-    ax.set_ylim(0, 0.4); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=13)
+    later = [0.37, 0.44, 0.47]  # the 2,740-unit adults after two hours more of life (docs/PAPER_DATA_V2.md, the sizes)
+    ax.scatter([2740] * 3, later, s=200, facecolor="none", edgecolor=GREEN, lw=2.5, zorder=4)
+    ax.scatter([], [], s=200, color=BLUE, label="camera dark, after the hour of life"); ax.scatter([], [], s=200, color=MUTED, label="control")
+    ax.scatter([], [], s=200, facecolor="none", edgecolor=GREEN, lw=2.5, label="2,740 units after two hours more")
+    main = [u for u in sorted(pts) if u not in (76, 92, 96, 100)]
+    ax.set_xscale("log"); ax.set_xticks(main); ax.set_xticklabels([f"{u:,}" for u in main], rotation=40, ha="right"); ax.minorticks_off()
+    ax.set_ylim(0, 0.6); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=12, loc="upper left")
     save(fig, "fig_size.png")
 print(sorted(os.listdir(OUT)), {u: (len(d), len(c)) for u, (d, c) in pts.items()})
 
 # 7. the architecture: three lanes; what is given (grey), what is learned (blue), and under each learned part what teaches it
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-fig, ax = plt.subplots(figsize=(14, 7.8)); ax.set_xlim(0, 14); ax.set_ylim(-0.2, 7.7); ax.axis("off")
+fig, ax = plt.subplots(figsize=(14, 7.8)); ax.set_xlim(0, 14); ax.set_ylim(-0.75, 7.7); ax.axis("off")
 BW, BH = 2.1, 0.95
 X = [0.2, 2.5, 4.8, 7.1, 9.4, 11.7]
 def box(c, y, text, learned=False, taught=None):
@@ -133,17 +136,17 @@ def right(c, y):
 S, Hh, B, T = 4.6, 2.7, 0.7, 6.4  # the lanes: sight, hearing, the body; and the forward model above
 ax.text(0.2, S + BH + 0.2, "SIGHT", color=MUTED, fontsize=10); ax.text(0.2, Hh + BH + 0.2, "HEARING", color=MUTED, fontsize=10); ax.text(0.2, B + BH + 0.2, "THE NECK", color=MUTED, fontsize=10)
 box(0, S, "camera\n113 x 80 deg"); box(1, S, "eye's window\n160 sites"); box(2, S, "motion detectors\n(mirrored pairs)")
-box(3, S, "the map\n160 sites compete"); box(4, S, "motor map\na command a site", True, "where its own\nsaccades took the view"); box(5, S, "the eye\n(saccades)")
+box(3, S, "the map: 160 sites\ncompete for 0.2 s"); box(4, S, "motor map\na command a site", True, "where its own\nsaccades took the view"); box(5, S, "the eye\n(saccades)")
 for c in range(5):
     right(c, S)
-box(0, Hh, "two microphones\n16 bands each"); box(1, Hh, "32 direction cells\n(random mixtures)"); box(2, Hh, "sound map\n32 x 160 weights", True, "what is seen changing\nwhile it sounds")
-right(0, Hh); right(1, Hh); arrow((X[2] + BW + 0.04, Hh + BH * 0.7), (X[3] + 0.3, S - 0.04), 0.0, "a sound excites\nthe map too", (7.0, 3.85))
+box(0, Hh, "two microphones\n16 bands each"); box(1, Hh, "32 direction cells\n(random mixtures)"); box(2, Hh, "sound map: 32 cells\nx 30 bearings", True, "what is seen changing\nwhile it sounds")
+right(0, Hh); right(1, Hh); arrow((X[2] + BW + 0.04, Hh + BH * 0.7), (X[3] + 0.3, S - 0.04), 0.0, "a sound excites the map, read\nby where the eye is (given)", (5.75, 3.95))
 box(2, T, "eye's forward model", True, None); ax.text(X[2] + BW / 2, T + BH + 0.12, "taught by the slip it leaves", ha="center", va="bottom", fontsize=9.5, color=ORANGE)
 arrow((X[5] + BW / 2, S + BH + 0.04), (X[2] + BW + 0.04, T + BH / 2), 0.25, "a copy of the eye's command", (9.6, 6.95))
 arrow((X[2] + BW / 2, T - 0.04), (X[2] + BW / 2, S + BH + 0.04), 0.0, "its own movement\ntaken out", (4.55, 5.75))
-box(1, B, "the eye rests far\nfrom its orbit's middle"); box(2, B, "neck's gain", True, "the turn the neck feels"); box(3, B, "the neck\n(slow; feels its turn)"); box(4, B, "reflex: neck to eye", True, "the slip left while\nthe neck turns")
+box(0, B, "posture (given):\ntilt returns to level"); box(1, B, "the eye rests far\nfrom its orbit's middle"); box(2, B, "neck's gain", True, "the turn the neck feels"); box(3, B, "the neck\n(slow; feels its turn)"); box(4, B, "reflex: neck to eye", True, "the slip left while\nthe neck turns")
 right(1, B); right(2, B); right(3, B)
 arrow((X[4] + BW + 0.04, B + BH / 2), (X[5] + BW / 2, S - 0.04), 0.3, "turns the eye back,\nso the gaze stays", (12.9, 2.3))
-ax.text(0.2, 0.02, "grey: given at birth        blue: learned, by a rule that uses only what is at that connection        orange: what teaches it", fontsize=11, color=MUTED)
+ax.text(0.2, -0.6, "grey: given at birth        blue: learned, by a rule that uses only what is at that connection        orange: what teaches it", fontsize=11, color=MUTED)
 save(fig, "fig_architecture.png")
 print("fig_architecture.png")

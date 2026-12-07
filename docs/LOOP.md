@@ -4832,3 +4832,15 @@ Still Kris's own:
   standard head (docs/paper/fig_emergence.py); pain read on the standard head; the classical controller's
   reaction times beside the head's; references opened. Said to Kris: the lives are in the MuJoCo room and
   Isaac Sim is the second renderer (three lives); more sets there cost about three hours a life.
+- 2026-12-07 19:40 The figures redrawn on the standard head (docs/paper/fig_emergence.py: seven lives in the
+  dark, the swap on four, the reflex's cosine on both sides, the sizes with the 2,740-unit head after two
+  hours more, the architecture with the sound map in the head's bearings and the posture reflex) and put
+  into the Drive folder "figuras" as "BORRADOR 2 - ..." (the earlier ones left as they are). **Kris has to
+  replace the five images in the Doc by hand** (the connector cannot), and three captions then change (six
+  lives to seven, three lives to four, the reflex on both sides). The live-on's control for the third
+  2,740-unit adult: 0.11. The swap's fourth adult at 60 minutes: 0.33, 0.34, 0.38. Trust's third version at
+  30 minutes does not yet set the liar aside (0.81 and 0.50 a minute against 1.56 and 1.06 with ears off;
+  its baseline is noisy: 0.005 to 0.095); to be read at 60. Started: the reaction probe on four adults.
+  **Next**: read reaction times, the third version at 60 minutes, the floor among people, the swap's fourth
+  adult; one more round of the Doc generator (the draft has the two-hour sentence); the classical
+  controller's reaction times; pain on the standard head.
