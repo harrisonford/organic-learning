@@ -4852,3 +4852,4 @@ Still Kris's own:
   dusk copies at 60 minutes: the eye's model at 0.69 and 0.75; the floor among people, with both senses
   0.38, 0.36, 0.39 against 0.40, 0.44, 0.37 (dark running). **Next**: read those whole; the classical
   controller's reaction times; a paragraph on reaction in the draft; the Doc's next round.
+- 2026-12-07 20:13 Started the classical controller's reaction times in the four adults' rooms (organic-reaction-classical-s10..13, experiments/orient_reaction_classical.py, out/tmp/tick2020.sh; three statements in the reaction row of PAPER_DATA_V2; no smoke run was made: check its log first).
