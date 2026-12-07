@@ -1325,3 +1325,53 @@ out/bench/probe_rules2_*.log). *Stated before*: under strike the head with the l
 pair in three of four or four; under hold every head catches fewer than a third of what it catches under
 strike; under both rules every head catches fewer than among slow prey.
 
+## 33 read: with fast prey the lead pays, under the rule that asks the gaze to arrive (2026-12-06 22:17)
+
+`organic-probe-rules2-1..8`: the same eight heads, nothing learned, prey three times faster (prey caught a
+minute, with the lead / without):
+
+| | pair 1 (lead 4.1) | pair 2 (5.4) | pair 3 (3.4) | pair 4 (2.4) | mean |
+|---|---|---|---|---|---|
+| strike, fast prey | 5.75 / 4.50 | 5.06 / 5.31 | 7.31 / 5.19 | 7.06 / 5.94 | 6.30 / 5.24 |
+| strike, the prey of every room so far | 3.69 / 3.56 | 3.88 / 4.25 | 3.38 / 5.00 | 5.25 / 5.88 | 4.05 / 4.67 |
+| hold, fast prey | 1.19 / 1.19 | 1.00 / 1.38 | 1.50 / 1.19 | 1.06 / 0.88 | 1.19 / 1.16 |
+| hold, the prey so far | 2.62 / 1.44 | 1.38 / 1.25 | 1.69 / 2.12 | 1.50 / 2.00 | 1.80 / 1.70 |
+
+- Stated: under strike the head with the lead catches more than its pair in three of four (**held**: three of
+  four, a fifth more on the means; among slow prey it was one of four and fewer on the means); under hold
+  every head catches fewer than a third of what it catches under strike (**held**, eight of eight: a fifth to
+  a quarter); under both rules fewer than among slow prey (**failed** for strike: every head strikes *more*
+  fast prey than slow, 4.5-7.3 against 3.4-5.9; under hold seven of eight catch fewer).
+- So Kris's intuition and its limit, in one table: **to catch by arriving on the prey, anticipation pays when
+  the prey is fast and not when it is slow; to catch by fixing the prey for a second, anticipation does not
+  pay at either speed, and fast prey are simply caught less.** Which gaze a hunter needs goes with its prey
+  and with what its body does when the gaze is on it.
+- Why fast prey are struck more often is not read (they are seen on more steps, and they cross more of the
+  room); to look at before it is said.
+- Eight heads, one examination each: a first reading. The lead's weights were learned among slow prey.
+
+## 31 read: the slower lesson is steady, and settles low among slow prey (2026-12-06 22:17)
+
+`organic-probe-slowlead-s20..22` (the lesson's rate 0.01; an hour; the weight every five minutes):
+
+| seed 20 | 0.7, 1.1, 1.3, 1.3, 1.6, 1.5, 1.6, 1.5, 1.6, 1.4, 1.5, **1.5** |
+|---|---|
+| seed 21 | 0.5, 0.8, 0.8, 0.8, 1.1, 0.8, 1.0, 0.9, 0.7, 1.0, 1.0, **1.0** |
+| seed 22 | 0.3, 0.7, 1.0, 1.3, 1.7, 1.6, 1.6, 1.6, 1.9, 2.3, 2.2, **2.2** |
+
+Steady, as stated (each within 0.75 of its own mean over the last half hour; at the first rate the same
+heads' weights moved between 0 and 5). The mean between 1.5 and 4 steps: **failed** in one (1.0) and at the
+edge in another (1.5). Among these prey the lessons ask for one or two steps: this world's prey are slow and
+stop often, and the head learns the lead its prey call for. The controlled examination of these three is
+running (probe_anticipate6_s*.log).
+
+## 34. Does the lead a head learns go with its prey's speed? (2026-12-06 22:17; running)
+
+`organic-probe-fastlead-s20..22` (out/tmp/tick2218.sh): fresh copies of the same three adults live the same
+hour with the same slow lesson among prey three times faster; then the controlled examination (logs
+out/bench/probe_lead_rate_fast_s*.log, probe_anticipate7_s*.log; about 50 min). *Stated before*: the weight
+at the end is higher than the same head's among slow prey (1.5, 1.0, 2.2) in three of three, and over 2.5
+steps in at least two; in the controlled examination the gaze lands nearer a prey crossing at 40 degrees a
+second than the same head raised among slow prey, in three of three. If so, anticipation is not a setting
+of the head but what a life among fast prey leaves in it.
+

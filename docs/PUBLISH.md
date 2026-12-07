@@ -943,4 +943,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
      in the dark (0.33-0.44), control 0.05-0.10, height error 9-13 degrees; the ears swapped, back in four
      of four by 120 minutes (0.38-0.41), none by 30. **These two may replace the Doc's numbers for the
      standard life and the swap; the Doc is edited when the remaining sets of the abstract are in.**
+- **2026-12-06 22:17 (docs/RESEARCH_LADDER_PREY.md sections 32-34).** *What counts as hunting.* Three rules of
+  the room (hold a second; strike as the saccade lands; touch) on the same eight heads: the rule changes the
+  head's behaviour through the room (half the saccades and a quieter room where landing is enough);
+  anticipation pays under the strike rule with fast prey (three pairs of four, a fifth more caught) and not
+  with slow prey nor under hold; the literature gives four families of hunters, not one answer, with the
+  archerfish's predictive saccade without pursuit nearest this head (section 32a). **A first reading (one
+  examination a head). If the lives hold it, this is the prey rung's figure: the gaze a head ends with
+  depends on its prey and on the rule of its world.** Kris's question; his to frame.
 

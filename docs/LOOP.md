@@ -4482,4 +4482,11 @@ Still Kris's own:
   `organic-probe-slowlead-s20..22` (to about 22:30), the paper's sets `organic-v3-curve-`, `-blind-`,
   `-deaf-`, `-bodies-s30..32`. **Next**: read them against sections 31 and 33; lives under each rule with a
   store in a poorer world when the machine is free.
+- 2026-12-06 22:17 Read sections 33 and 31 (docs/RESEARCH_LADDER_PREY.md): **with prey three times faster the
+  lead pays under the strike rule** (three pairs of four; 6.30 against 5.24 a minute) and not under hold;
+  the slower lesson is steady and settles at 1.0-2.2 steps among slow prey. **Running**:
+  `organic-probe-fastlead-s20..22` (the same heads learning the lead among fast prey; to about 23:10), the
+  slow-lesson heads' controlled examination, the paper's sets (`organic-v3-curve-`, `-blind-`, `-deaf-`,
+  `-bodies-s30..32`). memoize still refuses writes (500): retry. **Next**: read section 34; why fast prey are
+  struck more; lives under each rule with a store, slow and fast prey, when the machine is free.
 
