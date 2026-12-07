@@ -1590,7 +1590,7 @@ it by 0.2 degrees); (b) the hungry copy makes more saccades in **five** pairs of
 allowed) and travels more in four. Neither is the six of six I set as the mark. Five of six is what chance
 gives one time in five: a lean, not a finding.
 
-## 37. Twelve pairs: the adults of section 35 raised under hold (2026-12-07 02:07; running)
+## 37. Twelve pairs: the adults of section 35 raised under hold (2026-12-07 02:07)
 
 The same measure on six more adults, each in the world of its life (out/tmp/probe_hunger5.py;
 `organic-probe-hunger5-1..6`; logs out/bench/probe_hunger5_sp*_s4*.log): the three raised holding slow prey
@@ -1599,4 +1599,28 @@ both senses. *Stated before*: the mark is on saccades a second. If the hungry co
 least five of these six (ten or more of the twelve), it is said that under the hold rule a hungry head makes
 more saccades; if in three or fewer, the lean of the first six was chance; four is left open and no more
 pairs are run after it. The range: fed wider in at least four of six.
+
+## 37 read: left open; hunger's hand on the eye's range holds, on the saccades it is not shown (2026-12-07 02:32)
+
+Six more pairs (out/bench/probe_hunger5_sp*_s4*.log). Each cell: hungry / fed.
+
+| adult (prey of its life, seed) | saccades a second | neck travel | fatigued | range after (degrees) |
+|---|---|---|---|---|
+| slow, 40 | 0.76 / 1.11 | 253 / 379 | 0 / 0 | 22.5 / 23.9 |
+| slow, 41 | 1.03 / 1.11 | 311 / 382 | 0 / 0 | 23.8 / 23.8 |
+| slow, 42 | 1.14 / 0.66 | 434 / 232 | 0.04 / 0 | 21.9 / 24.0 |
+| fast, 40 | 1.42 / 1.28 | 676 / 650 | 0.10 / 0.10 | 23.5 / 23.8 |
+| fast, 41 | 1.43 / 1.33 | 760 / 592 | 0.17 / 0.01 | 15.5 / 24.0 |
+| fast, 42 | 1.36 / 0.88 | 633 / 421 | 0.08 / 0.01 | 20.6 / 24.0 |
+
+*Against what was stated*: the hungry copy makes more saccades in **four** of these six: the case left open
+beforehand. No more pairs are run. Over the twelve pairs: more saccades in nine, more neck travel in eight.
+**Not said: that hunger makes this head restless.** The range: the fed copy's is wider in five of six and
+equal in one (stated: at least four), and over the twelve pairs wider in nine, equal in one, narrower in two
+by 0.2 degrees: **hunger narrows how far the eye goes alone**, in whole lives (section 36) and in copies.
+
+*Seen after the fact, so a question and not a finding*: among fast prey the hungry copy made more saccades
+in eight pairs of nine (sections 36 and 37), among slow prey in one of three. If hunger moves the head only
+where prey are hard to hold, that would be a new experiment with its own statement, not a reading of this
+one.
 

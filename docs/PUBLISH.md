@@ -973,3 +973,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   and prey speed are not separated in the hold-fast head. Fast prey are struck more because more saccades
   are made, not better ones (33a; from rates). *The life's curve on the standard head* is read
   (docs/PAPER_DATA_V2.md): 0.31 by 5 minutes, about 0.42 from 30 minutes on, three lives.
+- **2026-12-07 02:32 (docs/RESEARCH_LADDER_PREY.md sections 36-37).** *Hunger, on whole lives and on copies.*
+  Lives fed and unfed in the same world (the hold rule, fast prey; three each) and twelve pairs of copies of
+  one adult, hungry and fed. **May be said: hunger narrows how far the eye goes alone** (fed lives 24
+  degrees in three of three against 20.7-22.1; the fed copy wider in nine pairs of twelve, equal in one,
+  narrower in two by 0.2 degrees). **Not to be said: that a hungry head is more restless** (more saccades in
+  nine pairs of twelve, short of the mark set beforehand; in whole lives the fed lie inside the unfed's
+  spread). Fed and unfed lives eat the same number of prey.
+

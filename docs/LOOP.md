@@ -4528,4 +4528,12 @@ Still Kris's own:
   saccades; logs out/bench/probe_hunger5_sp*_s4*.log, about 25 min), `organic-plug4-levels-`, `-mammal-s30..32`,
   `organic-v3-bodies-s30..32`. **Next**: read section 37 (no more pairs after it); the bodies and the plug
   into PAPER_DATA_V2; then the trapping state, the sizes, the renderer, real rooms.
+- 2026-12-07 02:33 Read section 37 (docs/RESEARCH_LADDER_PREY.md "37 read"): four of six, the case left open;
+  over twelve pairs the hungry copy makes more saccades in nine: **not said that hunger makes the head
+  restless**; **hunger narrows the eye's range** (fed wider in nine pairs of twelve, equal in one; whole
+  lives too). No more pairs. In PUBLISH. **Running**: `organic-escape-std4` (the trapping state on the
+  standard head, statement in docs/PAPER_DATA_V2.md; log out/bench/orient_gaze_escape_std4.log, about 20
+  min), `organic-plug4-levels-`, `-mammal-s30..32` (to about 03:10), `organic-v3-bodies-s30..32`. **Next**:
+  read the escape, the plug and the bodies into PAPER_DATA_V2; then the sizes, the renderer, real rooms; a
+  question kept for later with its own statement: does hunger move the head only where prey are hard to hold.
 
