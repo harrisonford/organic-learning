@@ -23,8 +23,8 @@ sees teach its ears where sounds are. In a simulated room with three people who 
 turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 of the talk time on average (seven
 lives), against 0.08 for a control that hears another room. With its ears swapped it looks away from every talker at
 once (0.01 to 0.03), and with sight as its only teacher it is back at 0.40 two hours later. It carries to rooms it
-never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer [running:
-0.37 against 0.10 and 0.40 against 0.11 in the first two lives of three] and to nine of ten bodies it never had. It has 244 units and 1,316
+never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer (0.37, 0.40
+and 0.47 against 0.09 to 0.11) and to nine of ten bodies it never had. It has 244 units and 1,316
 learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units, is whole
 by 108 and does not improve to 756; with 2,740 and 6,004 units the same hour of life is not enough. A classical controller given the
 microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.40) and cannot recover
@@ -246,8 +246,12 @@ and at 120 all four are at their old level. Read directly, the map's agreement w
 -0.55 to -0.74 at once to 0.02 to 0.37 at 60 minutes and 0.35 to 0.69 at 120: on this head the map is found between
 the two, not only on one side or the other. This is the barn owl's prism experiment, run on a head of 244 units. We
 give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age
-at which a given life is found readapted is that life's own chance. [Running: the same 120 minutes with the order of
-the rooms lived in reversed, and in one room never left, and the wires then put back.]
+at which a given life is found readapted is that life's own chance. Three of these adults lived the same 120
+minutes again with the rooms in the life's order, in the opposite order, and in one room never left: none is back at
+30 minutes and all nine runs are back at 120 (0.34 to 0.41), whatever the rooms; in between, when a head is found
+back differs from run to run of the same adult in the same rooms. With the wires then put back, every one looks
+away from the talker again at once (0.01 to 0.04) and still does 30 minutes later: the old map is not kept beside
+the new one, it is written over.
 
 **A body never met** (ten bodies, three lives each). Copies of the adult wake in a changed body and live on;
 examined in the dark at once and 10, 30 and 60 minutes later. Before the change the three are at 0.35, 0.42 and 0.46
@@ -297,8 +301,8 @@ onto the cue left whole, and the cells of level were taught again under the plug
 would then cost more than silencing a random half in three adults of three; it does in two, and costs the same in
 the third.
 
-**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: [running: the first two lives of three read
-0.37 in the dark against 0.10 and 0.40 against 0.11]. In recordings of real rooms (40 lived in, 8 never met for the examinations): gaze on
+**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: in the dark 0.37 against 0.10, 0.40 against 0.11
+and 0.47 against 0.09, on three lives of three. In recordings of real rooms (40 lived in, 8 never met for the examinations): gaze on
 the speaker's bearing with the camera dark **0.37 against 0.09 for the control, 0.37 against 0.11 and 0.16 against
 0.09**, on three lives of three. The third is weak, and in that life the head with both senses (0.16) is under the
 same life raised by sight alone (0.21), though its map of sound formed: its eight test recordings are the hard ones
@@ -393,7 +397,7 @@ Against the three conditions of section 1:
 | a sense changed | ears swapped: back by the 120-minute examination, four of four | yes |
 | a sense never had | raised blind, raised deaf | as expected with one sense missing from birth: raised blind, only the neck's gain is learned; raised deaf, the body and no map of sound (three lives of three each) |
 | the body changed | ten bodies never met | nine of ten, three lives each; one ear plugged is absorbed only with timing cells (three of three, against one of three with levels alone) |
-| another renderer | Isaac Sim | [running: two lives of three read, 0.37 against 0.10 and 0.40 against 0.11] |
+| another renderer | Isaac Sim | three lives of three (0.37, 0.40, 0.47 against 0.09-0.11) |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: three lives of three above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third weakly; the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
@@ -432,9 +436,8 @@ and with 6,004 units the head is at its control again, on three lives of three e
 heads; on the head of draft 1 it was. Its hour ends with its eye half calibrated (its map asks for 0.49 to 0.51 of
 the turn) and yet that is not what holds it: the classical controller's hearing driving this head's own learned body
 reads 0.32, 0.32 and 0.42 in the dark, while its own hearing reads 0.12 to 0.16 on any body. What is unfinished after
-the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. [Running:
-the same heads living on, to see whether more life finishes it.] A larger head, given the same childhood, is here a
-worse one. Two things grow
+the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. The same three heads, living on, read 0.24, 0.11 and 0.41 after 30 minutes more and
+0.49, 0.33 and 0.44 after an hour more [the two-hour reading is running]: what was short is the hour, not the head. A larger head needs a longer childhood, and given the same one it is the worse head. Two things grow
 together between 64 and 108, the map's grain and the ears' direction cells. Varied one at a time (the last four
 rows), they fail in different ways. A coarse map (4 x 2) does not turn to sound whatever its ears: with 16 direction
 cells it is at its control as with 4, and it makes almost no saccades called by sound (0.03 to 0.29 a second, where

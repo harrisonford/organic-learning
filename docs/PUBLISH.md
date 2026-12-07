@@ -1108,3 +1108,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   still 30 minutes later, nine of nine. **May be said: the readaptation does not depend on the order of the
   rooms lived in, and the old map is not kept** (the fourth adult is running).
   *The worth of a sense*: three versions in a day, none yet meeting both its statements; nothing to claim.
+- **2026-12-07 18:30 (docs/PAPER_DATA_V2.md).** *Another renderer, three lives of three*: in the dark 0.37 / 0.10,
+  0.40 / 0.11, 0.47 / 0.09. **May be said: raised in the same room drawn by a second renderer the head
+  orients to a voice in the dark on three lives of three, at the level of the first renderer.** The paper's
+  sets on the standard head are now whole except the fourth adult of the counterbalanced swap and the
+  two-hour reading of the large head living on; docs/paper/DRAFT_EMERGENCE.md holds them, and the Doc is
+  changed from it today (the frame, prey first, still to be written).

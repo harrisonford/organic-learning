@@ -4778,3 +4778,9 @@ Still Kris's own:
   `TRUST=over` on s6, s7 as raised and decoy (out/tmp/tick1540.sh <seed> "<world>" over TRUST=over).
   The sizes set is now whole; the renderer's third life is in its dark examination: **the Doc can be
   written from the draft once that life is read.**
+- 2026-12-07 18:30 Read the renderer's third life (0.47 / 0.09: three of three; PAPER_DATA_V2, the draft,
+  PUBLISH); trust's second version whole for two adults (statement 1 fails in both); `own_floor` in full
+  light (statement 2 holds in both) and at dusk at 60 minutes. Started `organic-preyover-s7-as-raised`,
+  `-s8-as-raised`, `-s8-decoy`, `-s6-dusk`, `organic-preyfloor-s8-as-raised`, and six lives among people
+  (`organic-floor4-on-s60..62`, `-off-`, out/tmp/tick1830.sh). The draft has one mark left (the live-on's
+  two-hour reading). **Now**: the paper's Doc from the draft, in place.

@@ -2199,3 +2199,23 @@ worths' rate the baseline would follow the last half hour and not the last few m
 rate is 0.02** (it follows its last fifty spontaneous saccades, about five minutes, as the worths follow
 theirs). It will be the noisier of the three numbers (about 0.02 either way on a baseline near 0.05), and a
 gain read from it moves with that. The smoke run's worths are not a reading (its baseline was fixed).
+
+*Read 18:30: the second version and the floor, two adults whole.*
+- *Trust, second version, the second adult among decoys at 60 minutes*: worths 0.040 and 0.137 (the sound at
+  0.29 of sight), 0.88 a minute with both senses against 1.19 with ears off. **Statement 1 of section 41
+  fails in both adults** (0.62 and 0.31 under the catch with ears off). *At dusk, the first adult, 60
+  minutes*: worths 0.075 (sound) and 0.057 (sight): statement 3 holds for it; 0.81 with both senses, 1.00
+  with the camera dark.
+- *`own_floor` in full light at 60 minutes*: 1.81 and 2.69 a minute with both senses against the copies
+  without the option at 1.88 and 2.31. **Statement 2 of section 42 holds in both**: in full light the floor
+  changes nothing that can be read.
+- *`own_floor` at dusk at 60 minutes*: 0.44 and 0.88 with both senses, 0.50 and 1.00 with the camera dark;
+  without the option 0.38 and 0.69, and 0.25 and 1.12. With the floor the head at dusk is within a tenth of
+  its own catch in the dark in both adults, and without it 0.13 above and 0.43 under. The floor does what it
+  was built for (the sound's call is not drowned) and it does not make dusk a good place to hunt: what the
+  hour at dusk does to what was learned is the larger loss, and the copies that read the map and the body
+  at each stage are running (`organic-duskread-s6`, `-s8`).
+- Started 18:30: the third version on the second and third adults and at dusk (`organic-preyover-s7-as-raised`,
+  `-s8-as-raised`, `-s8-decoy`, `-s6-dusk`), the floor on the third adult in full light, and among people
+  three lives with `OWN_FLOOR=4` beside three without (`organic-floor4-on-s60..62`, `-off-`;
+  out/tmp/tick1830.sh; section 42's statement 3).
