@@ -1403,3 +1403,56 @@ head without Kris.
   (Glimcher & Sparks 1992, Nature 355:542 [V]); the saccade's vector is the average of the active population
   (Lee, Rohrer & Sparks 1988, Nature 332:357 [V]). **Not shown**: that the endpoint is set by activity summed
   over the latency. Our `sac_sum` is a reading of these together and must be worded so.
+
+### D20. Depth as animals at our scale have it: what the literature says (2026-12-07 10:30)
+
+Kris, 2026-12-07: depth does not work in this architecture with the coincidence rule; build it as it is in the
+brains of organisms at our level, and revise the architecture if it keeps us from scale. Checked through a
+search agent with generic queries ([V] abstract or full text read by the agent, [S] snippet only; I have not
+opened these myself, and each is to be opened before it goes into a paper).
+
+*What is laid out, and what is learned.*
+- *C. elegans*: 302 neurons in 118 classes in an essentially invariant structure (White et al. 1986 [V]);
+  small and stereotyped, laid out along the flow of signals (Varshney et al. 2011 [V]; Cook et al. 2019 [V]).
+  Across eight isogenic animals from birth to adult the core of interneurons is the most stable part and the
+  sensory and motor ends are remade (Witvliet et al. 2021 [V]; about 43% of adult connections stable, 43%
+  variable, 14% changing with age, the stable ones carrying about 72% of synapses: read through a summary,
+  not checked on the page). Where experience writes: mostly at the first synapse, inside the sensory neuron
+  (AFD for temperature: Hawk et al. 2018 [V]; AWC for odour, under an insulin signal: Cho et al. 2016 [V];
+  ASER for salt: Hiroki et al. 2022 [V]). No formal synaptic rule is stated for the worm; what is described
+  is a change in the presynaptic cell gated by insulin, monoamines or peptides (Sasakura & Mori 2013 [V]).
+- *Drosophila*: the mushroom body is an expansion in which each Kenyon cell takes an apparently random
+  combination of inputs (Caron et al. 2013 [V]; with a developmental bias: Zheng et al. 2022 [V]), read by
+  output synapses that dopamine gates by compartment (Hige et al. 2015 [V]; Aso & Rubin 2016 [V]), the sign
+  set by timing (Handler et al. 2019 [V]). The heading ring is given in the wiring (Hulse et al. 2021 [V]);
+  what is learned is which visual input drives which compass neuron, by correlated activity (Fisher et al.
+  2019 [V]; Kim et al. 2019 [V]), with dopamine neurons active during turns as a signal of when to learn
+  (Fisher et al. 2022 [V]).
+- *Zebrafish larva*: retina, pretectum (AF7) and tectum, then two identified reticulospinal neurons of the
+  nMLF in series (Gahtan et al. 2005 [V]; Semmelhack et al. 2014 [V]; Bianco & Engert 2015 [V]). Hunting is
+  there without experience; experience raises capture success by adapting an innate routine (Lagogiannis et
+  al. 2020 [V]); the tectum's maps are alike with or without experience, and what changes is the drive to
+  the forebrain and a lower threshold to begin a capture (Oldfield et al. 2020 [V]). Most of the tectum's
+  response properties appear without patterned vision (Niell & Smith 2005 [V]).
+- *Against too neat a summary*: wiring varies between isogenic worms (above); signals in the worm travel by
+  peptides outside the synapses (Randi et al. 2023 [V]); long-term memory in the fly adds synapses upstream
+  of the Kenyon cells (Baltruschat et al. 2021 [V]).
+
+*What follows for this head* (my reading):
+1. At this scale depth is **grown, not learned**: the stages and who may connect to whom are given. What we
+   tried in D6-D19 (teach a middle stage by coincidence) is what these animals do not do. That it failed says
+   little against depth and much about where we put the learning.
+2. Learning sits at **few sites**, each with a local coincidence rule **and a broadcast signal that says when
+   to learn** (dopamine in the fly's mushroom body and its heading ring; insulin and monoamines in the worm).
+   This head has the coincidence and no such signal: every moment of sound with something seen teaches.
+3. An **expansion** stage can be random and fixed, read by the learned synapses. The ears' direction cells
+   are already that (random mixtures, never changed); it is the one deep thing in this head that works.
+4. So the design to write, for stage 2 where a second and third stage are needed (the map, a premotor stage,
+   the pattern for advancing): stages laid out as the larva's are (tectum to nMLF and reticulospinal cells to
+   the cord's pattern generator), random or developmentally biased expansions where a stage must separate
+   things, and learning at the last synapses of each route under a signal of when to learn. What that signal
+   is here (a saccade landed, a prey caught, a need met: section 36 of the prey record has the need cell) is
+   the open choice, and D19's question (a synapse that gains only by what is not yet predicted) is one form
+   of it (Eschbach et al. 2020 [V]: the fly's dopamine neurons take feedback from the output neurons;
+   Bennett, Philippides & Nowotny 2021 [V]: a model on that reproduces blocking).
+Not built. Next: the design written out for stage 2's body, each part marked given or learned, before code.

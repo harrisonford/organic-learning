@@ -1670,3 +1670,26 @@ question for the literature). If they fail, the head adapts by a way I have not 
 
 *Not asked here*: a quieter buzz (see above); prey that are only heard (a third of the room is behind the head
 already, and the dark examination is that case).
+
+*How an animal learns how much to trust a cue: what the literature says (2026-12-07 10:30; a search agent with
+generic queries, [V] abstract or full text read by the agent; not opened by me).* Trust and mapping are two
+adaptations that come apart. With one ear plugged, adult people who train relearn by leaning on the cues the
+plug left whole, not by remapping the altered one (Kumpik, Kacelnik & King 2010 [V]); ferrets raised with a
+plug at times lean on the intact ear's spectral cues and drop that weighting at once when hearing is normal,
+as if two settings were kept (Keating, Dahmen & King 2013 [V]); where no whole cue is left the altered cue is
+remapped (Keating, Dahmen & King 2015 [V]); trained people do both (Keating et al. 2016 [V]). The owl's
+weighting of timing by its reliability across frequency is learned in development (Cazettes, Fischer & Pena
+2014 [V]; Shadron & Pena 2023 [V]). In the colliculus, joining sight and sound is not there at birth and
+needs concordant pairs; random pairings teach nothing, and a consistent but displaced pair is joined at that
+displacement (Yu, Rowland & Stein 2010 [V]; Xu et al. 2012 [V]; Wallace & Stein 2007 [V]): *consistency is
+what is learned, not truth*. In the fly, dopamine paired with a visual cue strengthens that cue's hold on the
+heading cells (Fisher et al. 2022 [V]). This agrees with our own plug probe of this morning, where both
+happened in one head (docs/PAPER_DATA_V2.md).
+
+*A doubt about statement 1, written after the statements and before any reading; the statement stands as
+written.* The sound's map is taught by coincidence, so an hour of decoys is an hour of pairings that mean
+nothing, and its columns should come to say much the same thing. A map that says the same everywhere raises
+every site alike and no longer picks a place: the head would then stop following the misleading sound, not by
+weighing it down but by its map of it going flat. If statement 1 fails at 60 minutes while statement 2 holds
+(the map is gone when put back), that is what happened: this head can unlearn where a sound is and so lose a
+liar, and it cannot keep a map while trusting it less, which is what the ferrets do.
