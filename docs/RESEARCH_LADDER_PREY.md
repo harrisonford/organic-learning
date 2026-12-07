@@ -1234,3 +1234,53 @@ and the hunger feeds the gaze.
 or four; under **hold** there is no order (as found); under **touch** every head catches more than under
 either other rule, and the lead helps less than under strike.
 
+### 32a. Predators' gaze and whether catching needs prediction: the literature (2026-12-06 21:44)
+
+A literature agent's check (generic queries; V: it opened the abstract or the text; P: citation confirmed, the
+finding from a snippet or a second source; none of these opened by me). **The answer is not categorical:
+four families, with a continuum between them.**
+
+1. *Fix the prey, then strike ballistically.* Aiming ahead is shown for the salamander (Borghuis & Leonardo
+   2015 [V, by me]) and the archerfish (Rossel, Corlija & Schuster 2002, J Exp Biol 205:3321 [V]; Schuster
+   2023 review [V]), and perhaps the cuttlefish (Wu et al. 2020, Front Physiol 11:648 [V, five animals]). It
+   is **not** shown for the toad, whose sequence is orient, approach, fixate, snap (Ewert 1987, Behav Brain
+   Sci 10:337 [V]) and which aims at where the prey was when it set off and does not correct (Lock & Collett
+   1979 [P]); nor for the chameleon (it tracks by synchronous saccades of eyes and head: Ott 2001 [V]) or
+   the mantis (the strike's timing adapts to the prey's speed: Rossoni & Niven 2020 [V]).
+2. *Orient in repeated bouts that end in a fixed strike zone.* The zebrafish larva: every hunt begins with the
+   eyes converging (Bianco, Kampff & Engert 2011 [V]); each bout "combines position and velocity perception
+   to construct a future positional estimate" and halves the angle (Bolton et al. 2019, eLife 8:e51975 [V]);
+   the strike itself is released when the prey sits in the zone. A tight loop: take the prey away and the
+   hunt stops at once (Mearns et al. 2020 [V]).
+3. *Steer continuously by feedback, with no explicit prediction.* Pursuit laws: the tiger beetle (Haselsteiner,
+   Gilbert & Wang 2014 [V]; it stops and goes because it cannot see at speed: Gilbert 1997 [P]); constant
+   bearing or proportional navigation: robber and killer flies (Wardill et al. 2017 [V]; Fabian et al. 2018
+   [V]: interception "need not be underpinned by forward prediction"), the peregrine (Brighton, Thomas &
+   Taylor 2017, PNAS [V]), bats (Ghose et al. 2006 [V]).
+4. *Predict from a model.* The dragonfly (its head tracks the prey's angular place predictively; vision
+   handles only what was not expected: Mischiati et al. 2015, Nature 517:333 [V]; I had it wrongly among the
+   feedback steerers), the bat's sonar aim (Salles, Diebold & Moss 2020 [V]), and primates: a saccade to a
+   moving target is sized by the position error and the target's velocity about 100 ms before (Keller &
+   Johnsen 1990 [V]; Gellman & Carl 1991 [V]).
+
+- *The gaze is fixed on the prey before the strike in nearly every case studied* (toad, mantis, chameleon,
+  zebrafish, archerfish, dragonfly before take-off); the mouse is the exception in kind: its head does the
+  aiming and its eyes only steady the picture, with no saccades to the prey and no pursuit (Michaiel, Abe &
+  Niell 2020, eLife 9:e57458 [V]).
+- *Anticipation as a mark of skill*: a predictive saccade to where the ball will bounce, its latency
+  separating good batsmen from poor (Land & McLeod 2000, Nat Neurosci 3:1340 [V], three batsmen); elite
+  batters and squash players (Mann et al. 2013 [V]; Hayhoe et al. 2012 [V]); but a review across domains
+  finds "not one theory that fits all" (Brams et al. 2019 [V]). In infants pursuit comes to lead the target
+  by about five months (von Hofsten & Rosander 1997 [V]).
+- **The nearest animal to this head** (fast saccades, a slow neck, no smooth pursuit): the archerfish, which
+  fixes its target for about 0.2 s and then makes "a predictive saccade in the absence of smooth pursuit"
+  that overshoots the target's place so that it stays in the area of best sight long enough to shoot
+  (Ben-Simon, Ben-Shahar, Vasserman & Segev 2012, J Exp Biol 215:4248 [V]); and the chameleon. The primate's
+  catch-up saccade (position error plus velocity times delay) is the same computation as our lead.
+- No review was found that sorts prey capture by whether it needs prediction.
+
+*For the rules of the room*: "hold" is the toad (and it is right that a toad does not aim ahead); "strike"
+is the salamander and the archerfish; nothing here is the pursuer by feedback, which needs a body that
+moves (the ladder's stage 2). So the two rules Kris named correspond to two real families, and which one a
+species is in goes with its prey and its body: a reason to report both, not to choose.
+
