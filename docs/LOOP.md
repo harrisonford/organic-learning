@@ -4565,3 +4565,12 @@ Still Kris's own:
   `organic-real-std4b` (second life; its control peaks at 2.8 GB of its 3 GB), `organic-isaac-std4`. Memory
   3.8 GB available: nothing more until the nine end. **Next**: read them; then 6x4 d16, 8x5 d8, 460, 756;
   then 2,740 and 6,004 one at a time; real rooms and the renderer as they end.
+- 2026-12-07 06:36 Read 172 units (orients, statement held), 76 (4 x 2 map with 16 cells: at its control, my
+  statement failed; the map's site is wider than the measure's window) and 96 (8 x 5 with 4 cells: in
+  between, by life) into docs/PAPER_DATA_V2.md and PUBLISH. The renderer's first life: 0.37 / 0.10.
+  **Running**: `organic-size4b-6x4d16-s30..32` (92 units), `organic-size4b-8x5d8-s30..32` (100),
+  `organic-size4-24x15-s30..32` (460) (out/tmp/tick0637.sh; to about 07:30), `organic-real-std4b` (second
+  life of three; peak 3.0 GB of its 3 GB cap: if it is stopped, run the remaining lives under 4 GB when the
+  sizes are done), `organic-isaac-std4` (second life; about three hours a life). Memory 3.5 GB available.
+  **Next**: read these; then 756 (32,20 d64), then 2,740 and 6,004 one at a time; real rooms and the
+  renderer as they end; then the gap crossed on kept adults and the paper's Doc from the sets read.

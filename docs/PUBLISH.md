@@ -1005,3 +1005,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   follows the sound's place and it hardly turns to a sound. The statements for 64 and 108 held; none was made
   for 84 before reading it. *Not yet*: sizes above 108 and the side sizes (statements written, running).
   *Limits*: three lives a size, one exam each, one room.
+- **2026-12-07 06:36 (docs/PAPER_DATA_V2.md, the standard head).** *Sizes, continued* (three lives each, dark /
+  control). 172 units: 0.34, 0.40, 0.43 / 0.08-0.11, the level of 244 (statement held). *One part grown alone*:
+  a 4 x 2 map with 16 direction cells (76 units) stays at its control, exactly where the 64-unit head is (my
+  statement that it would rise failed); an 8 x 5 map with 4 cells (96 units) is in between (0.16, 0.07, 0.29).
+  **May be said: the two parts fail differently: the coarse map does not turn to a sound, whatever its ears;
+  the head with few direction cells turns as often as the large ones but lands by luck of the life.** *To be
+  said with it*: a site of the 4 x 2 map (about 28 degrees) is wider than the measure's 15-degree window, so
+  that map could hardly pass on this measure. *The other renderer*: first life of three 0.37 in the dark
+  against 0.10; *real rooms*: first life 0.37 against 0.09. Nothing said of either until the three are read.
