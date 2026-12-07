@@ -4581,3 +4581,7 @@ Still Kris's own:
   (second life of three, about three hours a life). **Next**: read 756 and the third real-room life; then
   6,004 (three lives if memory allows); then the gap crossed on kept adults (experiments/orient_gap.py) and
   the paper's Doc from the sets read on this head.
+- 2026-12-07 07:34 Started the gap to a typical controller on the standard life's four kept adults
+  (`organic-gap-std4-a`, `-b`; out/tmp/tick0745.sh; logs out/bench/orient_gap_std4_s10..13.log and
+  out/bench/orient_gap.jsonl; three statements in docs/PAPER_DATA_V2.md). Memory 4.0 GB available.
+  **Next**: read the gap, 756, the third real-room life; then 6,004.
