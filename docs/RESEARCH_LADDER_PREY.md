@@ -2237,3 +2237,50 @@ before anything is built (a teacher that weighs its lesson by how sure the slip 
 and an obvious thought is not yet biology).
 - *Trust, third version, the first reading* (s6, world as raised, 30 minutes): worths 0.166 (sound) and 0.095
   (sight) over a baseline of 0.027; 1.81 a minute with both senses. Not set against statements until 60.
+
+## 42 and 43 read: the floor does its one job; no rule for the worth of a sense yet meets its statements (2026-12-07 20:45)
+
+*`own_floor` (section 42), whole.* (1) At dusk at once, the catch with both senses against the camera dark:
+1.00 / 0.94, 0.56 / 0.88, 0.94 / 0.81 (s6, s7, s8): within 0.3 of the dark or above in two adults of three:
+**holds**. (2) In full light at 60 minutes against the copies without it: 1.81 / 1.88, 2.69 / 2.31, 2.44 /
+2.12: **holds in three of three**. (3) Among people, three lives with it from birth beside three without:
+0.37 against 0.40 in the dark, 0.38 against 0.40 with both senses: **holds**. So the floor takes a noisy
+sight's noise out of the map's competition and changes nothing that can be read in full light. It does not
+make dusk a place to hunt: after an hour there the catch with both senses is 0.44, 0.88, 1.06 (the hour's
+damage to the eye's own model, read above). It stays an option, off in the standard head.
+
+*Trust, third version (section 43), three adults at 60 minutes.* The sound's gain (its worth over the
+baseline, against sight's) and the catch with both senses / ears off:
+
+| adult | world | gain of the sound | both / ears off | the copy without the option |
+|---|---|---|---|---|
+| s6 | decoy | 0.41 | 1.44 / 1.38 | 0.62 / 1.56 |
+| s7 | decoy | 0.32 | 1.88 / 2.19 | 0.50 / 1.56 |
+| s8 | decoy | 0.34 | 1.06 / 2.12 | 0.69 / 1.50 |
+| s6 | as raised | 0.48 | 1.81 / 1.94 | 1.88 / 1.19 |
+| s7 | as raised | 0.80 | 1.31 / 1.31 | 2.31 / 1.50 |
+| s8 | as raised | 0.76 | 2.00 / 1.75 | 2.12 / 1.38 |
+| s6 | dusk | 0.06 | 0.69 / 0.69 | 0.38 / 0.25 |
+
+1. *Decoy*: the gain is under a half in three of three; the catch is within 0.3 of the ears-off catch in one
+   (0.31 under in the second, 1.06 under in the third): **fails** (one of three).
+2. *As raised*: the gain is a half or above in two (0.48 in the first); the catch is within 0.5 of the copy
+   without the option in two (1.00 under in the second): both together in one adult: **fails**.
+3. *Dusk*: the sound's gain falls to 0.06: **fails** in the adult read. At dusk both worths sit on the
+   baseline (0.060 and 0.077 over 0.059): nothing beats looking at random there, the rule then silences
+   both, and the head makes no called saccade at all.
+*The second version's third adult*: among decoys the sound's worth is a tenth of sight's and the catch 0.31
+under the ears-off catch; among honest prey the worth holds (0.58) and the catch is at the control's.
+Statement 1 of section 41 fails in three of three (twice by 0.01 of its margin), statement 2 holds in one.
+
+*What three versions in a day have and have not shown.*
+- All three order the worlds rightly: the sound is worth less among decoys than among honest prey (third
+  version: 0.32-0.41 against 0.48-0.80). The judge has to be the same for both senses (a meal), and a worth
+  has to be read against what chance earns.
+- None reliably frees the head from a liar within the hour, and each costs something among honest prey in
+  one adult of three. With the liar at a third of its strength the head still follows it.
+- The catch itself moves by half a prey a minute between two readings of an unchanged head; statements
+  with margins of 0.3 were finer than the measure. A longer examination is what a fourth attempt needs
+  before any rule is changed again.
+- I stop changing the rule here. It is kept as built (`TRUST=over`), an option, in the list of things kept
+  with no gain yet; the standard head has no weighing of its senses, and the paper says so as a limit.

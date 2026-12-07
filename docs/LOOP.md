@@ -4853,3 +4853,11 @@ Still Kris's own:
   0.38, 0.36, 0.39 against 0.40, 0.44, 0.37 (dark running). **Next**: read those whole; the classical
   controller's reaction times; a paragraph on reaction in the draft; the Doc's next round.
 - 2026-12-07 20:13 Started the classical controller's reaction times in the four adults' rooms (organic-reaction-classical-s10..13, experiments/orient_reaction_classical.py, out/tmp/tick2020.sh; three statements in the reaction row of PAPER_DATA_V2; no smoke run was made: check its log first).
+- 2026-12-07 20:45 Read whole: the classical controller's reaction times (the head is as quick; PAPER_DATA_V2);
+  the floor among people (holds: a new row) and on the third adult (section 42's three statements hold);
+  trust's third version on three adults (fails 1, 2 and 3; prey record "42 and 43 read"). **Trust is
+  parked**: no more versions before a longer examination; added to "kept with no gain yet": `TRUST=over`
+  (and `TRUST=need`, `TRUST=1`), `own_floor` (does its job at dusk; nothing to gain in full light).
+  Running: liveon 6,004 x3, swap s13 (last stage), the last preyover copies. **Next**: the swap's fourth
+  adult; then the draft by knobs (Kris's scope: a section a knob, reaction times in "time") and the Doc's
+  next round; pain on the standard head; how a slip-taught model is kept from noise (literature).

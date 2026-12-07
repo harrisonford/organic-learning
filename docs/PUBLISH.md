@@ -1124,3 +1124,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   *The 2,740-unit head with more life*: 0.37, 0.44, 0.47 after two hours more against 0.08-0.11: **may be
   said: the largest head read so far needs about three hours of life where the small ones need one, and
   then is level with them.** 6,004 units living on is running.
+- **2026-12-07 20:45 (docs/PAPER_DATA_V2.md reaction row; docs/RESEARCH_LADDER_PREY.md "42 and 43 read").**
+  *Against the classical controller, in time*: it moves first (0.05-0.10 s against 0.15), arrives no sooner
+  (0.95-1.20 s against 1.05-1.25) and reaches no more talkers within two seconds (0.35-0.43 against
+  0.39-0.57). **May be said: the head is as quick to a new voice as a classical controller with an ideal
+  body; the controller's advantage is in staying on the talker.** I had stated the controller would reach
+  more within two seconds; it did in one room of four.
+  *A floor on sight's own noise*: its three statements hold; an option, off in the standard head; **may be
+  said as a mechanism that keeps a noisy sight from drowning hearing, with no cost read in full light or
+  among people.** *The worth of a sense*: three rules, none meeting its statements; **a limit: the head does
+  not weigh its senses**; the rules are kept as options.
