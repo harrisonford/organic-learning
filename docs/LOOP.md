@@ -4544,4 +4544,13 @@ Still Kris's own:
   `organic-v3-bodies-s30..32`. Memory: 4.3 GB available with these; nothing more until the bodies end.
   **Next**: read the bodies, real rooms and the renderer; then the sizes (three a size, the largest takes
   hours: start with the small ones); the paper's Doc only from sets read on this head.
+- 2026-12-07 04:38 The three real-room lives were stopped by their own 2 GB cap (one at 42 min, two in the
+  control, which holds two recordings): run again one after another under 3 GB (`organic-real-std4b`,
+  out/tmp/tick0437.sh, to about 08:10). The sizes started with 64 and 108 units (`organic-size4-4x2-`,
+  `-8x5-s30..32`, out/tmp/tick0440.sh, about 110 min; statements in docs/PAPER_DATA_V2.md). The bodies:
+  eight of nine read are absorbed by 10 minutes (out/tmp/read_bodies.py), a tenth body is in its last
+  reading; into PAPER_DATA_V2 when the three logs say DONE. `organic-isaac-std4` is slow (the first exam
+  took 23 min): hours. Memory: 4.1 GB available; the real-room control peaks near 2.5 GB, so no more than
+  three small lives may be added (84 or 172 units) once the bodies end. **Next**: the bodies; sizes 84 and
+  172; read real rooms, the renderer, the sizes as they end.
 
