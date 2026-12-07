@@ -4513,4 +4513,12 @@ Still Kris's own:
   `organic-plug4-levels-s30..32` and `-mammal-s30..32` (logs orient_gaze_plug4_*.log),
   `organic-v3-bodies-s30..32`. **Next**: read section 36 against its four statements; the bodies and the
   plug into PAPER_DATA_V2; then the renderer, real rooms, the sizes, the trapping state.
+- 2026-12-07 01:51 Read section 36's six lives (docs/RESEARCH_LADDER_PREY.md "36 read"): **hunger narrows the
+  eye's range** (fed 24 in three of three, unfed 20.7-22.1); that it makes the head restless is **not shown**
+  (the fed lives lie inside the six unfed once section 35's are counted; my allowance was tighter than the
+  lives' spread). **Running**: `organic-probe-hunger4-1..6` (hungry and fed copies of each of the six
+  adults, logs out/bench/probe_hunger4_w*_s*.log; statements in "36 read"), `organic-plug4-levels-` and
+  `-mammal-s30..32` (to about 03:00), `organic-v3-bodies-s30..32`. The machine is full (load 15 of 16).
+  **Next**: read the copies; the bodies and the plug into PAPER_DATA_V2; then the trapping state
+  (experiments/orient_gaze_escape.py), the sizes, the renderer, real rooms.
 

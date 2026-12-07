@@ -1515,7 +1515,7 @@ rule together. The anticipation is learned in every world with fast prey; only w
 (strike) does it feed the head. *Limits*: three lives a cell, one hour of the ears' life, one pair of
 speeds, one value of a prey (set once, section 35); the hold rule's second is ours.
 
-## 36. Hunger or the prey's speed? The head that must hold fast prey, fed and unfed (2026-12-07 00:30; running)
+## 36. Hunger or the prey's speed? The head that must hold fast prey, fed and unfed (2026-12-07 00:30)
 
 Section 35 could not say whether the hold-fast head moves and tires so much because it is hungry or because
 its prey are fast. Six lives side by side (out/tmp/tick0030.sh; `organic-hunger-w<worth>-s43..45`; logs
@@ -1531,4 +1531,42 @@ range learned, everything as section 35; a prey worth 0.025 of the store (the un
    doing, not hunger's ("hungry necks travel more" failed before, section 21);
 4. the lead learned is the same in both (between 4.5 and 5.5 steps in six of six).
 If 3 fails, hunger moves this head, and that is the first sign of it.
+
+## 36 read: hunger narrows the eye's range; that it makes the head restless is not shown (2026-12-07 01:40)
+
+Six lives, all finished (out/tmp/read_groups.py).
+
+| | unfed (a prey worth 0.025) | fed (0.1) |
+|---|---|---|
+| store at the end; minutes empty | 0.00, 0.00, 0.01; 2, 21, 8 | 0.99, 0.98, 0.84; 0, 0, 0 |
+| prey eaten in the life | 145, 110, 126 | 138, 121, 129 |
+| eye's range learned (degrees) | 21.0, 22.1, 20.7 | 24.0, 23.9, 24.0 |
+| lead learned (steps) | 5.2, 3.5, 4.6 | 4.4, 5.3, 5.2 |
+| adult, both senses: driven saccades a second | 1.62, 1.73, 1.97 (1.77) | 1.38, 1.48, 1.67 (1.51) |
+| neck travel (degrees a minute) | 745, 754, 888 (796) | 667, 723, 781 (724) |
+| share of the time fatigued | 0.22, 0.25, 0.41 | 0.15, 0.18, 0.26 |
+| caught a minute | 1.44, 1.12, 1.00 | 1.44, 1.00, 0.50 |
+
+*Against what was stated*:
+1. **Holds** on the means (fed never empty, 0.93 at the end, one life of three at 0.84; unfed end at 0.00-0.01).
+2. **Holds**: the fed range is at 24 in three of three, the unfed at 20.7-22.1.
+3. **Fails as stated, and its meaning is not carried**: the means differ by more than I allowed (0.26 a
+   second, 72 degrees a minute), the unfed above the fed. But the three unfed lives of section 35, the same
+   world on other seeds, made 1.49, 1.34 and 1.50 saccades a second and travelled 678, 672 and 627: the fed
+   lives here lie inside the six unfed. The allowance was tighter than the spread between lives. From whole
+   lives it is neither shown that hunger moves this head nor that it does not.
+4. **Fails**: the lead is between 4.5 and 5.5 in four of six (3.5 and 4.4 are out); the two groups are not
+   told apart (4.4 against 5.0).
+
+*What stands*: the fed and the unfed eat the same number of prey (129 against 127): the store differs by
+what a prey is worth, not by how the head hunts. The range is the one thing that follows hunger in every
+comparison so far (the nine pairs of copies of section 21, and here three lives against six).
+
+*A measure that can see it* (out/tmp/probe_hunger4.py, `organic-probe-hunger4-1..6`, logs
+out/bench/probe_hunger4_w*_s*.log): each of the six adults copied twice, hunger held at 0.1 or at 0.9, twenty
+minutes so in the same kind of room, then examined with both senses. The same head, hungry and fed: the
+spread between lives is out of it. *Stated before*: (a) the range ends wider in the fed copy in six pairs of
+six; (b) saccades and neck travel do not go one way: the hungry copy is above the fed in at most four pairs
+of six for each (section 21 found no order for the neck). If the hungry copy is above in six of six for
+either, hunger does move this head.
 
