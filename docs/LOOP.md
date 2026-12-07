@@ -4687,3 +4687,10 @@ Still Kris's own:
   a lossy copy here); the need cell and hunger (moves the eye's range under hold only); the lead of a
   saccade (learned; pays among fast prey under strike); habituation at the sites; the fovea and the face
   template; size above 108 units.
+- 2026-12-07 11:25 `trust` built (organic/orient.py, absent by default; `TRUST=1` in experiments/orient_gaze.py
+  at birth and in experiments/orient_prey_senses.py as the hour begins) and smoke-tested (it runs; what
+  was seen is noted in section 40, not a reading). **To start when memory frees** (2.4 GB available now,
+  load 52): `TRUST=1 PREYSENSES_OUT=out/bench/orient_prey_senses_trust.jsonl` for adults s6, s7 in "as
+  raised" and decoy first (a new launch script with a full path, logs orient_prey_senses_trust_s*_*.log),
+  then small; then three lives among people with `TRUST=1` and three without, side by side (seeds 60..62).
+  Still owed from before: prey adult s8 (four worlds), swap adults s12, s13.

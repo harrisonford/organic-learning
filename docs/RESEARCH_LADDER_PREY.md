@@ -1826,3 +1826,14 @@ begins, in the worlds of section 38, read beside the copies without it):
    half of sight's or above by the end; in the dark the two groups' means within 0.05.
 What the option cannot do, known beforehand: keep the map from being written over by pairings that mean
 nothing (statement 2 of section 38), and tell a sense that lies from one that is only absent.
+
+*Seen in the smoke run (11:25; one adult, two minutes among decoys, examinations of three seconds: not a
+reading of the statements, and written here because it was seen before them being read).* The option runs:
+39 lessons in two minutes, 5 of them with something found; the sound's worth went from 0.50 to 0.14 in the
+first minute and 0.09 in the second, sight's to 0.57. Two things to watch in the real runs, neither changed
+now (the rate and the rule are as stated): the worth falls within a minute, far faster than the "within 30
+minutes" I stated; and once the sound's strength is under about a sixth of sight's, a sound alone no longer
+stands out enough to call a saccade (0.3 x 0.16 is under the competition's floor of 0.05), so the sound is
+then tested only through saccades it shares with sight: a sense once distrusted is slow to be tried again.
+Ferrets drop their reweighting at once when hearing is normal (Keating, Dahmen & King 2013); this rule would
+not, and the stage "back in the world as raised" will show how far it is from that.
