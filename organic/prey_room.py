@@ -29,7 +29,7 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 
 class PreyRoom(SimRoom):
-    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, decoy=False, size=1.0, **kw):
+    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, decoy=False, size=1.0, light=1.0, **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
         # (2026-12-06 21:37; Kris: play with what counts as hunting, and watch what the gaze does under each) the rule of
@@ -44,6 +44,11 @@ class PreyRoom(SimRoom):
         # prey's buzz is heard from somewhere else in the room, a place drawn anew each time another prey begins to
         # buzz: the sound still says that a prey moves and says nothing true of where.
         self.decoy, self.size = bool(decoy), float(size)
+        # (2026-12-07 13:50) `light`: dusk. The eye gets this share of the light, and with less light its picture is
+        # noisier in proportion (photon noise: a standard deviation of 0.05 x the square root of the light at a
+        # point), so what changes stands out less against what does not. At 1 the picture is as it always was (no
+        # noise is added). Half-width prey (`size`) turned out no harder to see; this is the world where sight is.
+        self.light, self.lrng = float(light), np.random.default_rng(seed + 9_200)
         super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
         n = self.n
         self.z = self.prng.uniform(*PREY["height"], n)
@@ -68,6 +73,13 @@ class PreyRoom(SimRoom):
 
     def _voices(self, n):
         return None
+
+    def look(self):
+        img = super().look()
+        if self.light >= 1.0:
+            return img
+        img = self.light * img
+        return (img + 0.05 * np.sqrt(np.maximum(img, 0.0)) * self.lrng.normal(0, 1, img.shape)).astype(np.float32)
 
     def _colour(self):
         """A prey's buzz: two seconds of noise through a resonance of its own, fluttering (it is looped)."""

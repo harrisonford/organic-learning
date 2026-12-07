@@ -4713,3 +4713,7 @@ Still Kris's own:
   60..62), swap adults s12, s13; a world with sight truly worse (dusk: less light on everything), with its
   statement, in place of `small`. Ended and to be read when whole: the swap for s10, s11 (last stage
   running). Running: live-on 2,740 x3, 96x60 x3, isaac's third life.
+- 2026-12-07 13:38 Built dusk (organic/prey_room.py `light`, `PREY_LIGHT`, world "dusk:<light>"), its
+  calibration rule and three statements written in the prey record; calibrating on s6, s7
+  (`organic-dusk-calib-s6`, `-s7`; out/tmp/tick1350.sh; out/bench/calib_dusk.jsonl). Then: dusk copies
+  with and without trust at the level the rule gives.

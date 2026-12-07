@@ -1888,3 +1888,18 @@ How far one number can be trusted: the control copy, in which nothing changes, r
 its ears on or off, 1.1 to 1.6 a minute): nothing needs to adapt for that, sight calls the saccades when no
 sound does. What it cannot do is weigh a sense down: a sound that misleads keeps taking the gaze away for the
 whole hour. That is the gap section 40's `trust` is built for; its copies started 13:37.
+
+*Dusk, in place of the small prey (13:38).* organic/prey_room.py `light` (`PREY_LIGHT`; world "dusk:<light>"
+in experiments/orient_prey_senses.py): the eye gets that share of the light and its picture is noisier in
+proportion (photon noise, a standard deviation of 0.05 x the square root of the light at a point; at a tenth
+of the light the noise is about 0.28 of the mean light). At 1 nothing is added and the room is as it was.
+*The level is calibrated once, by a rule fixed now, and then not touched*: two kept hunters (s6, s7) are
+examined at once with their ears off at 0.3, 0.1 and 0.03 of the light (out/tmp/calib_dusk.py,
+out/bench/calib_dusk.jsonl); the level used is the brightest of the three at which their mean catch with
+ears off is under two thirds of its value in full light (1.31 a minute here, so under 0.87); if none is,
+0.03. This sets how hard the world is to see, not what the head does about it.
+*Stated for the dusk world, before its runs*: (a) without `trust`, the catch with both senses does not rise
+over the hour by more than the control copy's (as statement 4); (b) at once, the catch with both senses is
+above the catch with ears off, in at least two of three (when sight is poor the given formula already lets
+the sound call more of the saccades); (c) with `trust`, sight's worth falls against the same adult's in the
+world as raised, in at least two of three.

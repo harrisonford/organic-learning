@@ -23,6 +23,8 @@ import experiments.orient_gaze as G
 
 name, seed, world = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 WORLDS = {"as raised": {}, "silent": {"PREY_SOUNDING": "0"}, "small": {"PREY_SIZE": "0.5"}, "decoy": {"PREY_DECOY": "1"}}
+if world.startswith("dusk:"):  # (2026-12-07 13:50) dusk: this share of the light, the picture noisier in proportion (organic/prey_room.py `light`)
+    WORLDS[world] = {"PREY_LIGHT": world.split(":")[1]}
 assert world in WORLDS
 AGES = [float(x) for x in os.environ.get("SENSE_AGES", "30,60").split(",")]
 OUT = os.environ.get("PREYSENSES_OUT", "out/bench/orient_prey_senses.jsonl")
@@ -34,7 +36,7 @@ if TRUST:  # (section 40) the worth of each sense, born equal as the hour begins
 
 
 def set_world(w):
-    for k in ("PREY_SOUNDING", "PREY_SIZE", "PREY_DECOY"):
+    for k in ("PREY_SOUNDING", "PREY_SIZE", "PREY_DECOY", "PREY_LIGHT"):
         os.environ.pop(k, None)
     os.environ.update(WORLDS[w])
 
