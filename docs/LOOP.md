@@ -4640,3 +4640,19 @@ Still Kris's own:
      (D19's open question, which Kris has now opened). Literature first.
   d. *Stage 2's body*: what animal of our scale advances and hunts (the zebrafish larva's bouts from the
      tectum to the hindbrain), what is given there (the pattern generators) and what is learned.
+- 2026-12-07 10:21 Read: the silencing probe's last stage (statement 2 failed as stated, two of three;
+  3 held; the adapted head leans on timing *and* its cells of level are taught again); the gap on 2,740
+  units (the statement held, three of three: the body carries a good hearing to 0.32-0.42, the sound's map
+  is what is unfinished); 2,740's third control (0.12); the renderer's second life (0.40 / 0.11).
+  Started: the swap with rooms counterbalanced for adults s10, s11 (`organic-swaprooms-s10-as-before`,
+  `-reversed`, `-one-room`, the same for s11; logs orient_swap_rooms_s1*_*.log; **s12 and s13 still to
+  start**, out/tmp/tick0945.sh `<seed> "<order>"`); more life for the three 2,740-unit adults
+  (`organic-liveon-size64-s30..32`, experiments/orient_live_on.py, out/tmp/tick1020.sh; statements in the
+  sizes row; hours). Written for Kris's point (hunting as the prey changes): organic/prey_room.py `decoy`
+  and `size` (off by default; `PREY_DECOY`, `PREY_SIZE` in orient_gaze.py), experiments/orient_prey_senses.py,
+  four statements in docs/RESEARCH_LADDER_PREY.md section 38; smoke run in out/tmp; **to start when the
+  field lives end** (out/tmp/tick1030.sh `<seed> "<world>"`, adults prey3f_s6..8, worlds "as raised",
+  silent, small, decoy; two adults first, 200 MB each). Load 45 on 16 cores: nothing more until units end.
+  **Next**: start the prey-by-sense probe, then the swap's other two adults; read the field lives, the
+  third renderer life, 6,004; literature for depth as organisms at our level have it (queue c) and for how
+  the worth of a sense is learned; the Doc from the draft when the renderer and 6,004 are read.

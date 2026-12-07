@@ -29,7 +29,7 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 
 class PreyRoom(SimRoom):
-    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, **kw):
+    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, decoy=False, size=1.0, **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
         # (2026-12-06 21:37; Kris: play with what counts as hunting, and watch what the gaze does under each) the rule of
@@ -39,6 +39,11 @@ class PreyRoom(SimRoom):
         # step, moving or not (passing over it is enough).
         self.rule, self._gz, self._mv = str(rule), None, []
         self.speed = float(speed)  # (2026-12-06 22:00) the prey's speeds times this (1: 0.3 to 1.0 m/s, as every room so far)
+        # (2026-12-07 10:20; Kris: see how the head hunts as the prey changes, before stage 2; docs/RESEARCH_LADDER_PREY.md
+        # section 38) two more kinds of world. `size`: the prey's radius times this (smaller: harder to see). `decoy`: a
+        # prey's buzz is heard from somewhere else in the room, a place drawn anew each time another prey begins to
+        # buzz: the sound still says that a prey moves and says nothing true of where.
+        self.decoy, self.size = bool(decoy), float(size)
         super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
         n = self.n
         self.z = self.prng.uniform(*PREY["height"], n)
@@ -54,10 +59,12 @@ class PreyRoom(SimRoom):
         self.talking_now = -1
         for i in range(n):
             self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])
+        if self.decoy:
+            self.pos = np.vstack([self.pos, [[1.0, 1.0]]])  # one more place, where the misleading buzz is heard from (no body there)
 
     # ------------------------------------------------------------------ what stands in the room, what sounds
     def _bodies_xml(self, n):
-        return "".join(f'<body name="p{p}" mocap="true" pos="1 1 1"><geom type="sphere" size="{PREY["radius"]}" rgba=".08 .07 .06 1"/></body>' for p in range(n))
+        return "".join(f'<body name="p{p}" mocap="true" pos="1 1 1"><geom type="sphere" size="{PREY["radius"] * getattr(self, "size", 1.0)}" rgba=".08 .07 .06 1"/></body>' for p in range(n))
 
     def _voices(self, n):
         return None
@@ -120,13 +127,19 @@ class PreyRoom(SimRoom):
         moving = [i for i in range(self.n) if self.sounds[i] and self.gone[i] <= 0 and self.bout[i] > 0]
         if self.talker not in moving:
             self.talker = moving[0] if moving else -1
+            if self.decoy and self.talker >= 0:
+                for _ in range(50):
+                    g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
+                    if np.linalg.norm(g - HEAD[:2]) > 1.0:
+                        break
+                self.pos[self.n] = g
         if self.talker < 0:
             return -1, np.zeros(n, np.float32)
         i, c = self.talker, self.colour[self.talker]
         k = int(self.buzz_i[i])
         chunk = np.take(c, np.arange(k, k + n), mode="wrap")
         self.buzz_i[i] = (k + n) % len(c)
-        return i, chunk
+        return (self.n if self.decoy else i), chunk
 
     # ------------------------------------------------------------------ labels, and the rule of catching
     def people_from_head(self):

@@ -34,7 +34,7 @@ if E("ROOM") == "prey":
     # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) the room with prey in place of people; PREY_SOUNDING:
     # the share of prey that buzz when they move (a half)
     from organic.prey_room import PreyRoom
-    Room = lambda seed, ears_only=False: PreyRoom(seed=seed, H=144, W=264, sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)))  # noqa: E731
+    Room = lambda seed, ears_only=False: PreyRoom(seed=seed, H=144, W=264, sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)), decoy=E("PREY_DECOY") == "1", size=float(E("PREY_SIZE", 1)))  # noqa: E731
 
 
 JOINT_METER = bool(E("RANGE") or E("JOINT"))

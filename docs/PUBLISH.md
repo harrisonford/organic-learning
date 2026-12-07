@@ -1054,3 +1054,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
   is given said plainly (the remapping of sound by the eye's place, the reflexes of posture, the build-up) and
   [running] marks for the sets not read; the Doc is not changed until those are read, and its frame (prey
   first) is still to be written.
+- **2026-12-07 10:16 (docs/PAPER_DATA_V2.md, the standard head).** *At 2,740 units the body is not the limit;
+  the sound's map is.* The classical hearing driving these heads' own learned bodies reads 0.32, 0.32, 0.42 in
+  the dark; their own hearing 0.12-0.16 (control 0.09-0.12). The statement held, three of three. **May be
+  said: the large head learns its body well enough in the hour and does not finish its map of sound.** *Not
+  to be said*: that more life would finish it (running, with a statement that it will not in two more hours,
+  held weakly); that size harms (same childhood, more to teach).
+  *The plug with one set of cells silenced, whole.* After 60 minutes with the plug: whole 0.34, 0.40, 0.44;
+  timing silenced 0.24, 0.24, 0.40; level silenced 0.26, 0.34, 0.39; a random half 0.29, 0.33, 0.40. Statement
+  2 (timing costs more than a random half, three of three) failed as stated: two of three, the third equal.
+  Statement 3 held. **May be said: before the plug either code alone orients; the plug breaks the level code
+  only; after an hour the map's weight is on timing (0.72-0.86) and either code alone orients again: the head
+  both leans on the cue left whole and is taught the plugged one anew.** *Not to be said*: that the timing
+  cells are necessary after adapting (silenced, the head stays at 0.24-0.40); why the level cells are taught
+  again faster here than in lives with levels alone (one of three in two hours there).

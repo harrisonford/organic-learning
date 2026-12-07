@@ -24,9 +24,9 @@ turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 o
 lives), against 0.08 for a control that hears another room. With its ears swapped it looks away from every talker at
 once (0.01 to 0.03), and with sight as its only teacher it is back at 0.40 two hours later. It carries to rooms it
 never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer [running:
-0.37 against 0.10 in the first life of three] and to nine of ten bodies it never had. It has 244 units and 1,316
+0.37 against 0.10 and 0.40 against 0.11 in the first two lives of three] and to nine of ten bodies it never had. It has 244 units and 1,316
 learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units, is whole
-by 108 and does not improve with more [to 756 units read; 2,740 and 6,004 running]. A classical controller given the
+by 108 and does not improve to 756; with 2,740 units the same hour of life is not enough [6,004 running]. A classical controller given the
 microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.40) and cannot recover
 from swapped ears. We report what is given and what is learned, and the faults we found on the way, one of which sat
 under every earlier result.
@@ -289,10 +289,16 @@ of cells in copies of the same adults says why the loss at once is the same. Bef
 orients (timing cells silenced: 0.35, 0.39, 0.46; cells of level silenced: 0.25, 0.28, 0.37; whole: 0.37, 0.39,
 0.48). At once after the plug the head with its cells of level silenced is where it was before the plug (0.26, 0.28,
 0.35), while the whole head is at its control's level (0.10, 0.09, 0.07): the timing cells still point right, and
-(our reading) the head does not follow them because its map rests more on level. [Running: the same after 60 minutes with the plug.]
+(our reading) the head does not follow them because its map rests more on level. After 60 minutes with the plug the
+whole head is back (0.34, 0.40, 0.44), its map's weight is on timing (0.72 to 0.86), and either set alone orients
+again: with the timing cells silenced 0.24, 0.24, 0.40, with the cells of level silenced 0.26, 0.34, 0.39 (a random
+half of all the cells silenced, as a control: 0.29, 0.33, 0.40). So two things happened in that hour: the map leaned
+onto the cue left whole, and the cells of level were taught again under the plug. We had stated that silencing timing
+would then cost more than silencing a random half in three adults of three; it does in two, and costs the same in
+the third.
 
-**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: [running: the first life of three reads
-0.37 in the dark against 0.10]. In recordings of real rooms (40 lived in, 8 never met for the examinations): gaze on
+**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: [running: the first two lives of three read
+0.37 in the dark against 0.10 and 0.40 against 0.11]. In recordings of real rooms (40 lived in, 8 never met for the examinations): gaze on
 the speaker's bearing with the camera dark **0.37 against 0.09 for the control, 0.37 against 0.11 and 0.16 against
 0.09**, on three lives of three. The third is weak, and in that life the head with both senses (0.16) is under the
 same life raised by sight alone (0.21), though its map of sound formed: its eight test recordings are the hard ones
@@ -378,7 +384,7 @@ Against the three conditions of section 1:
 | a sense changed | ears swapped: back by the 120-minute examination, four of four | yes |
 | a sense never had | raised blind, raised deaf | as expected with one sense missing from birth: raised blind, only the neck's gain is learned; raised deaf, the body and no map of sound (three lives of three each) |
 | the body changed | ten bodies never met | nine of ten, three lives each; one ear plugged is absorbed only with timing cells (three of three, against one of three with levels alone) |
-| another renderer | Isaac Sim | [running: first life of three 0.37 against 0.10] |
+| another renderer | Isaac Sim | [running: two lives of three read, 0.37 against 0.10 and 0.40 against 0.11] |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: three lives of three above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third weakly; the robot is next |
 
 What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
@@ -402,7 +408,7 @@ lives a size:
 | 160 (16 x 10) | 32 | 244 | 1,316 | 0.33-0.44 / 0.05-0.10 | 7 of 7 |
 | 360 (24 x 15) | 48 | 460 | 2,916 | 0.40 / 0.09, 0.40 / 0.10, 0.45 / 0.08 | 3 of 3 |
 | 640 (32 x 20) | 64 | 756 | 5,156 | 0.37 / 0.07, 0.37 / 0.10, 0.47 / 0.08 | 3 of 3 |
-| 2,560 (64 x 40) | 128 | 2,740 | 20,388 | [running] | |
+| 2,560 (64 x 40) | 128 | 2,740 | 20,388 | 0.12 / 0.09, 0.14 / 0.12, 0.16 / 0.09 | 0 of 3 |
 | 5,760 (96 x 60) | 192 | 6,004 | 45,924 | [running] | |
 | 8 (4 x 2) | 16 | 76 | 164 | 0.07 / 0.09, 0.13 / 0.08, 0.12 / 0.12 | 0 of 3 |
 | 40 (8 x 5) | 4 | 96 | 176 | 0.16 / 0.09, 0.07 / 0.08, 0.29 / 0.09 | 1 of 3, 1 weakly |
@@ -412,7 +418,14 @@ lives a size:
 (*Figure 5, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talker: in the dark it is
 at its control. With 84 it does, on three lives of three (0.33 on average); with 108 it is at the level of the
 larger heads (0.39), and from 108 units to 756 the level is the same (0.38 to 0.42 on average). So in this room the
-ability comes in between 64 and 84 units and is whole by 108; above that, size adds nothing here. Two things grow
+ability comes in between 64 and 84 units and is whole by 108; above that, size adds nothing here. And with 2,740
+units the head is at its control again, on three lives of three. We had stated it would be level with the smaller
+heads; on the head of draft 1 it was. Its hour ends with its eye half calibrated (its map asks for 0.49 to 0.51 of
+the turn) and yet that is not what holds it: the classical controller's hearing driving this head's own learned body
+reads 0.32, 0.32 and 0.42 in the dark, while its own hearing reads 0.12 to 0.16 on any body. What is unfinished after
+the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. [Running:
+the same heads living on, to see whether more life finishes it.] A larger head, given the same childhood, is here a
+worse one. Two things grow
 together between 64 and 108, the map's grain and the ears' direction cells. Varied one at a time (the last four
 rows), they fail in different ways. A coarse map (4 x 2) does not turn to sound whatever its ears: with 16 direction
 cells it is at its control as with 4, and it makes almost no saccades called by sound (0.03 to 0.29 a second, where

@@ -1624,3 +1624,49 @@ in eight pairs of nine (sections 36 and 37), among slow prey in one of three. If
 where prey are hard to hold, that would be a new experiment with its own statement, not a reading of this
 one.
 
+
+## 38. Before stage 2: how the hunter hunts when its prey changes (2026-12-07 10:18)
+
+Kris, 2026-12-07: stage 2 is the robot that advances and hunts; before it, see the details of this stage, for one
+whether the head hunts by the kind of prey: with the sound lowered it should come to hunt more by sight, and the
+other way about.
+
+*What the head has for this, read from its code before any run.* The map's excitation is a given formula
+(`change x (1 + sound) + 0.3 x sound`; in the dark, `sound`), and each column of the sound's map is held to one
+norm. Nothing learns how much a sense is to be trusted: the sound's map learns *where*, never *how much*. The
+ears read level differences between the two sides, so a quieter buzz is the same buzz to them until it is lost
+in the room's noise: "the sound lowered" is therefore tried as prey that do not buzz, and as a buzz that misleads.
+
+*The experiment* (experiments/orient_prey_senses.py; organic/prey_room.py gains `decoy` and `size`, off unless
+asked for). Copies of the three kept hunters raised among prey of which a half buzz (prey3f_s6..8) live an hour
+more in one of four worlds and are examined there by sense (both senses, ears off, camera dark; prey caught a
+minute under the rule of holding) at once and after 30 and 60 minutes; then put back in the world as raised and
+examined at once.
+
+| world | what changes |
+|---|---|
+| as raised | nothing: the control for the hour itself |
+| silent | no prey buzzes |
+| small | the prey half as wide: harder to see |
+| decoy | each buzz is heard from somewhere else in the room: the sound says a prey moves and nothing true of where |
+
+*Stated before any reading.*
+
+1. *Decoy.* With both senses the head catches fewer than the same copy with its ears off, at once and still
+   after 60 minutes, in at least two adults of three: it goes on following a sound that misleads. (Nothing
+   lowers the sound's say.)
+2. *Decoy, put back.* In the world as raised its catch in the dark is under two thirds of the control copy's,
+   in at least two of three: an hour of coincidences that mean nothing has written over the map.
+3. *Silent, put back.* Its catch in the dark is within 0.3 a minute of the control copy's, in at least two of
+   three: with no sound the map is neither taught nor forgotten.
+4. *Small.* Its catch with both senses does not rise from at once to 60 minutes by more than the control
+   copy's does (within 0.3 a minute), in at least two of three: it hunts at once by what the formula gives and
+   learns nothing about leaning on its ears.
+
+If 1 and 4 hold, the head does not do what Kris asks of a hunter, and what is missing is a place where the
+worth of a sense is learned. What animals have there is to be read before anything is built (the weight given
+to a cue follows its reliability in barn owls' and people's localisation; where and by what signal is the
+question for the literature). If they fail, the head adapts by a way I have not seen, and that is the finding.
+
+*Not asked here*: a quieter buzz (see above); prey that are only heard (a third of the room is behind the head
+already, and the dark examination is that case).
