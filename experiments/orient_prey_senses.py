@@ -32,7 +32,9 @@ G.SEED = seed
 h = copy.deepcopy(pickle.load(open(f"out/heads/gaze_{name}_adult.pkl", "rb")))
 if os.environ.get("OWN_FLOOR"):  # (section 42) sight's say is what stands out above sight's own level
     h.eye.own_floor = float(os.environ["OWN_FLOOR"])
-TRUST = os.environ.get("TRUST") in ("1", "need")
+TRUST = os.environ.get("TRUST") in ("1", "need", "over")
+if os.environ.get("TRUST") == "over":  # (section 43) the third version: the worth over what a spontaneous saccade earns, with recovery
+    h.eye.trust = {"rule": "need", "s": 0.05, "v": 0.05, "base": 0.05, "rate": 0.003, "window": 4.0, "recover": 1200.0, "n": 0, "found": 0}
 if os.environ.get("TRUST") == "1":  # (section 40) the worth of each sense, born equal as the hour begins and taught where saccades land
     h.eye.trust = {"s": 0.5, "v": 0.5, "rate": 0.05, "n": 0, "found": 0}
 if os.environ.get("TRUST") == "need":  # (section 41) the second version: taught by prey eaten within four seconds of a saccade

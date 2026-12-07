@@ -2134,3 +2134,58 @@ by sight in the other; which learned part in each is not read. The probe now rea
 at each stage when asked (`READ_MAP=1`) and writes the body's readings; a copy at dusk with both is the next
 thing to run for this. A candidate, to be tested and not assumed: at dusk a peak of the picture's noise
 sometimes stands out enough to pass for a seen change, and it then teaches the ears a place where nothing was.
+
+## 43. 41 read so far: the second version points the right way and is too gentle; a third (2026-12-07 18:01)
+
+*The second version at 60 minutes* (s6 whole; s7 whole among honest prey and at 30 minutes among decoys; s8
+started). Caught a minute with both senses / ears off; the worths of sound and sight; saccades judged, meals:
+
+| adult | world | at 60 min | worths | the copy without the option |
+|---|---|---|---|---|
+| s6 | as raised | 1.56 / 1.56 | 0.247, 0.256 (3,007; 481) | 1.88 / 1.19 |
+| s7 | as raised | 1.31 / 1.38 | 0.121, 0.297 (3,574; 494) | 2.31 / 1.50 |
+| s6 | decoy | 0.88 / 1.50 | 0.094, 0.189 (6,251; 371) | 0.62 / 1.56 |
+| s7 | decoy (30 min) | 1.19 / 1.38 | 0.014, 0.085 (2,587; 85) | 0.62 / 1.44 |
+| s6 | dusk (30 min) | 0.19 / 0.31 | 0.108, 0.053 (211; 34) | 0.38 / 0.38 |
+
+1. *Decoy*: in the first adult the sound's worth is at half of sight's (0.50) and the catch with both senses
+   is 0.62 under the catch with ears off: **fails for it**. A sound worth half is a sound at half strength,
+   and at half strength a liar still takes the gaze. In the second adult, at 30 minutes, the worth is at a
+   sixth and the catch is back near the ears-off level.
+2. *As raised*: the sound keeps its worth in the first adult (0.96 of sight's) and not in the second (0.41);
+   the catch with both senses is 0.32 and 1.00 under the copies without the option: **fails in the second,
+   at the margin in the first.**
+3. *Dusk*: at 30 minutes the sound is the more worthy sense (0.108 against 0.053): the judge no longer needs
+   to see, as stated.
+What the numbers say about the rule: the worths order the worlds rightly (the sound against sight: 0.96 and
+0.41 among honest prey, 0.50 and 0.16 among decoys), but a worth is read against the other sense only. Among
+decoys a saccade the sound called still ends in a meal 6 times in 100, because meals come anyway; that is
+what any saccade earns there, and the rule counts it as worth.
+
+*The third version* (`TRUST=over`; `base` and `recover` in the same code): two additions, each with its
+reason, nothing else changed.
+- **A sense's say is its worth over what a spontaneous saccade earns.** The saccades nothing called are
+  judged the same way (a meal within four seconds or none) and their worth is the baseline; the gain of a
+  sense is `(its worth - baseline)` over the larger of the two, cut at nothing. A sense whose calls end in a
+  meal no more often than looking at random is worth nothing. This is what a prediction error is in the
+  literature already cited: an outcome against what was expected anyway (Eschbach et al. 2020; Bennett,
+  Philippides & Nowotny 2021). When neither sense beats chance, both speak as they were born to.
+- **A worth not exercised drifts back toward the more worthy sense's over twenty minutes.** Without this a
+  sense cut to nothing calls no saccade and is never judged again. In animals an extinguished response
+  returns with time (spontaneous recovery: Pavlov 1927; from my memory, to be opened), and the ferrets' weighing
+  returns at once when hearing is normal. If the sense still misleads, its own calls bring it down again.
+- **Given**: the baseline's existence, the cut at nothing, the twenty minutes. **Learned**: three numbers
+  (two worths and what chance earns). Set once: baseline born at 0.05 like the worths; twenty minutes.
+
+*Stated before any run* (as section 41's, with the gain in place of the worth):
+1. *Decoy*: at 60 minutes the sound's gain is under a half and the catch with both senses is within 0.3 a
+   minute of the catch with ears off, in at least two adults of three.
+2. *As raised*: at 60 minutes the sound's gain is a half or above, and the catch with both senses is not
+   more than 0.5 a minute under the copy without the option (0.5: what a reading moves by itself, which I
+   set too tight at 0.3 before knowing it), in at least two of three.
+3. *Dusk*: the sound's gain does not fall under a half, in at least two of three.
+I hold 2 no better than even: in the second adult the sound's worth among honest prey was 0.41 of sight's
+before any baseline was taken off, and taking the same amount off both makes that ratio smaller, not larger.
+If 2 fails again the fault is upstream of the rule: either four seconds do not reach back to the saccade the
+sound called, or in these rooms a sound's call really does earn less than a sight's and the head is right to
+lean on sight, in which case the catch, not the worth, is what to read.

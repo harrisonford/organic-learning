@@ -473,17 +473,26 @@ class GazeHead:
                 # itself. Given: that eating is felt, and that it reaches the two worths. Learned: the worths.
                 pend, keep = tr.get("pending", []), []
                 ate = self.caught_now > 0
+                if learn and tr.get("recover"):
+                    # third version: a worth not exercised drifts back toward the more worthy sense's over `recover`
+                    # seconds (an extinguished response returns with time: spontaneous recovery, Pavlov 1927), so a
+                    # sense once set aside is tried again; if it still misleads its own calls bring it down again
+                    top = max(tr["s"], tr["v"])
+                    tr["s"] += self.dt / tr["recover"] * (top - tr["s"])
+                    tr["v"] += self.dt / tr["recover"] * (top - tr["v"])
                 for sh, age in pend:
                     age += self.dt
                     if ate or age >= tr.get("window", 4.0):
-                        if learn:
+                        if learn and sh is None:  # a spontaneous saccade: what looking at random earns
+                            tr["base"] = float(np.clip(tr["base"] + tr.get("rate", 0.003) * ((1.0 if ate else 0.0) - tr["base"]), 0.0, 1.0))
+                        elif learn:
                             o = 1.0 if ate else 0.0
                             tr["s"] = float(np.clip(tr["s"] + tr.get("rate", 0.003) * sh[0] * (o - tr["s"]), 0.002, 1.0))
                             tr["v"] = float(np.clip(tr["v"] + tr.get("rate", 0.003) * sh[1] * (o - tr["v"]), 0.002, 1.0))
                             tr["n"] = tr.get("n", 0) + 1
                             tr["found"] = tr.get("found", 0) + int(ate)
                             if tr["n"] % 250 == 0:
-                                tr.setdefault("log", []).append((tr["n"], round(tr["s"], 4), round(tr["v"], 4)))
+                                tr.setdefault("log", []).append((tr["n"], round(tr["s"], 4), round(tr["v"], 4), None if tr.get("base") is None else round(tr["base"], 4)))
                     else:
                         keep.append([sh, age])
                 tr["pending"] = keep

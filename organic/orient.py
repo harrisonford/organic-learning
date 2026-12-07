@@ -478,8 +478,17 @@ class CollicularHead:
         of = getattr(self, "own_floor", 0.0)
         sal_e = np.maximum(sal - of * float(np.median(sal)), 0.0) if (of and self.vision) else sal
         if tr is not None:
-            top = max(tr["s"], tr["v"], 1e-6)
-            g_s, g_v = tr["s"] / top, tr["v"] / top
+            if tr.get("base") is not None:
+                # (2026-12-07 18:10; docs/RESEARCH_LADDER_PREY.md section 43) third version: a sense's say is its worth
+                # *over what a spontaneous saccade earns* (`base`, learned the same way from the saccades nothing
+                # called): a sense whose calls end in a meal no more often than looking at random is worth nothing,
+                # however often meals come. When neither beats chance the senses speak as they were born to.
+                a_s, a_v = max(tr["s"] - tr["base"], 0.0), max(tr["v"] - tr["base"], 0.0)
+                top = max(a_s, a_v)
+                g_s, g_v = (a_s / top, a_v / top) if top > 1e-6 else (1.0, 1.0)
+            else:
+                top = max(tr["s"], tr["v"], 1e-6)
+                g_s, g_v = tr["s"] / top, tr["v"] / top
             e = sal_e * g_v * (1.0 + g_s * snd_n) + 0.3 * g_s * snd_n if self.vision else g_s * snd_n
         else:
             e = sal_e * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
@@ -727,6 +736,8 @@ class CollicularHead:
                 self.tr_acc = None
                 if getattr(self, "babble_saccades", False) and getattr(self, "babble_burst", 0.0) > 1e-9 and not holding:
                     self.sac_cmd, self.sac_left = np.array(cmd, np.float32), float(self.babble_burst)  # a spontaneous saccade runs its course too
+                    if tr is not None and tr.get("base") is not None:
+                        tr.setdefault("pending", []).append([None, 0.0])  # `trust`, third version: what a saccade nothing called goes on to earn
         cv = getattr(self, "motor_noise_cv", None)
         if cv:
             # (2026-12-04 07:30) motor noise grows with the command and is nothing without one (signal-dependent noise:

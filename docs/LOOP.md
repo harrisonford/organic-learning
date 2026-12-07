@@ -4768,3 +4768,13 @@ Still Kris's own:
   was learned, differently in the two adults. The probe gains `READ_MAP=1`. Memory 2.4 GB, 19 units: no
   launch. **Next to start**: plain dusk on s8 with `READ_MAP=1` (out/tmp/tick1540.sh 8 "dusk:0.3" duskread
   READ_MAP=1) and on s6 again the same way; then swap s13, s8 with `need`.
+- 2026-12-07 18:04 Read: **6,004 units** (0.14, 0.15, 0.17 / 0.08-0.11: at the control; my statement failed;
+  PAPER_DATA_V2, the draft's table and abstract); the swap's third adult (nine runs of nine back by 120
+  minutes); trust's second version at 60 minutes (prey record 43: right order, too gentle). Built the third
+  version (`TRUST=over`: the worth over what a spontaneous saccade earns, with recovery over twenty minutes;
+  statements in 43), smoke running. Started: swap s13 x3, `organic-duskread-s8`, `-s6` (plain dusk with the
+  sound's map and the body read at each stage: out/bench/orient_prey_senses_duskread*.jsonl),
+  `organic-preyneed-s8-as-raised`, `-decoy`, `organic-preyfloor-s8-dusk`. **To start when the smoke ends**:
+  `TRUST=over` on s6, s7 as raised and decoy (out/tmp/tick1540.sh <seed> "<world>" over TRUST=over).
+  The sizes set is now whole; the renderer's third life is in its dark examination: **the Doc can be
+  written from the draft once that life is read.**

@@ -1097,3 +1097,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   head catches more with its camera dark than with poor sight*: **may be said as a limit**: a noisy sense
   drowns a good one in this map's competition. *Not to be said*: that the head "adapts to its prey"; that
   trust "works" (one version failed its second statement; the other is not read).
+- **2026-12-07 18:04 (docs/PAPER_DATA_V2.md; docs/RESEARCH_LADDER_PREY.md 43).** *6,004 units*: 0.14, 0.15, 0.17 in
+  the dark against 0.08-0.11: at the control, as 2,740. **May be said: on the standard head the ability comes
+  in between 64 and 84 units, is whole from 108 to 756, and the two largest heads (2,740 and 6,004 units) do
+  not finish it in the same hour of life.** With it: the 2,740-unit adults living on read 0.49, 0.33, 0.44
+  after an hour more (the two-hour reading is running): the hour is what is short. *Not to be said*: "size
+  adds nothing to 6,004"; "a larger head is worse".
+  *The swap with rooms counterbalanced, three adults of four*: back by 120 minutes in nine runs of nine,
+  whatever the order of rooms or one room alone; wires put back, the gaze goes the other way at once and
+  still 30 minutes later, nine of nine. **May be said: the readaptation does not depend on the order of the
+  rooms lived in, and the old map is not kept** (the fourth adult is running).
+  *The worth of a sense*: three versions in a day, none yet meeting both its statements; nothing to claim.
