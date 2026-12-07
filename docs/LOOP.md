@@ -4757,3 +4757,10 @@ Still Kris's own:
   `need` at dusk, s8 with `need` and `floor`, lives among people with `OWN_FLOOR=4` beside lives without
   (seeds 60..62, a new launch script), swap s13. Running: live-on x3 (120-minute stage), swap s12 x3,
   96x60 x3, isaac, preyneed-s6 x2, preydusk x4 (ending).
+- 2026-12-07 16:53 `own_floor` at dusk: one adult of two at once, and the first falls to 0.12 a minute after 30
+  minutes lived at dusk (prey record, end of 42): living in a noisy picture seems to undo something; the
+  probe now writes the body's readings (experiments/orient_prey_senses.py). **I told Kris at 16:20 that the
+  floor brought hunting by ear back; that was one adult's first reading and is corrected.** Trust's second
+  version at 30 minutes: the right order, slowly. Started preyneed-s7-decoy, preyneed-s6-dusk,
+  preyfloor-s7-as-raised. **Next**: read the 60-minute stages; a plain copy at dusk with the body's
+  readings (s8) to see what an hour of noise does to the calibrations; swap s13; s8 with `need`.

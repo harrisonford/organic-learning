@@ -2096,3 +2096,27 @@ in 101 saccades).
   not write over the sound's map.**
 - Started 16:20: the second version of trust on the second adult in the world as raised
   (`organic-preyneed-s7-as-raised`).
+
+*Read 16:53: `own_floor` is not the clean mend the first adult's first reading suggested.*
+- *The second adult at dusk, at once*: 0.56 a minute with both senses against 0.88 with the camera dark and
+  0.81 without the option. Statement 1 of section 42 holds in one adult (1.00 against 0.94) and fails in the
+  other (0.32 under the dark, and under the copy without the option). One of two; the third decides.
+- *The first adult after 30 minutes lived at dusk with the option*: **0.12 a minute** with both senses, from
+  1.00 at once. Its gaze is on the buzzing prey's bearing 0.34 of the time and it makes 0.55 saccades a
+  second called by sound: it turns to the sound and does not catch. Without the option the same adult goes
+  0.56, 0.38, 0.38 over its hour at dusk. So something that an hour at dusk teaches undoes the hunting, with
+  or without the option. A guess, not read: the head's teacher cannot tell "nothing moved" from "nothing to
+  be seen" (a limit stated since the first draft), a noisy picture is slip everywhere, and the eye's and the
+  reflex's calibrations are taught by it. The probe now writes the body's readings with each examination
+  (the eye's map, its model, the reflex, the neck's gain) so that the next copies at dusk say whether that
+  is what happens.
+- *In full light, the first adult, at once*: 1.19 with both senses against 1.44 without the option: within
+  what a reading moves by itself (statement 2 so far).
+- *Trust, second version, at 30 minutes, the first adult*: among honest prey the worths are 0.073 (sound) and
+  0.090 (sight), the catch 1.69; among decoys 0.035 and 0.058, the catch 0.81 (as without the option at 30
+  minutes). The sound's worth is falling among decoys and holding among honest prey, which is the right
+  order, and slowly (rate 0.003): at 30 minutes it is not yet under half of sight's. The 60-minute stage is
+  the statement's.
+- *The swap, the third adult, at 60 minutes*: 0.34 as before, 0.39 reversed, 0.32 in one room: back in all
+  three orders at 60 minutes.
+Started 16:53: `organic-preyneed-s7-decoy`, `organic-preyneed-s6-dusk`, `organic-preyfloor-s7-as-raised`.

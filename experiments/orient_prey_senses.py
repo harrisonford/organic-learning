@@ -52,7 +52,7 @@ def exam(stage, w):
         G.test("x", h, res, **kw)
         r = res["x"]
         out = {"adult": name, "world lived in": world, "own_floor": getattr(h.eye, "own_floor", None), "trust": {k: v for k, v in h.eye.trust.items() if k not in ("log", "pending")} if TRUST else None, "trust course": list(h.eye.trust.get("log", []))[-12:] if TRUST else None, "stage": stage, "examined in": w, "sense": sense,
-               **{k: r.get(k) for k in ("caught_per_min", "caught_silent_per_min", "prey_in_reach", "prey_silent_share", "gaze_on_talker", "driven_saccades_per_s", "height_error_deg")}}
+               **{k: r.get(k) for k in ("caught_per_min", "caught_silent_per_min", "prey_in_reach", "prey_silent_share", "gaze_on_talker", "driven_saccades_per_s", "height_error_deg", "eye_map_slope_yaw", "eye_model_slope", "reflex_slope", "neck_gain_yaw")}}
         print(json.dumps(out), flush=True)
         open(OUT, "a").write(json.dumps(out) + "\n")
 
