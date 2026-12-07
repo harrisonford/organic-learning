@@ -4694,3 +4694,11 @@ Still Kris's own:
   raised" and decoy first (a new launch script with a full path, logs orient_prey_senses_trust_s*_*.log),
   then small; then three lives among people with `TRUST=1` and three without, side by side (seeds 60..62).
   Still owed from before: prey adult s8 (four worlds), swap adults s12, s13.
+- 2026-12-07 11:43 Nothing ended (load 50 on 16 cores, 2.3 GB available: no launch). Partial, not yet set
+  against statements: the swap in three orders is at 0.01-0.03 through 30 minutes in both adults, as in the
+  lives; among decoys at once the catch with both senses is 0.62 and 0.50 a minute against 1.62 and 1.25
+  with ears off; prey half as wide are caught as well as whole ones at once (sight is not made harder by
+  it: `small` may not be the test of "harder to see" it was meant to be). Launch scripts ready:
+  out/tmp/tick1145.sh `<seed> "<world>"` (prey by sense with `trust`, to
+  out/bench/orient_prey_senses_trust.jsonl) and out/tmp/tick1146.sh `on|off <seed>` (lives among people,
+  trust4_on/off_s<seed>; seeds 60..62).
