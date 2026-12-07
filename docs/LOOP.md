@@ -4808,3 +4808,27 @@ Still Kris's own:
   model is protected from noise (what gates the lesson when the slip is unsure); 6,004 units living on
   (stated beforehand: level with the small heads by about six hours? decide the ages first).
 - 2026-12-07 19:02 Started more life for the 6,004-unit adults (organic-liveon-size96-s30..32, out/tmp/tick1905.sh, ages 60, 120, 240 minutes more; statements in the sizes row; about twenty hours; the readings go to out/bench/orient_live_on.jsonl).
+- 2026-12-07 19:24 **Kris, on the paper of the first stage**: nearly there; it is to hold only the simulation,
+  with the whole architecture and what every knob does (scale, depth, time, pain, reward), which units we
+  work with, the final architecture, its capacities of reaction, where we stand and future work; "keep
+  getting all the data you need". **The paper's outline from this (to write into the draft and then the
+  Doc), a section a knob, each with its data and its negatives:**
+  1. the head and what is given (as draft 2); the units against a worm's, a fly's and a person's neurons;
+  2. what emerges (as draft 2: sight teaches the ears, senses removed/changed/never had, bodies, renderer,
+     real rooms, controllers);
+  3. *scale*: 64 to 6,004 units; whole in an hour from 108 to 756; the large heads need a longer childhood
+     (2,740: three hours; 6,004 running);
+  4. *time*: the life's curve; readaptation by ages (swap with rooms counterbalanced, the plug, bodies);
+     no saving when the wires are put back; **reaction times (not measured yet: experiments/orient_reaction.py)**;
+  5. *depth*: a second route adds nothing on this rung and why (RESEARCH_DEPTH D6-D19); what animals of
+     this scale do (D20);
+  6. *pain*: the joint felt; the range where the neck begins to follow, learned, spares it
+     (RESEARCH_VALUE_AND_COST 6.7, 6.12; to be read again on the standard head of 18:59 if not already);
+  7. *reward and need*: prey, the store and hunger (prey record 29-37); the worth of a sense (40-43, not
+     yet meeting its statements); dusk and the floor (42);
+  8. limits (as draft 2, plus: cannot weigh a sense down; a noisy picture undoes its forward model);
+  9. where we stand and what is next (stage 2a, 2b).
+  **Missing data, in order**: reaction times (probe written, smoke running); the figures redrawn for the
+  standard head (docs/paper/fig_emergence.py); pain read on the standard head; the classical controller's
+  reaction times beside the head's; references opened. Said to Kris: the lives are in the MuJoCo room and
+  Isaac Sim is the second renderer (three lives); more sets there cost about three hours a life.
