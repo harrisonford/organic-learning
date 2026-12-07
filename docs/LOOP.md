@@ -4521,4 +4521,11 @@ Still Kris's own:
   `-mammal-s30..32` (to about 03:00), `organic-v3-bodies-s30..32`. The machine is full (load 15 of 16).
   **Next**: read the copies; the bodies and the plug into PAPER_DATA_V2; then the trapping state
   (experiments/orient_gaze_escape.py), the sizes, the renderer, real rooms.
+- 2026-12-07 02:08 Read the six pairs of copies (docs/RESEARCH_LADDER_PREY.md "36, the copies read"): the
+  hungry copy makes more saccades in five pairs of six and travels more in four: **a lean, short of the mark
+  set beforehand**; the fed copy's range wider in four of six. **Running**: `organic-probe-hunger5-1..6`
+  (section 37: six more pairs, the adults of section 35 raised under hold; the mark is five of six on
+  saccades; logs out/bench/probe_hunger5_sp*_s4*.log, about 25 min), `organic-plug4-levels-`, `-mammal-s30..32`,
+  `organic-v3-bodies-s30..32`. **Next**: read section 37 (no more pairs after it); the bodies and the plug
+  into PAPER_DATA_V2; then the trapping state, the sizes, the renderer, real rooms.
 

@@ -1570,3 +1570,33 @@ six; (b) saccades and neck travel do not go one way: the hungry copy is above th
 of six for each (section 21 found no order for the neck). If the hungry copy is above in six of six for
 either, hunger does move this head.
 
+## 36, the copies read: a lean towards the hungry copy moving more, short of the mark (2026-12-07 02:07)
+
+Six adults, each copied twice (out/bench/probe_hunger4_w*_s*.log). Hunger held at 0.9 is the hungry copy, at
+0.1 the fed one. Each cell: hungry / fed.
+
+| adult (its life's world, seed) | saccades a second | neck travel | fatigued | range after (degrees) |
+|---|---|---|---|---|
+| unfed, 43 | 1.22 / 1.51 | 557 / 731 | 0.05 / 0.12 | 21.8 / 21.6 |
+| unfed, 44 | 1.58 / 1.52 | 781 / 736 | 0.26 / 0.18 | 20.8 / 24.0 |
+| unfed, 45 | 1.79 / 1.64 | 784 / 734 | 0.27 / 0.19 | 22.6 / 23.8 |
+| fed, 43 | 1.28 / 0.96 | 635 / 478 | 0.10 / 0.03 | 22.5 / 23.8 |
+| fed, 44 | 1.78 / 1.33 | 836 / 642 | 0.31 / 0.12 | 23.6 / 24.0 |
+| fed, 45 | 1.81 / 1.73 | 754 / 851 | 0.22 / 0.30 | 24.0 / 23.8 |
+| mean of six | 1.58 / 1.45 | 725 / 695 | 0.20 / 0.16 | 22.6 / 23.5 |
+
+*Against what was stated*: (a) **fails**: the fed copy's range is wider in four pairs of six (the two against
+it by 0.2 degrees); (b) the hungry copy makes more saccades in **five** pairs of six (one more than I
+allowed) and travels more in four. Neither is the six of six I set as the mark. Five of six is what chance
+gives one time in five: a lean, not a finding.
+
+## 37. Twelve pairs: the adults of section 35 raised under hold (2026-12-07 02:07; running)
+
+The same measure on six more adults, each in the world of its life (out/tmp/probe_hunger5.py;
+`organic-probe-hunger5-1..6`; logs out/bench/probe_hunger5_sp*_s4*.log): the three raised holding slow prey
+and the three raised holding fast prey (section 35), hungry and fed copies, twenty minutes, examined with
+both senses. *Stated before*: the mark is on saccades a second. If the hungry copy is above the fed in at
+least five of these six (ten or more of the twelve), it is said that under the hold rule a hungry head makes
+more saccades; if in three or fewer, the lean of the first six was chance; four is left open and no more
+pairs are run after it. The range: fed wider in at least four of six.
+
