@@ -29,7 +29,7 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 
 class PreyRoom(SimRoom):
-    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", **kw):
+    def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
         # (2026-12-06 21:37; Kris: play with what counts as hunting, and watch what the gaze does under each) the rule of
@@ -38,6 +38,7 @@ class PreyRoom(SimRoom):
         # tongue goes where it was aimed: a prey that has moved on is missed); "touch": the gaze on the prey at any
         # step, moving or not (passing over it is enough).
         self.rule, self._gz, self._mv = str(rule), None, []
+        self.speed = float(speed)  # (2026-12-06 22:00) the prey's speeds times this (1: 0.3 to 1.0 m/s, as every room so far)
         super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
         n = self.n
         self.z = self.prng.uniform(*PREY["height"], n)
@@ -108,7 +109,7 @@ class PreyRoom(SimRoom):
             else:
                 self.rest[i] -= DT
                 if self.rest[i] <= 0:  # a new bout: some way, at some speed
-                    a, sp = self.prng.uniform(0, 2 * np.pi), self.prng.uniform(*PREY["speed"])
+                    a, sp = self.prng.uniform(0, 2 * np.pi), self.prng.uniform(*PREY["speed"]) * self.speed
                     self.vel[i] = [sp * np.cos(a), sp * np.sin(a), self.prng.uniform(-0.3, 0.3)]
                     self.bout[i] = float(self.prng.uniform(*PREY["bout"]))
             self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])

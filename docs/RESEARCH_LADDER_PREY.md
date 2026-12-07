@@ -1284,3 +1284,44 @@ is the salamander and the archerfish; nothing here is the pursuer by feedback, w
 moves (the ladder's stage 2). So the two rules Kris named correspond to two real families, and which one a
 species is in goes with its prey and its body: a reason to report both, not to choose.
 
+## 32 read: the rule changes the room, and the room changes the head; the lead does not pay among slow prey (2026-12-06 22:02)
+
+`organic-probe-rules-1..8`: four heads with a learned lead (2.4 to 5.4 steps) and their four pairs without,
+nothing learned, both senses, under each rule (prey caught a minute, with the lead / without):
+
+| | pair 1 (lead 4.1) | pair 2 (5.4) | pair 3 (3.4) | pair 4 (2.4) |
+|---|---|---|---|---|
+| hold | 2.62 / 1.44 | 1.38 / 1.25 | 1.69 / 2.12 | 1.50 / 2.00 |
+| strike | 3.69 / 3.56 | 3.88 / 4.25 | 3.38 / 5.00 | 5.25 / 5.88 |
+| touch | 6.19 / 4.50 | 5.94 / 5.38 | 5.81 / 6.62 | 5.12 / 5.81 |
+
+| the eight heads, by rule | hold | strike | touch |
+|---|---|---|---|
+| driven saccades a second | 1.2-1.7 | 0.7-0.9 | 0.6-1.2 |
+| neck travel (degrees a minute) | 520-900 | 400-550 | 360-550 |
+| share of time at rest | 0.29-0.54 | 0.51-0.66 | 0.53-0.69 |
+| gaze on the buzzing prey's bearing | 0.31-0.50 | 0.20-0.29 | 0.15-0.27 |
+| share of the prey in the room that are silent | 0.36-0.63 | 0.67-0.77 | 0.55-0.78 |
+
+- Stated: under strike the head with the lead catches more in three of four (**failed**: one of four); under
+  hold no order (held); under touch every head catches more than under the other rules (six of eight) .
+- **The same heads behave differently under another rule, though none of them knows it caught anything.**
+  Where landing on the prey is enough, a buzzing prey is gone as soon as the gaze reaches it, the room falls
+  quiet, and the head makes half as many saccades, turns its neck a third less and is at rest more than
+  half the time. Under "hold" a buzzing prey that will not stay still keeps buzzing, and the head keeps
+  being called. The frantic head of section 12 was partly the rule's making.
+- A second of holding is caught in a third to a half of the landings that strike.
+- **The lead does not pay under any rule in this room.** The prey here move at 0.3 to 1 m/s, one to three
+  metres away: mostly 5 to 20 degrees a second, where a saccade without a lead already lands within 5
+  degrees (section 27), and a lead costs a little. Anticipation is for fast prey, and this room has few.
+
+## 33. Faster prey (2026-12-06 22:02; running)
+
+If how a head's gaze must behave goes with how its prey moves, then with fast prey the lead should pay under
+the rule that needs the gaze to arrive on the prey. organic/prey_room.py `speed` (PREY_SPEED): the prey's
+speeds times a factor. `organic-probe-rules2-1..8`: the same eight heads, nothing learned, prey three times
+faster (0.9 to 3 m/s; 15 to 60 degrees a second and more), under hold and under strike (logs
+out/bench/probe_rules2_*.log). *Stated before*: under strike the head with the lead catches more than its
+pair in three of four or four; under hold every head catches fewer than a third of what it catches under
+strike; under both rules every head catches fewer than among slow prey.
+
