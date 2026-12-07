@@ -2074,3 +2074,25 @@ at dusk (`organic-preyfloor-s6-dusk`; orient_prey_senses_floor.jsonl); launch sc
 `<seed> "<world>" <tag> NAME=value...`. In its smoke run (two minutes, world as raised; seen, not a
 reading) the second version gave the sound the higher worth (0.12 against 0.06, 33 meals' worth of credit
 in 101 saccades).
+
+*Read 16:20.*
+- *`own_floor` at dusk, the first adult, at once* (nothing is learned, so this is the reading): **1.00 a minute
+  with both senses, against 0.56 without the option and 0.94 with the camera dark.** Statement 1 of section 42
+  holds for this adult: with sight's own noise taken out by sight's own pool, the sound calls the eye again and
+  the head at dusk hunts as it does in the dark. (Ears off at dusk 0.31: sight alone stays poor, as it should.)
+  The second adult at dusk and the first in full light started 16:20 (`organic-preyfloor-s7-dusk`,
+  `organic-preyfloor-s6-as-raised`).
+- *Dusk without any option, the hour* (s6, s7; both senses at once / 30 / 60 minutes): 0.56 / 0.38 / 0.38 and
+  0.81 / 1.12 / 0.69; ears off 0.56 / 0.38 / 0.25 and 0.44 / 0.56 / 0.38. Statement (a) holds in both (no rise
+  over the hour: nothing in the standard head learns to lean on its ears). Statement (b) (at once the catch
+  with both senses above the catch with ears off) holds in one and is a tie in the other: open until a third.
+- *Dusk with trust's first version*: the sound's worth 0.08 in both adults after 36 calls that found nothing;
+  the catch with both senses 0.44 and 0.38 at 60 minutes, the same as with ears off: at dusk that version
+  made the head deaf by choice. Statement (c) (sight's worth falls) holds in the letter (0.48 and 0.47
+  against 0.52 and 0.56 in the world as raised) and not in its meaning: sight called no saccade and its
+  worth only drifted by the small shares it had.
+- *Section 38, statement 2, the third adult*: put back after the hour of decoys it catches 1.00 a minute in
+  the dark against its control copy's 0.88. **Fails in three of three: an hour of misleading pairings does
+  not write over the sound's map.**
+- Started 16:20: the second version of trust on the second adult in the world as raised
+  (`organic-preyneed-s7-as-raised`).

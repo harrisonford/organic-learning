@@ -4750,3 +4750,10 @@ Still Kris's own:
   dusk; `floor` in the world as raised; swap s13; lives among people with `OWN_FLOOR=4` beside lives
   without. Running: preydusk x4 (first version and plain), preysenses-s8 x2, preytrust-s7-as-raised
   (ending), swap s12 x3, live-on x3 (120-minute stage), 96x60 x3, isaac.
+- 2026-12-07 16:20 Read: `own_floor` at dusk for s6 at once (1.00 a minute against 0.56 without and 0.94 in
+  the dark: statement 1 of section 42 holds for it); dusk's hour without options; trust v1 at dusk; section
+  38's statement 2 on the third adult (fails in three of three). Started `organic-preyfloor-s7-dusk`,
+  `organic-preyfloor-s6-as-raised`, `organic-preyneed-s7-as-raised`. **Still to start**: `need` s7 decoy,
+  `need` at dusk, s8 with `need` and `floor`, lives among people with `OWN_FLOOR=4` beside lives without
+  (seeds 60..62, a new launch script), swap s13. Running: live-on x3 (120-minute stage), swap s12 x3,
+  96x60 x3, isaac, preyneed-s6 x2, preydusk x4 (ending).
