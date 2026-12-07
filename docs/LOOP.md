@@ -4536,4 +4536,12 @@ Still Kris's own:
   min), `organic-plug4-levels-`, `-mammal-s30..32` (to about 03:10), `organic-v3-bodies-s30..32`. **Next**:
   read the escape, the plug and the bodies into PAPER_DATA_V2; then the sizes, the renderer, real rooms; a
   question kept for later with its own statement: does hunger move the head only where prey are hard to hold.
+- 2026-12-07 03:19 Read into docs/PAPER_DATA_V2.md: **the plug** (with timing cells back in three of three,
+  most by 10 minutes; with levels alone one of three by 120; the loss at once the same, my statement
+  failed) and **the trapping state** (six of six out in 1.6 s: a given reflex now). In PUBLISH. **Running**:
+  `organic-real-std4-s0..2` (real rooms; logs orient_gaze_starss_std4_s*.log), `organic-isaac-std4` (the
+  renderer, seeds 30-32 one after another, 3.9 GB; logs orient_gaze_isaac_std4_s3*.log; out/tmp/tick0318.sh),
+  `organic-v3-bodies-s30..32`. Memory: 4.3 GB available with these; nothing more until the bodies end.
+  **Next**: read the bodies, real rooms and the renderer; then the sizes (three a size, the largest takes
+  hours: start with the small ones); the paper's Doc only from sets read on this head.
 

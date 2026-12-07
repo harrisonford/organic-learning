@@ -980,4 +980,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   narrower in two by 0.2 degrees). **Not to be said: that a hungry head is more restless** (more saccades in
   nine pairs of twelve, short of the mark set beforehand; in whole lives the fed lie inside the unfed's
   spread). Fed and unfed lives eat the same number of prey.
+- **2026-12-07 03:19 (docs/PAPER_DATA_V2.md, the standard head).** *One ear plugged, to two hours* (three lives
+  with levels alone, three with the mammal's timing cells, side by side). At once both fall to the control's
+  level (0.07-0.13). With timing cells the bearing is back in three of three (0.23-0.40 after 10 minutes,
+  0.37-0.45 after 120, against 0.37-0.48 before) and the map's weight moves off the cells of level (0.63 to
+  0.21); with levels alone it is back in one of three by 120 minutes. **May be said: a head with two cues
+  relearns on the one the plug left whole, in minutes; a head with levels alone mostly does not in two
+  hours.** *Not yet*: the timing cells silenced with a matched control (external review); my statement that
+  the loss at once would be smaller with timing cells failed. *The trapping state*: on the standard head
+  every one of six leaves the stop in 1.6 seconds: **the way out is now a given reflex of posture and the
+  paper must say so**; the earlier numbers are a head without it.
 
