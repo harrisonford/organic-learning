@@ -1284,7 +1284,7 @@ is the salamander and the archerfish; nothing here is the pursuer by feedback, w
 moves (the ladder's stage 2). So the two rules Kris named correspond to two real families, and which one a
 species is in goes with its prey and its body: a reason to report both, not to choose.
 
-## 32 read: the rule changes the room, and the room changes the head; the lead does not pay among slow prey (2026-12-06 22:02)
+## 32 read: the rule changes the room, and the room changes the head; the lead does not pay among slow prey (2026-12-06 22:01)
 
 `organic-probe-rules-1..8`: four heads with a learned lead (2.4 to 5.4 steps) and their four pairs without,
 nothing learned, both senses, under each rule (prey caught a minute, with the lead / without):
@@ -1315,7 +1315,7 @@ nothing learned, both senses, under each rule (prey caught a minute, with the le
   metres away: mostly 5 to 20 degrees a second, where a saccade without a lead already lands within 5
   degrees (section 27), and a lead costs a little. Anticipation is for fast prey, and this room has few.
 
-## 33. Faster prey (2026-12-06 22:02; running)
+## 33. Faster prey (2026-12-06 22:01; running)
 
 If how a head's gaze must behave goes with how its prey moves, then with fast prey the lead should pay under
 the rule that needs the gaze to arrive on the prey. organic/prey_room.py `speed` (PREY_SPEED): the prey's

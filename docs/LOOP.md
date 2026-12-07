@@ -4473,7 +4473,7 @@ Still Kris's own:
   `-deaf-`, `-bodies-s30..32`; one to three hours). **Next**: read them against sections 31 and 32; record
   the literature (verified or not) in section 32; lives under each rule with a store in a poorer world
   (state the world's parameter once) when the machine is free.
-- 2026-12-06 22:02 Read the three rules of catching on kept heads (docs/RESEARCH_LADDER_PREY.md section 32):
+- 2026-12-06 22:01 Read the three rules of catching on kept heads (docs/RESEARCH_LADDER_PREY.md section 32):
   **the rule changes the head's behaviour through the room** (under strike or touch: half the saccades, a
   third less neck travel, a quieter room); **the lead pays under no rule among these slow prey** (failed as
   stated). The literature on predators' gaze is recorded (section 32a: four families; the archerfish
