@@ -610,6 +610,8 @@ class CollicularHead:
                 self.babble_cmd = way.astype(np.float32) * self.babble / 60.0 * float(self.rng.uniform(0, 1))
                 self.babble_burst = self.T_REF
                 self.babble_left = self.T_REF + float(self.rng.exponential(0.6)) * kh_hold  # hungry: shorter holds, more searching
+                if tr is not None and tr.get("base") is not None:
+                    tr.setdefault("pending", []).append([None, 0.0])  # `trust`, third version: what a saccade nothing called goes on to earn
             self.babble_burst = getattr(self, "babble_burst", 0.0) - self.dt
             cmd = self.babble_cmd if self.babble_burst > -1e-9 else np.zeros(2, np.float32)
         else:
@@ -736,8 +738,6 @@ class CollicularHead:
                 self.tr_acc = None
                 if getattr(self, "babble_saccades", False) and getattr(self, "babble_burst", 0.0) > 1e-9 and not holding:
                     self.sac_cmd, self.sac_left = np.array(cmd, np.float32), float(self.babble_burst)  # a spontaneous saccade runs its course too
-                    if tr is not None and tr.get("base") is not None:
-                        tr.setdefault("pending", []).append([None, 0.0])  # `trust`, third version: what a saccade nothing called goes on to earn
         cv = getattr(self, "motor_noise_cv", None)
         if cv:
             # (2026-12-04 07:30) motor noise grows with the command and is nothing without one (signal-dependent noise:

@@ -2189,3 +2189,13 @@ before any baseline was taken off, and taking the same amount off both makes tha
 If 2 fails again the fault is upstream of the rule: either four seconds do not reach back to the saccade the
 sound called, or in these rooms a sound's call really does earn less than a sight's and the head is right to
 lean on sight, in which case the catch, not the worth, is what to read.
+
+*Before the third version's first run (18:10): a fault found in its smoke run and one number added.* The
+baseline did not move in the smoke run: the spontaneous saccades were not reaching its lesson (my hook sat
+on a line that such saccades do not pass). Mended and checked directly: in a minute among decoys 10
+spontaneous saccades and 79 called ones are judged. That count is the reason for the one number added, set
+now and not to be tuned: spontaneous saccades are about eight times rarer than called ones, so at the
+worths' rate the baseline would follow the last half hour and not the last few minutes; **the baseline's
+rate is 0.02** (it follows its last fifty spontaneous saccades, about five minutes, as the worths follow
+theirs). It will be the noisier of the three numbers (about 0.02 either way on a baseline near 0.05), and a
+gain read from it moves with that. The smoke run's worths are not a reading (its baseline was fixed).

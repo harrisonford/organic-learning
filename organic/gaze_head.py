@@ -484,7 +484,7 @@ class GazeHead:
                     age += self.dt
                     if ate or age >= tr.get("window", 4.0):
                         if learn and sh is None:  # a spontaneous saccade: what looking at random earns
-                            tr["base"] = float(np.clip(tr["base"] + tr.get("rate", 0.003) * ((1.0 if ate else 0.0) - tr["base"]), 0.0, 1.0))
+                            tr["base"] = float(np.clip(tr["base"] + tr.get("base_rate", tr.get("rate", 0.003)) * ((1.0 if ate else 0.0) - tr["base"]), 0.0, 1.0))
                         elif learn:
                             o = 1.0 if ate else 0.0
                             tr["s"] = float(np.clip(tr["s"] + tr.get("rate", 0.003) * sh[0] * (o - tr["s"]), 0.002, 1.0))
