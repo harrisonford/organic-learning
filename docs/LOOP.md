@@ -4784,3 +4784,9 @@ Still Kris's own:
   `-s8-as-raised`, `-s8-decoy`, `-s6-dusk`, `organic-preyfloor-s8-as-raised`, and six lives among people
   (`organic-floor4-on-s60..62`, `-off-`, out/tmp/tick1830.sh). The draft has one mark left (the live-on's
   two-hour reading). **Now**: the paper's Doc from the draft, in place.
+- 2026-12-07 18:35 **The paper's Doc is being brought to draft 2 in place** (no comments were on it; it differed from
+  draft 1 only in the sentence naming figure 7, now carried into the draft). A generator
+  (out/tmp/docv2/gen.py: fresh read_doc JSON in, the next batch of guarded requests out; idempotent; the
+  references and empty paragraphs left alone; images and captions kept) and a subagent applying its batches
+  round by round. **Do not edit the Doc or docs/paper/DRAFT_EMERGENCE.md until it reports.** After it: read
+  the Doc back, export the PDF to check the layout, and say to Kris that the figures are still draft 1's.

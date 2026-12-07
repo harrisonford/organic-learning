@@ -94,7 +94,7 @@ many. Counted as it is, the head sits below *C. elegans* on Figure 1.
 
 ### The units and their dynamics
 
-*Figure 7, `emergence/fig_architecture.png`, is the whole head.* Everything runs in steps of 50 ms. There are six
+*Figure 7, the diagram "7 arquitectura.png" in the folder figuras, is the whole head.* Everything runs in steps of 50 ms. There are six
 kinds of unit; each is a rate unit (a number that stands for the activity of a small population), and each is
 described here by what it computes in one step.
 
