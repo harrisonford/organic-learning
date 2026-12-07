@@ -4733,3 +4733,13 @@ Still Kris's own:
   noisy sense drowns a good one; moment-to-moment weighing by reliability is a second mechanism to design.
   Started swap adult s12 (three orders). Still to start: swap s13; s8 with trust and in dusk; trust lives
   among people (hold until the rule's second version is decided).
+- 2026-12-07 15:21 Trust's first version read at 60 minutes for two adults (prey record 41: it saves the head
+  from the liar and also throws away an honest sound in one adult; at dusk its judge is blind). Built,
+  with statements before any run: **trust, second version** (`TRUST=need`: the worth taught by prey eaten
+  within four seconds of a saccade; organic/gaze_head.py; section 41) and **`own_floor`** (`OWN_FLOOR=4`:
+  sight's say is what stands out above sight's own level; organic/orient.py; section 42). Both absent by
+  default. Smoke of the second version running (`organic-trust2-smoke`, out/tmp). The live-on of 2,740
+  units reads 0.49, 0.33, 0.44 after 60 minutes more (not set against its statement until 120).
+  **To start as memory frees** (2.5 GB now): `TRUST=need` copies (s6, s7: as raised, decoy, dusk:0.3);
+  `OWN_FLOOR=4` copies (s6, s7: dusk:0.3, as raised); then lives among people with `OWN_FLOOR=4` beside
+  lives without; swap s13; s8's remaining worlds.

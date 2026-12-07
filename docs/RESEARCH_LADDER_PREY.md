@@ -2000,3 +2000,39 @@ without it):
    noise in the map's competition, which no worth mends.
 I hold 2 at about even. The catch is finished by sight after the sound has brought the prey into view, and
 whether four seconds reach back to the saccade the sound called is what I do not know.
+
+## 42. A noisy sense must not drown a good one: each sense floored by its own level (2026-12-07 15:21)
+
+*What was found* (section 40's end): at dusk (0.3 of the light) the hunters catch 0.56 and 0.81 a minute with
+both senses and 0.94 and 0.88 with the camera dark. With a noisy picture every site of the map reports some
+change; the level a place must stand above (four times the map's median) rises with that noise; and the
+sound's call, which is the same as ever, no longer stands out. This is Kris's case of 2026-12-07 turned
+round: with sight made worse the head should lean on its ears, and it does the opposite.
+
+*What animals have.* The weight a sense has falls with its own noise from moment to moment, with no learning:
+in the monkey a cue's say in heading shrinks as its reliability is lowered within a session, and a model in
+which each input is divided by the pooled activity of its population gives that (Ohshiro, Angelaki &
+DeAngelis 2011; Fetsch et al. 2012; from the search agent, to be opened). Each of the colliculus's inputs has
+its own map and its own inhibition before the layers where they join (from my memory; to be checked before
+it is said anywhere).
+
+*The design* (`own_floor`, an option of the eye's map, organic/orient.py; `OWN_FLOOR=4`). What sight says to
+the map is what stands out within sight: each site's change less four times the median change over the map
+(one pool of inhibition within sight), cut at nothing. Then the senses join as before. **Given**: the pool
+and its factor, four, the one the map's competition already uses. **Learned**: nothing. It is not a worth:
+it acts at once and forgets at once. In full light the median change is near nothing and the head should be
+as it was; that is a statement, below. The sound's say is not floored: it is already scaled to its own
+largest column, and its map is broad (a floor of four medians would silence an honest map); whether hearing
+should have its own pool is left open and said so. What teaches the ears is not touched.
+
+*Stated before any run* (copies of the kept hunters, the option on as the hour begins, examined at once:
+nothing is learned, so no hour is needed for the first reading; then the hour as in section 38 for the
+record):
+1. *Dusk*: with both senses the catch at once is within 0.3 a minute of the same adult's with its camera
+   dark, or above it, in at least two adults of three (without the option: 0.38 and 0.07 under).
+2. *As raised, full light*: the catch with both senses is within 0.5 a minute of the copy without the option
+   (what a reading moves by itself), in at least two of three.
+3. *Among people* (three lives with the option from birth, three without, side by side): the two groups'
+   means in the dark within 0.05, and with both senses within 0.05.
+If 3 fails the option is not for the standard head as it is, and why is to be read (the eye's own movement
+leaves change everywhere for a moment, and a floor would then cut what is seen just after a saccade).

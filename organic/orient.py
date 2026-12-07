@@ -465,12 +465,24 @@ class CollicularHead:
         # sense has a worth, born equal, and that they are normalised. Learned: the worths.
         tr = getattr(self, "trust", None)
         g_s = g_v = 1.0
+        # (2026-12-07 15:40; docs/RESEARCH_LADDER_PREY.md section 42) `own_floor` (absent or 0: the head as it was):
+        # what sight says to the map is what stands out within sight: each site's change less `own_floor` times
+        # the level of change over the whole map (its median), cut at nothing. Found at dusk: with a noisy picture
+        # every site reports some change, the level every place must stand above rises with it, and a sound's
+        # call no longer stands out: the head caught more with its camera dark than with poor sight. With this the
+        # noise of one sense is taken out by that sense's own pool before the senses meet (each of the colliculus's
+        # inputs has its own inhibition before the layers where they join; the weight of a sense falls with its
+        # own noise: Ohshiro, Angelaki & DeAngelis 2011; Fetsch et al. 2012). Given: the pool and its factor (the
+        # competition's own, four). In full light the level is near nothing and little changes. What teaches the
+        # ears is not touched.
+        of = getattr(self, "own_floor", 0.0)
+        sal_e = np.maximum(sal - of * float(np.median(sal)), 0.0) if (of and self.vision) else sal
         if tr is not None:
             top = max(tr["s"], tr["v"], 1e-6)
             g_s, g_v = tr["s"] / top, tr["v"] / top
-            e = sal * g_v * (1.0 + g_s * snd_n) + 0.3 * g_s * snd_n if self.vision else g_s * snd_n
+            e = sal_e * g_v * (1.0 + g_s * snd_n) + 0.3 * g_s * snd_n if self.vision else g_s * snd_n
         else:
-            e = sal * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
+            e = sal_e * (1.0 + snd_n) + 0.3 * snd_n if self.vision else snd_n
         # (22:40) the map's sites compete (the colliculus's lateral inhibition leaves one locus of activity: Trappenberg
         # et al. 2001): a site counts by its excitation to the eighth power, and only when the peak stands well above
         # the map's usual level; summing every site above a share of the peak let the noise pull the command to nothing
@@ -656,7 +668,7 @@ class CollicularHead:
             elif driven:
                 self.sac_build = getattr(self, "sac_build", 0.0) + self.dt / 0.2
                 if tr is not None and (self.vision or tr.get("rule") == "need"):  # `trust`: each sense's share in calling this saccade, gathered over the latency
-                    part = (np.array([float((w * (sal * g_v * g_s * snd_n + 0.3 * g_s * snd_n)).sum()), float((w * sal * g_v).sum())]) if self.vision
+                    part = (np.array([float((w * (sal_e * g_v * g_s * snd_n + 0.3 * g_s * snd_n)).sum()), float((w * sal_e * g_v).sum())]) if self.vision
                             else np.array([float((w * g_s * snd_n).sum()), 0.0]))
                     self.tr_acc = part if getattr(self, "tr_acc", None) is None else self.tr_acc + part
                 ssum = getattr(self, "sac_sum", 0.0)

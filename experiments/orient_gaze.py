@@ -249,6 +249,9 @@ if __name__ == "__main__":
         # (2026-12-07; docs/RESEARCH_LADDER_PREY.md section 40) an option: the worth of each sense, learned where saccades land
         h.eye.trust = {"s": 0.5, "v": 0.5, "rate": 0.05, "n": 0, "found": 0}
     res["trust"] = E("TRUST") == "1"
+    if E("OWN_FLOOR"):  # (2026-12-07; docs/RESEARCH_LADDER_PREY.md section 42) an option: sight's say is what stands out above sight's own level
+        h.eye.own_floor = float(E("OWN_FLOOR"))
+    res["own_floor"] = E("OWN_FLOOR")
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
     res["reflex_field"] = E("FIELD")
