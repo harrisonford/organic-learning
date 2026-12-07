@@ -4798,3 +4798,12 @@ Still Kris's own:
   (the connector cannot insert images: redraw with docs/paper/fig_emergence.py, put them in "figuras", and
   Kris replaces them); the title of the file still says "borrador 1"; the frame (prey first) is unwritten.
   The PDF in the folder is draft 1's.
+- 2026-12-07 19:01 Read: **the 2,740-unit head living on reaches 0.37, 0.44, 0.47 after two hours more** (my
+  statement that more life would not finish it failed; PAPER_DATA_V2 sizes row; the draft); the dusk
+  copies with the map and the body read (prey record: the sound's map is untouched; the eye's forward
+  model falls from 0.93 to 0.78 and the reflex with it). The draft changed in three sentences: **the Doc
+  needs one more round of out/tmp/docv2/gen.py** (do it with the swap's fourth adult, when read). Running:
+  preyover x7, preyneed-s8 x2, preyfloor-s8 x2, floor4 x6 (people), duskread x2, swap s13 x3, liveon-s31
+  (its control). **Next**: read those against sections 41-43 and 42; literature on how a motion-taught
+  model is protected from noise (what gates the lesson when the slip is unsure); 6,004 units living on
+  (stated beforehand: level with the small heads by about six hours? decide the ages first).

@@ -26,7 +26,7 @@ once (0.01 to 0.03), and with sight as its only teacher it is back at 0.40 two h
 never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer (0.37, 0.40
 and 0.47 against 0.09 to 0.11) and to nine of ten bodies it never had. It has 244 units and 1,316
 learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units, is whole
-by 108 and does not improve to 756; with 2,740 and 6,004 units the same hour of life is not enough. A classical controller given the
+by 108 and does not improve to 756; with 2,740 and 6,004 units the same hour of life is not enough, and with two hours more the 2,740-unit head is level with the small ones. A classical controller given the
 microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.40) and cannot recover
 from swapped ears. We report what is given and what is learned, and the faults we found on the way, one of which sat
 under every earlier result.
@@ -436,8 +436,9 @@ and with 6,004 units the head is at its control again, on three lives of three e
 heads; on the head of draft 1 it was. Its hour ends with its eye half calibrated (its map asks for 0.49 to 0.51 of
 the turn) and yet that is not what holds it: the classical controller's hearing driving this head's own learned body
 reads 0.32, 0.32 and 0.42 in the dark, while its own hearing reads 0.12 to 0.16 on any body. What is unfinished after
-the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. The same three heads, living on, read 0.24, 0.11 and 0.41 after 30 minutes more and
-0.49, 0.33 and 0.44 after an hour more [the two-hour reading is running]: what was short is the hour, not the head. A larger head needs a longer childhood, and given the same one it is the worse head. Two things grow
+the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. The same three heads, living on, read 0.24, 0.11 and 0.41 after 30 minutes more,
+0.49, 0.33 and 0.44 after an hour more and 0.47, 0.37 and 0.44 after two (their control 0.08 to 0.09): what was
+short is the hour, not the head. We had stated that more life alone would not finish it. A larger head needs a longer childhood (here about three hours against one), and given the same one it is the worse head. Two things grow
 together between 64 and 108, the map's grain and the ears' direction cells. Varied one at a time (the last four
 rows), they fail in different ways. A coarse map (4 x 2) does not turn to sound whatever its ears: with 16 direction
 cells it is at its control as with 4, and it makes almost no saccades called by sound (0.03 to 0.29 a second, where

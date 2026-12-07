@@ -2219,3 +2219,21 @@ gain read from it moves with that. The smoke run's worths are not a reading (its
   `-s8-as-raised`, `-s8-decoy`, `-s6-dusk`), the floor on the third adult in full light, and among people
   three lives with `OWN_FLOOR=4` beside three without (`organic-floor4-on-s60..62`, `-off-`;
   out/tmp/tick1830.sh; section 42's statement 3).
+
+*Read 19:01: what an hour at dusk damages is the body's own model, not the ears.* Two copies at dusk without
+options, the sound's map and the body read at each stage (`organic-duskread-s6`, `-s8`), at once and after 30
+minutes:
+- the sound's map, read directly: on the prey's side in 0.93 and 0.99 of readings at once, 0.94 and 0.99
+  after 30 minutes (r 0.88 / 0.87, then 0.89 / 0.87): **untouched**. My candidate (a peak of the picture's
+  noise teaching the ears a false place) is wrong.
+- the eye's model of its own movement: 0.93 and 0.94 of its turns foretold at once, **0.78 and 0.78** after
+  30 minutes; the reflex 0.96 to 0.73 in the one read; the eye's map 0.84 to 0.87 and 0.92 to 0.94; the
+  neck's gain 1.04 to 1.03.
+So what is undone is what the picture's slip teaches: the eye's forward model and the reflex. It is the
+limit the paper has stated since its first draft (the teacher cannot tell "nothing moved" from "nothing to
+be seen"), now with its cost measured: in a noisy picture the slip reads noise, and the model that foretells
+the eye's own movement is taught down. What animals have for this is not known to me and is to be looked up
+before anything is built (a teacher that weighs its lesson by how sure the slip is, is the obvious thought,
+and an obvious thought is not yet biology).
+- *Trust, third version, the first reading* (s6, world as raised, 30 minutes): worths 0.166 (sound) and 0.095
+  (sight) over a baseline of 0.027; 1.81 a minute with both senses. Not set against statements until 60.
