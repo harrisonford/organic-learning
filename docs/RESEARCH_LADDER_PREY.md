@@ -2036,3 +2036,41 @@ record):
    means in the dark within 0.05, and with both senses within 0.05.
 If 3 fails the option is not for the standard head as it is, and why is to be read (the eye's own movement
 leaves change everywhere for a moment, and a floor would then cut what is seen just after a saccade).
+
+## 40 read: the first version saves the head from a liar and throws away an honest sound (2026-12-07 15:49)
+
+Two adults whole (s6, s7; out/bench/orient_prey_senses_trust.jsonl). Caught a minute with both senses / ears
+off / camera dark at 60 minutes, and the worths of sound and sight:
+
+| adult | world | without the option | with the option | worths |
+|---|---|---|---|---|
+| s6 | decoy | 0.62 / 1.56 / 0.44 | 1.44 / 1.25 / 0.38 | 0.07, 0.41 |
+| s7 | decoy | 0.50 / 1.56 / 0.50 | 1.62 / 1.38 / 0.31 | 0.10, 0.68 |
+| s6 | as raised | 1.88 / 1.19 / 0.69 | 1.44 / 1.44 / 0.38 | 0.05, 0.52 |
+| s7 | as raised | 2.31 / 1.50 / 0.88 | 1.69 / 1.25 / 0.81 | 0.29, 0.56 |
+
+1. *Decoy*: **holds in both.** The sound's worth is under half of sight's at 30 minutes (0.36 against 1.00;
+   0.06 against 0.39) and at 60 the catch with both senses is at the catch with ears off or above.
+2. *As raised*: **fails in both.** The sound's worth falls among honest prey too (under half of sight's in
+   one adult, at 0.52 of it in the other), and the catch with both senses is 0.44 and 0.62 a minute under
+   the copies without the option. The head that learned to weigh its senses hunts worse in an honest world
+   than the head that cannot.
+3. *Small prey*: not run with the option (that world made sight no harder: section 38 read).
+4. *Among people, from birth*: not run. The second version learns nothing where nothing is eaten, so the
+   question as put does not arise for it.
+*Put back among honest prey after the hour of decoys*: 1.56 and 1.69 with both senses, 1.62 and 1.62 with
+ears off: the sound is still set aside. A sense once distrusted is not soon tried again, as the smoke run
+suggested. *At dusk* the option made the sound worthless (0.08 after 36 calls that "found" nothing).
+Why, and what the second version changes: section 41. The first version stays in the code as it ran
+(`TRUST=1`) and is not the one to carry on.
+
+*Section 38, the third adult* (s8, without the option): among decoys 0.44, 0.69 and 0.69 a minute with both
+senses at once, 30 and 60 minutes, against 1.12, 1.50 and 1.50 with ears off. **Statement 1 of section 38
+holds in three adults of three.**
+
+*Started 15:49*: the second version on s6 in the world as raised and among decoys
+(`organic-preyneed-s6-as-raised`, `-decoy`; out/bench/orient_prey_senses_need.jsonl), and `own_floor` on s6
+at dusk (`organic-preyfloor-s6-dusk`; orient_prey_senses_floor.jsonl); launch script out/tmp/tick1540.sh
+`<seed> "<world>" <tag> NAME=value...`. In its smoke run (two minutes, world as raised; seen, not a
+reading) the second version gave the sound the higher worth (0.12 against 0.06, 33 meals' worth of credit
+in 101 saccades).

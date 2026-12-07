@@ -1088,3 +1088,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   saccades); anything from the half-width prey (they were no harder to see); that the map is erased by
   misleading pairings (it was not, in the one adult read). A reading moves by about half a prey a minute by
   itself.
+- **2026-12-07 15:49 (docs/RESEARCH_LADDER_PREY.md 38 read, 40 read, 41, 42).** *The head cannot weigh a sense
+  down*: three adults of three follow a misleading sound for the whole hour (0.44-0.81 caught a minute
+  against 1.12-1.62 with ears off). *A first rule for the worth of a sense* (taught by what is seen where a
+  saccade lands) saves it from the liar and costs it 0.4-0.6 a minute among honest prey: **nothing to claim
+  from it; it is a negative with its reason (the judge was sight itself).** A second rule (the judge is the
+  prey eaten) and a floor on sight's own noise are built with statements and running. *At dusk the standard
+  head catches more with its camera dark than with poor sight*: **may be said as a limit**: a noisy sense
+  drowns a good one in this map's competition. *Not to be said*: that the head "adapts to its prey"; that
+  trust "works" (one version failed its second statement; the other is not read).

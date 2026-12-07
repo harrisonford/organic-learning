@@ -4743,3 +4743,10 @@ Still Kris's own:
   **To start as memory frees** (2.5 GB now): `TRUST=need` copies (s6, s7: as raised, decoy, dusk:0.3);
   `OWN_FLOOR=4` copies (s6, s7: dusk:0.3, as raised); then lives among people with `OWN_FLOOR=4` beside
   lives without; swap s13; s8's remaining worlds.
+- 2026-12-07 15:49 Read trust's first version whole for two adults (prey record "40 read": statement 1 holds,
+  2 fails in both; superseded by the second version) and section 38's statement 1 on the third adult
+  (three of three). Started `organic-preyneed-s6-as-raised`, `-decoy`, `organic-preyfloor-s6-dusk`
+  (out/tmp/tick1540.sh). **To start as memory frees (2.6 GB)**: the same three for s7, then s8; `need` at
+  dusk; `floor` in the world as raised; swap s13; lives among people with `OWN_FLOOR=4` beside lives
+  without. Running: preydusk x4 (first version and plain), preysenses-s8 x2, preytrust-s7-as-raised
+  (ending), swap s12 x3, live-on x3 (120-minute stage), 96x60 x3, isaac.
