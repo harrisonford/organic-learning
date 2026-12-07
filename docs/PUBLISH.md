@@ -951,7 +951,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   archerfish's predictive saccade without pursuit nearest this head (section 32a). **A first reading (one
   examination a head). If the lives hold it, this is the prey rung's figure: the gaze a head ends with
   depends on its prey and on the rule of its world.** Kris's question; his to frame.
-- **2026-12-06 23:21 (docs/RESEARCH_LADDER_PREY.md section 34).** *The lead a head learns goes with its prey.*
+- **2026-12-06 23:20 (docs/RESEARCH_LADDER_PREY.md section 34).** *The lead a head learns goes with its prey.*
   The same three heads, the same lesson, the same hour: 1.0-2.2 steps among slow prey, 3.7-3.9 among prey
   three times faster; the gaze then lands 3.3-4.2 degrees from a prey crossing at 40 degrees a second against
   6.8-7.8 (within 5 degrees in 0.60-0.85 of saccades against none), and misses slow prey more (0.47-0.55

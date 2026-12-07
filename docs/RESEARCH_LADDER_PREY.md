@@ -1376,7 +1376,7 @@ steps in at least two; in the controlled examination the gaze lands nearer a pre
 second than the same head raised among slow prey, in three of three. If so, anticipation is not a setting
 of the head but what a life among fast prey leaves in it.
 
-## 34 read: the lead a head learns goes with its prey's speed (2026-12-06 23:21)
+## 34 read: the lead a head learns goes with its prey's speed (2026-12-06 23:20)
 
 `organic-probe-fastlead-s20..22` against `organic-probe-slowlead-s20..22`: copies of the same three adults, the
 same lesson, the same hour, among the prey of every room so far and among prey three times faster.
@@ -1403,7 +1403,7 @@ same lesson, the same hour, among the prey of every room so far and among prey t
   when the thing is slow. A head's gaze fits the prey it grew up with and fits others worse.
 - Three heads, one hour, one pair of worlds: to be run as whole lives (section 35).
 
-## 35. Lives under two rules and two prey speeds, with a store (2026-12-06 23:21; running)
+## 35. Lives under two rules and two prey speeds, with a store (2026-12-06 23:20; running)
 
 Kris's question in full: does the gaze, and the head's behaviour, change with what counts as hunting and
 with how the prey moves? Now the rule can reach the head, through its store: out/tmp/rule_lives.sh, twelve
