@@ -4725,3 +4725,11 @@ Still Kris's own:
   (out/tmp/tick0945.sh); prey adult s8 with trust and in dusk; the trust lives among people
   (out/tmp/tick1146.sh on|off 60..62). Running: preytrust x4, preysenses s8 x2, preydusk x4, live-on x3,
   96x60 x3, isaac, dusk-calib x2 (ending).
+- 2026-12-07 14:43 First readings with `trust` at 30 minutes and dusk at once (prey record, end of section 40):
+  among decoys the head with the option no longer loses to the liar; **my rule has a fault** (the foretold
+  outcome is a share-weighted mean, so the sound is credited for sight's successes and blocking does not
+  happen): runs are read as stated, a corrected rule (foretelling by the sum) is to be a second version
+  with its own statement. **In dusk the head catches more with its camera dark than with poor sight**: a
+  noisy sense drowns a good one; moment-to-moment weighing by reliability is a second mechanism to design.
+  Started swap adult s12 (three orders). Still to start: swap s13; s8 with trust and in dusk; trust lives
+  among people (hold until the rule's second version is decided).

@@ -1917,3 +1917,40 @@ senses at once: 0.56 and 0.81. Started: dusk copies of s6 and s7 with and withou
 (`organic-preydusk-s6-plain`, `-trust`, the same for s7; out/tmp/tick1410.sh). One thing follows before
 any reading, for statement (c): a worth is taught only by saccades its sense had a share in calling, so a
 sense that calls none keeps the worth it had. I expect (c) to fail for that reason, and say so now.
+
+*First readings with `trust`, at 30 minutes (14:43; two adults; the 60-minute stage and the put-back are
+running, so nothing is yet set against section 40's statements).* Caught a minute with both senses / ears
+off, and the two worths (sound, sight):
+
+| adult | world | without trust, 30 min | with trust, 30 min | worth of sound, of sight | lessons, found |
+|---|---|---|---|---|---|
+| s6 | decoy | 0.81 / 1.50 | 1.56 / 1.62 | 0.36, 1.00 | 1,385, 1,017 |
+| s7 | decoy | 0.62 / 1.44 | 1.69 / 1.31 | 0.06, 0.39 | 226, 68 |
+| s6 | as raised | 2.00 / 1.50 | 1.56 / 1.19 | 0.22, 0.97 | 1,547, 1,175 |
+| s7 | as raised | 1.62 / 1.75 | 1.62 / 1.56 | 0.26, 0.41 | 437, 167 |
+
+With the option the head among decoys catches as much with both senses as with its ears off (without it,
+half as much): it has stopped losing to the liar. But the worths do not read as I designed them to:
+1. *The sound's worth is no higher among honest prey than among decoys in one adult* (0.22 against 0.36). So
+   the worth is not tracking whether the sound tells the truth.
+2. *A fault in my rule, found by reading these numbers, not changed while the runs go on.* I wrote that a
+   sense whose calls the other already foretells gains nothing more. The rule as written does not do that:
+   what is foretold is the share-weighted mean of the two worths, so on a saccade that sight called and the
+   sound had a small share in, something is found, the mean is under 1 even with sight's worth at its top,
+   and the sound is given credit for sight's success. Among decoys the sound's worth therefore falls on its
+   own calls and creeps back on sight's. The rule of the literature I cited foretells by the *sum* of what
+   the senses present say, which blocks. The runs under way are read as stated; a corrected rule is a second
+   version with its own statement, not a quiet change.
+3. *Among honest prey the sound's worth falls too* (to a quarter and to two thirds of sight's). Either its
+   calls really find less than sight's (a prey heard is found at the fovea less often than a prey seen), in
+   which case the lower worth is true and the question is whether the catch pays for it, or the outcome I
+   chose (something seen changing at the fovea within 0.3 seconds) is too hard on a sound's calls. The 60-minute
+   catch against the copies without the option will say which matters.
+
+*Dusk at once, without trust* (0.3 of the light; s6, s7): both senses 0.56, 0.81; ears off 0.56, 0.44;
+**camera dark 0.94, 0.88**. The head hunts better with no sight than with poor sight: the picture's noise
+lifts the level a place must stand above, and the sound's call no longer stands out over it. A noisy sense
+here drowns a good one. Nothing in `trust` can mend that (it weighs what calls saccades, and this sight calls
+none): what animals have for it is weighing by reliability at each moment (normalisation by a sense's own
+noise: Ohshiro, Angelaki & DeAngelis 2011; Fetsch et al. 2012), which is a different mechanism from the
+slow worth and is to be designed on its own.
