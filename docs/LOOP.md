@@ -4790,3 +4790,11 @@ Still Kris's own:
   references and empty paragraphs left alone; images and captions kept) and a subagent applying its batches
   round by round. **Do not edit the Doc or docs/paper/DRAFT_EMERGENCE.md until it reports.** After it: read
   the Doc back, export the PDF to check the layout, and say to Kris that the figures are still draft 1's.
+- 2026-12-07 18:41 **The paper's Doc holds draft 2** (edited in place, same link): eight guarded batches by the
+  subagent, then the generator found nothing left; read back by me: 11 tables (two new: the plug, the
+  reflex by elevation), 5 images and their captions kept, 13 list items, references untouched; the new text
+  set in the Doc's font (one more guarded batch). Not checked: the rendered pages (the export comes back
+  inline here). **Still stale in the Doc and said in its first lines**: the five figures are draft 1's
+  (the connector cannot insert images: redraw with docs/paper/fig_emergence.py, put them in "figuras", and
+  Kris replaces them); the title of the file still says "borrador 1"; the frame (prey first) is unwritten.
+  The PDF in the folder is draft 1's.
