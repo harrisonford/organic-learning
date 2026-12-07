@@ -1903,3 +1903,17 @@ over the hour by more than the control copy's (as statement 4); (b) at once, the
 above the catch with ears off, in at least two of three (when sight is poor the given formula already lets
 the sound call more of the saccades); (c) with `trust`, sight's worth falls against the same adult's in the
 world as raised, in at least two of three.
+
+*Read 14:11.* (i) The second adult among decoys, put back in the world as raised: 0.88 a minute in the dark,
+the same as its control copy (0.88). Statement 2 of section 38 **fails in both adults**: an hour of misleading
+pairings does not write over the sound's map. (ii) *Dusk calibrated* (out/bench/calib_dusk.jsonl): with ears
+off the two hunters catch 0.56 and 0.44 a minute at 0.3 of the light and 0.50 and 0.50 at 0.1 (full light:
+1.56 and 1.06). By the rule fixed beforehand the level is **0.3** (the brightest of the three under two
+thirds of full light's catch). To be said with it: at 0.3 sight calls no saccade at all (0.0 a second with
+ears off, against 0.14 to 0.17 in full light): the picture's noise lifts the level every place must stand
+above, and what is caught is caught by spontaneous saccades. So this dusk is a world where sight no longer
+calls the eye, not one where it calls it less well; the rule stands and the level is not changed. With both
+senses at once: 0.56 and 0.81. Started: dusk copies of s6 and s7 with and without `trust`
+(`organic-preydusk-s6-plain`, `-trust`, the same for s7; out/tmp/tick1410.sh). One thing follows before
+any reading, for statement (c): a worth is taught only by saccades its sense had a share in calling, so a
+sense that calls none keeps the worth it had. I expect (c) to fail for that reason, and say so now.

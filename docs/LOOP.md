@@ -4717,3 +4717,11 @@ Still Kris's own:
   calibration rule and three statements written in the prey record; calibrating on s6, s7
   (`organic-dusk-calib-s6`, `-s7`; out/tmp/tick1350.sh; out/bench/calib_dusk.jsonl). Then: dusk copies
   with and without trust at the level the rule gives.
+- 2026-12-07 14:11 Read: the swap for s10, s11 in three orders (PAPER_DATA_V2: back by 120 minutes in every
+  order; wires put back: the other way at once and still 30 minutes later; the 60-minute reading is a
+  run's own chance); the decoy's put-back for the second adult (statement 2 of section 38 fails in both);
+  the dusk calibration (level 0.3 by the rule; sight calls no saccade there). Started the dusk copies with
+  and without trust for s6, s7. **Still to start as memory frees (3.0 GB available)**: swap adults s12, s13
+  (out/tmp/tick0945.sh); prey adult s8 with trust and in dusk; the trust lives among people
+  (out/tmp/tick1146.sh on|off 60..62). Running: preytrust x4, preysenses s8 x2, preydusk x4, live-on x3,
+  96x60 x3, isaac, dusk-calib x2 (ending).
