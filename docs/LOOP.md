@@ -4494,4 +4494,12 @@ Still Kris's own:
   dark, the control's level, no saccade called by sound). **Running**: `organic-probe-fastlead-s20..22` (to
   about 23:15), `organic-v3-curve-`, `-deaf-`, `-bodies-s30..32`. **Next**: read section 34; why fast prey
   are struck more; lives under each rule with a store, slow and fast prey.
+- 2026-12-06 23:21 Read section 34 (docs/RESEARCH_LADDER_PREY.md): **the same heads learn a lead of 3.7-3.9
+  steps among fast prey and 1.0-2.2 among slow**, and then land 3.3-4.2 degrees from a fast prey against
+  6.8-7.8; they miss slow prey more. Read the lives raised deaf (docs/PAPER_DATA_V2.md). LEAD=1 now uses the
+  slow lesson (LEAD_RATE 0.01). **Running** (out/tmp/rule_lives.sh, started 23:18, about 90 min): twelve
+  lives `organic-rule-hold-sp1-`, `-hold-sp3-`, `-strike-sp1-`, `-strike-sp3-s40..42` (a store, a prey worth
+  0.025, the lead; logs orient_gaze_rule*_s4*.log and probe_anticipate8_*.log); `organic-v3-curve-s30..32`,
+  `organic-v3-bodies-s30..32`. **Next**: read them against section 35's five statements; the curve and the
+  bodies into PAPER_DATA_V2; why fast prey are struck more.
 

@@ -1376,3 +1376,55 @@ steps in at least two; in the controlled examination the gaze lands nearer a pre
 second than the same head raised among slow prey, in three of three. If so, anticipation is not a setting
 of the head but what a life among fast prey leaves in it.
 
+## 34 read: the lead a head learns goes with its prey's speed (2026-12-06 23:21)
+
+`organic-probe-fastlead-s20..22` against `organic-probe-slowlead-s20..22`: copies of the same three adults, the
+same lesson, the same hour, among the prey of every room so far and among prey three times faster.
+
+| | seed 20 | seed 21 | seed 22 |
+|---|---|---|---|
+| the lead after an hour among slow prey (steps) | 1.5 | 1.0 | 2.2 |
+| among fast prey | **3.7** | **3.8** | **3.9** |
+| its course among fast prey, every ten minutes | 1.4, 2.4, 2.4, 2.8, 2.9, 3.7 | 1.4, 1.8, 2.4, 3.1, 3.6, 3.8 | 1.3, 2.3, 2.8, 3.5, 3.8, 3.9 |
+| a prey crossing at 40 degrees a second: distance at landing, raised among slow / fast prey | 7.4 / **3.3** | 7.8 / **4.2** | 6.8 / **3.6** |
+| ... landings within 5 degrees | 0.00 / 0.85 | 0.00 / 0.69 | 0.00 / 0.60 |
+| a second at 40, then rest: landings within 5 degrees | 0.19 / 0.79 | 0.05 / 0.93 | 0.38 / 0.91 |
+| a prey crossing at 10: landings within 5 degrees | 0.84 / 0.55 | 0.92 / 0.53 | 0.95 / 0.47 |
+
+- All three statements **held**: the weight is higher among fast prey in three of three and over 2.5 steps in
+  all; the gaze lands nearer a fast prey in three of three (3.3-4.2 degrees against 6.8-7.8; about 10.5 with
+  no lead).
+- **Anticipation is what a life among fast prey leaves in the head.** Nothing in the head was set
+  differently: the same weight, starting at nothing, taught by the same lesson, ends at a step or two among
+  prey that are slow and stop often and at nearly four among prey that are fast, rising steadily (the three
+  courses agree within half a step at every reading).
+- **And it is a specialisation**: the head raised among fast prey misses slow prey more (within 5 degrees in
+  half its saccades at 10 degrees a second, against 0.84-0.95): one weight on a drift that is read too large
+  when the thing is slow. A head's gaze fits the prey it grew up with and fits others worse.
+- Three heads, one hour, one pair of worlds: to be run as whole lives (section 35).
+
+## 35. Lives under two rules and two prey speeds, with a store (2026-12-06 23:21; running)
+
+Kris's question in full: does the gaze, and the head's behaviour, change with what counts as hunting and
+with how the prey moves? Now the rule can reach the head, through its store: out/tmp/rule_lives.sh, twelve
+lives on the standard head with the lead (the slow lesson, now LEAD=1's default) and a store with the range
+learned: rule hold or strike, prey speed x1 or x3, seeds 40-42 (`organic-rule-<rule>-sp<n>-s40..42`; logs
+out/bench/orient_gaze_rule<rule>_sp<n>_s*.log, and each adult's controlled examination in
+probe_anticipate8_*.log; about 90 min).
+
+*The world's economy, set once*: a prey is worth 0.025 of the store, half of section 14's, because this head
+catches about twice what that one did (section 29: at 0.05 it was never hungry). Not to be changed after
+reading.
+
+*Stated before* (group means of three):
+1. the lead at adulthood is higher among fast prey than among slow under both rules (the lesson does not
+   know the rule);
+2. under strike no life is ever empty and the store ends over 0.9; under hold among fast prey lives are
+   empty for more minutes than under hold among slow prey;
+3. the eye's range ends wider under strike than under hold among fast prey (the hungry head counts its
+   orbit's edge);
+4. in the adult's examination with both senses, driven saccades and neck travel are lower under strike
+   than under hold, at each speed;
+5. in the controlled examination the gaze lands nearer a prey crossing at 40 degrees a second after a life
+   among fast prey than after one among slow, under both rules.
+

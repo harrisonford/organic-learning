@@ -70,6 +70,7 @@ the paper without its set run again.** With every bearing the height error is re
 | prey with a store and hunger, the range learned | 3 read (store3_s10..12: 2.00-2.38 a minute, never empty, the store full and the range at its stop: the world is too rich for this head, docs/RESEARCH_LADDER_PREY.md section 29); to run again in a poorer world |
 | the typical controllers among prey | read (experiments/orient_baselines_prey.py; they do not use the head) |
 | raised blind | **3 read** (blind4_s30..32): in the dark 0.08, 0.09, 0.08, the same as with the ears in another room, and not one saccade called by sound; with both senses as adults 0.09-0.17. A head that never saw does not turn to a voice |
-| the curve to 120 minutes; raised deaf; six bodies never met | 3 lives each running since 21:35 (`organic-v3-curve-`, `-deaf-`, `-bodies-s30..32`; logs orient_gaze_curve4/deaf4/bodies4_s*.log) |
+| raised deaf | **3 read** (deaf4_s30..32): in the dark 0.06, 0.09, 0.12, the control's level, no saccade called by sound; by sight 0.14-0.19 |
+| the curve to 120 minutes; six bodies never met | 3 lives each running since 21:35 (`organic-v3-curve-`, `-bodies-s30..32`; logs orient_gaze_curve4/bodies4_s*.log) |
 | the plug, the renderer, real rooms, the sizes, the trapping state | to run |
 
