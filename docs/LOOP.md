@@ -4616,3 +4616,27 @@ Still Kris's own:
   life), field4 x6, gap-size64 x3. **Next**: read the silencing probe's last stage against statements 2 and 3;
   start the swap probe; read the gap on 2,740, the field lives, 6,004, the renderer; then the Doc from the
   draft; if the body is the limit at 2,740, a longer childhood stated beforehand.
+- 2026-12-07 09:42 **Kris (after the NotebookLM podcasts of our studies):** (1) depth does not work in this
+  architecture with the Hebbian rule: build depth as it is in the brains of organisms at our level; if the
+  present architecture keeps us from laying ground for evolution and scale, revise it. (2) He asked how the
+  neurons of *C. elegans* and the fruit fly differ from our units and from a person's, and whether we have
+  scaled beyond 244/302 units (answered: sizes to 6,004; on the standard head flat from 108 to 756 and at
+  the control with 2,740 in the same hour: we are not scaling yet). (3) **Stage 2 is the robot that advances
+  and hunts: legs, neck, hearing and sight**; see whether the architecture needs a leap and at which
+  organism's scale we are. (4) **Before stage 2, check the details**: hunting by the kind of prey, for
+  example with the sound lowered the head should come to hunt more by sight, and the other way about.
+  Queue from this, in order, each with its statement before reading:
+  a. *Prey changed by sense* (docs/RESEARCH_LADDER_PREY.md section 38, to write): kept prey adults live on
+     among prey that are mostly silent, among prey hard to see, and among prey whose sound misleads; caught
+     a minute with both senses, ears off and dark at ages fixed beforehand. To state first: nothing in the
+     head learns how much to trust a sense (the map's excitation is a given formula and the sound's columns
+     are held to one norm), so I expect it to hunt by what is left at once and not to adapt its trust.
+  b. *Scale*: read the gap on 2,740; a longer childhood for the large heads, stated beforehand; then ask
+     what would make size pay (nothing in one talker's bearing asks for it).
+  c. *Depth as organisms at our level have it*: in the worm and the fly the layers are laid out by
+     development and learning sits at few synapses under a third signal (the fly's mushroom body: a random
+     expansion read by synapses that dopamine gates). Write the design from RESEARCH_DEPTH.md A-D19 with
+     that reading: depth grown and given, learning at the last synapse by what is not yet predicted
+     (D19's open question, which Kris has now opened). Literature first.
+  d. *Stage 2's body*: what animal of our scale advances and hunts (the zebrafish larva's bouts from the
+     tectum to the hindbrain), what is given there (the pattern generators) and what is learned.
