@@ -4593,3 +4593,9 @@ Still Kris's own:
   `organic-isaac-std4` (second life, in its dark exam). Memory 4.9 GB available. **Next**: read 2,740, 6,004
   and the renderer; the plug with the timing cells silenced and a matched control; the swap with rooms
   counterbalanced; the reflex by elevation; then the paper's Doc from the sets read on this head.
+- 2026-12-07 08:30 Started the plug with one set of the ears' cells silenced (the external review's test):
+  `organic-plugsil-s30..32` (experiments/orient_plug_silenced.py, out/tmp/tick0845.sh; logs
+  out/bench/probe_plugsil_s3*.log and out/bench/probe_plugsil.jsonl; three statements in
+  docs/PAPER_DATA_V2.md; about an hour). The smoke run wrote to out/tmp/plugsil_smoke.jsonl only.
+  Memory 4.4 GB available. **Next**: read it; 2,740, 6,004, the renderer; the swap with rooms
+  counterbalanced; the reflex by elevation; the paper's Doc.
