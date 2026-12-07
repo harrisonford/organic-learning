@@ -4844,3 +4844,11 @@ Still Kris's own:
   **Next**: read reaction times, the third version at 60 minutes, the floor among people, the swap's fourth
   adult; one more round of the Doc generator (the draft has the two-hour sentence); the classical
   controller's reaction times; pain on the standard head.
+- 2026-12-07 20:11 Read reaction times on four adults (PAPER_DATA_V2: first saccade 0.15 s, arrival about a
+  second, 0.39-0.57 reached within two seconds against 0.06-0.13; statement 1 failed on the fast side, 2
+  and 3 hold). Partial: trust's third version at 60 minutes among decoys reads 1.44 a minute against 1.38
+  with ears off (s6) with the sound's gain at 0.41, and 0.48 among honest prey: the gain hardly tells the
+  two worlds apart; the second version on s8 (decoy 0.31 under the ears-off catch, honest world held);
+  dusk copies at 60 minutes: the eye's model at 0.69 and 0.75; the floor among people, with both senses
+  0.38, 0.36, 0.39 against 0.40, 0.44, 0.37 (dark running). **Next**: read those whole; the classical
+  controller's reaction times; a paragraph on reaction in the draft; the Doc's next round.

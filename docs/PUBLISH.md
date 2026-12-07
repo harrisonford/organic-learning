@@ -1114,3 +1114,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   sets on the standard head are now whole except the fourth adult of the counterbalanced swap and the
   two-hour reading of the large head living on; docs/paper/DRAFT_EMERGENCE.md holds them, and the Doc is
   changed from it today (the frame, prey first, still to be written).
+- **2026-12-07 20:11 (docs/PAPER_DATA_V2.md, reaction times; the sizes).** *How fast the head reacts* (four adults,
+  camera dark): the first saccade to a new voice at a median of 0.15 s (the saccade's own latency); the gaze
+  on the speaker at a median of 1.05-1.25 s when it arrives; 0.39-0.57 of the talkers to reach are reached
+  within two seconds (the control 0.06-0.13). **May be said: it begins to turn within a fifth of a second
+  and is on the speaker in about a second, for four to six talkers in ten before they stop.** My statement
+  of the first saccade's time was too slow. *Not to be said*: how this compares with the classical
+  controller (not run) or with an animal (simulated steps of 50 ms are not an animal's time).
+  *The 2,740-unit head with more life*: 0.37, 0.44, 0.47 after two hours more against 0.08-0.11: **may be
+  said: the largest head read so far needs about three hours of life where the small ones need one, and
+  then is level with them.** 6,004 units living on is running.
