@@ -4489,7 +4489,7 @@ Still Kris's own:
   slow-lesson heads' controlled examination, the paper's sets (`organic-v3-curve-`, `-blind-`, `-deaf-`,
   `-bodies-s30..32`). memoize still refuses writes (500): retry. **Next**: read section 34; why fast prey are
   struck more; lives under each rule with a store, slow and fast prey, when the machine is free.
-- 2026-12-06 22:34 Read the slow-lesson heads' controlled examination (6.8-7.8 degrees from a fast prey at
+- 2026-12-06 22:32 Read the slow-lesson heads' controlled examination (6.8-7.8 degrees from a fast prey at
   landing, as stated) and the lives raised blind on the standard head (docs/PAPER_DATA_V2.md: 0.08 in the
   dark, the control's level, no saccade called by sound). **Running**: `organic-probe-fastlead-s20..22` (to
   about 23:15), `organic-v3-curve-`, `-deaf-`, `-bodies-s30..32`. **Next**: read section 34; why fast prey

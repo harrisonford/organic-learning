@@ -1362,7 +1362,7 @@ minute, with the lead / without):
 Steady, as stated (each within 0.75 of its own mean over the last half hour; at the first rate the same
 heads' weights moved between 0 and 5). The mean between 1.5 and 4 steps: **failed** in one (1.0) and at the
 edge in another (1.5). Among these prey the lessons ask for one or two steps: this world's prey are slow and
-stop often, and the head learns the lead its prey call for. In the controlled examination (22:33) the three land 7.4, 7.8
+stop often, and the head learns the lead its prey call for. In the controlled examination (22:32) the three land 7.4, 7.8
 and 6.8 degrees from a prey crossing at 40 degrees a second (4 to 8 was stated: held; about 10.5 without a
 lead), never within 5: a steady lead of a step or two takes a third off the miss.
 
