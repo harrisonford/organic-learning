@@ -1079,3 +1079,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   *The renderer*, two lives of three: 0.37 / 0.10, 0.40 / 0.11.
   *Literature read through a search agent* (docs/RESEARCH_DEPTH.md D20; docs/RESEARCH_LADDER_PREY.md 38):
   nothing from it is in the paper until each source is opened.
+- **2026-12-07 13:37 (docs/RESEARCH_LADDER_PREY.md 38 read, two adults of three).** A hunter raised among prey of
+  which half buzz, put among prey whose buzz comes from elsewhere: 0.50-0.81 caught a minute with both senses
+  against 1.25-1.62 with its ears off, at once and still after an hour. **May be said (two adults; the third
+  running): the standard head cannot weigh a sense down; a sound that misleads costs it over half its catch
+  and an hour does not teach it otherwise.** With silent prey it hunts by sight at once, as well as with its
+  ears off. *Not to be said*: that it "adapts" to silent prey (nothing changes in it; sight simply calls the
+  saccades); anything from the half-width prey (they were no harder to see); that the map is erased by
+  misleading pairings (it was not, in the one adult read). A reading moves by about half a prey a minute by
+  itself.

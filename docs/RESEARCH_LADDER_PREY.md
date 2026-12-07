@@ -1837,3 +1837,54 @@ stands out enough to call a saccade (0.3 x 0.16 is under the competition's floor
 then tested only through saccades it shares with sight: a sense once distrusted is slow to be tried again.
 Ferrets drop their reweighting at once when hearing is normal (Keating, Dahmen & King 2013); this rule would
 not, and the stage "back in the world as raised" will show how far it is from that.
+
+## 38 read, two adults of three: the head follows a sound that misleads and does not learn to stop (2026-12-07 13:37)
+
+Prey caught a minute under the rule of holding, by sense, copies of prey3f_s6 and prey3f_s7 (the third adult's
+control and decoy copies started 13:37; out/bench/orient_prey_senses.jsonl; one adult's last dark examination
+among decoys still running). Each cell: s6, s7.
+
+| world lived in | stage | both senses | ears off | camera dark |
+|---|---|---|---|---|
+| as raised | at once | 1.44, 2.62 | 1.56, 1.06 | 0.94, 0.88 |
+| as raised | after 30 min | 2.00, 1.62 | 1.50, 1.75 | 0.75, 1.25 |
+| as raised | after 60 min | 1.88, 2.31 | 1.19, 1.50 | 0.69, 0.88 |
+| decoy | at once | 0.62, 0.50 | 1.62, 1.25 | 0.19, 0.31 |
+| decoy | after 30 min | 0.81, 0.62 | 1.50, 1.44 | 0.38, 0.25 |
+| decoy | after 60 min | 0.62, 0.50 | 1.56, 1.56 | 0.44, 0.50 |
+| decoy | put back in the world as raised | 1.62, 1.56 | 1.19, 1.25 | 1.12, (running) |
+| silent | at once | 1.56, 1.06 | 1.56, 1.06 | 0.50, 0.38 |
+| silent | after 60 min | 1.56, 1.31 | 1.56, 1.31 | 0.44, 0.44 |
+| silent | put back in the world as raised | 1.88, 1.44 | 1.56, 1.31 | 0.50, 1.38 |
+| small | at once | 2.06, 1.62 | 1.56, 1.50 | 0.94, 0.88 |
+| small | after 60 min | 1.69, 1.19 | 1.06, 1.94 | 0.81, 0.62 |
+| small | put back in the world as raised | 1.44, 1.75 | 1.19, 2.06 | 0.81, 0.62 |
+
+How far one number can be trusted: the control copy, in which nothing changes, reads 1.44, 2.00, 1.88 and
+2.62, 1.62, 2.31 with both senses over its hour: a reading moves by about half a prey a minute by itself
+(sixteen minutes of examination, a few dozen prey). Only differences well over that are read.
+
+*Against the statements.*
+1. *Decoy*: **holds in both adults** (so in at least two of three). With a misleading sound the head catches
+   0.50 to 0.81 a minute with both senses and 1.25 to 1.62 with its ears off, at once, at 30 and at 60
+   minutes: the sound costs it more than half its catch, and an hour does not teach it to stop. It makes as
+   many saccades called by sound at the end as at the start (1.0 to 1.1 and 1.7 a second). The doubt I
+   wrote after the statements (that the map would go flat and so release the head) did not happen.
+2. *Decoy, put back*: **fails in the first adult** (the second is running): put back among honest prey its
+   catch in the dark is 1.12 a minute, above its control copy's 0.69, not under two thirds of it. An hour of
+   pairings that mean nothing did not write over the sound's map. (Read from the rule after the fact: each
+   lesson adds a little and takes a two-thousandth of the old weights away; lessons that agree on nothing
+   add evenly and the old pattern stands.)
+3. *Silent, put back*: one adult within 0.3 of its control in the dark (0.50 against 0.69), the other 0.50
+   above it (1.38 against 0.88): **open until the third adult**, and in any case within what a reading moves
+   by itself. No sign that an hour without sound took the map away.
+4. *Small*: **holds in both adults**: the catch with both senses does not rise over the hour (2.06 to 1.69,
+   1.62 to 1.19). But the world did not do what it was for: prey half as wide are caught as often at once as
+   whole ones (2.06 and 1.62 against 1.44 and 2.62; ears off 1.56 and 1.50 against 1.56 and 1.06), so sight
+   was not made harder, and this row says nothing about leaning on the ears. A world in which sight is
+   truly worse (less light on everything, which is what dusk does to an owl) is to be built for that.
+
+*What it says to Kris's question.* With silent prey the head hunts by sight at once (it catches the same with
+its ears on or off, 1.1 to 1.6 a minute): nothing needs to adapt for that, sight calls the saccades when no
+sound does. What it cannot do is weigh a sense down: a sound that misleads keeps taking the gaze away for the
+whole hour. That is the gap section 40's `trust` is built for; its copies started 13:37.

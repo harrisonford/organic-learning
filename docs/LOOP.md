@@ -4704,3 +4704,12 @@ Still Kris's own:
   trust4_on/off_s<seed>; seeds 60..62).
 - 2026-12-07 12:24 Nothing ended (load 51, 2.1 GB available: no launch). The swap is at its 60-minute stage (not set against statements until the six units end); the prey-by-sense probe at 30 to 60 minutes; the live-on at its first stretch; 6,004 units through the eyes' life; the renderer's third life just born.
 - 2026-12-07 13:10 The two silent-world units ended; the rest are in their last stages (load 45, 2.4 GB available: no launch yet). Partial, not set against statements until whole: the swap back at 120 minutes in every order read so far (0.34-0.41) and at 0.01-0.02 at once with the wires put back; the live-on of 2,740 units after 30 minutes more reads 0.24, 0.11, 0.41.
+- 2026-12-07 13:37 Read the prey-by-sense probe for two adults (docs/RESEARCH_LADDER_PREY.md "38 read":
+  statement 1 holds in both, 2 fails in the first, 3 open, 4 holds but the small world made sight no
+  harder). Started: `organic-preytrust-s6-as-raised`, `-decoy`, the same for s7 (the probe with `trust`,
+  out/tmp/tick1145.sh, out/bench/orient_prey_senses_trust.jsonl, logs orient_prey_senses_trust_s*_*.log;
+  section 40's statements 1-2); `organic-preysenses-s8-as-raised`, `-decoy` (the third adult without the
+  option). **Still to start**: s8 with trust, the trust lives among people (out/tmp/tick1146.sh on|off
+  60..62), swap adults s12, s13; a world with sight truly worse (dusk: less light on everything), with its
+  statement, in place of `small`. Ended and to be read when whole: the swap for s10, s11 (last stage
+  running). Running: live-on 2,740 x3, 96x60 x3, isaac's third life.
