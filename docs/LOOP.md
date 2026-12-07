@@ -4585,3 +4585,11 @@ Still Kris's own:
   (`organic-gap-std4-a`, `-b`; out/tmp/tick0745.sh; logs out/bench/orient_gap_std4_s10..13.log and
   out/bench/orient_gap.jsonl; three statements in docs/PAPER_DATA_V2.md). Memory 4.0 GB available.
   **Next**: read the gap, 756, the third real-room life; then 6,004.
+- 2026-12-07 08:26 Read into docs/PAPER_DATA_V2.md and PUBLISH: 756 units (0.40, flat from 108), **real rooms
+  three of three above their control** (0.37, 0.37, 0.16 against 0.09-0.11; the third weakly), **the gap to a
+  typical controller 0.06** (0.14 before; statements 1 and 2 held, 3 failed: the peak read-out of the map is
+  not the head's hearing). **Running**: `organic-size4-64x40-s30..32` (2,740; at the eyes-only exam after 48
+  min: about 2.5 h a life), `organic-size4-96x60-s30..32` (6,004, out/tmp/tick0827.sh, hours),
+  `organic-isaac-std4` (second life, in its dark exam). Memory 4.9 GB available. **Next**: read 2,740, 6,004
+  and the renderer; the plug with the timing cells silenced and a matched control; the swap with rooms
+  counterbalanced; the reflex by elevation; then the paper's Doc from the sets read on this head.

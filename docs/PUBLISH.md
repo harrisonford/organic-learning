@@ -1022,3 +1022,15 @@ organic learner behaves and what each part does, measured honestly, not a score.
   that, to 460, size adds nothing in this room.** *Not yet*: 756, 2,740 (running), 6,004.
   *Real rooms*: two lives of three read, 0.37 in the dark against 0.09 and 0.11: the statement made before
   (above the control in at least two of three) holds already; the third is running.
+- **2026-12-07 08:26 (docs/PAPER_DATA_V2.md, the standard head).** *Real rooms, three lives read* (bearing in the
+  dark / the control with ears from another recording): 0.37 / 0.09, 0.37 / 0.11, 0.16 / 0.09. **May be said:
+  raised on recordings of real rooms the head orients to a voice in the dark in three lives of three, two by
+  more than three times their control and one weakly.** *To be said with it*: in the weak life the head with
+  both senses is under the same life raised by sight alone (0.16 against 0.21). Forty recordings to live,
+  eight to test, one data set.
+  *The gap to a typical controller* (four kept adults, dark): the head 0.40 on average, the controller 0.45: a
+  gap of 0.06 (-0.02 to 0.13) against 0.14 on the earlier head. **May be said: the gap has halved, and the
+  classical hearing put on the head's own body does no better than the head's learned hearing.** *Not to be
+  said*: that the gap is made of a hearing part and a body part: on this head neither part put in alone helps,
+  and the reading of the head's hearing on an ideal body rests on a read-out of mine (the map's peak).
+  *Sizes*: 756 units 0.37, 0.37, 0.47 / 0.07-0.10: flat from 108 to 756. 2,740 and 6,004 running.
