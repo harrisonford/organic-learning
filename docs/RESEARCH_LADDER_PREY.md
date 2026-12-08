@@ -4294,3 +4294,72 @@ the fixation zone, which is fed by what is at the fovea (the monkey's fixation c
 saccade the map called (the arrival by movement); held while a dark thing stays inside the fixation zone
 (the sustained cells there, and only there); wiped by the next saccade or by the thing's leaving; tiring as
 built. Nothing in the periphery is drawn by stillness, as nothing is in a frog or a larva.
+
+## 66. The latch at the fovea: literature, design and statements (2026-12-08 19:28; before any code)
+
+*The literature* (a search agent, generic queries; [V] it read the sentence in the abstract or text, [V*] relayed
+from a page, [S] secondary; I have opened none myself).
+
+- *What is at the fovea, in the monkey's colliculus.* The cells at the front of the map keep a steady activity
+  while a target is fixated; it "persisted when the visual stimulation of the target spot was momentarily
+  removed" (Munoz & Wurtz 1993 [V]) and falls to its lowest "200-300 ms into the gap" when the target stays off
+  (Dorris & Munoz 1995 [V]). Stimulating them delays saccades; silencing them was first read as losing fixation
+  (Munoz & Wurtz 1993 [V]) and later as a bias in where the target is taken to be, fixation itself kept (Hafed,
+  Goffart & Krauzlis 2009 [V]; Goffart, Hafed & Krauzlis 2012 [V]): that activity "represents the presence or
+  absence of a foveal target" (Krauzlis, Goffart & Hafed 2017 [V]). A saccade comes from the balance of
+  activity over the map, not from a hold being lifted.
+- *Still things in the periphery do not call the eye, mostly.* The frog's sentence again; a walking toad passes a
+  still object and "reacts only" to the one that moves, unless its pretectum is cut (Ewert 1969 [V*]). It can be
+  learned otherwise: toads "learned to snap at motionless, unscented food in certain surroundings" (Brzoska &
+  Schneider 1978 [V]); salamanders raised on still prey answer it better (Roth & Luthardt 1980 [V]). In people
+  a sudden onset takes the eye on about four trials in ten against instructions (Kramer et al. 1999 [V]) and
+  movement predicts where they look some four times better than stillness (Carmi & Itti 2006 [V]).
+- *The latch.* The frog's class-two fibre as before (Lettvin et al. 1959 [V]); nothing more was found on it.
+- **Two corrections to what I had built on.** (1) What I cited for a site that tires of what it is looking at
+  does not say that: Boehnke et al. 2011 [V] is the fall of the answer to brief flashes repeated every quarter of
+  a second in the periphery, most of it on the second flash, and "the sustained activity was less affected by
+  repetition". Nothing read says that a fixated, still thing wears its own site out in seconds. (2) Nothing was
+  found on how long a toad goes on fixing a prey that has stopped, or what ends that look.
+
+*What is taken out, and why.* **The site that tires (`habit_tau`) leaves the hunter**: not for what it did to the
+catch, but because its source was misread by me; it goes back on the kept list with that written beside it. The
+whole-map dark-spot cell of section 64 stays in the code as a reference only.
+
+*The design.* The sustained cells as built (a centre against its surround, the frog's sign), with the two
+conditions of the animal put back:
+- **They speak only at the fixation zone's sites** (what the eye is looking at: 7.5 degrees each way). Nothing
+  still in the periphery calls the eye, as in the frog, the toad and mostly in people.
+- **And only while latched.** The latch is set when a saccade that the map called has landed: that is the
+  arrival by movement (the thing moved, or sounded, and the eye was brought to it). It is wiped by a saccade of
+  the eye's own (one that nothing called). A new called saccade wipes it and sets it again on landing. The
+  neck's and the body's movements do not wipe it: the cells are shut while those move the view, as the rest of
+  sight is, and speak again after, which is the bridging of a few hundred milliseconds the monkey's cells show.
+- While latched, the zone's cells enter the map as in section 64 (their departure from the sites' own average,
+  counted as much as the changes this eye usually sees), so that the map's own competition decides whether the
+  place stands out, a small correcting saccade can centre the thing, and a change or a sound elsewhere can win
+  the eye away. Nothing else is new: the body with `lead` goes to a place that stands inside the zone; the
+  state cell is excited by it.
+Given: the latch's two conditions, the zone as the only place. Learned: nothing. **Not built and said: what ends
+a look at a thing that neither moves nor leaves.** Nothing read says what does it in the animal; here the look
+ends when anything else wins the map. If the eye was called to an empty dark corner by a sound, it may stay
+there until something else moves. That is read below, not prevented by a rule.
+
+*The lives.* The three hunters, the standard hunter of section 62 (`standard`) and the same with the latch
+(`latch`), side by side, one slow prey first, then three fast prey. New in the rows: in the hour's life, the
+longest time the eye was held by a place inside the zone with no prey within 10 degrees of the gaze.
+
+*Stated before any code*, for the hour's life and the examination at 60 minutes, one slow prey.
+1. It no longer starves: the store of `latch` is above 0.3 in at least two of three, and it eats in its hour at
+   least what `standard` eats less a fifth, in at least two of three.
+2. A still prey that the eye was called to is marked: with a still prey at the gaze a place stands out on at
+   least 0.5 of the steps for `latch` in at least two of three (under 0.2 for `standard`).
+3. The map is quiet when nothing has called: with the ears off, `latch` makes no more than three times the
+   driven saccades of `standard` in at least two of three (section 64's cell made fifteen to thirty times).
+4. It walks up to a prey that rests: `latch` eats more prey in its hour than `standard` in at least two of three.
+5. The trap, read: in no `latch` life is the eye held for more than 60 seconds at a stretch by a place with no
+   prey near it.
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more, the eye's model at 0.85 or more, the eye's
+   map at 0.8 or more, in at least two of three.
+Whatever these say the latch stays in the hunter (section 62). If 5 fails, what ends a look is the next thing to
+be found in the animals, and is not replaced by a timer meanwhile. If 4 fails with 1 to 3 holding, the eye sees
+the resting prey and the body does not close on it, and that is read in the last half metre.

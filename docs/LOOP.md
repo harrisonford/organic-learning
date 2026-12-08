@@ -5274,4 +5274,18 @@ Still Kris's own:
   x6, paper-size x12, hunt12 x6 (one prey, about 20:30), liveon-size96 x3; 6.5 GB available. **Next**: the
   literature and the latch's design; hunt12 against 65 (its base, `tires`, carries the faulty channel: its
   reading will say so); paper-size seeds 37..39; the controllers' seeds; 6,004 at 240 more.
+- 2026-12-08 19:28 The literature on fixation cells and still things is in prey record 66 ([V]/[S]). It corrects a
+  second source of mine: Boehnke et al. 2011 is repetition suppression of brief peripheral flashes with the
+  sustained answer spared, not a site tiring of what the eye holds: **`habit_tau` leaves the hunter** (misread
+  source; back on the kept list with that beside it). **The latch at the fovea is designed, six statements
+  committed before any code** (66): the sustained cells speak only at the fixation zone's sites and only while
+  latched (set by the landing of a saccade the map called, wiped by a saccade of the eye's own); what ends a
+  look at a thing that neither moves nor leaves is not built and is read, not ruled. **Stopped by name**:
+  `organic-hunt12-one-<tires|rests>-s6..8` (their base carried the faulty whole-map channel; section 65's
+  statements are to be run again on the corrected hunter; their rows at once and at ten minutes stay in
+  out/bench/orient_hunt12.jsonl, unread). **Paper**: the remaining size lives started
+  (`organic-paper-size-<4x2|6x4|8x5>-s37..39`): all 27 paper lives are running (people x6, sizes x21).
+  **Next**: build the latch, smoke-test, and start `organic-hunt13-one-<standard|latch>-s6..8` when the size
+  lives free memory; then section 65's lives on the corrected hunter; the paper lives' readings; the
+  controllers' seeds; 6,004 at 240 more.
 
