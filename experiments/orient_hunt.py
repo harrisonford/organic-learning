@@ -33,9 +33,12 @@ if os.environ.get("HUNT_EYE_LEAD") == "1":  # (section 58) the eye's lead of a s
 if os.environ.get("HUNT_STORE") == "1":  # (section 60) the store and the need cell as STORE=1 sets them, and a bout's cost; the need cut: held at a half
     h.store = {"E": 0.6, "basal": 0.03, "move": 0.03, "prey": 0.05, "trunk": 0.03, "eaten": 0, "spent_moving": 0.0, "t": 0.0, "log": []}
     h.eye.need_w, h.need_w = {"level": -1.0, "hold": -1.0}, {"ache": -1.0, "edge": 2.0}
-    KIND = {"floor": "floor", "lead": "fed"}[kind]
+    KIND = {"floor": "floor"}.get(kind, "fed")
     if os.environ.get("HUNT_NEED") == "cut":
         h.hunger_clamp, KIND = 0.5, "cut"
+if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1":
+    KIND = "fed"  # with a store the row is named by HUNT_LABEL below
+KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
 LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
@@ -107,7 +110,7 @@ for a in AGES:
     LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts
     age = a
     exam(f"after {a:g} min")
-if os.environ.get("HUNT_STORE") == "1" and KIND == "fed":  # the need held high and low in the same adult (both senses)
+if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard"):  # the need held high and low in the same adult (both senses)
     exam(f"after {age:g} min, need 0.9", clamp=0.9, senses=1)
     exam(f"after {age:g} min, need 0.1", clamp=0.1, senses=1)
 if os.environ.get("HUNT_KEEP"):  # the adult kept for later readings (out/heads is not in git)
