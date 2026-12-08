@@ -2952,3 +2952,62 @@ comes from outside the window; a sense of what is near; a body that lets the gaz
 this section adds the question under them: whether the head should be held in the room at all during a bout
 that answers a sound it cannot see, or carried round as in the body's own bouts. The room of one slow prey is
 where it will be read first, both rooms side by side as before.
+
+## 54. The eye goes first: design and statements (2026-12-08 06:49; before any run)
+
+*What was read after section 53, in the rows already there* (60 minutes; the share of a buzz's time with the gaze
+within 15 degrees of the buzzing prey, and driven saccades a second; three hunters in order).
+
+| | the standing head | the body | the body with `roam` |
+|---|---|---|---|
+| gaze on the buzzing prey, one slow prey, both senses | 0.85, 0.83, 0.76 | 0.27, 0.27, 0.41 | 0.30, 0.31, 0.36 |
+| the same, camera dark | 0.80, 0.81, 0.76 | 0.53, 0.47, 0.47 | 0.46, 0.45, 0.37 |
+| gaze on the buzzing prey, three fast prey, both senses | 0.45, 0.53, 0.61 | 0.18, 0.13, 0.24 | 0.13, 0.24, 0.26 |
+| driven saccades a second, one slow prey, both senses | 0.51, 0.62, 0.80 | 0.22, 0.30, 0.20 | 0.23, 0.38, 0.38 |
+| driven saccades a second, ears off, one prey; three prey | 0.21, 0.22, 0.34; 0.43, 0.49, 0.54 | 0.00, 0.00, 0.01; 0.02, 0.03, 0.02 | 0.04, 0.03, 0.03; 0.09, 0.08, 0.13 |
+
+A head on a body looks at the prey that calls it a third to a half as often as the same head standing, in every
+hunter and both rooms, and its eye is driven half as often or less. **The body takes the prey from the eye.**
+How, read in the code as it stands (sections 48 and 52): a saccade needs a place to stand out for its latency
+(0.2 s, four steps); a bout needs only that a place stands out and the eye is at rest, so it begins on the first
+step, before the saccade; while the bout runs (0.3 s) nothing seen drives the eye; the rest after it (0.2 s) is
+just the saccade's latency, and the next bout can begin as that ends. The body pre-empts the eye again and
+again. And a turn of the body does not bring the gaze round, because the neck undoes it; the gaze is carried to
+a place far aside only by saccades to the orbit's limit, each followed by the neck's slow turn under the eye,
+during which the eye begins nothing. In animals the order is the other one: the eyes go first and the head and
+the trunk follow, and in a large turn they all go the same way (to be confirmed: a literature search is out, its
+answer goes below with [V]/[S] marks before anything here is said as fact).
+
+*The design* (`lead`, an option of the body; absent: the body of sections 48 and 52). Nothing is learned anew;
+two givens of section 48 are changed and said.
+- **The body goes where the gaze rests.** A bout toward a place is begun only when the place stands inside the
+  map's fixation zone (the sites at the fovea that already hold the gaze, 7.5 degrees each way): the eye is on
+  it. The bearing is the gaze's from the body's midline, the turn half of it and the stride as before. Section
+  48 wanted this ("it goes one stride at whatever holds its gaze") and the signal it had for it said nothing;
+  the place on the map, taken instead, let the body start before the eye.
+- **A place the eye can reach and is not yet on calls no bout.** The saccade comes first.
+- **A place the eye cannot bring into its fixation zone** (its bearing from the head beyond the orbit's limit
+  plus the zone's half-width, 26 + 7.5 degrees) **calls a bout that carries the head round**: the neck does not
+  turn back against it, as in the body's own bouts (section 52). The turn is half of the bearing as before.
+  A call from far aside is answered by the eye, the head and the body turning the same way.
+No number is new: the zone is the eye's own, the orbit its own, the share and the stride section 48's. Kept: the
+body comes round under the head when nothing stands out; `roam`; what is not seen or taught during a bout.
+
+*The lives.* The three hunters, both rooms, the body with `roam` and the body with `roam` and `lead`, side by
+side (twelve lives), and the plain body in the room of one prey (three lives, for the reflex owed since section
+53); gains born at a third and learned; examined at once, after 10 and after 60 minutes; the adults kept
+(`HUNT_KEEP`); the rows carry the reflex with the neck alone and the called bouts by kind.
+
+*Stated before any run*, all at 60 minutes, `lead` against the body with `roam` beside it.
+1. The gaze is on the buzzing prey more of the buzz's time with `lead`, both senses, in at least two of three,
+   in each room.
+2. One slow prey, both senses: `lead` catches more in at least two of three.
+3. One slow prey, camera dark: `lead` catches more in at least two of three.
+4. Three fast prey, camera dark: `lead` catches at least as many in at least two of three (nothing lost where
+   the body already paid).
+5. Nothing unlearned: the reflex with the neck alone turning the head is at 0.8 or more in at least two of three
+   `lead` lives of each room and within 0.1 of the lives beside them; the eye's model within 0.1.
+What would change the plan: if 1 fails, the order of eye and body was not what kept the gaze off the prey, and
+the next thing to read is which calls begin the bouts (the rows count them). If 1 holds and 2 and 3 fail, the
+gaze arrives and the catch does not follow: then it is the last half metre, a prey beside the head that nothing
+feels, and the sense of what is near is built next.
