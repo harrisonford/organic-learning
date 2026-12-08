@@ -265,7 +265,7 @@ class GazeHead:
 
     trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
 
-    def grow_body(self, born=0.33, learn=True, roam=False):
+    def grow_body(self, born=0.33, learn=True, roam=False, lead=False):
         """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
         the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
         does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
@@ -281,7 +281,13 @@ class GazeHead:
                      "learn": bool(learn), "move": None, "lessons": 0,
                      # (2026-12-08; section 52) `roam`: bouts of its own when nothing has stood out for `quiet` seconds, as the
                      # eye makes saccades of its own: the next after a time drawn with mean `mean`, a turn within `turn` degrees
-                     "roam": {"quiet": 2.0, "mean": 1.0, "turn": 45.0} if roam else None, "since": 0.0, "next": 0.0, "own": 0}
+                     "roam": {"quiet": 2.0, "mean": 1.0, "turn": 45.0} if roam else None, "since": 0.0, "next": 0.0, "own": 0,
+                     # (2026-12-08; section 54) `lead`: the eye goes first. A bout toward a place is begun when the place
+                     # stands inside the map's fixation zone (the eye is on it: the body goes where the gaze rests), or when
+                     # the eye cannot bring it there (its bearing from the head beyond the orbit's limit and the zone's
+                     # half-width): then the bout carries the head round, as the body's own bouts do. A place that
+                     # stands out within the eye's reach and off the gaze calls no bout: the saccade comes first.
+                     "lead": bool(lead), "calls": {"gaze": 0, "far": 0, "wait": 0, "plain": 0}}
 
     def _body_before(self, room, learn):
         """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
@@ -318,10 +324,18 @@ class GazeHead:
         eye_rest = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
         loc = getattr(e, "locus", None) if eye_rest else None
         turn = go = 0.0
+        far, kind_ = False, "plain"
         if loc is not None:  # a place stands out on the map: a bout toward it, and forward if it is ahead
             bearing = self.neck_yaw + float(e.yaw) + loc[0]  # from the body's midline
-            turn = b["share"] * bearing
-            go = b["stride"] if abs(bearing) < b["face"] else 0.0
+            if b.get("lead"):
+                at_gaze = abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea
+                far = not at_gaze and abs(float(e.yaw) + loc[0]) > float(self.orbit[0]) + e.fovea
+                kind_ = "gaze" if at_gaze else "far" if far else "wait"
+            if kind_ != "wait":
+                turn = b["share"] * bearing
+                go = b["stride"] if abs(bearing) < b["face"] else 0.0
+            else:
+                b["calls"]["wait"] += 1  # steps on which the body waited for the eye
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
             turn = b["share"] * self.neck_yaw
         rm, own = b.get("roam"), False
@@ -339,7 +353,9 @@ class GazeHead:
             return
         C = (b["W"][0] * turn, b["W"][1] * go)
         if room.go(C[0], C[1]):
-            b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own}
+            b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far}
+            if loc is not None and "calls" in b:
+                b["calls"][kind_] += 1
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only

@@ -3011,3 +3011,28 @@ What would change the plan: if 1 fails, the order of eye and body was not what k
 the next thing to read is which calls begin the bouts (the rows count them). If 1 holds and 2 and 3 fail, the
 gaze arrives and the catch does not follow: then it is the last half metre, a prey beside the head that nothing
 feels, and the sense of what is near is built next.
+
+*A check on one hunter before any life (06:54; out/tmp/diag_lead.py, s7, gains at 1, not learning, two examination
+rooms of three minutes for each cell; the statements above are not changed and this is not a reading of them).*
+
+| | caught in six minutes | gaze on the buzzing prey | driven saccades a second | bouts (called at the gaze, called from far aside; of its own) | at the edge |
+|---|---|---|---|---|---|
+| one slow prey, both senses: `roam` | 2 | 0.53 | 0.08 | 239 (81 called as before; 169) | 0.41 |
+| one slow prey, both senses: `lead` | 12 | 0.64 | 0.72 | 240 (147, 13; 72) | 0.11 |
+| one slow prey, camera dark: `roam` | 1 | 0.61 | 0.07 | 259 (17; 275) | 0.41 |
+| one slow prey, camera dark: `lead` | 1 | 0.75 | 0.08 | 244 (14, 1; 257) | 0.36 |
+| three fast prey, both senses: `roam` | 6 | 0.21 | 1.88 | 518 (514; 4) | 0.32 |
+| three fast prey, both senses: `lead` | 7 | 0.21 | 1.97 | 311 (259, 38; 1) | 0.15 |
+| three fast prey, camera dark: `roam` | 7 | 0.21 | 1.65 | 472 (429; 52) | 0.21 |
+| three fast prey, camera dark: `lead` | 5 | 0.27 | 1.38 | 269 (175, 17; 65) | 0.17 |
+
+Nothing was mended. The option runs, the body waits for the eye on 600 to 1,700 steps of 7,200, and few bouts
+are called from far aside (1 to 38). Seen and not to be leaned on: with one slow prey and both senses the eye is
+driven nine times as often and the body is at the edge a quarter as often. (The count of the body's own bouts
+includes those asked for while the body was still resting, which were not begun: it can exceed the bouts made.
+Left as it is, so that the rows stay comparable with section 53's.)
+
+Started 06:54: `organic-hunt4-<one|three>-<roam|lead>-s6..8` and `organic-hunt4-one-learned-s6..8` (out/tmp/tick0700.sh
+room kind seed; ages 0, 10, 60; out/bench/orient_hunt4.jsonl; logs out/bench/orient_hunt4_<room>_<kind>_s<seed>.log;
+adults kept as out/heads/hunt_<room>_<kind>_prey3f_s<seed>.pkl).
+

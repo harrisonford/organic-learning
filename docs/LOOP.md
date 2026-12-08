@@ -5000,4 +5000,20 @@ Still Kris's own:
   what is near; the body waiting for the gaze), read first in the room of one slow prey, both rooms side by
   side; the lives carry `reflex_slope_neck_alone` and HUNT_KEEP (the reflex at 60 minutes is owed); 6,004 at
   120 more.
+- 2026-12-08 06:55 **Third set designed and started** (prey record 54, the design and five statements committed
+  before any run, 769ae30). Read first in section 53's rows: a head on a body has its gaze on the buzzing prey a
+  third to a half as often as the same head standing (0.27 to 0.41 against 0.76 to 0.85 with one prey) and its
+  eye is driven half as often: the body's bout begins before the saccade and blinds it. `lead` (an option of
+  the body, organic/gaze_head.py `grow_body(lead=True)`; kind `lead` in experiments/orient_hunt.py = `roam` and
+  `lead`): a bout is called when the place stands in the map's fixation zone (the eye is on it), or when the eye
+  cannot bring it there (then the bout carries the head); otherwise the saccade comes first. A check on one
+  hunter before any life is in 54 (nothing mended). Fifteen lives: `organic-hunt4-<one|three>-<roam|lead>-s6..8`
+  and `organic-hunt4-one-learned-s6..8` (out/tmp/tick0700.sh room kind seed; out/bench/orient_hunt4.jsonl;
+  adults kept in out/heads/hunt_<room>_<kind>_prey3f_s<seed>.pkl; rows carry `reflex_slope_neck_alone` and
+  `calls_in_exam`). A literature search is out (large gaze shifts: eyes, head and trunk together and the
+  stabilising reflexes; the turn toward a prey or a sound far aside in small animals): its answer goes into 54
+  with [V]/[S] before the claim "in animals the eyes go first" is left standing. Running: hunt4 x15,
+  liveon-size96 x3. **Next**: the literature into 54; hunt4 at 10 minutes (no verdicts) and at 60 against
+  54's five statements (adapt out/tmp/read_hunt3.py to the file and the two new fields); the reflex owed
+  (learned, roam, lead with the neck alone); 6,004 at 120 more.
 
