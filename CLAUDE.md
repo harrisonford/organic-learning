@@ -1,3 +1,9 @@
+# Notes for the agent of the central loop
+
+**Any agent: read [AGENTS.md](AGENTS.md) first** (then docs/START_HERE.md and docs/TEAM.md). What follows are the
+central loop's standing notes; its rules, queue and log are in docs/LOOP.md. Since 2026-12-08 the repository is
+shared with colleagues: at the start of every iteration pull, read `docs/loops/*/INBOX.md`, and answer new entries
+there (docs/TEAM.md says how).
 
 ## Memory (memoize)
 
@@ -12,7 +18,7 @@ the detailed local log.
 Before any status report run `.venv/bin/python experiments/health.py` (daemons, data growth, lives listed in
 `out/monitor/lives.json`, memory) and say what it shows. Long jobs go in `systemd-run --user` units (a session
 that ends kills its background shells); add a life to `out/monitor/lives.json` when it starts. Claims need 3 seeds
-and the 300-item tests. Start reading at docs/REVIEW_2026-11-10.md, then docs/AREAS.md and the end of docs/LOG.md.
+and the 300-item tests. Start reading at docs/START_HERE.md, then the end of docs/LOOP.md (the older entry points, docs/REVIEW_2026-11-10.md and docs/AREAS.md, are history).
 
 ## Memory budget (14 GB machine)
 

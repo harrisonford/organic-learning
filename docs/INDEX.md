@@ -1,4 +1,9 @@
-# Map of the repository's documents (2026-12-02)
+# Map of the repository's documents (2026-12-02; the entry points updated 2026-12-08)
+
+**Joining the project: [START_HERE.md](START_HERE.md), then [TEAM.md](TEAM.md).** Where the work is now: the end of
+[LOOP.md](LOOP.md). Stage 1 (the head that orients): [ORIENTING.md](ORIENTING.md), [paper/DRAFT_EMERGENCE.md](paper/DRAFT_EMERGENCE.md),
+[PAPER_DATA_V2.md](PAPER_DATA_V2.md), [PUBLISH.md](PUBLISH.md). Stage 2 (the hunter): [RESEARCH_LADDER_PREY.md](RESEARCH_LADDER_PREY.md).
+The other loops' direction: [loops/](loops/). What follows is the map as it was on 2026-12-02, kept for the earlier work.
 
 **Start here.** Then [ARCHITECTURE.md](ARCHITECTURE.md) (what the neurons are, what each part does, where the code is),
 [ROADMAP.md](ROADMAP.md) (status, what is measured, what comes next) and

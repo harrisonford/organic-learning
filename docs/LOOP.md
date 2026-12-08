@@ -5243,4 +5243,21 @@ Still Kris's own:
   hunt10 x9, hunt11 x9 (one prey, about 19:30), hunt12 x6 (about 20:15), liveon-size96 x3; 4.6 GB available.
   **Next**: hunt10 against 62 (its one-prey `standard` rows are hunt11's); hunt11 against 64; hunt12 against
   65; 6,004 at 240 more.
+- 2026-12-08 18:47 **Kris (about 18:20): go on with everything the paper of stage 1 still lacks (he will ask Codex
+  for a review once the results are in and the paper written); and put the repository in order for colleagues
+  who will join**: they work on this same machine over SSH, each with a tab in the workspace manager, a
+  neuroscience loop and a robotics loop that guide from time to time, his loop the central one that unifies.
+  Done now: a new README (the old one kept as docs/HISTORY_FIRST_BRAIN.md), docs/START_HERE.md (for a colleague
+  and their agent: the project in ten lines, getting onto the machine, a first look, their own copy, a probe,
+  the rules), docs/TEAM.md (the loops, how direction reaches the central loop, who may change what, the
+  agreement on method, the machine), docs/loops/<neuroscience|robotics>/INBOX.md, AGENTS.md at the root,
+  CLAUDE.md and docs/INDEX.md pointed at them. Host, account and the decision about accounts are in a private
+  page outside the repository (the home's `organic-team-private/ACCESS.md`): **nothing on the machine was
+  changed**; whether colleagues share Kris's account or get their own is his to say. **Rule for the loop,
+  added: at the start of every iteration `git pull --rebase`, read `docs/loops/*/INBOX.md`, answer new entries
+  under them (`> central, <date>:`), and take what can be taken into the queue.** **Paper of stage 1, to do
+  (Kris agreed)**: (1) the headline numbers from three lives to about ten (the main result, the swap, the
+  sizes 64/84/108, the controller beside it), with the spread; (2) 6,004 at 240 minutes more; (3) the figures
+  redrawn and every reference opened by a person; (4) the standard head stays frozen unless Kris says the kept
+  mechanisms go on there too. These lives take the machine before new stage-2 sets do.
 
