@@ -3036,3 +3036,46 @@ Started 06:54: `organic-hunt4-<one|three>-<roam|lead>-s6..8` and `organic-hunt4-
 room kind seed; ages 0, 10, 60; out/bench/orient_hunt4.jsonl; logs out/bench/orient_hunt4_<room>_<kind>_s<seed>.log;
 adults kept as out/heads/hunt_<room>_<kind>_prey3f_s<seed>.pkl).
 
+*The literature asked for above, back at 07:00* (a search agent, generic queries; [V] it read the sentence in the
+abstract or text, [V*] a publisher page relayed by a page-reading tool, [S] a snippet; I have opened none myself and
+each is to be opened before it goes into a paper). The statements above were written before it and are not changed.
+
+- *The eyes go first, then the head, then the trunk.* Standing people turning to targets up to 180 degrees: "eye,
+  head, trunk and foot movements at latencies ca. 0.5, 0.6, 0.7 and 1.1 s", and mostly in several steps, the
+  first gaze shift falling short (Anastasopoulos, Ziavra, Hollands & Bronstein 2009, Exp Brain Res 193:323 [V]).
+  Seated monkeys: the body contributes to gaze shifts of 40 degrees and more; the eye in its orbit and the head
+  on the body saturate near 35 and 60 degrees (McCluskey & Cullen 2007, J Neurophysiol 97:2976 [V]). The cat's
+  eye has about 25 degrees each way (Tollin et al. 2005, J Neurophysiol 93:1223 [V]). **The order `lead` gives
+  the body stands on this.**
+- *Half the angle a bout, and never the whole angle in one.* The larva halves the prey's azimuth and height at
+  each pursuit bout, the first bout taking more; hunts take four to seven (Bolton et al. 2019, eLife 8:e51975
+  [V]); its turns undershoot (Trivedi & Bollmann 2013 [V]; Patterson et al. 2013 [V*], who also give the range:
+  prey from 110 degrees either side begin a hunt). Xenopus turns less than the stimulus's angle (Claas & Dean
+  2006, J Comp Physiol A 192:1021 [V]). **The share of a half stands; the candidate "a turn as large as the
+  bearing asks" (53) is dropped: no animal checked does it.**
+- *Turning to a sound far aside.* A treefrog is accurate within 45 degrees and beyond 90 its turns get smaller,
+  front and back confused, a second movement in 37 of a hundred (Caldwell & Bee 2014, J Comp Physiol A 200:265
+  [V]). A cat's orienting to a sound is a first movement and corrections, better the longer the sound lasts
+  (Beitel & Kaas 1993, J Neurophysiol 70:351 [V]). A cricket steers pulse by pulse and turns 11 degrees for a
+  sound at 30 (Hedwig & Poulet 2004 [V]; Schoeneich & Hedwig 2010 [V]). A sound from far aside is answered in
+  several movements everywhere it was looked for.
+- **Correction to what I wrote above: the reflexes are not "switched off", and the head is not carried.** The
+  reflex that holds the eye against the head's turn is weakened during a large gaze shift, by an amount that
+  grows with the shift's size and differs between subjects (near absent at 180 degrees: Laurutis & Robinson
+  1986 [V]; 40 to 96 in a hundred at 40 degrees: Pelisson, Prablanc & Urquizar 1988 [V]; 20 and 50 in a hundred
+  at 40 and 100 degrees: Tabak, Smeets & Collewijn 1996 [V]; 80, 35 and none in three monkeys, back to normal
+  by the shift's end: Cullen et al. 2004 [V]). For the neck's reflex, that it is turned off in a willed head
+  movement is a proposal from cells whose answer falls by two thirds (Cullen 2012 [V]; Roy & Cullen 2004 [V*]);
+  and in people making large turns "the rotation of the head-in-space is similar whether or not the trunk is
+  also rotating", by a mechanism "essentially the same as the vestibulo-collic reflex" (Land 2004, Exp Brain Res
+  159:151 [V], abstract). So in an animal with a neck the head is sent on its own way toward the place and held
+  on that way against the trunk; it is not left to ride on the body. **This head has no such command**: its
+  neck only comes round under the eye, with the eye turned back. The carried bout of `lead` (and of `roam`) is
+  therefore mine, a fish's answer in a body with a neck: it is said as given and not as what a mammal does. What
+  the literature would have instead, and is not built: a turn of the head toward a place the eye cannot reach,
+  the eye's reflex weakened as the turn is larger, the neck holding that course while the body turns under it.
+  It is the candidate that follows if statement 1 holds only where bouts are called from far aside.
+- *Moving blind and pausing to place a sound*: no primary source found for a hunter by ear (a toad's approach is
+  not corrected until it pauses: Lock & Collett 1979 [V*]; a walking cricket's cells answer the sound less:
+  Schildberger & Hoerner 1988 [V*]).
+

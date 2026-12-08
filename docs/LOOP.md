@@ -5016,4 +5016,10 @@ Still Kris's own:
   liveon-size96 x3. **Next**: the literature into 54; hunt4 at 10 minutes (no verdicts) and at 60 against
   54's five statements (adapt out/tmp/read_hunt3.py to the file and the two new fields); the reflex owed
   (learned, roam, lead with the neck alone); 6,004 at 120 more.
+- 2026-12-08 07:00 The literature on large turns of the gaze is in the prey record (54, with [V]/[S]; none opened by
+  me). It supports the order (eyes, head, trunk) and the half a bout; it **corrects** "the reflexes are switched
+  off" (weakened, by amplitude, variable) and says the head is sent on its own course and held on it against the
+  trunk, not carried (Land 2004): the carried bout is named as mine in 54, and the head's own turn toward a
+  place the eye cannot reach is noted as the candidate after hunt4. Nothing built from it; hunt4's statements
+  unchanged.
 
