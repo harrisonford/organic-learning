@@ -482,9 +482,14 @@ weight rose (0.30 with the route out, 0.25 as grown, 0.22 at twice its weight); 
 between told the sound's place at chance. On this rung there is nothing more in these ears for a second stage to
 read, and a relay can only lose. The one job here that a single stage cannot do (reading a sound's place through
 where the eye is) was not learned in a life by coincidence, which is why that remapping is given (section 2). In a
-worm, a fly and a fish larva the stages are laid out by development and learning sits at few synapses under a
-signal that says when to learn; that is the form depth will take on the next rung, where a body that advances needs
-stages between the map and its movement. Depth is kept as a knob that does nothing yet.
+worm, a fly and a fish larva most of the stages are laid out by development: the worm's connections that are the
+same from animal to animal carry about 72% of its synapses (Witvliet et al. 2021), and a larva that has never met
+prey hunts, experience changing how often it begins a capture and not the tectum's map of where the prey is
+(Oldfield et al. 2020). Learning sits at few synapses and needs a signal besides the coincidence: dopamine at the
+output synapses of the fly's Kenyon cells, compartment by compartment (Hige et al. 2015), on an expansion whose
+inputs are wired apparently at random (Caron et al. 2013); insulin, monoamines and peptides in the worm (Sasakura
+& Mori 2013). That is the form depth will take on the next rung, where a body that advances needs stages between
+the map and its movement. Depth is kept as a knob that does nothing yet.
 
 **Pain.** The neck's joint is felt: it tires with use and aches past that. Left as it is, the neck begins to follow
 the eye when the eye rests 15 degrees out. If that range is learned from the joint's fatigue, it runs out to 23 to
@@ -508,9 +513,11 @@ catch back to the dark's level in two hunters of three, with nothing changed in 
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
 spikes, no dendrites and no chemistry of its own; there are six kinds, alike within a kind. A neuron of *C. elegans*
-is one of 302 that are each their own, most of them signalling in graded steps and by peptides as well as synapses;
-a fly's is one of some 140,000 in thousands of types. Counting 244 units against 302 neurons is generous to the
-units.
+is one of 302 (Cook et al. 2019) that are each their own; those recorded signal in graded potentials with no sodium
+spikes (Goodman et al. 1998), some fire calcium spikes (Liu et al. 2018), and signals also travel by peptides
+outside the synapses, so that the wiring alone does not tell what one neuron does to another (Randi et al. 2023). A
+fly's is one of 139,255 (Dorkenwald et al. 2024) in about 8,400 types (Schlegel et al. 2024). Counting 244 units
+against 302 neurons is generous to the units.
 
 ## 7. What went wrong, and how we found it
 
@@ -568,7 +575,9 @@ first two. We count them as gifts, not as findings.
 
 ## 9. Next
 
-The next rung is a body that advances and hunts: first one that moves in bouts, then one that walks, with the stages
+The next rung is a body that advances and hunts: first one that moves in bouts, as a fish larva does when it lines
+itself up with its prey by a series of small turns and then a short slow swim (Budick & O'Malley 2000), then one
+that walks, with the stages
 between the map and its movement laid out as a larva's are and learning at their last synapses. On the way to it: a
 childhood long enough for the large heads; a head that weighs its senses; a teacher that a noisy picture does not
 fool; and the real neck (two servos, a camera, two microphones), where the pictures are not drawn by us. We have also made advances on a later rung,
@@ -590,17 +599,17 @@ experiments/orient_gaze.py and its companions). The voices and the real-room rec
 Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009 (human neuron
 count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Bizzi, Polit &
 Morasso 1976, J Neurophysiol 39:435 (final head position). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
-tectum shifts a microsecond a day). Burr, Morrone & Ross 1994 (saccadic suppression). Chen et al. 2020, ECCV
-(SoundSpaces). DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
-2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024 (fly connectome). Evers et al. 2020,
+tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body). Chen et al. 2020, ECCV
+(SoundSpaces). Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
+2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024, Nature 634:124 (the wiring diagram of an adult fly's brain). Evers et al. 2020,
 IEEE/ACM TASLP (the LOCATA challenge). Gonshor & Melvill Jones 1976, J Physiol 256:361, 381 (the reflex under
-reversed vision). Hassenstein & Reichardt 1956 (the correlation detector). von Holst & Mittelstaedt 1950
+reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956 (the correlation detector). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950
 (reafference). Hörnstein, Lopes, Santos-Victor & Lacerda 2006, IROS (an audio-motor map taught by vision). Jay &
 Sparks 1984 (auditory fields move with the eyes). Knapp & Carter 1976 (generalised cross-correlation). Knudsen &
 Knudsen 1989, 1990; Knudsen & Konishi 1979 (the barn owl's map of sound and its recalibration by sight). Lathuilière
-et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Ma, May & Brown 2017, IEEE/ACM TASLP
-25:2444. Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Olkowicz et al. 2016 (bird neuron
-counts). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
-(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sperry 1943 (the frog's rotated
-eye). Stein & Meredith 1993 (the merging of the senses). White et al. 1986 (*C. elegans*). Willey, Inglis & Pearce
+et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Liu, Kidd, Dobosiewicz & Bargmann 2018, Cell 175:57 (calcium action potentials in a neuron of *C. elegans*). Ma, May & Brown 2017, IEEE/ACM TASLP
+25:2444. Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016 (bird neuron
+counts). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
+(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1943 (the frog's rotated
+eye). Stein & Meredith 1993 (the merging of the senses). White et al. 1986 (*C. elegans*). Witvliet et al. 2021, Nature 596:257 (the worm's brain wired across development, eight animals). Willey, Inglis & Pearce
 1937; Young 1928 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.

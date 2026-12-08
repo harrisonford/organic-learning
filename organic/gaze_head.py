@@ -57,7 +57,21 @@ class EyeInOrbit(CollicularHead):
             self.s_mean = s.copy()
         self.s_mean += getattr(self, "s_mean_rate", 0.01) * (s - self.s_mean)
         s = s - self.s_mean
-        hcol = np.maximum(s @ (self.A / (np.linalg.norm(self.A, axis=0, keepdims=True) + 1e-6)), 0)
+        sc = getattr(self, "scaffold", None)
+        if sc is not None:
+            # (2026-12-08; docs/RESEARCH_DEPTH.md D21) the second route on the standard head: the units between reach
+            # the head's columns as the direction cells do, every column's inputs held to one norm together
+            hn = self._hn = self._scaffold_forward(s)
+            cut = getattr(self, "route_cut", None)
+            a = s @ self.A if cut != "direct" else 0.0
+            b = hn @ sc["B"] if cut != "between" else 0.0
+            hcol = np.maximum((a + b) / (np.sqrt((self.A ** 2).sum(0) + (sc["B"] ** 2).sum(0)) + 1e-6), 0).astype(np.float32)
+            if self.learning:
+                sc["steps"] += 1
+                if sc["steps"] % int(60 / self.dt) == 0:
+                    self._scaffold_prune()
+        else:
+            hcol = np.maximum(s @ (self.A / (np.linalg.norm(self.A, axis=0, keepdims=True) + 1e-6)), 0)
         row = np.interp(self.cell_dx[0] + self.yaw, self.head_cols, hcol, left=0.0, right=0.0)
         snd = np.zeros((gy, gx), np.float32)
         snd[gy // 2 - 1: gy // 2 + 1] = row  # no height heard: at the eye's own level (organic/orient.py sound_horizon)
@@ -104,6 +118,11 @@ class EyeInOrbit(CollicularHead):
         if n < 1e-6:
             return
         self.A += self.sound_rate * np.outer(s, v / n) - self.sound_decay * self.A
+        sc = getattr(self, "scaffold", None)
+        if sc is not None and getattr(self, "_hn", None) is not None:  # the same lesson for every synapse onto a column
+            self.A *= sc["m_dm"]
+            sc["B"] += self.sound_rate * np.outer(self._hn, v / n) - self.sound_decay * sc["B"]
+            sc["B"] *= sc["m_im"]
 
     def dir_cells(self, ild):
         s = super().dir_cells(ild)

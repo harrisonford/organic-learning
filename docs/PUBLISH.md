@@ -1141,3 +1141,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   joint's fatigue, the neck is fatigued 0.015 of the time against 0.13 with the range fixed, for the same
   bearing (0.39 against 0.41). **May be said: a felt joint teaches the head to spare its neck at no cost in
   orienting.** *With it*: the range runs to the end of what it is allowed.
+- **2026-12-08 00:43 (docs/RESEARCH_LADDER_PREY.md, "44 read so far"; docs/RESEARCH_DEPTH.md D20-D21).** *The worth of
+  a sense with a long examination*: the first statement fails (among decoys the option frees one adult of
+  three), the third holds (no cost among honest prey). **Not to be said**: that the head learns how much a
+  sense is worth. **May be said**: a rule that judges a sense by any prey eaten soon after its call rates a
+  lying sound almost as an honest one (0.10-0.15 against 0.11-0.22), and why. The draft's sentence ("none yet
+  frees the head from the liar within the hour") stands. *References of the knobs section*: fourteen sources
+  opened by a search agent, the wording corrected to what each says (graded signals "in the neurons recorded";
+  139,255 neurons and about 8,400 types; "wired apparently at random", not "not learned"; "J-turn" is not
+  Budick & O'Malley's word). *Depth*: the paper's paragraph rests on the head of draft 1 until D21 is read.

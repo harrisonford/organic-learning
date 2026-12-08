@@ -1456,3 +1456,63 @@ opened these myself, and each is to be opened before it goes into a paper).
    of it (Eschbach et al. 2020 [V]: the fly's dopamine neurons take feedback from the output neurons;
    Bennett, Philippides & Nowotny 2021 [V]: a model on that reproduces blocking).
 Not built. Next: the design written out for stage 2's body, each part marked given or learned, before code.
+
+
+### D21. The second route on the standard head (2026-12-08 00:28; the paper's depth knob, run again)
+
+The paper's paragraph on depth rests on the head of draft 1 (the sound's map where the eye looks, no build-up).
+Every other knob has been run again on the standard head; this one had not, and could not: with the sound's
+map in the head's coordinates the scaffold was never read (the head-centred read-out and lesson went around
+it). Mended in organic/orient.py (`grow_scaffold` places the map's side at the head's 30 columns) and
+organic/gaze_head.py (the units between reach the columns as the direction cells do, each column's inputs
+held to one norm together, taught by the same lesson, pruned by the same rule). Nothing else is changed: 64
+units between, random inborn weights, the last synapse taught, `SCAFFOLD=64` and nothing more. An option,
+absent in the standard head.
+
+Run: three lives with the scaffold and three without, side by side, the same seeds (`depth4_on_s90..92`,
+`depth4_off_s90..92`; out/tmp/tick0100.sh), adults kept; then each adult with the scaffold examined in the
+dark with the route's synapses onto the columns scaled (x0, x1/2, x1, x2) and its rows shuffled
+(experiments/orient_depth_scale.py).
+
+*Stated before*: (1) the three lives with the route are not above the three without in the dark (the means
+within 0.05): no gain, as on the earlier head; (2) in the adults grown with it, the gaze on the talker with
+the route out (x0) is at or above the gaze with the route doubled (x2), in three of three (the cost grows
+with weight; on the earlier head 0.30 / 0.25 / 0.22 at x0 / x1 / x2); (3) the route is thinned: fewer of its
+synapses onto the map at the end of the life than at birth, in three of three. What would change the
+paragraph: a life with the route above its pair by more than the spread between lives, or a route whose
+removal costs. The head-centred map is a different job for the route than the old one (the sound's place no
+longer depends on where the eye is), so the earlier head's answer is a guess here and not a given.
+
+
+### D20, the sources opened for the paper (2026-12-08 00:39)
+
+A second search agent opened each source of the draft's paragraphs on depth and on the units (publisher,
+PubMed or PMC page; generic queries) and read the claim against the page. All [V]; what changed in the wording:
+- Witvliet et al. 2021, Nature 596:257: eight isogenic animals, the *brain* (nerve ring and ventral ganglion),
+  birth to adult; in the adult about 43% of connections stable, 43% variable, 14% changing with age; the stable
+  ones hold about 72% of synapses. As we had it (the numbers are now read on the page).
+- Sasakura & Mori 2013, Curr Opin Neurobiol 23:92: insulin, monoamines and neuropeptides are "required for the
+  plasticity" (their word is required, not gated); the sites are sensory neurons *and* first interneurons
+  (insulin onto ASER for salt, onto interneurons for temperature). The draft says "needs a signal besides the
+  coincidence" and names no site.
+- Hige et al. 2015, Neuron 88:985: depression at the Kenyon-cell-to-output-neuron synapse when it is active
+  together with dopamine, confined to a compartment. Caron et al. 2013, Nature 497:113: each Kenyon cell takes
+  "a different and apparently random combination of glomeruli"; one cell a fly was traced, and experience was
+  not tested, so "not learned" is not theirs: the draft says only "wired apparently at random".
+- Oldfield et al. 2020, eLife 9:e56619: larvae fed flakes (never prey) respond to prey with eye convergence
+  and tail flicks, less often; experience raises success by raising initiation; the maps of prey position in
+  pretectum and tectum are alike, the forebrain (telencephalon, habenula) responds more.
+- Bianco & Engert 2015, Curr Biol 25:831: the tectum alone was imaged; the way on to reticulospinal neurons is
+  their working model, not a finding. Not cited in the draft.
+- Goodman et al. 1998, Neuron 20:763: ASER and 42 unidentified neurons, graded and with no sodium action
+  potentials; Liu et al. 2018, Cell 175:57: AWA fires calcium action potentials. "Graded" is said of the
+  neurons recorded, with the exception beside it.
+- Randi et al. 2023, Nature 623:406: signal propagation differs from what the anatomy predicts, and
+  extrasynaptic peptide signalling is part of the difference. Cook et al. 2019, Nature 571:63: 302 neurons in
+  the hermaphrodite, 385 in the male.
+- Dorkenwald et al. 2024, Nature 634:124: 139,255 neurons in one adult female's brain; Schlegel et al. 2024,
+  Nature 634:139: 8,453 annotated types ("thousands" in the draft becomes "about 8,400").
+- Budick & O'Malley 2000, J Exp Biol 203:2565: a series of small turns to line up with the prey, then a short
+  slow swim; the word "J-turn" is not in it (it is McElligott & O'Malley 2005, Brain Behav Evol 66:177).
+- Ernst & Banks 2002, Nature 415:429: two senses weighted by their reciprocal variances. Not cited yet (for
+  the worth of a sense, when a rule for it holds).

@@ -2365,3 +2365,34 @@ of 0.0003, ratio 81, gate open; at dusk 0.016 over 0.009, ratio 1.8, gate shut.
 What it cannot do: make dusk a place where the head learns. It keeps; it does not teach.
 Started 23:26: `organic-preygate-s6..8-dusk`, `organic-preyplain-s7-dusk` (the body's readings for the
 adult not yet read that way), `organic-gate4-on-s80..82`, `-off-`.
+
+
+## 44 read so far: with a long examination the third rule still does not free the head from a liar (2026-12-08 00:42)
+
+Both senses at 60 minutes, each reading 64 minutes of examination (out/tmp/read_senses.py on
+out/bench/orient_prey_senses_long_plain.jsonl and `_over.jsonl`); the readings with one sense at 60 minutes and
+the copies put back are still being examined.
+
+| caught a minute, both senses, at 60 min | s6 | s7 | s8 |
+|---|---|---|---|
+| among decoys, without the option | 0.55 | 0.69 | 0.44 |
+| among decoys, `TRUST=over` | 1.66 | 0.75 | 0.62 |
+| among honest prey, without | 1.98 | 1.58 | 2.06 |
+| among honest prey, `TRUST=over` | 1.55 | 2.05 | 1.98 |
+
+- **(1) fails**: at least 0.4 a minute more among decoys in one adult of three (+1.11, +0.06, +0.18). In the one
+  adult the catch is back at the level of its ears off (1.31 at once); in the other two it is where it was.
+- **(3) holds**, two of three (-0.43, +0.47, -0.08): the option does not cost among honest prey beyond what a
+  reading moves by.
+- (2) waits for the readings with the ears off at 60 minutes.
+- *What the worths say* (sound / sight / a spontaneous saccade, at 60 minutes): among decoys 0.10 / 0.27 / 0.05,
+  0.12 / 0.25 / 0.07, 0.15 / 0.28 / 0.01; among honest prey 0.13 / 0.33 / 0.02, 0.22 / 0.34 / 0.01, 0.11 / 0.31 /
+  0.05. A lying sound is worth 0.10 to 0.15 and an honest one 0.11 to 0.22: **the judge (a prey eaten within four
+  seconds of a saccade) hardly tells them apart**, because in a room this full a saccade called by a lying buzz
+  is often followed by a prey caught anyway. Sound's say beside sight's at the end (each worth above a
+  spontaneous saccade's, sound's as a share of sight's): 0.23, 0.28, 0.52 among decoys. It is lowest in the adult
+  that was freed and hardly higher in the next, which was not: the worths at the end do not tell which.
+- By what was stated beforehand, with (1) failed the rule "does not free the head from a liar and is kept only
+  as a record". No fourth version is written on this result. What the reading points to, as a question and not a
+  build: the worth of a sense has to be judged by something that the sense's own call brought about (the prey
+  *at the place the call named*), not by any prey soon after.

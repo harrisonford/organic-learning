@@ -4886,3 +4886,17 @@ Still Kris's own:
   the twelve long examinations, 6,004 living on. **Next (morning)**: read the long examinations (44), the
   gate (46), 6,004 at its first age; the references of the knobs section; captions when Kris replaces the
   images.
+- 2026-12-08 00:43 Read so far: the long examinations at 60 minutes with both senses (prey record, "44 read so
+  far": statement 1 fails, one adult of three freed; 3 holds; 2 waits for the ears-off readings); the gate at
+  30 minutes holds the eye's model (0.94, 0.94; its statements are for 60). The knobs section's references
+  opened by a search agent and put in the draft with the wording corrected (RESEARCH_DEPTH D20 addendum); **the
+  Doc does not have them yet** (to sync when the long examinations are whole; the generator leaves the
+  reference list alone, so the thirteen new entries go in by hand, each its own paragraph). The depth knob had
+  no data on the standard head and could not have (the scaffold was never read with the head-centred map):
+  mended (organic/orient.py, organic/gaze_head.py; checked directly: read-out, lesson, both cuts, pruning), a
+  smoke life run (out/tmp/smoke0045.sh; it wrote no results line), design and three statements in
+  RESEARCH_DEPTH D21; started `organic-depth4-on-s90..92`, `-off-` (out/tmp/tick0100.sh on|off seed; the adults
+  with the route are then read by experiments/orient_depth_scale.py into out/bench/orient_depth_scale.jsonl).
+  Running besides: preylong x12 (last stages), preygate x3, preyplain-s7-dusk, gate4 x6, liveon-size96 x3.
+  **Next**: the rest of 44 and its statement 2; the gate (46) at 60 minutes and put back; gate4 among people;
+  depth4 (D21); 6,004 at its first age; then the Doc.

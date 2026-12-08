@@ -318,9 +318,10 @@ if __name__ == "__main__":
                                  "weight on the sites, direct": round(float(np.abs(A).sum()), 3), "weight on the sites, through the units between": round(float(np.abs(B).sum()), 3),
                                  "course (minute, direct, between to map, units alive[, silent direct, silent between])": [(int(x[0] * DT / 60),) + tuple(x[1:]) for x in sc["pruned"][::10]]}
         say("scaffold grown", res["scaffold grown"])
-        d = depth(graph_of_gaze_head(h), "ear")
-        res["depth from the ear"] = {"to the effectors": d["to the effectors"], "first hop": {k: v["first"] for k, v in d.items() if v and "first" in v}}
-        say("depth from the ear", res["depth from the ear"])
+        if h.eye.head_cols is None:  # (2026-12-08) the graph reader knows the map where the eye looks; with the head's columns the routes are read by cutting them (below)
+            d = depth(graph_of_gaze_head(h), "ear")
+            res["depth from the ear"] = {"to the effectors": d["to the effectors"], "first hop": {k: v["first"] for k, v in d.items() if v and "first" in v}}
+            say("depth from the ear", res["depth from the ear"])
         for cut in ("direct", "between"):  # the adult examined in the dark with one of its routes cut
             hc = copy.deepcopy(h)
             hc.eye.route_cut = cut

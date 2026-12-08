@@ -229,7 +229,8 @@ class CollicularHead:
         nd = self.A.shape[0]  # the cells that reach the map (with the ears of timing more than the level cells: 2026-12-06 01:57)
         pd = np.stack([np.zeros(nd), rng.uniform(-1, 1, nd)], 1)
         pi = np.stack([np.sort(rng.uniform(0.2, 0.8, n_inter)), rng.uniform(-1, 1, n_inter)], 1)  # in the order of their depth
-        pm = np.stack([np.ones(self.n), np.tile(np.linspace(-1, 1, gx), gy)], 1)
+        nm = self.A.shape[1]  # (2026-12-08) the map the ears reach: the eye's sites, or the head's columns when the sound's map is head-centred
+        pm = np.stack([np.ones(nm), np.tile(np.linspace(-1, 1, gx), gy) if nm == self.n else np.linspace(-1, 1, nm)], 1)
 
         def wire(a, b):
             d = np.linalg.norm(a[:, None, :] - b[None, :, :], axis=2)
@@ -243,7 +244,7 @@ class CollicularHead:
         sc["q_dm"], sc["q_im"] = np.zeros(sc["m_dm"].shape, np.int16), np.zeros(sc["m_im"].shape, np.int16)  # minutes silent
         sc["W1"] = (rng.random((nd, n_inter)) * sc["m_di"]).astype(np.float32)
         sc["W2"] = (0.5 * rng.random((n_inter, n_inter)) * sc["m_ii"]).astype(np.float32)
-        sc["B"] = np.zeros((n_inter, self.n), np.float32)
+        sc["B"] = np.zeros((n_inter, nm), np.float32)
         sc["c_dm"], sc["c_im"] = np.zeros(sc["m_dm"].shape, np.int16), np.zeros(sc["m_im"].shape, np.int16)
         sc["teach"] = bool(teach)
         if teach:
@@ -259,9 +260,9 @@ class CollicularHead:
             sc["pos_c"] = np.linspace(-float(getattr(self, "yaw_limit", 26.0)), float(getattr(self, "yaw_limit", 26.0)), k)
             sc["m_pi"] = wire(pe, pi)
             sc["Wp"] = (rng.random((k, n_inter)) * sc["m_pi"]).astype(np.float32)
-            sc["m_pm"] = wire(pe, pm) if eye_direct else np.zeros((k, self.n), bool)
-            sc["P"] = np.zeros((k, self.n), np.float32)  # the eye-place cells' own synapses onto the sites, taught as the others
-            sc["c_pm"], sc["s_pm"], sc["q_pm"] = np.zeros((k, self.n), np.int16), np.zeros((k, self.n), bool), np.zeros((k, self.n), np.int16)
+            sc["m_pm"] = wire(pe, pm) if eye_direct else np.zeros((k, nm), bool)
+            sc["P"] = np.zeros((k, nm), np.float32)  # the eye-place cells' own synapses onto the sites, taught as the others
+            sc["c_pm"], sc["s_pm"], sc["q_pm"] = np.zeros((k, nm), np.int16), np.zeros((k, nm), bool), np.zeros((k, nm), np.int16)
             sc["p_mean"] = None
             sc["born"].update({"eye-place cells": k, "eye's place to between": int(sc["m_pi"].sum()), "eye's place to map": int(sc["m_pm"].sum())})
         self.A *= sc["m_dm"]
