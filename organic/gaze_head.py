@@ -265,7 +265,7 @@ class GazeHead:
 
     trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
 
-    def grow_body(self, born=0.33, learn=True, roam=False, lead=False, after=False, state=False):
+    def grow_body(self, born=0.33, learn=True, roam=False, lead=False, after=False, state=False, rhythm=False):
         """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
         the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
         does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
@@ -302,7 +302,9 @@ class GazeHead:
                      # of itself is the body's stride less the activity's share of it. With it the body's own bouts
                      # run whenever nothing stands out (the two seconds of `roam` are gone). Both numbers are set
                      # once and are not to be tuned to a result.
-                     "state": {"x": 0.0, "tau": 120.0, "rise": 1.0, "sum": 0.0, "n": 0} if state else None}
+                     # (section 59) `rhythm`: the cell's second synapse, onto the pace of the body's own bouts (the pace less
+                     # the activity's share of it): what section 57 said and did not build.
+                     "state": {"x": 0.0, "tau": 120.0, "rise": 1.0, "sum": 0.0, "n": 0, "rhythm": bool(rhythm)} if state else None}
         if state and self.trunk["roam"] is not None:
             self.trunk["roam"]["quiet"] = float(self.dt)  # nothing stands out at this step: the body's own rhythm runs
 
@@ -374,7 +376,7 @@ class GazeHead:
             b["eye_went"] = False
         rm, own = b.get("roam"), False
         if rm and loc is None and not turn and b["since"] >= rm["quiet"]:  # nothing calls it: a bout of its own
-            b["next"] -= self.dt
+            b["next"] -= self.dt * ((1.0 - st["x"]) if (st is not None and st.get("rhythm")) else 1.0)
             if b["next"] <= 0:
                 turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
                 if st is not None:

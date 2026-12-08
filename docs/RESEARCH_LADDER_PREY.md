@@ -3664,3 +3664,15 @@ readings beside it; the body keeps `roam`'s two seconds, named as a given of min
 larva's circuit is built (the state making the hunt more ready; its switching by itself). No number is moved
 for it. If 1 holds and 2 fails, the same parts are what is missing, and the cell is kept on only where the
 animal hears.
+
+*A check on one hunter before any life (12:59; out/tmp/diag_59.py, s7, one slow prey, gains at 1, not learning, the
+cell starting from rest, six minutes a sense; nothing mended, no number touched, not a reading of the
+statements).* It runs. The body begins 35 bouts of its own in six minutes with both senses (the one-synapse
+body 116, `lead` 62) and travels 9.5 m (19.6, 35.1). Its catches in the six minutes are counts on one hunter
+(1 with both senses, 2 with the ears off, 2 in the dark) and are not read; the first is written down because
+it is in the direction statement 1 guards against.
+
+Started 12:59: `organic-hunt8-<one|three>-<lead|state2>-s6..8` (out/tmp/tick1300.sh room kind seed; ages 0, 10, 60;
+out/bench/orient_hunt8.jsonl; logs out/bench/orient_hunt8_<room>_<kind>_s<seed>.log; adults kept as
+out/heads/hunt_<room>8_<kind>_prey3f_s<seed>.pkl).
+

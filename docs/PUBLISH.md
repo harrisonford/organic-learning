@@ -1226,4 +1226,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   (statement 1 of 55 fails) and is kept off. Nothing is unlearned in any of these bodies. *The state cell*
   (57): running, read at ten minutes only; **nothing may be said**. Nothing of stage 2a goes in the paper of
   stage 1 beyond "Next".
+- **2026-12-08 12:59 (prey record "57 read", 59).** *The state cell, first build* (one cell excited by the map,
+  falling by itself in two minutes, one synapse onto the stride of the body's own bouts): of six statements
+  four hold (1, 3, 5, 6) and two fail (2, 4). **May be said**: such a cell holds a state that follows what the animal meets
+  (its activity higher among three prey than one, lower in the dark), keeps the body nearer its prey by ear
+  (by 0.09 to 0.18 m), and nothing is unlearned. **Must be said with it**: it does not raise the catch by ear,
+  and in the light the catch falls (one of three in each room within the margin). **Not to be said**: that
+  staying near pays. The cause read so far: as built the state did not hold the body's own turns, which take
+  the gaze off a prey one to three times a minute; its second synapse (onto the rhythm of those bouts) is
+  built and running with six statements. The two numbers of the cell were set once and have not been moved.
 

@@ -5122,4 +5122,16 @@ Still Kris's own:
   kept as hunt_<room>7_...). Running: hunt6 x12 (60-minute rows about 12:45), hunt7 x12 (about 14:30),
   liveon-size96 x3. **Next**: hunt6 at 60 minutes against 57's six statements; hunt7 against 58's four; the
   last hunt5 row into "55 read"; 6,004 at 240 more.
+- 2026-12-08 12:59 **hunt6 read** (prey record "57 read"): the state cell holds a state and keeps the body nearer by
+  ear (statements 1, 3, 5, 6 hold); it catches no more by ear (2 fails) and less in the light in both rooms (4
+  fails). **No number moved.** Read in the rows and then in a diagnostic with expectations written first
+  (out/tmp/diag_own57.py; two of three as expected, one in half the cases): I had built one synapse (the
+  stride) and the body's own turns, with the timer gone, ran in every gap and took the gaze off a prey one to
+  three times a minute. **The second synapse is built** (prey record 59, six statements committed before any
+  code, 43d0b78: the cell onto the rhythm of the body's own bouts; `grow_body(state=True, rhythm=True)`, kind
+  `state2`). Twelve lives: `organic-hunt8-<one|three>-<lead|state2>-s6..8` (out/tmp/tick1300.sh;
+  out/bench/orient_hunt8.jsonl). If its statement 1 fails, the cell is kept as an option, off, and the body
+  keeps `roam`'s timer named as mine: written in 59 beforehand. Running: hunt7 x12 (the eye's lead; 60-minute
+  rows about 14:30), hunt8 x12 (about 16:00), liveon-size96 x3. **Next**: hunt7 against 58's four statements;
+  hunt8 against 59's six; 6,004 at 240 more.
 

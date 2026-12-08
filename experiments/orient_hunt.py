@@ -18,7 +18,7 @@ import experiments.orient_gaze as G  # noqa: E402
 
 DT = G.DT
 name, seed, kind = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-assert kind in ("floor", "learned", "weak", "roam", "lead", "after", "state")  # state: lead with the state cell in place of roam's timer (section 57);  # after: lead, and the body follows the eye's saccade (section 55)  # roam: the body with bouts of its own when nothing calls it (section 52), gains learned
+assert kind in ("floor", "learned", "weak", "roam", "lead", "after", "state", "state2")  # state2: the cell with both synapses (section 59);  # state: lead with the state cell in place of roam's timer (section 57);  # after: lead, and the body follows the eye's saccade (section 55)  # roam: the body with bouts of its own when nothing calls it (section 52), gains learned
 WORLD = os.environ.get("HUNT_WORLD", "three fast prey")  # a label; the room itself is set by PREY_N and PREY_SPEED (section 52: "one slow prey" is PREY_N=1 PREY_SPEED=0.3)
 AGES = [float(x) for x in os.environ.get("HUNT_AGES", "10,30,60").split(",")]
 TEST_MIN = float(os.environ.get("TEST_MIN", 2))
@@ -31,7 +31,7 @@ if os.environ.get("HUNT_EYE_LEAD") == "1":  # (section 58) the eye's lead of a s
     h.eye.lead, h.eye.lead_wait, h.eye.lead_rate = 0.0, 8, 0.01
     KIND = "ahead"
 if kind != "floor":
-    h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state"), lead=kind in ("lead", "after", "state"), after=kind == "after", state=kind == "state")  # lead: roam, and the eye goes first (section 54)
+    h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
 
 
 def exam(stage):
