@@ -5288,4 +5288,14 @@ Still Kris's own:
   **Next**: build the latch, smoke-test, and start `organic-hunt13-one-<standard|latch>-s6..8` when the size
   lives free memory; then section 65's lives on the corrected hunter; the paper lives' readings; the
   controllers' seeds; 6,004 at 240 more.
+- 2026-12-08 20:20 Pulled; both inboxes empty. Nothing ended: the 27 paper lives are an hour in and at their first
+  examination (the machine's load is 51 on 16 cores: the size lives will take some five hours, the standard
+  lives with the swap through the night); 4.1 GB available, about 160 MB a life. **The latch's lives are held
+  back** (the paper's lives have the machine; to start `tick1935.sh one <standard|latch> <6|7|8>` when the size
+  lives end). Done meanwhile, for the paper's third open point: docs/paper/REFERENCES_TO_OPEN.md, a checklist of
+  the draft's 37 references for a person to open and sign; **twelve of them are not named anywhere in the
+  draft's text** (marked there: to be cited where they are used or dropped). The neuroscience loop's page points
+  to it. Running: paper-people x6, paper-size x21, liveon-size96 x3. **Next**: the paper lives' readings as
+  they come (PAPER_DATA_V2, three statements); then the latch's lives and section 65's on the corrected hunter;
+  the controllers' seeds; the figures once the ten lives are in; 6,004 at 240 more.
 
