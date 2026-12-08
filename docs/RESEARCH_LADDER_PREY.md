@@ -4050,3 +4050,68 @@ like prey). If (a) or (c) is not so, a dark spot's contrast alone does not pick 
 the channel needs what the frog's has and this measure lacks (smallness: an answer that falls for a thing
 larger than the site; convexity), to be worked out before any design.
 
+
+*The diagnostic read (16:31)*: three adults, six minutes each (some 4,000 steps at rest each).
+
+| hunter | prey inside the window and within 2 m: its site the first of 160; among the first three | the same while the prey is still; while it moves | share of those steps on which the prey is still | the prey's worth against the best other site (medians) | no prey in the window: the strongest site (median) |
+|---|---|---|---|---|---|
+| s6 | 0.97; 1.00 | 0.97; 0.95 | 0.84 | 0.144 against 0.060 | 0.031 |
+| s7 | 0.94; 0.96 | 0.95; 0.90 | 0.83 | 0.136 against 0.042 | 0.038 |
+| s8 | 0.86; 0.99 | 0.86; 0.85 | 0.78 | 0.147 against 0.069 | 0.063 |
+
+(a) the prey's site first on at least half of the steps and among the first three on 0.8: **as expected, and
+more** (0.86 to 0.97; 0.96 to 1.00). (b) no worse still than moving: **as expected**. (c) with no prey in the
+window the strongest site under half of a prey's worth: **as expected** (0.21, 0.28, 0.43 of it). Beyond two
+metres the prey's site is first on 0.30 to 0.64 of the steps: there the room's edges are worth as much.
+And the number that says what this eye has been missing: **when the eye rests with a prey in its window, the
+prey is still on four steps of five**, and on those steps the present eye has nothing at that place.
+
+## 64. The eye's sustained channel, and the site that tires: design and statements (2026-12-08 16:31; before any code)
+
+*What is built, and from which animal.* Both parts go into the hunter and stay (section 62), whatever they do
+to the catch.
+- **A sustained cell beside each site's detector of change.** Its activity is how much darker the site is than
+  the eight sites around it (the site's nine points against theirs): a centre and its surround, as in every
+  vertebrate retina, with the sign of the frog's second class of fibre (a small dark thing; Lettvin et al.
+  1959). It answers whether or not the thing moves, from the picture of this step: nothing is remembered, so
+  nothing has to be carried across the eye's own movement. Given: the cell, its surround of eight, its sign.
+  It enters the map as the inborn answer to a face-like pattern already does (the same lines of
+  organic/orient.py, an option of 2026-12-06): each site's answer as its departure from the sites' own slow
+  average, in units of their spread, between nothing and one, counted as much as the changes this eye usually
+  sees standing out. While the neck or the body moves it is shut, as the rest of sight is. It does not teach
+  the ears (their teacher stays what is seen changing while something sounds).
+- **The site tires** (`habit_tau`, built on 2026-12-06 and kept since with no gain): a site's answer to what goes
+  on at it falls over five seconds and comes back over ten, the settings of its first reading (the
+  colliculus's answers fall with repetition and recover in seconds: Boehnke et al. 2011). With a channel that
+  answers still things this is what lets the gaze go from a thing that does nothing. **It is how this hunter
+  gives up a prey it is looking at: the site tires of it.** No timer, no chance.
+- With the two, in the body: nothing new. A prey that rests now stands out, so the body with `lead` goes to
+  it, and the body's own bouts (the state cell, no timer) do not begin while it is looked at.
+Known beforehand and said: the cell answers anything small and dark against its ground, and beyond two metres
+the room's edges are worth as much as a prey; what is prey and what is not is recognising, a later rung, and is
+not built here.
+
+*The lives.* The three hunters, the standard hunter of section 62 (`standard`), with the sustained channel
+(`sees`), and with the channel and the tiring site (`tires`), side by side; one slow prey first (nine lives),
+three fast prey when the machine has room. New in the rows: of the steps with the eye at rest and a still prey
+within 10 degrees of the gaze, the share with a place standing out on the map; and how long at a stretch the
+gaze stays within 10 degrees of a prey (the median stretch and the longest).
+
+*Stated before any code*, at 60 minutes, one slow prey.
+1. A still prey is seen: with a still prey at the gaze a place stands out on the map on at least 0.6 of the
+   steps with the channel (`sees`) in at least two of three, and on under 0.2 for `standard` in at least two of
+   three.
+2. It walks up to a prey that rests: `sees` catches more than `standard` with both senses and with the ears
+   off, in at least two of three each.
+3. The site tires: the longest stretch of gaze on a prey is shorter for `tires` than for `sees` in at least two
+   of three (both senses), and for `tires` no stretch is longer than 60 seconds in three of three.
+4. Tiring does not cost the hunt: `tires` catches at least what `sees` does less 0.19 a minute, both senses, in
+   at least two of three.
+5. It lives: the store above 0.3 for `sees` and for `tires` in at least two of three each.
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more, the eye's model at 0.85 or more and the
+   eye's map (its slope) at 0.8 or more, for `sees` and `tires`, in at least two of three each.
+What follows from each: **whatever these say, the two parts stay in the hunter.** If 2 fails, where the gaze
+goes instead is read (how many of its saccades land on a prey and how many on the room), and that is what the
+next part has to answer: the frog's cell also falls silent for a thing larger than its field, and this one does
+not. If 3 fails, the site does not tire of a thing the eye keeps at its middle by moving with it, and the
+tiring has to be looked for where the animal has it.
