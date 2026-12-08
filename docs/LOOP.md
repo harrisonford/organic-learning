@@ -4900,3 +4900,17 @@ Still Kris's own:
   Running besides: preylong x12 (last stages), preygate x3, preyplain-s7-dusk, gate4 x6, liveon-size96 x3.
   **Next**: the rest of 44 and its statement 2; the gate (46) at 60 minutes and put back; gate4 among people;
   depth4 (D21); 6,004 at its first age; then the Doc.
+- 2026-12-08 01:46 Read: section 44 whole (prey record "44 read": 1 fails, 2 fails, 3 holds; the rule stays a
+  record; the draft's sentence rewritten with the reason); the gate so far ("46 read so far": 1 and 3 hold; 2
+  waits for the copies put back; the controls of gate4 still running). The Doc brought to the draft by a
+  subagent (body: 4 paragraphs by out/tmp/docv2/gen.py; references: 11 inserted and 1 replaced by the new
+  out/tmp/docv2/refs.py, kept as experiments/paper_doc_refs.py; no comments in the Doc; 17 headings, 11 tables,
+  5 images as before). **Stage 2a begun: the world** (prey record 47): organic/hunt_room.py (`ROOM=hunt`), a
+  body that advances in bouts under the head, reach 0.5 m, finer echoes for a moving head; organic/sim_room.py
+  and organic/prey_room.py read the head's place from the room (`self.head`; checked equal to the committed code
+  in ears, labels and catches; note that the renderer itself does not repeat to the last digit). Nothing of the
+  head changed. Running: preylong x12 (put back), preygate x3, preyplain-s7-dusk, gate4 x6 (controls), depth4
+  x6, liveon-size96 x3. **Next**: statement 2 of the gate; gate4's controls; depth4 (D21); 6,004's first age;
+  then the head's part of stage 2a: read the neck's commands and lessons in organic/gaze_head.py, write the
+  design (given / learned) with statements, and the floor (the standard head in `ROOM=hunt`, which cannot
+  advance); a PAPER_DATA_V2 row for the gate when whole.

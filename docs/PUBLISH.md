@@ -1150,3 +1150,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   opened by a search agent, the wording corrected to what each says (graded signals "in the neurons recorded";
   139,255 neurons and about 8,400 types; "wired apparently at random", not "not learned"; "J-turn" is not
   Budick & O'Malley's word). *Depth*: the paper's paragraph rests on the head of draft 1 until D21 is read.
+- **2026-12-08 01:46 (docs/RESEARCH_LADDER_PREY.md: "44 read", "46 read so far", 47).** *The worth of a sense*: all
+  three statements read with the long examination (1 fails, 2 fails, 3 holds). **Not to be said**: that the
+  head weighs its senses. The draft says so and gives the reason (the judge rates a liar almost as an honest
+  sound). *The gate on the teacher*: statements 1 and 3 hold so far (the eye's model 0.92 and 0.92 after an hour
+  of dusk against 0.69 to 0.80 without; among people 0.40 against 0.37 in the dark); statement 2 not read.
+  **Not in the draft until statement 2 is read.** *Stage 2a's world* (a body that advances in bouts, reach of
+  half a metre) is built and checked; no head has lived in it: **nothing to say yet**. *The Doc* holds the
+  knobs section's references (39 entries, one a paragraph) and the corrected wording; images and captions
+  untouched; the rendered pages were not looked at.

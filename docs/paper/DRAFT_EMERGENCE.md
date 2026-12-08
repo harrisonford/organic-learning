@@ -505,8 +505,10 @@ full; with hunger the eye's range ends short of its stop where prey are hard to 
 against 24) and not elsewhere. What reward does not yet do here is
 teach how much a sense is worth. Put among prey whose buzz comes from somewhere else, the head follows the lying
 sound for the whole hour and catches 0.4 to 0.8 a minute where with its ears off it catches 1.1 to 1.6 (three
-adults of three). Three rules for a learned worth, taught by what the eye finds or by prey eaten, all rank an honest
-sound above a lying one, and none yet frees the head from the liar within the hour; they are kept as options. One
+adults of three). Three rules for a learned worth, taught by what the eye finds or by prey eaten, were tried, and
+none frees the head from the liar within the hour (the last, read with examinations of an hour, frees one adult of
+three): in a room this full a prey is often caught soon after a call whether the call was true or not, and a judge
+of that kind rates a lying sound (0.10 to 0.15) almost as an honest one (0.11 to 0.22). They are kept as options. One
 mechanism of this family does its job: at dusk, when a noisy picture drowned the ears' call and the head caught more
 with its camera dark than with poor sight, a floor that takes sight's own noise out before the senses meet brings the
 catch back to the dark's level in two hunters of three, with nothing changed in full light or among people (three lives each).

@@ -167,6 +167,7 @@ def _read(path):
 
 class SimRoom:
     two_looks = True  # a picture before the world's 50 ms and one after (a renderer where a picture costs much gives only the one after)
+    head = HEAD  # (2026-12-08; docs/RESEARCH_LADDER_PREY.md section 47) where the head is: fixed here; a room with a body that advances moves it
 
     def __init__(self, seed=0, n_people=3, H=72, W=132, rt60=0.35, noise=0.002, scene=None, nod=True, swap_s=45.0):
         # (2026-12-04 00:45; the external review) `scene="conflict"`: two people, one stands still and talks (and does
@@ -183,7 +184,7 @@ class SimRoom:
         self.n = n_people
         self.pos = np.array([[self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)] for _ in range(n_people)])
         for i in range(n_people):
-            while np.linalg.norm(self.pos[i] - HEAD[:2]) < 1.0:
+            while np.linalg.norm(self.pos[i] - self.head[:2]) < 1.0:
                 self.pos[i] = [self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)]
         self.goal = self.pos.copy()
         self.wait = self.rng.uniform(1, 6, n_people)
@@ -248,7 +249,7 @@ class SimRoom:
         q = np.zeros(4)
         self.mj.mju_mat2Quat(q, mat)
         self.d.mocap_quat[self.n] = q
-        self.d.mocap_pos[self.n] = HEAD
+        self.d.mocap_pos[self.n] = self.head
 
     def fovea(self, eye_yaw=0.0, eye_pitch=0.0, wide=False):
         """The fovea's picture (FOVEA_N x FOVEA_N grey, 0 to 1) along the gaze: the head's pose turned by the eye's place
@@ -258,7 +259,7 @@ class SimRoom:
         right = -np.array([-np.sin(y), np.cos(y), 0.0])
         q = np.zeros(4)
         self.mj.mju_mat2Quat(q, np.column_stack([right, np.cross(right, fwd), -fwd]).ravel())
-        self.d.mocap_quat[self.n + 1], self.d.mocap_pos[self.n + 1] = q, HEAD
+        self.d.mocap_quat[self.n + 1], self.d.mocap_pos[self.n + 1] = q, self.head
         self.mj.mj_forward(self.m, self.d)
         r = self.rc if wide else self.rf  # `wide`: the middle CENTRE_DEG degrees of the field at the same grain
         r.update_scene(self.d, camera="centre" if wide else "fovea")
@@ -317,7 +318,7 @@ class SimRoom:
                 if self.wait[i] <= 0 and not stands:
                     for _ in range(20):
                         g = np.array([self.rng.uniform(0.7, ROOM[0] - 0.7), self.rng.uniform(0.7, ROOM[1] - 0.7)])
-                        if np.linalg.norm(g - HEAD[:2]) > 1.0:
+                        if np.linalg.norm(g - self.head[:2]) > 1.0:
                             break
                     self.goal[i], self.wait[i] = g, (self.rng.uniform(0.5, 2) if self.scene == "conflict" else self.rng.uniform(2, 10))
             nod = 0.02 * np.sin(self.t * 2 * np.pi * 4.0) if (i == self.talker and self.nod) else 0.0  # a speaker's head moves as they talk
@@ -356,9 +357,9 @@ class SimRoom:
                         want = float(self.facing[i])
                     else:
                         if WORLD["looks"] == "unrelated to talking":
-                            to = HEAD[:2] if self.look_any[i] < 0 else self.pos[self.look_any[i]]
+                            to = self.head[:2] if self.look_any[i] < 0 else self.pos[self.look_any[i]]
                         else:
-                            to = (HEAD[:2] if self.addressed < 0 else self.pos[self.addressed]) if role == "talks" else self.pos[self.talker]
+                            to = (self.head[:2] if self.addressed < 0 else self.pos[self.addressed]) if role == "talks" else self.pos[self.talker]
                         want = float(np.arctan2(to[1] - self.pos[i][1], to[0] - self.pos[i][0])) + (0.0 if self.look_at[i] else self.look_side[i])
                 turn = (want - self.facing[i] + np.pi) % (2 * np.pi) - np.pi
                 self.facing[i] += float(np.clip(turn, -np.radians(180.0) * DT, np.radians(180.0) * DT))  # a head turns at up to 180 degrees a second
@@ -391,10 +392,12 @@ class SimRoom:
         import pyroomacoustics as pra
         from pyroomacoustics.directivities import Cardioid, DirectionVector
         cell = (round(src[0] * 2) / 2, round(src[1] * 2) / 2, round(self.yaw / 10) * 10 % 360)
+        if self.head is not HEAD:  # a head that has moved: the room's echoes from where it stands now (to a quarter of a metre)
+            cell = cell + (round(float(self.head[0]) * 4) / 4, round(float(self.head[1]) * 4) / 4)
         if cell not in self.rirs:
             y = np.radians(cell[2])
             left = np.array([-np.sin(y), np.cos(y), 0.0])
-            mics = np.stack([HEAD + BODY["ear_half"] * left, HEAD - BODY["ear_half"] * left], 1)
+            mics = np.stack([self.head + BODY["ear_half"] * left, self.head - BODY["ear_half"] * left], 1)
             room = pra.ShoeBox(list(ROOM), fs=SR, materials=pra.Material(self.absorb), max_order=self.order)
             room.add_source([float(np.clip(cell[0], 0.3, ROOM[0] - 0.3)), float(np.clip(cell[1], 0.3, ROOM[1] - 0.3)), head_z()])
             dirs = [Cardioid(orientation=DirectionVector(azimuth=cell[2] + 90, colatitude=90, degrees=True)),
@@ -450,7 +453,7 @@ class SimRoom:
         direction plus the camera's turn on its mount (17:32: scored from the neck, a turned camera was not tested)."""
         out = []
         for i in range(self.n):
-            v = np.array([self.pos[i][0], self.pos[i][1], head_z()]) - HEAD
+            v = np.array([self.pos[i][0], self.pos[i][1], head_z()]) - self.head
             az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw - self.mount_yaw
             el = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
             out.append((float((az + 180) % 360 - 180), float(el - self.pitch), i == self.talking_now))

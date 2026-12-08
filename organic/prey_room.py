@@ -29,6 +29,7 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 
 class PreyRoom(SimRoom):
+    keep_off = 0.8  # metres a moving prey keeps from the head (a room with a body that advances sets it under its reach)
     def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, decoy=False, size=1.0, light=1.0, **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
@@ -95,7 +96,7 @@ class PreyRoom(SimRoom):
     def _spawn(self, i):
         for _ in range(50):
             g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
-            if np.linalg.norm(g - HEAD[:2]) > 1.0:
+            if np.linalg.norm(g - self.head[:2]) > 1.0:
                 break
         self.pos[i], self.z[i] = g, float(self.prng.uniform(*PREY["height"]))
         self.sounds[i] = self.prng.random() < self.share
@@ -118,9 +119,9 @@ class PreyRoom(SimRoom):
                 out = (p < lo) | (p > hi)
                 self.vel[i][out] *= -1.0  # it turns at a wall
                 p = np.clip(p, lo, hi)
-                if np.linalg.norm(p[:2] - HEAD[:2]) < 0.8:  # and keeps off the head itself
-                    away = p[:2] - HEAD[:2]
-                    p[:2] = HEAD[:2] + away / (np.linalg.norm(away) + 1e-9) * 0.8
+                if np.linalg.norm(p[:2] - self.head[:2]) < self.keep_off:  # and keeps off the head itself
+                    away = p[:2] - self.head[:2]
+                    p[:2] = self.head[:2] + away / (np.linalg.norm(away) + 1e-9) * self.keep_off
                     self.vel[i][:2] *= -1.0
                 self.pos[i], self.z[i] = p[:2], float(p[2])
                 if self.bout[i] <= 0:
@@ -142,7 +143,7 @@ class PreyRoom(SimRoom):
             if self.decoy and self.talker >= 0:
                 for _ in range(50):
                     g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
-                    if np.linalg.norm(g - HEAD[:2]) > 1.0:
+                    if np.linalg.norm(g - self.head[:2]) > 1.0:
                         break
                 self.pos[self.n] = g
         if self.talker < 0:
@@ -162,7 +163,7 @@ class PreyRoom(SimRoom):
             if self.gone[i] > 0:
                 out.append((0.0, -90.0, False))
                 continue
-            v = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - HEAD
+            v = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - self.head
             az = np.degrees(np.arctan2(v[1], v[0])) - self.yaw - self.mount_yaw
             el = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
             out.append((float((az + 180) % 360 - 180), float(el - self.pitch), i == self.talking_now))
@@ -180,7 +181,7 @@ class PreyRoom(SimRoom):
         for i in range(self.n):
             if self.gone[i] > 0:
                 continue
-            d = float(np.linalg.norm(np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - HEAD))
+            d = float(np.linalg.norm(np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) - self.head))
             near = near or d <= self.reach
             on = d <= self.reach and abs(P[i][0] - eye_yaw) <= self.fov and abs(P[i][1] - eye_pitch) <= self.fov
             self.held[i] = self.held[i] + DT if on else 0.0

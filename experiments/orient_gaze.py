@@ -35,6 +35,11 @@ if E("ROOM") == "prey":
     # the share of prey that buzz when they move (a half)
     from organic.prey_room import PreyRoom
     Room = lambda seed, ears_only=False: PreyRoom(seed=seed, H=144, W=264, sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)), decoy=E("PREY_DECOY") == "1", size=float(E("PREY_SIZE", 1)), light=float(E("PREY_LIGHT", 1)))  # noqa: E731
+if E("ROOM") == "hunt":
+    # (2026-12-08; docs/RESEARCH_LADDER_PREY.md section 47) stage 2a's world: the prey room with a reach of half a metre
+    # and a body that advances in bouts (organic/hunt_room.py)
+    from organic.hunt_room import HuntRoom
+    Room = lambda seed, ears_only=False: HuntRoom(seed=seed, H=144, W=264, sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)))  # noqa: E731
 
 
 JOINT_METER = bool(E("RANGE") or E("JOINT"))
@@ -165,7 +170,7 @@ if __name__ == "__main__":
         h.level_tau = float(E("LEVEL"))
     if E("RECENTRE_V"):  # (2026-12-06 14:29, 14:41) a saccade with no reason to go up or down goes to the orbit's middle in height (on in the standard head; 0: off)
         h.eye.recentre_v = E("RECENTRE_V") == "1"
-    if E("ROOM") == "prey":
+    if E("ROOM") in ("prey", "hunt"):
         res["prey world"] = {"rule of catching": E("PREY_RULE", "hold"), "prey speed x": float(E("PREY_SPEED", 1)), "share buzzing": float(E("PREY_SOUNDING", 0.5))}
     res["posture"] = {"tilt returns to level (s)": getattr(h, "level_tau", 0.0), "sound saccades go to the orbit's middle in height": bool(getattr(h.eye, "recentre_v", False))}
     if E("SUBUNITS"):  # (2026-12-06 18:09, 18:59) a site reads its field at n x n points and pools their changes (organic/orient.py `sub_n`; SUB_POOL max or mean); 3 and max in the standard head, 0: one point, the eye through 2026-12-06 18:00

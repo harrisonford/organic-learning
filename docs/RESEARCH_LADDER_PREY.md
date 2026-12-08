@@ -2396,3 +2396,83 @@ the copies put back are still being examined.
   as a record". No fourth version is written on this result. What the reading points to, as a question and not a
   build: the worth of a sense has to be judged by something that the sense's own call brought about (the prey
   *at the place the call named*), not by any prey soon after.
+
+
+## 44 read: all three statements in; the rule stays a record (2026-12-08 01:29)
+
+The readings with the ears off at 60 minutes are in (the copies put back are still examined; no statement
+rests on them). Among decoys, caught a minute at 60 minutes with both senses / with the ears off:
+
+| | s6 | s7 | s8 |
+|---|---|---|---|
+| without the option | 0.55 / 1.14 | 0.69 / 1.31 | 0.44 / 1.19 |
+| `TRUST=over` | 1.66 / 1.33 | 0.75 / 1.25 | 0.62 / 1.48 |
+
+- **(2) fails**: within 0.4 of its own catch with the ears off in one adult of three (the same one).
+- So: **(1) fails, (2) fails, (3) holds**. With an examination four times as long the answer is the one of
+  section 43, now outside what a reading moves by: the liar costs the head without the option 0.6 to 0.75 of a
+  prey a minute in all three, and the option gives it back to one.
+- Among honest prey the head without the option catches 1.98, 1.58, 2.06 with both senses and 1.12, 1.19, 1.80
+  with the ears off: hearing is worth 0.3 to 0.9 of a prey a minute when it is honest (two adults of three
+  beyond 0.4), read here for the first time with a reading this long.
+
+
+## 46 read so far: the gate keeps the eye's model through an hour of dusk, at no cost among people (2026-12-08 01:40)
+
+- **(1) holds** (two of three read, both hold): after 60 minutes at dusk the eye's model foretells 0.92 and 0.92
+  of its turns (s6, s8; 0.93 and 0.94 as the hour began); the third hunter is at 0.91 at 30 minutes with the
+  gate and **0.75 at 30 minutes without it** (its copy side by side, `organic-preyplain-s7-dusk`). Without the
+  gate the two read earlier ended at 0.69 and 0.75.
+- **(3) holds**: among people, camera dark, three lives with the gate from birth 0.35, 0.44, 0.41 (mean 0.40)
+  beside three without 0.30, 0.42, 0.39 (mean 0.37); the eye's map at the end 0.92, 0.96, 0.97 beside 0.95,
+  0.97, 0.92; the eye's model 0.96, 0.94, 0.95 beside 0.95, 0.95, 0.97; the reflex 0.96, 0.99, 0.88 beside 0.93,
+  0.96, 0.94 (logs orient_gaze_gate4_*.log; the controls of these six lives are still being examined).
+- (2) waits for the copies put back in full light.
+- The catch at dusk itself is not changed by the gate, as said beforehand (it keeps; it does not teach): 0.94
+  and 0.75 a minute with both senses at 60 minutes.
+
+
+## 47. Stage 2a, the world: the prey room with a reach of half a metre and a body that advances in bouts (2026-12-08 01:45)
+
+Kris, 2026-12-07: the stage of movement is split, first a body that advances in bouts, then the robot that
+walks. Section 39 has the design as a table. This is its first piece, the world, built and checked; nothing of
+the head is changed yet. organic/hunt_room.py (`ROOM=hunt` in experiments/orient_gaze.py).
+
+*What is new in the world.*
+- **The reach is 0.5 m** (it was 2.5): a prey held in the fovea is caught only from half a metre. Looking is no
+  longer enough. A moving prey keeps 0.25 m from the head (0.8 before), inside the reach.
+- **The head stands on a body that moves over the floor.** The neck's turn is from the body: the room adds the
+  body's heading. The head's height is as it was (1.2 m).
+- **The pattern for advancing is given, below the head** (the larva's cord makes the rhythm and a few
+  descending cells set a bout's duration and direction: section 39). A bout is asked for with two numbers, a
+  turn and an advance; the body turns by that much and goes forward by that much along its heading over 0.3 s,
+  fast in the middle, then rests 0.2 s before it will begin another (a bout asked for meanwhile is not begun: at
+  most two bouts a second). A bout is at most 60 degrees and 0.3 m (so at most 0.6 m/s on average; the prey
+  moves at 0.3 to 1.0 m/s, in bouts, resting between them). What the body does differs from what was asked by
+  its own noise (a tenth, as the eye's and the neck's commands). It stops at the edge of the open floor, a
+  metre from the walls (the furniture stands along them). Its strength (what a unit of command does, for the
+  turn and for the advance) can be changed, as the eye's and the neck's can.
+- **What the body feels**: the turn and the advance of each step, as the neck feels its own turn, and whether
+  a bout is running.
+- **Hearing from a head that moves**: the room's echoes are computed from where the head stands, to a tenth of
+  a metre, and for a source within a metre and a half to a tenth of a metre too (on the standing head's grid of
+  half a metre a prey half a metre away could be heard a quarter of a metre from where it is).
+- Every number above was set once, here, before any head lived in this world.
+
+*Checked* (directly, no head): two bouts of 30 degrees and 0.2 m turn the body 59.5 degrees and carry it 0.47 m,
+and the turn and advance felt sum to the same; a bout asked for during a bout or its rest is not begun; the
+body stops at the edge; a prey held 0.4 m ahead for a second is caught; a prey buzzing 0.6 m away at 60 and 20
+degrees to the left, ahead, and 20 and 60 to the right gives level differences of 0.66, 0.14, -0.07, -0.38,
+-0.74 from a head that has moved and turned. A step costs 14 ms while moving and hearing (10 standing).
+
+*The rooms before this one are unchanged.* organic/sim_room.py and organic/prey_room.py now read the head's
+place from the room (`self.head`) where they read a constant; run side by side for 160 steps with the committed
+code, the people's room and the prey room give the same ears, labels and catches exactly, and the same
+pictures but for one or two points in 440,000 at the renderer's last digit, which the committed code run twice
+also shows (the renderer does not repeat itself to the last digit: one more reason a seed names a life and
+does not repeat it).
+
+*Next, before any code for the head*: read how the neck is commanded and taught as it stands, and write the
+head's part (the commands and their gains, the map's projection to them, when a bout begins, hearing on the
+way), each piece marked given or learned, with the statements for the first lives. The first reading in this
+world will be its floor: the standard head as it is, which cannot advance.
