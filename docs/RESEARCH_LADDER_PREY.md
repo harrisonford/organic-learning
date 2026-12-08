@@ -3079,3 +3079,29 @@ each is to be opened before it goes into a paper). The statements above were wri
   not corrected until it pauses: Lock & Collett 1979 [V*]; a walking cricket's cells answer the sound less:
   Schildberger & Hoerner 1988 [V*]).
 
+## 54, read so far (2026-12-08 07:48): ten minutes; no statement judged
+
+The statements are for 60 minutes. At ten (out/bench/orient_hunt4.jsonl, 88 of 90 rows in; out/tmp/read_hunt4.py),
+the three hunters in order; "-" a row not in yet.
+
+| ten minutes | the body | with `roam` | with `roam` and `lead` |
+|---|---|---|---|
+| one slow prey, both senses: caught a minute | 0.19, 0.31, 0.94 | 0.38, 0.69, 0.69 | 1.06, 0.94, 1.12 |
+| one slow prey, ears off | 0.06, 0.00, 0.00 | 0.25, 0.31, 0.38 | 0.44, 0.69, 0.62 |
+| one slow prey, camera dark | 0.12, 0.56, 0.44 | 0.31, 0.31, 0.38 | 0.25, 0.56, 0.44 |
+| three fast prey, both senses | | 0.94, 1.12, 1.00 | 1.06, 1.50, 1.19 |
+| three fast prey, ears off | | 0.69, 0.69, 0.50 | 0.75, 0.75, 1.06 |
+| three fast prey, camera dark | | 0.75, -, 0.69 | 0.50, -, 0.50 |
+| gaze on the buzzing prey, one slow prey, both senses | 0.44, 0.45, 0.32 | 0.54, 0.29, 0.25 | 0.60, 0.55, 0.54 |
+| the same, three fast prey | | 0.20, 0.16, 0.34 | 0.26, 0.29, 0.37 |
+| the reflex, the neck alone turning the head (one prey; three prey) | 0.85, 0.89, 0.86 | 0.90, 0.92, 0.90; 0.94, 0.92, 0.92 | 0.94, 0.95, 0.94; 0.94, 0.98, 0.92 |
+
+The gains are at 0.94 to 1.06 in all (one advance gain at 0.80, the plain body's, as in section 53's lives). The
+reflex read with the neck alone is whole in the three kinds at this age. Where sight leads the direction is the
+expected one; in the dark, with three fast prey, the two rows in are the other way (0.50 against 0.75 and 0.69),
+which is what statement 4 is there to catch. To be read at 60 minutes.
+
+*A name to keep apart*: the body's `lead` (the eye goes first, this section) is not the eye's `lead` of a saccade
+(the learned anticipation of sections 20 to 22, on the list of mechanisms kept with no gain yet). The rows' kind
+`lead` is the body's.
+

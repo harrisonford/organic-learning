@@ -5022,4 +5022,17 @@ Still Kris's own:
   trunk, not carried (Land 2004): the carried bout is named as mine in 54, and the head's own turn toward a
   place the eye cannot reach is noted as the candidate after hunt4. Nothing built from it; hunt4's statements
   unchanged.
+- 2026-12-08 07:48 hunt4 at ten minutes (prey record "54, read so far"; no statement judged; reader
+  out/tmp/read_hunt4.py `"after 60 min" caught_per_min,gaze_on_buzzing,...`). The reflex with the neck alone is
+  0.85 to 0.98 in the three kinds at ten minutes. 6,004 living on: still at 60 minutes more. **The list "kept
+  with no gain yet" read again for this rung** (a body that advances), as the rule asks: two of its entries have
+  a place here and are to be read in the hunting rooms after hunt4, each with statements first: the need cell
+  (a hungry body should roam sooner and more: the quiet time before the body's own bouts and their rate are
+  where it would act; Filosa et al. 2016 and the starved worm, prey record 3) and the eye's lead of a saccade
+  (it paid among fast prey under the strike rule, and the room of three fast prey is that). The others (the
+  reflex by elevation, timing cells, the second route, habituation, the face template, size) have nothing asked
+  of them yet by this rung: the sound was placed on the right side from where the body stands (53). Running:
+  hunt4 x15, liveon-size96 x3. **Next**: hunt4 at 60 minutes against 54's five statements; then, by what it
+  says, the head's own turn toward a place the eye cannot reach (54's literature) or the sense of what is near;
+  6,004 at 120 more.
 
