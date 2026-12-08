@@ -232,8 +232,11 @@ def insert_blocks(after, before, new):
     reqs.append({"insertText": {"location": {"index": at}, "text": text_all}})
     reqs.append({"updateParagraphStyle": {"range": {"startIndex": at, "endIndex": pos}, "paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "fields": "namedStyleType"}})
     reqs.append({"updateTextStyle": {"range": {"startIndex": at, "endIndex": pos - 1}, "textStyle": {"weightedFontFamily": {"fontFamily": "EB Garamond", "weight": 400}}, "fields": "weightedFontFamily"}})  # new paragraphs take the Doc's font (set before bold and italic)
-    for p0, text, spans in styles:
-        reqs += style_reqs(p0, text, spans)
+    for (p0, text, spans), b in zip(styles, pars):
+        if b[0] == "h":  # a new heading: its style, and its own bold
+            reqs.append({"updateParagraphStyle": {"range": {"startIndex": p0, "endIndex": p0 + u16(text) + 1}, "paragraphStyle": {"namedStyleType": "HEADING_2"}, "fields": "namedStyleType"}})
+        else:
+            reqs += style_reqs(p0, text, spans)
     return [(at, f"insert {len(pars)} paragraph(s): " + md_runs(pars[0][1])[0][:40], reqs)]
 
 

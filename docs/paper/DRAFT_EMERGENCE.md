@@ -85,7 +85,7 @@ Three of these are plain gifts and are to be read as such: the reflexes of postu
 by the eye's place (a primate's colliculus remaps sound by where the eye is; here that remapping is laid out, not
 learned), and the way a saccade is called. The motion signal that teaches the first three learned parts is a pair of
 mirrored correlators (Hassenstein and Reichardt's detector), which answers exactly nothing on a still picture. That
-sentence cost us a night; see section 6.
+sentence cost us a night; see section 7.
 
 **Its size, counted.** 160 sites, 32 direction cells, 32 ear channels, and 20 motor and model units: 244 units,
 and 1,316 learned connections (320 from the map's sites to the eye's command, 960 from the direction cells to the
@@ -186,7 +186,7 @@ two starting directions, with learning off.
 
 ## 3. What emerges
 
-All numbers in this section are with the standard head of 2026-12-06 (section 2; section 6 says how it got there).
+All numbers in this section are with the standard head of 2026-12-06 (section 2; section 7 says how it got there).
 The measure: of the time someone is talking, the share with the gaze (neck plus eye) within 15 degrees of the
 talker's bearing. It is a measure of bearing: how far the gaze is from the talker in height is given beside it.
 
@@ -245,7 +245,7 @@ the ears it now has, and it stays so through the 30-minute examination. At 60 mi
 and at 120 all four are at their old level. Read directly, the map's agreement with the talker's direction goes from
 -0.55 to -0.74 at once to 0.02 to 0.37 at 60 minutes and 0.35 to 0.69 at 120: on this head the map is found between
 the two, not only on one side or the other. This is the barn owl's prism experiment, run on a head of 244 units. We
-give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age
+give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 7) the age
 at which a given life is found readapted is that life's own chance. Copies of the four adults lived the same 120
 minutes again with the rooms in the life's order, in the opposite order, and in one room never left: none is back at
 30 minutes and all twelve runs are back at 120 (0.34 to 0.43), whatever the rooms; in between, when a head is found
@@ -392,7 +392,7 @@ a boast. Owls shift their map over weeks (the tectum's tuning moves about a micr
 sounds reversed (Young 1928; Willey, Inglis & Pearce 1937; Aoyama & Kuriki 2017), though with active head movement
 and feedback most relearn in about 90 minutes (Bermejo et al. 2020). The gaze-holding reflex in people changes by a
 quarter in 16 minutes of reversed vision and takes a week to reverse (Gonshor & Melvill Jones 1976); ours can be
-unlearned in 20 seconds (section 6). A life here is an hour and must learn everything in it, so every rate is set
+unlearned in 20 seconds (section 7). A life here is an hour and must learn everything in it, so every rate is set
 fast; rates that fall with age are what biology does and what this head does not yet do.
 
 ## 4. Does it generalise?
@@ -463,7 +463,56 @@ things; the comparison says how little the ability itself needs here, not how sm
 larger head is not a better one unless something asks for the size: the ladder's next rungs are where size should
 begin to matter, and saying at which size each ability appears is the purpose of the whole project.
 
-## 6. What went wrong, and how we found it
+## 6. What each knob does
+
+A learner like this has a handful of knobs, and a paper about one rung owes the reader what each of them does there,
+the ones that do nothing included. Size has its own section (5). The others, each read with lives run side by side:
+
+**Time.** *The length of a life*: most of the ability is there within five minutes of the ears' life and all of it
+by 20 to 45 (section 3); a head sixteen times larger needs about three hours for the same (section 5). *After a
+change*: with the ears swapped none is back at 30 minutes and all are at 120; with one ear plugged and timing cells,
+most is back in ten minutes; a weaker eye or neck is absorbed in ten. *What is kept*: nothing of an old map (wires
+put back: the gaze goes the other way at once and still thirty minutes later). *Reaction*: 0.15 seconds to the first
+saccade, about a second to the speaker (section 3).
+
+**Depth.** On the head of draft 1 we grew a second route from the ears to the map, through units between, with more
+connections than would be used and a rule that removes what is not: the longer route was thinned and never did
+anything the direct one did not. Scaling its synapses in six adults, the gaze on the talker fell as the route's
+weight rose (0.30 with the route out, 0.25 as grown, 0.22 at twice its weight); read in the living adult, the units
+between told the sound's place at chance. On this rung there is nothing more in these ears for a second stage to
+read, and a relay can only lose. The one job here that a single stage cannot do (reading a sound's place through
+where the eye is) was not learned in a life by coincidence, which is why that remapping is given (section 2). In a
+worm, a fly and a fish larva the stages are laid out by development and learning sits at few synapses under a
+signal that says when to learn; that is the form depth will take on the next rung, where a body that advances needs
+stages between the map and its movement. Depth is kept as a knob that does nothing yet.
+
+**Pain.** The neck's joint is felt: it tires with use and aches past that. Left as it is, the neck begins to follow
+the eye when the eye rests 15 degrees out. If that range is learned from the joint's fatigue, it runs out to 23 to
+24 degrees (the eye does more of the work), the neck is fatigued 0.015 of the time against 0.13, and the gaze is on
+the talker as often (0.39 against 0.41 in the dark; three lives each, side by side). A felt cost changes how the
+body is used at no cost in the ability.
+
+**Reward and need.** The same head in a room of prey that move in bouts, half of them buzzing, where holding a prey
+in the fovea for a second catches it: 1.4 to 2.6 caught a minute with both senses, 1.1 to 1.6 with the ears off, 0.8
+to 0.9 with the camera dark, 0.25 to 0.31 for the control (three lives). With a store that prey fill and living
+empties, and a need cell that reads it, the head that must hold fast prey runs empty and the head that strikes stays
+full; with hunger the eye's range ends short of its stop where prey are hard to hold (16.7 to 21.5 degrees
+against 24) and not elsewhere. What reward does not yet do here is
+teach how much a sense is worth. Put among prey whose buzz comes from somewhere else, the head follows the lying
+sound for the whole hour and catches 0.4 to 0.8 a minute where with its ears off it catches 1.1 to 1.6 (three
+adults of three). Three rules for a learned worth, taught by what the eye finds or by prey eaten, all rank an honest
+sound above a lying one, and none yet frees the head from the liar within the hour; they are kept as options. One
+mechanism of this family does its job: at dusk, when a noisy picture drowned the ears' call and the head caught more
+with its camera dark than with poor sight, a floor that takes sight's own noise out before the senses meet brings the
+catch back to the dark's level in two hunters of three, with nothing changed in full light or among people (three lives each).
+
+**The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
+spikes, no dendrites and no chemistry of its own; there are six kinds, alike within a kind. A neuron of *C. elegans*
+is one of 302 that are each their own, most of them signalling in graded steps and by peptides as well as synapses;
+a fly's is one of some 140,000 in thousands of types. Counting 244 units against 302 neurons is generous to the
+units.
+
+## 7. What went wrong, and how we found it
 
 A learned system that mostly works hides its faults well. These were found by keeping every step of a life and
 asking, for each learned number, who taught it.
@@ -502,7 +551,7 @@ there, every head leaves the stop in 1.6 seconds and is never at it again, and i
 0.70 to 0.99 of the turn after eight minutes (six of six). The level in the dark went from 0.29 to 0.38 with the
 first two. We count them as gifts, not as findings.
 
-## 7. Limits
+## 8. Limits
 
 - One simulated room of one shape; three lives in recordings of real rooms, one of them weak; the real robot is not
   yet in the claims.
@@ -517,11 +566,12 @@ first two. We count them as gifts, not as findings.
 - The orienting strategy is designed; the claim is about what calibrates and generalises inside it.
 - Lives are an hour or two of simulated time. Nothing here says what a month would do.
 
-## 8. Next
+## 9. Next
 
-The real neck (two servos, a camera, two microphones), where the pictures are not drawn by us; the sizes below and
-above this head; a learner whose number of stages between sense and muscle is grown, not set; and the next rung of
-the ladder, where sight and sound are joined for more than turning. We have also made advances on a later rung,
+The next rung is a body that advances and hunts: first one that moves in bouts, then one that walks, with the stages
+between the map and its movement laid out as a larva's are and learning at their last synapses. On the way to it: a
+childhood long enough for the large heads; a head that weighs its senses; a teacher that a noisy picture does not
+fool; and the real neck (two servos, a camera, two microphones), where the pictures are not drawn by us. We have also made advances on a later rung,
 language (hearing and speaking), which will be reported on their own.
 
 ## Statement on the use of AI
