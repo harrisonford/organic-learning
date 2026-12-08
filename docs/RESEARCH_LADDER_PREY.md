@@ -3773,3 +3773,68 @@ organic/gaze_head.py the store takes `trunk` a minute while a bout runs; experim
 0.1. Started 14:04: `organic-hunt9-one-<floor|fed|cut>-s6..8` (out/tmp/tick1415.sh room kind seed;
 out/bench/orient_hunt9.jsonl; adults kept as hunt_one9_...). The room of three fast prey when hunt8 ends.
 
+## 59 read (2026-12-08 15:05): with both synapses the cost is gone among many prey and stays where one prey has to be found; the cell is kept, off
+
+Twelve lives, all ended, adults kept (out/bench/orient_hunt8.jsonl). At 60 minutes, the three hunters in order.
+
+| at 60 minutes | `lead` | `state2` (the cell, both synapses) |
+|---|---|---|
+| one slow prey, both senses: caught a minute | 1.44, 1.00, 1.44 | 1.00, 1.06, 0.94 |
+| one slow prey, ears off | 1.06, 0.56, 0.88 | 0.50, 0.50, 0.31 |
+| one slow prey, camera dark | 0.12, 0.38, 0.62 | 0.31, 0.56, 0.44 |
+| three fast prey, both senses | 1.06, 1.81, 1.06 | 1.38, 1.62, 1.12 |
+| three fast prey, ears off | 1.00, 1.00, 0.88 | 0.62, 0.44, 0.56 |
+| three fast prey, camera dark | 0.50, 0.81, 0.69 | 0.31, 1.00, 0.75 |
+| metres to the buzzing prey, one prey, camera dark | 1.14, 1.21, 1.42 | 1.67, 1.62, 1.12 |
+| bouts the body began of itself in its hour: one prey; three prey | 1072, 1184, 1062; 510, 546, 551 | 704, 672, 777; 212, 421, 285 |
+| the cell's mean activity, both senses: one prey; three prey | | 0.75, 0.84, 0.81; 0.92, 0.94, 0.92 |
+| metres travelled a minute, both senses: one prey; three prey | 5.3, 5.1, 5.3; 5.1, 5.6, 4.9 | 3.3, 2.8, 2.3; 3.6, 4.0, 3.3 |
+
+*The statements of section 59.*
+1. Both senses, each room, at least `lead`'s less 0.19 in at least two of three: **holds with three fast prey**
+   (three of three: 1.38, 1.62, 1.12 against 1.06, 1.81, 1.06) and **fails with one slow prey** (one of three:
+   1.00, 1.06, 0.94 against 1.44, 1.00, 1.44). As stated, for each room: **fails**.
+2. One slow prey, ears off, at least half of `lead`'s in at least two of three: **fails**, one of three (0.50,
+   0.50, 0.31 against 1.06, 0.56, 0.88).
+3. One slow prey, camera dark, nearer the prey while it buzzes in at least two of three: **fails**, one of three
+   (with one synapse it held in three of three).
+4. One slow prey, camera dark, at least `lead`'s less 0.19 in at least two of three: **holds**, three of three
+   (and more caught in two: 0.31, 0.56 against 0.12, 0.38).
+5. Fewer bouts of its own than `lead` in three of three in each room: **holds**.
+6. Nothing unlearned: **holds** (the reflex with the neck alone 0.89 to 0.96, the eye's model 0.91 to 0.94).
+
+*Read against the plan written beforehand.* The second synapse took away what it was built to take away: among
+three fast prey, where something stands out nearly always, the body with the cell now catches what `lead`
+catches. Where one slow prey has to be found again by sight it still costs, and with the ears off it costs in
+both rooms (0.31 to 0.62 against 0.56 to 1.06). So it was not only the turns. **A body held still does not
+search, and in these rooms the search by moving is what finds a prey that sight has lost.** By ear it does no
+harm. As section 59 said for this case: **the cell is kept as an option, off, with its two readings beside it;
+the body keeps `roam`'s two seconds, named as a given of mine; no number was moved.**
+
+*What I think this says about the biology, to be checked before anything is built on it.* (a) In the animals
+of section 56 what starts the local search is having eaten (the worm on food, the fly's taste of sugar; in the
+larva eating promotes the local state), and the search is worth its while because food is in patches. I gave
+the cell the sight of a prey as its trigger, said then that this was a departure, and put it in rooms where a
+prey eaten comes back anywhere: the state had nothing true to say here. A cell excited by the meal, in a room
+whose prey come in patches, is the faithful test, and it is a different experiment from this one. (b) What the
+two seconds of `roam` do is something else and shorter: they keep the body still while the eye still holds a
+prey that has paused. The head already has a part whose job that is, the fixation zone, whose pool "holds the
+gaze while it has been the more active over the last second" (organic/orient.py; Munoz & Wurtz 1993), and
+section 48 found its signal empty in these hunters because its floor is nothing. And a frog's tectal cells go
+on firing for seconds after a thing has moved (Ingle 1975, section 50). **The organic form of the two seconds
+is to be looked for there**: the eye's own hold, reaching the body. Next: a diagnostic of what the fixation
+pool does in these hunters when a prey is at the gaze and when it is not, expectations first; nothing built
+before it.
+
+*The diagnostic of the fixation pool, started 15:05 and not read* (out/tmp/diag_fix.py, `organic-diag-fix-s6..8`;
+the `lead` adults kept from these lives, one slow prey, both senses, two examination rooms of three minutes
+each, not learning). At every step with the eye at rest: the fixation pool's activity (`fix_in`), the rest of
+the map's (`fix_all`), whether the hold is on, whether a prey is inside the zone (7.5 degrees each way of the
+gaze) and whether it moved in that step. Expected, written before reading: (a) the pool's activity is at least
+three times higher in the median with a prey inside the zone than with none; (b) once a prey inside the zone
+has stopped moving the pool's activity is still above half of what it was half a second later (its time is a
+second) in at least two thirds of such pauses; (c) the hold as it is, with its floor at nothing, is on at
+least 0.3 of the steps with no prey inside the zone (it says nothing, as section 48 found). If (a) is not so,
+the pool does not know that the eye holds a prey, and the eye's own hold is not where the two seconds are to
+be found.
+

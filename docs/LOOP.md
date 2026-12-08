@@ -5152,4 +5152,16 @@ Still Kris's own:
   `organic-hunt9-three-...`). Running: hunt8 x12 (60-minute rows about 15:15), hunt9 x9, liveon-size96 x3.
   **Next**: hunt8 against 59's six statements; start hunt9's second room; hunt9 against 60's six; 6,004 at
   240 more.
+- 2026-12-08 15:05 **hunt8 read** (prey record "59 read"): with both synapses the cell no longer costs among three
+  fast prey (statement 1 holds there) and still costs with one slow prey and with the ears off (1 fails there,
+  2 and 3 fail; 4, 5, 6 hold). By the plan written beforehand: **the state cell is kept as an option, off; the
+  body keeps `roam`'s two seconds, named as mine; no number moved.** Added to "kept with no gain yet": the state
+  cell with both synapses. My reading, in the record and to be checked: the animals' local search is started by
+  eating, in patchy food (a different experiment: a cell excited by the meal, a room with patches); and the
+  two seconds do another, shorter job (the body kept still while the eye holds a paused prey), whose organic
+  form is to be looked for in the eye's own fixation zone. Started: hunt9's second room
+  (`organic-hunt9-three-<floor|fed|cut>-s6..8`) and a diagnostic of the fixation pool on the kept adults
+  (out/tmp/diag_fix.py, three expectations in the record first). Running: hunt9 x18, diag-fix x3,
+  liveon-size96 x3. **Next**: the fixation pool's reading; hunt9 against 60's six statements (one slow prey
+  about 16:30, three prey about 17:45); 6,004 at 240 more.
 

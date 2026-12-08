@@ -1240,4 +1240,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   three fast prey) and does not pay there: fewer prey with both senses in three of three with fast prey and in
   two of three with one slow prey. It paid among prey three times faster looked at from afar (sections 33, 34);
   the two readings stand side by side and the mechanism is kept, off.
+- **2026-12-08 15:05 (prey record "59 read").** *The state cell with both synapses*: of six statements three hold
+  (4, 5, 6) and three fail (1 in the room of one prey, 2, 3). **May be said**: a cell that holds the body's own
+  movement down for minutes after a prey is perceived costs nothing among many prey and by ear, and costs
+  where one prey has to be found again by sight (0.31 to 0.62 a minute against 0.56 to 1.06 with the ears off):
+  in these rooms a body held still does not search. **The cell is kept, off**, as written beforehand; the body
+  keeps `roam`'s two seconds, which are a given of mine and are said to be. **Not to be said**: that this hunter
+  gives up a prey by a circuit. It does not yet: it stops pursuing when nothing stands out (as the larva does
+  when its prey is taken away), and what it does next is still set by a timer.
 
