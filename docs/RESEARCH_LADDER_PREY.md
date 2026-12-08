@@ -2299,3 +2299,38 @@ catch with ears off, in at least two of three; (3) among honest prey at 60 minut
 is not more than 0.4 a minute under the copy without it, in at least two of three. If (1) holds and (3)
 holds the rule is worth keeping for the next rung; if (1) fails the rule does not free the head from a liar
 and is kept only as a record.
+
+## 45. A teacher that a noisy picture fools: what animals have (2026-12-07 22:39; literature, nothing built)
+
+The finding (section 42's readings): an hour at dusk takes the eye's forward model from 0.93 to 0.69-0.78 of
+its own turns and the reflex with it, while the sound's map is untouched. A search agent with generic queries
+looked for how animals keep slip-taught calibrations from an unreliable error ([V] abstract read by the
+agent, [S] snippet; not opened by me; each to be opened before it is cited).
+
+- *Below a quality of error, nothing is learned.* The gaze-holding reflex adapts only with vision (Miles &
+  Lisberger 1981 [V]); in people its gain rose in 15 minutes of training only when the target's contrast was
+  very high, and not at all in ordinary room light (Mahfuz et al. 2018 [V]). In the dark the default is
+  keeping what was learned, not drifting.
+- *The teaching signal is graded and gated, not the raw slip.* The size of the climbing fibre's burst sets
+  how much is learned and depends on the olive's state (Yang & Lisberger 2014 [V]); equally strong error
+  signals teach in one direction of training and not in the other (Kimpo et al. 2014 [V]); inhibition and
+  noradrenaline turn the lesson down (Rowan et al. 2018 [V]; Carey & Regehr 2009 [V]).
+- *Two stores.* What is learned in an hour is labile and is undone by silencing the cortex or by turning in
+  the dark; what has lasted days sits elsewhere and is not (Kassardjian et al. 2005 [V]; Shutoh et al. 2006
+  [V]).
+- *Persistence.* In the fish larva brief, unpredictable errors are met by feedback and only long-lasting
+  ones change the internal model (Markov et al. 2021 [V]).
+- *The noise is taken out before motion is read.* The fly normalises contrast over space and adapts in time
+  before its motion detectors (Drews et al. 2020 [V]; Matulis et al. 2020 [V]).
+- *"Uncertain error, slower learning"* holds for reaching (Burge, Ernst & Banks 2008 [V]; Wei & Kording 2010
+  [V]) and is mixed for saccades (unchanged between 10% and 100% contrast: Souto, Gegenfurtner & Schutz 2016
+  [V]). Not found: a study of an animal's reflex adaptation against luminance or noise.
+
+*What this says of our head* (my reading, to be turned into a design with statements before anything is
+built). Its teacher is the raw slip, taught at every step the conditions allow, at one rate, into one store:
+all four protections are missing. And its motion detectors divide a difference by a sum, which makes them
+blind to how bright the picture is and therefore as loud on noise as on a real shift; the fly does the
+opposite and settles contrast first. The cheapest faithful step is the first one: teach only when the slip
+stands out of its own recent level (a threshold on the error's quality, as the reflex in people has), which
+is the same pool-and-floor idea as `own_floor`, applied to the teacher. The two stores are the larger
+change and belong with lives longer than an hour.
