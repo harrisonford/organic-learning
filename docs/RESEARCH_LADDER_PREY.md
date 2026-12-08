@@ -3102,6 +3102,6 @@ expected one; in the dark, with three fast prey, the two rows in are the other w
 which is what statement 4 is there to catch. To be read at 60 minutes.
 
 *A name to keep apart*: the body's `lead` (the eye goes first, this section) is not the eye's `lead` of a saccade
-(the learned anticipation of sections 20 to 22, on the list of mechanisms kept with no gain yet). The rows' kind
+(the learned anticipation of sections 22 to 34, on the list of mechanisms kept with no gain yet). The rows' kind
 `lead` is the body's.
 
