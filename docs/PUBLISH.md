@@ -1205,4 +1205,15 @@ organic learner behaves and what each part does, measured honestly, not a score.
   seconds do not bring the gaze to it, and the body is no nearer after them (0.08 m at most). **Owed**: the
   reflex with the neck alone at 60 minutes for the two bodies. Nothing of stage 2a goes in the paper of stage 1
   beyond "Next".
+- **2026-12-08 08:40 (prey record "54 read"; PAPER_DATA_V2, the sizes).** *Stage 2a, the third set*: of five
+  statements four hold and one fails. **May be said** (three hunters, an hour, lives side by side): when the body
+  waits for the eye and goes where the gaze rests, the gaze is on the calling prey about twice as much of the
+  time and, with one slow prey and both senses, the catch about doubles (1.00, 1.44, 1.31 a minute against 0.44,
+  0.50, 0.75); no body unlearns the reflex or the eye's model (the reflex with the neck alone 0.85 to 0.97 at an
+  hour in fifteen lives). **To be said with it**: in the dark it does not catch more (statement 3 fails): by
+  ear the body that waits does not close in, and the plain body does as well or better there. **Not yet**: the
+  doubling with three fast prey and with the ears off (three of three, not stated beforehand). The bout that
+  carries the head is ours, not what an animal with a neck does (54's literature). *6,004 units living on*: after
+  120 minutes more two of three are still under 0.30 in the dark (0.10, 0.17, 0.46): its statement (1) holds;
+  (2) is for 240 minutes more. Nothing of stage 2a goes in the paper of stage 1 beyond "Next".
 

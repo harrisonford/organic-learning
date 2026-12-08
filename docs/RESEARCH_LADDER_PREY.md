@@ -3105,3 +3105,69 @@ which is what statement 4 is there to catch. To be read at 60 minutes.
 (the learned anticipation of sections 22 to 34, on the list of mechanisms kept with no gain yet). The rows' kind
 `lead` is the body's.
 
+## 54 read (2026-12-08 08:40): the eye goes first, and where sight leads the catch doubles; in the dark it does not
+
+Fifteen lives, all ended, the adults kept (out/bench/orient_hunt4.jsonl, 135 rows; out/tmp/read_hunt4.py). Prey
+caught a minute at 60 minutes, the three hunters in order.
+
+| at 60 minutes | the body | with `roam` | with `roam` and `lead` |
+|---|---|---|---|
+| one slow prey, both senses | 0.31, 0.44, 0.50 | 0.44, 0.50, 0.75 | 1.00, 1.44, 1.31 |
+| one slow prey, ears off | 0.06, 0.00, 0.06 | 0.12, 0.25, 0.38 | 0.75, 0.44, 0.81 |
+| one slow prey, camera dark | 0.38, 0.69, 0.50 | 0.12, 0.44, 0.44 | 0.25, 0.44, 0.25 |
+| three fast prey, both senses | | 0.75, 0.62, 0.81 | 1.38, 1.19, 1.50 |
+| three fast prey, ears off | | 0.50, 0.38, 0.56 | 0.75, 0.94, 1.06 |
+| three fast prey, camera dark | | 0.06, 0.69, 0.75 | 0.50, 1.06, 0.50 |
+| gaze on the buzzing prey, one prey, both senses | 0.41, 0.23, 0.29 | 0.36, 0.34, 0.40 | 0.64, 0.51, 0.59 |
+| the same, camera dark | 0.50, 0.48, 0.43 | 0.32, 0.44, 0.38 | 0.71, 0.59, 0.62 |
+| gaze on the buzzing prey, three prey, both senses | | 0.17, 0.14, 0.28 | 0.42, 0.26, 0.46 |
+| a prey within reach, one prey, both senses; camera dark (chance 0.065) | 0.12, 0.07, 0.15; 0.02, 0.22, 0.19 | 0.13, 0.13, 0.12; 0.07, 0.14, 0.06 | 0.08, 0.08, 0.06; 0.06, 0.06, 0.05 |
+| the reflex, the neck alone turning the head (one prey; three prey) | 0.91, 0.88, 0.92 | 0.91, 0.93, 0.93; 0.95, 0.93, 0.85 | 0.93, 0.97, 0.88; 0.94, 0.96, 0.97 |
+
+*The statements of section 54*, `lead` against the body with `roam` beside it.
+1. The gaze on the buzzing prey more of the time, both senses, in at least two of three, in each room:
+   **holds**, three of three in both (0.64, 0.51, 0.59 against 0.36, 0.34, 0.40; 0.42, 0.26, 0.46 against 0.17,
+   0.14, 0.28).
+2. One slow prey, both senses, more caught in at least two of three: **holds**, three of three, about twice
+   (1.00, 1.44, 1.31 against 0.44, 0.50, 0.75).
+3. One slow prey, camera dark, more caught in at least two of three: **fails** (0.25, 0.44, 0.25 against 0.12,
+   0.44, 0.44: one more, one equal, one fewer). The gaze is on the buzzing prey more of the time (0.71, 0.59,
+   0.62 against 0.32, 0.44, 0.38) and the catch does not follow.
+4. Three fast prey, camera dark, at least as many in at least two of three: **holds**, two of three (0.50, 1.06,
+   0.50 against 0.06, 0.69, 0.75; the first by a roaming life that caught one prey in sixteen minutes).
+5. Nothing unlearned: **holds**. The reflex with the neck alone is 0.88 to 0.97 in the six `lead` lives and within
+   0.05 of the life beside it in five (in the sixth `lead` is the higher by 0.12); the eye's model 0.92 to 0.96,
+   within 0.01 of the lives beside. **The reading owed since section 53**: at 60 minutes the reflex with the neck
+   alone is 0.88 to 0.92 with the plain body and 0.85 to 0.95 with `roam`. No body unlearns it.
+
+*Not stated, and seen in three of three.* With three fast prey and both senses `lead` catches 1.38, 1.19, 1.50
+against 0.75, 0.62, 0.81, and with the ears off 0.75, 0.94, 1.06 against 0.50, 0.38, 0.56; with one slow prey and
+the ears off 0.75, 0.44, 0.81 against 0.12, 0.25, 0.38. The body makes fewer bouts (41 to 48 a minute against 58
+to 77 with three prey), travels less (5.4 to 5.6 m a minute against 8.1 to 9.8) and is stopped at the edge a
+quarter as often (9 to 13 steps a minute against 32 to 77). These are to be stated and run again before they are
+claimed. A measure of how far two lives of the same kind and hunter differ: the roaming body with one slow prey
+caught 0.69, 0.69, 0.94 in section 53's lives and 0.44, 0.50, 0.75 in these.
+
+*What statement 3 says, read against the plan.* The plan had two branches (1 fails; 1 holds and 2 and 3 fail)
+and this is neither: the gaze arrives in the light and in the dark, the catch follows in the light and not in
+the dark. In the dark with one slow prey the plain body, which goes at the first step a place stands out,
+catches as much as any (0.38, 0.69, 0.50) and is within reach of the prey more often (0.02, 0.22, 0.19) than
+`lead` (0.06, 0.06, 0.05, which is chance): **by ear the body that waits for the gaze does not close in.** The
+rows say why in outline: in the dark `lead` calls 21, 99 and 55 bouts at the gaze in sixteen minutes where the
+plain body calls 117, 279 and 291. A sound's place on the map is broad and falls inside the fixation zone
+(7.5 degrees each way) less often than a seen prey does, so the test "the eye is on it" is seldom met by a
+sound, though the gaze is in fact near the prey. The test is sight's.
+
+*Next, to be read before anything is designed* (a diagnostic on the adults kept, expectations written first):
+in the dark, while the one prey buzzes, how the steps divide (a place on the map; inside the zone; within the
+eye's reach and off it; beyond it), and whether the distance to the prey shrinks over the seconds of a buzz, for
+the three kinds.
+
+*The diagnostic, started 08:40 and not read* (out/tmp/diag_dark.py, `organic-diag-dark-s6..8`, logs
+out/tmp/diag_dark_s<seed>.log): the adults kept from these lives (the plain body, `roam`, `lead`), one slow prey,
+camera dark, not learning, two examination rooms of four minutes each. Expected, written before reading: (a)
+while the prey buzzes a place stands on the map on at least half of the steps in every kind; (b) with `lead`
+that place is inside the fixation zone on fewer than a third of those steps; (c) the plain body is nearer the
+prey four seconds after a buzz began than at its start by 0.15 m or more in the median in at least two hunters
+of three, and `lead` by less than half of what the plain body gains.
+

@@ -5035,4 +5035,17 @@ Still Kris's own:
   hunt4 x15, liveon-size96 x3. **Next**: hunt4 at 60 minutes against 54's five statements; then, by what it
   says, the head's own turn toward a place the eye cannot reach (54's literature) or the sense of what is near;
   6,004 at 120 more.
+- 2026-12-08 08:40 **hunt4 read whole** (prey record "54 read"): statements 1, 2, 4, 5 hold, 3 fails (in the dark
+  with one slow prey `lead` catches no more, though the gaze is on the prey more: by ear the body that waits does
+  not close in; the test "the place inside the fixation zone" is seldom met by a sound). The reflex owed is paid
+  (the neck alone, 60 minutes: 0.85 to 0.97 in all fifteen). Not stated and seen three of three: the catch about
+  doubles with three fast prey and with ears off (to be stated and run again). **6,004 at 120 minutes more**:
+  0.10, 0.17, 0.46 in the dark; statement (1) holds; the lives go on to 240 (PAPER_DATA_V2). Started
+  `organic-diag-dark-s6..8` on the kept adults (out/tmp/diag_dark.py; three expectations in the record before
+  reading). Kept adults: out/heads/hunt_<one|three>_<kind>_prey3f_s6..8.pkl. Running: diag-dark x3,
+  liveon-size96 x3. **Next**: the dark diagnostic against its expectations; then a design with statements for
+  when a sound calls the body (candidates: the zone's test as the eye having arrived, not the place's
+  width; the head's own turn of 54's literature), run side by side with `lead` again so that the three
+  unstated doublings are stated this time; then the need cell on the roam, and the eye's lead of a saccade
+  among fast prey (the kept list); 6,004 at 240 more.
 
