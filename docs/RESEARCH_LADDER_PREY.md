@@ -3207,3 +3207,82 @@ designed (a search is out): what animals do in the seconds and minutes after con
 search and how it relaxes; whether its length depends on how the food came before), and whether an approach to
 a sound begins once the orienting movement is made or waits for the target to be fixed.
 
+## 55. By ear: the body follows the eye's saccade, and stays a while where the prey was (2026-12-08 09:01; design and statements before any run)
+
+*The literature asked for in "54 read"* (a search agent, generic queries; [V] it read the sentence in the abstract
+or text, [V*] relayed from a publisher's page, [S] a snippet; I have opened none myself).
+
+- *After contact with food is lost, every animal checked searches near for a while, turning more, and then
+  ranges.* The worm off food makes "many random, undirected reversals and turns for about fifteen minutes"
+  (Lopez-Cruz et al. 2019, Neuron 102:407 [V]; Calhoun, Chalasani & Sharpee 2014, eLife 3:e04220 [V]) and
+  "over the following 30 min, the animals disperse as reversals and omega turns are suppressed" (Gray, Hill &
+  Bargmann 2005, PNAS 102:3184 [V]); the turning falls with the time since the last encounter (Hills, Brockie &
+  Maricq 2004 [V]); in half of the animals the change is one abrupt step (Lopez-Cruz et al. 2019 [V]). A fish
+  larva keeps a spatially restricted movement "for about 2 min after loss of illumination" and then roams
+  (Horstick et al. 2017, BMC Biol 15:4 [V]; the trigger there is the light, not prey; nothing was found on a
+  larva after a failed hunt). A fly searches round the place of a drop of sugar for minutes, in loops that come
+  back to it (Kim & Dickinson 2017 [V]; Corfas, Sharma & Dickinson 2019 [V]). **Going off at once, as `roam`
+  does two seconds after the last call, has no counterpart in any species checked.**
+- *What sets how long.* In worms the intensity of the search follows the size and evenness of the food they
+  were on (Calhoun et al. 2015, Neuron 86:428 [V]); in flies hunger and the food's worth (Corfas et al. 2019
+  [V]; Murata, Brockmann & Tanimura 2017 [V]). That an animal stays about as long as food has usually taken to
+  come again is shown for birds at timed patches: starlings give up about 1.5 times the usual interval after
+  the last reward (Kacelnik & Brunner 2002, Learn Motiv 33:177 [V*]); the giving-up time of chickadees goes with
+  the surroundings' average rate, richer meaning sooner (Krebs, Ryan & Charnov 1974 [V]). **It was not measured
+  in worms, flies or fish.** Used below, it is taken from birds and said so.
+- *An approach to a sound begins after the first orienting movement, not after the target is fixed.* Ferrets
+  "typically oriented the head in that direction" before leaving the start, the head undershooting targets far
+  aside, and were more accurate by hearing the sound again after the turn (Nodal et al. 2008, Neuroscience
+  154:397 [V]; a trained task). Barn owls in the dark launch on what they heard from the perch and correct
+  head and body in flight if the sound comes again (Hausmann et al. 2008, J Exp Biol 211:2976 [V]). A predator
+  that keeps facing where its prey was: nothing verified.
+
+*The design.* Two options of the body, each apart, both on top of `lead` (section 54). Nothing in `lead` is
+taken back.
+
+**A, `after`: the body follows the eye's saccade.** Given: when a saccade that the map called has ended and the
+eye rests, the body makes one bout toward where the gaze now points (half of its bearing from the body's
+midline, a stride if that is within 30 degrees), whether or not a place still stands out; the head is held in
+the room in it. `lead`'s own test (the place inside the fixation zone) stays: it is how the body keeps going at
+what the gaze holds. Why: by ear the eye goes to the sound and the sound's place then seldom falls inside the
+zone, so the body never has its call ("54 read"); the ferret and the owl go once they have turned.
+
+**B, `stay`: a search near, relaxing into the wide one.** Given: the body's own bouts begin as in `roam` (after
+two seconds with nothing standing out), but each is a turn with no stride with a chance that falls with the
+time since a place last stood out, exp(-time / gap): the body first turns where it is and strides come back as
+the silence lengthens. Learned: `gap`, the animal's own running average of the silences it has lived through
+between two calls (silences of two seconds or more; born at two seconds, which is `roam` as it was; moved a
+tenth of the way at each new call; not while learning is off). Why: every animal checked searches near first;
+the form (turning first, ranging later, by the time since the last encounter) is the worm's; that the time is
+learned from the usual wait is the starling's, not shown at this scale.
+
+*The lives* (24, side by side, gains born at a third and learned, examined at once, after 10 and 60 minutes,
+adults kept). One slow prey: `roam`; `lead`; `after`; `stay`; `both` (three hunters each). Three fast prey:
+`roam`; `lead`; `both`. The single options are read where the failure was found; the other room is there to
+show whether the two together cost anything.
+
+*Stated before any run*, at 60 minutes, three hunters.
+One slow prey, camera dark:
+1. `after` catches more than `lead` in at least two of three.
+2. `stay` catches more than `lead` in at least two of three.
+3. `stay` is nearer the prey while it buzzes than `lead` (the mean distance to the buzzing prey) in at least two
+   of three.
+4. `both` catches more than `lead` in three of three.
+One slow prey, in the light (nothing lost):
+5. Both senses: `after`, `stay` and `both` each catch at least what `lead` does less 0.19 a minute (three prey
+   in an examination; two lives of one kind have differed by 0.25) in at least two of three.
+6. Ears off: `stay` catches at least half of what `lead` does in at least two of three (a body that lingers
+   still has to search by sight).
+Three fast prey (nothing lost):
+7. `both` catches at least what `lead` does less 0.19, with both senses and with the camera dark, in at least
+   two of three each.
+What "54 read" showed unasked, now asked, `lead` against `roam`:
+8. Three fast prey, both senses: `lead` catches more in at least two of three.
+9. Three fast prey, ears off: the same.
+10. One slow prey, ears off: the same.
+11. Nothing unlearned: the reflex with the neck alone 0.8 or more and the eye's model within 0.1 of the `lead`
+    life beside it, in at least two of three of every kind.
+What would change the plan: if 1 and 2 both fail, where the body is and when it goes are not what limits a
+hunter that hears its one prey a twentieth of the time; that row is then the room's fact, and the next step is
+the list of mechanisms kept (the need cell on the search, the eye's lead among fast prey). If 5 or 7 fails for
+an option, it is kept as an option and not made part of the body.
