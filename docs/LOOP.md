@@ -5234,4 +5234,13 @@ Still Kris's own:
   hunt9's second room against 60's statement 5; start `organic-hunt11-three-<standard|sees|tires>-s6..8`
   (tick1640.sh three ...); start hunt12 (one slow prey first); hunt10 against 62; hunt11 against 64; 6,004 at
   240 more.
+- 2026-12-08 17:46 **hunt9's second room read** (prey record "60 read, the room of three fast prey"): statements 5
+  and 6 hold; unasked, the need shows in the hunt there (1.81 and 1.44 a minute hungry against 1.19 and 1.00
+  sated in the same adult) and, as with one prey, fed it does not rest. Started
+  `organic-hunt12-one-<tires|rests>-s6..8` (the need's synapses onto the body; out/bench/orient_hunt12.jsonl).
+  **Still to start as memory frees (hunt10 ends about 19:00)**: `organic-hunt11-three-<standard|sees|tires>-s6..8`
+  (tick1640.sh three ...) and `organic-hunt12-three-<tires|rests>-s6..8` (tick1700.sh three ...). Running:
+  hunt10 x9, hunt11 x9 (one prey, about 19:30), hunt12 x6 (about 20:15), liveon-size96 x3; 4.6 GB available.
+  **Next**: hunt10 against 62 (its one-prey `standard` rows are hunt11's); hunt11 against 64; hunt12 against
+  65; 6,004 at 240 more.
 

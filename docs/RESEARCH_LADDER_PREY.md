@@ -4186,3 +4186,30 @@ pace and stride), switched on by `HUNT_NEED_BODY=1` in experiments/orient_hunt.p
 The lives (out/tmp/tick1700.sh room label seed; out/bench/orient_hunt12.jsonl; units
 `organic-hunt12-<one|three>-<tires|rests>-s6..8`) start when the machine has room.
 
+## 60 read, the room of three fast prey (2026-12-08 17:46): the body lives there too; hungry, it catches more
+
+Six lives, ended (the body with `lead` and the timer; the three lives of the standing head with a store in this
+room were stopped at ten minutes to keep the machine's memory above its floor: no statement had been made for
+them). The three hunters in order.
+
+| three fast prey, the hour | the body, need cell acting | the body, need cut |
+|---|---|---|
+| the store at 60 minutes | 0.97, 1.00, 0.96 | 0.96, 0.98, 0.97 |
+| prey eaten in the hour | 88, 80, 92 | 85, 78, 97 |
+| metres travelled in the hour | 320, 304, 302 | 316, 316, 314 |
+| of the store, spent on bouts | 0.36, 0.37, 0.36 | 0.41, 0.39, 0.36 |
+| caught a minute at 60 minutes, both senses (the store full: the need near nothing, or held at a half) | 1.00, 1.50, 0.81 | 1.56, 1.56, 1.69 |
+| the same adult, its need held at 0.9; at 0.1 | 1.81, 1.62, 1.44; 1.19, - (not in), 1.00 | |
+
+5. The body with the need cell, its store above 0.3 in at least two of three: **holds**, three of three (it is
+   full: here a hunter eats two and a half times what living costs).
+6. Nothing unlearned, both rooms: **holds** (the reflex with the neck alone 0.86 to 0.96, the eye's model 0.92 to
+   0.95).
+
+*Not stated, and seen in the pairs that are in.* Among three fast prey the need does show in the hunt: the
+same adult catches 1.81 and 1.44 a minute with its need held high against 1.19 and 1.00 with it held low (seven
+to ten prey in sixteen minutes), and at the end of its hour, full, it catches less than the hunter whose need
+is cut (1.00, 1.50, 0.81 against 1.56, 1.56, 1.69). That is the synapse onto the map doing what the larva's
+hunger does to its tectum; with one slow prey it did not show (one prey in sixteen minutes). And as with one
+prey, **fed, it does not rest**: the same metres, the same share of the store spent on bouts. Section 65's
+synapses are for that.
