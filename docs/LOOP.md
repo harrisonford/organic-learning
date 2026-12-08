@@ -4960,3 +4960,4 @@ Still Kris's own:
   going (Scharf et al. 2006, prey record 50); a second world to state beforehand would be one sparse or slow
   prey. Running: hunt2 x9, liveon-size96 x3. **Next**: hunt2 at 60 minutes against section 48; the Doc's
   report; 6,004 at 120 more.
+- 2026-12-08 03:59 The Doc holds the depth paragraph on the standard head and the gate's sentence (one guarded batch by the subagent, two paragraphs; nothing left for the generator; 39 references, 11 tables, 5 images, no comments). The draft may be edited again.
