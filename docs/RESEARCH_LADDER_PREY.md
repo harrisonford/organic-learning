@@ -2609,3 +2609,62 @@ out/bench/orient_hunt.jsonl), the five statements of section 48 unchanged; nothi
 they are read. What the diagnostic points to, as questions for after: a place on the map that outlasts the
 change that wrote it (the hunt going on toward where the prey was seen), and an eye that answers to a thing
 and not only to a change.
+
+
+## 50. A prey that pauses, a place remembered, seeing while moving: what animals do (2026-12-08 03:16; literature, nothing built)
+
+From a search agent with generic queries ([V]: it opened the abstract or text and read the sentence; [S]: a
+snippet only; I have opened none of these myself, and each is to be opened before it goes into a paper). Asked
+because of section 49: this head advances only while something is seen changing or heard.
+
+*A bout is ballistic, and the scene is read at the pause.*
+- Toad: the distance and direction of an approach bout "are not corrected by visual feedback until the toad
+  pauses", and do not change if the prey vanishes or moves during it (Lock & Collett 1979, J Comp Physiol
+  131:179 [V]).
+- Tiger beetle: stop-and-go pursuit, each run set by what was seen at the last stop, because its own running
+  degrades what it sees (Gilbert 1997, J Comp Physiol A 181:217 [V]; Zurek & Gilbert 2014, Proc R Soc B
+  281:20133072 [V]).
+- Zebrafish larva: the tectum is inhibited in time with its own swims, the signal entering by the torus
+  longitudinalis (Ali et al. 2023, Nat Commun 14:7592 [V]); it is less sensitive to visual feedback while
+  swimming (Trivedi & Bollmann 2013 [V]). Flies suppress visual responses during their own turns (Kim,
+  Fitzgerald & Maimon 2015, Nat Neurosci 18:1247 [V]).
+  **This is what section 48 gives the head** (nothing seen during a bout drives or teaches): it stands.
+
+*What outlasts the prey's movement.*
+- Frog: snapping "can be facilitated by small movements of the same stimulus a few seconds earlier", and one
+  class of tectal unit goes on firing a few seconds after a brief movement (Ingle 1975, Science 188:1033 [V]).
+  A frog starves among food that does not move (Lettvin et al. 1959 [S]).
+- Larva: take the prey away and the sequence is aborted at once (Mearns et al. 2020, Curr Biol 30:54 [V]);
+  between bouts only an expectation of where it will be (Trivedi & Bollmann 2013 [V]); keeping a pursuit going
+  needs feedback from the nucleus isthmi (Henriques et al. 2019, Curr Biol 29:1771 [V]). Persistent tectal
+  activity holding a prey's place: not found.
+- Mantis: strikes at a disc after it has stopped (Prete et al. 2012 [V]). Jumping spider: completes a detour
+  toward prey that has stopped (Tarsitano & Jackson 1992 [V]). Dragonfly larva: does not strike immobile
+  tadpoles (Kanou & Shimozawa 1983 [S]).
+- A remembered place on the map, held and updated for the animal's own movement, is well shown in the
+  monkey's colliculus (Mays & Sparks 1980 [V]; Munoz & Wurtz 1995 [V]; Walker, Fitzgibbon & Goldberg 1995 [V];
+  Sommer & Wurtz 2002 [V]; Dash et al. 2015 [V]) and, for a few seconds, in the fly (Neuser et al. 2008,
+  Nature 453:1244 [V]). In fish and amphibians the agent found only Ingle's few seconds.
+
+*What is beside or behind.* The larva first notices prey 35 to 50 degrees to either side (Lagogiannis et al.
+2020 [V]). A frog's eye sees the whole half-field of its side and answers prey anywhere in it (Weber, Waldeck
+& Gruberg 1996 [V]). A jumping spider's side eyes cover nearly all round and alone start a stalk (Zurek et al.
+2010 [V]).
+
+*Speed.* A hunter no faster than its prey gains little by pursuing over waiting (Scharf et al. 2006, Am Nat
+168:350 [V], a model); among frogs some sit and wait for few large prey and others search (Toft 1981 [V]). The
+larva's prey moves at 0.5 to 1.5 mm/s and its capture swim peaks near 28 mm/s (Lagogiannis et al. 2020 [V]).
+
+*What this says of section 49's three limits* (my reading, to be decided after the lives are read):
+1. **It goes only while something changes.** The frog's few seconds are the nearest thing at this scale: a
+   place on the map that outlasts the movement that wrote it by a few seconds. That is a small, given thing
+   (a slow decay of the locus that calls bouts), with the body's own felt turn carrying the place along.
+   The larva's result argues the other way for a prey that is *gone*; here the prey is still there and only
+   still.
+2. **It does not notice what is beside it.** These animals see nearly all round; this head's eye is a window
+   of 60 by 38 degrees in a camera of 80. The camera's whole field is already rendered: a coarse outer field
+   that can only call a turn is what a second pair of eyes is to the spider.
+3. **It is slower than its prey** (0.1 to 0.2 m/s against 0.3 to 1.0 in bouts). In the larva's world the
+   hunter is some twenty times faster than the hunted. The world's prey were set for a head that looks; for a
+   body that goes, either the prey is slower or the body waits for it. This is a number of the world and is
+   not touched before the lives are read.
