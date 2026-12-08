@@ -3520,3 +3520,30 @@ prey: more or equal in three of five, fewer in two), and letting the body follow
 `after` is kept as an option, off: it costs nothing that these lives can see and gains nothing.
 The hunter by ear is where the body's order of eye and trunk does not help; what the plain body had there was
 that it stood where the last call left it, which is what the state cell of section 57 is for.
+
+## 58. From the kept list: the eye's lead of a saccade, in the hunting rooms (2026-12-08 11:44; statements before any run)
+
+The list of mechanisms kept with no gain yet was read again for this rung (the loop's log, 07:47): the saccade
+that goes ahead of a thing seen moving, by a weight it learns (sections 22 to 34), paid among prey three times
+faster under the rule that asks the gaze to arrive, and not among slow prey. The hunting rooms have that rule
+(the strike on a look within reach). Nothing new is built: the option as it is (the weight born at nothing,
+the slow lesson, `HUNT_EYE_LEAD=1` in experiments/orient_hunt.py, which sets what `LEAD=1` sets in a life from
+birth), on the body with `lead` (section 54; the body's `lead` and the eye's are two things: the rows of the
+eye's are of kind `ahead`).
+
+*The lives.* The three hunters, both rooms, the body with `lead`, with the eye's lead and without, side by side
+(twelve lives; `organic-hunt7-<one|three>-<lead|ahead>-s6..8`; out/bench/orient_hunt7.jsonl); at once, 10 and
+60 minutes; the rows carry the weight.
+
+*Stated before any run*, at 60 minutes.
+1. The weight is learned in a hunting life: above 0.5 in at least two of the three lives with three fast prey
+   (it settled near 1.5 among slow prey looked at from afar; here the picture is not read during a bout, and it
+   may have too few saccades to learn from: that is what this asks).
+2. Three fast prey, both senses: with the eye's lead more prey are caught than without in at least two of three.
+3. One slow prey, both senses: at least as many as without less 0.19 a minute in at least two of three (it did
+   not pay among slow prey; it should not cost).
+4. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model within 0.1 of the life
+   beside it in at least two of three in each room.
+If 2 fails: these prey are as fast as the body and not the three-times-faster prey of section 33, and a look
+within half a metre is not a look from afar; the lead stays on the list, kept, with this rung's reading beside
+it. Nothing about it is changed for this.
