@@ -4871,3 +4871,4 @@ Still Kris's own:
   free (10 GB). **Next**: the draft by knobs (a section "what each knob does": scale, time, depth, pain,
   reward, with the units against neurons), then the Doc; how a slip-taught model is kept from noise
   (literature); read the long examinations and 6,004 living on in the morning.
+- 2026-12-07 22:01 The draft gained section 6, "What each knob does" (time, depth, pain, reward and need, the units), the later sections renumbered and "Next" rewritten for the body that advances; a subagent is applying it to the Doc with out/tmp/docv2/gen.py (do not edit the Doc or the draft until it reports; then check the fonts of the new paragraphs and that the new heading is a heading). References for the new section are not in the list yet (the worm's graded signals and peptides, the fly's types, the depth and trust literature): to add, each opened.
