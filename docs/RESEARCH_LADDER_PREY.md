@@ -3438,3 +3438,17 @@ What would change the plan: if 1 holds and 2 fails, the body is near and does no
 is the strike itself (a gaze within 5 degrees by hearing); that is then the room's fact. If 3 fails, the hold
 is too long for a hunter by sight, and what is missing is what the larva has and this does not (the state
 making hunting more ready; the switching by itself), to be built as such; the two minutes are not shortened.
+
+*A check on one hunter before any life (09:49; out/tmp/diag_57.py, s7, one slow prey, gains at 1, not learning,
+two examination rooms of three minutes for each sense, the cell starting from rest; nothing was mended, no
+number was touched, and this is not a reading of the statements).* The cell runs: its mean activity is 0.81 with
+both senses, 0.68 with the ears off and 0.29 with the camera dark (it is at rest half of the dark time and
+near its ceiling when a call has just come). With both senses the body travels 19.6 m in six minutes where
+`lead` travels 35.1, and makes as many bouts. The catches of these six minutes are counts on one hunter (with
+both senses 5 against 12, ears off 4 against 4, dark 1 against 1) and are not read; they are written down
+because the first is in the direction that statement 4 guards against.
+
+Started 09:49: `organic-hunt6-<one|three>-<lead|state>-s6..8` (out/tmp/tick0950.sh room kind seed; ages 0, 10, 60;
+out/bench/orient_hunt6.jsonl; logs out/bench/orient_hunt6_<room>_<kind>_s<seed>.log; adults kept as
+out/heads/hunt_<room>6_<kind>_prey3f_s<seed>.pkl; the rows carry `state_cell_mean`).
+

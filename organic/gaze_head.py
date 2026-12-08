@@ -265,7 +265,7 @@ class GazeHead:
 
     trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
 
-    def grow_body(self, born=0.33, learn=True, roam=False, lead=False, after=False):
+    def grow_body(self, born=0.33, learn=True, roam=False, lead=False, after=False, state=False):
         """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
         the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
         does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
@@ -293,7 +293,18 @@ class GazeHead:
                      # falls inside the zone). (A second option of that section, `stay`, was a chance written as a formula of
                      # the time since the last call; taken out the same day at Kris's word: giving up a prey has to come
                      # from the circuit, not from a formula chosen for the behaviour. Section 56.)
-                     "after": bool(after), "sacs": None, "eye_went": False}
+                     "after": bool(after), "sacs": None, "eye_went": False,
+                     # (2026-12-08; section 57; Kris: giving up a prey has to be organic) `state`: one cell whose activity
+                     # is the state that holds the body near (the larva's persistent raphe group: Marques et al. 2020).
+                     # While a place stands out on the map its activity rises toward its ceiling (`rise`, a second);
+                     # with nothing standing out it falls by its own decay (`tau`, two minutes: the larva's local
+                     # search, Horstick et al. 2017). One modulatory synapse: the stride of the bouts the body begins
+                     # of itself is the body's stride less the activity's share of it. With it the body's own bouts
+                     # run whenever nothing stands out (the two seconds of `roam` are gone). Both numbers are set
+                     # once and are not to be tuned to a result.
+                     "state": {"x": 0.0, "tau": 120.0, "rise": 1.0, "sum": 0.0, "n": 0} if state else None}
+        if state and self.trunk["roam"] is not None:
+            self.trunk["roam"]["quiet"] = float(self.dt)  # nothing stands out at this step: the body's own rhythm runs
 
     def _body_before(self, room, learn):
         """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
@@ -324,6 +335,11 @@ class GazeHead:
         """Ask the body for a bout, if the stage above calls for one."""
         b, e = self.trunk, self.eye
         b["since"] = 0.0 if getattr(e, "locus", None) is not None else b.get("since", 0.0) + self.dt
+        st = b.get("state")
+        if st is not None:  # the state cell: excited by the map while a place stands out, else falling by itself
+            st["x"] += self.dt * ((1.0 - st["x"]) / st["rise"] if getattr(e, "locus", None) is not None else -st["x"] / st["tau"])
+            st["sum"] += st["x"]
+            st["n"] += 1
         if b.get("after"):
             sc = getattr(e, "sac_count", 0)
             if b.get("sacs") is not None and sc > b["sacs"]:
@@ -361,6 +377,8 @@ class GazeHead:
             b["next"] -= self.dt
             if b["next"] <= 0:
                 turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
+                if st is not None:
+                    go = b["stride"] * (1.0 - st["x"])  # the state's synapse onto the stride of the body's own bouts
                 if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
                     turn, go = 60.0 * b["away"], 0.0
                 b["next"] = float(self.rng.exponential(rm["mean"]))

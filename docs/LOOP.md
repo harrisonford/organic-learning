@@ -5088,4 +5088,17 @@ Still Kris's own:
   `lead` with three), liveon-size96 x3. **Next**: the circuits into prey record 56; the design of the state
   cell with statements before code (it replaces `roam`'s timer as well); hunt5's standing statements (1, 5 for
   `after`, 8, 9, 10, 11) at 60 minutes; 6,004 at 240 more.
+- 2026-12-08 09:49 The circuits of local search are in prey record 56 (worm: a brake released by food-off sensory
+  cells that go on firing, the clock unknown; larva: one persistent group whose activity is the state, which
+  integrates a trigger and decays slowly, and holds locomotion down; fly: unknown cells). **The state cell is
+  designed and built** (prey record 57, design and six statements committed before any code, dd6f346;
+  organic/gaze_head.py `grow_body(state=True)`; kind `state` in experiments/orient_hunt.py = `lead` with the
+  cell in place of `roam`'s two-second timer): one cell, excited by the map while a place stands out (rise one
+  second), falling by itself (two minutes, the larva's), one modulatory synapse onto the stride of the body's
+  own bouts. **The two numbers are set once and are not to be retuned if a statement fails.** A check on one
+  hunter is in 57 (nothing mended). Twelve lives: `organic-hunt6-<one|three>-<lead|state>-s6..8`
+  (out/tmp/tick0950.sh; out/bench/orient_hunt6.jsonl). Running: hunt5 x15, hunt6 x12, liveon-size96 x3.
+  **Next**: hunt5's standing statements (55: 1, 5 for `after`, 8, 9, 10, 11) and hunt6's six (57) at 60
+  minutes, about three hours from now; readers: copy out/tmp/read_hunt4.py to each file (add the kinds
+  `after`, `state` to its order, and `state_cell_mean` to its fields); 6,004 at 240 more.
 
