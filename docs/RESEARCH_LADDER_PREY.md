@@ -3486,7 +3486,7 @@ minute at 60 minutes, the three hunters in order ("-" one row not in when this w
 | one slow prey, camera dark | 0.44, 0.25, 0.44 | 0.25, 0.62, 0.31 | 0.25, 0.50, 0.62 |
 | three fast prey, both senses | 0.69, 1.25, 1.06 | 1.69, 1.12, 1.25 | |
 | three fast prey, ears off | 0.44, 0.44, 0.69 | 1.50, 1.12, 1.00 | |
-| three fast prey, camera dark | 0.38, 0.56, 0.94 | 0.38, -, 0.38 | |
+| three fast prey, camera dark | 0.38, 0.56, 0.94 | 0.38, 0.75, 0.38 | |
 | gaze on the buzzing prey, one prey, both senses; camera dark | 0.31, 0.39, 0.26; 0.55, 0.50, 0.33 | 0.62, 0.57, 0.53; 0.57, 0.60, 0.45 | 0.52, 0.54, 0.54; 0.59, 0.55, 0.46 |
 | metres to the buzzing prey, one prey, camera dark | 1.38, 1.14, 0.86 | 1.65, 1.38, 1.34 | 1.19, 1.30, 1.29 |
 
@@ -3547,3 +3547,63 @@ eye's are of kind `ahead`).
 If 2 fails: these prey are as fast as the body and not the three-times-faster prey of section 33, and a look
 within half a metre is not a look from afar; the lead stays on the list, kept, with this rung's reading beside
 it. Nothing about it is changed for this.
+
+## 57 read (2026-12-08 12:45): the cell holds a state and the body near; the catch falls in the light. Three statements hold, two fail
+
+Twelve lives, all ended, adults kept (out/bench/orient_hunt6.jsonl; out/tmp/read_huntx.py). At 60 minutes, the
+three hunters in order.
+
+| at 60 minutes | `lead` | `state` (the cell in place of the timer) |
+|---|---|---|
+| one slow prey, both senses: caught a minute | 1.25, 1.25, 0.88 | 0.62, 1.00, 0.94 |
+| one slow prey, ears off | 0.69, 0.75, 0.62 | 0.19, 0.62, 0.50 |
+| one slow prey, camera dark | 0.31, 0.50, 0.38 | 0.12, 0.31, 0.62 |
+| three fast prey, both senses | 1.38, 1.81, 1.38 | 1.19, 0.81, 1.06 |
+| three fast prey, ears off | 0.75, 0.88, 1.12 | 0.81, 1.00, 0.94 |
+| three fast prey, camera dark | 0.25, 1.06, 0.88 | 0.56, 0.69, 0.69 |
+| metres to the buzzing prey, one prey, camera dark | 1.43, 1.22, 1.31 | 1.26, 1.04, 1.22 |
+| the cell's mean activity, one prey: both senses, ears off, dark | | 0.82, 0.89, 0.87; 0.78, 0.81, 0.82; 0.60, 0.72, 0.72 |
+| the cell's mean activity, three prey: both senses, ears off, dark | | 0.96, 0.99, 0.96; 0.89, 0.91, 0.89; 0.73, 0.88, 0.83 |
+| metres travelled a minute, both senses: one prey; three prey | 5.1, 4.8, 5.1; 4.9, 5.6, 5.3 | 2.7, 2.9, 3.0; 4.4, 5.6, 4.1 |
+| bouts the body began of itself in its hour: one prey; three prey | 1092, 999, 1054; 400, 583, 633 | 2280, 2313, 2409; 1756, 1917, 1743 |
+| the reflex, the neck alone; the eye's model (one prey, both senses) | 0.95, 0.95, 0.90; 0.96, 0.94, 0.95 | 0.89, 0.95, 0.92; 0.94, 0.95, 0.94 |
+
+*The statements of section 57.*
+1. One slow prey, camera dark, nearer the prey while it buzzes in at least two of three: **holds**, three of
+   three (by 0.09 to 0.18 m).
+2. One slow prey, camera dark, more caught in at least two of three: **fails** (0.12, 0.31, 0.62 against 0.31,
+   0.50, 0.38: one of three).
+3. One slow prey, ears off, at least half of `lead`'s in at least two of three: **holds**, two of three (0.62 and
+   0.50 against halves of 0.38 and 0.31; the first hunter 0.19 against 0.35).
+4. Both senses, each room, at least `lead`'s less 0.19 in at least two of three: **fails in both rooms**, one of
+   three in each (one prey: 0.62, 1.00, 0.94 against 1.25, 1.25, 0.88; three prey: 1.19, 0.81, 1.06 against
+   1.38, 1.81, 1.38).
+5. The cell follows what the animal meets: **holds** (its activity is higher with three prey than with one in
+   three of three, and lower in the dark than in the light in both rooms; with one slow prey the body travels
+   2.7 to 3.0 m a minute against 4.8 to 5.1, three of three).
+6. Nothing unlearned: **holds** (the reflex with the neck alone 0.89 to 1.00, the eye's model 0.93 to 0.96, each
+   within 0.08 and 0.02 of the life beside it).
+
+*Read against the plan.* The cell is a state: it rises with what is met, falls in silence, and holds the body
+near (1, 5). By ear the body is nearer and catches no more (2): section 57 said beforehand that this would mean
+the limit is the strike itself, a gaze within five degrees by hearing, and that is taken as the room's fact.
+**In the light it costs** (4). **The two numbers are not touched.** What the rows show is that I did not build
+what the design says. The design: the state "inhibits locomotion"; the body's own bouts "run whenever nothing
+stands out; the state decides how far such a bout travels". Built: one synapse, onto the stride. The bouts
+themselves, which are turns that carry the head with them, run at their full rhythm in every gap of a
+twentieth of a second with nothing standing out: the body began 2,300 bouts of its own in its hour with one
+prey where `lead` began 1,000, and 1,800 with three prey where `lead` began 400 to 600. The two seconds of
+`roam` had been keeping the body still while the eye held what it had just seen; I called them a stand-in for
+the state and then gave the state no hold on what they were holding. **What the circuit lacks is the state's
+second synapse, onto the rhythm of the body's own bouts** (the need cell has the like of it, onto the rhythm of
+spontaneous saccades): a body in the local state begins few bouts of its own, and those short.
+
+*Before that is built, a diagnostic on the adults kept, expectations written first* (out/tmp/diag_own57.py,
+`organic-diag-own57-s6..8`; both senses, two examination rooms of three minutes each, both rooms' adults, not
+learning). For every bout the body begins of itself: the time since a place last stood out, and whether a prey
+that was within 10 degrees of the gaze just before it is still within 10 degrees just after. Expected: (a) with
+`state` more than half of the body's own bouts begin within two seconds of a place standing out (with `lead`
+none can); (b) with `state`, of the own bouts that begin with a prey within 10 degrees of the gaze, at least a
+third end with it more than 10 degrees away; (c) such bouts (a prey at the gaze when the body turns of itself)
+are at least five times as many with `state` as with `lead`. If (b) or (c) is not so, the turns are not what
+takes the catch, and the second synapse is not built on this evidence.
