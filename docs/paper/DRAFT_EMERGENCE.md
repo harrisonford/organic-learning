@@ -511,7 +511,11 @@ three): in a room this full a prey is often caught soon after a call whether the
 of that kind rates a lying sound (0.10 to 0.15) almost as an honest one (0.11 to 0.22). They are kept as options. One
 mechanism of this family does its job: at dusk, when a noisy picture drowned the ears' call and the head caught more
 with its camera dark than with poor sight, a floor that takes sight's own noise out before the senses meet brings the
-catch back to the dark's level in two hunters of three, with nothing changed in full light or among people (three lives each).
+catch back to the dark's level in two hunters of three, with nothing changed in full light or among people (three lives each). A
+second guards what was already learned: an hour of dusk wears down the eye's model of its own movements (from 0.93
+to 0.69, 0.75 and 0.80), because a noisy picture teaches less while forgetting goes on as before; with the lesson
+and the forgetting both gated by the picture's quality the model is kept (0.92, 0.91, 0.92), and among people
+nothing is lost (0.40 against 0.37 in the dark, three lives each).
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
 spikes, no dendrites and no chemistry of its own; there are six kinds, alike within a kind. A neuron of *C. elegans*

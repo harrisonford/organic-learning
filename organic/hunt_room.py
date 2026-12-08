@@ -36,6 +36,12 @@ BOUT = {"time": 0.3, "rest": 0.2, "turn": 60.0, "advance": 0.3, "noise": 0.1, "e
 
 class HuntRoom(PreyRoom):
     keep_off = 0.25  # a moving prey keeps this far from the head: inside the reach, outside the camera
+    # (2026-12-08 03:05; docs/RESEARCH_LADDER_PREY.md section 49) the prey of a body that goes over the floor: where that
+    # body can go (the open floor, a metre from the walls) and near the head's own height (within 0.15 m: at the
+    # reach's edge that is inside the eye's field with the neck level). In the first world (prey anywhere a person
+    # could stand, 0.8 to 1.7 m up) a prey within reach was outside the eye's field nine times in ten.
+    heights = (HEAD[2] - 0.15, HEAD[2] + 0.15)
+    margin, spawn_margin = BOUT["edge"], BOUT["edge"] + 0.2
 
     def __init__(self, seed=0, reach=0.5, body_gain=(1.0, 1.0), **kw):
         self.head = np.array(HEAD, float)  # this room's own: it moves
@@ -47,6 +53,10 @@ class HuntRoom(PreyRoom):
         self.felt, self.bout_on, self.bumped, self._moved = (0.0, 0.0), False, False, False
         self.bouts, self.travel, self.turned, self.bumps = 0, 0.0, 0.0, 0
         super().__init__(seed=seed, reach=reach, **kw)
+        lo, hi = np.array([self.spawn_margin] * 2), np.array([ROOM[0] - self.spawn_margin, ROOM[1] - self.spawn_margin])
+        for i in range(self.n):  # the first prey were placed by the people's room: bring them onto the open floor
+            self.pos[i] = np.clip(self.pos[i], lo, hi)
+            self._place(i, self.pos[i][0], self.pos[i][1], self.z[i])
 
     # ------------------------------------------------------------------ the body
     def set_head(self, yaw, pitch):

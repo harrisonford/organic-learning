@@ -4930,3 +4930,21 @@ Still Kris's own:
   rests on was in; the machine was at a load of 30 on 16 cores). Running: hunt x9, preygate x3,
   preyplain-s7-dusk, depth4 x6, liveon-size96 x3. **Next**: the hunt's first readings against section 48; the
   gate's statement 2; depth4 (D21); 6,004's first age; a PAPER_DATA_V2 row for the gate when whole.
+- 2026-12-08 03:06 Read: the gate whole (prey record "46 read", a row in PAPER_DATA_V2, a sentence in the draft's
+  reward paragraph: **the Doc does not have it yet**); depth4 so far (RESEARCH_DEPTH "D21, read so far": the
+  route costs, is thinned, and alone carries the place at twice the control; the scaling probes are running
+  inside the three `organic-depth4-on-*` units); 6,004 at its first age (PAPER_DATA_V2, the sizes row). **Stage
+  2a's first lives read at once and after 10 minutes and stopped by name** (prey record 49;
+  out/bench/orient_hunt_world1.jsonl): the body moved and did not arrive, and a diagnostic
+  (out/tmp/diag_hunt.py) showed the world unfit (a prey within reach was in the eye's field 0.09 of the time:
+  heights 0.8 to 1.7 m at half a metre; prey beyond the floor's edge). World mended once in
+  organic/hunt_room.py (prey on the open floor, within 0.15 m of the head's height; organic/prey_room.py reads
+  `heights`, `margin`, `spawn_margin` from the class, checked equal to the committed code); the same
+  diagnostic in the mended world: approach of the right sign (0.79), prey "within reach" mostly by chance and
+  unseen. Started `organic-hunt2-floor|learned|weak-s6..8` (out/tmp/tick0215.sh; out/bench/orient_hunt.jsonl;
+  read with out/tmp/read_hunt.py), section 48's five statements unchanged. A literature search is out
+  (pursuit of prey that pauses, a remembered place on the map, seeing during one's own bouts, prey beside or
+  behind, speed): its answer goes to the prey record with [V]/[S]; nothing is built from it before a design
+  with statements. Running: hunt2 x9, depth4-on x3 (probes), liveon-size96 x3. **Next**: hunt2 against
+  section 48 (ages 0, 10, 30, 60); D21's statement 2, then the draft's depth paragraph and the Doc; 6,004 at
+  120 more.

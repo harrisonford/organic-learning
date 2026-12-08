@@ -30,6 +30,8 @@ PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2
 
 class PreyRoom(SimRoom):
     keep_off = 0.8  # metres a moving prey keeps from the head (a room with a body that advances sets it under its reach)
+    heights = PREY["height"]  # where prey fly, metres above the floor
+    margin, spawn_margin = 0.5, 0.7  # how near the walls a prey goes, and how near it appears
     def __init__(self, seed=0, n_prey=3, sounding=0.5, H=72, W=132, reach=2.5, hold=1.0, fovea=5.0, rule="hold", speed=1.0, decoy=False, size=1.0, light=1.0, **kw):
         self.prng = np.random.default_rng(seed + 9_100)  # the prey's own stream of chance
         self.share, self.reach, self.hold, self.fov = float(sounding), float(reach), float(hold), float(fovea)
@@ -52,7 +54,7 @@ class PreyRoom(SimRoom):
         self.light, self.lrng = float(light), np.random.default_rng(seed + 9_200)
         super().__init__(seed=seed, n_people=n_prey, H=H, W=W, **kw)
         n = self.n
-        self.z = self.prng.uniform(*PREY["height"], n)
+        self.z = self.prng.uniform(*self.heights, n)
         self.sounds = self.prng.random(n) < self.share  # which prey buzz when they move
         self.vel = np.zeros((n, 3))
         self.bout, self.rest = np.zeros(n), self.prng.uniform(*PREY["rest"], n)
@@ -95,10 +97,10 @@ class PreyRoom(SimRoom):
 
     def _spawn(self, i):
         for _ in range(50):
-            g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
+            g = np.array([self.prng.uniform(self.spawn_margin, ROOM[0] - self.spawn_margin), self.prng.uniform(self.spawn_margin, ROOM[1] - self.spawn_margin)])
             if np.linalg.norm(g - self.head[:2]) > 1.0:
                 break
-        self.pos[i], self.z[i] = g, float(self.prng.uniform(*PREY["height"]))
+        self.pos[i], self.z[i] = g, float(self.prng.uniform(*self.heights))
         self.sounds[i] = self.prng.random() < self.share
         self.colour[i] = self._colour()
         self.bout[i], self.rest[i], self.held[i] = 0.0, float(self.prng.uniform(*PREY["rest"])), 0.0
@@ -115,7 +117,7 @@ class PreyRoom(SimRoom):
             if self.bout[i] > 0:
                 self.bout[i] -= DT
                 p = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) + self.vel[i] * DT
-                lo, hi = np.array([0.5, 0.5, PREY["height"][0]]), np.array([ROOM[0] - 0.5, ROOM[1] - 0.5, PREY["height"][1]])
+                lo, hi = np.array([self.margin, self.margin, self.heights[0]]), np.array([ROOM[0] - self.margin, ROOM[1] - self.margin, self.heights[1]])
                 out = (p < lo) | (p > hi)
                 self.vel[i][out] *= -1.0  # it turns at a wall
                 p = np.clip(p, lo, hi)
@@ -142,7 +144,7 @@ class PreyRoom(SimRoom):
             self.talker = moving[0] if moving else -1
             if self.decoy and self.talker >= 0:
                 for _ in range(50):
-                    g = np.array([self.prng.uniform(0.7, ROOM[0] - 0.7), self.prng.uniform(0.7, ROOM[1] - 0.7)])
+                    g = np.array([self.prng.uniform(self.spawn_margin, ROOM[0] - self.spawn_margin), self.prng.uniform(self.spawn_margin, ROOM[1] - self.spawn_margin)])
                     if np.linalg.norm(g - self.head[:2]) > 1.0:
                         break
                 self.pos[self.n] = g

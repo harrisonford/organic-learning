@@ -1159,3 +1159,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   half a metre) is built and checked; no head has lived in it: **nothing to say yet**. *The Doc* holds the
   knobs section's references (39 entries, one a paragraph) and the corrected wording; images and captions
   untouched; the rendered pages were not looked at.
+- **2026-12-08 03:06 (prey record "46 read", 49; RESEARCH_DEPTH "D21, read so far"; PAPER_DATA_V2).** *The gate on
+  the teacher*: all three statements hold (the second in two of three). **May be said** as in the draft's new
+  sentence: gated by the picture's quality, the eye's model is kept through an hour of dusk (0.92, 0.91, 0.92
+  against 0.69, 0.75, 0.80) at no cost among people. **With it**: one adult of three does not hunt as before
+  when put back, and there the loss is on the hearing side, which the gate does not guard. *Depth on the
+  standard head*: the route costs (0.33 against 0.40) and is thinned; **new: the route alone carries the
+  sound's place at twice the control**. The draft's paragraph still gives the earlier head's numbers: **to be
+  rewritten when the scaling is read, not before**. *6,004 units, two hours into the ears' life*: 0.07, 0.08,
+  0.45; no statement for this age; **nothing to say until 120 and 240 minutes more**. *Stage 2a*: the first
+  world was unfit (my fault in setting it: prey flew where no floor-bound body's eye could hold them, and went
+  where the body could not); mended once before any life in it; **nothing about hunting with a body may be
+  said yet**. The gains of the body's commands are learned in minutes (0.99 to 1.04), which may be said only
+  as a check that the lesson works.

@@ -2535,3 +2535,77 @@ What I do not know and will read: whether the eye can keep a prey that is half a
 degrees (a prey there crosses it in one or two steps when it moves); how often the body's turns leave the neck
 at its stop; whether a head that advances unteaches its sound map (the lessons are written in the head's
 columns, and the head now moves through the room between a sight and its sound).
+
+
+## 46 read: all three statements hold; the gate keeps what was learned through dusk (2026-12-08 02:57)
+
+- **(1) holds, three of three**: the eye's model after an hour of dusk 0.92, 0.91, 0.92 with the gate (0.93,
+  0.95, 0.94 as the hour began); without it 0.69, 0.75 (read earlier) and 0.80 (s7, side by side).
+- **(2) holds, two of three**: put back in full light the catch with both senses is 1.75, 1.06, 2.56 a minute
+  beside 1.88, 2.31, 2.12 for the copies that lived their hour in full light (-0.13, -1.25, +0.44). The adult
+  that does not come back (s7) catches 2.19 with its ears off and 1.06 with both senses, and the same 1.06
+  without the gate: what dusk left wrong in that adult is on the hearing side, which this gate does not
+  guard (it gates the eye's model and the reflex). Not followed further here; noted.
+- **(3) holds** (section "46 read so far": 0.40 beside 0.37 in the dark among people, controls 0.07 and 0.09).
+- At dusk itself nothing is gained, as said beforehand: 0.94, 0.94, 0.75 a minute with both senses.
+- *What may be said*: a lesson and a forgetting both gated by the quality of the picture keep a calibration
+  through an hour in which the picture cannot teach, at no cost where it can. An option, off in the standard
+  head (`TEACH_GATE=1`); added to "kept with no gain yet" only in the sense that the standard life never meets
+  dusk.
+
+
+## 49. The first hunting lives, and a world that was not fit for them (2026-12-08 03:02)
+
+*Read at once and after 10 minutes* (nine lives, out/bench/orient_hunt_world1.jsonl; out/tmp/read_hunt.py), caught
+a minute with both senses, s6 / s7 / s8:
+
+| | at once | after 10 min |
+|---|---|---|
+| the floor (no body) | 0.06 / 0.25 / 0.12 | 0.12 / 0.12 / 0.06 |
+| the body, gains learned | 0.25 / 0.25 / 0.31 | 0.06 / 0.31 / 0.44 |
+| the body, gains left at a third | 0.25 / 0.25 / 0.31 | 0.12 / 0.38 / 0.31 |
+
+- Statement 1 as far as read: the floor is under 0.3 in three of three. Statement 2: above the floor at once in
+  two of three, by one to four prey in sixteen minutes, which is nothing to rest on.
+- The gains were learned at once (0.99 to 1.04 of the true ones after ten minutes, both of them, three of
+  three); the body travels 4 to 7 m a minute with them and 1.8 to 2.7 without. The eye's model and the reflex
+  are where they were (0.90 to 0.94; 0.94 to 0.97). The neck was at its stop none of the time.
+- **And the nearest prey stays 1.1 to 1.3 m away, body or no body.** The body moves and does not arrive.
+
+*Why, read on one adult with its gains at one* (out/tmp/diag_hunt.py, nine minutes, three rooms):
+- The approach has the right sign: a prey standing at the map's locus is nearer two seconds later in 0.70 of
+  1,415 cases (1.07 m, then 0.82 m at the median).
+- A prey is within reach 0.12 of the time, **and is then inside the eye's field 0.09 of the time**: the gaze is
+  45 degrees off it in bearing and 27 in height at the median, on it in both never. A prey that flies between
+  0.8 and 1.7 m, half a metre from a head at 1.2 m, is up to 45 degrees above or below it.
+- The body is at the edge of the open floor half of the time (0.51), pushing (630 to 930 stopped steps in three
+  minutes): the prey go to half a metre from the walls and the body to a metre.
+
+So the world asked for something no body that moves over a floor can do, and what the head does in it says
+little about the head. This is a fault of the world as I set it in section 47, found by reading where the
+prey are when they are near; it is not a result about hunting. The nine lives were stopped by name at their
+second examination. **Statements 3 to 5 were not read in that world and are not counted either way.**
+
+*The world, mended once, for the reason above and before any life in it* (organic/hunt_room.py):
+- the prey of this room keep to the floor the body can reach (a metre from the walls; they appear 1.2 m from
+  them);
+- and fly within 0.15 m of the head's height (1.05 to 1.35 m): at the reach's edge that is 17 degrees up or
+  down, inside the eye's field with the neck level.
+Nothing else is changed (reach, bouts, the rule of catching, the prey's speeds and rests); the prey room of
+stage 1 is as it was (checked again against the committed code). The five statements of section 48 stand as
+written and are read in this world.
+
+*The mended world read the same way before any life in it (03:05; out/tmp/diag_hunt2.log, the same adult, nine
+minutes).* A prey at the locus is nearer two seconds later in 0.79 of 857 cases (1.43 m, then 1.17 m). A prey
+is within reach 0.17 of the time and is then inside the eye's field 0.12 of the time, the gaze 92 degrees off
+it in bearing at the median and 14 in height. Three prey on twelve square metres are within half a metre of
+any point about 0.18 of the time by chance: **most of the time a prey is "within reach" it has wandered there
+from the side or from behind and the head does not know.** Four prey caught in nine minutes. The world is no
+longer unfit (what is near can be seen if it is looked at); what is left is the head's: it advances only while
+something is seen changing or heard (a prey rests 0.3 to 2.5 s between its bouts, and a resting prey is nothing
+to this eye), it goes 0.1 to 0.2 m/s where the prey goes 0.3 to 1.0 in its bouts, and it does not notice what
+is beside it. The nine lives are started in this world as designed (`organic-hunt2-floor|learned|weak-s6..8`,
+out/bench/orient_hunt.jsonl), the five statements of section 48 unchanged; nothing is added to the head before
+they are read. What the diagnostic points to, as questions for after: a place on the map that outlasts the
+change that wrote it (the hunt going on toward where the prey was seen), and an eye that answers to a thing
+and not only to a change.

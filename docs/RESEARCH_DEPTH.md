@@ -1516,3 +1516,29 @@ PubMed or PMC page; generic queries) and read the claim against the page. All [V
   slow swim; the word "J-turn" is not in it (it is McElligott & O'Malley 2005, Brain Behav Evol 66:177).
 - Ernst & Banks 2002, Nature 415:429: two senses weighted by their reciprocal variances. Not cited yet (for
   the worth of a sense, when a rule for it holds).
+
+
+### D21, read so far (2026-12-08 03:05)
+
+Gaze on the talker in the dark, three lives each, side by side (logs orient_gaze_depth4_*.log):
+
+| | s90 | s91 | s92 | mean |
+|---|---|---|---|---|
+| without the route | 0.39 | 0.41 | 0.40 | 0.40 |
+| with the route (64 units between) | 0.36 | 0.29 | 0.35 | 0.33 |
+| the same adults, the route through the units cut | 0.35 | 0.40 | 0.36 | 0.37 |
+| the same adults, the direct route cut | 0.20 | 0.17 | 0.17 | 0.18 |
+| controls (ears in another room) | 0.08 / 0.07 | 0.08 / 0.08 | 0.07 / 0.07 | |
+
+- **(1)**: the lives with the route are not above those without, as stated, but the means are not within 0.05:
+  **the route costs** (0.33 against 0.40; each of the three under its pair). As written the statement fails
+  in its second half; the paper's sentence (the longer route never did anything the direct one did not)
+  stands and is, if anything, too mild for this head.
+- **(3) holds**: the route's synapses onto the map at birth and at the end 1,088 to 799, 1,062 to 846, 1,055 to
+  926 (three of three thinned; the direct route 436 to 391, 428 to 363, 419 to 398). No unit between died. The
+  route's summed weight is three to four times the direct one's (28 to 33 against 7.5 to 9.4).
+- **New on this head**: with the direct route cut the adults still orient at 0.17 to 0.20, twice their
+  controls, in three of three. On the head of draft 1 the units between told the sound's place at chance; with
+  the sound's map in the head's coordinates the route through them carries the place, worse than the direct
+  route does. It is a second, poorer copy, and adding it to the first costs.
+- (2) waits for the weights scaled (x0 read: 0.40, 0.37, 0.35).
