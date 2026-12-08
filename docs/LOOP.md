@@ -5219,4 +5219,19 @@ Still Kris's own:
   next: satiety and locomotion (the need's synapse onto the body). Running: hunt9 x9 (three prey, about 17:45),
   hunt10 x12 (about 19:00), hunt11 x9 (about 19:30), liveon-size96 x3. **Next**: hunt9's second room against
   60; start hunt11's second room; hunt10 against 62; hunt11 against 64; 6,004 at 240 more.
+- 2026-12-08 16:58 The literature on the fed state and locomotion is in prey record 65 ([V]/[S]; a fed larva swims
+  smaller and less often and hunts a third as much, and does not stop; two things by different cells: the
+  senses' pull, which this head's need cell has, and the animal's own moving about, which it lacked). **The
+  need cell's two synapses onto the body's own bouts are designed (four statements committed before any code,
+  b72614a) and built** (`need_w` of the trunk; `HUNT_NEED_BODY=1`; rows of kind `rests`); smoke-tested; **not
+  started**: `tick1700.sh <one|three> <tires|rests> <seed>` → units `organic-hunt12-...`,
+  out/bench/orient_hunt12.jsonl, when memory allows. **Stopped by name to keep memory above the floor** (3.4 GB
+  available and falling with 33 lives): `organic-hunt10-one-standard-s6..8` (the same hunter runs as
+  `organic-hunt11-one-standard-s6..8`, whose rows are to be read for 62's statements with one slow prey) and
+  `organic-hunt9-three-floor-s6..8` (the standing head with a store among three fast prey: no statement was
+  made for it; its rows at once and at ten minutes stay). Running: hunt9 x6 (three prey, fed and cut, about
+  17:45), hunt10 x9, hunt11 x9, liveon-size96 x3; 4.8 GB available. **Next, in this order as memory frees**:
+  hunt9's second room against 60's statement 5; start `organic-hunt11-three-<standard|sees|tires>-s6..8`
+  (tick1640.sh three ...); start hunt12 (one slow prey first); hunt10 against 62; hunt11 against 64; 6,004 at
+  240 more.
 

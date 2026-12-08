@@ -4179,3 +4179,10 @@ need's two synapses onto the body (`rests`), side by side, both rooms; the `rest
 If 1 fails in a room where the store is near full, the body's own bouts are too small a share of what it does
 there (the hunt's bouts are called by the map, and the need reaches those only through the map's level), and
 that share is read before anything is added.
+
+*Built and smoke-tested (16:58; one minute of life and short examinations on one hunter, the output deleted; it
+runs, nothing mended, not a reading).* The two synapses are in organic/gaze_head.py (the trunk's `need_w`:
+pace and stride), switched on by `HUNT_NEED_BODY=1` in experiments/orient_hunt.py; the rows' kind is `rests`.
+The lives (out/tmp/tick1700.sh room label seed; out/bench/orient_hunt12.jsonl; units
+`organic-hunt12-<one|three>-<tires|rests>-s6..8`) start when the machine has room.
+

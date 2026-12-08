@@ -376,11 +376,18 @@ class GazeHead:
             b["eye_went"] = False
         rm, own = b.get("roam"), False
         if rm and loc is None and not turn and b["since"] >= rm["quiet"]:  # nothing calls it: a bout of its own
-            b["next"] -= self.dt * ((1.0 - st["x"]) if (st is not None and st.get("rhythm")) else 1.0)
+            # (2026-12-08; section 65) the need cell's two synapses onto the body's own bouts (`need_w` of the trunk; absent:
+            # none): its departure from half activity moves their pace and their stride by as much; hungry, sooner and
+            # longer; fed, later and shorter (the larva's: Johnson et al. 2020). It never stops them.
+            nw_, hg_ = b.get("need_w"), getattr(e, "hunger", None)
+            need_pace = 1.0 + nw_["pace"] * (float(hg_) - 0.5) if (nw_ and hg_ is not None) else 1.0
+            need_stride = 1.0 + nw_["stride"] * (float(hg_) - 0.5) if (nw_ and hg_ is not None) else 1.0
+            b["next"] -= self.dt * ((1.0 - st["x"]) if (st is not None and st.get("rhythm")) else 1.0) * need_pace
             if b["next"] <= 0:
                 turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
                 if st is not None:
                     go = b["stride"] * (1.0 - st["x"])  # the state's synapse onto the stride of the body's own bouts
+                go = go * need_stride
                 if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
                     turn, go = 60.0 * b["away"], 0.0
                 b["next"] = float(self.rng.exponential(rm["mean"]))

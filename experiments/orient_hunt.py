@@ -46,6 +46,8 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the eye's sustained chann
 LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
+    if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
+        h.trunk["need_w"] = {"pace": 1.0, "stride": 1.0}
 
 
 def exam(stage, clamp=None, senses=3):
@@ -133,7 +135,7 @@ for a in AGES:
     LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts
     age = a
     exam(f"after {a:g} min")
-if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard"):  # the need held high and low in the same adult (both senses)
+if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard", "rests"):  # the need held high and low in the same adult (both senses)
     exam(f"after {age:g} min, need 0.9", clamp=0.9, senses=1)
     exam(f"after {age:g} min, need 0.1", clamp=0.1, senses=1)
 if os.environ.get("HUNT_KEEP"):  # the adult kept for later readings (out/heads is not in git)
