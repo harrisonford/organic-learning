@@ -4863,3 +4863,11 @@ Still Kris's own:
   next round; pain on the standard head; how a slip-taught model is kept from noise (literature).
 - 2026-12-07 20:45 Started the pain knob on the standard head as it stands: organic-pain4-learned-s70..72 (RANGE=1) and organic-pain4-fixed-s70..72 (JOINT=1), out/tmp/tick2050.sh; three statements in PAPER_DATA_V2.
 - 2026-12-07 21:27 The Doc brought to the draft again (one guarded batch: the abstract, the swap's paragraph with the four adults in three orders, a new paragraph on reaction times, the sizes with the large head's two hours more); the generator finds nothing left. The swap's row in PAPER_DATA_V2 is whole (four adults, all four statements hold).
+- 2026-12-07 21:59 Read the pain knob on the standard head (all three statements hold: fatigued 0.015 against
+  0.13, the bearing the same; PAPER_DATA_V2, PUBLISH). Started the worth of a sense with a longer
+  examination (prey record 44, three statements): `organic-preylong-plain-s6..8-as-raised`, `-decoy` and
+  `organic-preylong-over-s6..8-as-raised`, `-decoy` (out/tmp/tick2200.sh `<seed> "<world>" plain|over
+  [TRUST=over]`; TEST_MIN=8; about three hours). Running besides: liveon 6,004 x3. The machine is otherwise
+  free (10 GB). **Next**: the draft by knobs (a section "what each knob does": scale, time, depth, pain,
+  reward, with the units against neurons), then the Doc; how a slip-taught model is kept from noise
+  (literature); read the long examinations and 6,004 living on in the morning.

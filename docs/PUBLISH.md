@@ -1134,3 +1134,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   said as a mechanism that keeps a noisy sight from drowning hearing, with no cost read in full light or
   among people.** *The worth of a sense*: three rules, none meeting its statements; **a limit: the head does
   not weigh its senses**; the rules are kept as options.
+- **2026-12-07 21:59 (docs/PAPER_DATA_V2.md: the swap counterbalanced; pain).** *The swap, four adults in three orders
+  of rooms*: all four statements hold (twelve runs of twelve back by 120 minutes; the order does not set the
+  pace; wires put back: the other way at once and thirty minutes later). **May be said as written in the
+  draft.** *Pain on the standard head*: with the range where the neck begins to follow learned from the
+  joint's fatigue, the neck is fatigued 0.015 of the time against 0.13 with the range fixed, for the same
+  bearing (0.39 against 0.41). **May be said: a felt joint teaches the head to spare its neck at no cost in
+  orienting.** *With it*: the range runs to the end of what it is allowed.

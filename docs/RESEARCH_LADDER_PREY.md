@@ -2284,3 +2284,18 @@ Statement 1 of section 41 fails in three of three (twice by 0.01 of its margin),
   before any rule is changed again.
 - I stop changing the rule here. It is kept as built (`TRUST=over`), an option, in the list of things kept
   with no gain yet; the standard head has no weighing of its senses, and the paper says so as a limit.
+
+## 44. The worth of a sense read with an examination four times as long (2026-12-07 21:59)
+
+Section 43 ended on the measure: a reading of sixteen minutes moves by half a prey a minute by itself, and
+the statements were finer than that. Nothing in any rule is changed. The third version (`TRUST=over`) and
+the head without it are read again on the three hunters, among decoys and among honest prey, with every
+examination eight minutes a room in place of two (64 minutes; a reading should then move by about a quarter
+of a prey a minute), at once, after 60 minutes, and put back (`organic-preylong-*`, out/tmp/tick2200.sh,
+out/bench/orient_prey_senses_long_plain.jsonl and `_over.jsonl`; about three hours a copy).
+*Stated before*: (1) among decoys at 60 minutes the copy with the option catches at least 0.4 a minute more
+with both senses than the copy without it, in at least two adults of three; (2) and is within 0.4 of its own
+catch with ears off, in at least two of three; (3) among honest prey at 60 minutes the copy with the option
+is not more than 0.4 a minute under the copy without it, in at least two of three. If (1) holds and (3)
+holds the rule is worth keeping for the next rung; if (1) fails the rule does not free the head from a liar
+and is kept only as a record.
