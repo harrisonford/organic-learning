@@ -3452,3 +3452,25 @@ Started 09:49: `organic-hunt6-<one|three>-<lead|state>-s6..8` (out/tmp/tick0950.
 out/bench/orient_hunt6.jsonl; logs out/bench/orient_hunt6_<room>_<kind>_s<seed>.log; adults kept as
 out/heads/hunt_<room>6_<kind>_prey3f_s<seed>.pkl; the rows carry `state_cell_mean`).
 
+## 55 and 57, read so far (2026-12-08 10:51): ten minutes; no statement judged
+
+Both sets are for 60 minutes. At ten (out/bench/orient_hunt5.jsonl and orient_hunt6.jsonl; reader
+out/tmp/read_huntx.py `"<stage>" <fields> <file>`), prey caught a minute, the three hunters in order; "-" not in.
+
+| ten minutes | `roam` | `lead` | `after` (set 55) | `lead` (set 57) | `state` (set 57) |
+|---|---|---|---|---|---|
+| one slow prey, both senses | 0.88, 0.69, 0.69 | 0.88, 0.75, 1.25 | 0.62, 1.12, 1.31 | 1.62, 1.19, 1.00 | 0.75, 0.69, 1.06 |
+| one slow prey, ears off | 0.44, 0.31, 0.38 | 0.56, 0.50, 0.81 | 0.31, 0.62, 0.94 | 1.06, 0.75, 0.62 | 0.38, 0.50, 0.38 |
+| one slow prey, camera dark | 0.44, 0.38, 0.38 | 0.38, 0.25, 0.44 | 0.31, 0.44, 0.62 | - | - |
+| three fast prey, both senses | 0.44, 1.00, 1.00 | 1.50, 1.62, 1.44 | | 1.38, -, 1.19 | 1.06, 1.44, 1.12 |
+| three fast prey, ears off | 0.31, 0.50, 0.75 | 1.00, 1.12, 1.56 | | - | - |
+
+The state cell's mean activity in the examinations with both senses: 0.88, 0.87, 0.91 with one prey and 0.94,
+0.98, 0.96 with three; with one prey and both senses the body with the cell travels 2.6, 2.5, 2.9 m a minute
+where `lead` beside it travels 5.2, 4.9, 4.8. At this age the body with the cell catches less in the light
+than `lead` beside it with one slow prey (both senses in two of three, ears off in three of three): the
+direction statements 3 and 4 of section 57 are there to catch. **Nothing is touched**; the reading is at 60
+minutes, and by section 57 a failure there is read as something the circuit lacks, not as a number to move.
+Two lives of `lead` with the same hunter and room differ here by up to 0.74 a minute at ten minutes (0.88 and
+1.62): the noise any difference has to clear.
+

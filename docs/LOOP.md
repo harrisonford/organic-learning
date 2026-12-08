@@ -5101,4 +5101,11 @@ Still Kris's own:
   **Next**: hunt5's standing statements (55: 1, 5 for `after`, 8, 9, 10, 11) and hunt6's six (57) at 60
   minutes, about three hours from now; readers: copy out/tmp/read_hunt4.py to each file (add the kinds
   `after`, `state` to its order, and `state_cell_mean` to its fields); 6,004 at 240 more.
+- 2026-12-08 10:51 hunt5 and hunt6 at ten minutes (prey record "55 and 57, read so far"; no statement judged; reader
+  out/tmp/read_huntx.py "<stage>" <fields> <file>). The state cell is active 0.87 to 0.98 of its range in the
+  light and halves the body's travel; at ten minutes it catches less than `lead` beside it with one slow prey in
+  the light. Nothing touched (57: the two numbers are not retuned). Memory 3.7 GB available with 27 lives
+  (about 240 MB a unit; hunt5's fifteen end within the half hour). Running: hunt5 x15 (in their last
+  examination), hunt6 x12, liveon-size96 x3. **Next**: hunt5 at 60 minutes against 55's standing statements
+  (1, 5 for `after`, 8, 9, 10, 11); hunt6 at 60 against 57's six; 6,004 at 240 more.
 
