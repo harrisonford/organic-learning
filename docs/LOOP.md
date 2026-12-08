@@ -4862,3 +4862,4 @@ Still Kris's own:
   adult; then the draft by knobs (Kris's scope: a section a knob, reaction times in "time") and the Doc's
   next round; pain on the standard head; how a slip-taught model is kept from noise (literature).
 - 2026-12-07 20:45 Started the pain knob on the standard head as it stands: organic-pain4-learned-s70..72 (RANGE=1) and organic-pain4-fixed-s70..72 (JOINT=1), out/tmp/tick2050.sh; three statements in PAPER_DATA_V2.
+- 2026-12-07 21:27 The Doc brought to the draft again (one guarded batch: the abstract, the swap's paragraph with the four adults in three orders, a new paragraph on reaction times, the sizes with the large head's two hours more); the generator finds nothing left. The swap's row in PAPER_DATA_V2 is whole (four adults, all four statements hold).
