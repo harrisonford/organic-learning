@@ -4363,3 +4363,13 @@ longest time the eye was held by a place inside the zone with no prey within 10 
 Whatever these say the latch stays in the hunter (section 62). If 5 fails, what ends a look is the next thing to
 be found in the animals, and is not replaced by a timer meanwhile. If 4 fails with 1 to 3 holding, the eye sees
 the resting prey and the body does not close on it, and that is read in the last half metre.
+
+*Built and smoke-tested (19:34; two minutes of life and examinations of thirty seconds on one hunter, the output
+deleted; it runs, nothing mended, not a reading).* The latch is in organic/gaze_head.py (`h.spot = {"zone":
+True}`), switched on by `HUNT_SPOT=zone` in experiments/orient_hunt.py (`HUNT_SPOT=1` is the whole-map reference
+of section 64); the hour's `longest_hold_on_nothing_s` is in the rows' `life_so_far`. Seen in the smoke test and
+written down only as the sign that it is connected: a still prey at the gaze marked on 0.66 and 0.82 of the
+steps, and with the ears off the eye driven 0.02 times a second at once (the whole-map cell: about once a
+second). The lives (out/tmp/tick1935.sh room label seed; `organic-hunt13-<one|three>-<standard|latch>-s6..8`;
+out/bench/orient_hunt13.jsonl) start when the paper's lives leave room.
+

@@ -501,6 +501,22 @@ class GazeHead:
             # picture whether or not the thing moves; nothing is remembered. It enters the map as the inborn
             # answer to a face does (organic/orient.py `spot_f`): its departure from the sites' own slow average in
             # units of their spread, 0 to 1. Shut while the neck or the body moves; it does not teach the ears.
+            if sp.get("zone"):
+                # (2026-12-08; section 66) the latch at the fovea: the cells speak only at the fixation zone's sites, and
+                # only while latched. Set when a saccade the map called has landed (the arrival by movement); wiped by
+                # a saccade of the eye's own. The neck's and the body's movements do not wipe it.
+                mv_ = float(np.linalg.norm(e.v)) >= 5.0 or getattr(e, "sac_left", 0.0) > 1e-9
+                sc_ = getattr(e, "sac_count", 0)
+                if sc_ < sp.get("sacs", sc_):
+                    sp["sacs"] = sc_  # the count was set back (an examination's copy)
+                if mv_:
+                    if sc_ > sp.get("sacs", sc_):
+                        sp["pending"] = True  # a called saccade is under way
+                    elif not sp.get("pending"):
+                        sp["on"] = False  # a saccade nothing called
+                elif sp.get("pending"):
+                    sp["on"], sp["pending"] = True, False
+                sp["sacs"] = sc_
             if e.vision and not neck_busy:
                 gy_, gx_ = e.cell_dx.shape
                 if "offs" not in sp:
@@ -518,6 +534,11 @@ class GazeHead:
                 sp["mean"] += 0.002 * (float(c_.mean()) - sp["mean"])
                 sp["var"] += 0.002 * (float(((c_ - sp["mean"]) ** 2).mean()) - sp["var"])
                 e.spot_f = np.clip((c_ - sp["mean"]) / (3.0 * np.sqrt(sp["var"]) + 1e-6), 0.0, 1.0).astype(np.float32)
+                if sp.get("zone"):
+                    if sp.get("on"):
+                        e.spot_f = e.spot_f * ((np.abs(e.cell_dx) <= e.fovea) & (np.abs(e.cell_dy) <= e.fovea)).ravel()
+                    else:
+                        e.spot_f = 0.0
             else:
                 e.spot_f = 0.0
         e.busy = neck_busy and not (self.follow == "smooth" and (e.hearing or self.eye_free))

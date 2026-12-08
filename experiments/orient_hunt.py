@@ -39,11 +39,13 @@ if os.environ.get("HUNT_STORE") == "1":  # (section 60) the store and the need c
 if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1":
     KIND = "fed"  # with a store the row is named by HUNT_LABEL below
 KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
-if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the eye's sustained channel; HUNT_HABIT=1: and the site that tires (5 s, back in 10 s)
+if os.environ.get("HUNT_SPOT") == "zone":  # (section 66) the latch at the fovea: the hunter's
+    h.spot = {"zone": True}
+if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot cell, a reference only; HUNT_HABIT=1: and the site that tires (5 s, back in 10 s)
     h.spot = {}
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
-LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0}
+LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
     if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
@@ -130,8 +132,18 @@ exam("at once")
 age = 0.0
 for a in AGES:
     room = G.Room(seed + 800 + int(a))
+    hold_ = 0
     for _ in range(int((a - age) * 60 / DT)):
         h.step(room, learn=True)
+        # (section 66) the eye held by a place inside its fixation zone with no prey within 10 degrees of the gaze
+        lc_ = getattr(h.eye, "locus", None)
+        if lc_ is not None and abs(lc_[0]) <= h.eye.fovea and abs(lc_[1]) <= h.eye.fovea:
+            Pl_ = room.people_from_head()
+            near_ = any(np.hypot((Pl_[i][0] - h.eye.yaw + 180) % 360 - 180, Pl_[i][1] - h.eye.pitch) <= 10.0 for i in range(room.n) if room.gone[i] <= 0)
+            hold_ = 0 if near_ else hold_ + 1
+        elif not getattr(room, "bout_on", False):
+            hold_ = 0
+        LIFE["longest_hold_on_nothing_s"] = max(LIFE["longest_hold_on_nothing_s"], hold_ * DT)
     LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts
     age = a
     exam(f"after {a:g} min")
