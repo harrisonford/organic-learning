@@ -3350,3 +3350,91 @@ often, how much turn, whether a stride). Staying near and giving up are then wha
 falls; nothing computes a chance from a clock. What is learned, if anything, has to be the strength of a
 synapse changed by a local rule, not an averaged interval. Given parts are to be few, each a property of a cell
 or a synapse, with the animal it is taken from named.
+
+*The circuits, back at 09:40* (a search agent, generic queries; [V] it read the sentence in the text or abstract,
+[S] a snippet or a press piece; I have opened none myself). Hills 2004 and Gray 2005 were read as abstracts,
+Marques 2020 as abstract and figure legends.
+
+- *The worm.* When food is gone, food-off sensory cells of two kinds (chemosensory, among them AWC and ASK, and
+  mechanosensory), which release glutamate, each alone "can ... drive full local search behavior by suppressing
+  either AIA or ADE", through a slow inhibitory receptor (MGL-1): the search is the release of a brake, and it
+  needs the sensory cells' activity all along (silencing them for 30 s nearly halves the reorientations). Over
+  40 minutes "ASK becomes less active and AIA becomes more active", and the same sensory drive calls fewer
+  reorientations late than early. **What carries the fifteen minutes is not known**: "the nature of the
+  additional clock is unknown" (Lopez-Cruz et al. 2019 [V]). Only reorientations change, not speed. Half of the
+  animals switch in one step, half do not. AIB stays active "for several minutes after odour removal"
+  (Chalasani et al. 2007 [V]). Experience: the edges of food met 5 to 25 minutes before change the search's
+  intensity (a fifth to a quarter fewer turns), through cells that detect food falling and rising, dopamine,
+  and its receptors on a sensory cell and on first interneurons; CREB in two interneurons sets how fast this is
+  learned (Calhoun et al. 2015 [V]). Dopamine's part differs between the three studies (needed for turning:
+  Hills et al. 2004 [V]; no effect: Lopez-Cruz et al. 2019 [V]; fewer turns: Calhoun et al. 2015 [V]).
+- *The fish larva.* Two states that last minutes. In one "the animal inhibits locomotion and promotes hunting,
+  generating small, localized trajectories"; the other is the reverse. A group of cells in the dorsal raphe
+  has "persistent activity" through the first; in the authors' model "the state signal integrates the trigger
+  signal, and then undergoes a slow linear decay back to baseline", and the cells' peak activity goes with how
+  long the state lasts. **The states switch without prey**; eating "weakly promotes" the local one, light after
+  darkness strongly (Marques et al. 2020 [V]). The longer a larva has been exploring, the less often it begins a
+  hunt (Johnson et al. 2020 [V]). After the light goes, a local search of "about 2 min", then outward swimming
+  (Horstick et al. 2017 [V]). No paper was found on a larva's search after a capture, with cells named.
+- *The fly.* Taste cells start the search; what holds it is path integration, "its underlying neural basis
+  remains unknown" (Corfas et al. 2019 [V]); it ends with one very long run, "perhaps ... a change in the fly's
+  behavioral state" (Behbahani et al. 2021 [V]).
+- **What this corrects in what I wrote**: no one has shown what carries the time; the larva's state is not a
+  memory of where the prey was and is not started mainly by prey; in the worm the state is a brake released,
+  kept up by sensory cells that go on firing, not a cell switched on.
+
+## 57. The state that holds the body near: one cell, as in the larva (2026-12-08 09:40; design and statements before any code)
+
+*What is built, and from which animal.* The larva's, because this body is the larva's (it moves in bouts, and
+the eye leads it): **one cell whose activity is the state** (it stands for the raphe's persistent group). It is
+the form the need cell already has in this head: one cell, its activity, modulatory synapses.
+- **What excites it** (a synapse from the map): while a place stands out on the map, the cell's activity rises
+  toward its ceiling. This is the "trigger" it integrates. In the larva prey is a weak trigger and the strong
+  ones are not prey; here the map's standing-out is the only trigger there is, and that is a departure, said.
+- **What carries the time**: the cell's own decay, slow, with nothing else. Its time is a property of the cell,
+  taken from the animal and not fitted: **two minutes** (the larva's local search after its light goes:
+  Horstick et al. 2017; its hunting states last minutes: Marques et al. 2020). The rise is fast: a second of
+  something standing out brings it up (mine; the larva's figure for it was not found).
+- **What it acts on** (one modulatory synapse, as the need cell's two): the stride of the bouts the body begins
+  of itself. The stride asked for is the body's stride less the cell's activity's share of it (the state
+  "inhibits locomotion ... generating small, localized trajectories"). At full activity the body's own bouts
+  are turns where it stands; as the cell falls the strides lengthen. Nothing is drawn by chance from it and no
+  threshold is set on it.
+- **`roam`'s timer goes.** The body's own bouts no longer wait for two seconds of silence: a body, like an eye,
+  has a rhythm of its own (the same as before: the next bout after a time with a mean of a second, a turn
+  within 45 degrees), which runs whenever nothing stands out; the state decides how far such a bout travels.
+  The two seconds were my stand-in for exactly this.
+- **Not built, and said**: that the state also makes hunting more ready (the larva's does; it would be a second
+  synapse, onto the level at which a place stands out, where the need cell already has one); the larva's
+  switching by itself with no prey; anything learned. What experience would change, when it is built, is the
+  trigger's synapse (in the worm food history reaches the first cells through dopamine: Calhoun et al. 2015),
+  by a local rule with the meal as its third factor. First the cell alone.
+- Kept as they are: `lead`; the turn away after a bout stopped at the edge; what is not seen during a bout.
+
+It should be said what this is and is not. A cell that falls back by itself falls along an exponential; so did
+the formula of section 55. The difference is not the curve. There, a chance was computed from a clock and its
+constant was changed, by me, until the behaviour looked right. Here the constant is the animal's and is not to
+be touched, the quantity is a cell's activity that other things can excite and read, and what the body does is
+whatever follows. **The two numbers (two minutes, one second) are set here once. If a statement fails they are
+not retuned**; a failure is read as something missing from the circuit.
+
+*The lives.* The three hunters, both rooms, `lead` (with `roam`'s timer, as it is) and `state` (`lead` with the
+cell in place of the timer), side by side: twelve lives; gains born at a third and learned; at once, 10 and 60
+minutes; adults kept; the rows carry the cell's mean activity in each examination.
+
+*Stated before any code*, at 60 minutes, `state` against `lead` beside it.
+1. One slow prey, camera dark: the body with the cell is nearer the prey while it buzzes (the mean distance to
+   the buzzing prey) in at least two of three.
+2. One slow prey, camera dark: it catches more in at least two of three.
+3. One slow prey, ears off: it catches at least half of what `lead` does in at least two of three (a body held
+   near must still find by sight).
+4. Both senses, each room: it catches at least what `lead` does less 0.19 a minute in at least two of three.
+5. The cell follows what the animal meets: its mean activity in the examinations with both senses is higher in
+   the room of three prey than in the room of one, in at least two hunters of three; and with one slow prey and
+   both senses the body travels fewer metres a minute than `lead` in three of three.
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model within 0.1 of the life
+   beside it, in at least two of three in each room.
+What would change the plan: if 1 holds and 2 fails, the body is near and does not catch by ear, and the limit
+is the strike itself (a gaze within 5 degrees by hearing); that is then the room's fact. If 3 fails, the hold
+is too long for a hunter by sight, and what is missing is what the larva has and this does not (the state
+making hunting more ready; the switching by itself), to be built as such; the two minutes are not shortened.
