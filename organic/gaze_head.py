@@ -485,6 +485,34 @@ class GazeHead:
                     se = np.zeros(2)
                 self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn_view)
         self.prev, self.prev_win = after, win
+        sp = getattr(self, "spot", None)
+        if sp is not None:
+            # (2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 61, 63, 64; Kris: the real mechanism goes in) `spot`: a
+            # sustained cell beside each site's detector of change. Its activity is how much darker the site (its
+            # nine points) is than the eight sites around it: a centre and its surround, with the sign of the
+            # frog's second class of fibre (a small dark thing; Lettvin et al. 1959). It answers from this step's
+            # picture whether or not the thing moves; nothing is remembered. It enters the map as the inborn
+            # answer to a face does (organic/orient.py `spot_f`): its departure from the sites' own slow average in
+            # units of their spread, 0 to 1. Shut while the neck or the body moves; it does not teach the ears.
+            if e.vision and not neck_busy:
+                gy_, gx_ = e.cell_dx.shape
+                if "offs" not in sp:
+                    sx_, sy_ = float(e.cell_dx[0, 1] - e.cell_dx[0, 0]), float(e.cell_dy[1, 0] - e.cell_dy[0, 0])
+                    sp["offs"] = [(a_ * sx_ / 3.0, b_ * sy_ / 3.0) for a_ in (-1, 0, 1) for b_ in (-1, 0, 1)]
+                m_ = np.zeros((gy_, gx_), np.float32)
+                for ox_, oy_ in sp["offs"]:
+                    m_ += room.sample(after, e.cell_dx + ox_ + win[0], e.cell_dy + oy_ + win[1], smooth=True)
+                m_ /= len(sp["offs"])
+                pad_ = np.pad(m_, 1, mode="edge")
+                sur_ = sum(pad_[1 + a_: 1 + a_ + gy_, 1 + b_: 1 + b_ + gx_] for a_ in (-1, 0, 1) for b_ in (-1, 0, 1) if (a_, b_) != (0, 0)) / 8.0
+                c_ = np.maximum(sur_ - m_, 0.0).ravel()
+                if sp.get("mean") is None:
+                    sp["mean"], sp["var"] = float(c_.mean()), float(c_.var()) + 1e-8
+                sp["mean"] += 0.002 * (float(c_.mean()) - sp["mean"])
+                sp["var"] += 0.002 * (float(((c_ - sp["mean"]) ** 2).mean()) - sp["var"])
+                e.spot_f = np.clip((c_ - sp["mean"]) / (3.0 * np.sqrt(sp["var"]) + 1e-6), 0.0, 1.0).astype(np.float32)
+            else:
+                e.spot_f = 0.0
         e.busy = neck_busy and not (self.follow == "smooth" and (e.hearing or self.eye_free))
         ild, level = (ears_from or room).ears() if e.hearing else (None, 0.0)
         if ild is not None:

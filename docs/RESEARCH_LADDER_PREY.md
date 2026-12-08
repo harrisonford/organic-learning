@@ -4115,3 +4115,14 @@ goes instead is read (how many of its saccades land on a prey and how many on th
 next part has to answer: the frog's cell also falls silent for a thing larger than its field, and this one does
 not. If 3 fails, the site does not tire of a thing the eye keeps at its middle by moving with it, and the
 tiring has to be looked for where the animal has it.
+
+*Built and smoke-tested (16:38; one minute of life and examinations of thirty seconds for each kind on one hunter,
+the output deleted; it runs, nothing mended, no number touched, not a reading).* The sustained cells are in
+organic/gaze_head.py (`h.spot`), their entry to the map beside the face's in organic/orient.py (`spot_f`); the
+tiring site is `habit_tau`, `habit_rec` as they were. In experiments/orient_hunt.py `HUNT_SPOT=1` and
+`HUNT_HABIT=1`; the rows carry the two new readings. Seen in the smoke test and written down only as the sign
+that the channel is connected: with a still prey at the gaze a place stood out on 0.95 to 1.00 of the steps
+with the channel and on 0.03 to 0.04 without. Started 16:38: `organic-hunt11-one-<standard|sees|tires>-s6..8`
+(out/tmp/tick1640.sh room label seed; out/bench/orient_hunt11.jsonl; adults kept as hunt_one11_...). The room of
+three fast prey when hunt9 ends.
+

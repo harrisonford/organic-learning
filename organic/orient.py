@@ -426,7 +426,9 @@ class CollicularHead:
         snd_n = snd / (snd.max() + 1e-9) if snd.max() > 0 else snd
         ff = getattr(self, "face_f", 0.0)
         has_face = bool(np.any(np.asarray(ff) > 0))
-        if self.vision and getattr(self, "sal_usual", None) is not None or has_face:
+        sf = getattr(self, "spot_f", 0.0)  # (2026-12-08) the sustained cells' answer (organic/gaze_head.py `spot`), entering as the face's does
+        has_spot = bool(np.any(np.asarray(sf) > 0))
+        if self.vision and getattr(self, "sal_usual", None) is not None or has_face or has_spot:
             # (2026-12-06 10:36, 11:03; docs/RESEARCH_VALUE_AND_COST.md 6.6, 6.10) a face-like pattern counts, at the
             # sites where it is seen in the middle of the field, as much as the changes this eye usually sees
             # standing out (`sal_usual`, its own running level): it enters the map as something seen there, so the
@@ -439,6 +441,8 @@ class CollicularHead:
                 self.sal_usual += 0.01 * (float(sal.max()) - self.sal_usual)
             if has_face and self.vision:
                 sal = sal + np.asarray(ff, np.float32).reshape(sal.shape) * self.sal_usual
+            if has_spot and self.vision:
+                sal = sal + np.asarray(sf, np.float32).reshape(sal.shape) * self.sal_usual
         ht = getattr(self, "habit_tau", 0.0)
         if ht and self.vision:
             # (2026-12-06 07:20; docs/RESEARCH_VALUE_AND_COST.md section 6, part 1) `habit_tau`: a site's answer to what

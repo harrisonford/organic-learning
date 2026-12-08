@@ -39,6 +39,10 @@ if os.environ.get("HUNT_STORE") == "1":  # (section 60) the store and the need c
 if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1":
     KIND = "fed"  # with a store the row is named by HUNT_LABEL below
 KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
+if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the eye's sustained channel; HUNT_HABIT=1: and the site that tires (5 s, back in 10 s)
+    h.spot = {}
+    if os.environ.get("HUNT_HABIT") == "1":
+        h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
 LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
@@ -46,7 +50,7 @@ if kind != "floor":
 
 def exam(stage, clamp=None, senses=3):
     for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False}))[:senses]:
-        c = {"steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0]}
+        c = {"steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0], "still": [0, 0], "runs": []}
         for j in range(4):
             for start in (0.0, 180.0):
                 hd = copy.deepcopy(h)
@@ -56,10 +60,25 @@ def exam(stage, clamp=None, senses=3):
                 hd.neck_yaw, hd.prev, hd.eye.sac_count = 0.0, None, 0
                 room = G.Room(9_000 + 10 * seed + j)
                 room.heading = start
+                lastp, run = {}, 0
                 for _ in range(int(TEST_MIN * 60 / DT)):
                     y0 = room.heading + hd.neck_yaw
                     hd.step(room, learn=False)
                     c["steps"] += 1
+                    # (section 64) a still prey at the gaze: is a place standing out? and how long the gaze stays on a prey
+                    Pg = room.people_from_head()
+                    offg = [(float(np.hypot((Pg[i][0] - hd.eye.yaw + 180) % 360 - 180, Pg[i][1] - hd.eye.pitch)), i) for i in range(room.n) if room.gone[i] <= 0]
+                    og, ig = min(offg) if offg else (999.0, -1)
+                    posg = np.array(room.pos[ig], float) if ig >= 0 else None
+                    stillg = ig >= 0 and ig in lastp and float(np.linalg.norm(posg - lastp[ig])) <= 1e-4
+                    lastp = {i: np.array(room.pos[i], float) for i in range(room.n) if room.gone[i] <= 0}
+                    restg = float(np.linalg.norm(hd.eye.v)) < 5.0 and getattr(hd.eye, "sac_left", 0.0) <= 1e-9 and not getattr(room, "bout_on", False) and float(np.linalg.norm(hd.vn)) < 5.0
+                    if og <= 10.0 and stillg and restg:
+                        c["still"][0] += 1; c["still"][1] += getattr(hd.eye, "locus", None) is not None
+                    if og <= 10.0:
+                        run += 1
+                    elif run:
+                        c["runs"].append(run * DT); run = 0
                     turn = (room.heading + hd.neck_yaw - y0 + 180.0) % 360.0 - 180.0  # the head's turn in the room this step
                     if abs(turn) > 0.2:
                         c["pred"].append((turn, float(hd.re_n.s[0])))
@@ -76,6 +95,8 @@ def exam(stage, clamp=None, senses=3):
                         c["gaze"] += abs(P[i][0] - hd.eye.yaw) <= 15.0
                         c["dist_buzz"].append(float(np.linalg.norm(np.array([room.pos[i][0], room.pos[i][1], room.z[i]]) - room.head)))
                     c["stop"] += hd.trunk is not None and abs(hd.neck_yaw) >= hd.trunk["stop"] - 1e-6
+                if run:
+                    c["runs"].append(run * DT)
                 c["caught"] += room.caught; c["silent"] += room.caught_silent; c["reach"] += room.prey_seconds
                 c["bouts"] += room.bouts; c["travel"] += room.travel; c["turned"] += room.turned; c["bumps"] += room.bumps
                 c["sac"] += getattr(hd.eye, "sac_count", 0)
@@ -92,6 +113,8 @@ def exam(stage, clamp=None, senses=3):
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
                "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None,
+               "still_prey_at_gaze_marked": [round(c["still"][1] / c["still"][0], 3) if c["still"][0] else None, c["still"][0]],
+               "gaze_on_prey_stretch_s (median, longest)": [round(float(np.median(c["runs"])), 2), round(float(max(c["runs"])), 2)] if c["runs"] else None,
                **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),
                    "spent_on_bouts": round(h.store.get("spent_trunk", 0.0), 3), "need_held": clamp if clamp is not None else getattr(h, "hunger_clamp", None)} if getattr(h, "store", None) is not None else {}),
                "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,

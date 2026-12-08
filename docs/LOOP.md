@@ -5205,4 +5205,18 @@ Still Kris's own:
   hunter and the timer reference, about 19:00), liveon-size96 x3; 5.3 GB available. **Next**: the eye's
   sustained channel (61): its design with statements; the need's synapse onto the body (after its literature);
   hunt9's second room; hunt10; 6,004 at 240 more.
+- 2026-12-08 16:38 **The eye's sustained channel and the site that tires** (prey record 63, 64). The diagnostic
+  (expectations first, all three as expected): a prey within two metres is the first of the 160 sites by "darker
+  than its surround" on 0.86 to 0.97 of the steps, still or moving, and it is still on four steps of five when
+  the eye rests on it: the present eye sees nothing then. Design and six statements committed before any code
+  (26976bd): a sustained cell at each site (centre against surround, the frog's sign), entering the map as the
+  face's answer does; with `habit_tau` 5 s / `habit_rec` 10 s the site tires, which is how the hunter gives up a
+  prey it looks at. **Both go into the hunter and stay whatever the statements say (62).** Code:
+  `h.spot = {}` (organic/gaze_head.py), `spot_f` (organic/orient.py), `HUNT_SPOT=1`, `HUNT_HABIT=1`
+  (experiments/orient_hunt.py). Nine lives: `organic-hunt11-one-<standard|sees|tires>-s6..8`
+  (out/tmp/tick1640.sh; out/bench/orient_hunt11.jsonl); **to start when hunt9 ends**: the same with three fast
+  prey (`tick1640.sh three <label> <seed>`, units `organic-hunt11-three-...`). A literature search to launch
+  next: satiety and locomotion (the need's synapse onto the body). Running: hunt9 x9 (three prey, about 17:45),
+  hunt10 x12 (about 19:00), hunt11 x9 (about 19:30), liveon-size96 x3. **Next**: hunt9's second room against
+  60; start hunt11's second room; hunt10 against 62; hunt11 against 64; 6,004 at 240 more.
 
