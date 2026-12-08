@@ -1182,3 +1182,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   standing head catches, and with sight alone a tenth of it, because it ends at the floor's edge looking out.
   **Not yet**: that it catches twice as much in the dark (seen in three of three, not stated beforehand; it
   is statement 1 of the second set). Nothing of stage 2a goes in the paper of stage 1 beyond "Next".
+- **2026-12-08 06:24 (prey record "52, read so far"; the draft's section 1).** *The paper's frame* is rewritten in
+  the draft and the Doc: the ladder begins with prey and need; this head was raised among people and only looks;
+  going to the prey is the next rung. **May be said as written there.** *Stage 2a, second set*: read at once and
+  at ten minutes only; **nothing may be said** before the 60-minute readings (the six statements are for that
+  age). Three checks of the measures: the roaming body's low "reflex slope" was the measure (the head carried in
+  the body's own bouts with no neck command), not a loss (0.95 at once and 0.88 after ten minutes with the neck
+  alone turning, as in the other bodies); against three fast prey a prey is within reach as often as chance
+  puts it there (0.17 to 0.20), and it is then beside or behind the gaze (median 31 to 88 degrees); with
+  hearing a place stands out on the map 0.36 to 0.82 of the time and no prey is within 10 degrees of it three
+  times in four (whether by the window's edge or by a sound placed wrongly is being measured). **Not to be
+  said**: that the body approaches fast prey.

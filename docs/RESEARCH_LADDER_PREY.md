@@ -2778,3 +2778,87 @@ In the room of one slow prey, with both senses:
 What would change the plan: if 5 fails, a body that goes and searches is still no better than one that waits
 even where prey is sparse and slow, and the next thing to read is what happens in the last half metre (the
 gaze on a near prey), before anything else is added.
+
+## 52, read so far (2026-12-08 06:22): at once and after ten minutes; three checks of the measures
+
+The statements are for 60 minutes, and those readings are not in. What follows is the two earlier ages (all
+eighteen lives, out/bench/orient_hunt3.jsonl, read with out/tmp/read_hunt3.py) and three checks made because a
+number looked wrong. No statement is judged here. Prey caught a minute, the three hunters in order.
+
+| ten minutes | both senses | ears off | camera dark |
+|---|---|---|---|
+| one slow prey: the floor | 0.00, 0.12, 0.12 | 0.00, 0.12, 0.00 | 0.00, 0.00, 0.00 |
+| one slow prey: the body | 0.12, 0.50, 0.94 | 0.00, 0.06, 0.00 | 0.19, 0.31, 0.44 |
+| one slow prey: the body with `roam` | 0.69, 0.69, 0.69 | 0.31, 0.31, 0.31 | 0.12, 0.38, 0.38 |
+| three fast prey: the floor | 0.81, 0.88, 0.69 | 0.62, 0.50, 0.75 | 0.38, 0.38, 0.19 |
+| three fast prey: the body | 0.88, 0.88, 0.75 | 0.25, 0.19, 0.19 | 0.38, 0.69, 0.88 |
+| three fast prey: the body with `roam` | 0.69, 0.75, 1.00 | 0.62, 0.38, 0.31 | 0.50, 0.88, 0.88 |
+
+(The three equal counts of the roaming body in the room of one prey, eleven and five catches in sixteen minutes,
+are three different runs: their silent catches differ.)
+At once, gains at a third: one slow prey, both senses, the floor 0.00, 0.12, 0.06, the body 0.50, 0.50, 0.38,
+with `roam` 0.31, 0.44, 0.56. The gains are at 0.94 to 1.06 by ten minutes (one advance gain at 0.80). In its
+ten minutes of life the roaming body began 299, 275 and 125 bouts of its own in the room of one prey and 93, 3
+and 4 in the room of three, where something stands out nearly all the time.
+
+*Check 1: the reflex is not lost by a body that roams; the measure was reading something else.* The hunting
+examination's `reflex_slope` regresses the reflex's signal on the head's turn in the room at every step. For the
+roaming body it read 0.07 to 0.18 at once and 0.01 to 0.06 after ten minutes (room of one prey), against 0.86 to
+0.97 for the others. In a bout the body begins of itself the head is carried round with no command to the neck
+(section 52's first mend), so those steps have a turn and no signal: the regression is diluted. Split on one
+hunter (out/tmp/diag_reflex.py, s6, room of one prey): at once, the neck alone turning the head 0.95 (604
+steps), inside a bout 0.03 (683 steps), all together 0.14, which is what the examination printed; the same head
+with `roam` taken off 0.95. After ten minutes of roaming life: the neck alone 0.88, and 0.88 with `roam` taken
+off, where the body without `roam` reads 0.86 to 0.90 and the floor 0.86 to 0.95 at the same age. Nothing was
+unlearned. experiments/orient_hunt.py now also writes `reflex_slope_neck_alone` (the lives running were started
+before and do not have it), and keeps the adult when `HUNT_KEEP` is set.
+
+*Check 2: bouts of its own in life and in an examination* (out/tmp/diag_own.py, s7, three fast prey, three
+minutes each, gains at 1). The life's room, learning: 7 bouts of its own, a place on the map 0.47 of the steps.
+The same room, not learning: 16. An examination's room: none, a place on the map 0.79 of the steps, 288 bouts
+(the most the body can make is 360), one prey caught. The count depends on the room more than on anything in
+the head, and where a sound holds the map the body never stops.
+
+*Check 3: what the body goes toward, and where a prey within reach is* (out/tmp/diag_press.py, the same hunter,
+two examination rooms of three fast prey, three minutes each, by sense).
+
+| | both senses | ears off | camera dark |
+|---|---|---|---|
+| a place stands out on the map (share of steps) | 0.79, 0.56 | 0.06, 0.09 | 0.82, 0.36 |
+| of those, a prey within 10 degrees of it | 0.21, 0.29 | 0.76, 0.84 | 0.19, 0.27 |
+| when none is: something is buzzing | 0.94, 0.89 | (0.74, 0.66: buzzing, unheard) | 0.95, 0.90 |
+| when none is: the nearest prey's angle from the place, median | 40, 32 | 42, 22 | 37, 26 |
+| bouts in three minutes (of the body's own) | 288 (0), 230 (4) | 129 (74), 151 (76) | 292 (0), 180 (52) |
+| a prey within reach | 0.20, 0.17 | 0.17, 0.17 | 0.19, 0.17 |
+| a prey within reach: degrees aside of the gaze, median | 88, 78 | 80, 58 | 57, 31 |
+| prey caught | 1, 5 | 1, 1 | 1, 6 |
+
+Three things to carry, none of them a verdict. (a) **A prey is within reach as often as chance puts it there**:
+three prey on twelve square metres of open floor are within half a metre of a point away from its edge 0.20 of
+the time, and that is what is read with every sense; the floor reads 0.11 to 0.16. Against prey as fast as itself this body
+does not close in. In the room of one slow prey chance is 0.065 and the bodies read 0.08 to 0.16 after ten
+minutes, the floor 0.00 to 0.07. (b) **A prey within reach is beside or behind the head more often than
+ahead** (a median of 31 to 88 degrees aside of the gaze): it came there by its own movement, unseen, and
+nothing in this head feels a thing that is near (section 2: the larva's second channel is the flow of water
+close by, not sound). (c) **With sight alone a place stands out on the map 0.06 to 0.09 of the time, and it is a
+prey when it does; with hearing 0.36 to 0.82 of the time, and no prey is within 10 degrees of it three times in
+four.** This last number cannot tell a sound outside the eye's window (the map can point no further than its
+edge, and the body turns half of that) from a sound placed wrongly: **the measure to make next is the side**,
+whether the place and the buzzing prey are on the same side of the head, and how many bouts it takes to bring
+the prey into the window. And a body that a sound keeps in motion sees little: its eye is not taught and its
+picture not read during a bout, and at 290 bouts in three minutes that is about half of the time.
+
+Not built from this: anything. Candidates, each to be designed with statements before code and after the
+60-minute reading: a sense of what is near (flow); a bout whose turn is as large as the bearing asks when the
+call comes from outside the window (the larva's turn follows the prey's azimuth in one bout: Patterson et al.
+2013, section 1); a body that waits for the sound to end, or for the eye to arrive, before it goes.
+
+*The measure of the side, started 06:24 and not read* (out/tmp/diag_side.py, `organic-diag-side-s6..8`, logs
+out/tmp/diag_side_s<seed>.log): three hunters, three fast prey, the floor, the body and the body with `roam`,
+both senses and the camera dark, two examination rooms of three minutes each. Expected, written before reading:
+(i) while a prey buzzes inside the eye's window the place on the map is on its side of the midline at least 0.8
+of the steps; (ii) outside the window at least 0.65; (iii) the standing head has the buzzing prey's angle aside
+of the gaze down by a third or more, in the median, two seconds after the buzz began; (iv) the bodies are no
+better than the standing head at that, and are nearer the buzzing prey two seconds on than at its start by a
+tenth of a metre or more in the median, in at least two hunters of three. If (ii) fails the sound is placed
+wrongly from where the body stands, and the thing to look at is the ears off the room's middle, not the body.

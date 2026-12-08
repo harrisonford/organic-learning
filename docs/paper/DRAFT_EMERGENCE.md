@@ -2,8 +2,8 @@
 
 **Draft 2 of the emergence paper, 2026-12-07: every number run again on the standard head of 2026-12-06. Not for
 circulation.** Sets still running are marked [running] here and are not put into the paper's Doc until read. The frame
-(the ladder now begins with prey and hunger: docs/RESEARCH_LADDER_PREY.md) is still to be rewritten; this draft changes
-the numbers and what is said to be given, not the frame. The dated record is docs/EXPERIMENT_ORIENTING.md and
+was rewritten on 2026-12-08 (section 1's last two paragraphs: the ladder begins with prey and need,
+docs/RESEARCH_LADDER_PREY.md, and this head, raised among people, only looks); the knobs are section 6. The dated record is docs/EXPERIMENT_ORIENTING.md and
 docs/PAPER_DATA_V2.md; what may be claimed is kept in docs/PUBLISH.md. Draft 1's numbers are the record of the head
 through 2026-12-05.
 
@@ -59,9 +59,18 @@ A learner in which abilities emerge as it grows is a way to gain height without 
 horizontally as well as vertically. This paper measures one ability at one rung; the claim to breadth rests on the
 rungs that follow.
 
-The plan is a ladder, each rung a species' ability and the size at which animals show it: orienting first (this
-paper), then the senses joined and re-aimed, then recognising, and on toward language. At every rung the same three questions: does it emerge, does it generalise,
-and how large did the learner have to be.
+The plan is a ladder, each rung a species' ability and the size at which animals show it. It begins where small
+nervous systems begin, with finding what is good to find: a head that turns to what moves and sounds (this paper);
+then a body that goes to its prey, moved by a need; then its own kind, with the animal's state deciding what comes
+first; then recognising, and on toward language. At every rung the same three questions: does it emerge, does it
+generalise, and how large did the learner have to be.
+
+One thing about that order has to be said here. An animal of this learner's size does not follow its own kind around
+a room: it finds food, and turning toward a thing and going to it are one act (in the fish larva the turn toward a
+prey is itself a swimming bout: Budick & O'Malley 2000). Our head was raised among people who walk and talk, and
+most of the numbers in this paper come from that room. It has been examined among prey too (section 6), where to
+look at a prey for long enough is counted as catching it. A head that follows and does not approach is an animal
+with its body held; going to the prey is the next rung.
 
 ## 2. The first rung: a head that orients
 

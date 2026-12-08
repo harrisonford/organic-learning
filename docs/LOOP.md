@@ -4971,3 +4971,21 @@ Still Kris's own:
   out/bench/orient_hunt3.jsonl; logs orient_hunt3_<room>_<kind>_s<seed>.log). The hunt2 units have all ended.
   Running besides: liveon-size96 x3. **Next**: hunt3 against section 52 (adapt out/tmp/read_hunt.py to the
   `world` field); 6,004 at 120 more; the frame of the paper (prey first / by knobs) is still to be rewritten.
+- 2026-12-08 06:24 hunt3 is at ten minutes in all eighteen lives; the 60-minute rows are not in (prey record "52,
+  read so far": the two earlier ages, no statement judged; out/tmp/read_hunt3.py). Three checks because numbers
+  looked wrong: (1) the roaming body's `reflex_slope` of 0.01 to 0.18 is the measure, not the reflex
+  (out/tmp/diag_reflex.py: the neck alone 0.95 at once, 0.88 after ten minutes of roaming life);
+  experiments/orient_hunt.py now also writes `reflex_slope_neck_alone` and keeps the adult with `HUNT_KEEP`
+  (the running lives were started before: their 60-minute rows will not have the field, and their adults are
+  not kept); (2) the body's own bouts depend on the room (out/tmp/diag_own.py); (3) out/tmp/diag_press.py: a
+  prey within reach as often as chance, beside or behind the gaze; a sound holds the map most of the time and
+  the place is rarely on a prey. Started `organic-diag-side-s6..8` (out/tmp/diag_side.py; expectations written
+  in the prey record before reading). **The paper's frame is rewritten** (the draft's section 1, last two
+  paragraphs, and the head note; the Doc brought to it by a subagent in two guarded batches, out/tmp/docv2/gen.py's
+  hardcoded head note and dateline changed to 2026-12-08; counts unchanged: 17 headings, 11 tables, 5 images,
+  39 references, no comments). 6,004 living on: still at 60 minutes more. Running: hunt3 x18, liveon-size96 x3,
+  diag-side x3. **Next**: the side measure against its four expectations; hunt3 at 60 minutes against section
+  52's six statements (the neck-alone reflex of the roaming adults cannot be read from those rows: if wanted,
+  one roaming life again with HUNT_KEEP); 6,004 at 120 more; then the design that follows from the last half
+  metre (candidates in "52, read so far", none built).
+

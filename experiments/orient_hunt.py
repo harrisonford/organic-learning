@@ -32,7 +32,7 @@ if kind != "floor":
 
 def exam(stage):
     for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False})):
-        c = {"steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": []}
+        c = {"steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": []}
         for j in range(4):
             for start in (0.0, 180.0):
                 hd = copy.deepcopy(h)
@@ -47,6 +47,8 @@ def exam(stage):
                     turn = (room.heading + hd.neck_yaw - y0 + 180.0) % 360.0 - 180.0  # the head's turn in the room this step
                     if abs(turn) > 0.2:
                         c["pred"].append((turn, float(hd.re_n.s[0])))
+                        if not (room.bout_on or abs(room.felt[0]) > 1e-9):  # the neck alone turned the head (2026-12-08: in a bout the
+                            c["pred_neck"].append((turn, float(hd.re_n.s[0])))  # body began of itself the head is carried with no neck command, and the slope over all steps reads low: section 52, read so far)
                     d = [float(np.linalg.norm(np.array([room.pos[i][0], room.pos[i][1], room.z[i]]) - room.head)) for i in range(room.n) if room.gone[i] <= 0]
                     if d:
                         c["dist"].append(min(d))
@@ -69,7 +71,8 @@ def exam(stage):
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
                "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None,
-               **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None}
+               **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
+               "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)
         open(OUT, "a").write(json.dumps(out) + "\n")
 
@@ -82,4 +85,6 @@ for a in AGES:
         h.step(room, learn=True)
     age = a
     exam(f"after {a:g} min")
+if os.environ.get("HUNT_KEEP"):  # the adult kept for later readings (out/heads is not in git)
+    pickle.dump(h, open(f"out/heads/hunt_{os.environ['HUNT_KEEP']}_{kind}_{name}.pkl", "wb"))
 print("DONE", flush=True)
