@@ -1216,4 +1216,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   carries the head is ours, not what an animal with a neck does (54's literature). *6,004 units living on*: after
   120 minutes more two of three are still under 0.30 in the dark (0.10, 0.17, 0.46): its statement (1) holds;
   (2) is for 240 minutes more. Nothing of stage 2a goes in the paper of stage 1 beyond "Next".
+- **2026-12-08 11:43 (prey record 55 read, 56, 57).** *Kris's direction of this morning*: giving up a prey has to be
+  organic, no formula for the behaviour; the option `stay` was one and is out, its statements withdrawn unread.
+  *The fourth set, what stood of it*: **may be said now, on two sets of lives** (three hunters each, an hour,
+  side by side): with sight, a body that waits for the eye and goes where the gaze rests catches more than one
+  that goes at the first sign (one slow prey, both senses: six pairs of six; ears off: five of six and six of
+  six; three fast prey, both senses: five of six). **To be said with it**: by ear alone it is no better and
+  perhaps worse, in both sets; letting the body follow the eye's saccade (`after`) does not mend that
+  (statement 1 of 55 fails) and is kept off. Nothing is unlearned in any of these bodies. *The state cell*
+  (57): running, read at ten minutes only; **nothing may be said**. Nothing of stage 2a goes in the paper of
+  stage 1 beyond "Next".
 

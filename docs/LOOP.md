@@ -5108,4 +5108,11 @@ Still Kris's own:
   (about 240 MB a unit; hunt5's fifteen end within the half hour). Running: hunt5 x15 (in their last
   examination), hunt6 x12, liveon-size96 x3. **Next**: hunt5 at 60 minutes against 55's standing statements
   (1, 5 for `after`, 8, 9, 10, 11); hunt6 at 60 against 57's six; 6,004 at 240 more.
+- 2026-12-08 11:43 **hunt5 read** (prey record "55 read"; one row, three prey `lead` s7 in the dark, was not in):
+  of the statements that stood, 1 fails (`after` does not catch more by ear), 5, 8, 9, 10, 11 hold; section
+  54's statements seen a second time (2 and 1 hold again, 3 fails again, 4 does not hold this time). Kept from
+  the two sets: with sight `lead` catches more (17 pairs of 18 with one prey or ears off, five of six with
+  three prey and both senses); by ear it does not. `after` is an option, off. Running: hunt6 x12 (the state
+  cell, 60-minute rows about 12:45), liveon-size96 x3. **Next**: hunt6 at 60 minutes against 57's six
+  statements (no number is retuned whatever they say); the last hunt5 row into the table; 6,004 at 240 more.
 

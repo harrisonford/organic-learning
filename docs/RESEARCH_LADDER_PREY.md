@@ -3474,3 +3474,49 @@ minutes, and by section 57 a failure there is read as something the circuit lack
 Two lives of `lead` with the same hunter and room differ here by up to 0.74 a minute at ten minutes (0.88 and
 1.62): the noise any difference has to clear.
 
+## 55 read (2026-12-08 11:43): what still stood of it. `after` does not help by ear; `lead`'s gains in the light are seen again
+
+The fifteen lives that did not carry `stay` (out/bench/orient_hunt5.jsonl; out/tmp/read_huntx.py). Prey caught a
+minute at 60 minutes, the three hunters in order ("-" one row not in when this was written).
+
+| at 60 minutes | `roam` | `lead` | `after` |
+|---|---|---|---|
+| one slow prey, both senses | 0.50, 0.88, 0.88 | 1.00, 1.12, 1.56 | 1.31, 1.06, 0.75 |
+| one slow prey, ears off | 0.12, 0.62, 0.25 | 0.62, 0.56, 0.94 | 0.75, 0.69, 0.31 |
+| one slow prey, camera dark | 0.44, 0.25, 0.44 | 0.25, 0.62, 0.31 | 0.25, 0.50, 0.62 |
+| three fast prey, both senses | 0.69, 1.25, 1.06 | 1.69, 1.12, 1.25 | |
+| three fast prey, ears off | 0.44, 0.44, 0.69 | 1.50, 1.12, 1.00 | |
+| three fast prey, camera dark | 0.38, 0.56, 0.94 | 0.38, -, 0.38 | |
+| gaze on the buzzing prey, one prey, both senses; camera dark | 0.31, 0.39, 0.26; 0.55, 0.50, 0.33 | 0.62, 0.57, 0.53; 0.57, 0.60, 0.45 | 0.52, 0.54, 0.54; 0.59, 0.55, 0.46 |
+| metres to the buzzing prey, one prey, camera dark | 1.38, 1.14, 0.86 | 1.65, 1.38, 1.34 | 1.19, 1.30, 1.29 |
+
+*The statements of section 55 that stood* (2, 3, 4, 6, 7 were withdrawn unread: section 56).
+1. One slow prey, camera dark, `after` catches more than `lead` in at least two of three: **fails** (0.25, 0.50,
+   0.62 against 0.25, 0.62, 0.31: equal, fewer, more). The body makes its bout after the saccade (33 and more in
+   an examination) and is a little nearer the buzzing prey (1.19, 1.30, 1.29 m against 1.65, 1.38, 1.34), and
+   catches no more.
+5. One slow prey, both senses, `after` at least `lead` less 0.19 in at least two of three: **holds**, two of
+   three (1.31, 1.06 against 1.00, 1.12; the third is 0.75 against 1.56).
+8. Three fast prey, both senses, `lead` more than `roam` in at least two of three: **holds**, two of three (1.69
+   against 0.69, 1.25 against 1.06; the third 1.12 against 1.25). In section 54's lives it was three of three
+   and near twice; here it is two of three and less.
+9. Three fast prey, ears off, the same: **holds**, three of three (1.50, 1.12, 1.00 against 0.44, 0.44, 0.69).
+10. One slow prey, ears off, the same: **holds**, two of three (0.62, 0.94 against 0.12, 0.25; the third 0.56
+    against 0.62).
+11. Nothing unlearned: **holds** (the reflex with the neck alone 0.84 to 0.99 in the fifteen lives, the eye's
+    model 0.91 to 0.96, each within 0.07 of the `lead` life beside it).
+
+*Section 54's statements, a second time, in lives that are not the same lives.* Its 2 (one slow prey, both
+senses, `lead` more than `roam`): again three of three (1.00, 1.12, 1.56 against 0.50, 0.88, 0.88). Its 1 (gaze
+on the buzzing prey): again three of three in both rooms. Its 3 (one slow prey, camera dark, more): **fails
+again**, one of three (0.25, 0.62, 0.31 against 0.44, 0.25, 0.44). Its 4 (three fast prey, camera dark, at
+least as many): this time it does not hold in the two pairs that are in (0.38 against 0.38 and against 0.94).
+
+*What can be kept from the two sets together.* With sight, the body that waits for the eye catches more than the
+body that does not: with one slow prey and both senses in six pairs of six; with the ears off in five of six
+with one prey and six of six with three; with three fast prey and both senses in five of six. **By ear
+alone it is no better and perhaps worse** (one slow prey: more in two pairs of six, fewer in three; three fast
+prey: more or equal in three of five, fewer in two), and letting the body follow the saccade does not mend that.
+`after` is kept as an option, off: it costs nothing that these lives can see and gains nothing.
+The hunter by ear is where the body's order of eye and trunk does not help; what the plain body had there was
+that it stood where the last call left it, which is what the state cell of section 57 is for.
