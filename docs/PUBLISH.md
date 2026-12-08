@@ -1257,4 +1257,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   0.98). **Must be said with it**: the need cell as wired to the eye does not reach the body: fed, it does not
   rest (the same metres with the need cut), and hungry it catches one prey more in sixteen minutes, which is
   nothing. The costs were set once and not moved.
+- **2026-12-08 19:17 (prey record "62 read", "64 read"; PAPER_DATA_V2 "More lives").** *The hunter as it stands*
+  (the state cell in the timer's place, store and need cell, the eye's lead): **may be said**: it lives off what
+  it catches in both rooms (never empty; 43 to 54 prey an hour with one slow prey, 78 to 86 with three), eating
+  two thirds and nine tenths of what the reference with the timer eats. *The eye's sustained channel as first
+  built*: **must be said as a fault of the design, not of the idea**: a still prey is marked (0.92 to 1.00 of the
+  steps against 0.04), and the hunter starves (one or two prey in the hour, empty three quarters of it): the
+  cell was a detector of dark spots speaking to the whole map, without the frog's condition that the thing
+  arrive by movement. Being corrected to a latch at the fovea; nothing may be said for the channel yet. *Paper
+  of stage 1*: six more standard lives with the swap and twelve size lives are running, their statements in
+  PAPER_DATA_V2; nothing new may be said until they are read.
 

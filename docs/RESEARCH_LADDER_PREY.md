@@ -4213,3 +4213,84 @@ is cut (1.00, 1.50, 0.81 against 1.56, 1.56, 1.69). That is the synapse onto the
 hunger does to its tectum; with one slow prey it did not show (one prey in sixteen minutes). And as with one
 prey, **fed, it does not rest**: the same metres, the same share of the store spent on bouts. Section 65's
 synapses are for that.
+
+## 62 read (2026-12-08 19:17): the hunter as it stands lives off what it catches, in both rooms
+
+`standard` (the body with `lead`, the state cell with both synapses, the store and need cell, the eye's lead) and,
+beside it, the `timer` reference. Three fast prey: out/bench/orient_hunt10.jsonl. One slow prey: the `standard`
+lives of out/bench/orient_hunt11.jsonl (the three of hunt10 were stopped for memory; the same hunter, started
+forty minutes later than the reference it is set beside here). The three hunters in order.
+
+| the hour | `standard`, one slow prey | `timer`, one slow prey | `standard`, three fast prey | `timer`, three fast prey |
+|---|---|---|---|---|
+| the store at 60 minutes | 0.92, 0.66, 0.65 | 0.91, 0.98, 0.95 | 0.98, 0.91, 0.97 | 0.98, 1.00, 0.95 |
+| prey eaten in the hour | 54, 43, 43 | 72, 83, 59 | 82, 86, 78 | 90, 93, 85 |
+| minutes empty | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| caught a minute at 60 minutes, both senses | 0.50, 0.94, 1.06 | 1.25, 1.25, 1.12 | 1.19, 1.31, 1.31 | 2.00, 1.44, 1.50 |
+| the eye's lead, its weight | | 0.10, 0.19, 0.00 | 1.99, 0.97, 1.25 | 1.54, 1.45, 1.86 |
+| the reflex, the neck alone; the eye's model | 0.89, 0.92, 0.95; 0.94, 0.95, 0.95 | 0.92, 0.96, 0.97; 0.94, 0.94, 0.96 | 0.92, 0.94, 0.90; 0.91, 0.94, 0.93 | 0.91, 0.92, 0.92; 0.93, 0.93, 0.92 |
+
+1. It lives off what it catches (store above 0.3 in at least two of three, each room): **holds**, three of three
+   in both (never empty).
+2. Nothing unlearned: **holds**.
+3. The eye's lead is learned with three fast prey (its weight above 0.5 in at least two of three): **holds**,
+   three of three.
+Reported, with no consequence for what is in the body: the hunter as it stands eats two thirds of what the
+reference with the timer eats where there is one slow prey (43 to 54 against 59 to 83) and nine tenths where
+there are three (78 to 86 against 85 to 93). That is the gap the mechanisms to come are read against.
+
+## 64 read (2026-12-08 19:17): the sustained channel sees the still prey, and the hunter starves among the room's dark corners. The fault is in my design
+
+Nine lives, one slow prey (out/bench/orient_hunt11.jsonl). The three hunters in order.
+
+| the hour, one slow prey | `standard` | `sees` (the sustained channel) | `tires` (and the site that tires) |
+|---|---|---|---|
+| prey eaten in the hour | 54, 43, 43 | 1, 0, 2 | 2, 1, 1 |
+| the store every ten minutes, first hunter | 0.90, 0.91, 0.61, 0.71, 0.99, 0.92 | 0.22, 0.00, 0.00, 0.00, 0.00, 0.00 | 0.29, 0.00, 0.00, 0.00, 0.00, 0.00 |
+| minutes empty | 0, 0, 0 | 45, 46, 44 | 43, 44, 45 |
+| bouts in the hour; metres | 1,480, 1,440, 1,436; 147, 142, 146 | 4,824, 4,655, 4,763; 43, 59, 15 | 4,354, 3,855, 4,038; 26, 56, 34 |
+| with a still prey at the gaze, a place stands out (both senses) | 0.04, 0.05, 0.04 | 0.95, 0.94, 0.92 | 1.00, 0.88, 0.95 |
+| caught a minute at 60 minutes: both senses; ears off | 0.50, 0.94, 1.06; 0.25, 0.75, 0.75 | 0.25, 0.50, 0.94; 0.12, 0.00, 0.19 | 0.38, 0.50, 0.81; 0.06, 0.06, 0.19 |
+| driven saccades a second, both senses | 0.19, 0.30, 0.42 | 1.18, 1.08, 1.21 | 1.10, 1.14, 1.19 |
+| the longest stretch of gaze on a prey, seconds (both senses) | 7.1, 9.9, 12.4 | 3.8, 4.2, 5.0 | 2.8, 4.4, 4.4 |
+| the reflex, the neck alone; the eye's model; the eye's map | 0.89, 0.92, 0.95; 0.94, 0.95, 0.95; 0.92, 0.92, 0.95 | 0.78, 0.80, 0.96; 0.98, 0.98, 0.98; 0.83, 0.86, 0.91 | 0.80, 0.98, 0.96; 0.98, 0.97, 0.97; 0.83, 0.91, 0.92 |
+
+1. A still prey is seen (a place stands out on at least 0.6 of the steps with the channel, under 0.2 without):
+   **holds**, three of three each way.
+2. It walks up to a prey that rests (`sees` catches more than `standard`, both senses and ears off): **fails**,
+   none of three in either; with the ears off it catches a quarter of it or nothing.
+3. The site tires (the longest stretch shorter for `tires` than for `sees` in two of three; none over 60 s):
+   **holds by the letter** (two of three), and means little: with the channel the gaze stays on a prey for
+   shorter stretches than without it, tiring or not.
+4. Tiring does not cost: **holds** (0.38, 0.50, 0.81 against 0.25, 0.50, 0.94).
+5. It lives (the store above 0.3): **fails for both, in every life**. Three quarters of the hour empty; one or two
+   prey eaten where the hunter beside it eats 43 to 54. (The examinations do not show this: they begin in a fresh
+   room every two minutes with the hunter in its middle. The hour does.)
+6. Nothing unlearned: **holds** (the reflex with the neck alone at 0.78 and 0.80 in two `sees` lives, the lowest of
+   the day; the eye's model and map whole).
+
+*What happened.* A place stands out on the map all the time. The cell answers any spot darker than its
+surround, and its answer was scaled, as the face's is, to the sites' own spread: there is always a strongest
+site and it is always worth nearly one. The eye is driven three to five times as often as before; the body
+makes three times the bouts and goes a third as far, turning to one dark corner after another; the state cell
+never falls, so the body never searches; and it starves in a room where its twin eats.
+
+*Whose fault.* Section 61 said what the frog's fibre is: a latch, **set by a small thing arriving by movement**,
+held while it stays, wiped by a moment of general darkness; and it said that two things had to be taken from
+the animal and not decided by me (what "it is still there" means in an eye whose picture does not tremble, and
+what the head's own movements do to the latch). Section 64 decided both by convenience: it dropped the arrival
+by movement ("answers whether or not the thing moves ... nothing is remembered, so nothing has to be carried
+across the eye's own movement") and let the cell speak to the whole map. A frog's class-two fibre does not
+answer the furniture: nothing there arrived. **What was built is not the animal's mechanism; it is a detector
+of dark spots.** Section 63's own diagnostic had said that the room's edges are worth as much as a prey beyond
+two metres, and I built on.
+
+*What follows, by section 62's rule.* The sustained channel is not switched off for its catch: it is **corrected
+to what the animal has**, because what is in the hunter now was built wrongly. The whole-map, memoryless form
+stays in the code as a reference. The correction, to be designed with statements before code and with its
+literature first: **the latch, where an eye that moves can keep it.** In an animal whose eye jumps, a thing that
+moved calls the saccade, the saccade brings it to the fovea, and what holds the gaze there while it stays is
+the fixation zone, which is fed by what is at the fovea (the monkey's fixation cells: to be read). So: set by a
+saccade the map called (the arrival by movement); held while a dark thing stays inside the fixation zone
+(the sustained cells there, and only there); wiped by the next saccade or by the thing's leaving; tiring as
+built. Nothing in the periphery is drawn by stillness, as nothing is in a frog or a larva.

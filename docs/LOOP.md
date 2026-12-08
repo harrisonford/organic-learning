@@ -5260,4 +5260,18 @@ Still Kris's own:
   sizes 64/84/108, the controller beside it), with the spread; (2) 6,004 at 240 minutes more; (3) the figures
   redrawn and every reference opened by a person; (4) the standard head stays frozen unless Kris says the kept
   mechanisms go on there too. These lives take the machine before new stage-2 sets do.
+- 2026-12-08 19:17 Pulled; both inboxes empty. **hunt10 read** (prey record "62 read": all three statements hold;
+  the standard hunter lives in both rooms and eats two thirds / nine tenths of the timer reference).
+  **hunt11 read** ("64 read": 1, 3, 4, 6 hold; 2 and 5 fail: with the sustained channel the hunter starves, one
+  or two prey in the hour, the map never quiet, the body turning to the room's dark corners). **The fault is
+  the design's**: it dropped the frog latch's condition (arrival by movement) and spoke to the whole map, both
+  decided by convenience against section 61. By 62's rule it is corrected, not switched off: next, the latch at
+  the fovea (set by a called saccade, held while a dark thing stays in the fixation zone, wiped by the next
+  saccade), literature on fixation cells first, then statements, then code; the whole-map form stays as a
+  reference. **Note for the readings**: the examinations (a fresh room every two minutes) did not show the
+  starving; the hour's store and prey eaten did: read the life's rows first. **Paper**: twelve size lives
+  started (`organic-paper-size-<4x2|6x4|8x5>-s33..36`; seeds 37..39 when memory allows). Running: paper-people
+  x6, paper-size x12, hunt12 x6 (one prey, about 20:30), liveon-size96 x3; 6.5 GB available. **Next**: the
+  literature and the latch's design; hunt12 against 65 (its base, `tires`, carries the faulty channel: its
+  reading will say so); paper-size seeds 37..39; the controllers' seeds; 6,004 at 240 more.
 
