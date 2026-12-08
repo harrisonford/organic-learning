@@ -3716,3 +3716,50 @@ camera dark 0.12, 0.38, 0.44 against 0.19, 0.44, 0.38. Three fast prey, both sen
 1.12, 1.81, 1.44; ears off 0.81, 0.88, 0.88 against 0.75, 1.00, 1.25; camera dark 0.31, 0.81, 1.06 against
 0.31, 1.00, 0.62. The cell's mean activity 0.81 to 0.84 with one prey and 0.94 to 0.95 with three; the body
 travels 2.0 to 2.7 m a minute with one prey where `lead` travels 4.5 to 5.7. To be read at 60 minutes.
+
+## 60. The hunter that lives off what it catches: the store and the need cell in the hunting rooms (2026-12-08 14:01; statements before any code)
+
+Stage 2 is "a body that goes to its prey, moved by a need" (Kris, 2026-12-06 and 12-07). The need exists in
+this head since sections 9 to 14 and has not been in the hunting rooms: one store of energy that living empties
+and prey fill, and one need cell whose activity is how empty it is, with its given synapses (onto the level at
+which a place stands out on the map and onto the rhythm of spontaneous saccades; onto what the neck's ache and
+the eye's strain count for). Nothing of it is changed. **One thing is added and it is a property of the body,
+set here once: a bout costs.** While a bout runs the store falls at the rate the neck's movement costs at full
+effort (0.03 of the store a minute). The rest is as section 11 set it: living 0.03 a minute, a prey 0.05, the
+store 0.6 as the hour begins.
+
+What that asks of a hunter, by arithmetic and before any life: 0.6 prey a minute to pay for living, and a
+little more for moving (a body in bouts a fifth of the time: 0.006 a minute). In the rooms' rows so far the
+standing head catches 0.0 to 0.2 a minute with one slow prey and the body with `lead` 0.9 to 1.6; with three
+fast prey 0.5 to 0.9 and 1.1 to 1.9. So the room of one slow prey is, in the animal's own coin, a room where
+the head that stands starves and the body that goes can live. That is the claim to test, with what the need
+does about it.
+
+*The lives.* The three hunters; the standing head with a store (`floor`); the body with `lead` and `roam`, a
+store and the need cell (`fed`); the same with the need cell cut, its activity held at one half, where its
+synapses do nothing (`cut`): the store is kept but nothing reads it. An hour, examined at once, after 10 and 60
+minutes (in an examination the store does not move and the need stays as the life left it). At 60 minutes the
+`fed` adult is examined twice more with both senses, its need held at 0.9 and at 0.1. The rows carry the store,
+its course every ten minutes, the prey eaten, the minutes spent empty, and the hour's travel and bouts. The
+room of one slow prey first (nine lives); the room of three fast prey when the lives now running end.
+
+*Stated before any code*, at 60 minutes.
+One slow prey:
+1. The standing head is empty: its store under 0.05 in three of three.
+2. The body lives: with the need cell its store is above 0.3 in at least two of three, and it has been empty
+   for no more than five of its sixty minutes in at least two of three.
+3. Fed, it rests: over its hour the body with the need cell travels fewer metres than the body with the need
+   cut, in at least two of three.
+4. Hungry, it hunts: the same adult examined with its need held at 0.9 catches more than with it held at 0.1,
+   in at least two of three.
+Three fast prey:
+5. The body with the need cell: its store above 0.3 in at least two of three.
+Both rooms:
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model within 0.1 of the `cut`
+   life beside it, in at least two of three.
+What would change the plan: if 2 fails, this body cannot live off this room at these costs, and the store's
+course is read before anything else (the costs are not changed to make it live). If 3 and 4 both fail, the
+need cell as it is wired, to the eye's map and rhythm, does not reach what the body does; what is missing is
+then a synapse from the need onto the body's own bouts or onto the state cell (the starved worm roams; a
+starved fly searches longer: Corfas et al. 2019; the larva's states were not changed by starvation: Marques et
+al. 2020), to be designed as such.
