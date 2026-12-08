@@ -3982,3 +3982,41 @@ that is the number the next mechanism has to move; the hunter is not changed bac
 the paper of stage 1 (its kept mechanisms, the reflex by elevation, the timing cells, the second route and the
 rest, are options, off, and every number of the paper was run on the head of 2026-12-06 without them). Until he
 says otherwise that head is left as it is for the paper, and the rule above is applied to the hunter of stage 2.
+
+## 60 read, the room of one slow prey (2026-12-08 16:24): the head that stands starves and the body lives; the need cell does not reach the body
+
+Nine lives, ended (out/bench/orient_hunt9.jsonl; the body here is `lead` with `roam`'s timer: they were started
+before section 62). The three hunters in order.
+
+| one slow prey, the hour | the standing head | the body, need cell acting | the body, need cut |
+|---|---|---|---|
+| the store every ten minutes, s6 | 0.39, 0.27, 0.07, 0.00, 0.00, 0.00 | 0.83, 0.91, 0.99, 0.95, 0.85, 0.98 | 0.63, 0.72, 0.90, 0.98, 0.96, 0.98 |
+| s7 | 0.29, 0.09, 0.00, 0.00, 0.00, 0.00 | 0.79, 0.99, 0.88, 0.95, 0.99, 0.90 | 0.73, 0.94, 0.91, 0.97, 0.99, 0.99 |
+| s8 | 0.34, 0.13, 0.00, 0.00, 0.04, 0.00 | 0.88, 0.96, 0.89, 0.98, 1.00, 0.80 | 0.69, 0.99, 1.00, 1.00, 0.99, 0.96 |
+| prey eaten in the hour | 11, 5, 8 | 69, 65, 67 | 70, 70, 73 |
+| minutes empty | 23, 32, 28 | 0, 0, 0 | 0, 0, 0 |
+| metres travelled in the hour | 0 | 310, 307, 331 | 310, 304, 288 |
+| of the store, spent on bouts | 0 | 0.33, 0.33, 0.35 | 0.33, 0.31, 0.31 |
+| caught a minute at 60 minutes, both senses | 0.00, 0.19, 0.12 | 0.94, 1.38, 0.94 | 0.81, 0.94, 1.31 |
+
+1. The standing head is empty at 60 minutes in three of three: **holds** (empty from the twentieth or thirtieth
+   minute on; 5 to 11 prey in the hour, where living asks 36).
+2. The body lives, its store above 0.3 and never empty for five minutes: **holds**, three of three (0.80 to
+   0.98; never empty; 65 to 69 prey).
+3. Fed, it rests (fewer metres in the hour than with the need cut, in at least two of three): **fails**, none of
+   three (310, 307, 331 against 310, 304, 288).
+4. Hungry, it hunts (the adult with its need held at 0.9 catches more than at 0.1, in at least two of three):
+   **holds by the letter and by one prey** (1.00, 0.94, 1.12 against 0.94, 0.94, 1.06): not a difference these
+   examinations can tell from none.
+6. Nothing unlearned, this room: **holds** (the reflex with the neck alone 0.85 to 0.96, the eye's model 0.91 to
+   0.97).
+(5 is the other room's, not in yet.)
+
+*What it says.* **In the animal's own coin this is a room where the head that stands starves and the body that
+goes lives**, with room to spare: the body eats nearly twice what it spends and its store sits near full. And
+**the need cell, wired as it is to the eye (the level at which a place stands out, the rhythm of spontaneous
+saccades), changes nothing in what the body does**: fed to the brim, it goes on hunting at full pace and spends
+a third of a store an hour on bouts it has no need of. By section 60's own words that is the missing part: a
+synapse from the need onto the body (its own bouts, or the state cell that holds them). What animals have for
+it is to be read first (the worm's quiet after a meal; the larva's hunger acting on approach; flies searching
+longer when starved); nothing is built before that, and when it is built it goes in and stays (section 62).

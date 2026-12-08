@@ -5197,4 +5197,12 @@ Still Kris's own:
   hunt9 x9 (three prey, about 17:45), hunt10 x12, liveon-size96 x3. **Next**: hunt9 (one slow prey is in:
   read it against 60's statements); hunt10 against 62's three; the eye's sustained channel (61), designed with
   statements and added on top of the standard hunter; 6,004 at 240 more.
+- 2026-12-08 16:24 **hunt9, one slow prey, read** (prey record "60 read"): statements 1, 2, 6 hold (the standing
+  head starves, the body lives with its store near full), 3 fails (fed, it does not rest), 4 holds by one prey
+  (nothing). The need cell does not reach the body: a synapse from the need onto the body's own bouts or the
+  state cell is the missing part; **literature first** (satiety and locomotion in the worm and the larva), then
+  design; it goes in and stays (62). Running: hunt9 x9 (three prey, about 17:45), hunt10 x12 (the standard
+  hunter and the timer reference, about 19:00), liveon-size96 x3; 5.3 GB available. **Next**: the eye's
+  sustained channel (61): its design with statements; the need's synapse onto the body (after its literature);
+  hunt9's second room; hunt10; 6,004 at 240 more.
 

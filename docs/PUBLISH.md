@@ -1248,4 +1248,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   keeps `roam`'s two seconds, which are a given of mine and are said to be. **Not to be said**: that this hunter
   gives up a prey by a circuit. It does not yet: it stops pursuing when nothing stands out (as the larva does
   when its prey is taken away), and what it does next is still set by a timer.
+- **2026-12-08 16:24 (prey record 62; "60 read", one slow prey).** *Kris's second direction of the day*: the real
+  mechanism is implemented even where a rule of mine does better; the hunter of stage 2a now carries the state
+  cell in place of the timer, the store and need cell, and the eye's lead, and the timer body is only a
+  reference beside it. *The hunter with a store* (read on the timer body, one slow prey, three hunters, an
+  hour): **may be said**: with living costing 0.6 prey a minute, the head that stands is empty within half an
+  hour (5 to 11 prey in the hour) and the body that goes is never empty (65 to 69 prey; its store 0.80 to
+  0.98). **Must be said with it**: the need cell as wired to the eye does not reach the body: fed, it does not
+  rest (the same metres with the need cut), and hungry it catches one prey more in sixteen minutes, which is
+  nothing. The costs were set once and not moved.
 
