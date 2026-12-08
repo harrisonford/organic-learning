@@ -5048,4 +5048,17 @@ Still Kris's own:
   width; the head's own turn of 54's literature), run side by side with `lead` again so that the three
   unstated doublings are stated this time; then the need cell on the roam, and the eye's lead of a saccade
   among fast prey (the kept list); 6,004 at 240 more.
+- 2026-12-08 08:45 The dark diagnostic read against its three expectations (prey record "54 read", the table; all
+  three as expected, on few buzzes). Not asked and seen: the one prey buzzes 0.02 to 0.11 of the time, and the
+  plain body, which stands still in silence, is where the last call left it when the next comes (0.33 and 0.59 m
+  in two hunters) while the roaming bodies are 0.5 to 1.6 m off. Statement 3's failure has two parts: `roam`
+  leaves too soon, and `lead`'s test (the place inside the fixation zone) is seldom met by a sound. A
+  literature search is out (local search after prey is lost and what sets its length; whether an approach to a
+  sound begins once the orienting movement is made). **Next**: its answer into the record; then section 55, two
+  options designed apart with statements before code: (A) the body follows the eye's saccade (one bout toward
+  the gaze when a driven saccade has landed, besides the zone's test), (B) a local search after a call ends
+  that relaxes into the wide roam over a time the animal has learned (the usual gap between calls); lives side
+  by side in both rooms (`lead`; with A; with B; with both: 24 lives, about 5 GB), the three unstated doublings
+  of "54 read" stated this time. Then the need cell on the roam and the eye's lead among fast prey. 6,004 at
+  240 more. Running: liveon-size96 x3.
 

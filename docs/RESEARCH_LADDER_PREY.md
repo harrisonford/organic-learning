@@ -3171,3 +3171,39 @@ that place is inside the fixation zone on fewer than a third of those steps; (c)
 prey four seconds after a buzz began than at its start by 0.15 m or more in the median in at least two hunters
 of three, and `lead` by less than half of what the plain body gains.
 
+*The diagnostic read (08:45)*: the adults kept, one slow prey, camera dark, eight minutes each.
+
+| hunter, kind | caught | the prey buzzing (share of steps) | of the steps with a place while it buzzes: inside the zone / within the eye's reach and off it / beyond it | bouts begun while it buzzes (with a stride, a turn only) | buzzes followed | metres to the prey at a buzz's start and 1, 2, 4 s on (median) |
+|---|---|---|---|---|---|---|
+| s6, the body | 5 | 0.08 | 0.19 / 0.57 / 0.24 | 61, 27 | 35 | 1.56, 1.32, 1.37, 1.33 |
+| s6, `roam` | 1 | 0.02 | 0.23 / 0.51 / 0.26 | 11, 5 | 5 | 0.53, 0.47, 0.45, 0.23 |
+| s6, `lead` | 1 | 0.02 | 0.23 / 0.71 / 0.05 | 9, 2 | 6 | 1.19, 1.06, 0.97, 1.28 |
+| s7, the body | 4 | 0.11 | 0.32 / 0.57 / 0.11 | 77, 44 | 52 | 0.59, 0.58, 0.50, 0.29 |
+| s7, `roam` | 3 | 0.10 | 0.27 / 0.55 / 0.17 | 61, 44 | 42 | 0.75, 0.51, 0.48, 1.78 |
+| s7, `lead` | 2 | 0.04 | 0.32 / 0.64 / 0.04 | 19, 6 | 17 | 1.57, 1.42, 1.37, 1.94 |
+| s8, the body | 1 | 0.06 | 0.14 / 0.60 / 0.26 | 36, 28 | 22 | 0.33, 0.35, 0.33, 0.50 |
+| s8, `roam` | 2 | 0.03 | 0.22 / 0.51 / 0.27 | 21, 16 | 11 | 0.99, 0.69, 0.74, 1.23 |
+| s8, `lead` | 4 | 0.05 | 0.27 / 0.66 / 0.07 | 14, 11 | 24 | 1.16, 1.02, 0.68, 0.58 |
+
+(a) a place stands on the map on every step of a buzz, in every kind: **as expected**. (b) with `lead` it is
+inside the zone on 0.23, 0.32 and 0.27 of those steps: **as expected** (under a third), and no more often in
+the other kinds; most of the time (0.51 to 0.71) the place is within the eye's reach and off the gaze, where
+`lead` waits. (c) the plain body nearer by 0.15 m four seconds on in two of three (0.23, 0.30; the third goes
+the other way), and `lead` by less than half of that in two of three (it loses ground in two and gains 0.58 m
+in the third): **as expected, on few buzzes** (6 to 24 with `lead`; a count and not a measure).
+
+Two things the table shows that were not asked. **The one prey buzzes 0.02 to 0.11 of the time**: in the dark
+this hunter is blind and nearly always deaf, and its hour's catch hangs on a few calls. **Where the body is when
+the call comes**: the plain body, which stands still when nothing calls, is 0.33 and 0.59 m from the prey at a
+buzz's start in two hunters (it stayed where the last call left it); the bodies that roam are 0.5 to 1.6 m away.
+In the dark `roam` takes the body from where the prey last was, after two seconds of silence. In the catch this
+shows weakly: of the twelve pairs of dark rows of sections 53 and 54 where a plain body ran beside a roaming one
+with one slow prey (ten and sixty minutes), the plain body caught more in eight, the roaming one in three, one
+equal, by one to five prey in sixteen minutes; at sixty minutes four, one and one.
+
+So statement 3's failure has two parts, and they are apart: `roam` leaves a place too soon when the prey is only
+heard now and then, and `lead`'s test is seldom met by a sound. Asked of the literature before either is
+designed (a search is out): what animals do in the seconds and minutes after contact with prey is lost (local
+search and how it relaxes; whether its length depends on how the food came before), and whether an approach to
+a sound begins once the orienting movement is made or waits for the target to be fixed.
+
