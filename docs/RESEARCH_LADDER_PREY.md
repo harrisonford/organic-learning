@@ -3607,3 +3607,60 @@ none can); (b) with `state`, of the own bouts that begin with a prey within 10 d
 third end with it more than 10 degrees away; (c) such bouts (a prey at the gaze when the body turns of itself)
 are at least five times as many with `state` as with `lead`. If (b) or (c) is not so, the turns are not what
 takes the catch, and the second synapse is not built on this evidence.
+
+
+*The diagnostic read (12:53)*: the adults kept, both senses, six minutes each.
+
+| room, hunter | bouts of its own (`lead`; `state`) | of those within 2 s of a place standing out | own bouts begun with a prey within 10 degrees of the gaze | of those, the prey more than 10 degrees away after | caught in the six minutes |
+|---|---|---|---|---|---|
+| one prey, s6 | 77; 193 | 0.01; 0.42 | 1; 19 | -; 0.89 | 7; 6 |
+| one prey, s7 | 110; 201 | 0.02; 0.40 | 0; 8 | -; 1.00 | 8; 5 |
+| one prey, s8 | 162; 198 | 0.01; 0.54 | 1; 9 | -; 1.00 | 6; 4 |
+| three prey, s6 | 64; 163 | 0.03; 0.62 | 0; 17 | -; 0.76 | 8; 2 |
+| three prey, s7 | 52; 48 | 0.02; 1.00 | 0; 8 | -; 0.50 | 11; 1 |
+| three prey, s8 | 35; 164 | 0.11; 0.42 | 0; 14 | -; 0.86 | 9; 4 |
+
+(a) more than half of `state`'s own bouts within two seconds of a place standing out: **in three of six** (0.40
+to 1.00); with `lead` 0.01 to 0.11. (b) of the own bouts begun with a prey at the gaze, at least a third end
+with it more than 10 degrees away: **as expected, and more** (0.50 to 1.00). (c) such bouts at least five times
+as many as with `lead`: **as expected** (8 to 19 in six minutes against 0 or 1). So the body with the cell
+turns away from a prey it is looking at one to three times a minute, and the body with the timer never does. It
+is not shown that this is the whole of the loss (the `state` adults caught 22 prey in these 36 minutes and the
+`lead` adults 49); by the criterion written before reading, the second synapse is built.
+
+## 59. The state's second synapse: onto the rhythm of the body's own bouts (2026-12-08 12:53; statements before any code)
+
+*What is added.* The same cell, nothing else new, no new number. **A second modulatory synapse, onto the rhythm
+of the bouts the body begins of itself**, as the need cell has one onto the rhythm of spontaneous saccades: the
+generator of the body's own bouts runs at its own pace less the cell's activity's share of it. At full activity
+it stands; as the cell falls the bouts come back, and by the first synapse they are short at first. This is
+what "the state inhibits locomotion" says, and what section 57 said it had built. Given: the synapse and its
+strength (the whole of the pace, as the first takes the whole of the stride). The two minutes and the second
+are as they were.
+
+*What it will do that can be said beforehand without running it.* A body that has just perceived something
+begins nothing of itself for some tens of seconds, and little for a minute or two. For a hunter by sight whose
+one prey has left its view that is a long time: the eye and the neck still look about (through some 230 degrees
+without the body), and whatever is behind waits for the cell to fall. The plain body of section 48, which never
+moved of itself, caught next to nothing with its ears off; `roam`, which went after two seconds, did. This
+body is between them by construction. Statement 2 is where that shows.
+
+*The lives.* The three hunters, both rooms, `lead` and `state2` (`lead` with the cell and both synapses), side by
+side: twelve lives, as before; the adults kept.
+
+*Stated before any code*, at 60 minutes, `state2` against `lead` beside it.
+1. Both senses, each room: at least what `lead` catches less 0.19 a minute in at least two of three (the cost
+   in the light is gone).
+2. One slow prey, ears off: at least half of what `lead` catches in at least two of three.
+3. One slow prey, camera dark: nearer the prey while it buzzes in at least two of three.
+4. One slow prey, camera dark: at least what `lead` catches less 0.19 in at least two of three (no more is
+   expected: section 57 left the strike by ear as the room's fact).
+5. The body begins fewer bouts of its own in its hour than `lead` in three of three in each room.
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model within 0.1 of the life
+   beside it in at least two of three in each room.
+What would change the plan: if 1 fails again, the turns were not what cost the catch, and a hold on the body's
+own movement costs a hunter in these rooms as such. The cell is then kept as an option, off, with its two
+readings beside it; the body keeps `roam`'s two seconds, named as a given of mine, until the rest of the
+larva's circuit is built (the state making the hunt more ready; its switching by itself). No number is moved
+for it. If 1 holds and 2 fails, the same parts are what is missing, and the cell is kept on only where the
+animal hears.
