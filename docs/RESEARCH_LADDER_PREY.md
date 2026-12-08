@@ -4126,3 +4126,56 @@ with the channel and on 0.03 to 0.04 without. Started 16:38: `organic-hunt11-one
 (out/tmp/tick1640.sh room label seed; out/bench/orient_hunt11.jsonl; adults kept as hunt_one11_...). The room of
 three fast prey when hunt9 ends.
 
+## 65. How the fed state reaches the body: what animals have, and the need cell's synapses onto the body's own bouts (2026-12-08 16:54; literature, then design and statements before any code)
+
+*The literature* (a search agent, generic queries; [V] it read the sentence in the text or abstract, [V*] relayed
+from the page, [S] secondary; I have opened none myself). Asked because of "60 read": fed to the brim, this
+hunter goes on at full pace.
+
+- *The fish larva, hungry against fed.* Starved larvae "are more likely to start hunts": the share of time with
+  the eyes converged goes from 0.12 fed to 0.35 starved, hunting turns up by a third to two thirds, strikes
+  nearly double. And apart from the hunt: "Fed fish upregulate use of low-energy exploring bouts" (the
+  smallest swim twice as often) and "Fed fish also produce longer intervals". "Over ~40 minutes, behavioral
+  patterns of fed and starved fish converge" (Johnson et al. 2020 [V]). **A fed larva does not stop: it swims
+  smaller and less often, and hunts a third as much.** Hunger "recruits additional prey-responsive neurons in
+  the tectum" (Filosa et al. 2016 [V]): the synapse this head's need cell already has, onto the map. After a
+  meal dopamine turns the tectum away from prey-sized things (Zaupa et al. 2024 [V]). A hunger-active and a
+  feeding-active group in the hypothalamus hold each other down (Wee et al. 2019 [V]); what they do to swimming
+  was not measured there.
+- *The worm.* After fasting and a good meal: "a cessation of food intake and movement", by signals from the
+  gut, not from the sight or smell of food (You et al. 2008 [V]; Ben Arous, Laffont & Chatenay 2009 [V]); a fed
+  state held by one sensory pair acting on two interneurons (Gallagher et al. 2013 [V*]). Off food, starvation
+  "suppresses reversals and induces forward movement" (Ahmadi & Roy 2016 [V]).
+- *The fly.* A few octopamine cells are "both necessary and sufficient for starvation-induced hyperactivity",
+  and that hyperactivity can be changed without changing how much is eaten (Yu et al. 2016 [V]).
+- **Two things, by different cells, in every animal read: the fed state turns the senses' pull toward prey down,
+  and it turns the animal's own moving about down; neither stops it.** The first this head has. The second it
+  lacks.
+
+*The design.* The need cell as it is (one cell, its activity how empty the store is) gets **two more modulatory
+synapses, onto the pace and onto the stride of the bouts the body begins of itself**, with the same form and
+strength as its two onto the eye (its departure from half activity moves each by as much), and the sign the
+larva shows: hungry, sooner and longer; fed, later and shorter. At a full store the body's own bouts come half
+as often and go half as far; at an empty one half again as often and as far. It never stops them. They are the
+same two places where the state cell's synapses end (section 59), with the other sign: what the body does of
+itself is then set by both, as locomotion in the larva is set by its local state and by its hunger. Given: the
+two synapses, their strength and sign. Learned: nothing. In the hunter they go in and stay (section 62).
+Not built and said: a transmitter of the meal itself onto the map (the larva's dopamine after eating); the
+store's times are this body's and faster than a larva's (it empties in half an hour; a larva's hunger builds
+over hours and fades within 40 minutes of eating).
+
+*The lives.* The three hunters, the hunter with everything so far (`tires`: section 64) and the same with the
+need's two synapses onto the body (`rests`), side by side, both rooms; the `rests` adult examined once more at
+60 minutes with its need held at 0.9 and at 0.1.
+
+*Stated before any code*, at 60 minutes.
+1. Fed, it rests: over its hour `rests` travels fewer metres than `tires` in at least two of three in each room,
+   and spends less of its store on bouts in at least two of three in each room.
+2. It still lives: the store of `rests` above 0.3 in at least two of three in each room.
+3. Hungry, it goes: the `rests` adult examined with its need held at 0.9 travels more metres a minute than with
+   it held at 0.1, in three of three (one slow prey, both senses).
+4. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least two of three in each room.
+If 1 fails in a room where the store is near full, the body's own bouts are too small a share of what it does
+there (the hunt's bouts are called by the map, and the need reaches those only through the map's level), and
+that share is read before anything is added.
