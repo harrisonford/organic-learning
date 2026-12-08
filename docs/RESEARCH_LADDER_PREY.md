@@ -4020,3 +4020,33 @@ a third of a store an hour on bouts it has no need of. By section 60's own words
 synapse from the need onto the body (its own bouts, or the state cell that holds them). What animals have for
 it is to be read first (the worm's quiet after a meal; the larva's hunger acting on approach; flies searching
 longer when starved); nothing is built before that, and when it is built it goes in and stays (section 62).
+
+## 63. Toward the eye's sustained channel: what a still prey looks like to this eye (2026-12-08 16:26; a diagnostic, expectations before reading; nothing built)
+
+Read in the room's own definition first: a prey here is a dark ball 12 cm across that moves in bouts of 0.3 to
+1.5 s and rests 0.3 to 2.5 s between them. **It is still about half of the time**, and it is, to the letter,
+the frog's bug: small, dark, convex. At a metre it covers some 7 degrees, one to three of the eye's sites (a
+site is 3.75 by 4 degrees).
+
+The candidate channel, as the animals of section 61 have it and as a person's eye has it (this head's eye is
+meant to be a person's: saccades inside the frame, a slow neck): beside each site's detector of change, a
+sustained cell that answers a small dark thing against its surround (the frog's second class of fibre; the
+centre and surround of every vertebrate retina), whether or not it moves. What would then let the gaze go from
+a prey that does nothing is already in this head and on the kept list: a site's answer to what goes on at it
+falls and recovers in seconds (`habit_tau`; the colliculus's: Boehnke et al. 2011). **Giving up a still prey
+would be the site tiring of it**, not a timer. That is the design to be written; first, what the picture gives.
+
+*The diagnostic* (out/tmp/diag_spot.py, `organic-diag-spot-s6..8`; the `lead` adults kept from hunt8, one slow
+prey, both senses, two examination rooms of three minutes, not learning; nothing in the head is changed, the
+quantity is computed beside it). At every step with the eye and the body at rest, for each of the 160 sites:
+how much darker the site is than the eight sites around it (its nine points' mean against theirs). Read: where
+the prey's site ranks among the 160 when the prey is inside the window, by its distance and by whether it is
+moving or still; and what the strongest site is worth when no prey is in the window.
+Expected, written before reading: (a) with a prey inside the window and within 2 m, its site is the first of
+the 160 on at least half of the steps and among the first three on at least 0.8; (b) no worse when the prey is
+still than when it moves (the channel does not need movement); (c) the strongest site with no prey in the
+window is under half of what a prey's site is worth in the median (the room's furniture and edges do not look
+like prey). If (a) or (c) is not so, a dark spot's contrast alone does not pick the prey out of this room, and
+the channel needs what the frog's has and this measure lacks (smallness: an answer that falls for a thing
+larger than the site; convexity), to be worked out before any design.
+
