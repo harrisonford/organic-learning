@@ -23,6 +23,7 @@ The head's direction given to `set_head` is the neck's, from the body: the room 
     began = room.go(turn_deg, advance_m)         # ask the body for a bout; False if it is busy or resting
     room.set_head(neck_yaw, pitch); before, after = room.step()
     room.felt, room.bout_on, room.heading, room.head[:2]
+    felt = room.move_body()                      # (optional) the body's 50 ms taken before set_head, so the neck can answer it
 """
 import numpy as np
 
@@ -43,7 +44,7 @@ class HuntRoom(PreyRoom):
         self.body_gain = np.array(body_gain, float)  # what a unit of command does: (turn, advance)
         self.brng = np.random.default_rng(seed + 9_300)  # the body's own stream of chance
         self._plan, self._k, self._rest = None, 0, 0  # the bout running (its steps), the step it is at, steps of rest left
-        self.felt, self.bout_on = (0.0, 0.0), False
+        self.felt, self.bout_on, self.bumped, self._moved = (0.0, 0.0), False, False, False
         self.bouts, self.travel, self.turned, self.bumps = 0, 0.0, 0.0, 0
         super().__init__(seed=seed, reach=reach, **kw)
 
@@ -61,9 +62,16 @@ class HuntRoom(PreyRoom):
         n = max(1, int(round(BOUT["time"] / DT)))
         w = np.sin(np.pi * (np.arange(n) + 0.5) / n)  # fast in the middle, slow at the ends
         w = w / w.sum()
-        self._plan, self._k = (turn * w, max(adv, 0.0) * w), 0
+        self._plan, self._k, self.bumped = (turn * w, max(adv, 0.0) * w), 0, False
         self.bouts += 1
         return True
+
+    def move_body(self):
+        """The body's 50 ms, taken before the head's own (a head that holds itself in the room against the body's
+        turn has to feel that turn within the step: organic/gaze_head.py). Returns what is felt: (turn, advance)."""
+        self._move_body()
+        self._moved = True
+        return self.felt
 
     def _move_body(self):
         if self._plan is None:
@@ -78,6 +86,7 @@ class HuntRoom(PreyRoom):
         q = np.clip(p, lo, hi)
         if not np.array_equal(p, q):
             self.bumps += 1
+            self.bumped = True  # felt: this bout was stopped at the floor's edge
         went = float(np.linalg.norm(q - self.head[:2]))
         self.head[:2] = q
         self.felt, self.bout_on = (dth, went), True
@@ -115,7 +124,9 @@ class HuntRoom(PreyRoom):
         return self.rirs[cell]
 
     def step(self):
-        self._move_body()
+        if not self._moved:
+            self._move_body()
+        self._moved = False
         self.yaw = float(self.heading + self.neck)  # the neck rides on the body: the head's direction follows it within the step
         self.mujoco_set_head()
         return super().step()

@@ -4914,3 +4914,19 @@ Still Kris's own:
   then the head's part of stage 2a: read the neck's commands and lessons in organic/gaze_head.py, write the
   design (given / learned) with statements, and the floor (the standard head in `ROOM=hunt`, which cannot
   advance); a PAPER_DATA_V2 row for the gate when whole.
+- 2026-12-08 02:10 gate4's controls read (prey record 46: statement 3 holds with its controls). **Stage 2a, the
+  head's part, designed, built and started** (prey record 48, five statements written before any run): the
+  body under the neck is `trunk` in organic/gaze_head.py (`grow_body`; `body` was already the neck's joint: a
+  name clash caught in the smoke run and never committed); a place standing out on the eye's map (`eye.locus`,
+  a tap in organic/orient.py) calls a bout toward it and a stride if it is ahead; with nothing standing out the
+  body comes round under the head; the neck holds the head in the room against the body's turn and has a stop
+  at 90 degrees; nothing seen during a bout drives or teaches; two gains learned by the neck's rule. The first
+  signal for advancing (the fixation zone "holding") was read on an adult before any life and dropped: on 0.48
+  to 0.61 of the time with a prey in the fovea 0.03 to 0.05; the locus has a prey within 10 degrees 0.88 of
+  the time (out/tmp/diag_hold.py). Smoke: out/tmp/smoke0200.sh (its lines went to out/tmp and were deleted).
+  Started `organic-hunt-floor|learned|weak-s6..8` (out/tmp/tick0215.sh seed kind; experiments/orient_hunt.py;
+  out/bench/orient_hunt.jsonl, logs orient_hunt_<kind>_s<seed>.log). **Stopped by name**: the twelve
+  `organic-preylong-*` units, during their put-back examinations (every reading a statement of section 44
+  rests on was in; the machine was at a load of 30 on 16 cores). Running: hunt x9, preygate x3,
+  preyplain-s7-dusk, depth4 x6, liveon-size96 x3. **Next**: the hunt's first readings against section 48; the
+  gate's statement 2; depth4 (D21); 6,004's first age; a PAPER_DATA_V2 row for the gate when whole.

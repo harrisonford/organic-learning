@@ -2426,7 +2426,8 @@ rests on them). Among decoys, caught a minute at 60 minutes with both senses / w
 - **(3) holds**: among people, camera dark, three lives with the gate from birth 0.35, 0.44, 0.41 (mean 0.40)
   beside three without 0.30, 0.42, 0.39 (mean 0.37); the eye's map at the end 0.92, 0.96, 0.97 beside 0.95,
   0.97, 0.92; the eye's model 0.96, 0.94, 0.95 beside 0.95, 0.95, 0.97; the reflex 0.96, 0.99, 0.88 beside 0.93,
-  0.96, 0.94 (logs orient_gaze_gate4_*.log; the controls of these six lives are still being examined).
+  0.96, 0.94 (logs orient_gaze_gate4_*.log). Their controls (camera dark, ears in another room), read 01:51:
+  0.08, 0.07, 0.07 with the gate and 0.12, 0.08, 0.08 without.
 - (2) waits for the copies put back in full light.
 - The catch at dusk itself is not changed by the gate, as said beforehand (it keeps; it does not teach): 0.94
   and 0.75 a minute with both senses at 60 minutes.
@@ -2476,3 +2477,61 @@ does not repeat it).
 head's part (the commands and their gains, the map's projection to them, when a bout begins, hearing on the
 way), each piece marked given or learned, with the statements for the first lives. The first reading in this
 world will be its floor: the standard head as it is, which cannot advance.
+
+
+## 48. Stage 2a, the head's part: the map calls the body's bouts, and the body comes round under the head (2026-12-08 01:53; design before code)
+
+Read first: how the neck is commanded and taught as it stands (organic/gaze_head.py `step`). The neck does
+nothing of its own. When the eye has come to rest more than 15 degrees from its orbit's middle, the neck turns
+toward where the eye looks (a 2 x 2 matrix of gains, born at a third of the true ones) while a learned reflex
+turns the eye back; when the movement is over, the command that was sent and the turn that was felt teach the
+gain by a delta rule. What the map calls for reaches the neck only through the eye. The body is added one
+stage further down: its bouts are called by the place that stands out on the map (the larva's tectum projects
+onto its premotor groups), and when nothing stands out it comes round under the head as the neck comes round
+under the eye. Nothing above it is changed.
+
+| piece | given | learned, and from what |
+|---|---|---|
+| the pattern of a bout | all of it (section 47) | nothing |
+| when the body turns | when a place stands out on the eye's map (the same test that calls a saccade), a bout turns the body toward it by half of its bearing from the body's midline (the larva's bouts take about half of the prey's bearing each: Bolton et al. 2019; the tectum's map projects in order onto the premotor groups: Helmbrecht et al. 2018); when nothing stands out and the neck has come to rest more than 30 degrees from the midline, a bout brings the body round under the head by half of that angle; a turn under 5 degrees is not asked for | the gain of the turn command: at a bout's end, the command sent against the turn felt, by the neck's rule; born at a third |
+| the head held in the room | while the body turns, the neck turns back by the turn felt, within the step, at a gain of one (the head is held in space against the body's turns: the vestibulo-collic reflex); the neck has a stop at 90 degrees each side, felt as the tilt's stop is | nothing |
+| when the body advances | when the place that stands out is within 30 degrees of the body's midline, the bout asked for carries a stride of 0.2 m forward (the body's largest is 0.3: asked at the limit, a gain that had grown too large could not be felt as too large). A toad does not go for what does not move (Ewert 1987) | the gain of the advance command, the same way from the advance felt; born at a third. A bout stopped at the floor's edge teaches nothing |
+| what is seen during a bout | nothing drives a saccade and nothing teaches (the eye's model, the reflex, the sound's map) while the body's own bout moves the view, as around the neck's own movements | nothing |
+| the chain | the scene is read again after every bout; there are at most two a second | nothing |
+| hearing on the way | nothing new: a sound's place on the map calls a bout as it calls a saccade | where sounds are (as now) |
+| the catch | the room's rule in this world is the strike: a prey within half a metre and in the fovea is taken at that step (`rule="touch"`; holding it for a second belonged to a hunter that looks from afar). Set here, once | nothing |
+
+Not in this first build, and said so: a readiness to begin that the need cell moves; a lead for bouts; an
+advance that depends on how far the prey is (the head has one eye and no sense of distance yet: it goes one
+stride at whatever holds its gaze, and the strike zone ends the hunt); a strike of its own. Units added: two
+command cells (turn, advance) with one learned gain each. This is small, as section 39 said it would be.
+
+*A signal checked and dropped before any life (02:10).* As first written the body advanced "when the map's
+fixation zone is holding the gaze". Read on an adult for two minutes: the zone holds 0.48 to 0.61 of the time
+and a prey is in the fovea 0.03 to 0.05 of the time; with nothing in view its two pools are both near nothing
+and which is larger is a coin's toss (the floor under it is 0 in these adults). It does not say that something
+is there. The table above has the signal that replaced it: a place standing out on the map, the test that
+already calls saccades. The body's name in the code is `trunk` (`body` is the neck's joint).
+
+*The first lives.* Copies of the three hunters (prey3f_s6..8, adults of the prey room) are put in the hunting
+room, side by side: (a) with no body commands (the floor: the head as it is, which cannot advance); (b) with
+the body, its two gains born at a third and learned; (c) with the body, the gains left at a third. Examined
+with both senses, ears off and camera dark, at once and after 10, 30 and 60 minutes; an examination is four
+rooms never lived in, each from two headings, two minutes each (experiments/orient_hunt.py).
+
+*Stated before any run.*
+1. The floor catches under 0.3 a minute with both senses in three of three (prey seldom come to a head that
+   stands).
+2. With the body and the gains as born, at once, the catch with both senses is above the floor's in at least
+   two of three: the given parts alone hunt.
+3. After 60 minutes the learned gains are between 0.8 and 1.2 of the true ones (turn and advance) in at least
+   two of three, and the catch with both senses is above that of the copy whose gains were left at a third in
+   at least two of three: experience raises the catch by tuning gains, with no new sequence.
+4. With the camera dark at 60 minutes, the head with the body is nearer the buzzing prey while it buzzes than
+   the floor is (the mean distance), in at least two of three: the approach by sound alone ends nearer.
+5. What was learned before is kept: at 60 minutes the eye's model and the reflex are within 0.1 of what they
+   were as the hour began, in at least two of three.
+What I do not know and will read: whether the eye can keep a prey that is half a metre away in a fovea of 5
+degrees (a prey there crosses it in one or two steps when it moves); how often the body's turns leave the neck
+at its stop; whether a head that advances unteaches its sound map (the lessons are written in the head's
+columns, and the head now moves through the room between a sight and its sound).

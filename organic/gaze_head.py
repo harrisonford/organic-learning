@@ -263,6 +263,66 @@ class GazeHead:
         # away a difference between the two lives. The latency stays an option, off.
         self.neck_latency, self.eye_free, self.waited = 0.0, True, 0.0
 
+    trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
+
+    def grow_body(self, born=0.33, learn=True):
+        """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
+        the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
+        does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
+        bout turns the body toward it by `share` of its bearing from the body's midline and, if that bearing is
+        within `face` degrees, carries a stride forward; when nothing stands out and the neck rests more than
+        `neck_only` degrees from the midline a bout brings the body round under the head by `share` of that angle;
+        a turn under `least` degrees is not asked for; while the body
+        turns the neck turns back by the turn felt (the head held in the room), to a stop at `stop` degrees; while
+        a bout moves the view nothing drives a saccade and nothing teaches. Learned: the two gains (`W`: command
+        for a turn of one degree, for an advance of one metre), born at a third, from the command sent against
+        what was felt at each bout's end, by the neck's rule. Only in a room with a body (organic/hunt_room.py)."""
+        self.trunk = {"W": np.array([born, born], np.float64), "neck_only": 30.0, "share": 0.5, "face": 30.0, "stride": 0.2, "stop": 90.0, "least": 5.0,
+                     "learn": bool(learn), "move": None, "lessons": 0}
+
+    def _body_before(self, room, learn):
+        """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
+        that has ended teaches its gains."""
+        b = self.trunk
+        turn, went = room.move_body()
+        if b["move"] is not None:
+            b["move"]["turned"] += turn
+            b["move"]["went"] += went
+            if not room.bout_on:  # the bout is over: the command that was sent is what a movement this large should call for
+                m, b["move"] = b["move"], None
+                if learn and b["learn"]:
+                    if abs(m["turned"]) > 2.0:
+                        b["W"][0] += 0.1 * (m["C"][0] - b["W"][0] * m["turned"]) / m["turned"]
+                        b["lessons"] += 1
+                    if m["went"] > 0.02 and not room.bumped:
+                        b["W"][1] += 0.1 * (m["C"][1] - b["W"][1] * m["went"]) / m["went"]
+        if turn:
+            self.neck_yaw = float(np.clip(self.neck_yaw - turn, -b["stop"], b["stop"]))
+        return bool(room.bout_on)
+
+    def _body_after(self, room):
+        """Ask the body for a bout, if the stage above calls for one."""
+        b, e = self.trunk, self.eye
+        if room.bout_on or b["move"] is not None:
+            return
+        neck_rest = not self.following and float(np.linalg.norm(self.vn)) < 5.0 and self.neck_left <= 1e-9
+        eye_rest = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
+        loc = getattr(e, "locus", None) if eye_rest else None
+        turn = go = 0.0
+        if loc is not None:  # a place stands out on the map: a bout toward it, and forward if it is ahead
+            bearing = self.neck_yaw + float(e.yaw) + loc[0]  # from the body's midline
+            turn = b["share"] * bearing
+            go = b["stride"] if abs(bearing) < b["face"] else 0.0
+        elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
+            turn = b["share"] * self.neck_yaw
+        if abs(turn) < b["least"]:
+            turn = 0.0
+        if not turn and not go:
+            return
+        C = (b["W"][0] * turn, b["W"][1] * go)
+        if room.go(C[0], C[1]):
+            b["move"] = {"C": C, "turned": 0.0, "went": 0.0}
+
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only
         with the eye's command traces quiet, at the eye's model's rate."""
@@ -299,6 +359,7 @@ class GazeHead:
         the reflex turns the eye back. `ears_from`: another room whose sound is heard instead (a control)."""
         e, dt = self.eye, self.dt
         e.learning = learn
+        body_busy = self._body_before(room, learn) if (self.trunk is not None and hasattr(room, "move_body")) else False
         room.set_head(self.neck_yaw, self.neck_pitch)
         before, after = room.step()
         if getattr(self, "face_sense", False) and getattr(room, "faces", False) and self.eye.vision:
@@ -323,13 +384,14 @@ class GazeHead:
             ears_from.step()
         win = (float(e.yaw), float(e.pitch))
         dx, dy = e.cell_dx.ravel(), e.cell_dy.ravel()
-        neck_busy = self.neck_left > 1e-9 or float(np.linalg.norm(self.vn)) >= 5.0
+        neck_busy = self.neck_left > 1e-9 or float(np.linalg.norm(self.vn)) >= 5.0 or body_busy
         cm = np.zeros(e.cell_dx.shape, np.float32)
+        learn_view = learn and not body_busy  # the body's own bout moves the view: the eye's model and the reflex are not taught by it
         if e.vision and self.prev is not None:
             pw, prev = self.prev_win, self.prev
             now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
             prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
-            cm = e.reaff.change(now_s, prev_s, dx, dy, learn).reshape(e.cell_dx.shape)
+            cm = e.reaff.change(now_s, prev_s, dx, dy, learn_view).reshape(e.cell_dx.shape)
             # (13:30) the reflex is taught only while the eye is not making a movement of its own: what an eye's
             # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
             # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
@@ -349,7 +411,7 @@ class GazeHead:
                     # the reported slip agreed with the reflex's true error r = -0.77 on steps with the eye's traces
                     # quiet, -0.2 to -0.27 on steps with the eye at rest and its traces alive)
                     se = np.zeros(2)
-                self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn)
+                self.re_n.change(now_s, lambda a, b: room.sample(prev, a + pw[0] + se[0], b + pw[1] + se[1], smooth=True, mask=True), dx, dy, learn_view)
         self.prev, self.prev_win = after, win
         e.busy = neck_busy and not (self.follow == "smooth" and (e.hearing or self.eye_free))
         ild, level = (ears_from or room).ears() if e.hearing else (None, 0.0)
@@ -389,6 +451,9 @@ class GazeHead:
         if blocked:
             orb = orb.copy()
             orb[1] = 0.0
+        if self.trunk is not None and ((self.neck_yaw >= self.trunk["stop"] - 1e-6 and want_n[0] > 0) or (self.neck_yaw <= -self.trunk["stop"] + 1e-6 and want_n[0] < 0)):
+            orb = orb.copy()  # the neck at its stop from the body: that part is not asked for (the body's turn will bring it back)
+            orb[0] = 0.0
         ecc = float(np.hypot(orb[0], orb[1]))
         if self.follow == "smooth":
             arrived = False
@@ -433,12 +498,23 @@ class GazeHead:
         sp = float(np.linalg.norm(self.vn))
         if sp > self.neck_speed:
             self.vn *= self.neck_speed / sp
-        self.neck_yaw = (self.neck_yaw + self.vn[0] * dt + 180.0) % 360.0 - 180.0
+        yaw_step = self.vn[0] * dt
+        if self.trunk is not None:  # a neck on a body has a stop each side; what is felt and copied is the part carried out
+            stop = self.trunk["stop"]
+            done = float(np.clip(self.neck_yaw + yaw_step, -stop, stop)) - self.neck_yaw
+            if abs(done - yaw_step) > 1e-9:
+                cmd_n = np.array(cmd_n, np.float64)
+                cmd_n[0] *= max(0.0, done / yaw_step) if abs(yaw_step) > 1e-9 else 0.0
+                self.vn[0] = 0.0
+            yaw_step = done
+            self.neck_yaw = self.neck_yaw + yaw_step
+        else:
+            self.neck_yaw = (self.neck_yaw + yaw_step + 180.0) % 360.0 - 180.0
         want = self.neck_pitch + self.vn[1] * dt
         tilt_before = self.neck_pitch
         self.neck_pitch = float(np.clip(want, -40.0, 40.0))
         if self.move is not None:  # the turn felt (what was carried out, the stop included)
-            felt = np.array([self.vn[0] * dt, self.neck_pitch - tilt_before])
+            felt = np.array([yaw_step, self.neck_pitch - tilt_before])
             if self.turn_noise_cv:
                 felt = felt * (1.0 + self.rng.normal(0, self.turn_noise_cv, 2))
             felt = felt * getattr(self, "turn_gain", 1.0)  # (2026-12-05 12:52) a sense of turning that reads too much or too little
@@ -477,6 +553,8 @@ class GazeHead:
                     self.Wn += 0.1 * np.outer(C - self.Wn @ D, D) / float(D @ D)
                 self.recentre = (self.recentre + [(self.move["from"], float(np.hypot(e.yaw, e.pitch)))])[-300:]
                 self.move = None
+        if self.trunk is not None and hasattr(room, "go"):
+            self._body_after(room)
         if hasattr(room, "hunt"):
             # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) a room with prey: the gaze of this step is
             # the hunt (the room's rule decides what is caught; the head is told nothing unless it has a store)

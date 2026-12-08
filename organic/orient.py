@@ -534,6 +534,7 @@ class CollicularHead:
             # view: with its ears off the adult stared at one place for the whole examination, prey behind it; in
             # the room with people something always moved). Heads kept before this have no floor and act as they did.
             holding = self.fix_in > self.fix_all and self.fix_in > getattr(self, "hold_floor", 0.0)
+        self.locus = None  # set below when a place stands out on the map
         self._lead_rest = sac_now is None  # no saccade under way and the eye at rest: what is seen now can teach the lead
         bump = None
         if getattr(self, "ei_map", False):
@@ -565,6 +566,8 @@ class CollicularHead:
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
+            # (2026-12-08) a tap for the body (organic/gaze_head.py `trunk`): where on the map the locus stands, degrees from the gaze
+            self.locus = (float((w * self.cell_dx.ravel()).sum() / w.sum()), float((w * self.cell_dy.ravel()).sum() / w.sum()))
             if getattr(self, "sound_yaw_only", False):
                 # (2026-12-03 11:46) a sound tells the side, not the height (two ears without pinnae), so the turn it
                 # calls for is a turn of the neck only: the tilt comes from what is seen standing out, or none. Read
