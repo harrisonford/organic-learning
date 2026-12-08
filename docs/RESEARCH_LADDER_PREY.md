@@ -3763,3 +3763,13 @@ need cell as it is wired, to the eye's map and rhythm, does not reach what the b
 then a synapse from the need onto the body's own bouts or onto the state cell (the starved worm roams; a
 starved fly searches longer: Corfas et al. 2019; the larva's states were not changed by starvation: Marques et
 al. 2020), to be designed as such.
+
+*Built and smoke-tested (14:04; one minute of life and examinations of twelve seconds for each kind, the output
+deleted, nothing read from it but the arithmetic).* The store falls 0.031 in a minute of a standing head; a body
+that made 47 bouts in its minute spent 0.007 on them and gained 0.05 from the one prey it ate. In
+organic/gaze_head.py the store takes `trunk` a minute while a bout runs; experiments/orient_hunt.py with
+`HUNT_STORE=1` gives the hunter the store and the need cell as `STORE=1` does in a life from birth
+(`HUNT_NEED=cut` holds the need at a half), and examines the `fed` adult again with its need held at 0.9 and
+0.1. Started 14:04: `organic-hunt9-one-<floor|fed|cut>-s6..8` (out/tmp/tick1415.sh room kind seed;
+out/bench/orient_hunt9.jsonl; adults kept as hunt_one9_...). The room of three fast prey when hunt8 ends.
+

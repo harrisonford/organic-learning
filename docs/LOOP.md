@@ -5143,4 +5143,13 @@ Still Kris's own:
   rows about 15:15), liveon-size96 x3. **Next**: hunt8 at 60 minutes against 59's six statements; the hunter
   that lives off what it catches (the store and the need cell, which exist, in the hunting rooms: design with
   statements first); 6,004 at 240 more.
+- 2026-12-08 14:04 **The hunter that lives off what it catches** (prey record 60, six statements committed before
+  any code, c34e45c): the store and the need cell as they are, in the hunting rooms, with one thing added and
+  set once (a bout costs 0.03 of the store a minute while it runs). Kinds `floor`, `fed` (the body with `lead`,
+  store and need cell), `cut` (the need held at a half). Nine lives with one slow prey:
+  `organic-hunt9-one-<floor|fed|cut>-s6..8` (out/tmp/tick1415.sh; out/bench/orient_hunt9.jsonl); **to start when
+  hunt8 ends: the same nine with three fast prey** (`tick1415.sh three <kind> <seed>`, units
+  `organic-hunt9-three-...`). Running: hunt8 x12 (60-minute rows about 15:15), hunt9 x9, liveon-size96 x3.
+  **Next**: hunt8 against 59's six statements; start hunt9's second room; hunt9 against 60's six; 6,004 at
+  240 more.
 

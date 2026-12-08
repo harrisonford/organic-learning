@@ -674,7 +674,11 @@ class GazeHead:
             # the eye's range below.
             if learn:
                 eff = float(np.abs(self.vn).sum()) / 120.0  # the neck's effort this step, as organic/body.py counts speed
-                st["E"] = float(np.clip(st["E"] - dt / 60.0 * (st["basal"] + st["move"] * eff) + st["prey"] * getattr(self, "caught_now", 0), 0.0, 1.0))
+                # (2026-12-08; section 60) a bout costs: while the body's bout runs, `trunk` of the store a minute (absent: nothing)
+                trunk_cost = st.get("trunk", 0.0) * (1.0 if getattr(room, "bout_on", False) else 0.0)
+                st["spent_trunk"] = st.get("spent_trunk", 0.0) + dt / 60.0 * trunk_cost
+                st["empty_s"] = st.get("empty_s", 0.0) + (dt if st["E"] <= 1e-9 else 0.0)
+                st["E"] = float(np.clip(st["E"] - dt / 60.0 * (st["basal"] + st["move"] * eff + trunk_cost) + st["prey"] * getattr(self, "caught_now", 0), 0.0, 1.0))
                 st["eaten"] += getattr(self, "caught_now", 0)
                 st["spent_moving"] += dt / 60.0 * st["move"] * eff
                 st["t"] += dt

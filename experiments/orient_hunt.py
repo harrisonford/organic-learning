@@ -30,17 +30,26 @@ KIND = kind  # what the rows are called
 if os.environ.get("HUNT_EYE_LEAD") == "1":  # (section 58) the eye's lead of a saccade, as LEAD=1 sets it in a life from birth; the rows' kind is `ahead`
     h.eye.lead, h.eye.lead_wait, h.eye.lead_rate = 0.0, 8, 0.01
     KIND = "ahead"
+if os.environ.get("HUNT_STORE") == "1":  # (section 60) the store and the need cell as STORE=1 sets them, and a bout's cost; the need cut: held at a half
+    h.store = {"E": 0.6, "basal": 0.03, "move": 0.03, "prey": 0.05, "trunk": 0.03, "eaten": 0, "spent_moving": 0.0, "t": 0.0, "log": []}
+    h.eye.need_w, h.need_w = {"level": -1.0, "hold": -1.0}, {"ache": -1.0, "edge": 2.0}
+    KIND = {"floor": "floor", "lead": "fed"}[kind]
+    if os.environ.get("HUNT_NEED") == "cut":
+        h.hunger_clamp, KIND = 0.5, "cut"
+LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
 
 
-def exam(stage):
-    for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False})):
+def exam(stage, clamp=None, senses=3):
+    for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False}))[:senses]:
         c = {"steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0]}
         for j in range(4):
             for start in (0.0, 180.0):
                 hd = copy.deepcopy(h)
                 hd.eye.vision, hd.eye.hearing = kw.get("vision", True), kw.get("hearing", True)
+                if clamp is not None:
+                    hd.hunger_clamp = clamp  # the need held for this examination
                 hd.neck_yaw, hd.prev, hd.eye.sac_count = 0.0, None, 0
                 room = G.Room(9_000 + 10 * seed + j)
                 room.heading = start
@@ -79,7 +88,10 @@ def exam(stage):
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
-               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None, "eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
+               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None,
+               **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),
+                   "spent_on_bouts": round(h.store.get("spent_trunk", 0.0), 3), "need_held": clamp if clamp is not None else getattr(h, "hunger_clamp", None)} if getattr(h, "store", None) is not None else {}),
+               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
                "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)
@@ -92,8 +104,12 @@ for a in AGES:
     room = G.Room(seed + 800 + int(a))
     for _ in range(int((a - age) * 60 / DT)):
         h.step(room, learn=True)
+    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts
     age = a
     exam(f"after {a:g} min")
+if os.environ.get("HUNT_STORE") == "1" and KIND == "fed":  # the need held high and low in the same adult (both senses)
+    exam(f"after {age:g} min, need 0.9", clamp=0.9, senses=1)
+    exam(f"after {age:g} min, need 0.1", clamp=0.1, senses=1)
 if os.environ.get("HUNT_KEEP"):  # the adult kept for later readings (out/heads is not in git)
     pickle.dump(h, open(f"out/heads/hunt_{os.environ['HUNT_KEEP']}_{KIND}_{name}.pkl", "wb"))
 print("DONE", flush=True)
