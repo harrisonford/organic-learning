@@ -26,6 +26,10 @@ OUT = os.environ.get("HUNT_OUT", "out/bench/orient_hunt.jsonl")
 G.SEED = seed
 h = copy.deepcopy(pickle.load(open(f"out/heads/gaze_{name}_adult.pkl", "rb")))
 h.neck_yaw, h.vn, h.following, h.move, h.prev = 0.0, np.zeros(2), False, None, None
+KIND = kind  # what the rows are called
+if os.environ.get("HUNT_EYE_LEAD") == "1":  # (section 58) the eye's lead of a saccade, as LEAD=1 sets it in a life from birth; the rows' kind is `ahead`
+    h.eye.lead, h.eye.lead_wait, h.eye.lead_rate = 0.0, 8, 0.01
+    KIND = "ahead"
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state"), lead=kind in ("lead", "after", "state"), after=kind == "after", state=kind == "state")  # lead: roam, and the eye goes first (section 54)
 
@@ -70,12 +74,12 @@ def exam(stage):
                         c["calls"][q] = c["calls"].get(q, 0) + v - h.trunk["calls"].get(q, 0)
         mins = c["steps"] * DT / 60
         k = h.knowledge()
-        out = {"adult": name, "world": WORLD, "prey": int(os.environ.get("PREY_N", 3)), "prey speed x": float(os.environ.get("PREY_SPEED", 1)), "kind": kind, "stage": stage, "sense": sense, "caught_per_min": round(c["caught"] / mins, 2), "caught_silent_per_min": round(c["silent"] / mins, 2),
+        out = {"adult": name, "world": WORLD, "prey": int(os.environ.get("PREY_N", 3)), "prey speed x": float(os.environ.get("PREY_SPEED", 1)), "kind": KIND, "stage": stage, "sense": sense, "caught_per_min": round(c["caught"] / mins, 2), "caught_silent_per_min": round(c["silent"] / mins, 2),
                "prey_in_reach": round(c["reach"] / (c["steps"] * DT), 3), "nearest_prey_m": round(float(np.mean(c["dist"])), 2) if c["dist"] else None,
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
-               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
+               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None, "eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
                "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)
@@ -91,5 +95,5 @@ for a in AGES:
     age = a
     exam(f"after {a:g} min")
 if os.environ.get("HUNT_KEEP"):  # the adult kept for later readings (out/heads is not in git)
-    pickle.dump(h, open(f"out/heads/hunt_{os.environ['HUNT_KEEP']}_{kind}_{name}.pkl", "wb"))
+    pickle.dump(h, open(f"out/heads/hunt_{os.environ['HUNT_KEEP']}_{KIND}_{name}.pkl", "wb"))
 print("DONE", flush=True)

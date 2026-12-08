@@ -5115,4 +5115,11 @@ Still Kris's own:
   three prey and both senses); by ear it does not. `after` is an option, off. Running: hunt6 x12 (the state
   cell, 60-minute rows about 12:45), liveon-size96 x3. **Next**: hunt6 at 60 minutes against 57's six
   statements (no number is retuned whatever they say); the last hunt5 row into the table; 6,004 at 240 more.
+- 2026-12-08 11:53 From the kept list, the eye's lead of a saccade in the hunting rooms (prey record 58, four
+  statements committed before any run, e43ce9b; nothing new built: `HUNT_EYE_LEAD=1` in
+  experiments/orient_hunt.py sets what `LEAD=1` sets, rows of kind `ahead`). Twelve lives:
+  `organic-hunt7-<one|three>-<lead|ahead>-s6..8` (out/tmp/tick1150.sh; out/bench/orient_hunt7.jsonl; adults
+  kept as hunt_<room>7_...). Running: hunt6 x12 (60-minute rows about 12:45), hunt7 x12 (about 14:30),
+  liveon-size96 x3. **Next**: hunt6 at 60 minutes against 57's six statements; hunt7 against 58's four; the
+  last hunt5 row into "55 read"; 6,004 at 240 more.
 
