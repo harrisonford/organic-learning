@@ -5173,4 +5173,12 @@ Still Kris's own:
   17:45), liveon-size96 x3. **Next**: hunt9 against 60's six statements; the literature for the map's trace
   (which tectal cells persist, how long, what happens to the trace across the animal's own eye movement), then
   its design with statements; 6,004 at 240 more.
+- 2026-12-08 15:24 The literature on a prey that has stopped is in prey record 61 ([V]/[S]; none opened by me). It
+  **corrects the eye**: the frog's retina has sustained fibres beside those for change (a latch: set by a small
+  thing arriving by movement, held while it stays, wiped by a moment of general darkness: Lettvin et al. 1959),
+  a real eye's picture always trembles, and the larva has a state of hunting kept across bouts and dropped at
+  once when the prey is gone. This head's eye sees change only and its picture is stabilised. **Next design
+  (61, three points), on its own, statements before code: a sustained channel at the map's sites as an option
+  of the eye, and with it the body's own bouts with no timer.** It changes the standard head's eye: an option,
+  absent by default; said to Kris. Running: hunt9 x18, liveon-size96 x3.
 

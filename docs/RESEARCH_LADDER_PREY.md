@@ -3868,3 +3868,66 @@ the timer in these rooms; both are kept, off, with their readings. A third place
 pool) was read and is empty. The timer stays, named for what it is, until the map's sites have a trace of
 their own.
 
+## 61. A prey that has stopped: what animals have for it (2026-12-08 15:24; literature, nothing built)
+
+From a search agent with generic queries ([V] it read the sentence in the abstract or text; [S] a snippet or a
+secondary mention; I have opened none myself). Asked because of "59 read": this eye sees change and nothing
+else, the two seconds of `roam` stand in for knowing that a prey which has paused is still there, and the eye's
+fixation pool does not know it.
+
+- **The frog's eye is not a pure detector of change.** The sentence "He will starve to death surrounded by food
+  if it is not moving" is in the introduction of Lettvin, Maturana, McCulloch & Pitts 1959 [V] as an assertion,
+  and beside it: "He does remember a moving thing providing it stays within his field of vision and he is not
+  distracted." Two of the four classes of fibre in that paper go on firing for a thing that has stopped: the
+  first, when an edge "moves into its field and stops, it discharges promptly and continues discharging"; the
+  second "continues responding for a long time if the object is imported and left in the field, but the
+  discharge is permanently turned off (erased) by a transient general darkness" [V]. The second is a latch:
+  set by a small thing arriving by movement, held while it stays, wiped by a moment of darkness.
+- **A real eye's picture is never still.** "Movement of an image on the retina is necessary for the persistence
+  of vision", and a frog's head moves 10 to 100 micrometres with every breath (Skorina, Kazaure & Gruberg 2011
+  [V]). A toad takes a small still thing for prey when its own movement sweeps the thing's image over a plain
+  ground (Burghagen & Ewert 1983 [S]). **This head's eye is a stabilised image**: it is noiseless, and what its
+  own movement does to the picture is taken out before the map (the reafference of section 2 of the paper).
+- **In the tectum.** After a brief movement one class of tectal unit "continues to discharge for a few seconds",
+  and a snap "can be facilitated by small movements of the same stimulus a few seconds earlier" (Ingle 1975 [V],
+  abstract): a place made readier for the next movement, not a snap at a thing that is still. From a secondary
+  source: such units fire steadily for 3 to 6 seconds after a delay of 1 or 2, and are lost when the path back
+  from the nucleus isthmi is cut (Sereno & Ulinski 1987 [V], citing a personal communication). The isthmus's
+  input strengthens the retina's onto the tectum (Dudkin & Gruberg 2003 [V]); in the pigeon a second stimulus
+  takes the feedback from the first place (Marin et al. 2007 [V]). In tadpoles the retina's input "recruits
+  persistent, recurrent intratectal synaptic excitation" (Pratt, Dong & Aizenman 2008 [V]).
+- **The fish larva has a state of hunting, not a mark on its map.** "A high vergence angle is maintained for
+  the duration of the hunting routine" (Bianco, Kampff & Engert 2011 [V]); single pretectal cells "induce
+  sustained hunting sequences, in the absence of prey" (Antinucci, Folgueira & Bianco 2019 [V]); with the
+  nucleus isthmi removed larvae detect prey and begin as before and fail "to sustain prey-tracking sequences"
+  (aborting 0.80 of them against 0.60: Henriques et al. 2019 [V]); and taking the prey away "causes larvae to
+  immediately abort the hunting sequence" (Mearns et al. 2020 [V]). No study was found that stops the prey in
+  mid-hunt.
+- **A remembered place carried across the animal's own turn**: for a frog's barriers and a jumping spider's
+  prey, at the level of snippets only, and laid to the striatum, not the tectum. Not supported for prey by
+  anything read.
+- **A body held still by the eye's hold**: nothing found. What was found is that approach and strike have
+  separate gates (the toad: Glagow & Ewert 1997 [V]; the larva's strike: Gebhardt et al. 2019 [V]), and that the
+  larva's stopping between bouts is its gait (Mearns et al. 2025 [V]).
+
+*What this corrects.* I had the frog as a pure detector of change and built this eye so. I looked for the
+missing hold in the body and then in the fixation zone. **It is in the eye's periphery: a sustained channel
+beside the change channel.** And a second thing that is the larva's: a state of hunting, held across bouts and
+dropped at once when the prey is gone, which is not the minutes-long state of section 57 (that one is the
+local search, started by eating).
+
+*What follows, to be designed with statements before any code, on its own and with care, because it changes
+the standard head's eye and not only the hunter's body* (an option, absent by default, as every such change
+has been):
+1. **A sustained channel at the map's sites**, the latch of the frog's second class: a site that a small thing
+   has just excited by moving goes on signalling while the thing stays, and is wiped by a change over the whole
+   field. Two things have to be decided from the animal and not by me: what stands for "it is still there" in an
+   eye whose picture does not tremble (the frog's does; a still thing is seen by the eye's own small movement,
+   which here is taken out before the map), and what the head's own saccades, neck turns and bouts do to the
+   latch (in the frog a turn of the body brings the thing into new fields by movement, which sets them).
+2. **With it, no timer**: the body's own bouts run at their own rhythm whenever nothing stands out, because a
+   paused prey now stands out. That is the statement it will be judged by: at least what `lead` with its two
+   seconds catches, in both rooms and the three senses, and no eye left staring at a place where nothing is
+   (the trap section 13 found when the fixation zone had no floor).
+3. The larva's state of hunting (a cell on from the first detection, kept up by the prey being found again
+   after each bout, dropped at once when it is not) is noted and not built: with the latch it may not be needed.
