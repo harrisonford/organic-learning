@@ -4948,3 +4948,15 @@ Still Kris's own:
   with statements. Running: hunt2 x9, depth4-on x3 (probes), liveon-size96 x3. **Next**: hunt2 against
   section 48 (ages 0, 10, 30, 60); D21's statement 2, then the draft's depth paragraph and the Doc; 6,004 at
   120 more.
+- 2026-12-08 03:58 The literature on a prey that pauses is in the prey record (50; nothing built). **Depth on the
+  standard head read whole** (RESEARCH_DEPTH "D21, read"; a row in PAPER_DATA_V2; the draft's depth paragraph
+  rewritten on these lives): the second route is a poorer copy and costs (0.33 against 0.40; out 0.37, doubled
+  0.31; alone 0.17-0.20 against controls of 0.08). A subagent is bringing the Doc to the draft (the depth
+  paragraph and the gate's sentence): **do not edit the draft until it reports**. hunt2 read through 10 minutes
+  and partly 30 (out/tmp/read_hunt.py): the floor catches 0.6 to 1.3 a minute in the mended world (statement 1
+  will fail: prey come to a head that stands), the body is within reach of a prey 1.6 times as often and
+  catches no more; to be written when the 60-minute readings are in, with all five statements. Thought for
+  after, not built: in a room this dense and with prey as fast as the body, waiting may be worth as much as
+  going (Scharf et al. 2006, prey record 50); a second world to state beforehand would be one sparse or slow
+  prey. Running: hunt2 x9, liveon-size96 x3. **Next**: hunt2 at 60 minutes against section 48; the Doc's
+  report; 6,004 at 120 more.
