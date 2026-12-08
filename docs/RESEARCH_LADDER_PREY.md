@@ -3306,3 +3306,47 @@ Started 09:09: `organic-hunt5-one-<roam|lead|after|stay|both>-s6..8` and `organi
 out/bench/orient_hunt5_<room>_<kind>_s<seed>.log; adults kept as out/heads/hunt_<room>5_<kind>_prey3f_s<seed>.pkl;
 the rows carry `gap_learned_s` and, among the calls, the bouts after a saccade and the turns where it stands).
 
+## 56. Kris, 2026-12-08 about 09:20: giving up a prey has to be organic; `stay` taken out (09:25)
+
+Kris, on reading the fourth set's design: "lo importante es que el tema de dejar de perseguir una presa sea
+orgánico please nada de math hacks para lograr el comportamiento".
+
+He is right about `stay`, and it is said here plainly. As built it was a chance, exp(-time since the last call /
+`gap`), with `gap` an average of intervals kept by a clock: a formula written to get the behaviour (turn where
+you stand, then range), with a parameter fitted by arithmetic. No cell held the state, no synapse carried the
+time, and the one mend I made before the lives (from the silence between calls to the time between meals) was a
+change of formula, which is what a hack looks like while it is being tuned. The biology quoted for it was about
+what animals do, not about how.
+
+*Done at once.* The nine lives that carried it were stopped by name before any examination after the first
+(`organic-hunt5-one-stay-s6..8`, `organic-hunt5-one-both-s6..8`, `organic-hunt5-three-both-s6..8`); their rows
+"at once" stay in out/bench/orient_hunt5.jsonl (kinds `stay`, `both`) and are not read. **Withdrawn unread,
+neither held nor failed**: statements 2, 3, 4, 6 and 7 of section 55, and the parts of 5 and 11 that name `stay`
+or `both`. The code of `stay` is out of organic/gaze_head.py and experiments/orient_hunt.py. Standing, with
+their lives running (fifteen): statement 1 (`after` against `lead`, one slow prey, dark), 5 for `after`, 8, 9,
+10, and 11 for `roam`, `lead` and `after`.
+
+*What else in this body is a rule of mine and not a circuit*, so that it can be judged the same way (each is
+said as given where it was introduced; none is learned):
+- `roam`: the body begins bouts of its own after 2 seconds with nothing standing out, the next after a time
+  drawn with a mean of 1 second, a turn within 45 degrees, one stride (section 52). It was written as the eye's
+  spontaneous saccades are; the numbers are mine.
+- the turn away after a bout was stopped at the edge: 60 degrees, no stride (section 52).
+- `lead`: the test "the place stands inside the fixation zone", and the bout that carries the head when the
+  place is beyond the eye's reach (section 54).
+- `after`: one bout toward the gaze when a called saccade has ended (section 55).
+- the share of a half, the stride, the 30 degrees within which the body goes forward (section 48).
+The last three are couplings between stages (the eye, then the body), which is how the neck was already tied to
+the eye. `roam` is the one nearest to what Kris objects to: a timer and a draw. The redesign is to replace its
+timer too, not only to add the staying.
+
+*What organic means here, to be designed with statements before code and after the literature is back* (a
+search is out on the circuits: which cells start the worm's local search and what carries its fifteen minutes;
+the larva's two persistent states and the cells that hold them; what experience changes, and where). The form,
+of which this head already has one instance in the need cell (one cell, its activity, two modulatory
+synapses): **a state held by a cell**, excited through synapses by what the animal meets (a prey perceived; a
+prey eaten), falling by the cell's own dynamics, and acting by modulatory synapses on the body's own bouts (how
+often, how much turn, whether a stride). Staying near and giving up are then what the cell's activity does as it
+falls; nothing computes a chance from a clock. What is learned, if anything, has to be the strength of a
+synapse changed by a local rule, not an averaged interval. Given parts are to be few, each a property of a cell
+or a synapse, with the animal it is taken from named.

@@ -5074,4 +5074,18 @@ Still Kris's own:
   verdicts; copy out/tmp/read_hunt4.py to the new file and add the kinds) and at 60 against 55's eleven
   statements, about three hours from now with this load; then the kept list (the need cell on the search, the
   eye's lead among fast prey); 6,004 at 240 more.
+- 2026-12-08 09:25 **Kris (about 09:20): giving up a prey has to be organic; no math hacks to get the behaviour.**
+  `stay` (a chance written as exp(-time / an averaged interval)) is that, and is out: its nine lives stopped by
+  name (`organic-hunt5-one-stay-s6..8`, `-one-both-s6..8`, `-three-both-s6..8`), its code removed, statements 2,
+  3, 4, 6, 7 of prey record 55 and the `stay`/`both` parts of 5 and 11 withdrawn unread (prey record 56, which
+  also lists the other rules of mine in this body, `roam`'s timer and draw first among them). **Rule for
+  myself, added**: a behaviour in time (staying, giving up, waiting, searching) is built as a cell's state with
+  its own dynamics and modulatory synapses, taken from a named animal's circuit, and what is learned is a
+  synapse by a local rule; never a chance or a threshold computed from a clock or an averaged interval; if I
+  change a formula after a check, that is the hack. (Commit 64e58b8 carries only organic/gaze_head.py: the
+  script that made it stopped on an over-strict check of mine; the rest is in the commit after it.) A
+  literature search is out on the circuits. Running: hunt5 x15 (`roam`, `lead`, `after` with one prey; `roam`,
+  `lead` with three), liveon-size96 x3. **Next**: the circuits into prey record 56; the design of the state
+  cell with statements before code (it replaces `roam`'s timer as well); hunt5's standing statements (1, 5 for
+  `after`, 8, 9, 10, 11) at 60 minutes; 6,004 at 240 more.
 
