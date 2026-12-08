@@ -3676,3 +3676,43 @@ Started 12:59: `organic-hunt8-<one|three>-<lead|state2>-s6..8` (out/tmp/tick1300
 out/bench/orient_hunt8.jsonl; logs out/bench/orient_hunt8_<room>_<kind>_s<seed>.log; adults kept as
 out/heads/hunt_<room>8_<kind>_prey3f_s<seed>.pkl).
 
+## 58 read (2026-12-08 13:59): the eye's lead is learned in a hunting life and does not pay there
+
+Twelve lives, all ended (out/bench/orient_hunt7.jsonl; kind `ahead` is the body with `lead` and the eye's lead of
+a saccade). At 60 minutes, the three hunters in order.
+
+| at 60 minutes | without | with the eye's lead |
+|---|---|---|
+| three fast prey, both senses: caught a minute | 1.94, 1.56, 1.62 | 1.44, 1.25, 1.38 |
+| three fast prey, ears off | 1.19, 0.62, 0.69 | 1.56, 0.75, 1.31 |
+| three fast prey, camera dark | 0.44, 0.50, 1.06 | 0.44, 0.81, 0.44 |
+| one slow prey, both senses | 1.19, 1.44, 1.31 | 0.62, 1.00, 1.31 |
+| one slow prey, ears off | 1.00, 0.75, 0.81 | 0.44, 0.69, 0.56 |
+| one slow prey, camera dark | 0.25, 0.50, 0.44 | 0.12, 0.56, 0.38 |
+| the lead's weight at 10 and at 60 minutes: three prey; one prey | | 0.37, 0.52, 0.54 and 1.27, 1.42, 1.72; 0.25, 0.26, 0.12 and 0.60, 0.85, 0.10 |
+| the reflex, the neck alone; the eye's model (three prey, both senses) | 1.00, 1.01, 0.96; 0.98, 0.90, 0.93 | 0.94, 0.93, 0.96; 0.96, 0.93, 0.95 |
+
+1. The weight above 0.5 in at least two of the three lives with three fast prey: **holds**, three of three (1.27,
+   1.42, 1.72, and still rising from ten minutes). A head on a body that does not read its picture during a bout
+   has saccades enough to learn it from.
+2. Three fast prey, both senses, more caught with it in at least two of three: **fails**, none of three (1.44,
+   1.25, 1.38 against 1.94, 1.56, 1.62).
+3. One slow prey, both senses, at least as many less 0.19 in at least two of three: **fails**, one of three
+   (0.62, 1.00, 1.31 against 1.19, 1.44, 1.31).
+4. Nothing unlearned: **holds** (the reflex with the neck alone 0.87 to 0.96, the eye's model 0.92 to 0.96,
+   within 0.07 and 0.03 of the life beside).
+
+As section 58 said beforehand for this case: these prey are as fast as the body, not three times faster, and a
+strike within half a metre is not a look from afar. **The lead stays on the list, kept, with this reading beside
+it; nothing about it is changed.** One thing not stated, to be seen again before it is believed: with the ears
+off and three fast prey it caught more in three of three (1.56, 0.75, 1.31 against 1.19, 0.62, 0.69), the
+opposite of the rows with both senses.
+
+## 59, read so far (2026-12-08 13:59): ten minutes; no statement judged
+
+`state2` against `lead` beside it at ten minutes (out/bench/orient_hunt8.jsonl), prey caught a minute: one slow
+prey, both senses 0.88, 1.00, 1.00 against 1.12, 1.00, 1.12; ears off 0.50, 0.38, 0.44 against 0.75, 0.88, 0.69;
+camera dark 0.12, 0.38, 0.44 against 0.19, 0.44, 0.38. Three fast prey, both senses 1.31, 1.12, 1.31 against
+1.12, 1.81, 1.44; ears off 0.81, 0.88, 0.88 against 0.75, 1.00, 1.25; camera dark 0.31, 0.81, 1.06 against
+0.31, 1.00, 0.62. The cell's mean activity 0.81 to 0.84 with one prey and 0.94 to 0.95 with three; the body
+travels 2.0 to 2.7 m a minute with one prey where `lead` travels 4.5 to 5.7. To be read at 60 minutes.

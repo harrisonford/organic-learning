@@ -5134,4 +5134,13 @@ Still Kris's own:
   keeps `roam`'s timer named as mine: written in 59 beforehand. Running: hunt7 x12 (the eye's lead; 60-minute
   rows about 14:30), hunt8 x12 (about 16:00), liveon-size96 x3. **Next**: hunt7 against 58's four statements;
   hunt8 against 59's six; 6,004 at 240 more.
+- 2026-12-08 13:59 **hunt7 read** (prey record "58 read"): the eye's lead is learned in a hunting life (statement 1
+  holds, 4 holds) and catches fewer in the light (2 and 3 fail); kept on the list with this reading, nothing
+  changed. hunt8 (`state2`) at ten minutes is in "59, read so far" (no statement judged). **Added to "kept with
+  no gain yet"**: the eye's lead on a body that hunts (learned, no gain with prey as fast as the body); `after`
+  (a bout after the eye's saccade: no gain by ear); the state cell with one synapse (holds a state and the
+  body near; costs in the light). 6,004 living on: still at 120 minutes more. Running: hunt8 x12 (60-minute
+  rows about 15:15), liveon-size96 x3. **Next**: hunt8 at 60 minutes against 59's six statements; the hunter
+  that lives off what it catches (the store and the need cell, which exist, in the hunting rooms: design with
+  statements first); 6,004 at 240 more.
 

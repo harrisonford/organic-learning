@@ -1235,4 +1235,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   staying near pays. The cause read so far: as built the state did not hold the body's own turns, which take
   the gaze off a prey one to three times a minute; its second synapse (onto the rhythm of those bouts) is
   built and running with six statements. The two numbers of the cell were set once and have not been moved.
+- **2026-12-08 13:59 (prey record "58 read").** *The eye's lead of a saccade in the hunting rooms* (from the list of
+  mechanisms kept): **may be said**: it is learned in a hunting life (its weight 1.3 to 1.7 after an hour among
+  three fast prey) and does not pay there: fewer prey with both senses in three of three with fast prey and in
+  two of three with one slow prey. It paid among prey three times faster looked at from afar (sections 33, 34);
+  the two readings stand side by side and the mechanism is kept, off.
 
