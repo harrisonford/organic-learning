@@ -2668,3 +2668,113 @@ larva's prey moves at 0.5 to 1.5 mm/s and its capture swim peaks near 28 mm/s (L
    hunter is some twenty times faster than the hunted. The world's prey were set for a head that looks; for a
    body that goes, either the prey is slower or the body waits for it. This is a number of the world and is
    not touched before the lives are read.
+
+
+## 51. The first hunting lives read: the body goes, and catches more only in the dark (2026-12-08 04:39)
+
+Nine lives in the mended world (out/bench/orient_hunt.jsonl; `organic-hunt2-*`), three hunters in three
+conditions, to 60 minutes. Caught a minute, s6 / s7 / s8:
+
+| both senses | at once | 10 min | 30 min | 60 min |
+|---|---|---|---|---|
+| the floor (no body) | 1.31 / 0.75 / 0.75 | 0.81 / 1.00 / 0.69 | 0.56 / 0.56 / 0.69 | 0.56 / 0.75 / 0.69 |
+| the body, gains learned | 0.69 / 1.00 / 0.69 | 0.88 / 0.88 / 0.44 | 0.81 / 1.31 / 0.69 | 0.31 / 0.69 / 0.75 |
+| the body, gains at a third | 0.69 / 1.00 / 0.69 | 0.56 / 1.25 / 0.75 | 0.75 / 1.12 / 0.62 | 0.88 / 0.88 / 0.44 |
+
+| at 60 min | ears off | camera dark |
+|---|---|---|
+| the floor | 0.56 / 0.62 / 0.69 | 0.25 / 0.31 / 0.31 |
+| the body, gains learned | 0.12 / 0.06 / 0.06 | 0.50 / 0.75 / 0.69 |
+| the body, gains at a third | 0.50 / 0.25 / 0.44 | 0.62 / 0.75 / 0.38 |
+
+*The five statements of section 48.*
+1. **Fails.** The floor catches 0.56 to 1.31 a minute, not under 0.3. Three prey on twelve square metres at the
+   head's own height come to a head that stands in the middle; I had the first world's floor in mind.
+2. **Fails**: above the floor at once in one of three.
+3. **Half holds.** The gains are learned (0.99 / 1.00, 1.01 / 0.99, 1.01 / 1.04 of the true ones at 60 minutes;
+   already within 0.04 at 10). The catch is above the copy with weak gains in one of three: tuning the gains
+   does not raise the catch.
+4. **Holds, narrowly**: in the dark the head with the body is nearer the buzzing prey while it buzzes in two of
+   three (1.39 / 1.40 / 1.24 m against 1.35 / 1.46 / 1.41).
+5. **Holds**: the eye's model 0.87 / 0.92 / 0.95 from 0.93 / 0.95 / 0.94; the reflex 0.93 / 0.90 / 0.92 from 0.95 /
+   0.96 / 0.96. The neck was at its stop none of the time.
+
+*What was not stated and is there in three of three.*
+- **In the dark the body catches about twice what the standing head does** (0.50, 0.75, 0.69 against 0.25,
+  0.31, 0.31 at 60 minutes; at or above its floor in eleven of the twelve pairs of all four ages). A sound
+  calls a bout as it calls a saccade, and going to what is heard pays. No statement was made on this, so it is
+  a reading to be stated beforehand and run again, not a result yet.
+- **With its ears off the body with full gains catches a tenth of what the standing head does** (0.12, 0.06,
+  0.06 against 0.56, 0.62, 0.69), and less the longer it lives there (0.25 each at 10 minutes).
+
+*Why, read on one adult with its ears off* (out/tmp/diag_hunt3.py, nine minutes): the body is at the floor's
+edge 0.59 of the time, two metres from the middle at the median, **off the middle and looking outward 0.97 of
+the time**, with a prey in the eye's window 0.05 of the time (the standing head: 0.76). It follows a prey to the
+edge, the prey turns back, and the body is left facing the wall. Nothing in it turns it round: the eye's
+spontaneous saccades stay inside the orbit, the neck follows the eye only past 15 degrees, and the body comes
+round only under a neck past 30. The standing head of stage 1 had a neck that turned all the way round. With
+ears, a sound from behind calls it back; without, nothing does. A body that only ever goes toward what it
+perceives ends where it perceives nothing.
+
+*So, plainly.* The given parts make a body that approaches what it sees and hears (nearer two seconds later
+0.79 of the time, section 49) and learns its commands in minutes without unlearning anything. They do not make
+a better hunter in this room: with both senses it catches what a head standing in the middle catches, and
+with sight alone far less. Two things are missing, and both are about what the body does when nothing calls
+it: it does not search, and the room gives a hunter that goes no advantage over one that waits (the prey are
+many and as fast as it is: section 50).
+
+
+## 52. A body that searches, and a room where going pays: design and statements (2026-12-08 04:40; before code)
+
+Two things follow from section 51, and they are kept apart: one is in the head, one is in the world.
+
+*In the head: the body's own bouts when nothing calls it* (`roam`, an option of the body; absent: the body of
+section 48). The eye already has this: when nothing stands out it makes saccades of its own, a random way and
+a random size. The body gets the same, one stage down. **Given**: when no place has stood out on the map for
+2 seconds, the body begins bouts by itself, the time to the next drawn from an exponential with a mean of 1
+second, each a turn drawn evenly between 45 degrees left and right and one stride; a place that stands out
+ends it at once. A larva with no prey in view swims in bouts of its own, slow swims and routine turns (Budick
+& O'Malley 2000 [V] for the repertoire; the rate and the size of the turns here are set by me, not taken from
+a measurement: to be checked). **Learned**: nothing new; the spontaneous bouts teach the two gains as the
+called ones do. Not given: where to search, any memory of where prey were, anything at the floor's edge.
+*Mended before any life (04:41), from a check on one adult*: as first written the neck turned back against
+these turns as it does against every turn of the body, so the head never came round; the body was then
+brought back under the head, walked where the gaze already pointed, and ended in a corner (at the edge 0.88 of
+the time, looking outward 0.98). **Given, added**: in a bout the body began of itself the head goes with the
+body; the neck does not turn back (a reflex that would undo a movement the animal itself began is cancelled by
+the command's copy: von Holst & Mittelstaedt 1950). In a bout called by a place on the map the head is held in
+the room as before, so that the gaze stays on what called it. *And a second check (04:44)*: with that the body
+still spent two thirds of its time at the edge (a walk of random turns takes many bouts to turn round at a
+wall). **Given, added**: a bout that was stopped by something in the way is felt, and the next bout of the
+body's own is a full turn (60 degrees, a side drawn at random) with no stride; any animal turns away from what
+it has run into. So "anything at the floor's edge" is no longer among the things not given. Read on the same
+adult with its ears off, nine minutes each: without `roam` a prey is in the eye's window 0.05 of the time and
+the body looks outward from off the middle 0.97 of it; with `roam` as it now stands 0.24 and 0.69, four prey
+caught in six minutes. The six statements below were written before these checks and are not changed.
+
+*In the world: a second room, for a hunter that goes.* The room of section 49 has three prey that move as
+fast as the body; a head standing in the middle is as well off as one that goes (section 50: a hunter no
+faster than its prey gains little by pursuing; the larva is some twenty times faster than what it hunts). The
+second room has **one prey, at 0.3 of the speed** (0.09 to 0.3 m/s in its bouts; the body's stride and rest
+allow 0.4 m/s). Both rooms are kept and read side by side; neither replaces the other. Set here, once.
+
+*The lives.* The three hunters again, each in both rooms, three ways: the floor (no body), the body of section
+48, the body with `roam`; gains born at a third and learned; examined at once, after 10 and after 60 minutes
+(eighteen lives, `organic-hunt3-<room>-<kind>-s6..8`; out/bench/orient_hunt3.jsonl). Sixteen minutes an
+examination: a few prey either way, an order and not a law.
+
+*Stated before any run*, all at 60 minutes.
+In the room of three fast prey:
+1. (what section 51 showed unasked, now asked) in the dark the body of section 48 catches more than the floor
+   in at least two of three;
+2. with the ears off the body with `roam` catches at least half of what the floor does in at least two of
+   three, and the body without it less than half in at least two of three;
+3. in the dark the body with `roam` catches at least what the floor does in at least two of three (searching
+   does not undo what hearing gives).
+In the room of one slow prey, with both senses:
+4. the floor catches under 0.2 a minute in three of three;
+5. the body with `roam` catches at least 0.15 a minute more than the floor in at least two of three;
+6. the body with `roam` catches more than the body without it in at least two of three.
+What would change the plan: if 5 fails, a body that goes and searches is still no better than one that waits
+even where prey is sparse and slow, and the next thing to read is what happens in the last half metre (the
+gaze on a near prey), before anything else is added.

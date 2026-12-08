@@ -1172,3 +1172,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   where the body could not); mended once before any life in it; **nothing about hunting with a body may be
   said yet**. The gains of the body's commands are learned in minutes (0.99 to 1.04), which may be said only
   as a check that the lesson works.
+- **2026-12-08 04:45 (prey record 51, 52; RESEARCH_DEPTH "D21, read").** *Depth on the standard head*: read whole and
+  in the draft and the Doc. **May be said as written there** (a second route is a poorer copy and costs; it is
+  thinned; alone it orients at twice the control). *Stage 2a, the first hunting lives*: of five statements two
+  fail (the floor is not low; the given parts do not beat it at once), one half holds (gains learned in
+  minutes; the catch not raised by them), two hold (nearer the buzzing prey in the dark; nothing unlearned).
+  **May be said**: a body under the head learns its two commands in minutes and approaches what the head
+  perceives. **Not to be said**: that the head hunts better with a body. In this room it catches what a
+  standing head catches, and with sight alone a tenth of it, because it ends at the floor's edge looking out.
+  **Not yet**: that it catches twice as much in the dark (seen in three of three, not stated beforehand; it
+  is statement 1 of the second set). Nothing of stage 2a goes in the paper of stage 1 beyond "Next".

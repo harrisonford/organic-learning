@@ -265,7 +265,7 @@ class GazeHead:
 
     trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
 
-    def grow_body(self, born=0.33, learn=True):
+    def grow_body(self, born=0.33, learn=True, roam=False):
         """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
         the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
         does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
@@ -278,7 +278,10 @@ class GazeHead:
         for a turn of one degree, for an advance of one metre), born at a third, from the command sent against
         what was felt at each bout's end, by the neck's rule. Only in a room with a body (organic/hunt_room.py)."""
         self.trunk = {"W": np.array([born, born], np.float64), "neck_only": 30.0, "share": 0.5, "face": 30.0, "stride": 0.2, "stop": 90.0, "least": 5.0,
-                     "learn": bool(learn), "move": None, "lessons": 0}
+                     "learn": bool(learn), "move": None, "lessons": 0,
+                     # (2026-12-08; section 52) `roam`: bouts of its own when nothing has stood out for `quiet` seconds, as the
+                     # eye makes saccades of its own: the next after a time drawn with mean `mean`, a turn within `turn` degrees
+                     "roam": {"quiet": 2.0, "mean": 1.0, "turn": 45.0} if roam else None, "since": 0.0, "next": 0.0, "own": 0}
 
     def _body_before(self, room, learn):
         """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
@@ -290,19 +293,25 @@ class GazeHead:
             b["move"]["went"] += went
             if not room.bout_on:  # the bout is over: the command that was sent is what a movement this large should call for
                 m, b["move"] = b["move"], None
+                if b.get("roam"):  # was it stopped by something in the way? (felt; the next bout of its own turns away)
+                    b["away"] = (b.get("away") or float(self.rng.choice([-1.0, 1.0]))) if room.bumped else 0.0
                 if learn and b["learn"]:
                     if abs(m["turned"]) > 2.0:
                         b["W"][0] += 0.1 * (m["C"][0] - b["W"][0] * m["turned"]) / m["turned"]
                         b["lessons"] += 1
                     if m["went"] > 0.02 and not room.bumped:
                         b["W"][1] += 0.1 * (m["C"][1] - b["W"][1] * m["went"]) / m["went"]
-        if turn:
+        if turn and not (b["move"] is not None and b["move"].get("carry")):
+            # the head held in the room against the body's turn; not in a bout the body began of itself, whose turn is
+            # meant to carry the head round (a reflex that would undo the animal's own movement is cancelled by the
+            # command's copy: von Holst & Mittelstaedt 1950)
             self.neck_yaw = float(np.clip(self.neck_yaw - turn, -b["stop"], b["stop"]))
         return bool(room.bout_on)
 
     def _body_after(self, room):
         """Ask the body for a bout, if the stage above calls for one."""
         b, e = self.trunk, self.eye
+        b["since"] = 0.0 if getattr(e, "locus", None) is not None else b.get("since", 0.0) + self.dt
         if room.bout_on or b["move"] is not None:
             return
         neck_rest = not self.following and float(np.linalg.norm(self.vn)) < 5.0 and self.neck_left <= 1e-9
@@ -315,13 +324,22 @@ class GazeHead:
             go = b["stride"] if abs(bearing) < b["face"] else 0.0
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
             turn = b["share"] * self.neck_yaw
+        rm, own = b.get("roam"), False
+        if rm and loc is None and not turn and b["since"] >= rm["quiet"]:  # nothing calls it: a bout of its own
+            b["next"] -= self.dt
+            if b["next"] <= 0:
+                turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
+                if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
+                    turn, go = 60.0 * b["away"], 0.0
+                b["next"] = float(self.rng.exponential(rm["mean"]))
+                b["own"] += 1
         if abs(turn) < b["least"]:
             turn = 0.0
         if not turn and not go:
             return
         C = (b["W"][0] * turn, b["W"][1] * go)
         if room.go(C[0], C[1]):
-            b["move"] = {"C": C, "turned": 0.0, "went": 0.0}
+            b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own}
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only

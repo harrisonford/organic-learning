@@ -2,7 +2,7 @@
 hunting room (a reach of half a metre; a body that advances in bouts, organic/hunt_room.py) and lives there an
 hour, examined at ages fixed beforehand with both senses, with its ears off and with its camera dark.
 
-    .venv/bin/python experiments/orient_hunt.py prey3f_s6 6 floor|learned|weak
+    .venv/bin/python experiments/orient_hunt.py prey3f_s6 6 floor|learned|weak|roam
 
 floor: no body commands (the head as it is, which cannot advance); learned: the body, its two gains born at a third
 and learned; weak: the body, the gains left at a third.
@@ -18,7 +18,8 @@ import experiments.orient_gaze as G  # noqa: E402
 
 DT = G.DT
 name, seed, kind = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-assert kind in ("floor", "learned", "weak")
+assert kind in ("floor", "learned", "weak", "roam")  # roam: the body with bouts of its own when nothing calls it (section 52), gains learned
+WORLD = os.environ.get("HUNT_WORLD", "three fast prey")  # a label; the room itself is set by PREY_N and PREY_SPEED (section 52: "one slow prey" is PREY_N=1 PREY_SPEED=0.3)
 AGES = [float(x) for x in os.environ.get("HUNT_AGES", "10,30,60").split(",")]
 TEST_MIN = float(os.environ.get("TEST_MIN", 2))
 OUT = os.environ.get("HUNT_OUT", "out/bench/orient_hunt.jsonl")
@@ -26,7 +27,7 @@ G.SEED = seed
 h = copy.deepcopy(pickle.load(open(f"out/heads/gaze_{name}_adult.pkl", "rb")))
 h.neck_yaw, h.vn, h.following, h.move, h.prev = 0.0, np.zeros(2), False, None, None
 if kind != "floor":
-    h.grow_body(learn=kind == "learned")
+    h.grow_body(learn=kind in ("learned", "roam"), roam=kind == "roam")
 
 
 def exam(stage):
@@ -62,12 +63,12 @@ def exam(stage):
                 c["sac"] += getattr(hd.eye, "sac_count", 0)
         mins = c["steps"] * DT / 60
         k = h.knowledge()
-        out = {"adult": name, "kind": kind, "stage": stage, "sense": sense, "caught_per_min": round(c["caught"] / mins, 2), "caught_silent_per_min": round(c["silent"] / mins, 2),
+        out = {"adult": name, "world": WORLD, "prey": int(os.environ.get("PREY_N", 3)), "prey speed x": float(os.environ.get("PREY_SPEED", 1)), "kind": kind, "stage": stage, "sense": sense, "caught_per_min": round(c["caught"] / mins, 2), "caught_silent_per_min": round(c["silent"] / mins, 2),
                "prey_in_reach": round(c["reach"] / (c["steps"] * DT), 3), "nearest_prey_m": round(float(np.mean(c["dist"])), 2) if c["dist"] else None,
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
-               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None,
+               "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None}
         print(json.dumps(out), flush=True)
         open(OUT, "a").write(json.dumps(out) + "\n")

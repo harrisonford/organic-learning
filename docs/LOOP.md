@@ -4961,3 +4961,13 @@ Still Kris's own:
   prey. Running: hunt2 x9, liveon-size96 x3. **Next**: hunt2 at 60 minutes against section 48; the Doc's
   report; 6,004 at 120 more.
 - 2026-12-08 03:59 The Doc holds the depth paragraph on the standard head and the gate's sentence (one guarded batch by the subagent, two paragraphs; nothing left for the generator; 39 references, 11 tables, 5 images, no comments). The draft may be edited again.
+- 2026-12-08 04:45 **hunt2 read whole** (prey record 51: statements 1 and 2 fail, 3 half, 4 and 5 hold; in the dark
+  the body catches twice the floor, unasked; with ears off a tenth, because it ends at the edge looking outward:
+  out/tmp/diag_hunt3.py). **Second set designed and started** (prey record 52, six statements before any run):
+  `roam` (the body's own bouts when nothing has stood out for 2 s; in them the head goes with the body; a bout
+  stopped at the edge is followed by a full turn: two mends made from checks on one adult before any life, both
+  recorded in 52) and a second room of one slow prey (`PREY_N=1 PREY_SPEED=0.3`). Eighteen lives:
+  `organic-hunt3-<three|one>-<floor|learned|roam>-s6..8` (out/tmp/tick0450.sh room kind seed; ages 0, 10, 60;
+  out/bench/orient_hunt3.jsonl; logs orient_hunt3_<room>_<kind>_s<seed>.log). The hunt2 units have all ended.
+  Running besides: liveon-size96 x3. **Next**: hunt3 against section 52 (adapt out/tmp/read_hunt.py to the
+  `world` field); 6,004 at 120 more; the frame of the paper (prey first / by knobs) is still to be rewritten.
