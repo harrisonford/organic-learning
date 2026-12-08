@@ -475,11 +475,15 @@ most is back in ten minutes; a weaker eye or neck is absorbed in ten. *What is k
 put back: the gaze goes the other way at once and still thirty minutes later). *Reaction*: 0.15 seconds to the first
 saccade, about a second to the speaker (section 3).
 
-**Depth.** On the head of draft 1 we grew a second route from the ears to the map, through units between, with more
-connections than would be used and a rule that removes what is not: the longer route was thinned and never did
-anything the direct one did not. Scaling its synapses in six adults, the gaze on the talker fell as the route's
-weight rose (0.30 with the route out, 0.25 as grown, 0.22 at twice its weight); read in the living adult, the units
-between told the sound's place at chance. On this rung there is nothing more in these ears for a second stage to
+**Depth.** We grew a second route from the ears to the map, through 64 units between, with more connections than
+would be used and a rule that removes what is not: three lives with it beside three without. The longer route was
+thinned (an eighth to a quarter of its synapses onto the map removed in the life) and it cost: 0.33 on the
+talker in the dark against 0.40 without it, each life under its pair. In the adults grown with it the gaze was
+higher, on average, the less the route's synapses weighed (0.37 with the route out, 0.33 as grown, 0.31 at
+twice its weight; out above doubled in three of three). The route is not empty: with the direct
+route cut these adults still orient at 0.17 to 0.20, twice their controls. It is a second, poorer copy of what
+the direct route already says, and adding a poorer copy costs. (On the head of draft 1, whose sound map was where
+the eye looks, the units between told the sound's place at chance, and the route cost as much.) On this rung there is nothing more in these ears for a second stage to
 read, and a relay can only lose. The one job here that a single stage cannot do (reading a sound's place through
 where the eye is) was not learned in a life by coincidence, which is why that remapping is given (section 2). In a
 worm, a fly and a fish larva most of the stages are laid out by development: the worm's connections that are the

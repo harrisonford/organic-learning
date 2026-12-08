@@ -1542,3 +1542,31 @@ Gaze on the talker in the dark, three lives each, side by side (logs orient_gaze
   the sound's map in the head's coordinates the route through them carries the place, worse than the direct
   route does. It is a second, poorer copy, and adding it to the first costs.
 - (2) waits for the weights scaled (x0 read: 0.40, 0.37, 0.35).
+
+
+### D21, read (03:57): all in; the second route is a poorer copy and costs
+
+The route's synapses onto the columns scaled in the three adults grown with it (experiments/orient_depth_scale.py;
+out/bench/orient_depth_scale.jsonl), gaze on the talker in the dark:
+
+| | x0 | x1/2 | x1 | x2 | rows shuffled |
+|---|---|---|---|---|---|
+| s90 | 0.40 | 0.37 | 0.36 | 0.31 | 0.34 |
+| s91 | 0.37 | 0.31 | 0.29 | 0.31 | 0.31 |
+| s92 | 0.35 | 0.32 | 0.35 | 0.31 | 0.33 |
+| mean | 0.37 | 0.34 | 0.33 | 0.31 | 0.33 |
+
+- **(2) holds**: out at or above doubled in three of three (0.40 / 0.31, 0.37 / 0.31, 0.35 / 0.31). On the
+  earlier head 0.30 / 0.25 / 0.22 at x0 / x1 / x2; here 0.37 / 0.33 / 0.31.
+- With the units' rows shuffled the adults are where they are with the route as grown (0.33 against 0.33): as
+  on the earlier head, what the route says is not what costs; its weight is.
+- With the route out the adults grown with it are at 0.37, under the 0.40 of the lives never given one: living
+  an hour with the route left the direct one a little worse (its share of each column's norm was a fifth to a
+  quarter of the whole).
+- So, all three statements: (1) not above, as stated, and not within 0.05 either: it costs 0.07; (2) holds; (3)
+  holds. And one thing not stated: on this head the route by itself carries the sound's place (0.17 to 0.20
+  with the direct route cut, controls 0.08). The seeds of the thinning, corrected: s90 1,055 to 926, s91 1,062
+  to 846, s92 1,088 to 799.
+- The paper's paragraph on depth is rewritten on these numbers (docs/paper/DRAFT_EMERGENCE.md, section 6).
+  Depth stays in "kept with no gain yet", to be read again at the next rung, where stages between the map and
+  the body's movement are needed.
