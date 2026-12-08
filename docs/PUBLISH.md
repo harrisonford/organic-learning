@@ -1193,3 +1193,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   hearing a place stands out on the map 0.36 to 0.82 of the time and no prey is within 10 degrees of it three
   times in four (whether by the window's edge or by a sound placed wrongly is being measured). **Not to be
   said**: that the body approaches fast prey.
+- **2026-12-08 06:45 (prey record 53).** *Stage 2a, the second set, read whole*: all six statements hold. **May be
+  said** (three hunters, an hour, sixteen-minute examinations): where prey is sparse and slow a head that stands
+  catches next to nothing (0.00, 0.19, 0.06 a minute) and a body that goes and searches catches 0.69 to 0.94; with
+  sight alone it is the searching that does it (0.25 to 0.50 against 0.00 to 0.12 without). Where prey is dense
+  and as fast as the body, going is worth nothing with both senses, and something in the dark (0.44, 0.69, 0.75
+  against 0.25, 0.44, 0.69). **To be said with it**: the first room favoured a hunter that waits; statement 4
+  held by one prey; the catch rule is a strike on a look within half a metre. **Not to be said**: that the body
+  pursues. Measured (expectations written before reading): a sound is placed on the prey's side (0.9 of the
+  steps on a body), yet the buzzing prey is a median 60 to 88 degrees aside of the gaze when it calls, two
+  seconds do not bring the gaze to it, and the body is no nearer after them (0.08 m at most). **Owed**: the
+  reflex with the neck alone at 60 minutes for the two bodies. Nothing of stage 2a goes in the paper of stage 1
+  beyond "Next".
+

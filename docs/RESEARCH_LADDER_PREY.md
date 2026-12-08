@@ -2862,3 +2862,93 @@ of the gaze down by a third or more, in the median, two seconds after the buzz b
 better than the standing head at that, and are nearer the buzzing prey two seconds on than at its start by a
 tenth of a metre or more in the median, in at least two hunters of three. If (ii) fails the sound is placed
 wrongly from where the body stands, and the thing to look at is the ears off the room's middle, not the body.
+
+## 53. The second set read (2026-12-08 06:44): all six statements hold; the measure of the side
+
+Eighteen lives, all ended (out/bench/orient_hunt3.jsonl, 162 rows; out/tmp/read_hunt3.py). Prey caught a minute
+at 60 minutes, the three hunters in order; sixteen minutes an examination, so 0.06 is one prey.
+
+| at 60 minutes | both senses | ears off | camera dark |
+|---|---|---|---|
+| one slow prey: the floor | 0.00, 0.19, 0.06 | 0.00, 0.19, 0.00 | 0.00, 0.06, 0.00 |
+| one slow prey: the body | 0.25, 0.38, 0.62 | 0.06, 0.00, 0.12 | 0.31, 0.50, 0.31 |
+| one slow prey: the body with `roam` | 0.69, 0.69, 0.94 | 0.50, 0.25, 0.25 | 0.38, 0.31, 0.31 |
+| three fast prey: the floor | 0.50, 0.94, 0.81 | 0.56, 0.50, 0.94 | 0.25, 0.44, 0.69 |
+| three fast prey: the body | 0.44, 1.06, 1.00 | 0.31, 0.19, 0.12 | 0.44, 0.69, 0.75 |
+| three fast prey: the body with `roam` | 0.38, 1.00, 0.81 | 0.38, 0.50, 0.62 | 0.38, 0.75, 0.69 |
+
+*The statements of section 52.*
+1. In the dark, three fast prey, the body catches more than the floor in at least two of three: **holds**, three
+   of three (0.44 against 0.25, 0.69 against 0.44, 0.75 against 0.69; the last by one prey). What section 51
+   showed unasked is now asked and seen again, smaller: not twice, a tenth to three quarters more.
+2. Ears off, three fast prey: the body with `roam` at least half of the floor in at least two of three, and the
+   body without it less than half in at least two of three: **holds**, both parts (with `roam` 0.38, 0.50, 0.62
+   against halves of 0.28, 0.25, 0.47, three of three; without it 0.31, 0.19, 0.12, two of three under).
+3. In the dark, three fast prey, the body with `roam` at least what the floor catches in at least two of three:
+   **holds**, three of three (0.38 against 0.25, 0.75 against 0.44, 0.69 against 0.69, the last equal).
+4. One slow prey, both senses, the floor under 0.2 a minute in three of three: **holds**, narrowly (0.00, 0.19,
+   0.06; one prey more for the second hunter and it fails).
+5. One slow prey, the body with `roam` at least 0.15 a minute more than the floor in at least two of three:
+   **holds**, three of three (0.69 against 0.00, 0.69 against 0.19, 0.94 against 0.06).
+6. One slow prey, the body with `roam` more than the body without it in at least two of three: **holds**, three
+   of three (0.69 against 0.25, 0.69 against 0.38, 0.94 against 0.62).
+
+*What that says.* Where prey is sparse and slow, a head that stands catches next to nothing and a body that goes
+catches; a body that also searches catches most, and with sight alone it is the searching that makes the
+difference (0.25 to 0.50 against 0.00 to 0.12). Where prey is dense and as fast as the body, going is worth
+nothing with both senses (the three rows are the same within a prey or two), costs with sight alone unless the
+body searches, and is worth something in the dark. The first room was a room for a hunter that waits; that is a
+fact about the room, and both are kept.
+
+*Not asked, and not to be claimed.* (a) With one slow prey the body without `roam` is within reach of it more of
+the time (0.20, 0.24, 0.10) than the body with it (0.09, 0.15, 0.10), and catches less: it stands by a prey it
+does not look at ("52, read so far", check 3: a prey within reach is beside or behind the gaze). Chance is
+0.065. (b) In the dark `roam` adds nothing (0.38, 0.31, 0.31 against 0.31, 0.50, 0.31 with one prey): a sound
+calls the body before the two seconds are up. (c) The roaming body travels 5.6 to 9.2 m a minute, the other 0.3
+to 8.4, and is stopped at the edge in 37 to 51 steps a minute with both senses in either room.
+
+*Nothing unlearned, as far as these rows can tell.* At 60 minutes the eye's model is at 0.90 to 0.96 in every
+life, the map at 0.86 to 1.00, the neck's gain at 1.02 to 1.04, the body's two gains at 0.97 to 1.07. The reflex
+reads 0.92 to 0.96 on the floor and 0.79 to 0.92 with the body; with `roam` the number is the diluted one
+("52, read so far", check 1). **Owed**: the reflex with the neck alone turning the head, at 60 minutes, for the
+two bodies (the field is in experiments/orient_hunt.py now; these lives were started before it). The next lives
+carry it.
+
+*The measure of the side* (out/tmp/diag_side.py, written and its four expectations stated before reading; s7
+and s8: the rooms of s6 gave 0 to 32 buzzes and are not read). At every start of a buzz and one and two seconds
+on, and at every step with a place on the map while a prey buzzes; three fast prey, gains at 1, not learning.
+
+| | the standing head | the body | the body with `roam` |
+|---|---|---|---|
+| the place on the buzzing prey's side, prey inside the eye's window | 0.91 to 0.96 | 0.90 to 0.96 | 0.92 to 0.96 |
+| the same, prey outside the window | 0.65 to 0.77 | 0.89 to 0.97 | 0.91 to 0.96 |
+| inside the window: degrees between the place and the prey, median | 6 to 8 | 8 to 10 | 8 to 9 |
+| the buzzing prey aside of the gaze at the buzz's start, median (s7 lit, dark; s8 lit, dark) | 15, 37; 63, 59 | 81, 88; 76, 60 | 76, 74; 60, 82 |
+| two seconds on | 14, 23; 46, 36 | 67, 86; 55, 37 | 62, 65; 49, 68 |
+| metres to the buzzing prey at the start, median | 1.49, 1.47; 1.41, 1.47 | 1.43, 1.25; 1.15, 1.12 | 1.35, 1.28; 1.07, 1.36 |
+| two seconds on | 1.51, 1.46; 1.41, 1.48 | 1.42, 1.26; 1.13, 1.13 | 1.37, 1.28; 1.02, 1.28 |
+
+(i) inside the window the place is on the prey's side at least 0.8 of the steps: **as expected**. (ii) outside
+the window at least 0.65: **as expected**, the standing head at the limit and the bodies well above; the sound
+is not placed on the wrong side from where the body stands. (iii) the standing head has the angle down by a
+third two seconds on: **in the dark yes** (37 to 23, 59 to 36), **with both senses no** (15 to 14, 63 to 46).
+(iv) the bodies no better at that: **as expected** (down by 3 to 37 in a hundred); and nearer the buzzing prey
+by a tenth of a metre two seconds on: **no, in no reading** (the largest is 0.08 m; most are within 0.02).
+
+So the number of check 3 (no prey within 10 degrees of the place three times in four) was the window's edge and
+not a sound wrongly placed. What is wrong is slower and plainer. **On a body the buzzing prey is far aside of the
+gaze when it calls (a median of 60 to 88 degrees; the standing head of s7 has it at 15 to 37), two seconds do not
+bring the gaze to it, and in those two seconds the body has not come nearer.** As the body is given (section 48)
+a bout turns it by half of the place's bearing and goes forward only when that bearing is under 30 degrees; the
+map can name a bearing no further than its window's edge plus where the eye and the neck already are; and the
+neck, which holds the head in the room against the body's turn, is slow. A prey 80 degrees aside is then several
+bouts of turning away, with the eye not taught and the picture not read in any of them, and the prey moves as
+fast as the body. The larva's first turn is as large as the prey's azimuth asks (Patterson et al. 2013, section
+1), and it does not hold its head in the water against its own turn.
+
+*Next, to be designed with statements before code* (nothing is built from this section): how a call from far
+aside is answered. The candidates of "52, read so far" stand (a turn as large as the bearing asks when the call
+comes from outside the window; a sense of what is near; a body that lets the gaze arrive before it goes), and
+this section adds the question under them: whether the head should be held in the room at all during a bout
+that answers a sound it cannot see, or carried round as in the body's own bouts. The room of one slow prey is
+where it will be read first, both rooms side by side as before.

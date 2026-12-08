@@ -4988,4 +4988,16 @@ Still Kris's own:
   52's six statements (the neck-alone reflex of the roaming adults cannot be read from those rows: if wanted,
   one roaming life again with HUNT_KEEP); 6,004 at 120 more; then the design that follows from the last half
   metre (candidates in "52, read so far", none built).
+- 2026-12-08 06:45 **hunt3 read whole** (prey record 53): all six statements of section 52 hold (one slow prey:
+  the floor 0.00, 0.19, 0.06, the body 0.25, 0.38, 0.62, with `roam` 0.69, 0.69, 0.94; three fast prey in the
+  dark: the body above the floor in three of three). **The side measure read against its four expectations**
+  (same section): the sound is on the right side (i, ii as expected), the standing head closes the angle in the
+  dark and not with both senses (iii half), the bodies are no nearer the buzzing prey two seconds on (iv's second
+  part fails): on a body the buzzing prey is 60 to 88 degrees aside of the gaze when it calls. All hunt3 and
+  diag units have ended. Running: liveon-size96 x3 (still at 60 minutes more). **Next**: design, with statements
+  before code, of how a call from far aside is answered (candidates in 53: a turn as large as the bearing asks
+  from outside the window; the head carried, not held, in a bout that answers a sound it cannot see; a sense of
+  what is near; the body waiting for the gaze), read first in the room of one slow prey, both rooms side by
+  side; the lives carry `reflex_slope_neck_alone` and HUNT_KEEP (the reflex at 60 minutes is owed); 6,004 at
+  120 more.
 
