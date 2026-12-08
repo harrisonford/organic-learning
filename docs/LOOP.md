@@ -4878,3 +4878,11 @@ Still Kris's own:
   error's quality, grade the teaching signal, keep a labile and a consolidated store, ask for persistence,
   and clean the picture before reading motion; our teacher has none of these. **Next for it**: a design with
   statements (a floor on the slip's own level before it teaches), then lives at dusk with and without.
+- 2026-12-07 23:26 Built `teach_gate` (organic/orient.py; `TEACH_GATE=1` in both scripts; absent by default):
+  the lesson and the fading of each forward model multiplied by a gate on the picture's contrast over its
+  own noise floor. Design, the reading of why dusk undoes the model, and three statements: prey record 46.
+  Started `organic-preygate-s6..8-dusk`, `organic-preyplain-s7-dusk` (out/tmp/tick1540.sh ... gate
+  TEACH_GATE=1 / plainbody), `organic-gate4-on-s80..82`, `-off-` (out/tmp/tick2345.sh). Running besides:
+  the twelve long examinations, 6,004 living on. **Next (morning)**: read the long examinations (44), the
+  gate (46), 6,004 at its first age; the references of the knobs section; captions when Kris replaces the
+  images.

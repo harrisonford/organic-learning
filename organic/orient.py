@@ -1166,6 +1166,27 @@ class Reafference:
         prev, m0 = sample_prev(dx + s0, dy + s1)
         m = m0 & m1
         cm = np.abs(now - prev) * m
+        # (2026-12-07 23:40; docs/RESEARCH_LADDER_PREY.md sections 45-46) `teach_gate` (absent: the head as it was):
+        # below a quality of picture nothing is taught and nothing fades. Found at dusk: with a noisy picture the
+        # slip reads less of a true shift (its two half-detectors share the noise), the lesson shrinks, the fading
+        # goes on as before, and the model of the eye's own movement is taught down (0.93 to 0.69-0.78 of its turns
+        # in an hour). What animals have: the gaze-holding reflex adapts only when the target's contrast is high,
+        # and in the dark what was learned is kept, not lost (Miles & Lisberger 1981; Mahfuz et al. 2018). Here the
+        # quality is the picture's contrast over its own noise: the spread of light across the sites, over the
+        # least change between two frames that the last seconds have shown (a floor: what is left when nothing
+        # moves). `teach_gate` = (shut at or under, open at or over) that ratio. Given: that such a gate exists and
+        # its two numbers. In full light the floor is near nothing and the gate stays open.
+        tg, tq = getattr(self, "teach_gate", None), 1.0
+        if tg is not None:
+            mm = np.asarray(m, bool)
+            if mm.sum() >= 8:
+                con = float(np.std(now[mm]))
+                self.tg_con = con if getattr(self, "tg_con", None) is None else self.tg_con + 0.02 * (con - self.tg_con)
+                nz = float(np.median(np.abs(now - prev)[mm]))
+                self.tg_noise = nz if getattr(self, "tg_noise", None) is None else min(nz, self.tg_noise * 1.01 + 1e-6)
+            if getattr(self, "tg_noise", None) is not None:
+                tq = float(np.clip((self.tg_con / (self.tg_noise + 1e-6) - tg[0]) / (tg[1] - tg[0]), 0.0, 1.0))
+            self.teach_q = tq
         sn = int(getattr(self, "sub_n", 0) or 0)
         if sn > 1:
             # (2026-12-06 18:07; docs/RESEARCH_LADDER_PREY.md section 25) `sub_n`: a site is a receptive field, not a
@@ -1267,16 +1288,16 @@ class Reafference:
             if getattr(self, "field", None) is not None and getattr(self, "g", None) is not None:
                 # each set is taught and fades as far as it was in use for the prediction being corrected
                 g = self.g
-                self.Fg -= self.rate * g[:, None, None] * np.outer(e, self.u)[None] / (0.02 + float(g @ g) * uu)
-                self.Fg *= 1.0 - getattr(self, "forget", 2e-4) * uu / (0.02 + uu) * g[:, None, None]
+                self.Fg -= tq * self.rate * g[:, None, None] * np.outer(e, self.u)[None] / (0.02 + float(g @ g) * uu)
+                self.Fg *= 1.0 - tq * getattr(self, "forget", 2e-4) * uu / (0.02 + uu) * g[:, None, None]
                 self.F = np.tensordot(g, self.Fg, 1)
                 return cm.astype(np.float32)
-            self.F -= self.rate * np.outer(e, self.u) / (0.02 + uu)
+            self.F -= tq * self.rate * np.outer(e, self.u) / (0.02 + uu)
             if sis or mirror:
                 # ... and synapses fade as far as they are in use (the same measure as the rule's own): through the long
                 # tail of a command's traces the old fading, a fixed share each taught step, took most of a model away
                 # in a life (5,000 such steps at 2e-4)
-                self.F *= 1.0 - getattr(self, "forget", 2e-4) * uu / (0.02 + uu)
+                self.F *= 1.0 - tq * getattr(self, "forget", 2e-4) * uu / (0.02 + uu)
                 return cm.astype(np.float32)
             # (2026-12-04 04:25) synapses that nothing confirms fade (a slow decay), so a model fed slip that has nothing
             # to do with its commands settles near "my commands move nothing" instead of wandering off (a passive head's

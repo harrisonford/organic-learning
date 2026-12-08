@@ -32,6 +32,8 @@ G.SEED = seed
 h = copy.deepcopy(pickle.load(open(f"out/heads/gaze_{name}_adult.pkl", "rb")))
 if os.environ.get("OWN_FLOOR"):  # (section 42) sight's say is what stands out above sight's own level
     h.eye.own_floor = float(os.environ["OWN_FLOOR"])
+if os.environ.get("TEACH_GATE") == "1":  # (section 46) nothing is taught or fades under a quality of picture
+    h.eye.reaff.teach_gate = h.re_n.teach_gate = (2.0, 4.0)
 TRUST = os.environ.get("TRUST") in ("1", "need", "over")
 if os.environ.get("TRUST") == "over":  # (section 43) the third version: the worth over what a spontaneous saccade earns, with recovery
     h.eye.trust = {"rule": "need", "s": 0.05, "v": 0.05, "base": 0.05, "rate": 0.003, "base_rate": 0.02, "window": 4.0, "recover": 1200.0, "n": 0, "found": 0}
@@ -58,7 +60,7 @@ def exam(stage, w):
         res = {}
         G.test("x", h, res, **kw)
         r = res["x"]
-        out = {"adult": name, "world lived in": world, "own_floor": getattr(h.eye, "own_floor", None), "trust": {k: v for k, v in h.eye.trust.items() if k not in ("log", "pending")} if TRUST else None, "trust course": list(h.eye.trust.get("log", []))[-12:] if TRUST else None, "stage": stage, "examined in": w, "sense": sense,
+        out = {"adult": name, "world lived in": world, "own_floor": getattr(h.eye, "own_floor", None), "teach gate (eye, neck)": [getattr(h.eye.reaff, "teach_q", None), getattr(h.re_n, "teach_q", None)], "trust": {k: v for k, v in h.eye.trust.items() if k not in ("log", "pending")} if TRUST else None, "trust course": list(h.eye.trust.get("log", []))[-12:] if TRUST else None, "stage": stage, "examined in": w, "sense": sense,
                **{k: r.get(k) for k in ("caught_per_min", "caught_silent_per_min", "prey_in_reach", "prey_silent_share", "gaze_on_talker", "driven_saccades_per_s", "height_error_deg", "eye_map_slope_yaw", "eye_model_slope", "reflex_slope", "neck_gain_yaw")}}
         print(json.dumps(out), flush=True)
         open(OUT, "a").write(json.dumps(out) + "\n")

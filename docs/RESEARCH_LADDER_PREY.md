@@ -2334,3 +2334,34 @@ opposite and settles contrast first. The cheapest faithful step is the first one
 stands out of its own recent level (a threshold on the error's quality, as the reflex in people has), which
 is the same pool-and-floor idea as `own_floor`, applied to the teacher. The two stores are the larger
 change and belong with lives longer than an hour.
+
+## 46. A gate on the teacher: nothing taught, nothing faded, under a quality of picture (2026-12-07 23:26)
+
+*How the hour at dusk undoes the eye's model, read from the code (organic/orient.py, `Reafference.change`).*
+The slip is a ratio, `(rp - rm) / (rp + rm)`, of two half-detectors that share the picture's noise: with noise
+in both, the ratio reads less of a true shift. The lesson shrinks with it. The fading of the weights "as far
+as they are in use" does not shrink. The model settles where the smaller lesson balances the same fading:
+lower (0.93 to 0.69-0.78). Not a random walk, a teacher gone quiet beside a forgetting that has not.
+
+*The design* (`teach_gate`, an option of each forward model; `TEACH_GATE=1`; absent: the head as it was). The
+quality of the picture is its contrast over its own noise: the spread of light across the sites, over the
+least change between two frames that the last seconds have shown (what is left when nothing moves). The
+lesson **and the fading** are multiplied by a gate that is shut at a ratio of 2 or under and open at 4 or
+over. **Given**: the gate and its two numbers (set from arithmetic before any run: at 0.3 of the light the
+ratio comes to about 1.7; a camera in ordinary light is far above 4). **Learned**: nothing. What animals
+have: the reflex adapts only at high contrast and what was learned is kept in the dark (section 45).
+Checked directly before any life (ten seconds of a kept hunter): in full light contrast 0.023 over a floor
+of 0.0003, ratio 81, gate open; at dusk 0.016 over 0.009, ratio 1.8, gate shut.
+
+*Stated before any run.*
+1. *At dusk* (copies of the three hunters, the gate on as the hour begins): after 60 minutes the eye's model
+   foretells 0.88 or more of its turns in at least two of three (without the gate: 0.69 and 0.75 in the two
+   read).
+2. *Put back in full light*: the catch with both senses is within 0.5 a minute of the copy that lived its
+   hour in full light (1.88, 2.31, 2.12), in at least two of three (without the gate: 1.12 to 1.75, 0.88,
+   0.94).
+3. *Among people* (three lives with the gate from birth beside three without): the means in the dark within
+   0.05 and the eye's map at the end within 0.05.
+What it cannot do: make dusk a place where the head learns. It keeps; it does not teach.
+Started 23:26: `organic-preygate-s6..8-dusk`, `organic-preyplain-s7-dusk` (the body's readings for the
+adult not yet read that way), `organic-gate4-on-s80..82`, `-off-`.

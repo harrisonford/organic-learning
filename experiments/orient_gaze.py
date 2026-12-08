@@ -252,6 +252,9 @@ if __name__ == "__main__":
     if E("OWN_FLOOR"):  # (2026-12-07; docs/RESEARCH_LADDER_PREY.md section 42) an option: sight's say is what stands out above sight's own level
         h.eye.own_floor = float(E("OWN_FLOOR"))
     res["own_floor"] = E("OWN_FLOOR")
+    if E("TEACH_GATE") == "1":  # (2026-12-07; docs/RESEARCH_LADDER_PREY.md section 46) an option: nothing is taught or fades under a quality of picture
+        h.eye.reaff.teach_gate = h.re_n.teach_gate = (2.0, 4.0)
+    res["teach_gate"] = E("TEACH_GATE") == "1"
     if E("FIELD"):
         h.reflex_by_elevation(int(E("FIELD")))  # (2026-12-05 04:06) an option: the reflex's weights in sets by the gaze's elevation
     res["reflex_field"] = E("FIELD")
