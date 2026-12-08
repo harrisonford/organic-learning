@@ -5061,4 +5061,17 @@ Still Kris's own:
   by side in both rooms (`lead`; with A; with B; with both: 24 lives, about 5 GB), the three unstated doublings
   of "54 read" stated this time. Then the need cell on the roam and the eye's lead among fast prey. 6,004 at
   240 more. Running: liveon-size96 x3.
+- 2026-12-08 09:09 **Fourth set designed and started** (prey record 55; the literature on local search and on
+  approach to a sound is there with [V]/[S]; design and eleven statements committed before any run, 93547f1).
+  Two options on top of `lead`, apart: `after` (one bout toward the gaze when a called saccade has ended) and
+  `stay` (the body's own bouts are turns where it stands with a chance exp(-time since a place last stood out /
+  `gap`), `gap` learned: the usual time between two meals). One mend before any life, recorded in 55: `gap` was
+  first the silence between calls (3.4 to 4.1 s in a lit life; my misreading of the source), now the time
+  between meals (about 20 s after five minutes). Kinds in experiments/orient_hunt.py: `after`, `stay`, `both`
+  (each with `roam` and `lead`). 24 lives: `organic-hunt5-one-<roam|lead|after|stay|both>-s6..8`,
+  `organic-hunt5-three-<roam|lead|both>-s6..8` (out/tmp/tick0915.sh; out/bench/orient_hunt5.jsonl; adults
+  kept as hunt_<room>5_...). Running: hunt5 x24, liveon-size96 x3. **Next**: hunt5 at 10 minutes (no
+  verdicts; copy out/tmp/read_hunt4.py to the new file and add the kinds) and at 60 against 55's eleven
+  statements, about three hours from now with this load; then the kept list (the need cell on the search, the
+  eye's lead among fast prey); 6,004 at 240 more.
 

@@ -3286,3 +3286,23 @@ What would change the plan: if 1 and 2 both fail, where the body is and when it 
 hunter that hears its one prey a twentieth of the time; that row is then the room's fact, and the next step is
 the list of mechanisms kept (the need cell on the search, the eye's lead among fast prey). If 5 or 7 fails for
 an option, it is kept as an option and not made part of the body.
+
+*A check on one hunter before any life, and one mend (09:09; out/tmp/diag_55.py, s7, one slow prey, gains at 1, five
+minutes of life with learning and then two examination rooms of three minutes for each sense; the statements
+above are not changed and this is not a reading of them).* Both options run. `after` begins 14 to 41 bouts after
+a saccade in five minutes. **`stay` as first written could not do what it is for, and the fault was mine in
+reading the source**: the silence between two calls, learned in a life in the light, came to 3.4 and 4.1 s after
+five minutes, so that the body left some five seconds after a call (it turned where it stood 2 and 4 times in
+six dark minutes), where animals stay minutes; and the starlings' giving-up time goes with the interval between
+*rewards*, not between cues. **Mended, once: `gap` is the usual time between two meals** (a tenth of the way at
+each prey caught, born at two seconds as before; given, added: the meal is felt, as it already is by a head
+with a store). The time that sets the chance is still the time since a place last stood out. Read again on the
+same hunter: `gap` 20.6 and 20.7 s after five minutes and eight and seven prey; the body turns where it stands
+27 to 70 times in six minutes. The catches of these checks (1 to 10 in six minutes, one hunter) are counts and
+are not read.
+
+Started 09:09: `organic-hunt5-one-<roam|lead|after|stay|both>-s6..8` and `organic-hunt5-three-<roam|lead|both>-s6..8`
+(out/tmp/tick0915.sh room kind seed; ages 0, 10, 60; out/bench/orient_hunt5.jsonl; logs
+out/bench/orient_hunt5_<room>_<kind>_s<seed>.log; adults kept as out/heads/hunt_<room>5_<kind>_prey3f_s<seed>.pkl;
+the rows carry `gap_learned_s` and, among the calls, the bouts after a saccade and the turns where it stands).
+

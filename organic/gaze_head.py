@@ -265,7 +265,7 @@ class GazeHead:
 
     trunk = None  # (2026-12-08) the body that advances; absent in every head before stage 2a (`body` is the neck's joint: organic/body.py)
 
-    def grow_body(self, born=0.33, learn=True, roam=False, lead=False):
+    def grow_body(self, born=0.33, learn=True, roam=False, lead=False, after=False, stay=False):
         """(2026-12-08; docs/RESEARCH_LADDER_PREY.md sections 39, 47, 48; Kris: a body that advances in bouts, then
         the robot that walks) The body under the neck, commanded as the neck is: it follows the stage above it and
         does nothing of its own. Given: when a place stands out on the eye's map (the test that calls a saccade) a
@@ -287,7 +287,16 @@ class GazeHead:
                      # the eye cannot bring it there (its bearing from the head beyond the orbit's limit and the zone's
                      # half-width): then the bout carries the head round, as the body's own bouts do. A place that
                      # stands out within the eye's reach and off the gaze calls no bout: the saccade comes first.
-                     "lead": bool(lead), "calls": {"gaze": 0, "far": 0, "wait": 0, "plain": 0}}
+                     "lead": bool(lead), "calls": {"gaze": 0, "far": 0, "wait": 0, "plain": 0, "after": 0},
+                     # (2026-12-08; section 55) `after`: when a saccade the map called has ended and the eye rests, one bout
+                     # toward where the gaze now points, whether or not a place still stands out (by ear the place seldom
+                     # falls inside the zone). `stay`: the body's own bouts are turns with no stride with a chance
+                     # exp(-time since a place last stood out / `gap`); `gap` is learned, the running average of the
+                     # time between two meals (a tenth of the way at each prey caught), born at `quiet` (as first
+                     # written it was the silence between two calls: 3.4 to 4.1 s after five minutes of life in the
+                     # light, read on one hunter before any life; the giving-up time of the birds it was taken from
+                     # goes with the interval between rewards, not between cues: section 55).
+                     "after": bool(after), "stay": bool(stay), "gap": 2.0, "sacs": None, "eye_went": False, "local": 0, "fasted": 0.0}
 
     def _body_before(self, room, learn):
         """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
@@ -318,6 +327,17 @@ class GazeHead:
         """Ask the body for a bout, if the stage above calls for one."""
         b, e = self.trunk, self.eye
         b["since"] = 0.0 if getattr(e, "locus", None) is not None else b.get("since", 0.0) + self.dt
+        if b.get("stay"):
+            b["fasted"] = b.get("fasted", 0.0) + self.dt  # the time since the last meal
+            if getattr(self, "caught_now", 0) > 0:  # (the catch of the step before: the room's rule is read after the body)
+                if e.learning:
+                    b["gap"] += 0.1 * (b["fasted"] - b["gap"])  # the usual time between two meals is learned
+                b["fasted"] = 0.0
+        if b.get("after"):
+            sc = getattr(e, "sac_count", 0)
+            if b.get("sacs") is not None and sc > b["sacs"]:
+                b["eye_went"] = True  # the map has called a saccade since the body last looked
+            b["sacs"] = sc
         if room.bout_on or b["move"] is not None:
             return
         neck_rest = not self.following and float(np.linalg.norm(self.vn)) < 5.0 and self.neck_left <= 1e-9
@@ -338,11 +358,21 @@ class GazeHead:
                 b["calls"]["wait"] += 1  # steps on which the body waited for the eye
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
             turn = b["share"] * self.neck_yaw
+        if b.get("after") and b.get("eye_went") and eye_rest:
+            if not turn and not go:  # the eye has gone and rests: the body goes where the gaze now points
+                bearing = self.neck_yaw + float(e.yaw)
+                turn = b["share"] * bearing
+                go = b["stride"] if abs(bearing) < b["face"] else 0.0
+                kind_ = "after"
+            b["eye_went"] = False
         rm, own = b.get("roam"), False
         if rm and loc is None and not turn and b["since"] >= rm["quiet"]:  # nothing calls it: a bout of its own
             b["next"] -= self.dt
             if b["next"] <= 0:
                 turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
+                if b.get("stay") and float(self.rng.random()) < float(np.exp(-b["since"] / max(b["gap"], 1e-6))):
+                    go = 0.0  # still near the last call: a turn where it stands
+                    b["local"] = b.get("local", 0) + 1
                 if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
                     turn, go = 60.0 * b["away"], 0.0
                 b["next"] = float(self.rng.exponential(rm["mean"]))
@@ -354,8 +384,8 @@ class GazeHead:
         C = (b["W"][0] * turn, b["W"][1] * go)
         if room.go(C[0], C[1]):
             b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far}
-            if loc is not None and "calls" in b:
-                b["calls"][kind_] += 1
+            if (loc is not None or kind_ == "after") and "calls" in b:
+                b["calls"][kind_] = b["calls"].get(kind_, 0) + 1
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only
