@@ -5164,4 +5164,13 @@ Still Kris's own:
   (out/tmp/diag_fix.py, three expectations in the record first). Running: hunt9 x18, diag-fix x3,
   liveon-size96 x3. **Next**: the fixation pool's reading; hunt9 against 60's six statements (one slow prey
   about 16:30, three prey about 17:45); 6,004 at 240 more.
+- 2026-12-08 15:09 The fixation pool read against its three expectations (prey record "59 read", the table): it does
+  not tell a prey at the gaze from none (1.3 to 1.5 times in two hunters of three; expected three times), so by
+  the criterion written first the organic form of `roam`'s two seconds is not there. Left as the candidate: a
+  trace at the map's sites that outlasts a movement by seconds (Ingle 1975), **to be designed on its own with
+  its literature first** (it touches the saccades and the teaching of the ears). Where Kris's question stands
+  is written at the end of that section. Running: hunt9 x18 (one slow prey about 16:30; three prey about
+  17:45), liveon-size96 x3. **Next**: hunt9 against 60's six statements; the literature for the map's trace
+  (which tectal cells persist, how long, what happens to the trace across the animal's own eye movement), then
+  its design with statements; 6,004 at 240 more.
 

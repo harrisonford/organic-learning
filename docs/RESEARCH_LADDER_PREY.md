@@ -3838,3 +3838,33 @@ least 0.3 of the steps with no prey inside the zone (it says nothing, as section
 the pool does not know that the eye holds a prey, and the eye's own hold is not where the two seconds are to
 be found.
 
+*The fixation pool read (15:09)*: three adults, six minutes each, the eye and the body at rest on 0.70 to 0.72 of the
+steps, a prey inside the zone on 0.08 to 0.22 of those.
+
+| hunter | the pool with a prey inside the zone (median) | with none | the hold on: prey inside; none | pauses of a prey inside the zone | the pool half a second into a pause, as a share of its start (median) |
+|---|---|---|---|---|---|
+| s6 | 0.0068 | 0.0046 | 0.99; 0.69 | 41 | 0.70 |
+| s7 | 0.0070 | 0.0054 | 0.94; 0.77 | 29 | 0.71 |
+| s8 | 0.0204 | 0.0029 | 1.00; 0.57 | 19 | 0.70 |
+
+(a) the pool at least three times higher with a prey inside the zone: **not so in two hunters of three** (1.5,
+1.3 and 7 times). (b) the pool still above half of itself half a second into a pause: **as expected**, in every
+pause (it keeps 0.70; that is its time of a second and nothing else). (c) the hold on at least 0.3 of the time
+with no prey inside: **as expected** (0.57 to 0.77): it says nothing.
+By what was written before reading: **the pool does not know that the eye holds a prey, and the organic form of
+the two seconds is not there.** Why, in one line: this eye sees change and nothing else, and a prey that sits
+still at the gaze excites no site; the pool is a memory of a second of whatever changed near the fovea, the
+head's own movements' leavings included. A frog is in the same case (it starves among food that does not move)
+and what it has for it is cells that go on firing for seconds after a thing has moved (Ingle 1975). That is the
+candidate that is left, and it is a property of the map's sites, not of the body: **to be designed on its own,
+with its literature first** (which cells, for how long, and what becomes of the trace when the eye itself
+moves), because it changes what calls saccades and what teaches the ears, not only the body.
+
+**Where this leaves Kris's question, said plainly.** This hunter stops pursuing when nothing stands out on its
+map, at once; that part is the larva's and is not a rule added for it. What it does next is the body's own
+bouts, whose start is still a timer of two seconds and whose turn is a draw: givens of mine. Two circuits were
+built today to take the timer's place (a state cell, with one synapse and with two) and neither is better than
+the timer in these rooms; both are kept, off, with their readings. A third place to look (the eye's fixation
+pool) was read and is empty. The timer stays, named for what it is, until the map's sites have a trace of
+their own.
+
