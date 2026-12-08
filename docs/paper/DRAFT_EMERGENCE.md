@@ -246,12 +246,23 @@ and at 120 all four are at their old level. Read directly, the map's agreement w
 -0.55 to -0.74 at once to 0.02 to 0.37 at 60 minutes and 0.35 to 0.69 at 120: on this head the map is found between
 the two, not only on one side or the other. This is the barn owl's prism experiment, run on a head of 244 units. We
 give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 6) the age
-at which a given life is found readapted is that life's own chance. Three of these adults lived the same 120
+at which a given life is found readapted is that life's own chance. Copies of the four adults lived the same 120
 minutes again with the rooms in the life's order, in the opposite order, and in one room never left: none is back at
-30 minutes and all nine runs are back at 120 (0.34 to 0.41), whatever the rooms; in between, when a head is found
-back differs from run to run of the same adult in the same rooms. With the wires then put back, every one looks
+30 minutes and all twelve runs are back at 120 (0.34 to 0.43), whatever the rooms; in between, when a head is found
+back differs from run to run of the same adult in the same rooms. With the wires then put back, every one of the twelve looks
 away from the talker again at once (0.01 to 0.04) and still does 30 minutes later: the old map is not kept beside
 the new one, it is written over.
+
+**How fast it reacts.** The measure above is a share of time; this one is time itself. For each moment someone begins
+to talk (about 190 in an examination), two times are read on four adults: to the first saccade the map calls, and to
+the gaze being within 15 degrees of that talker while they still talk. In the dark the first saccade comes at a
+median of 0.15 seconds, which is the saccade's own latency and nothing more; the gaze is on the speaker at a median
+of 1.05 to 1.25 seconds when it gets there, and it gets there for 0.57 to 0.76 of the talkers it has to reach before
+they stop (0.39 to 0.57 within two seconds), against 0.14 to 0.18 for the control that hears another room. With both
+senses the times are the same within a fifth of a second. The classical controller of the comparison below, in the
+same rooms and with its ideal body, moves first (0.05 to 0.10 seconds), arrives no sooner (0.95 to 1.20) and reaches
+no more of the talkers (0.49 to 0.64; 0.35 to 0.43 within two seconds). We had stated it would reach more. Where it
+is ahead is in staying on the talker once there. Steps here are 50 ms, and none of these is an animal's time.
 
 **A body never met** (ten bodies, three lives each). Copies of the adult wake in a changed body and live on;
 examined in the dark at once and 10, 30 and 60 minutes later. Before the change the three are at 0.35, 0.42 and 0.46
