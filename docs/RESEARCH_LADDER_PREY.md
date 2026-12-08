@@ -3931,3 +3931,54 @@ has been):
    (the trap section 13 found when the fixation zone had no floor).
 3. The larva's state of hunting (a cell on from the first detection, kept up by the prey being found again
    after each bout, dropped at once when it is not) is noted and not built: with the latch it may not be needed.
+
+## 62. Kris, 2026-12-08 about 15:50: the real mechanism goes in, even where the hack does better (15:54)
+
+Kris, on my line "two circuits were built today to take the timer's place and neither is better than the timer
+in these rooms; both are kept, off": "prefiero que implementes el mecanismo real a un math hack, aunque el math
+hack sea mejor, porque siempre podemos agregar otro mecanismo a futuro que sinergiza con el mecanismo que no
+nos atrevemos a implementar y perdemos esa oportunidad por ganar performance".
+
+This is a rule he had already given (2026-11-23 and 11-30: a biological mechanism that does not help stays *on*
+and is measured again later), and I had let it slide into "kept as an option, off", and had written plans of the
+form "if its statement fails, it is turned off and the timer stays". **That was choosing the hack for its
+score.** Corrected here, and in the loop's rules:
+- **A mechanism taken from an animal's circuit that takes the place of a rule of mine goes into the body and
+  stays there.** Statements are still written before and still read; a gain statement that fails is a finding
+  about what the circuit still lacks, and is not a reason to switch the circuit off. What can take a mechanism
+  out again: it was built wrongly (not what the design says), or it destroys something learned.
+- The rule of mine it replaces stays in the code only as a *reference* to run beside it, named as such.
+- The plans of sections 57 and 59 ("kept, off; the body keeps the timer") are withdrawn. The readings stand.
+
+*The hunter as it stands from now* (stage 2a's standard; everything in it has been built and read today or
+before, nothing is new):
+- the body with `lead` (the eye goes first) and **the state cell with both synapses in place of `roam`'s timer**
+  (sections 57, 59); the body's own bouts keep their rhythm and their draw of a turn, and the turn away at the
+  edge (givens, still to be replaced);
+- **the store and the need cell** (sections 11, 60), with a bout's cost;
+- **the eye's lead of a saccade**, learned (sections 22 to 34, 58).
+Not in it: `after` (a coupling of mine, not an animal's part, and of no use: 55 read). Known and said: with one
+slow prey and by sight this hunter catches less than the reference with the timer (59 read), and the eye's
+lead cost prey in the light in its one reading here (58 read). Those numbers are what the next mechanisms (the
+eye's sustained channel of section 61; the state made by the meal; the state making the hunt more ready) are
+to be read against, each added on top.
+
+*The lives* (`organic-hunt10-<one|three>-<standard|timer>-s6..8`; out/bench/orient_hunt10.jsonl): the standard
+hunter, and beside it the reference (the same with `roam`'s timer in the cell's place), both rooms, three
+hunters; an hour; examined at once, after 10 and 60 minutes, and the standard adult once more with its need
+held at 0.9 and at 0.1.
+
+*Stated before any run*, at 60 minutes, for the standard hunter.
+1. It lives off what it catches: its store is above 0.3 in at least two of three, in each room.
+2. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least two of three in each room.
+3. The eye's lead is learned (its weight above 0.5) in at least two of three with three fast prey.
+Read and reported, with no consequence for what is in the body: its catch beside the reference's in each room
+and sense; the cell's activity; the store's course.
+What would change the plan: if 1 fails with one slow prey, this animal starves where its prey is sparse, and
+that is the number the next mechanism has to move; the hunter is not changed back.
+
+*A question for Kris, asked in the session and not waited for*: whether the same holds for the standard head of
+the paper of stage 1 (its kept mechanisms, the reflex by elevation, the timing cells, the second route and the
+rest, are options, off, and every number of the paper was run on the head of 2026-12-06 without them). Until he
+says otherwise that head is left as it is for the paper, and the rule above is applied to the hunter of stage 2.

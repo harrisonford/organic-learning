@@ -5181,4 +5181,20 @@ Still Kris's own:
   (61, three points), on its own, statements before code: a sustained channel at the map's sites as an option
   of the eye, and with it the body's own bouts with no timer.** It changes the standard head's eye: an option,
   absent by default; said to Kris. Running: hunt9 x18, liveon-size96 x3.
+- 2026-12-08 15:54 **Kris (about 15:50): the real mechanism is implemented even where the math hack does better;
+  a mechanism left out for the score is an opportunity lost for what will later work with it.** I had slid from
+  his standing rule ("stays on") to "kept as an option, off". **Rule for myself, corrected**: a mechanism from an
+  animal's circuit that replaces a rule of mine goes into the body and stays; a failed gain statement is a
+  finding about what the circuit lacks, never a reason to switch it off; only a wrong build or damage to what
+  was learned takes it out; the rule of mine it replaces remains as a reference to run beside it. Never again
+  write "if it fails, it is turned off" for such a mechanism. **The hunter of stage 2a as it stands** (prey
+  record 62): `lead`, the state cell with both synapses in place of `roam`'s timer, the store and the need
+  cell with a bout's cost, the eye's lead; in experiments/orient_hunt.py: body `state2`, `HUNT_STORE=1`,
+  `HUNT_EYE_LEAD=1`, `HUNT_LABEL=standard` (the reference: body `lead`, the same switches,
+  `HUNT_LABEL=timer`). Twelve lives: `organic-hunt10-<one|three>-<standard|timer>-s6..8` (out/tmp/tick1600.sh;
+  out/bench/orient_hunt10.jsonl), three statements in 62. Asked of Kris and not waited for: whether the kept
+  mechanisms go on in the standard head of the paper of stage 1 too (left as it is until he says). Running:
+  hunt9 x9 (three prey, about 17:45), hunt10 x12, liveon-size96 x3. **Next**: hunt9 (one slow prey is in:
+  read it against 60's statements); hunt10 against 62's three; the eye's sustained channel (61), designed with
+  statements and added on top of the standard hunter; 6,004 at 240 more.
 
