@@ -4980,3 +4980,50 @@ through (the toad's is fixed at its start; the larva's is a chain, each bout ren
 (the body is often within reach with no catch), it is the last step that fails, the gaze on the prey at arm's
 length, and that is another reading.
 
+### 75 read (07:12): all four expectations fail; the body does go, and the catch is lost at arm's length
+
+Three `keeps` hunters, six minutes each; looks on a prey beyond reach not followed by a catch (26, 126, 63).
+
+| in the five seconds after such a look (medians) | s6 | s7 | s8 |
+|---|---|---|---|
+| bouts the body begins | 5 | 6 | 6 |
+| of them called by a place in the fixation zone | 4.5 | 6 | 5 |
+| of them its own | 0 | 0 | 0 |
+| metres gone | 0.75 | 0.85 | 0.89 |
+| the prey's distance at the look's start (m) | 1.37 | 1.58 | 1.52 |
+| nearer by (m) | 0.67 | 0.70 | 0.79 |
+| the prey itself went (m) | 0.62 | 0.79 | 0.61 |
+| the eye came back onto that prey (share of looks) | 0.77 | 0.81 | 0.67 |
+| the body within reach at some moment, no catch (share) | 0.42 | 0.22 | 0.41 |
+
+1. **Fails**: five or six bouts, nearly all called by the place, none of the body's own (expected two or fewer).
+2. **Fails**: it comes 0.7 to 0.8 m nearer (expected under 0.3).
+3. **Fails**: the eye comes back onto that prey in two looks of three or more (expected under half).
+4. **Fails**: in 0.22 to 0.42 of these looks the body is within reach of the prey at some moment and there is no
+   catch (expected under a fifth).
+I had the hunter wrong. Its body follows a look through: the eye returns to the prey, the place calls bout
+after bout, and the body closes most of the distance while the prey itself moves as far again. Put with the
+catches (0.04, 0.17, 0.27 of all looks in these rooms), the body is within reach after about four looks in
+ten, and only about half of those, or fewer, end in a catch. **The loss is at arm's length: the prey within
+reach and the gaze not on it** (the room's rule for a catch: within half a metre and the gaze within 5 degrees
+of the prey in both axes, at any step). The second of memory, the place kept, the body going on: none of them
+was what was missing. (Section 70's computed body counted "within reach" as reached; that is where its four in
+five came from, and I said then that within reach is not a catch.)
+
+## 76. At arm's length: where the gaze is when the prey is within reach and is not caught (2026-12-09 07:12; expectations before the reading)
+
+The same three adults and rooms (out/tmp/diag_76.py). For every step with a prey within reach (as the room
+measures it, in three dimensions) and not caught: how far the gaze is from the prey, to the side and in height;
+whether the prey is moving; whether the eye is in a saccade; how wide the prey itself stands in the eye (a ball
+of 6 cm radius at half a metre is 7 degrees to each side, more than the 5 the rule allows the gaze to be off
+its centre). And for each stay within reach: how long it lasts and how it ends.
+
+*Expected, written before it runs*:
+1. The gaze is near and not on: its distance from the prey's centre is between 5 and 20 degrees in the median,
+   in at least two of three.
+2. The miss is more in height than to the side (the median gap in height larger than the median gap to the
+   side), in at least two of three: at half a metre a prey 15 cm above or below the head stands 17 degrees up or
+   down, and the eye's tilt is called by sight alone.
+3. A stay within reach is short: under one second in the median.
+4. The prey is moving in more than half of those steps.
+
