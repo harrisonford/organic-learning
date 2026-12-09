@@ -5268,3 +5268,20 @@ examinations: of the stays of a prey within reach, the share ending in a catch).
 **What decides.** The far cells stay if they are built right and 1 to 3 hold. Statements 4 and 5 are what is
 found (section 78 already says the last step will not be closed by seeing alone).
 
+### The check of the build (09:55): (a) and (c) hold; (b) fails as I stated it, and the cause is not the far cells
+
+Three `bare` adults with the far cells on, six minutes each (out/tmp/diag_79.py, 79b).
+- **(a) holds**: with a prey moving inside the frame and outside the map for 0.2 s or more and the hunter at
+  rest, the map's strongest site is an edge site on that prey's side in 0.57, 0.56, 0.50 of the steps (113, 70,
+  48 steps).
+- **(b) fails as stated**: at steps with the hunter at rest and no prey moving inside the frame, a far cell is
+  above 0.05 in 0.12, 0.08, 0.05 of them (stated: under 0.05). Split by how long the hunter has been at rest:
+  **in the first 0.2 s after one of its own movements** 0.08 to 0.24, where the fine map's own sites are above
+  that level in 0.28 to 0.50 of the same steps (what the eye's model of its own movement leaves over); **at
+  rest for 0.2 s or more** 0.009 to 0.024, the fine map 0.02 to 0.15. In every case the far cells are quieter
+  than the map they project to. My criterion did not set the steps after a movement apart; the map already
+  lives with them (a place must stand out for 0.2 s before a saccade begins). Taken as built right, with this
+  said, and not mended.
+- **(c) holds**: the longest hold on a place with no prey near 0.5, 0.9, 0.8 s.
+The lives of section 79 are started on this build (`organic-hunt19-<bare|far>-s6..8-<a|b>`, out/tmp/tick1000.sh).
+

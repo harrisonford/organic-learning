@@ -41,6 +41,8 @@ if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1
 KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
 if os.environ.get("HUNT_SPOT") == "marks":  # (section 67) the sustained cells mark the place for the body and hold nothing
     h.spot = {"zone": True, "marks": True}
+if os.environ.get("HUNT_FAR") == "1":  # (section 79) the far field: twelve wide cells around the eye's map
+    h.far = {}
 if os.environ.get("HUNT_FLOOR") == "1":  # (section 74) the fixation pool holds only while it is itself active: the value of 2026-12-06, not tuned
     h.eye.hold_floor = 0.005
 if os.environ.get("HUNT_MEM") == "1":  # (section 72) the memory response of the eye's map: one second, set once
@@ -60,7 +62,7 @@ if kind != "floor":
 
 def exam(stage, clamp=None, senses=3):
     for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False}))[:senses]:
-        c = {"looks": [0, 0], "steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0], "still": [0, 0], "runs": []}
+        c = {"looks": [0, 0], "stays": [0, 0], "steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0], "still": [0, 0], "runs": []}
         for j in range(4):
             for start in (0.0, 180.0):
                 hd = copy.deepcopy(h)
@@ -72,6 +74,7 @@ def exam(stage, clamp=None, senses=3):
                 room.heading = start
                 lastp, run = {}, 0
                 on_prev, open_ = {}, []  # (section 72) looks on a prey beyond reach, each followed for five seconds
+                stay_ = {}
                 for _ in range(int(TEST_MIN * 60 / DT)):
                     y0 = room.heading + hd.neck_yaw
                     hd.step(room, learn=False)
@@ -82,6 +85,12 @@ def exam(stage, clamp=None, senses=3):
                         if on_ and not on_prev.get(i, False) and float(np.linalg.norm(np.array(room.pos[i][:2], float) - np.array(room.head[:2], float))) > 0.5:
                             open_.append([i, 0])
                         on_prev[i] = on_
+                    for i in range(room.n):  # (section 79) stays of a prey within reach, and how they end
+                        d3_ = float(np.linalg.norm(np.array([room.pos[i][0], room.pos[i][1], room.z[i]]) - room.head)) if room.gone[i] <= 0 else 999.0
+                        if d3_ <= 0.5:
+                            stay_[i] = True
+                        elif stay_.pop(i, False):
+                            c["stays"][0] += 1; c["stays"][1] += int(room.gone[i] > 0)
                     for L_ in list(open_):
                         L_[1] += 1
                         if room.gone[L_[0]] > 0:
@@ -137,6 +146,7 @@ def exam(stage, clamp=None, senses=3):
                "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
                "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None,
                "still_prey_at_gaze_marked": [round(c["still"][1] / c["still"][0], 3) if c["still"][0] else None, c["still"][0]],
+               "stays_within_reach_ending_in_a_catch (share, stays)": [round(c["stays"][1] / c["stays"][0], 3) if c["stays"][0] else None, c["stays"][0]],
                "looked_prey_caught_in_5s (share, looks)": [round(c["looks"][1] / c["looks"][0], 3) if c["looks"][0] else None, c["looks"][0]],
                "gaze_on_prey_stretch_s (median, longest)": [round(float(np.median(c["runs"])), 2), round(float(max(c["runs"])), 2)] if c["runs"] else None,
                **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),

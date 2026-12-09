@@ -502,6 +502,43 @@ class GazeHead:
             now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
             prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
             cm = e.reaff.change(now_s, prev_s, dx, dy, learn_view).reshape(e.cell_dx.shape)
+            fr = getattr(self, "far", None)
+            if fr is not None:
+                # (2026-12-09; docs/RESEARCH_LADDER_PREY.md sections 76-79; Kris: a periphery inside the camera's frame)
+                # `far`: twelve wide cells around the eye's map, in the eye's frame. Centres 40 and 65 degrees to each
+                # side, and 30 up and down of those; fields 0.74 x (eccentricity + 3) degrees across (a field's size
+                # grows with eccentricity and is constant on the colliculus's map: Marino et al. 2008). Each field is
+                # made of subunits a fine site apart, each seeing change as a fine site does (the eye's model of its
+                # own movement taken out); a cell answers as its most excited subunit less the mean change over the
+                # whole far field: a small thing moving somewhere in its field, not the whole view changing, nothing
+                # for a thing at rest (the colliculus's wide-field cells: Gale & Murphy 2016; Hoy, Bishop & Niell
+                # 2019). The cells have no motor map of their own: each excites, as a seen change, the site at the
+                # edge of the eye's map that lies its way. Given: all of it. Absent: the head as it was.
+                if "X" not in fr:
+                    gxs, gys = np.arange(-88.0, 88.1, 4.0), np.arange(-60.0, 60.1, 4.0)
+                    X, Y = [a_.ravel() for a_ in np.meshgrid(gxs, gys)]
+                    out = ~((np.abs(X) <= float(np.abs(e.cell_dx).max()) + 2.0) & (np.abs(Y) <= float(np.abs(e.cell_dy).max()) + 2.0))
+                    fr["X"], fr["Y"] = X[out], Y[out]
+                    cen = [(sx_ * ex_, py_) for ex_ in (40.0, 65.0) for sx_ in (-1.0, 1.0) for py_ in (-30.0, 0.0, 30.0)]
+                    fr["centres"], fr["sub"], fr["site"] = cen, [], []
+                    for cx_, cy_ in cen:
+                        rad = 0.5 * 0.74 * (float(np.hypot(cx_, cy_)) + 3.0)
+                        fr["sub"].append(np.where(np.hypot(fr["X"] - cx_, fr["Y"] - cy_) <= rad)[0])
+                        tx_, ty_ = float(np.clip(cx_, e.cell_dx.min(), e.cell_dx.max())), float(np.clip(cy_, e.cell_dy.min(), e.cell_dy.max()))
+                        fr["site"].append(int(np.argmin(np.hypot(e.cell_dx.ravel() - tx_, e.cell_dy.ravel() - ty_))))
+                s0_, s1_ = float(e.reaff.s[0]), float(e.reaff.s[1])
+                nv_, m1_ = room.sample(after, fr["X"] + win[0], fr["Y"] + win[1], smooth=True, mask=True)
+                pv_, m0_ = room.sample(prev, fr["X"] + pw[0] + s0_, fr["Y"] + pw[1] + s1_, smooth=True, mask=True)
+                ok_ = m0_ & m1_
+                ch_ = np.abs(nv_ - pv_) * ok_
+                ch_ = np.maximum(ch_ - (float(ch_[ok_].mean()) if ok_.any() else 0.0), 0.0) * ok_
+                resp = np.array([float(ch_[ix].max()) if len(ix) else 0.0 for ix in fr["sub"]], np.float32)
+                cmf = cm.ravel().copy()
+                fr["fine_max"] = float(cmf.max())  # for reading
+                for k_, st_ in enumerate(fr["site"]):
+                    cmf[st_] += resp[k_]
+                cm = cmf.reshape(e.cell_dx.shape)
+                fr["resp"], fr["cm"] = resp, cm  # for reading
             # (13:30) the reflex is taught only while the eye is not making a movement of its own: what an eye's
             # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
             # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
