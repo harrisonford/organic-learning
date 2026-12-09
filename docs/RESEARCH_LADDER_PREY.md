@@ -4837,3 +4837,42 @@ The lives of section 72 are started on the mended build; statement 4 (no hold ab
 where this trap is met, in `now` as in `keeps`, and will be read with that in mind: it is said here before the
 lives run, not after.
 
+## 73. What ends an approach to a thing that does not pay, and whether an eye waits for the body: the literature (2026-12-09 06:00; nothing built)
+
+From a search agent ([V] it read the sentence, [S] secondary; none opened by me). Asked because of the trap read in
+the check of section 72.
+
+- **The larva: stopping is the default.** Six hunts in ten are broken off (Henriques et al. 2019 [V]); one in five
+  ends in a strike (Johnson et al. 2020 [V]); with the prey taken away the hunt lasts 0.82 s more instead of 1.38
+  and one bout instead of 1.7 (Mearns et al. 2020 [V]). Each bout needs the prey seen again. (The memory cells of
+  section 72 were given one second before this was read; it is the same order.)
+- **The toad: turning toward a dummy that never pays wanes over minutes**, from 20 to 40 turns in the first minute
+  to under 3 a minute within 40 to 60 minutes (Wang & Ewert 1992 [V]); it is specific to the place in the field
+  and partly to the shape; it comes back in part within minutes and the rest takes six hours or more (Wang &
+  Arbib 1992 [V]). **It is not the tectum tiring**: no tectal cell's adaptation lasts beyond 90 to 120 s; the
+  lasting part needs the medial pallium (lesions "strongly delay" it: Finkenstaedt & Ewert 1988 [V]). Tested on
+  turning toward a moving dummy, not on walking up to anything.
+- **A frog or a toad does not go to a still thing by sight.** "He will starve to death surrounded by food if it is
+  not moving" (Lettvin et al. 1959 [V]). A still small thing can release catching only through the image
+  motion the animal's own movement makes, in a plain surround [S]. **No anuran counterpart was found for what
+  the marking cells do here**: marking a still dark thing as a place for the body to go to.
+- **The colliculus**: the answer to a repeated flash falls mostly on the second flash, and "the sustained
+  activity was less affected" (Boehnke et al. 2011 [V]); the owl's tectum keeps a place-specific trace of
+  adaptation for over a minute (Dutta & Gutfreund 2014 [V]). No time course found for a thing that simply stays.
+- **No animal's eye waits for its body.** Mice make one to two gaze shifts a second while they move, three a
+  second while tracking (Meyer et al. 2020 [V]); while they run down a cricket, gaze-shifting saccades go on
+  "during both non-approach and approach epochs", fixations of 220 ms (Michaiel et al. 2020 [V]).
+
+**What it says about the hunter as it stands.**
+1. *The eye is kept from its own saccades while the body moves: that is this model's, not an animal's.* To be
+   read step by step where in the code it happens (the eye marked busy by the body's bout, or its fixation pool
+   holding with nothing seen), then mended as a wrong build: the statement to be written first.
+2. *The marking cells' use has no animal behind it that was found.* The cells exist (the frog's sustained
+   detectors; section 61), but nothing read shows a still thing releasing an approach by sight; the frog says
+   the opposite. They were put in the hunter on section 67's reading. Whether they stay is Kris's to say (his
+   rule keeps a real circuit in; this may not be one). Until then they stay, and the next lives read the hunter
+   with the memory cells with and without them, side by side.
+3. *What ends an approach* in the larva is that nothing renews it. With the memory cells and without the
+   marking of still things, the hunter would have exactly that. The toad's slow waning (pallium, minutes to
+   hours, by place and shape) is a later part, for prey that never pays.
+
