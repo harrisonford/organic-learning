@@ -5549,4 +5549,18 @@ Still Kris's own:
   (out/tmp/paper_floor.sh; four statements in PAPER_DATA_V2; about 25 minutes a life). **Next**: read them;
   the Doc; **the periphery: read the camera's frame and the map's code, then the design with statements
   before code**.
+- 2026-12-09 10:05 The Doc holds the poor childhood's corrected paragraph (one guarded batch; counts unchanged; no
+  comments). **The far field (Kris's option A), prey record 78 and 79**: a reading first (a periphery would have
+  had a moving prey to see in 0.51 to 0.67 of the lost stays, briefly; a fifth to a third were never inside the
+  frame; and the fine map too saw a moving prey in 0.63 of them without a catch: seeing alone will not close
+  the last step); the literature (wide-field cells: a small thing moving anywhere in a large field, not the
+  whole view, not a thing at rest; fields grow with eccentricity); the design and five statements committed
+  before the code; **built** (organic/gaze_head.py `far`: twelve wide cells, subunits, projecting to the map's
+  edge sites; experiments/orient_hunt.py `HUNT_FAR=1` and a new row, stays within reach ending in a catch);
+  check of the build: (a), (c) hold, (b) fails as stated and the cause is the steps just after the hunter's own
+  movements, where the fine map is noisier than the far cells (recorded, not mended). **To start when the
+  fifteen stage-1 lives end** (a background wait is armed): `organic-hunt19-<bare|far>-s6..8-<a|b>`, twelve
+  lives, out/tmp/tick1000.sh: `for k in bare far; for s in 6 7 8; for c in a b` with
+  `systemd-run --user --unit=organic-hunt19-$k-s$s-$c ... /bin/bash .../out/tmp/tick1000.sh $k $s $c`. **Then**:
+  read the floor lives against their four statements (PAPER_DATA_V2) and bring the numbers to Kris.
 
