@@ -70,8 +70,8 @@ first; then recognising, and on toward language. At every rung the same three qu
 generalise, and how large did the learner have to be.
 
 One thing about that order has to be said here. An animal of this learner's size does not follow its own kind around
-a room: it finds food, and turning toward a thing and going to it are one act (in the fish larva the turn toward a
-prey is itself a swimming bout: Budick & O'Malley 2000). Our head was raised among people who walk and talk, and
+a room: it finds food, and turning toward a thing and going to it are one act (in the fish larva the approach to a
+prey is made of the same turns and slow swims it moves about with: Budick & O'Malley 2000). Our head was raised among people who walk and talk, and
 most of the numbers in this paper come from that room. It has been examined among prey too (section 6), where to
 look at a prey for long enough is counted as catching it. A head that follows and does not approach is an animal
 with its body held; going to the prey is the next rung.
@@ -145,7 +145,7 @@ sent is the mean of the sites' learned commands weighted by what has gathered (t
 of its active population: Lee, Rohrer & Sparks 1988), as a burst of 0.1 s; that the endpoint is set by activity summed
 over the latency is our reading of those findings together, not a finding. A saccade called by sound, which tells no
 height, goes to the middle of the orbit in height;
-during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression: Burr, Morrone & Ross 1994). When nothing
+during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression, here made total; in people it is selective for coarse patterns of light: Burr, Morrone & Ross 1994). When nothing
 stands out, a spontaneous saccade is made in a random direction, up to 15 degrees, followed by a hold of about 0.6 s;
 and the gaze is held, with no spontaneous saccade, while the sites at the fovea have been more active over the last
 second than the map as a whole (the fixation zone). The eye is a first-order plant: each step its speed goes 80% of
@@ -414,7 +414,7 @@ of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what wa
 |---|---|---|---|---|
 | engineered localisation and tracking (LOCATA challenge, real room; Evers et al. 2020) | no | no | no | mean azimuth error 7-16 degrees with a binaural array, 0.7-9 with 12 microphones |
 | network on binaural cues plus a head turn (Ma, May & Brown 2017) | yes | no | no | 95-96% of sources within 5 degrees, simulated rooms |
-| deep networks on the real-room recordings we also use (DCASE 2023 task 3, STARSS23) | yes | no | no | localisation error 20.5 degrees (baseline), 11-13 (best); F-score at 20 degrees 29% and 63-64% |
+| deep networks on the real-room recordings we also use (DCASE 2023 task 3, STARSS23) | yes | no | no | localisation error 20.5 degrees (audio-only baseline), 11-13 (best audio-only and audiovisual entries); F-score at 20 degrees 29% and 63-64% |
 | reinforcement learning of gaze (Lathuilière et al. 2019) | no | yes (a speaker in view) | not tested | 48% above a hand-made policy on its reward, about 150,000 steps |
 | a sound-to-movement map taught by a face detector on a humanoid head (Hörnstein et al. 2006) | sight as teacher | no | small changes claimed; no swap tested | under 1 to 6 degrees |
 | a model of the owl's tectum on a real pan head, camera and two microphones (Rucci, Edelman & Wray 1999) | no | a scalar "value" signal | yes: a shifted image, a changed motor gain | 1.5-2.2 degrees to static sound sources, after about 15,000 targets |
@@ -432,7 +432,7 @@ image), and none of time on a talker in the dark among several people.
 a boast. Owls shift their map over weeks (the tectum's tuning moves about a microsecond a day: Brainard & Knudsen
 1998) and adults hardly at all. People who wear their ears swapped for days to weeks mostly go on hearing unseen
 sounds reversed (Young 1928; Willey, Inglis & Pearce 1937; Aoyama & Kuriki 2017), though with active head movement
-and feedback most relearn in about 90 minutes (Bermejo et al. 2020). The gaze-holding reflex in people changes by a
+and feedback most find them within one session of about 90 minutes, except at the far sides (Bermejo et al. 2020). The gaze-holding reflex in people changes by a
 quarter in 16 minutes of reversed vision and takes a week to reverse (Gonshor & Melvill Jones 1976); ours can be
 unlearned in 20 seconds (section 7). A life here is an hour and must learn everything in it, so every rate is set
 fast; rates that fall with age are what biology does and what this head does not yet do.
@@ -573,7 +573,7 @@ nothing is lost (0.40 against 0.37 in the dark, three lives each).
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
 spikes, no dendrites and no chemistry of its own; there are six kinds, alike within a kind. A neuron of *C. elegans*
-is one of 302 (Cook et al. 2019) that are each their own; those recorded signal in graded potentials with no sodium
+is one of 302 in the hermaphrodite (Cook et al. 2019), each one its own; those recorded signal in graded potentials with no sodium
 spikes (Goodman et al. 1998), some fire calcium spikes (Liu et al. 2018), and signals also travel by peptides
 outside the synapses, so that the wiring alone does not tell what one neuron does to another (Randi et al. 2023). A
 fly's is one of 139,255 (Dorkenwald et al. 2024) in about 8,400 types (Schlegel et al. 2024). Counting 244 units
@@ -642,7 +642,7 @@ first two. We count them as gifts, not as findings.
 ## 9. Next
 
 The next rung is a body that advances and hunts: first one that moves in bouts, as a fish larva does when it lines
-itself up with its prey by a series of small turns and then a short slow swim (Budick & O'Malley 2000), then one
+itself up with its prey by small turns and short slow swims (Budick & O'Malley 2000), then one
 that walks, with the stages
 between the map and its movement laid out as a larva's are and learning at their last synapses. On the way to it: a
 childhood long enough for the large heads; a head that weighs its senses; a teacher that a noisy picture does not
@@ -669,10 +669,10 @@ experiments/orient_gaze.py and its companions). The voices and the real-room rec
 
 ## References (to be completed and each opened before sending)
 
-Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009 (human neuron
+Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009, J Comp Neurol 513:532 (human neuron
 count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
-tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body).
- Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
+tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994, Nature 371:511 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body).
+ Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results (dcase.community/challenge2023); Shimada et al. 2023, NeurIPS Datasets and Benchmarks, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
 2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024, Nature 634:124 (the wiring diagram of an adult fly's brain). Evers et al. 2020,
 IEEE/ACM TASLP (the LOCATA challenge). Gonshor & Melvill Jones 1976, J Physiol 256:361, 381 (the reflex under
 reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956 (the correlation detector). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950
