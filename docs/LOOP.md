@@ -5624,4 +5624,10 @@ Still Kris's own:
   stands is `far`** (HUNT_FAR=1 with HUNT_MEM, HUNT_FLOOR, HUNT_NEED_BODY, HUNT_STORE, HUNT_EYE_LEAD; kind
   state2; no HUNT_SPOT). **Next**: the literature on own bouts (out again), then its design with statements;
   the far field in the room with one slow prey only with ten lives a kind (it is at the edge of a living).
+- 2026-12-09 15:13 **Paper of stage 1, what is left to close it** (asked by Kris): the results are in; left are a
+  person opening the 35 references (docs/paper/REFERENCES_TO_OPEN.md; none opened yet), the Doc's five images
+  replaced by hand, the author line and AI statement in Kris's words, then Codex's review. Done this hour: the
+  abstract no longer blames the poor childhood's room; Bizzi 1976 and Chen 2020 dropped; captions on the new
+  lives; **the PDF of draft 2 compiled (19 pages) and put in the team folder**, the old one marked "ANTERIOR";
+  the Doc in sync (37 reference paragraphs; Willey before Witvliet in the draft too, as the Doc has it).
 

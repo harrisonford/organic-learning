@@ -676,5 +676,5 @@ et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Liu, 
 25:2444. Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016 (bird neuron
 counts). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
 (the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1943 (the frog's rotated
-eye). Stein & Meredith 1993 (the merging of the senses). White et al. 1986 (*C. elegans*). Witvliet et al. 2021, Nature 596:257 (the worm's brain wired across development, eight animals). Willey, Inglis & Pearce
-1937; Young 1928 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
+eye). Stein & Meredith 1993 (the merging of the senses). White et al. 1986 (*C. elegans*). Willey, Inglis & Pearce 1937; Young 1928 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
+worm's brain wired across development, eight animals). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
