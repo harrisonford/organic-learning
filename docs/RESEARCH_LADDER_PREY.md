@@ -5600,3 +5600,19 @@ side, bouts stopped at the edge a minute). Stated before any runs:
 **What decides.** The generator replaces a rule of mine with the larva's circuit: it stays if built right and 1
 to 3 hold. Statement 5 is what is found.
 
+### The check of the build (15:21): it holds where it can be read; the hunter hardly makes bouts of its own
+
+(out/tmp/diag_82.py; three `far` adults kept from hunt20.)
+- **(a) holds**: the drive cell alone waits 1.16 to 1.20 s on average, coefficient of variation 0.47 to 0.50.
+- **(b) holds**: the side pair alone flips 377 to 378 times in an hour, a mean dwell of 9.5 s.
+- **(c)**: every own bout after a blocked one turned to the side the pair held (4 of 4); no hold on nothing above
+  0.8 s. **The share of consecutive own turns to the same side cannot be read**: in six minutes the hunters
+  made 0.3, 1.2 and 3.3 bouts of their own a minute, and 5 pairs of own turns in all. Among three fast prey
+  something nearly always stands out, and the state cell (whose synapse slows the drive while a place stands
+  out: it was at 0.97 on average in section 68) keeps the drive near still.
+So the build is right where it can be read, and **among three fast prey this part of the body is hardly used**.
+Said before the lives run: statement 4 is read only if each kind has at least 30 pairs of own turns pooled over
+its six lives' examinations; otherwise it is unreadable here, and the room where own bouts matter (one slow
+prey, at the edge of a living) needs ten lives a kind, to be run after. Statement 5 (eats no less) is expected
+to show nothing either way here.
+

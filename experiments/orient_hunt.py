@@ -58,6 +58,8 @@ if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
     if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
         h.trunk["need_w"] = {"pace": 1.0, "stride": 1.0}
+    if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
+        h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
 
 def exam(stage, clamp=None, senses=3):
@@ -70,6 +72,7 @@ def exam(stage, clamp=None, senses=3):
                 if clamp is not None:
                     hd.hunger_clamp = clamp  # the need held for this examination
                 hd.neck_yaw, hd.prev, hd.eye.sac_count = 0.0, None, 0
+                own0_, tp0_, ts0_ = hd.trunk.get("own", 0), hd.trunk.get("tpairs", 0), hd.trunk.get("tsame", 0)
                 room = G.Room(9_000 + 10 * seed + j)
                 room.heading = start
                 lastp, run = {}, 0
@@ -132,6 +135,8 @@ def exam(stage, clamp=None, senses=3):
                 c["caught"] += room.caught; c["silent"] += room.caught_silent; c["reach"] += room.prey_seconds
                 c["bouts"] += room.bouts; c["travel"] += room.travel; c["turned"] += room.turned; c["bumps"] += room.bumps
                 c["sac"] += getattr(hd.eye, "sac_count", 0)
+                c["ownb"] = c.get("ownb", 0) + hd.trunk.get("own", 0) - own0_
+                c["tp"] = c.get("tp", 0) + hd.trunk.get("tpairs", 0) - tp0_; c["ts"] = c.get("ts", 0) + hd.trunk.get("tsame", 0) - ts0_
                 if hd.trunk is not None and hd.trunk.get("state") is not None:  # the state cell's activity over this examination
                     c["x"][0] += hd.trunk["state"]["sum"] - h.trunk["state"]["sum"]; c["x"][1] += hd.trunk["state"]["n"] - h.trunk["state"]["n"]
                 if hd.trunk is not None and "calls" in hd.trunk:  # called bouts by kind in this examination (and steps waited for the eye)
@@ -143,7 +148,8 @@ def exam(stage, clamp=None, senses=3):
                "prey_in_reach": round(c["reach"] / (c["steps"] * DT), 3), "nearest_prey_m": round(float(np.mean(c["dist"])), 2) if c["dist"] else None,
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
-               "bumps_per_min": round(c["bumps"] / mins, 1), "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
+               "bumps_per_min": round(c["bumps"] / mins, 1), "own_bouts_per_min": round(c.get("ownb", 0) / mins, 1),
+               "own_turns_same_side (share, pairs)": [round(c.get("ts", 0) / c["tp"], 3) if c.get("tp") else None, c.get("tp", 0)], "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
                "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None,
                "still_prey_at_gaze_marked": [round(c["still"][1] / c["still"][0], 3) if c["still"][0] else None, c["still"][0]],
                "stays_within_reach_ending_in_a_catch (share, stays)": [round(c["stays"][1] / c["stays"][0], 3) if c["stays"][0] else None, c["stays"][0]],

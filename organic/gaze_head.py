@@ -339,6 +339,22 @@ class GazeHead:
         """Ask the body for a bout, if the stage above calls for one."""
         b, e = self.trunk, self.eye
         b["since"] = 0.0 if getattr(e, "locus", None) is not None else b.get("since", 0.0) + self.dt
+        gen = b.get("gen")
+        if gen is not None:
+            # (2026-12-09; docs/RESEARCH_LADDER_PREY.md section 82) `gen`: the body's own bouts from the larva's circuit.
+            # The side pair: two cells that inhibit each other and tire (the anterior rhombencephalic turning region,
+            # whose halves alternate with a period of some 20 s: Dunn et al. 2016); whichever is ahead holds the side
+            # of the body's own turns. Given: the pair, its adaptation time (8 s, chosen by running the pair alone
+            # against the larva's period before anything else), its noise.
+            sp_, rg_ = gen["pair"], self.rng
+            L_, R_, aL_, aR_ = sp_
+            k_ = self.dt / 0.1
+            L_ = max(0.0, L_ + k_ * (-L_ + max(0.0, 1.0 - 2.0 * R_ - aL_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            R_ = max(0.0, R_ + k_ * (-R_ + max(0.0, 1.0 - 2.0 * L_ - aR_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            aL_ += self.dt / 8.0 * (-aL_ + 1.5 * L_)
+            aR_ += self.dt / 8.0 * (-aR_ + 1.5 * R_)
+            gen["pair"] = [L_, R_, aL_, aR_]
+            gen["side"] = 1.0 if L_ >= R_ else -1.0
         st = b.get("state")
         if st is not None:  # the state cell: excited by the map while a place stands out, else falling by itself
             st["x"] += self.dt * ((1.0 - st["x"]) / st["rise"] if getattr(e, "locus", None) is not None else -st["x"] / st["tau"])
@@ -384,15 +400,43 @@ class GazeHead:
             nw_, hg_ = b.get("need_w"), getattr(e, "hunger", None)
             need_pace = 1.0 + nw_["pace"] * (float(hg_) - 0.5) if (nw_ and hg_ is not None) else 1.0
             need_stride = 1.0 + nw_["stride"] * (float(hg_) - 0.5) if (nw_ and hg_ is not None) else 1.0
-            b["next"] -= self.dt * ((1.0 - st["x"]) if (st is not None and st.get("rhythm")) else 1.0) * need_pace
-            if b["next"] <= 0:
-                turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
+            rate_ = ((1.0 - st["x"]) if (st is not None and st.get("rhythm")) else 1.0) * need_pace
+            if gen is not None:
+                # (section 82) the drive cell: while nothing calls the body it rises at its rate, with noise in its
+                # input, and a bout of its own begins at its threshold; then it starts again from rest. The time to
+                # threshold is peaked, not exponential (the larva's waits: Karpenko et al. 2020; Johnson et al. 2020).
+                # Given: a mean of 1.1 s at full rate (the larva's 1.0 to 1.22 s), a coefficient of variation of 0.5.
+                mu_ = 1.0 / 1.1
+                gen["v"] += self.dt * rate_ * mu_ + 0.5 * np.sqrt(mu_) * np.sqrt(self.dt * max(rate_, 0.0)) * float(self.rng.normal())
+                fire_ = gen["v"] >= 1.0
+            else:
+                b["next"] -= self.dt * rate_
+                fire_ = b["next"] <= 0
+            if fire_:
+                if gen is not None:
+                    gen["v"] = 0.0
+                    # the bout's form: a turn with a share of 0.41, its size from the larva's Gaussian of 34 degrees, to
+                    # the side the pair holds; otherwise forward, its turn from 6 degrees either way (Karpenko et al. 2020)
+                    if float(self.rng.random()) < 0.41:
+                        tt_ = gen["side"] * abs(float(self.rng.normal(0.0, 34.0)))
+                    else:
+                        tt_ = float(self.rng.normal(0.0, 6.0))
+                    turn, go, own = float(np.clip(tt_, -60.0, 60.0)), b["stride"], True
+                else:
+                    turn, go, own = float(self.rng.uniform(-rm["turn"], rm["turn"])), b["stride"], True
                 if st is not None:
                     go = b["stride"] * (1.0 - st["x"])  # the state's synapse onto the stride of the body's own bouts
                 go = go * need_stride
                 if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
-                    turn, go = 60.0 * b["away"], 0.0
-                b["next"] = float(self.rng.exponential(rm["mean"]))
+                    turn, go = 60.0 * (gen["side"] if gen is not None else b["away"]), 0.0  # (section 82) with `gen`: to the side the pair holds
+                elif abs(turn) >= 10.0:  # (for reading) consecutive own turns of 10 degrees or more: to the same side?
+                    sg_ = 1.0 if turn > 0 else -1.0
+                    if b.get("tlast") is not None:
+                        b["tpairs"] = b.get("tpairs", 0) + 1
+                        b["tsame"] = b.get("tsame", 0) + int(sg_ == b["tlast"])
+                    b["tlast"] = sg_
+                if gen is None:
+                    b["next"] = float(self.rng.exponential(rm["mean"]))
                 b["own"] += 1
         if abs(turn) < b["least"]:
             turn = 0.0
