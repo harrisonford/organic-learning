@@ -5795,3 +5795,57 @@ called them; the eye's saccades.
    move, half never do): the prey is buzzing in a smaller share of their steps than in searches under a minute.
 If 1 and 2 hold, the long searches come from the map held by things that are not prey, which also holds the
 body's own search still. If 1 fails, that account is withdrawn.
+
+### 87 read (19:24): the long searches are all for silent prey; nothing stands out on the map, and the state cell holds the body nearly still
+
+Three lives of thirty minutes (`now` on s9..11; out/tmp/diag_87.jsonl): 78 searches, 72 ended by a look.
+| search steps (share) | all | under a minute (56) | over two minutes (12) |
+|---|---|---|---|
+| a place other than the prey stands out on the map | 0.06 | 0.15 | 0.04 |
+| the prey stands out | 0.005 | 0.02 | 0.002 |
+| nothing stands out | 0.93 | 0.83 | 0.95 |
+| the prey in the camera's frame | 0.08 | 0.21 | 0.05 |
+| the prey buzzing; searches for a prey of the buzzing kind | 0.02; 0.38 | 0.09; 0.54 | 0.00; **0.00** |
+| the state cell | 0.82 | 0.92 | 0.79 |
+| the body's own bouts a minute; the eye's saccades a second | 7.4; 0.22 | 2.3; 0.54 | 8.7; 0.16 |
+Searches last 12 s (median), 52 s on average, 145 s one in ten, 346 s at the longest. Once the prey is in the
+camera's frame, the look comes after 3.2 s (median; 11.6 on average; at once one time in ten).
+1. **Fails**: a place other than the prey stands out in 6 steps in a hundred, not half. **The account that the map
+   is held by things that are not prey is withdrawn.**
+2. **Half holds**: the state cell averages 0.82; but the body makes 7.4 bouts of its own a minute, not under six.
+3. **Fails in part**: the prey is in the frame in 8 search steps in a hundred, not a fifth; the look after it
+   comes after a median of 3.2 s (over 3, as said).
+4. **Holds, beyond what was said**: all twelve searches over two minutes were for prey of the silent kind (none
+   buzzed), against half of those under a minute.
+**What the reading shows.** The long searches are for a silent prey, to be found by sight alone. Through them
+nothing stands out on the map (95 steps in a hundred), the eye makes few saccades (0.16 a second), and the state
+cell stays near 0.8: its fall was given as two minutes (section 59) and the brief places that stand out keep it
+up. Through its synapses on the body's own bouts (their pace and their stride are both less its share), the body
+makes a bout every seven seconds with a fifth of its stride: it turns almost in place, and the prey comes into the
+camera's frame in 5 steps in a hundred. This is a search held local, as a larva's after a catch; in this room a
+prey comes back anywhere, not near the last.
+**What it suggests for the loss of 83 (an account, not tested):** in these searches the body's turns are what
+sweep the camera's frame over the room, and the larva's own bouts turn the body about half as much as the rule's
+(12 degrees against 22.6 a bout: 84 read). hunt22's examinations with the ears off (sight alone) agree only at
+first: the body turned 91 against 132 degrees a minute at once (p < 0.001), 219 against 235 after ten minutes
+(p = 0.24) and 211 against 215 at the hour (p = 0.68), when `now` caught more by sight alone (0.63 against 0.50 a
+minute, p = 0.03). So the examinations do not carry the account past the first minutes; the two-minute stretches
+are not the long searches. It stays an account until a reading of the long searches themselves sees it.
+
+## 88. The search for a silent prey, examined (2026-12-09 19:26; statements before the runs)
+
+87 read left an account of 83's loss: in the long searches (all for silent prey) the body nearly turns in place,
+its turns are what sweep the camera's frame over the room, and the larva's own bouts turn it about half as much as
+the rule's. The life's long searches are too few to read it (about four a half hour), so it is examined: for each of
+the ten adults (s6..15), the hunter set up as in hunt23 as `now` and as `rule`, twenty trials each, the kinds
+alternating: a prey of the silent kind in its room (rooms 9,500 + 100 x seed + trial, the same for both kinds),
+the body turned so that the prey starts out of the camera's frame, the state cell at 1 as just after a catch (the
+condition of the examination), not learning; a trial ends at the first look (the gaze within 10 degrees of the
+prey) or after four minutes (out/tmp/diag_88.py; `organic-diag88-s<seed>`; out/tmp/diag_88.jsonl).
+*Stated before the runs:*
+1. **Slower to find**: paired by adult, `now`'s mean time to the first look (four minutes for a trial with none)
+   is longer than `rule`'s (signed-rank, one-sided, p < 0.05).
+2. **Less turning**: paired by adult, `now` turns its body fewer degrees a minute in these trials (the same test).
+3. The share of trials with no look in four minutes, each kind, is reported.
+If 1 and 2 hold, the account stands for this examination; if 2 holds and 1 fails, the body's turning is not what
+finds a silent prey here; if 1 holds and 2 fails, the account is withdrawn and the cause is looked for elsewhere.

@@ -5672,3 +5672,10 @@ Still Kris's own:
   runs on ten adults** (`organic-hunt23-<now|rule>-s6..15`, twenty lives; s6..8 end about 19:45, s9..11 about
   20:25, s12..15 about 20:35). **Section 87** (what the hunter does while it searches; four expectations
   committed first): `organic-diag87-s9..11-a` (out/tmp/diag_87.py, thirty minutes each, about 19:30).
+- 2026-12-09 19:27 **87 read**: the long searches (over two minutes) are all for silent prey; through them nothing
+  stands out on the map (95 steps in a hundred: the account that false places hold the map is withdrawn), the eye
+  makes few saccades, and the state cell stays near 0.8 (its fall is two minutes), so the body's own bouts come
+  every seven seconds with a fifth of the stride: it turns almost in place. An account of 83's loss follows (the
+  larva's bouts turn the body half as much, and turning is what sweeps the camera over the room); hunt22's
+  examinations bear it only in the first minutes. **Section 88** examines it directly (twenty silent-prey searches
+  per adult and kind, ten adults; `organic-diag88-s6..15`, out/tmp/diag_88.py; statements committed first).
