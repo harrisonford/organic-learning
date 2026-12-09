@@ -5467,4 +5467,17 @@ Still Kris's own:
   whether any animal's eye is kept from saccades while its body moves (I suspect the model is wrong there).
   **Next**: hunt17 against 72 (life rows first); that literature into the record; what in seed 34's room
   teaches badly; the Doc's figures are Kris's to replace.
+- 2026-12-09 06:05 **Literature on what ends an approach (prey record 73)**: the larva stops by default (each bout
+  needs the prey seen again); the toad's waning is slow and of the pallium; **a frog does not go to a still
+  thing by sight** (no animal found behind what the marking cells do: a question for Kris; until then they
+  stay and are read with and without); **no animal's eye waits for its body**. **The long hold read step by
+  step (74)**: not the body keeping the eye busy (my guess was wrong) but **the fixation pool "holding" with
+  nothing in it**, the fault of section 13 whose mend (`hold_floor` 0.005) I had taken out on 2026-12-06 because
+  the head caught less: the wrong call by Kris's later rule. The floor is on in the hunter (`HUNT_FLOOR=1`);
+  check of the mend holds (longest hold 0.9, 0.9, 0.8 s). The stage-1 head is not touched (frozen; a question
+  for Kris). **When hunt17 ends (about 07:05)**: read it against 72, then start `organic-hunt18-<three|one>-
+  <keeps|floor|bare>-s6..8` (18 lives; statements in 74; a script still to write: tick0705.sh with
+  HUNT_MEM=1 for all, HUNT_FLOOR=1 for floor and bare, HUNT_SPOT=marks for keeps and floor only). Not both sets
+  at once: 30 lives would not leave 2 GB. **Open for Kris**: whether the marking cells stay; whether the
+  stage-1 head gets the floor.
 

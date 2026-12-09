@@ -4914,3 +4914,8 @@ cells (section 73, point 2). Stated before any of them runs:
    nothing here either, and the question of section 73 goes to Kris with that.)
 The floor stays in the hunter whatever it eats (a silent pool does not hold); what it eats is read and written.
 
+*The check of the mend (06:05): holds.* With the floor the longest hold on a place with no prey near is 0.9, 0.9,
+0.8 s in the three hunters (18.2 s in the third without it). Seen in the same six minutes and not stated
+beforehand: of the looks on a prey beyond reach the hunter catches 0.19, 0.12, 0.12 within five seconds (0.08,
+0.08, 0.07 for the hunter as it stood in section 70). Six minutes of examination; the lives say.
+
