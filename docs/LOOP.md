@@ -5392,4 +5392,13 @@ Still Kris's own:
   seed 33. **Next**: the Doc's report; what at the fovea lengthens the eye's wait (its number from the
   literature, then statements); the three-prey rooms of 65 and 67 on the hunter as it stands; the controllers'
   seeds; the figures redrawn on the new numbers (fig_size above all); what in seed 34's room teaches badly.
+- 2026-12-09 03:21 **The Doc holds the rewritten draft** (two guarded batches by the subagent: the abstract, four
+  paragraphs, three cells of section 4's table and nineteen of the size table; gen.py finds nothing left; 17
+  headings, 11 tables, 5 images, 39 reference paragraphs, no comments). Its head note and dateline were stale
+  (hardcoded in out/tmp/docv2/gen.py): changed there to 2026-12-09 and a last short round asked of the same
+  subagent. The draft may be edited again once that reports. Started meanwhile: the hunter as it stands among
+  three fast prey (prey record 68, five statements; `organic-hunt16-three-<standard|rests|marks|now>-s6..8`,
+  out/bench/orient_hunt16.jsonl). Running: hunt16 x12, paper-people s33 (its swap's last age). **Next**: hunt16
+  against 68; what at the fovea lengthens the eye's wait (literature, then statements); the controllers' seeds;
+  the figures on the new numbers; what in seed 34's room teaches badly.
 
