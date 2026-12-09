@@ -651,9 +651,16 @@ language (hearing and speaking), which will be reported on their own.
 
 ## Statement on the use of AI
 
-The experiments were designed, run, read and written up with an AI assistant working beside the author, who set the
-questions, the constraints and the direction and reviewed the claims. Every number in this draft comes from a run
-recorded in docs/EXPERIMENT_ORIENTING.md.
+This work was done by one author with AI assistants, and much of it by them. Claude (Anthropic; the models Claude
+Fable 5.2 and Claude Opus 5.5, through Claude Code) wrote the model's code, designed and ran the experiments under
+rules the author set, read the results, kept the dated record and wrote this text; it stated what it expected
+before each set of lives was run and kept the statements that failed. Its search agents found and opened the
+literature cited here and checked each citation against its source; the record of that check, with links, is in
+the repository. The author set the questions and the constraints (nothing is to learn by backpropagation, labels
+or reward for the ability measured; what is built must come from an animal's circuit; no rule fitted to a
+behaviour), chose the direction at each turn, and is responsible for the claims. A second assistant (Codex,
+OpenAI) is asked to review the draft. Every number comes from a run recorded in docs/EXPERIMENT_ORIENTING.md and
+docs/PAPER_DATA_V2.md.
 
 ## Code and data
 
