@@ -5992,3 +5992,49 @@ first three trials; nothing changed).
 3. In under half of them the fresh change alone would pass the map's test of standing out.
 If 1 and 3 hold, the false places are mostly held by the memory cells, charged by brief false changes while the
 hunter is still: the question then is what charges them, not a cut around movements.
+
+### 90b read (20:41): the false places are mostly held by the memory cells
+
+Ten adults, three trials each; 8,697 false-place steps (out/tmp/diag_90b.jsonl).
+1. **Holds**: the memory cells gave more than the fresh change at the place that stood out in 63 steps in a hundred.
+2. **At its edge**: during the body's or the neck's movement, 90 in a hundred (stated: more than 90); with all
+   still, 45.
+3. **Holds**: the fresh change alone would have passed the map's test in 37 in a hundred (it was nothing at all in
+   34: the neck or the body moving, its change cut); the memory cells alone would have passed in 75. No sound.
+**What stands.** The false places of an empty search are mostly the memory cells' (section 72): charged while the
+hunter is still by whatever stands out by the map's test, including the brief false changes a still-turning head
+leaves at strong edges (section 81), they hold the place for about a second, through the next movement of the body
+or the neck (when the fresh change is cut), and each such place raises the state cell. A cut around the hunter's
+movements would change little: the fresh change is already cut while the neck or the body moves, wider than the
+animal's cut. **The question is what may charge the memory cells.** In the colliculus a place is held after a
+target was chosen and the saccade to it has not yet been made (Mays & Sparks 1980; section 71); here they are
+charged by any place that stands out while the eye is at rest, a saccade made to it or not.
+
+## 91. The memory spent by the saccade to it: the build mended to its source (2026-12-09 20:42; design and statements before code)
+
+Section 71 read the quasi-visual cells as holding a place "in spatial register until a saccade occurs or is
+cancelled" (Mays & Sparks 1980 [V]), and the build-up cells as firing "until generation of the saccade" (Munoz &
+Wurtz 1995 [V]); section 72 built cells that fade with their own time "whether or not the eye returns". That is
+not what the source says: in the build, a place held by the memory and then looked at goes on being held at the
+gaze after the saccade has gone there (43 false places in a hundred stood within 8 degrees of the gaze in 90). The
+build is mended to its source, as an option (`mem["spend"]`; `HUNT_MEM_SPEND=1`), the memory's cells otherwise
+unchanged:
+- **When a saccade is launched, the memory cells of the places that made it are emptied by their share in it**:
+  each cell is multiplied by one less its site's weight in the saccade (the weights the map gathered over the
+  saccade's latency, as a share of their largest). The saccade's own target is spent; a place held elsewhere on
+  the map, not chosen, is kept and handed on as before.
+Given: that the cells of a place stop when the saccade to it is made. Learned: nothing new. Nothing else changes:
+what charges the cells, their second, the hand-on, their weight in the competition.
+*Check of the build, before any life* (all to hold, or the build is mended or not run):
+(a) the hand-on kept (section 72's check (a), out/tmp/diag_72d.py run on the mended build as out/tmp/diag_91a.py):
+    after a saccade away from a place that stood out, the memory's peak within a site and a half of where it now is
+    in at least 0.8 of the cases with the eye alone, as before (0.82 to 0.94);
+(b) after each saccade, the memory within 5 degrees of the gaze is under 0.05 at landing in at least 9 in 10
+    saccades where no new change stood out there on the way;
+(c) in the silent-prey trials (section 88's, ten adults, the first six), the false places within 5 degrees of the
+    gaze fall by at least half, and the state cell's mean through the trials is read.
+*Then, if the check holds,* ten adults, one copy each, an hour with one slow prey (`now` against `spent`, the
+same with the memory spent), and section 88's silent-prey examination for both. Stated now: 1 and 2 of section
+83's statements hold for `spent`; in the examination `spent`'s state cell is lower, and whether it finds a silent
+prey sooner is read with the signed-rank test (one-sided, sooner). What it eats in the hour is reported, no
+direction. The mend stays if the check holds and nothing is unlearned (a build mended to its source).

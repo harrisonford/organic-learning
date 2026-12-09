@@ -732,6 +732,7 @@ class CollicularHead:
                         self.sac_cv.append(cv_now)
                     self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w
                 if self.sac_build >= 1.0 - 1e-9:
+                    wsp_ = self.sac_w.copy() if (ssum and getattr(self, "sac_w", None) is not None) else w  # the saccade's own sites (for `mem["spend"]`)
                     if ssum:
                         cs = (self.sac_w[:, None] * self.M).sum(0) / self.sac_w.sum()
                         cmd = np.array([cs[0], cmd[1] if getattr(self, "sound_yaw_only", False) else cs[1]], np.float32)
@@ -755,6 +756,19 @@ class CollicularHead:
                         self.sac_w = None
                     self.sac_cmd, self.sac_left, self.sac_build = np.array(cmd, np.float32), self.T_REF - self.dt, 0.0
                     self.sac_count = getattr(self, "sac_count", 0) + 1
+                    mmsp_ = getattr(self, "mem", None)
+                    if mmsp_ is not None and mmsp_.get("spend") and mmsp_.get("m") is not None and float(np.max(wsp_)) > 0:
+                        # (2026-12-09; docs/RESEARCH_LADDER_PREY.md section 91) `mem["spend"]`: the memory cells of the
+                        # places that made this saccade stop as it is launched, each by its site's share in it (the
+                        # weights gathered over the latency, as a share of their largest); a place held elsewhere and not
+                        # chosen is kept. The colliculus's quasi-visual cells hold a place "until a saccade occurs or is
+                        # cancelled" (Mays & Sparks 1980) and its build-up cells fire "until generation of the saccade"
+                        # (Munoz & Wurtz 1995); section 72's cells went on holding the place after the eye had gone
+                        # there. Given: that a place's cells stop when its saccade is made. Absent: as section 72 built.
+                        ws_ = np.asarray(wsp_, np.float32).ravel()
+                        if ws_.size == mmsp_["m"].size:
+                            mmsp_["m"] = (mmsp_["m"] * (1.0 - ws_ / float(ws_.max()))).astype(np.float32)
+                            mmsp_["spent"] = mmsp_.get("spent", 0) + 1
                     if tr is not None:
                         acc = getattr(self, "tr_acc", None)
                         self.tr_share = acc / acc.sum() if acc is not None and acc.sum() > 1e-9 else None

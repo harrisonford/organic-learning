@@ -47,6 +47,8 @@ if os.environ.get("HUNT_FLOOR") == "1":  # (section 74) the fixation pool holds 
     h.eye.hold_floor = 0.005
 if os.environ.get("HUNT_MEM") == "1":  # (section 72) the memory response of the eye's map: one second, set once
     h.eye.mem = {"tau": 1.0}
+    if os.environ.get("HUNT_MEM_SPEND") == "1":  # (section 91) the memory of a place spent by the saccade to it
+        h.eye.mem["spend"] = True
 if os.environ.get("HUNT_SPOT") == "zone":  # (section 66) the latch that also holds the eye: a reference only (the hunter starved)
     h.spot = {"zone": True}
 if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot cell, a reference only; HUNT_HABIT=1: and the site that tires (5 s, back in 10 s)

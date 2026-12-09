@@ -5696,3 +5696,10 @@ Still Kris's own:
   minutes with nothing there. **Next**: section 91, the animal's cut of its visual map around its own movements
   (known since section 81, not built): the literature's sizes for it (an agent out), then the design and its
   statements before code.
+- 2026-12-09 20:44 **90b read**: the false places of an empty search are mostly the memory cells' (63 in a hundred;
+  90 while the body or neck moves, when the fresh change is already cut); a cut around movements would change
+  little. **Section 91**: the memory mended to its source (Mays & Sparks 1980: a place held "until a saccade
+  occurs"): the memory cells of the places that made a saccade are spent as it is launched (`mem["spend"]`,
+  `HUNT_MEM_SPEND=1`, organic/orient.py); design and the check's three criteria committed before the code.
+  Running the check: `organic-diag91a-s6..8` (the hand-on kept), `-diag91a0-` (as built, beside),
+  `-diag91bc-s6..15` (memory at landing; false places at the gaze centre; out/tmp/tick2100.sh).
