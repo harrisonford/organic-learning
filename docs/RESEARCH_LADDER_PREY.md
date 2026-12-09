@@ -5766,3 +5766,32 @@ one copy each, side by side, in the room with one slow prey, exactly as hunt22 (
    unlearned in at least eight; no hold on nothing above 10 s).
 3. With fewer than eight adults passing section 85's rule, statement 1 is reported and not taken as decisive.
 Whatever 1 says, the circuit stays; what 1 decides is whether its cost is sought further.
+
+### 85 read (19:04): the seven new adults all pass
+
+"Lived with eyes and ears, tested with both" (out/bench/orient_gaze_prey3f_s9..15.log): the reflex 0.87 to 0.95,
+the eye's model 0.94 to 0.96, the gaze on a buzzing prey 0.26 to 0.44 (the rule: 0.85, 0.85, 0.2). All seven
+start hunters; section 86 runs on ten adults (s6..8 started 18:15, s9..11 at 18:52, s12..15 at 19:03).
+
+## 87. What the hunter does while it searches (2026-12-09 19:04; expectations before the reading)
+
+Where prey are scarce, what the hunter eats is set by its search (84 read: 50 s on average from the prey's return
+to the first look, with a long tail), not by the catch after a look (11 s). The room is small (an open floor of 4
+by 3 m), the prey slow and buzzing half the time, so a search of minutes asks what holds the hunter. The map calls
+the body whenever a place stands out on it, and the state cell, excited while a place stands out, slows the body's
+own bouts (section 59); in the examinations the state cell was at 0.9 on average with both senses, which says a
+place stands out on the map nearly all the time, prey in view or not.
+*The reading* (out/tmp/diag_87.py; the hunter as it stands, `now`, on three of the new adults s9..11, thirty
+minutes as the life is; nothing changed): every step of a search (the prey back and not yet looked at) is read:
+whether a place stands out on the map and whether it is the prey (within 10 degrees of it) or something else;
+whether the prey is in the camera's frame, and whether it is buzzing; the state cell; the body's bouts by what
+called them; the eye's saccades.
+*Expected before the reading:*
+1. A place other than the prey stands out on the map in more than half of the search's steps.
+2. The state cell averages above 0.7 during searches, and the body makes fewer than six bouts of its own a minute.
+3. The prey is in the camera's frame in about a fifth of the search's steps (84 read: 0.23 of its time up) and,
+   once in the frame, is looked at after a median of more than 3 s.
+4. Searches that last over two minutes are mostly for silent prey (half the prey that come back buzz when they
+   move, half never do): the prey is buzzing in a smaller share of their steps than in searches under a minute.
+If 1 and 2 hold, the long searches come from the map held by things that are not prey, which also holds the
+body's own search still. If 1 fails, that account is withdrawn.

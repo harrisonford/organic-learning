@@ -5667,3 +5667,8 @@ Still Kris's own:
   copy": s6's copies cross once). **Running**: seven more adults (`organic-adult-prey3f-s9..15`, section 85's
   rule for using them stated first; about 18:50 and 19:05) and section 86's lives on ten adults, one copy each
   (`organic-hunt23-<now|rule>-s<seed>`, out/tmp/tick1814.sh; s6..8 started, the rest when their adults pass).
+- 2026-12-09 19:05 Pulled; inboxes empty; all healthy. **85 read**: all seven new adults pass the rule stated before
+  them (reflex 0.87 to 0.95, the eye's model 0.94 to 0.96, gaze on a buzzing prey 0.26 to 0.44); **section 86
+  runs on ten adults** (`organic-hunt23-<now|rule>-s6..15`, twenty lives; s6..8 end about 19:45, s9..11 about
+  20:25, s12..15 about 20:35). **Section 87** (what the hunter does while it searches; four expectations
+  committed first): `organic-diag87-s9..11-a` (out/tmp/diag_87.py, thirty minutes each, about 19:30).
