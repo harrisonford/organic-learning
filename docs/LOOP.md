@@ -5703,3 +5703,10 @@ Still Kris's own:
   `HUNT_MEM_SPEND=1`, organic/orient.py); design and the check's three criteria committed before the code.
   Running the check: `organic-diag91a-s6..8` (the hand-on kept), `-diag91a0-` (as built, beside),
   `-diag91bc-s6..15` (memory at landing; false places at the gaze centre; out/tmp/tick2100.sh).
+- 2026-12-09 20:53 **91 read**: the memory spent by its saccade works as built (spent at 0.94 of landings; false
+  places at the gaze halved) but the state cell stays at 0.88 and the silent prey is found as often; check (a)
+  cannot be read (corrected so that a saccade to the held place is not counted: 4 cases against 12), and it shows
+  that section 72's own check (a) had measured mostly the memory staying at the gaze. By the rule, no life: the
+  mend stays as an option, not in the hunter. **Next**: what false fresh changes charge the memory while the hunter
+  is still (a reading of them, expectations first), then a design from the retina's object-motion cells if the
+  slip of a turning head is what they are.

@@ -6038,3 +6038,39 @@ same with the memory spent), and section 88's silent-prey examination for both. 
 83's statements hold for `spent`; in the examination `spent`'s state cell is lower, and whether it finds a silent
 prey sooner is read with the signed-rank test (one-sided, sooner). What it eats in the hour is reported, no
 direction. The mend stays if the check holds and nothing is unlearned (a build mended to its source).
+
+### The check of section 91 (20:52): (b) and (c) hold; (a) as measured cannot tell a spent memory from a lost one
+
+(out/tmp/diag_91.jsonl, ten adults, six trials each, both builds side by side; out/tmp/diag_91a*_s6..8.log.)
+- **(b) holds**: at a saccade's landing the memory within 5 degrees of the gaze is under 0.05 in 0.94 of 9,663
+  landings (as built: 0.85 of 9,624).
+- **(c) holds**: the false places within 5 degrees of the gaze, prey out of the frame, fall to 0.49 of what they were
+  (lower for every adult); all false places from 8.2 to 7.3 in a hundred steps. **The state cell does not fall**
+  (0.88 against 0.87 through the trials; p = 0.30): the false places away from the gaze are enough to keep it up.
+- **(a) fails as measured**: within a site and a half, eye alone, 0.00, 0.75, 0.33 (2, 4 and 3 cases; as built,
+  side by side, 0.93, 0.82, 0.94). **The measure counts as "the gaze has gone elsewhere" any move of more than 8
+  degrees, which includes the saccade to the held place itself**: as built, the memory stayed at the gaze and was
+  counted right; mended, it is spent there by design and the peak found is some other place. Section 72's
+  statement (a) was "after a saccade *away* from a place". So the measure is corrected before any verdict, as
+  said now: a case counts only when the held place is, after the move, more than 8 degrees from the gaze (the eye
+  went elsewhere); both builds read side by side (out/tmp/diag_91c.py, from diag_72d); (a) holds if the mended
+  build's share within a site and a half, pooled over the three adults with the eye alone, is at least 0.8, or no
+  more than 0.1 under the build as it was on the same measure.
+
+### 91 read (20:53): the mend does what it says and changes nothing that matters to the search; (a) cannot be read; the mend is kept as an option, not in the hunter
+
+**(a) with the measure corrected** (out/tmp/diag_91c_<0|1>_s6..8.log; both builds side by side): cases where the
+eye went elsewhere and the held place stayed on the map are few. With the eye alone: as built 3, 8 and 1 (within a
+site and a half 0.67, 0.75, 0.0; pooled 8 of 12), mended 1, 3 and 0 (pooled 2 of 4). Saccades to the held place
+itself, no longer counted: 14, 28, 24 as built. **So section 72's check (a) (0.82 to 0.94) measured mostly the
+memory staying at the gaze after the saccade to it, not the hand-on of a place left behind**: what it was said to
+show was hardly tested, then or now. By its letter (a) fails (0.5 against 0.67, more than 0.1 under), on four
+cases against twelve: it cannot be read either way.
+**What stands.** The mend spends the memory at landing (0.94 of landings) and halves the false places at the gaze,
+but the state cell stays where it was (0.88) and the silent prey is found about as often (39 of 60 against 36),
+because the false places away from the gaze remain. Its check cannot be read, so by the rule no life runs on it:
+`mem["spend"]` stays in the code as an option (faithful to its source), not in the hunter as it stands, until a
+check with enough cases of a place left behind (two places standing out at once, as in the double-step task) can
+read the hand-on. **What remains to be understood is what charges the memory with false places while the hunter
+is still**: brief false changes that pass the map's test (37 in a hundred of the false places would stand out by
+the fresh change alone; section 81 found, for the far cells, the slip a slowly turning head leaves at strong edges).
