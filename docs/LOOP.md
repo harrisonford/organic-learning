@@ -5488,4 +5488,14 @@ Still Kris's own:
   out/bench/orient_hunt18.jsonl; statements in 74). **Next**: a diagnostic of what the body does in the five
   seconds after a look that is not followed by a catch (expectations first); hunt18 against 74 at about 08:25;
   what in seed 34's room teaches badly.
+- 2026-12-09 07:16 **Two diagnostics, eight expectations, all eight wrong (prey record 75, 76), and the picture of
+  the hunter is corrected**: after a look that ends in no catch the body *does* go (five or six bouts called by
+  the place, 0.7 to 0.8 m nearer, the eye back on the prey in two looks of three); the body is within reach after
+  about four looks in ten and half or fewer of those end in a catch; **a prey within reach and not caught stands
+  60 to 90 degrees to the side of the gaze, at rest, for one to two seconds: outside the eye's field** (the
+  map is 60 by 40 degrees; the head has no periphery). Not the look's length, not memory, not the body's going.
+  **Next**: (a) diagnostic with expectations: is it the prey the hunter was after, where it stands from the
+  body's heading, was it ever on the eye's map during the stay; (b) hunt18 against 74 at about 08:25;
+  (c) **question for Kris: the robot's camera and its field of view** (a wide coarse periphery would be the
+  animal's answer; nothing built before he says). Running: hunt18 x18.
 

@@ -5027,3 +5027,44 @@ its centre). And for each stay within reach: how long it lasts and how it ends.
 3. A stay within reach is short: under one second in the median.
 4. The prey is moving in more than half of those steps.
 
+### 76 read (07:16): all four expectations fail again; the prey at arm's length is beside the hunter, out of its eye's field
+
+Three `keeps` hunters, six minutes each; every step with a prey within reach and not caught (635, 1,102, 1,169
+steps: 32 to 58 s of the six minutes).
+
+| | s6 | s7 | s8 |
+|---|---|---|---|
+| the gaze from the prey's centre, degrees (median) | 89 | 63 | 73 |
+| the nearest quarter of those steps: within | 38 | 37 | 29 |
+| of it, to the side (median) | 88 | 60 | 72 |
+| of it, in height (median) | 10 | 10 | 10 |
+| the prey moving (share of steps) | 0.41 | 0.42 | 0.37 |
+| the eye in a saccade | 0.04 | 0.11 | 0.08 |
+| a stay within reach lasts (median, s) | 1.9 | 1.6 | 2.0 |
+| stays ending in a catch, of all | 1 of 17 | 7 of 29 | 5 of 25 |
+
+1. **Fails**: the gaze is not "near and not on"; it is 60 to 90 degrees away (expected 5 to 20).
+2. **Fails**: the miss is to the side, six to nine times what it is in height.
+3. **Fails**: a stay within reach lasts one and a half to two seconds (expected under one).
+4. **Fails**: the prey is at rest in six steps of ten.
+**What it says.** A prey within half a metre and not caught is, most of the time, standing beside the hunter or
+behind its shoulder for a second or two, at rest, silent (a prey sounds only while it moves) and outside the
+eye's field: the eye's map covers 60 by 40 degrees around the gaze, and nothing else in this head sees. Four
+stays in five end with the prey walking off. Whether it is the prey the hunter was after (it went past it, or
+the prey came round) or another one that wandered up is not read here.
+
+Two days of parts were put on the look (how long it lasts, what is kept of it) and on the body's going. The
+readings of today say the hunter's eye finds prey, its body goes to them, and **the catch is lost where an
+animal would simply see the prey beside it**. Animals that hunt on foot see far wider than this eye: a frog's
+or a toad's two eyes cover nearly all round and it turns to a prey anywhere in that field; a mouse sees some
+280 degrees and turns its head to bring a cricket into the 40 degrees in front (Michaiel et al. 2020, section
+73). This head has a fovea's map and no periphery.
+
+**Next, and a question for Kris.** (a) To read, before any design: for the stays within reach, whether the prey
+is the one the hunter was approaching and where it stands from the body's heading (ahead, beside, behind), and
+whether it was ever inside the eye's map during the stay. (b) What is given to this eye is the robot's camera
+and its field: 60 by 40 degrees of map inside the camera's frame. A wide, coarse periphery (seen change only,
+few sites, outside the fine map: what a retina's periphery and the colliculus's far field give) would be the
+animal's answer, and it depends on the robot's camera (its field of view is one of the open questions for
+Kris). Nothing is built until (a) is read and he has said which camera.
+
