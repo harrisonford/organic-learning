@@ -4958,3 +4958,25 @@ the place stands in the fixation zone, and its own bouts between calls turn it a
 reading: of the looks that are not followed by a catch, what the body did in the five seconds (how many bouts
 toward the place, how many of its own, how many none).
 
+## 75. What the body does after a look that ends in no catch (2026-12-09 07:07; expectations before the reading)
+
+"72 read" left it open: the computed body of section 70 was within reach in four looks of five, the hunter with
+a second of memory catches after one look in five. Read on the three `keeps` adults kept from hunt17 (three fast
+prey, both senses, not learning, two examination rooms of three minutes; out/tmp/diag_75.py): for every look on
+a prey beyond reach, the five seconds after it: the bouts the body begins, by what called them (a place in
+the fixation zone; a place far to the side; none: its own), how much nearer the prey it comes, how far the prey
+itself goes, how often the eye comes back onto that prey, and whether the body is within reach at any moment
+without a catch.
+
+*Expected, written before it runs*, for the looks not followed by a catch:
+1. The body begins few bouts toward a place: a median of two or fewer in the five seconds (ten would fit).
+2. It comes little nearer: the median look ends with the prey less than 0.3 m nearer than at its start (the
+   computed body needed 0.7 m of the 1.2).
+3. The eye comes back onto that prey within the five seconds in under half of the looks.
+4. In under a fifth of the looks the body is within reach of the prey at some moment and does not catch it.
+If 1 and 2 hold, what stands between the look and the catch is that the body does not go on with an approach
+once it has been called: the next thing to read in the animals is how an approach, once begun, is carried
+through (the toad's is fixed at its start; the larva's is a chain, each bout renewed by sight). If 4 fails
+(the body is often within reach with no catch), it is the last step that fails, the gaze on the prey at arm's
+length, and that is another reading.
+
