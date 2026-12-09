@@ -1303,4 +1303,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   slow one (no hunter of twelve ever empty), and there its need makes the body rest when fed and go when hungry.
   **Not to be said**: that the marking cells or the two parts together make it eat more (three hunters, seen
   after the fact); **to be said with it**: one hunter of three was once held 13 s by a place with no prey.
+- **2026-12-09 05:36 (PAPER_DATA_V2, the end).** *Paper of stage 1*: **may be said**: the controllers' order holds on
+  ten further sets of rooms (classical 0.46, network 0.41, linear 0.39, head 0.36, or 0.39 without the poor
+  childhood); in the poor childhood's own examination rooms the controllers read as elsewhere (0.41, 0.34, 0.34),
+  so the low 0.14 is the head's and not the rooms'. *Stage 2a* (prey record 70, 71): **may be said**: the hunter
+  as it stands catches a prey it has just looked at no more often than a body standing still would find it
+  within reach, and a body that walked to where the prey was would be within reach in four looks of five
+  (computed, an upper bound). **Not yet**: anything for a mechanism that keeps the place (not built; its design
+  is the eye's map's memory response, from the colliculus literature).
 

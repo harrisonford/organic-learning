@@ -381,7 +381,11 @@ classical controller reaches 0.45 (0.40 to 0.52), the network 0.43 (0.40 to 0.46
 0.46), and this head 0.39 (0.35 to 0.44), with nothing told to it about its microphones and no label. Room for
 room the classical controller is above the head in nine of the ten, by 0.06 on average and by under 0.10 in eight;
 the linear map is above it in five. With the ears swapped every one of them looks away from the talker (0.00 to
-0.07) and stays so; this head is back at 0.36 to 0.42 by the 120-minute examination in ten of ten. In an earlier
+0.07) and stays so; this head is back at 0.36 to 0.42 by the 120-minute examination in ten of ten. In the rooms of
+ten further lives (those of the size study, examined without the swap) the order is the same: the classical
+controller 0.46, the network 0.41, the linear map 0.39, the head 0.36, or 0.39 without the life of the poor
+childhood. In that life's rooms the controllers read 0.41, 0.34 and 0.34, within their range elsewhere: the
+rooms are no harder to be examined in; the head that grew up beside them learned less (0.14). In an earlier
 pairing on four adults, the classical controller with its ideal body reads 0.43, 0.39,
 0.47 and 0.53 (mean 0.45) and the heads as they are 0.44, 0.33, 0.41 and 0.41 (mean 0.40): a gap of 0.06, under
 0.10 in three of the four. The classical hearing driving the head's own learned body does no better than the head

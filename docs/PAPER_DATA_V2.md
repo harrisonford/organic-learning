@@ -285,3 +285,13 @@ ten, within 0.10 in eight; the network +0.04 (above in nine); the linear map +0.
 The draft's sentence "0.45 against 0.40" stood on four adults; it now reads 0.45 against 0.39 on ten sets of rooms,
 and the paragraph and the table of the controllers carry the ten.
 
+*Read (05:36): the controllers on the rooms of the size study's ten lives (seeds 30 to 39).* Camera dark, mean and
+range: oracle 0.66 (0.60-0.71); cross-correlation 0.46 (0.39-0.58), control 0.09, ears swapped 0.03 (0.01-0.06);
+linear map 0.39 (0.33-0.47); network 0.41 (0.34-0.50); the standard head in the same rooms 0.36 (0.14-0.45), 0.39
+without seed 33.
+3. **Holds**: in seed 33's rooms the classical controller reads 0.41 (the linear map 0.34, the network 0.34, the
+   oracle 0.60), where the head reads 0.14: the examination there is not a hard one (it is at the low end for
+   the oracle and the fitted ones, inside their range); the head's childhood was poor.
+Over the twenty sets of rooms: cross-correlation 0.45, the head 0.38 (0.39 without the poor childhood). The
+draft's paragraph on the controllers says both tens.
+
