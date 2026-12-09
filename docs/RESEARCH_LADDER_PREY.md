@@ -6101,3 +6101,20 @@ body moves (90b), more than any animal. What the animal has and this head lacks 
 the picture's slip during **compensatory** movements, the slow turn of a head held steady by its reflexes, when
 the eye's own model leaves a residue at strong edges (section 81). That is the condition 90b points to (false
 places charged while the hunter counts as still). Read next, with expectations first.
+
+## 93. The fresh changes that stand out while the hunter counts as still: false and real (2026-12-09 20:54; expectations before the reading)
+
+The memory's false places are charged when a fresh change stands out by the map's test while the hunter counts as
+still (no bout, no saccade, neck and eye under 5 degrees a second). Section 81 found, for the far cells, the slip a
+head still turning slowly leaves at strong edges; the colliculus is silent to the picture during compensatory
+movements (92). *The reading* (out/tmp/diag_93.py; `now` on ten adults, section 88's first six silent-prey
+trials; nothing changed): every still step on which the fresh change alone stands out, as **false** (the prey out
+of the camera's frame) or **real** (its strongest site within 10 degrees of the prey): the neck's speed, the eye's
+speed, the time since the last bout and saccade, how many sites pass the test, how far the peak stands over it,
+whether it is in the map's outer quarter.
+*Expected before the reading:*
+1. More than half of the false ones come while the neck still turns (above 0.5 degrees a second).
+2. False ones stand barely over the test (median peak under 1.5 times the level); real ones stand further over it.
+3. False ones are single sites more often than real ones (one site over the test).
+If 1 holds, the false places are the slip of a head still turning, and what the colliculus has (silence to the
+picture's slip during a compensatory movement) is the design to read next; if 1 fails, the cause is elsewhere.
