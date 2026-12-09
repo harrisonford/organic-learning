@@ -8,10 +8,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 src = open(os.path.join(HERE, "DRAFT_EMERGENCE.md"), encoding="utf-8").read()
 CAP = {"fig_ladder.png": "Neurons, and what animals do with them. This paper's head, counted in units, is the white point.",
-       "fig_dark.png": "Six lives. Share of talk time with the gaze within 15 degrees of the talker: camera dark (blue), the control that hears another room (grey), at birth (small).",
-       "fig_swap.png": "Ears swapped. Gaze on the talker in the dark at the ages examined, three lives. The band is the controls' range.",
+       "fig_dark.png": "Twenty-three lives. Share of talk time with the gaze within 15 degrees of the talker: camera dark (blue), the control that hears another room (grey), at birth (small). One life is a poor childhood (section 3).",
+       "fig_swap.png": "Ears swapped. Gaze on the talker in the dark at the ages examined, ten lives. The band is the controls' range.",
        "fig_geometry.png": "The reflex's learned strength by how high the gaze points, three lives, and the cosine the geometry gives.",
-       "fig_size.png": "Gaze on the talker in the dark (blue) and the control (grey) for heads of several sizes.",
+       "fig_size.png": "Gaze on the talker in the dark (blue) and the control (grey) by size, on the same ten lives (the line is their mean); the two largest heads after two and four hours more of life (open circles, three lives each).",
        "fig_architecture.png": "The head. Grey: given at birth. Blue: learned by a local rule. Orange: what teaches each learned part.",
        "fig_escape.png": "Heads put into the state that trapped lives: how many of six leave it."}
 paras, out, done = src.split("\n\n"), [], set()
