@@ -5661,3 +5661,57 @@ the own-bout rule in place of the circuit). Ten copies from the three adults (4,
 Nothing here decides what is in the hunter (both kinds have every part but one, and that one stays: "82 read").
 It says whether the hunter as it stands can live where prey are scarce, and on ten lives.
 
+
+### 83 read (17:58): the hunter lives where prey are scarce; with the larva's own bouts it eats a fifth less
+
+Ten lives a kind, one slow prey, an hour (out/bench/orient_hunt22.jsonl; the hour's rows first). No hunter was ever
+empty.
+| | `rule` (the own-bout rule) | `now` (the larva's circuit) |
+|---|---|---|
+| prey eaten in the hour | 54, 54, 55, 59, 59, 59, 61, 62, 70, 78 (median 59) | 42, 43, 45, 45, 46, 46, 52, 53, 53, 55 (median 46) |
+| the store at the hour | 0.76 to 1.00 (median 0.93) | 0.54 to 0.96 (median 0.75) |
+| eaten in the examinations, both senses, at the hour (a minute) | 1.09 | 1.13 (p = 0.59) |
+| the reflex with the neck alone / the eye's model, lowest | 0.73 / 0.93 (two under 0.8) | 0.82 / 0.92 |
+| longest hold on nothing (s) | 1.2 | 1.0 |
+| pairs of consecutive own turns in the examinations, pooled; to the same side | 9,869; 0.50 | 4,323; 0.52 |
+| bouts stopped at the edge a minute, examinations, both senses (at once, 10, 60 min) | 0.0, 0.9, 1.4 | 0.9, 4.1, 2.7 |
+1. **Holds** (`now`: store 0.54 or more, ten of ten; none empty a minute).
+2. **Holds** (`now` ten of ten; `rule` eight of ten, two with the neck-alone reflex at 0.76 and 0.73).
+3. **Holds** (1.2 s at most).
+4. **Read** (4,323 pairs): 0.52 to the same side; no persistence, as "82 read" said it might be (own bouts come
+   further apart than the pair's dwell).
+5. **`now` eats less**: median 46 against 59, every adult's copies below every copy of the same adult with the
+   rule (s6 46 to 55 against 54 to 70; s7 45 to 52 against 59 to 78; s8 42 to 46 against 54 to 59); rank test
+   p = 0.0004. **In the examinations (two-minute stretches from the room's middle) the two eat alike**; the loss
+   is in the long life.
+**What stands.** The hunter as it stands (`now`) lives where prey are scarce. The larva's own-bout circuit stays
+(a real mechanism built as designed; no harm to what was learned), and it costs here: a fifth of the food. Where
+the cost comes from is read next (section 84), before anything is changed.
+
+## 84. Where the larva's own bouts lose food in a long life (2026-12-09 17:58; expectations before the reading)
+
+What differs between the two kinds is only the body's own bouts: the rule's waits are exponential (mean 1 s) and
+its turns uniform within 45 degrees (mean size 22.5); the circuit's waits are peaked (mean 1.1 s at full rate)
+and four bouts in ten turn by the larva's 34-degree spread while the rest go nearly straight (mean size about 13
+degrees; a third of all own bouts no turn at all, under the body's least turn of 5 degrees). The examinations
+(two minutes from the room's middle) show no loss; the life (fifty minutes in one room) does; the examinations
+show two to four times as many bouts stopped at the edge with `now`.
+A walker whose steps go mostly straight gathers along the walls of a closed floor, where it is stopped, turns,
+and sees part of the room. The larva sees almost all round (each eye some 160 degrees); this head sees through a
+camera 114 degrees wide, and turning is how it scans. So the account to test: **the circuit's straighter own
+bouts carry the body to the floor's edge and keep it there, and the prey is found later.**
+
+*The reading* (out/tmp/diag_86.py; nothing in the hunter changed): the three adults, each kind as in hunt22 (two
+copies), lived as the life is (ten minutes in its first room, then twenty in its second, learning), every step
+read: the body's distance to the open floor's edge; bouts stopped at the edge; each own bout's turn; whether the
+prey is in the camera's frame (within 57 degrees across, 40 up or down); each catch, and between catches the time
+to the first look (the gaze within 10 degrees of the prey) and from it to the catch.
+*Expected before the reading:*
+1. Own bouts' mean turn size: about 22 degrees with the rule, about 13 with the circuit (a check of the reading).
+2. `now` spends a larger share of its life within 0.3 m of the floor's edge: at least 1.3 times the rule's, pooled.
+3. `now` is stopped at the edge more often: at least 1.5 times a minute, pooled.
+4. The prey is in the camera's frame for a smaller share of the life with `now`.
+5. From a catch to the next first look takes longer with `now` (median at least 1.2 times), while from the first
+   look to the catch takes about as long (within a fifth).
+If 2, 3 and 5 hold, the account stands: the loss is in the search, by the body's straighter own bouts in a closed
+floor seen through a narrow camera. If 2 or 5 fail, the account is withdrawn and the loss is looked for elsewhere.

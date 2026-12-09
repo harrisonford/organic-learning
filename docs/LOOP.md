@@ -5650,3 +5650,12 @@ Still Kris's own:
   are 10 to 30 s apart). **Started**: `organic-hunt22-<now|rule>-*` (20 lives, one slow prey, statements in
   section 83; about 17:35).
 
+- 2026-12-09 18:00 Pulled; inboxes empty (the neuroscience inbox's wish list mended: the references are checked, the
+  own bouts are a circuit now, the memory and far cells added). All healthy. **hunt22 read (prey record "83
+  read")**: the hunter as it stands lives where prey are scarce (store 0.54 or more at the hour, ten of ten; never
+  empty; nothing unlearned; no hold over 1.2 s), and **with the larva's own-bout circuit it eats a fifth less than
+  with the rule** (median 46 against 59, every copy of each adult below every copy with the rule; p = 0.0004),
+  while in the two-minute examinations the two eat alike. The circuit stays (built right, nothing unlearned).
+  **Running**: section 84's reading of where the loss comes from (`organic-diag86-<now|rule>-s6..8-<a|b>`,
+  out/tmp/diag_86.py, thirty minutes of life each; expectations committed before it: the straighter own bouts
+  carry the body to the floor's edge, and the prey is found later).
