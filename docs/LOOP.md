@@ -5448,4 +5448,10 @@ Still Kris's own:
   colliculus's visual cells), and the toad's bout is fixed when it begins (ours are already so). **Next build:
   a memory-response layer over the eye's map (charged by the site's visual response, its own decay, handed on
   by the eye's corollary discharge), statements before code.** Waiting: controllers 30..39.
+- 2026-12-09 05:38 Pulled; inboxes empty; all healthy. **Controllers on seeds 30..39 read** (statement 3 holds: in
+  the poor childhood's rooms the controllers read as elsewhere); the draft says both tens and **the Doc is in
+  sync** (one guarded batch by the subagent: abstract sentence, the controllers' paragraph, 14 table cells, one
+  new paragraph; counts unchanged; no comments). **Prey record 72: the memory response of the eye's map**, design
+  and six statements committed before the code. Next in this tick: the code, the check of the build, then
+  `organic-hunt17-<three|one>-<now|keeps>-s6..8`.
 

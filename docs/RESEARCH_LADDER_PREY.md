@@ -4752,3 +4752,54 @@ in the map's competition, so that a place just looked at and left can call the e
 calls a saccade to a target no longer seen. It is not charged by itself, so it cannot set itself again (the
 trap of section 66), and it fades whether or not the eye returns. Stated as given, not learned.
 
+## 72. The memory response of the eye's map: the design and what is expected of it (2026-12-09 05:38; statements before code)
+
+From section 71. One cell beside each site of the eye's map (`mem`; organic/orient.py and organic/gaze_head.py).
+
+- **Charged** by its own site's visual answer, when what is seen there stands out by the map's own test and
+  while the eye is at rest (what is seen during a saccade charges nothing: saccadic suppression). Seen change
+  only: not sound, not the sustained cells that mark a still prey, and never its own activity. So it cannot set
+  itself again, which was the trap of section 66.
+- **Falls** with its own time course once the input is gone: a time constant of **one second**, set once here
+  and not to be tuned. The literature gives no single figure: some 0.3 s in a slice of tectum, activity held
+  across delays of 0.6 to 2.4 s in the monkey's colliculus, "a few seconds" in the frog's tectum; one second is
+  inside what was measured in a living colliculus.
+- **Handed on** across the map by the eye's own movement: at each step every cell's activity goes to the cells
+  the eye's corollary discharge points to, by as much as the eye's learned model of its own movement says the
+  view has shifted (the same signal the eye's change detector already uses; learned, not given). At the map's
+  edge there is no cell to hand to and the activity is lost (our map covers the eye's window, 60 by 40 degrees,
+  not the whole field: a place left by more than half a window is forgotten).
+- **Counts** in the map's competition at its site as much as a seen change usually does (the eye's own running
+  level, as the face-like pattern enters): a place seen a moment ago and left can call the eye back, hold the
+  fixation zone while it lasts, and be the place the body's stage reads.
+- Nothing from the body: the head already holds its gaze in the room against the body's turns.
+Given: that these cells exist, their one time constant, and that they count as a seen change. Learned: nothing new
+(the hand-on uses the eye's learned model). By the map's test the memory can call the eye for as long as it
+stays above the level at which a place stands out: with the kept hunters' numbers about 1.4 s (a consequence,
+not a setting).
+
+*Check of the build, before any life* (out/tmp/diag_72.py; the three `now` adults with the cells switched on, not
+learning, six minutes). Expected: (a) after a saccade away from a place that had just stood out, the memory's
+peak lies within one site (4 degrees) of where that place now is on the map in at least 0.8 of the cases where
+it is still on the map; (b) two seconds after the last charge no cell is above 0.15; (c) the longest hold on a
+place with no prey near is under 5 s in three of three. If (a) fails the hand-on is built wrong and is mended
+before any life (a wrong build, not a result).
+
+*Lives* (`organic-hunt17-<three|one>-<now|keeps>-s6..8`, an hour, the hunter as it stands with and without the
+cells; out/bench/orient_hunt17.jsonl). Stated before any of them runs, at 60 minutes and over the hour:
+1. It lives in both rooms: the store above 0.3 at the hour in at least two of three, and no hunter empty for
+   more than five minutes.
+2. What it is built for (a new row in the examinations: of the looks on a prey beyond reach, the share caught
+   within five seconds; `now` read 0.07 to 0.08 in section 70): with the cells at least 0.15 in at least two of
+   three, among three fast prey.
+3. It eats more in its hour than `now` in at least two of three, in each room.
+4. It is not trapped: the longest hold on a place with no prey near is under 10 s in three of three, in each
+   room.
+5. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least two of three, in each room.
+6. The gaze stays longer on a prey: the median stretch longer than `now`'s in at least two of three among three
+   fast prey.
+**What decides.** The cells stay in the hunter if they are built right (the check) and the hunter lives with what
+it learned intact (1, 4, 5). Statements 2, 3 and 6 are what is found about them: if they fail, the circuit lacks
+something and that is written, and the cells are not switched off for it.
+
