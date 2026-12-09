@@ -4876,3 +4876,41 @@ the check of section 72.
    marking of still things, the hunter would have exactly that. The toad's slow waning (pallium, minutes to
    hours, by place and shape) is a later part, for prey that never pays.
 
+## 74. The long hold on nothing, read step by step: a silent fixation pool that goes on holding (2026-12-09 06:03; statements before the lives)
+
+The 18 s of the check of section 72, step by step (out/tmp/diag_73.py, hunter s8): the eye is **not** marked busy
+by the body (0 steps in 100; my guess in section 73, point 1, was wrong); **the fixation pool is "holding" in 99
+steps of 100 with nothing in it**: the fovea's pool at 0.00015 against the rest of the map at 0.0001. A place is
+marked for the body in 40 steps of 100; the body's bouts are stopped at the floor's edge in 90 of 100; no prey
+sounds; the prey are behind. The 4 s hold of hunter s6 is the same.
+
+This fault is known. Section 13 (2026-12-06) found it in the standing head: the two pools are leaky sums of the
+same rate, so with nothing seen they fall together and keep their order for ever; a floor under the hold
+(`hold_floor`, 0.005: the fovea's pool holds only while it is itself active) mended it, **and I took the mend
+out again because the head caught less with it** ("staring where the last thing was sensed is how this head
+sits and waits"). That was the wrong call by the rule Kris gave two days later: a pool of fixation cells that
+is silent holds nothing in any animal (the rostral colliculus's fixation cells hold while they fire: Munoz &
+Wurtz 1993), and what I kept was an artefact of comparing two decaying numbers, kept for its catch. What the
+stare did for the hunt has a circuit now: the memory response of section 72 keeps the place of what was just
+seen, for a second, and then lets go.
+
+**The mend**: in the hunter the floor is on, at the value set on 2026-12-06 (0.005), not tuned
+(`HUNT_FLOOR=1`). The stage-1 head of the paper is not touched (it is frozen, and in its room something
+always moves; whether its numbers hold with the floor is a question to put to Kris with the others).
+
+*Check of the mend* (out/tmp/diag_74.py: the `now` adults with the memory cells and the floor, six minutes):
+expected, the longest hold on a place with no prey near under 5 s in three of three.
+
+*Lives, after hunt17 ends* (so that every kind runs side by side): `organic-hunt18-<three|one>-<keeps|floor|
+bare>-s6..8`: `keeps` as in hunt17; `floor` with the floor; `bare` with the floor and without the marking
+cells (section 73, point 2). Stated before any of them runs:
+1. With the floor no hunter is held more than 10 s by a place with no prey near: three of three for `floor` and
+   for `bare`, in each room.
+2. They live: the store above 0.3 at the hour in at least two of three, for each kind in each room.
+3. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least two of three, for each kind in each room.
+4. Without the marking cells the hunter eats no less: `bare` eats in its hour at least what `floor` eats less a
+   fifth, in at least two of three, in each room. (If it holds in both rooms, the marking of still things earns
+   nothing here either, and the question of section 73 goes to Kris with that.)
+The floor stays in the hunter whatever it eats (a silent pool does not hold); what it eats is read and written.
+

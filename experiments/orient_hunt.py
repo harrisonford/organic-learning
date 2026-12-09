@@ -41,6 +41,8 @@ if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1
 KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
 if os.environ.get("HUNT_SPOT") == "marks":  # (section 67) the sustained cells mark the place for the body and hold nothing
     h.spot = {"zone": True, "marks": True}
+if os.environ.get("HUNT_FLOOR") == "1":  # (section 74) the fixation pool holds only while it is itself active: the value of 2026-12-06, not tuned
+    h.eye.hold_floor = 0.005
 if os.environ.get("HUNT_MEM") == "1":  # (section 72) the memory response of the eye's map: one second, set once
     h.eye.mem = {"tau": 1.0}
 if os.environ.get("HUNT_SPOT") == "zone":  # (section 66) the latch that also holds the eye: a reference only (the hunter starved)
