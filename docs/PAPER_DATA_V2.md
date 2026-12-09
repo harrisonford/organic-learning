@@ -250,3 +250,17 @@ further lives; the six further swaps), section 4's table, and section 5 (the tab
 range on ten lives; "whole by 108" withdrawn and said to have been written on three lives; the 6,004-unit head
 living on). A subagent brings the Doc to it.
 
+*The typical controllers on the head's own examination rooms (04:04; stated before any of them runs).*
+experiments/orient_baselines.py examines in rooms 9,000 + 10 x seed + j, the rooms the head of that seed is
+examined in. Its three seeds so far (0, 1, 2) are not the seeds of the head's lives. Run now with the seeds of
+the ten standard lives (10 to 19: `organic-paper-base-s10..19`, out/tmp/paper_base.sh, rows appended to
+out/bench/orient_baselines.jsonl), so that controller and head are compared room for room; the seeds of the
+size study (30 to 39) after.
+1. The classical controller (cross-correlation), camera dark, over the ten: its mean between 0.37 and 0.47 (its
+   three seeds gave 0.39, 0.49, 0.38), and above the head's mean on the same rooms (0.39) by no more than 0.08.
+2. With the ears swapped it is under 0.06 in ten of ten (nothing in it learns).
+3. For seed 33, when it is run: the controller is not low in those rooms (0.30 or above), since the head's 0.14
+   there is a poor childhood and not a hard examination.
+If 1 fails upward, the sentence "a little better in the same rooms (0.45 against 0.40)" is rewritten with the
+ten rooms' numbers, whatever they are.
+
