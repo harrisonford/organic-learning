@@ -4673,3 +4673,39 @@ it was, one that walks as far to a place a quarter turn aside. *Expected before 
 the prey in under 0.2 of the looks, the walk aside in under 0.4; if either is within 0.15 of the kept place's
 share, the measure cannot tell a kept place from walking about and statement 3 is not read from it.
 
+### 70 read (04:58): a kept place would put the body within reach in four looks of five; the hunter catches under one in ten
+
+Three `now` hunters, six minutes each, looks on a prey beyond reach (109, 143, 68; median distance 1.2 m).
+
+| within five seconds of the look's start, the prey comes within reach of | s6 | s7 | s8 |
+|---|---|---|---|
+| a body that walks to where the prey was (computed) | 0.79 | 0.79 | 0.90 |
+| a body that stands where it was (computed) | 0.08 | 0.15 | 0.12 |
+| a body that walks as far a quarter turn aside (computed) | 0.06 | 0.01 | 0.09 |
+| the hunter as it stands: the prey caught | 0.08 | 0.08 | 0.07 |
+
+The check of the measure holds (standing still under 0.2, aside under 0.4, both far from the kept place's share):
+the measure tells a kept place from walking about.
+1. **Holds**: a look on a prey beyond reach lasts 0.3, 0.3, 0.4 s (the median).
+2. **Holds**: seen from where the look began, a prey that rested has moved by 8.8, 8.0, 5.3 degrees two seconds
+   later, one that was moving by 11.9, 9.0, 7.0 (more in three of three, by little): for two or three seconds
+   the place of either is still about right.
+3. **Holds, by far more than stated**: 0.79 to 0.90 against 0.07 to 0.08. The walk to the kept place is within
+   reach after 1.2 s (the median; two or three bouts). The same for prey that rested (0.72 to 0.88) and prey
+   that moved (0.77 to 0.90) when the look began.
+4. **Holds**: no hold on nothing above 0.9 s in any of the three (the 13 s of "68 read" was not seen again).
+
+**What it says.** The hunter as it stands catches the prey it has just looked at no more often than a body
+standing still would find it within reach. Its eye finds a prey (some 20 looks a minute), the look lasts a third
+of a second, one bout takes half a second, and with the look gone the body has nowhere to go. **What this hunter
+lacks is the place, kept for the second or two that two or three bouts take.** To be said with it: within reach
+is not a catch (the gaze has to be on the prey too), and the computed body walks straight, at top pace, with no
+noise: it is the most a kept place could give, not what a build of it will give.
+
+**Next: the circuit that keeps a place, from the literature, then statements, then code.** What to ask: in a
+mammal's colliculus the cells that hold the place of a target that is no longer seen and are updated by the
+animal's own movements (the quasi-visual cells of Mays & Sparks 1980, as remembered and to be checked), how
+long they hold, what updates them (the eye's, the head's, the body's movement), and what the frog's and the
+larva's tectum have of it. The build is a cell's state with its own time course, charged by the place that
+called the body and moved by the turns the body feels; no bearing stored as a number and counted down.
+
