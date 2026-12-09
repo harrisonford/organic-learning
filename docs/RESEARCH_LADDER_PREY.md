@@ -5536,3 +5536,67 @@ and the far field. Said with it: the build's check failed by its letter on two c
 measure too narrow ("the checks" of section 81); the lives of hunt19 (the first build) are withdrawn; these are
 six lives a kind in one room, and one room with one slow prey is not run.
 
+## 82. The body's own bouts: what the larva has, the design, and what is expected (2026-12-09 15:18; statements before code)
+
+The last rules of mine in the hunter's body (section 52): when nothing calls it the body makes a bout after a wait
+drawn from an exponential of mean 1 s, turns at random within 45 degrees, and after a bout stopped at the floor's
+edge turns 60 degrees to a side picked at random and kept until a bout goes through.
+
+*The literature* (a search agent; [V] it read the sentence, [V*] relayed by a reading tool; none opened by me).
+- The larva makes a bout about once a second, "on average one bout every 1.22 ± 0.16 s" (Dunn et al. 2016 [V*]),
+  1 s at 26 °C (Le Goc et al. 2021 [V*]); bouts of about 100 ms (Karpenko et al. 2020 [V]). **The wait is not
+  exponential**: peaked, fitted by a gamma or a negative binomial, and history-dependent (Karpenko et al. 2020
+  [V*]; Johnson et al. 2020 [V*]). No coefficient of variation was found.
+- **Two kinds of bout**: four in ten are turns, with a turn's size spread as a Gaussian of 34 degrees; the rest
+  go forward, spread by 6 (Karpenko et al. 2020 [V]: "pturn = 1 − pfwd = 0.41").
+- **The side persists**: the next turn is to the same side as the last but for a flip of 0.19 per turn (Karpenko
+  et al. 2020 [V]); runs to one side last some six seconds free-swimming (Dunn et al. 2016 [V*]). The side is
+  set by a pair of hindbrain populations that inhibit each other, the anterior rhombencephalic turning region,
+  whose halves "alternate with a ~20 s period" (Dunn et al. 2016 [V]); it sets the side and not the size
+  (ablating one half moved a fifth of the turns to the other side, sizes unchanged [V*]).
+- **Hunger**: starved larvae choose shorter intervals (Johnson et al. 2020 [V*]): the need's synapse onto the
+  pace that the hunter already has.
+- **A blocked movement**: no vertebrate figure for the turn after a wall. The worm backs up and turns 70 to 170
+  degrees (Gray, Hill & Bargmann 2005 [V*]); the fly walks backward at a barrier (Bidaye et al. 2014 [V*]); a
+  larva whose swims achieve nothing becomes passive "for similar durations" after tens of seconds (Mu et al.
+  2019 [V*]).
+
+*The design* (`own` in the trunk; organic/gaze_head.py; `HUNT_OWN=1`). Three parts replace the rule; the rule's
+code stays as the reference beside it.
+1. **A drive cell** (the locomotor drive of the midbrain's locomotor region, not identified as a pacemaker in the
+   larva): while nothing calls the body it rises at a mean rate, with noise in its input, and a bout of its own
+   begins when it reaches its threshold; then it starts again from rest. Its rate is the rate it had (the state
+   cell's synapse and the need's synapse act on it as they acted on the old count-down). The time to threshold
+   of such a cell is peaked, not exponential. Given: a mean of 1.1 s at full rate (the larva's 1.0 to 1.22) and
+   a coefficient of variation of 0.5 (mine: peaked, no number found).
+2. **A side pair**: two cells that inhibit each other and tire (an adaptation of their own, 8 s), with a little
+   noise; whichever is ahead holds the side. Alone, the pair flips about every 9.4 s, a period of some 19 s (the
+   larva's 20); its time constant was chosen by running the pair alone against that figure before anything
+   else. It sets the side of the body's own turns, not their size.
+3. **The bout's form**: with a share of 0.41 a turn, its size drawn from the larva's Gaussian of 34 degrees to the
+   side the pair holds; otherwise forward, its turn drawn from 6 degrees either way; the body's own limit
+   (60 degrees) bounds both. A stride as before (the state cell's and the need's synapses on it unchanged).
+4. **After a bout stopped at the edge**: the next bout of its own is the body's largest turn (60 degrees) with no
+   stride, **to the side the pair holds** (in place of a side drawn at random), until a bout goes through. The
+   body cannot back up. Known and not built: the passivity after repeated futile movement (Mu et al. 2019); how
+   often blocked bouts come in runs is to be read first.
+Given: all of it. Learned: nothing new.
+
+*Check of the build* (out/tmp/diag_82.py, before any life): (a) the drive cell alone at full rate, a thousand
+bouts: mean wait 1.0 to 1.2 s, coefficient of variation 0.4 to 0.6; (b) the side pair alone, an hour: mean dwell
+per side 7 to 12 s; (c) on the three `far` adults kept from hunt20 with `own` on (not learning, six minutes):
+of consecutive own turning bouts, at least 0.7 to the same side; every own bout after a blocked one turns to the
+side the pair holds; no hold on nothing above 5 s.
+
+*Lives* (`organic-hunt21-three-<far|own>-s6..8-<a|b>`, six a kind, three fast prey, an hour,
+out/bench/orient_hunt21.jsonl; new rows: own bouts a minute, the share of consecutive own turns to the same
+side, bouts stopped at the edge a minute). Stated before any runs:
+1. It lives: the store above 0.3 at the hour in at least five of six, none empty for more than five minutes.
+2. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least five of six.
+3. No hold on nothing above 10 s, six of six.
+4. Own turns persist: the share to the same side at least 0.7 in six of six with `own`, and under 0.6 with `far`.
+5. It eats no less than the hunter as it stands less a fifth: the median of the six at least 0.8 of `far`'s.
+**What decides.** The generator replaces a rule of mine with the larva's circuit: it stays if built right and 1
+to 3 hold. Statement 5 is what is found.
+
