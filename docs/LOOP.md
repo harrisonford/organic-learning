@@ -5324,4 +5324,16 @@ Still Kris's own:
   size controls, then the draft's size sentence and the abstract's ("is whole by 108"); the swap at 120 minutes;
   hunt13 against 66's six statements; section 65's lives on the corrected hunter; the controllers' seeds; the
   figures; 6,004 at 240 more.
+- 2026-12-08 23:05 Pulled; both inboxes empty. **The paper's sizes read whole on ten lives each** (PAPER_DATA_V2):
+  64 units 0.10 (none of ten above twice its control), 84 units 0.29 (nine of ten), 108 units 0.33 (ten of ten),
+  244 units 0.39: statement 3 holds in three parts and fails in the fourth by a hair; **"whole by 108" is
+  withdrawn: the ability comes in between 64 and 84 and goes on growing to 244.** That puts 172, 460 and 756
+  (three lives each: 0.39, 0.41, 0.40 on average) in question: a statement written and seven more lives of
+  172 and 460 started (`organic-paper-size-<12x8|24x15>-s33..39`); **756 (`paper10.sh size 32,20 64 <33..39>`) to
+  start when memory allows.** The swap: at 60 minutes the six new lives are at 0.29, 0.19, 0.21, 0.32, 0.32,
+  0.02 (the four earlier: 0.19, 0.32, 0.36, 0.25); 120 minutes to come. hunt13 (the latch) is at ten minutes,
+  not read. **Not to touch until the larger sizes are in**: the draft's size paragraph and the abstract's
+  sentence on size (one rewrite, with the whole curve). Running: paper-people x6, paper-size x14, hunt13 x6,
+  liveon-size96 x3; 5.2 GB available. **Next**: the swap at 120 minutes; hunt13 against 66; 756's lives;
+  section 65's lives on the corrected hunter; the controllers' seeds; the figures; 6,004 at 240 more.
 
