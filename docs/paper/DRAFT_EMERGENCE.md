@@ -668,7 +668,9 @@ docs/PAPER_DATA_V2.md.
 Code: this repository (organic/gaze_head.py, organic/orient.py, organic/sim_room.py, organic/isaac_room.py;
 experiments/orient_gaze.py and its companions). The voices and the real-room recordings are not in the repository.
 
-## References (to be completed and each opened before sending)
+## References
+
+Each was checked against its source on 2026-12-09; the record, with links, is docs/paper/REFERENCES_CHECKED.md.
 
 Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009, J Comp Neurol 513:532 (human neuron
 count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's

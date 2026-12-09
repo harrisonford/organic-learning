@@ -1349,4 +1349,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   with nothing unlearned and no hold on nothing. **To be said with it**: the build's own check failed by its
   letter on two of three criteria and the lives were run at Kris's word; the first build's lives are withdrawn;
   one room, six lives a kind. **Not yet**: the room with one slow prey; the robot's own camera.
+- **2026-12-09 16:07 (Kris: "hazte las referencias no más", "decláralo tú").** *Paper of stage 1*: **every reference
+  checked against its source** by the assistant's search agents (35 listed and 5 more; record and links in
+  docs/paper/REFERENCES_CHECKED.md): one wrong paper (Sperry 1943 is a newt; the frog is 1944), sixteen sentences
+  or table cells reworded to what the sources say, five entries added, four sources not openable and cited for
+  their standard reading. The rule "every reference opened by a person" (above, several times) is dropped. The
+  statement on the use of AI is written (the assistant's part stated plainly); the author line is "Kristofher
+  Muñoz" with his ORCID, put in at build time and in the Doc only. Left before Codex's review: none.
 

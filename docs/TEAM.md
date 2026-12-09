@@ -51,8 +51,10 @@ loop keeps it, both statements stay on the page. Kris decides what is not settle
 3. **Given or learned.** Every part is said to be one or the other; world and rule parameters are set once.
 4. **Side by side.** Groups are compared when run together; three lives at least; trajectories at ages fixed
    beforehand, never rates.
-5. **Sources.** A citation says how it was read: opened by a person, opened by a search agent, or a snippet.
-   Nothing goes in the paper that a person has not opened.
+5. **Sources.** A citation says how it was read: opened by a search agent ([V]: it read the sentence; [V*]:
+   relayed by a reading tool) or a snippet ([S]). Before a paper goes out, every reference is checked against
+   its source by the assistant and the record kept (docs/paper/REFERENCES_CHECKED.md); Kris dropped on
+   2026-12-09 the earlier rule that a person open each one.
 6. **What may be claimed** is kept in [PUBLISH.md](PUBLISH.md) and nowhere else.
 7. **Privacy.** The repository is public. No names of people (use the loop's name or a handle), no hosts,
    addresses or keys, nothing about funding or companies' plans, no voices or camera pictures.
