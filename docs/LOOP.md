@@ -5442,4 +5442,10 @@ Still Kris's own:
   delay cells, updating by own movement, frog and larva tectum). **Next**: that circuit's design with
   statements before code; controllers 30..39 against statement 3, then the Doc; what in seed 34's room
   teaches badly.
+- 2026-12-09 05:15 The literature on the circuit that keeps a place is in prey record 71, and it **corrects the
+  plan of section 70**: no animal read keeps a bearing in the body's stage; the place is kept in the eye's map,
+  in the eye's frame, moved by the eye's own movements (quasi-visual cells, the memory response of the
+  colliculus's visual cells), and the toad's bout is fixed when it begins (ours are already so). **Next build:
+  a memory-response layer over the eye's map (charged by the site's visual response, its own decay, handed on
+  by the eye's corollary discharge), statements before code.** Waiting: controllers 30..39.
 

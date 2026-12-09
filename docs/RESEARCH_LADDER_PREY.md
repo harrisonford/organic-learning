@@ -4709,3 +4709,46 @@ long they hold, what updates them (the eye's, the head's, the body's movement), 
 larva's tectum have of it. The build is a cell's state with its own time course, charged by the place that
 called the body and moved by the turns the body feels; no bearing stored as a number and counted down.
 
+## 71. The circuit that keeps a place: what is known, and what it corrects in section 70's plan (2026-12-09 05:15; nothing built)
+
+From a search agent ([V] it read the sentence in the abstract or the full text, [S] secondary; none opened by me).
+
+- **The colliculus's quasi-visual cells** hold the eye's motor error to a target no longer on the retina, "in
+  spatial register until a saccade occurs or is cancelled", and fire before saccades "in the absence of
+  appropriate retinal stimulation" (Mays & Sparks 1980 [V]). How long they can hold was not found; nothing shows
+  seconds. Build-up cells keep firing "until generation of the saccade" and also when none is made (Munoz & Wurtz
+  1995 [V]); the delays tested are about 0.6 to 2.4 s [S].
+- **Updated by the eye's own movement.** Nearly all visual cells of the colliculus show "a transient memory
+  response that continuously updated the saccade goal" during pursuit, in the eye's frame (Dash et al. 2015
+  [V]); three in ten of the intermediate cells remap before a saccade (Walker, Fitzgibbon & Goldberg 1995 [V]).
+  The signal is the corollary discharge of self-made movements (Sommer & Wurtz 2002 [V]). **A memory locus in
+  the colliculus or tectum moved by a turn of the head or the body: not found.** That updating is shown in
+  behaviour only (vestibular: Wei et al. 2006 [V]; Klier & Angelaki 2008 [V]).
+- **What keeps a place active once the input is gone**: recurrent excitation through NMDA receptors in the
+  intermediate and deep tectum (chick slice: persistence of some 280 ms, gone with the receptor blocked, still
+  there with the isthmic nucleus cut off: Goddard et al. 2012 [V]). The isthmic loop is not the store.
+- **Frog**: one class of tectal unit "continues to discharge for a few seconds following a brief stimulus
+  motion" and makes a snap at a second movement there easier (Ingle 1975 [V]): a snap, not a walk to a place. The
+  frog's minute-long memory is for obstacles, in the room's frame, and of the striatum [S].
+- **Toad**: the distance and the direction of an approach are set at the pause and do not change "should the
+  prey vanish or move during the toad's approach" (Lock & Collett 1979 [S]).
+- **Larva**: it keeps no place. Take the prey away and it "immediately abort[s] the hunting sequence" (Mearns et
+  al. 2020 [V]); the isthmic loop sustains the state of hunting while the prey is seen (Henriques et al. 2019 [V]).
+
+**What this corrects.** Section 70 ended with the body's own stage keeping a bearing, moved by the turns the body
+feels. No animal read here has that. What they have is (a) in the eye's map, the place of a target held after it
+has left the retina, in the eye's frame, moved over the map by the eye's own movements, until the eye goes back
+to it or it fades; and (b) in the toad, a bout whose course is fixed when it begins. Our body's bouts are of
+kind (b) already. So the part to build is (a), **in the eye's map and not in the body**: the head already holds
+its gaze in the room against the body's turns (the given reflexes), so a place kept in the eye's frame stays
+right while the body turns, with no signal from the body.
+
+**The design, to be stated with its expectations before any code** (next entry). A second layer over the
+map's sites, the memory response: each cell charged by its site's own visual response, falling with its own time
+course once the input is gone (recurrent excitation; hundreds of milliseconds shown in a slice, the frog's "a few
+seconds" in vivo; one value set once and said), and handed to the neighbour that the eye's own movement points
+to (the corollary discharge the model already sends for its change detector). Its activity adds to its site's
+in the map's competition, so that a place just looked at and left can call the eye back, as a quasi-visual cell
+calls a saccade to a target no longer seen. It is not charged by itself, so it cannot set itself again (the
+trap of section 66), and it fades whether or not the eye returns. Stated as given, not learned.
+
