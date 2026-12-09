@@ -42,9 +42,9 @@ over nine orders of magnitude, and abilities are not spread evenly along them. S
 neurons (moving toward what is good: the nematode *Caenorhabditis elegans*, 302 in the adult hermaphrodite: White et al. 1986). Some need about a hundred thousand (tracking prey with the
 eyes: the zebrafish larva; turning toward a sound: the fruit fly, 139,255 neurons in its brain). Some are known
 only from brains of hundreds of millions and more (the barn owl, about 690 million: Olkowicz et al. 2016, hunts in the dark by hearing (Payne 1971) and,
-when young, realigns its sound localisation to its eyes when prisms shift its view (Knudsen & Knudsen 1989, 1990); the cat, 1.2 billion, joins sight and sound in one
+when young, realigns its sound localisation to its eyes when prisms shift its view (Knudsen & Knudsen 1989, 1990); the cat, 1.2 billion (Jardim-Messeder et al. 2017), joins sight and sound in one
 map: Stein & Meredith 1993). Language is known from one brain of 86 billion (Azevedo et al. 2009). There are documented absences too: a frog, with some 16
-million neurons, never corrects its strike after an eye is rotated (Sperry 1943).
+million neurons, does not correct its strike in the weeks after an eye is rotated (Sperry 1944).
 
 The usual way to get an ability into a machine is to train for it: a loss that names the ability, and gradients
 sent back through every layer. A brain is not made that way. It grows, its parts learn by rules that use only what
@@ -139,8 +139,8 @@ eye is (in the monkey's colliculus the auditory fields move with the eyes: Jay &
 not learned. Two ears without pinnae tell no height, so a sound excites the two rows at the eye's own level. Sites compete: the map acts only if its peak stands above four times its median, and
 then a site counts by its excitation to the eighth power, which leaves one locus.
 
-**The saccade generator.** A locus must stand out for 0.2 s (the rise to threshold of the colliculus's build-up
-cells: Munoz & Wurtz 1995), and over those four steps each site's share of the competition gathers. Then the command
+**The saccade generator.** A locus must stand out for 0.2 s (the build-up of activity in the colliculus's build-up
+cells between the signal to move and the saccade: Munoz & Wurtz 1995; the 0.2 s is our setting), and over those four steps each site's share of the competition gathers. Then the command
 sent is the mean of the sites' learned commands weighted by what has gathered (the colliculus's saccade is the average
 of its active population: Lee, Rohrer & Sparks 1988), as a burst of 0.1 s; that the endpoint is set by activity summed
 over the latency is our reading of those findings together, not a finding. A saccade called by sound, which tells no
@@ -175,7 +175,7 @@ Each rule uses only what is present at the connection it changes; none sends an 
 
 The first and the third rows are old ideas put to work: the copy of a command that foretells what the movement
 will do to the senses (von Holst & Mittelstaedt 1950), and a gaze-holding reflex taught by the slip that its
-own command leaves (Miles & Lisberger 1981), in the form of a rule that removes what the command still has in
+own command leaves (Munoz & Wurtz 1995, J Neurophysiol 73:2313 (the colliculus's burst and build-up cells). Miles & Lisberger 1981), in the form of a rule that removes what the command still has in
 common with the slip (Dean, Porrill & Stone 2002).
 
 Two things follow from the last row. The ears are taught only by coincidence with sight, so a head that never sees
@@ -537,8 +537,8 @@ the direct route already says, and adding a poorer copy costs. (On the head of d
 the eye looks, the units between told the sound's place at chance, and the route cost as much.) On this rung there is nothing more in these ears for a second stage to
 read, and a relay can only lose. The one job here that a single stage cannot do (reading a sound's place through
 where the eye is) was not learned in a life by coincidence, which is why that remapping is given (section 2). In a
-worm, a fly and a fish larva most of the stages are laid out by development: the worm's connections that are the
-same from animal to animal carry about 72% of its synapses (Witvliet et al. 2021), and a larva that has never met
+worm, a fly and a fish larva most of the stages are laid out by development: the worm's connections that are
+present in every animal from birth to adulthood carry about 72% of its synapses (Witvliet et al. 2021), and a larva that has never met
 prey hunts, experience changing how often it begins a capture and not the tectum's map of where the prey is
 (Oldfield et al. 2020). Learning sits at few synapses and needs a signal besides the coincidence: dopamine at the
 output synapses of the fly's Kenyon cells, compartment by compartment (Hige et al. 2015), on an expansion whose
@@ -680,9 +680,8 @@ reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded sig
 Naturwissenschaften 37:464 (reafference). Hörnstein, Lopes, Santos-Victor & Lacerda 2006, IROS, 1170-1176 (an audio-motor map learned with labels, then updated by vision). Jay &
 Sparks 1984, Nature 309:345 (auditory fields move with the eyes). Knapp & Carter 1976, IEEE Trans Acoust Speech Signal Process 24:320 (generalised cross-correlation). Knudsen &
 Knudsen 1989, J Neurosci 9:3306; 1990, J Neurosci 10:222 (sound localisation recalibrated by sight in young owls). Knudsen & Konishi 1978, Science 200:795 (the owl's neural map of auditory space); 1979, J Comp Physiol 133:13 (the cues of sound localisation). Lathuilière
-et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Liu, Kidd, Dobosiewicz & Bargmann 2018, Cell 175:57 (calcium action potentials in a neuron of *C. elegans*). Ma, May & Brown 2017, IEEE/ACM TASLP
+et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Jardim-Messeder et al. 2017, Front Neuroanat 11:118 (neuron counts in carnivores). Lee, Rohrer & Sparks 1988, Nature 332:357 (the saccade as the average of the colliculus's active population). Liu, Kidd, Dobosiewicz & Bargmann 2018, Cell 175:57 (calcium action potentials in a neuron of *C. elegans*). Ma, May & Brown 2017, IEEE/ACM TASLP
 25:2444. Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016 (bird neuron
 counts). Payne 1971, J Exp Biol 54:535 (the barn owl locates prey by sound in the dark). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
-(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1943 (the frog's rotated
-eye). Stein & Meredith 1993 (the merging of the senses). White et al. 1986 (*C. elegans*). Willey, Inglis & Pearce 1937; Young 1928 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
-worm's brain wired across development, eight animals). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
+(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1944, J Neurophysiol 7:57 (the frog's rotated eye). Stein & Meredith 1993, MIT Press (the merging of the senses). White et al. 1986, Phil Trans R Soc Lond B 314:1 (*C. elegans*). Willey, Inglis & Pearce 1937, J Exp Psychol 20:114 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
+worm's brain wired across development, eight animals). Young 1928, J Exp Psychol 11:399 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
