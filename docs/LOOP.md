@@ -5454,4 +5454,17 @@ Still Kris's own:
   new paragraph; counts unchanged; no comments). **Prey record 72: the memory response of the eye's map**, design
   and six statements committed before the code. Next in this tick: the code, the check of the build, then
   `organic-hunt17-<three|one>-<now|keeps>-s6..8`.
+- 2026-12-09 05:49 **The memory response of the eye's map is built** (organic/orient.py `mem`, organic/gaze_head.py the
+  fall and the hand-on; experiments/orient_hunt.py `HUNT_MEM=1`, new examination row
+  `looked_prey_caught_in_5s`). The check of the build failed at first on the hand-on (the design's premise that
+  the head holds its gaze in the room is false in the body's own bouts) and was mended before any life (the
+  head's own turn in the room is handed on too); after the mend 0.86, 0.78, 0.84 within a site and a half. One
+  hold of 18 s on nothing in one hunter is **not** the memory's (no charge in it): it is the hold of "68 read",
+  now seen: a dark still place marked for the body, the body going at it, the eye kept from its own saccade
+  while the body moves. Twelve lives started: `organic-hunt17-<three|one>-<now|keeps>-s6..8`
+  (out/tmp/tick0545.sh; out/bench/orient_hunt17.jsonl; six statements in prey record 72). A literature search
+  is out on what ends an approach to a thing that does not pay (toad habituation, colliculus, larva) and on
+  whether any animal's eye is kept from saccades while its body moves (I suspect the model is wrong there).
+  **Next**: hunt17 against 72 (life rows first); that literature into the record; what in seed 34's room
+  teaches badly; the Doc's figures are Kris's to replace.
 
