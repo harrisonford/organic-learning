@@ -5923,3 +5923,25 @@ search fails at bringing it there.** The prey starts behind (144 degrees off, me
 the heading wanders (some 90 degrees in four minutes at these rates), the eye's saccades stay inside its orbit, and
 the state cell stays at 0.89 through four minutes with nothing there (its fall is two minutes, and the brief places
 that stand out, a few steps in a hundred, keep it up), so the body's own bouts stay slow and short.
+
+## 90. What keeps the state cell up through an empty search (2026-12-09 20:33; expectations before the reading)
+
+88 read: through four minutes with a silent prey out of view the state cell stays at 0.89, though its fall is two
+minutes; the brief places that stand out on the map (a few steps in a hundred) must be what keeps it up, and with it
+the body's own bouts slow and short. Which places are they? (The larva's exploitation state also comes and goes with
+no prey, 89; whether this cell's trigger, any place that stands out, is a fair one was put to the neuroscience
+loop on 2026-12-08.)
+*The reading* (out/tmp/diag_90.py; the hunter as it stands, `now`, ten adults, section 88's first six trials
+each; nothing changed): every step on which a place stands out on the map while the prey is out of the camera's
+frame is read: during a bout of the body, within half a second after one, while the neck moves, within 0.3 s of
+an eye's saccade, or with all still; in the map's outer quarter or not; with the far cells or the memory cells
+answering; and how much it raises the state cell.
+*Expected before the reading:*
+1. While the prey is out of the frame, a place other than the prey stands out in 2 to 8 steps in a hundred.
+2. More than half of those steps fall during a bout of the body, within half a second after one, or while the neck
+   moves: the hunter's own movement.
+3. They come in short runs: the median run under 0.3 s (six steps).
+4. Over the trials their raising of the state cell nearly matches its fall (it ends the trials above 0.8).
+5. The share in the map's outer quarter, and with the far cells or memory cells answering, is read (no direction).
+If 2 holds, the state cell is kept up by the hunter's own movement. If 2 fails and the steps come with all still,
+something in the still picture stands out again and again, and that is read next.

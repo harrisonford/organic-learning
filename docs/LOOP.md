@@ -5688,3 +5688,5 @@ Still Kris's own:
   long, and comes and goes without prey; no paper has a larva turn more after eating): nothing built.
   **Next**: what keeps the state cell up through an empty search (a reading, expectations first), then, by what it
   finds, the literature on how an animal with a narrow eye searches when nothing is in sight.
+- 2026-12-09 20:34 **Section 90** started (what keeps the state cell up through an empty search; five expectations
+  committed first): `organic-diag90-s6..15` (out/tmp/diag_90.py, six silent-prey trials per adult; about 21:20).
