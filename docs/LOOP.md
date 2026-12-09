@@ -5298,4 +5298,14 @@ Still Kris's own:
   to it. Running: paper-people x6, paper-size x21, liveon-size96 x3. **Next**: the paper lives' readings as
   they come (PAPER_DATA_V2, three statements); then the latch's lives and section 65's on the corrected hunter;
   the controllers' seeds; the figures once the ten lives are in; 6,004 at 240 more.
+- 2026-12-08 21:21 Pulled; both inboxes empty. Nothing ended (the first size lives are in their adult examinations;
+  the standard lives are at the camera dark, 0.38 in the one looked at; load 52, 4.1 GB available). Paper, the
+  references: ten of the twelve that the text never named are now cited where their claims are made (the
+  neuron counts, the frog's rotated eye, saccadic suppression, the cross-correlation, and one new paragraph
+  under the learning rules for the efference copy, the reflex's plasticity and decorrelation); two are left
+  from draft 1 and marked to drop (docs/paper/REFERENCES_TO_OPEN.md). A subagent is bringing the Doc to the
+  draft (out/tmp/docv2/gen.py): **do not edit the draft until it reports**. Running: paper-people x6,
+  paper-size x21, liveon-size96 x3. **Next**: the Doc's report; the paper lives' readings as they come; then
+  the latch's lives (`tick1935.sh one <standard|latch> <6|7|8>`) and section 65's on the corrected hunter; the
+  controllers' seeds; the figures; 6,004 at 240 more.
 
