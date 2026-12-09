@@ -221,3 +221,11 @@ written.
 To be looked at before the paper says anything about it: what the life of seed 33 is (who talks, from where,
 how often), since it defeats the head at four sizes and the standard one; and seed 39, which is low only at 756.
 
+*A first look at the hard life (02:24; from the logs, nothing run).* In the life of seed 33 the head's own
+calibrations are whole at every size (the eye's map 0.79 to 1.03, the reflex 0.88 to 1.11, the neck's gain 1.03
+on the standard head), and it looks at the talker little **even with both senses** (0.16 to 0.21, where the
+other lives are near 0.40); its sound map follows the place of the sound less (r from the head 0.38 to 0.44
+against 0.58 to 0.75). So the hardness is not in the hearing alone: either this life's examination rooms are hard
+to look into (the examination's rooms follow from the seed), or its life is. To be told apart by examining an
+adult of another life in seed 33's examination rooms and seed 33's adult in another's (kept adults; to set up).
+
