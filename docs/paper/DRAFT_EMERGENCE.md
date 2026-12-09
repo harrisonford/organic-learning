@@ -107,7 +107,7 @@ many. Counted as it is, the head sits below *C. elegans* on Figure 1.
 
 ### The units and their dynamics
 
-*Figure 7, `emergence/fig_architecture.png`, is the whole head.* Everything runs in steps of 50 ms. There are six
+*Figure 2, `emergence/fig_architecture.png`, is the whole head.* Everything runs in steps of 50 ms. There are six
 kinds of unit; each is a rate unit (a number that stands for the activity of a small population), and each is
 described here by what it computes in one step.
 
@@ -212,7 +212,7 @@ talker's bearing. It is a measure of bearing: how far the gaze is from the talke
 and 0.91 to 0.98 by the end; its forward model predicts 0.93 to 0.96 of its own turns; the reflex holds 0.82 to 0.97
 of the neck's turn (born at 0.33); the neck's gain settles at 1.02 to 1.03. Seven lives of seven.
 
-**Sight teaches the ears, and the head orients by sound alone** (*Figure 2, `emergence/fig_dark.png`*).
+**Sight teaches the ears, and the head orients by sound alone** (*Figure 3, `emergence/fig_dark.png`*).
 
 | life | both senses | ears off | camera dark | control (dark, another room's sound) |
 |---|---|---|---|---|
@@ -259,7 +259,7 @@ its ears are switched on: in the dark 0.06, 0.09 and 0.12, the control's level, 
 lives). Nothing about where sounds are is inborn here beyond the empty map. Sight alone gives the body and no hearing;
 hearing alone gives nothing; the two together give orienting by ear.
 
-**A sense changed: the ears swapped** (*Figure 3, `emergence/fig_swap.png`*). Copies of the adult live on with the
+**A sense changed: the ears swapped** (*Figure 4, `emergence/fig_swap.png`*). Copies of the adult live on with the
 wires of the two ears exchanged, and are examined in the dark at ages fixed beforehand.
 
 | life | before | at once | 10 min | 30 min | 60 min | 120 min |
@@ -363,7 +363,7 @@ the same slip), the sets come to these shares of the neck's turn, on three lives
 | life 3 | 0.40 | 0.85 | 1.12 | 0.77 | 0.44 |
 | the cosine | 0.50 | 0.87 | 1.00 | 0.87 | 0.50 |
 
-(*Figure 4, `emergence/fig_geometry.png`*.) Nobody told the head a cosine. On the head of draft 1 only the lower half
+(*Figure 5, `emergence/fig_geometry.png`*.) Nobody told the head a cosine. On the head of draft 1 only the lower half
 was learned (its gaze lived at the tilt's stop under a plain ceiling); kept near level by its reflexes of posture, it
 learns both. This does not bring the gaze to the talker more often: three lives with the sets read 0.40, 0.41 and
 0.25 in the dark and three without, run beside them, 0.45, 0.39 and 0.39. So the sets stay an option, off in the
@@ -482,7 +482,7 @@ from 64 to 756 units (the same ten lives at every size, the standard head among 
 | 24 (6 x 4) | 16 | 92 | 260 | 0.34 / 0.09, 0.24 / 0.08, 0.37 / 0.07 | 3 of 3 |
 | 40 (8 x 5) | 8 | 100 | 236 | 0.29 / 0.08, 0.33 / 0.09, 0.38 / 0.10 | 3 of 3 |
 
-(*Figure 5, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talker: in the dark all
+(*Figure 6, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talker: in the dark all
 ten lives are at 0.13 or under, the control's level. With 84 it does, in nine lives of ten (0.29 on average); with
 108 it is at 0.33, and from 172 units to 756 the level is the same (0.35 to 0.37; the standard head, on these same
 ten lives, 0.36). So in this room the ability comes in between 64 and 84 units, is nearly whole at 108 and whole by
@@ -600,7 +600,7 @@ asking, for each learned number, who taught it.
    the GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small
    moving shape), and a life amplifies it. The same seed run three times gives 0.26 to 0.31 in the dark: as wide as
    different seeds. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
-4. **A test that does not depend on luck** (*Figure 6, `emergence/fig_escape.png`*). Every head is *put* into the
+4. **A test that does not depend on luck** (*Figure 7, `emergence/fig_escape.png`*). Every head is *put* into the
    state that trapped lives (tilt at its stop, eye at its orbit's corner, reflex nil) and read: 1 of 6 leaves it
    with the head as it was, 2 of 6 with the felt turn, 6 of 6 with the eye free (in 6 to 66 seconds, the reflex
    learned again).
