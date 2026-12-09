@@ -5362,4 +5362,13 @@ Still Kris's own:
   paper-people x1, paper-size x21, hunt14 x6, liveon-size96 x3. **Next**: start hunt15; hunt14 against 65's
   four statements; the larger sizes; the last swap life; the draft's size paragraph and abstract; the
   controllers' seeds; the figures; 6,004 at 240 more.
+- 2026-12-09 01:25 Pulled; both inboxes empty. **Paper**: the swap is whole on ten lives (ten of ten back at 0.36 to
+  0.42 by 120 minutes); 172 units hold on ten lives (0.35); **6,004 units at 240 minutes more: 0.36, 0.44, 0.47
+  in the dark** (its statement's first part holds in three of three, the eye's map reached 0.70 in one of
+  three); seed 33 is a hard life at every size and is to be run once on the standard head (`paper10.sh people
+  33`: started). Started with the memory freed: `organic-hunt15-one-<standard|marks>-s6..8` (prey record 67).
+  Running: paper-size x13 (460 finishing, 756), paper-people s33, hunt14 x6 (about 02:15), hunt15 x6,
+  liveon-size96 x1 (its last control). **Next**: hunt14 against 65's statements; 460 and 756; then **the
+  draft's size paragraph, the abstract and section 5 in one rewrite, with the 6,004 result, and the Doc**;
+  hunt15 against 67; the controllers' seeds; the figures.
 

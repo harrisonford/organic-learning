@@ -1276,4 +1276,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the fovea*: **nothing may be said for it**: the still prey is marked and the hunter starves (the latch sets
   itself; nothing ends a look). The sustained channel is not in the hunter that other things are read on until a
   build of it lives.
+- **2026-12-09 01:25 (PAPER_DATA_V2, the end).** *Paper of stage 1*: **may be said**: with the ears swapped the gaze
+  is back at 0.36 to 0.42 two hours later in ten lives of ten; 172 units stand at 0.35 on ten lives (nine of
+  ten above twice their control); **the 6,004-unit head, five hours into its life, orients as the standard head
+  does after one (0.36, 0.44, 0.47 in the dark; controls 0.09 to 0.10), its eye's map at 0.65 to 0.70 and
+  rising.** **To be said with it**: the mark set beforehand for its eye's map (0.70) was reached in one life of
+  three; one life (seed 33) is low at every size it was run at and has not yet been run on the standard head.
+  **Not yet**: 460 and 756 units on ten lives.
 

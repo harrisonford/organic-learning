@@ -164,3 +164,28 @@ new lives at once 0.01 to 0.03, at 60 minutes 0.29, 0.19, 0.21, 0.32, 0.32, 0.02
 already. Nine lives of nine read are back between 0.36 and 0.42 two hours after the swap; the tenth was still
 at 0.02 an hour after it.
 
+*Read at 01:25: the swap whole, 172 units whole, 6,004 units at 240 minutes more.*
+
+**The swap, ten lives.** The last new life is in: 0.38 at 120 minutes (it was at 0.02 an hour after the swap).
+Statement 2: **holds**, six of six. On ten lives: at once 0.01 to 0.03; at 60 minutes 0.02 to 0.36; **at 120
+minutes 0.36 to 0.42 in ten of ten** (mean 0.39, where the same ten lives were at 0.39 before the swap).
+
+**172 units, ten lives**: 0.34, 0.40, 0.43; 0.13, 0.36, 0.38, 0.36, 0.32, 0.39, 0.36 (controls 0.07 to 0.11): mean
+0.35; nine of ten above twice their control. The statement for this size: **holds** (0.35 is within 0.06 of 0.39).
+460 units so far: 0.40, 0.40, 0.45; 0.16, 0.43, 0.39, 0.34, 0.36, 0.41, 0.40 (mean 0.37; four controls not in).
+756 units: running.
+*One life is low at every size*: seed 33 is at 0.05 (84 units), 0.21 (108), 0.13 (172) and 0.16 (460), where the
+other new lives of those sizes are at 0.23 to 0.43. A seed names a life (the same room, people and voices in the
+same order), so this is a hard life, not a weak head; the standard head was not run on it. To be run (one life,
+`people 33`) before the size paragraph is written, and said in it either way.
+
+**6,004 units, living on** (`organic-liveon-size96-s30..32`): camera dark after 240 minutes more 0.36, 0.44, 0.47
+(controls 0.09, 0.10, one not in); the eye's map 0.68, 0.65, 0.70 (from 0.42, 0.41, 0.41 as kept); the sound's
+map, r from the head, 0.63, 0.56, 0.64. Statement (2) as written, "at least two of three at 0.33 or above, with
+the eye's map at 0.70 or above": **the first part holds in three of three; the second in one of three** (0.65 and
+0.68 are short of 0.70). Read plainly: **five hours into its life the 6,004-unit head orients as the standard
+head does after one (0.36 to 0.47 against 0.39), with its eye's map still rising.** "A larger head needs a
+longer childhood" carries to this size for the ability; the number I set for the eye's map was not reached in
+two lives, and that is said. The course of the three: as kept 0.14, 0.15, 0.17; +60 min 0.07, 0.08, 0.45; +120
+min 0.10, 0.17, 0.46; +240 min 0.36, 0.44, 0.47.
+
