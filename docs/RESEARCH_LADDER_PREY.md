@@ -4919,3 +4919,42 @@ The floor stays in the hunter whatever it eats (a silent pool does not hold); wh
 beforehand: of the looks on a prey beyond reach the hunter catches 0.19, 0.12, 0.12 within five seconds (0.08,
 0.08, 0.07 for the hunter as it stood in section 70). Six minutes of examination; the lives say.
 
+### 72 read (07:05): the memory cells are in the hunter; among three fast prey they change little, with one slow prey a prey looked at is caught more often
+
+The hour's rows first (hunters s6, s7, s8; out/bench/orient_hunt17.jsonl). No hunter was ever empty.
+
+| room, kind | store at 60 min | eaten in the hour | longest hold on nothing (s) | of looks on a prey beyond reach, caught within 5 s | gaze's stretch on a prey, median (s) |
+|---|---|---|---|---|---|
+| three fast, `now` | 0.99, 0.87, 0.98 | 72, 71, 78 | 1.7, 1.5, 5.5 | 0.13, 0.20, 0.18 | 0.45, 0.35, 0.35 |
+| three fast, `keeps` | 0.86, 0.94, 0.87 | 81, 54, 68 | 3.0, 5.7, 19.5 | 0.22, 0.19, 0.18 | 0.35, 0.40, 0.40 |
+| one slow, `now` | 0.96, 0.64, 0.75 | 49, 43, 45 | 2.5, 1.7, 2.8 | 0.31, 0.39, 0.37 | 0.58, 0.60, 0.50 |
+| one slow, `keeps` | 0.68, 0.73, 0.73 | 44, 53, 46 | 4.7, 7.5, 3.2 | 0.49, 0.45, 0.47 | 0.60, 0.70, 0.55 |
+
+1. **Holds**: it lives in both rooms (the lowest store at the hour 0.68; none empty).
+2. **Holds by the letter and says nothing**: 0.22, 0.19, 0.18 with the cells, at least 0.15. But the hunter without
+   them, examined beside it, reads 0.13, 0.20, 0.18: the 0.07 to 0.08 of section 70 was that diagnostic's two
+   rooms, not this hunter's level over the eight examinations. My mark was set against the wrong reference; side
+   by side there is no difference among three fast prey.
+3. **Fails among three fast prey (one of three: 81, 54, 68 against 72, 71, 78); holds with one slow prey by
+   little (two of three: 44, 53, 46 against 49, 43, 45).** It does not eat more.
+4. **Fails among three fast prey in one hunter (19.5 s), holds with one slow prey.** Said before the lives ran:
+   it is the trap of section 74 (the silent fixation pool), in the hunter where it was read; `now` met it for
+   5.5 s in the same hunter.
+5. **Holds**: the reflex with the neck alone 0.82 to 0.96, the eye's model 0.92 to 0.98, twelve of twelve.
+6. **Holds by one step**: the median stretch is longer in two of three (0.40 against 0.35, twice).
+
+Seen and not stated beforehand: with one slow prey a prey looked at beyond reach is caught within five seconds
+in 0.49, 0.45, 0.47 of the looks against 0.31, 0.39, 0.37 (three of three), and the hunters with the cells
+travel more (184, 229, 196 m against 152, 168, 146); a still prey at the gaze has a place marked more often
+with the cells (0.87 to 0.90 against 0.73 to 0.84 among three; 0.64 to 0.90 against 0.41 to 0.82 with one).
+
+**What it says.** By what was set to decide (built right, the hunter lives, nothing unlearned), **the cells
+stay in the hunter**. What they were hoped to give, they do not give among three fast prey: there the
+computed body of section 70 reached four looks in five and the hunter with a second of memory reaches one in
+five, as without. So the second of memory is not what stands between the look and the catch there. What that
+computed body had and the hunter lacks is still to be read: it walked at once, straight, at the top pace, three
+bouts running, whatever the eye did meanwhile; the hunter's body waits for the eye (`lead`), bouts only while
+the place stands in the fixation zone, and its own bouts between calls turn it away. That is the next
+reading: of the looks that are not followed by a catch, what the body did in the five seconds (how many bouts
+toward the place, how many of its own, how many none).
+

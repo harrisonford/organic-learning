@@ -1311,4 +1311,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   within reach, and a body that walked to where the prey was would be within reach in four looks of five
   (computed, an upper bound). **Not yet**: anything for a mechanism that keeps the place (not built; its design
   is the eye's map's memory response, from the colliculus literature).
+- **2026-12-09 07:05 (prey record "72 read", 73, 74).** *Stage 2a*: **may be said**: the eye's map has a memory
+  response (cells charged by seen change, a second long, handed on by the eye's and the head's own movement); the
+  hunter lives with it in both rooms with what it learned intact. **Not to be said**: that it makes the hunter
+  catch or eat more among three fast prey (it does not: one of three); with one slow prey a prey looked at is
+  caught more often (0.45 to 0.49 against 0.31 to 0.39 of looks), seen after the fact on three hunters.
+  **To be said with any hunter so far**: its fixation pool could hold the gaze with nothing in it (holds of up
+  to 20 s facing nothing); the floor that ends this was built on 2026-12-06 and wrongly left off for the catch;
+  it is on from here (lives running). **Open**: the marking of still things has no animal found behind it (a
+  frog does not go to a still thing by sight).
 

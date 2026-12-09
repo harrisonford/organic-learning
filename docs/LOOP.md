@@ -5480,4 +5480,12 @@ Still Kris's own:
   HUNT_MEM=1 for all, HUNT_FLOOR=1 for floor and bare, HUNT_SPOT=marks for keeps and floor only). Not both sets
   at once: 30 lives would not leave 2 GB. **Open for Kris**: whether the marking cells stay; whether the
   stage-1 head gets the floor.
+- 2026-12-09 07:05 Pulled; inboxes empty; all healthy. **hunt17 read (prey record "72 read")**: the memory cells
+  stay in the hunter (it lives, nothing unlearned); among three fast prey they change nothing that was hoped
+  (statement 2 holds by the letter against a wrong reference: `now` beside it reads the same; 3 fails; 4 fails
+  in the hunter with the known trap); with one slow prey a looked-at prey is caught more often (seen).
+  **Started: `organic-hunt18-<three|one>-<keeps|floor|bare>-s6..8`** (18 lives; out/tmp/tick0705.sh;
+  out/bench/orient_hunt18.jsonl; statements in 74). **Next**: a diagnostic of what the body does in the five
+  seconds after a look that is not followed by a catch (expectations first); hunt18 against 74 at about 08:25;
+  what in seed 34's room teaches badly.
 
