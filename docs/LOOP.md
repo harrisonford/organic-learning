@@ -5409,4 +5409,8 @@ Still Kris's own:
   figures folder under new names ("BORRADOR 2 (2026-12-09) - ..."); the Doc's embedded images are still draft
   1's and are Kris's to replace. Running: hunt16 x12, paper-people s33. **Next**: hunt16 against 68; the fovea
   lengthening the eye's wait; the controllers' seeds; what in seed 34's room teaches badly.
+- 2026-12-09 03:23 The three redrawn figures are in the team's figures folder (created by the subagent with the
+  connector's file reference, sizes equal to the local files; named "BORRADOR 2 (2026-12-09) - Figura 2 / 3 / 5
+  ..."). The set of 2026-12-07 for those three figures is still there beside them, superseded (not moved, not
+  trashed: Kris's to say, or to an "anteriores" subfolder). The Doc's embedded images remain draft 1's.
 
