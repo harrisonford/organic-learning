@@ -5639,4 +5639,14 @@ Still Kris's own:
   a minute: the state cell keeps the drive near still). Started `organic-hunt21-<far|own>-s6..8-<a|b>` (twelve,
   out/tmp/tick1525.sh, about 16:30). **Next**: read them (statement 4 only with 30 pairs a kind); then the room
   with one slow prey, ten lives a kind, where own bouts matter.
+- 2026-12-09 16:24 **Paper of stage 1 closed for Codex's review**: every reference checked by the assistant's agents
+  (docs/paper/REFERENCES_CHECKED.md; Sperry 1943 was a newt; sixteen fixes; five entries added); the AI statement
+  written; the author line put in at build time and in the Doc; figures renumbered in order of appearance; the
+  Doc holds all seven current figures (inserted from the public repo at a pinned commit), the new captions and
+  the checked references (gen.py reports nothing left; it now knows the author line); the PDF "referencias
+  revisadas, v2" in the team folder, the older ones marked ANTERIOR. Kris (15:40): stop asking him to do
+  things (memory note); the person-opens-references rule is dropped. **Stage 2a**: hunt21 read ("82 read": the
+  larva's own-bout circuit stays; no change among three fast prey; its persistence cannot show while own bouts
+  are 10 to 30 s apart). **Started**: `organic-hunt22-<now|rule>-*` (20 lives, one slow prey, statements in
+  section 83; about 17:35).
 

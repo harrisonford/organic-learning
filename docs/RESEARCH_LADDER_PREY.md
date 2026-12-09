@@ -5642,3 +5642,22 @@ Six lives a kind, three fast prey, an hour (out/bench/orient_hunt21.jsonl). No h
 `far` + `own`; the rule's code stays as the reference. Where own bouts could matter is the room with one slow
 prey (fewer things stand out); it is at the edge of a living, so it is read with ten lives a kind (section 83).
 
+## 83. The hunter as it stands in the room with one slow prey, ten lives a kind (2026-12-09 16:24; statements before the lives)
+
+The room is at the edge of a living (the same kind run twice ate 44, 53, 46 and 37, 47, 29 an hour), so ten
+lives a kind, side by side: `now` (lead, state cell, store and need with the body's synapses, the eye's lead,
+memory cells, the fixation pool's floor, the far cells, the larva's own-bout circuit) and `rule` (the same with
+the own-bout rule in place of the circuit). Ten copies from the three adults (4, 3, 3), an hour each
+(`organic-hunt22-<now|rule>-s<6|7|8>-<copy>`, out/tmp/tick1630.sh, out/bench/orient_hunt22.jsonl).
+*Stated before any runs:*
+1. The hunter as it stands lives here: the store above 0.3 at the hour in at least seven of ten, and no more than
+   two of ten empty for more than five minutes.
+2. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least eight of ten, each kind.
+3. No hold on nothing above 10 s, ten of ten, each kind.
+4. Here own bouts are commoner: `now` makes at least 30 pairs of consecutive own turns pooled, and the share to
+   the same side is read and reported whatever it is (no mark: "82 read" says why it may not show).
+5. What it eats, ten against ten, is reported with the rank test; no direction is stated.
+Nothing here decides what is in the hunter (both kinds have every part but one, and that one stays: "82 read").
+It says whether the hunter as it stands can live where prey are scarce, and on ten lives.
+
