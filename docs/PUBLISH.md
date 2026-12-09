@@ -1267,4 +1267,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   arrive by movement. Being corrected to a latch at the fovea; nothing may be said for the channel yet. *Paper
   of stage 1*: six more standard lives with the swap and twelve size lives are running, their statements in
   PAPER_DATA_V2; nothing new may be said until they are read.
+- **2026-12-09 00:06 (PAPER_DATA_V2 "More lives"; prey record "66 read").** *Paper of stage 1, on ten lives*: **may
+  be said**: gaze on the talker in the dark 0.35 to 0.44 (mean 0.39; controls 0.11 or under) in ten lives of
+  ten; with the ears swapped 0.01 to 0.03 at once and 0.36 to 0.42 two hours later in nine of nine read (the
+  tenth to come); by size 0.10 at 64 units (none of ten above twice its control), 0.29 at 84 (nine of ten), 0.33
+  at 108 (ten of ten), 0.39 at 244. **No longer to be said**: that the ability is whole by 108 units. **Not yet**:
+  anything about 172, 460 and 756 units beyond their three lives (seven more of each are running). *The latch at
+  the fovea*: **nothing may be said for it**: the still prey is marked and the hunter starves (the latch sets
+  itself; nothing ends a look). The sustained channel is not in the hunter that other things are read on until a
+  build of it lives.
 

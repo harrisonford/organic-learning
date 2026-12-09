@@ -4373,3 +4373,48 @@ steps, and with the ears off the eye driven 0.02 times a second at once (the who
 second). The lives (out/tmp/tick1935.sh room label seed; `organic-hunt13-<one|three>-<standard|latch>-s6..8`;
 out/bench/orient_hunt13.jsonl) start when the paper's lives leave room.
 
+## 66 read (2026-12-09 00:06): the latch marks the still prey, and the eye is held by nothing for minutes; the hunter starves again
+
+Six lives, one slow prey (out/bench/orient_hunt13.jsonl). The three hunters in order.
+
+| the hour, one slow prey | `standard` | `latch` |
+|---|---|---|
+| prey eaten in the hour | 45, 49, 39 | 6, 4, 8 |
+| the store at 60 minutes; minutes empty | 0.75, 0.95, 0.47; 0, 0, 0 | 0.00, 0.00, 0.00; 39, 40, 34 |
+| the longest time the eye was held by a place with no prey near, seconds | 0.5, 0.7, 0.4 | 203, 1,252, 107 |
+| bouts in the hour; metres | 1,430, 1,479, 1,288; 136, 151, 127 | 5,165, 5,580, 4,656; 39, 49, 37 |
+| with a still prey at the gaze, a place stands out (both senses) | 0.04, 0.05, 0.10 | 0.95, 0.77, 0.91 |
+| driven saccades a second, ears off | 0.04, 0.03, 0.04 | 0.68, 0.74, 1.08 |
+| caught a minute at 60 minutes: both senses; ears off | 1.00, 0.81, 0.88; 0.44, 0.38, 0.25 | 0.38, 0.88, 0.50; 0.12, 0.31, 0.00 |
+| the reflex, the neck alone; the eye's model; the eye's map | 0.94, 0.93, 0.92; 0.92, 0.93, 0.91; 0.92, 0.94, 0.95 | 0.87, 0.92, 0.91; 0.96, 0.99, 0.95; 0.84, 0.88, 0.90 |
+
+1. It no longer starves: **fails**, three of three (empty for 34 to 40 minutes; 4 to 8 prey where its twin eats 39
+   to 49).
+2. A still prey the eye was called to is marked: **holds**, three of three.
+3. The map is quiet when nothing has called (no more than three times the driven saccades with the ears off):
+   **fails** (seventeen to twenty-seven times).
+4. It eats more than `standard`: **fails**.
+5. The trap (no hold on nothing over 60 seconds): **fails in every life**; in one the eye was held for 21 minutes.
+6. Nothing unlearned: **holds**.
+
+*Two faults, both mine, one of them in the design's own sentence.* (a) "A new called saccade wipes it and sets it
+again on landing": the sustained cells' own answer calls small saccades to centre what they see, and each of
+those landings set the latch again. The latch was meant to be set by a thing's arrival through movement; as
+written it sets itself. (b) "What ends a look at a thing that neither moves nor leaves is not built": while a
+place stands out the eye makes no saccade of its own, the latch is wiped only by such a saccade, and so nothing
+wipes it. I said this would be read and not prevented by a rule; it is read: the look does not end.
+
+*What this means for section 62's rule, said plainly because I wrote "whatever these say the latch stays in the
+hunter".* Twice now a sustained channel has been put into the hunter and twice the hunter has starved, for
+faults of the build and of the design. A mechanism that is half the animal's is not the animal's mechanism, and
+an animal that cannot eat cannot be used to read anything else. So: **the sustained channel stays in the code
+and stays the next thing to be got right; it is not in the hunter that other experiments are read on until a
+build of it lives.** That hunter is section 62's (`standard`). This is my call under Kris's rule, not his; it is
+said to him.
+
+*Next, in this order.* (1) The fault (a) is corrected in the design: only a saccade called by change or by
+sound sets the latch. (2) For (b), the animals first: what ends a fixation on a thing that stays still (in
+people and monkeys looking freely, how long a fixation lasts and what is taken to end it; in a toad, how long it
+holds a prey that has stopped). The eye of this head already has a rhythm of its own saccades that anything
+standing out silences; whether a still thing at the fovea should silence it is the question, and it is the
+animals' to answer. Then statements, then code, then lives.

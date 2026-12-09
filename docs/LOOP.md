@@ -5336,4 +5336,18 @@ Still Kris's own:
   sentence on size (one rewrite, with the whole curve). Running: paper-people x6, paper-size x14, hunt13 x6,
   liveon-size96 x3; 5.2 GB available. **Next**: the swap at 120 minutes; hunt13 against 66; 756's lives;
   section 65's lives on the corrected hunter; the controllers' seeds; the figures; 6,004 at 240 more.
+- 2026-12-09 00:06 Pulled; both inboxes empty. **Kris (2026-12-08 about 23:15): everyone logs in with his account;
+  he may make the repository private for now** (his to do; the steps and what sharing the account means are in
+  the private access note; docs/START_HERE.md now tells each colleague to start their agent with its own
+  configuration directory and login; one old log line with the machine's private address was cleaned). **The
+  swap on ten lives**: statement 2 holds (five of the six new lives at 0.36 to 0.42 by 120 minutes; the sixth to
+  come). **hunt13 read** (prey record "66 read"): 2 and 6 hold, 1, 3, 4, 5 fail: the latch sets itself (its own
+  cells' small saccades count as arrival) and nothing ends a look (the eye held by nothing for up to 21 minutes);
+  the hunter starves. **My call under 62's rule, said to Kris**: the sustained channel stays in the code and is
+  the next thing to get right, and is not in the hunter other experiments are read on (`standard`) until a build
+  of it lives. Started: 756 units x7 (`organic-paper-size-32x20-s33..39`). Running: paper-people x1,
+  paper-size x21 (172, 460, 756), liveon-size96 x3. **Next**: literature on what ends a fixation on a still
+  thing; the latch's correction (set only by a saccade called by change or sound) with statements; section 65's
+  lives on `standard` (`rests` against `standard`); the larger sizes' readings, then the draft's size paragraph
+  and abstract in one rewrite; the controllers' seeds; the figures; 6,004 at 240 more.
 

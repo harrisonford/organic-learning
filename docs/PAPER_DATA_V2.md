@@ -157,3 +157,10 @@ they run*: at each of the three sizes at least nine of the ten lives are above t
 mean of the ten is within 0.06 of the standard head's 0.39. If a size's mean is outside that, the paper gives
 the curve as the ten lives draw it, whatever its shape.
 
+*The swap on ten lives (00:06; one new life's 120-minute examination not in).* Ears swapped, camera dark, at once /
+10 / 30 / 60 / 120 minutes: the four earlier lives 0.01 to 0.03 at once and 0.40, 0.38, 0.40, 0.41 at 120; the
+new lives at once 0.01 to 0.03, at 60 minutes 0.29, 0.19, 0.21, 0.32, 0.32, 0.02, at 120 minutes 0.36, 0.42,
+0.39, 0.37, 0.37 and one to come. Statement 2 (at least five of six at 0.30 or above by 120 minutes): **holds**
+already. Nine lives of nine read are back between 0.36 and 0.42 two hours after the swap; the tenth was still
+at 0.02 an hour after it.
+
