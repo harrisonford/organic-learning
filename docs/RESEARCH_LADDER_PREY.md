@@ -5185,3 +5185,25 @@ a prey beyond reach that are not followed by a catch.
 If 1 fails (under a quarter), a periphery inside this frame is not worth what it was decided for, and that goes
 back to Kris before anything is built.
 
+### 78 read (09:33): a periphery would have had something to see in half to two thirds of the lost stays, briefly
+
+Three `bare` hunters; stays of a prey within reach not ending in a catch: 30, 43, 19 (ending in a catch: 4, 4, 10).
+
+| from two seconds before the stay to its end | s6 | s7 | s8 |
+|---|---|---|---|
+| the prey moved inside the frame and outside the map at some moment | 0.67 | 0.51 | 0.58 |
+| ... for half a second or more | 0.23 | 0.28 | 0.32 |
+| the prey was never inside the frame | 0.27 | 0.19 | 0.37 |
+| the prey moved on the eye's own map at some moment | 0.63 | 0.63 | 0.63 |
+
+1. **Holds**: in 0.51 to 0.67 of the lost stays a periphery would have had a moving prey to see. Briefly: a
+   third to half a second in the median, and half a second or more in only a quarter to a third of the stays
+   (a saccade here needs 0.2 s of a place standing out before it starts).
+2. **Holds in two of three**: a fifth to over a third were never inside the frame; those are behind or far
+   beside, and no periphery of this camera reaches them.
+And seen beside it: in 0.63 of the lost stays the prey also moved on the eye's fine map at some moment and was
+not caught. A prey half a metre away that moves at 0.3 to 1 m/s crosses 34 to 115 degrees in a second; the eye
+starts 0.2 s after a place stands out and goes to where it stood. So a periphery gives the eye more to go on
+and will not by itself close the last step; that is said before it is built, so that what it does is read for
+what it is (how often the lost prey is looked at, and only then what is caught).
+
