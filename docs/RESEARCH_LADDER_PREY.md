@@ -5849,3 +5849,38 @@ prey) or after four minutes (out/tmp/diag_88.py; `organic-diag88-s<seed>`; out/t
 3. The share of trials with no look in four minutes, each kind, is reported.
 If 1 and 2 hold, the account stands for this examination; if 2 holds and 1 fails, the body's turning is not what
 finds a silent prey here; if 1 holds and 2 fails, the account is withdrawn and the cause is looked for elsewhere.
+
+## 89. The larva's states and the form of its bouts: the literature (2026-12-09 20:04; nothing built)
+
+A search agent ([V] it read the sentence; [V*] seen through an abstract or a secondary page; [S] its synthesis or
+mine). Marques et al. 2020 (Nature, 10.1038/s41586-019-1858-z) is paywalled: only its abstract and figure legends
+were read.
+- **The two states.** "In the exploitation state, the animal inhibits locomotion and promotes hunting, generating
+  small, localized trajectories"; exploration "promotes locomotion and suppresses hunting" [V]. The states last
+  minutes ("typical persistent times of order of minutes", Le Goc et al. 2021 [V]); the dorsal raphe's peak
+  activity "correlate[s] with the duration of exploitation state" [V]; transitions "occur in the absence of prey
+  and are not modulated by starvation", and the triggers "arrive according to a Poisson process during
+  exploration" [V]. Forward swims and routine turns "indicate that the larva is in an exploratory phase" (Scott
+  2020 [V]). No numbers were readable for the bouts' waits, turn share or turn size by state.
+- **Between hunts**: "most fish exposed to prey perform local exploitation", "in the inter-hunt period they mostly
+  perform wandering behaviors", with "a bias towards turning behaviors in Wandering" (Sridhar et al. 2024, PNAS
+  [V]). Fed fish use more low-energy exploring bouts and longer intervals; fed and starved converge over some 40
+  minutes (Johnson et al. 2020 [V]).
+- **A restricted search** is known in the larva after the light goes out: it lasts about two minutes and "larvae
+  turn intensively to the same side" (Horstick et al. 2017 [V]); chains of same-side turns cover "a restricted area
+  more efficiently" (Dunn et al. 2016 [V]). **No paper was found in which a larva turns more after eating a prey**
+  [S].
+- **Elsewhere**: the worm's turning falls over some 35 minutes after its last food (Hills et al. 2004 [V]); a
+  ladybird's giving-up time is 2 s before a catch and 20 s after eating an aphid, set by the size of the last
+  prey (Nakamuta 1985 [V]); "a visible/observable target mitigates the need" for such search (Dorfman et al. 2022
+  [V]).
+- **The width of the eye's field and turning**: the larva sees some 163 degrees with each eye (Easter & Nicola
+  1996, through Dehmelt et al. 2021 [V*]); among birds, wider blind areas went with more head movement in one
+  comparison and not in another (Moore et al. 2013; Fernández-Juricic et al. 2010 [V]); mice, with near-panoramic
+  eyes, still orient by the head (Michaiel et al. 2020 [V]). No number links a field's width to turning in search.
+**What it says for the hunter.** The state cell does what the larva's exploitation state does (small, local
+trajectories; minutes long; the raphe), but the larva's state also comes and goes with no prey, which this cell
+does not. Nothing in the literature gives the state cell a synapse onto the share or size of the body's turns, so
+none is built. The same-side chains of the larva's pair are its way to search a restricted area; in this hunter
+the state cell makes own bouts too rare for them to form (82 read), except in the long searches, where they come
+every seven seconds against the pair's 9.5 s.
