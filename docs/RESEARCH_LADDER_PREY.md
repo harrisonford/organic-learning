@@ -4424,3 +4424,59 @@ because their base carried the whole-map channel. The same four statements, with
 `tires` as the hunter beside: `organic-hunt14-one-<standard|rests>-s6..8` (out/tmp/tick0010.sh room label seed;
 out/bench/orient_hunt14.jsonl); three fast prey when there is room. Nothing else is changed.
 
+## 67. What ends a look, from the animals; the sustained cells mark and do not hold (2026-12-09 00:19; literature, design and statements before any code)
+
+*The literature* (a search agent, generic queries; [V] it read the sentence, [V*] relayed, [S] secondary; I have
+opened none myself).
+
+- *The eye's own saccades do not wait for the fovea to be empty.* In people looking freely the next saccade is
+  most likely 200 to 300 ms after the last, after 100 to 150 ms in which none comes, with a long tail, "1-3
+  discrete samples per second", and the rhythm is a chance process with a dead time, not a clock (Amit et al.
+  2017 [V]). In the two models of it that were read "an autonomous saccade timer initiates saccades after
+  random time intervals" and what is at the fovea can only lengthen the wait (Trukenbrod & Engbert 2014 [V];
+  Nuthmann et al. 2010 [V]); "the durations of some fixations proceed regardless of scene presence" (Henderson
+  & Pierce 2008 [V]). While a thing is held, small saccades go on about once a second from the same generator
+  (Otero-Millan et al. 2008, 2013 [V]). An eye that cannot leave an attractive thing is an infant's under four
+  months (Johnson, Posner & Rothbart 1991 [V]).
+- *A still eye loses a still thing.* A steady image fades in "a few seconds to a minute or more" (Coppola &
+  Purves 1996 [V]); it is the small movements of fixation that bring it back (Martinez-Conde et al. 2002 [V];
+  McCamy et al. 2012, 2014 [V]). This head's eye is perfectly still between its saccades.
+- *Prey fixators.* No duration was found for how long a toad, a mantis or a spider goes on fixing a prey that has
+  stopped. A toad's answer to a dummy that is shown again and again falls by an inhibition that builds
+  (Finkenstaedt & Ewert 1988 [V]). Some jumping spiders finish a stalk on prey that has stopped (Tarsitano &
+  Jackson 1992 [V]).
+- **What this corrects.** I took "a place stands out, so the eye holds" as given and let the sustained cells
+  stand out. In no account read does what is at the fovea hold the gaze without end: **the eye's own timer runs
+  on, and the fovea can only slow it.** The trap of sections 64 and 66 was the eye of an infant.
+
+*The design: the sustained cells mark; they hold nothing and call nothing.* Nothing in the eye's own control
+changes: what calls a saccade, what holds the gaze, when the eye makes a saccade of its own are all as in the
+standard head, computed without the sustained cells. Two things follow by construction, and they are the two
+faults of section 66: a saccade can only be called by a change or a sound, so only such a saccade sets the
+latch; and the eye's own saccades go on at their own times, so a look at a still thing ends when the next one
+comes (the eye's own rhythm here: a hold of about 0.6 s, as it always was). What the sustained cells do:
+**while the latch is on and a dark thing sits in the fixation zone, the map has a place there for the body and
+for the state cell** (the body with `lead` goes to it; the state cell is excited by it). When the eye's own
+saccade takes the gaze away the mark is gone; if the prey moves again the eye is called back and it is set
+again.
+Given: that the cells mark and do not hold. Learned: nothing. **Not built and said**: that what is at the fovea
+lengthens the eye's wait (the models have it; no number was read); the fading of a steady image on a still eye
+(with looks this short it would not be reached); a toad's slow loss of interest in a dummy that never pays.
+
+*The lives.* The three hunters, `standard` and `marks` (the standard hunter with these cells), side by side, one
+slow prey, then three fast prey.
+
+*Stated before any code*, the hour's life and the examination at 60 minutes, one slow prey.
+1. It lives: the store of `marks` above 0.3 in at least two of three, and it eats in its hour at least what
+   `standard` eats less a fifth, in at least two of three.
+2. The eye is the standard eye: with the ears off `marks` makes no more than one and a half times the driven
+   saccades of `standard`, in three of three.
+3. No trap: the eye is never held for more than 10 seconds by a place with no prey near it, in three of three.
+4. A still prey the eye was called to is marked: with a still prey at the gaze a place stands out on at least
+   twice the share of steps of `standard`, in three of three.
+5. It walks up to a prey that rests: `marks` eats more prey in its hour than `standard` in at least two of three.
+6. Nothing unlearned: the reflex with the neck alone at 0.8 or more, the eye's model at 0.85 or more, the eye's
+   map at 0.8 or more, in at least two of three.
+If 1 to 3 hold, the cells go into the hunter and stay, whatever 5 says. If 5 fails, a look of half a second is
+too short for a body that moves in bouts to use, and the part of the animals that would lengthen it (the fovea
+slowing the timer) is what is built next, with its number read first.
