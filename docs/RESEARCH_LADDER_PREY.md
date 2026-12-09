@@ -5084,3 +5084,31 @@ said as such):
 3. When the stay begins the prey is on the eye's map in more than half of the stays, and over the whole stay it
    is on the map in under a third of the steps: it is in view on arrival and then lost to the side.
 
+### 77 read (07:21): it walks in from the side, as often another prey as the one hunted, and is never on the eye's map
+
+Stays of a prey within reach in six minutes: 17, 29, 25; ending in a catch 1, 7, 5.
+
+| stays not ending in a catch | s6 | s7 | s8 |
+|---|---|---|---|
+| the gaze was on that prey in the 5 s before | 0.44 | 0.45 | 0.65 |
+| the body in a bout, or just out of one, at the entry | 0.56 | 0.55 | 0.70 |
+| the prey moving at the entry | 0.75 | 0.82 | 0.60 |
+| on the eye's map at the entry | 0.19 | 0.23 | 0.45 |
+| never on the eye's map during the stay | 0.75 | 0.64 | 0.55 |
+| from the body's heading at the entry: ahead / beside / behind | 0.12 / 0.56 / 0.31 | 0.36 / 0.45 / 0.18 | 0.40 / 0.45 / 0.15 |
+
+The stays that do end in a catch: the gaze had been on that prey in the five seconds before in 12 of 13, and
+the prey came within reach 7 to 22 degrees from the gaze (the median).
+1. **Fails** (more than half in one hunter of three): about half of these prey were not the one the hunter was
+   going to.
+2. **Holds** (0.55 to 0.70), and says less than it seems: the prey is itself moving at that moment in 0.60 to 0.82.
+3. **Fails**: the prey is on the eye's map at the entry in 0.19 to 0.45 of the stays, and in over half it is
+   never on the map at all.
+**What it says, with 75 and 76.** The hunter catches what comes within reach in front of its gaze, and that is
+nearly always a prey it had been looking at. What it loses at arm's length walks in from the side or from
+behind, moving, as often another prey as the hunted one, stops there a second or two outside the eye's field,
+and walks off. Half the prey make no sound when they move, so the ears say nothing of those. The reading for
+the next part stands as in "76 read": this head has no periphery; what an animal's far field gives (a seen
+change anywhere around, coarse, that turns the head) is what is missing, and it is the robot's camera that
+decides what can be given.
+

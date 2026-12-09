@@ -5498,4 +5498,9 @@ Still Kris's own:
   body's heading, was it ever on the eye's map during the stay; (b) hunt18 against 74 at about 08:25;
   (c) **question for Kris: the robot's camera and its field of view** (a wide coarse periphery would be the
   animal's answer; nothing built before he says). Running: hunt18 x18.
+- 2026-12-09 07:21 **77 read**: the prey lost at arm's length walks in from the side or behind, moving, half the
+  time another prey than the hunted one, and in over half of the stays is never on the eye's map; the stays
+  that end in a catch are of a prey looked at before, entering near the gaze. Nothing built. **Waiting**:
+  hunt18 x18 (about 08:25) against 74. **For Kris**: the camera's field of view / a coarse periphery; whether
+  the marking cells stay; whether the stage-1 head gets the floor.
 
