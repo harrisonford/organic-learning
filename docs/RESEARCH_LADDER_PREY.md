@@ -5068,3 +5068,19 @@ few sites, outside the fine map: what a retina's periphery and the colliculus's 
 animal's answer, and it depends on the robot's camera (its field of view is one of the open questions for
 Kris). Nothing is built until (a) is read and he has said which camera.
 
+## 77. Which prey stands at arm's length, and how it came there (2026-12-09 07:17; expectations before the reading)
+
+The same three adults and rooms (out/tmp/diag_77.py). For each stay of a prey within reach: whether the gaze
+had been on that prey in the five seconds before; whether the hunter's own bout or the prey's own move brought
+it within reach; where it stands from the gaze when the stay begins and in how much of the stay it is on the
+eye's map (within 30 degrees to the side and 20 in height of the gaze); where it stands from the body's heading.
+
+*Expected, written before it runs* (after eight expectations out of eight wrong today, these are guesses and are
+said as such):
+1. In more than half of the stays it is a prey the gaze was on in the five seconds before: the one the hunter
+   was going to.
+2. In more than half of the stays the body is in a bout or just out of one when the prey comes within reach: the
+   hunter arrives, the prey does not wander up.
+3. When the stay begins the prey is on the eye's map in more than half of the stays, and over the whole stay it
+   is on the map in under a third of the steps: it is in view on arrival and then lost to the side.
+
