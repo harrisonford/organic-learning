@@ -5161,3 +5161,27 @@ The periphery is to be built inside the present camera's frame (about 114 by 80 
 map reads 60 by 40): coarse sites, seen change only, that turn the head. Its design, with what the animals have
 and the statements, is the next section, before any code.
 
+## 78. The periphery: what the camera's frame holds that the eye's map does not read (2026-12-09 09:29; a reading before the design, expectations first)
+
+The camera (80 degrees high, 264 by 144 points) sees 57 degrees to each side of where the head points and 40 up
+and down. The eye's map reads 30 to each side of the gaze and 20 up and down, and the gaze moves 26 and 20
+inside the frame. So at any moment a band of the frame lies outside the map: up to 83 degrees from the gaze on
+one side when the eye is turned to the other. A seen change there is what a periphery would give; a prey at
+rest gives none (this eye sees change), and what is behind the head (beyond 57 degrees) no camera of this
+kind sees.
+
+Before the design, what such a periphery could have seen of the prey lost at arm's length (the three `bare`
+adults kept from hunt18, the hunter as it stands since today; three fast prey, both senses, not learning, two
+rooms of three minutes; out/tmp/diag_78.py). For each stay of a prey within reach that does not end in a catch,
+from two seconds before it begins to its end: whether the prey was ever inside the camera's frame and outside
+the eye's map while it moved (a seen change in the periphery), and for how long; and the same for the looks on
+a prey beyond reach that are not followed by a catch.
+
+*Expected, written before it runs* (guesses, as today's have been):
+1. In at least half of the stays not ending in a catch the prey moved inside the frame and outside the map at
+   some moment: a periphery would have had something to see.
+2. In at least a quarter of them it was never inside the frame at all in that time (behind or far beside): no
+   periphery of this camera would help those.
+If 1 fails (under a quarter), a periphery inside this frame is not worth what it was decided for, and that goes
+back to Kris before anything is built.
+
