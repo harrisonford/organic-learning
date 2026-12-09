@@ -5285,3 +5285,50 @@ Three `bare` adults with the far cells on, six minutes each (out/tmp/diag_79.py,
 - **(c) holds**: the longest hold on a place with no prey near 0.5, 0.9, 0.8 s.
 The lives of section 79 are started on this build (`organic-hunt19-<bare|far>-s6..8-<a|b>`, out/tmp/tick1000.sh).
 
+### 79 read (11:30): the far cells are in the hunter; with them it catches less of what is within reach
+
+Six lives a kind (two from each adult), three fast prey, an hour (out/bench/orient_hunt19.jsonl). No hunter was
+ever empty; the lowest store at the hour is 0.60.
+
+| | `bare` (six lives) | `far` (six lives) |
+|---|---|---|
+| prey eaten in the hour | 65, 70, 81, 83, 88, 98 (median 82) | 66, 71, 76, 83, 90, 95 (median 79.5) |
+| stays within reach ending in a catch, pooled | 126 of 504: 0.25 | 106 of 559: 0.19 |
+| looks on a prey beyond reach caught within 5 s, pooled | 348 of 1,867: 0.19 | 210 of 1,776: 0.12 |
+| caught a minute in the examinations, both senses | 1.38 to 2.12 (mean 1.84) | 0.94 to 1.62 (mean 1.37) |
+| ... ears off | 0.44 to 1.25 (mean 0.81) | 0.62 to 1.25 (mean 1.04) |
+| called saccades a second | 0.92 to 1.59 | 1.14 to 1.84 |
+| longest hold on nothing (s) | 0.8 to 0.9 | 0.8 to 2.3 |
+| the reflex, neck alone | 0.86 to 0.95 | 0.72, 0.85, 0.89, 0.91, 0.92, 0.96 |
+| the eye's model / the eye's map | 0.89 to 0.94 / 0.99 to 1.03 | 0.91 to 0.95 / 1.05 to 1.09 |
+
+1. **Holds**: it lives (six of six above 0.3, none empty).
+2. **Holds** (five of six at 0.8 or more for the reflex; the eye's model six of six). Seen with it and not stated:
+   one reflex at 0.72, and the eye's map reads 1.05 to 1.09 in all six where `bare` reads 0.99 to 1.03. To be
+   read (below).
+3. **Holds**: no hold above 2.3 s.
+4. **Fails**: of the stays within reach, 0.19 end in a catch with the far cells against 0.25 without.
+5. **Fails, by little**: the median eaten is 79.5 against 82.
+By what was set to decide (built right; 1 to 3), **the far cells stay in the hunter**. What is found: the hunter
+with a periphery makes more saccades, catches more by sight alone, and catches less of what it has near and of
+what it has just looked at. Section 79 said beforehand where this build departs from the animals; the reading
+that follows asks which of those costs it.
+
+## 80. What the far cells' calls do to the gaze (2026-12-09 11:30; expectations before the reading)
+
+Three `far` adults kept from hunt19, three fast prey, both senses, not learning, two rooms of three minutes
+(out/tmp/diag_80.py). For every called saccade: whether the far cells called it (the strongest site when it
+starts is an edge site with a far cell above the standing-out level); where the gaze was before (on a prey:
+within 10 degrees of one; whether that prey was within reach) and where it is 0.4 s after; whether a prey was
+in fact moving on that side inside the frame and outside the map.
+
+*Expected, written before it runs*:
+1. More than a third of the saccades the far cells call start with the gaze on a prey.
+2. Of those, more than half end with the gaze on no prey: a prey in hand given up for a thing to the side that
+   one step does not reach.
+3. In at least half of the far cells' calls a prey was moving on that side (the call was true).
+4. After a far call from a gaze on no prey, a prey is inside the eye's fine map 0.4 s later in more than half
+   (the step brings the thing into the map), and within 10 degrees of the gaze in under a third.
+If 1 and 2 hold, what this build lacks is what holds an animal on the prey it is taking while others move at
+the side (the fixation zone against the far field; the state of hunting), and that is the next literature.
+
