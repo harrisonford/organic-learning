@@ -1,6 +1,6 @@
 """Figures of the emergence paper (docs/paper/DRAFT_EMERGENCE.md): black, few things, big labelled points.
     .venv/bin/python docs/paper/fig_emergence.py
-Numbers are those of docs/PAPER_DATA_V2.md (the standard head of 2026-12-06; draft 2, 2026-12-07); the size figure reads the lives' logs."""
+Numbers are those of docs/PAPER_DATA_V2.md (the standard head of 2026-12-06; draft 2, with the further lives of 2026-12-09); the lives' figures read their logs."""
 import ast, glob, os, re
 
 import matplotlib
@@ -39,28 +39,49 @@ ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylab
 ax.yaxis.grid(True, color=FAINT, lw=1); ax.set_axisbelow(True)
 save(fig, "fig_ladder.png")
 
-# 2. seven lives: gaze on the talker with the camera dark, and the control
+# 2. twenty-three lives: gaze on the talker with the camera dark, and the control (the first seven as in draft 2; the
+#    sixteen further lives of 2026-12-08/09 read from their logs: docs/PAPER_DATA_V2.md, "More lives behind the headline numbers")
+def _read(f):
+    o = {}
+    for l in open(f, errors="replace"):
+        m = re.match(r"\[ *\d+s\] (.*?) (\{.*\})$", l.strip())
+        if m:
+            try:
+                o[m.group(1)] = ast.literal_eval(m.group(2))
+            except Exception:
+                pass
+    return o
+_C = "control: camera dark, ears in another room"
 dark, ctrl, born = [0.41, 0.33, 0.38, 0.44, 0.35, 0.40, 0.38], [0.10, 0.07, 0.06, 0.08, 0.05, 0.07, 0.10], [0.13, 0.12, 0.10, 0.14, 0.10, 0.07, 0.12]
-fig, ax = plt.subplots(figsize=(9.5, 5.5))
-x = np.arange(7)
-ax.scatter(x, dark, s=260, color=BLUE, zorder=3, label="camera dark: by ear alone")
-ax.scatter(x, ctrl, s=260, color=MUTED, zorder=3, label="control: another room's sound")
-ax.scatter(x, born, s=90, color=FAINT, edgecolor=MUTED, zorder=2, label="at birth")
+more = [f"out/bench/orient_gaze_std4_s{k}.log" for k in range(14, 20)] + [("out/bench/orient_gaze_std4_s33.log" if k == 33 else f"out/bench/orient_gaze_size4_16x10_d32_s{k}.log") for k in range(30, 40)]
+for f in more:
+    r = _read(f)
+    dark.append(r["camera dark"]["gaze_on_talker"]); ctrl.append(r[_C]["gaze_on_talker"]); born.append(r["born"]["gaze_on_talker"])
+fig, ax = plt.subplots(figsize=(12, 5.5))
+x = np.arange(len(dark))
+ax.scatter(x, dark, s=200, color=BLUE, zorder=3, label="camera dark: by ear alone")
+ax.scatter(x, ctrl, s=200, color=MUTED, zorder=3, label="control: another room's sound")
+ax.scatter(x, born, s=70, color=FAINT, edgecolor=MUTED, zorder=2, label="at birth")
 for i in x:
     ax.plot([i, i], [ctrl[i], dark[i]], color=FAINT, lw=2, zorder=1)
-ax.set_ylim(0, 0.6); ax.set_xticks(x); ax.set_xticklabels([f"life {i + 1}" for i in x]); ax.set_ylabel("share of talk time with the gaze on the talker")
-ax.legend(frameon=False, loc="upper right", fontsize=13)
+low = int(np.argmin(dark))
+ax.annotate("a poor childhood", (low, dark[low]), (low - 0.3, 0.24), color=MUTED, fontsize=12, ha="right", arrowprops=dict(arrowstyle="-", color=MUTED))
+ax.set_ylim(0, 0.6); ax.set_xticks(x); ax.set_xticklabels([str(i + 1) for i in x]); ax.set_xlabel("life"); ax.set_ylabel("share of talk time with the gaze on the talker")
+ax.legend(frameon=False, loc="upper right", fontsize=13, ncol=3)
 save(fig, "fig_dark.png")
 
-# 3. ears swapped: the gaze in the dark at the ages examined
+# 3. ears swapped: the gaze in the dark at the ages examined, ten lives (std4_s10..19, read from their logs)
 ages = ["before", "at once", "10", "30", "60", "120 min"]
-S = [[0.44, 0.01, 0.01, 0.02, 0.19, 0.40], [0.35, 0.02, 0.02, 0.02, 0.32, 0.38], [0.40, 0.01, 0.02, 0.02, 0.36, 0.40], [0.38, 0.03, 0.02, 0.02, 0.25, 0.41]]
+S = []
+for k in range(10, 20):
+    r = _read(f"out/bench/orient_gaze_std4_s{k}.log")
+    S.append([r["camera dark"]["gaze_on_talker"]] + [r[f"ears swapped: {a}"]["gaze_on_talker"] for a in ("at once", "after 10 min", "after 30 min", "after 60 min", "after 120 min")])
 fig, ax = plt.subplots(figsize=(9.5, 5.5))
-ax.axhspan(0.05, 0.10, color=FAINT, zorder=0)
-ax.text(5.05, 0.075, "controls", color=MUTED, fontsize=12, va="center")
-for s, c in zip(S, (BLUE, ORANGE, GREEN, MUTED)):
-    ax.plot(range(6), s, color=c, lw=2.5, zorder=2)
-    ax.scatter(range(6), s, s=200, color=c, zorder=3)
+ax.axhspan(0.05, 0.11, color=FAINT, zorder=0)
+ax.text(5.05, 0.08, "controls", color=MUTED, fontsize=12, va="center")
+for sv in S:
+    ax.plot(range(6), sv, color=BLUE, lw=1.8, alpha=0.55, zorder=2)
+    ax.scatter(range(6), sv, s=130, color=BLUE, zorder=3)
 ax.axvline(0.5, color=MUTED, lw=1, ls="--"); ax.text(0.55, 0.47, "ears swapped", color=MUTED, fontsize=13)
 ax.set_ylim(0, 0.5); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on the talker, camera dark")
 save(fig, "fig_swap.png")
@@ -97,7 +118,9 @@ def read(f):
             except Exception:
                 pass
     return o
-pts = {244: (dark, ctrl)}
+pts = {}  # (2026-12-09) every size on the same ten lives (seeds 30..39); the standard head's own tenth is the life of seed 33
+_r33 = read("out/bench/orient_gaze_std4_s33.log")
+pts[244] = ([_r33["camera dark"]["gaze_on_talker"]], [_r33["control: camera dark, ears in another room"]["gaze_on_talker"]])
 for f in sorted(glob.glob("out/bench/orient_gaze_size4_*_s*.log")):
     r = read(f)
     if "control: camera dark, ears in another room" in r and "size" in r:
@@ -106,12 +129,18 @@ for f in sorted(glob.glob("out/bench/orient_gaze_size4_*_s*.log")):
 if len(pts) > 1:
     fig, ax = plt.subplots(figsize=(9, 5.5))
     for u, (d, c) in sorted(pts.items()):
+        if u in (76, 92, 96, 100):  # the four sizes with one part grown alone are in the table, not in this figure
+            continue
         ax.scatter([u] * len(d), d, s=200, color=BLUE, zorder=3); ax.scatter([u] * len(c), c, s=200, color=MUTED, zorder=2)
     later = [0.37, 0.44, 0.47]  # the 2,740-unit adults after two hours more of life (docs/PAPER_DATA_V2.md, the sizes)
+    later6 = [0.36, 0.44, 0.47]  # the 6,004-unit adults after four hours more (2026-12-09)
     ax.scatter([2740] * 3, later, s=200, facecolor="none", edgecolor=GREEN, lw=2.5, zorder=4)
-    ax.scatter([], [], s=200, color=BLUE, label="camera dark, after the hour of life"); ax.scatter([], [], s=200, color=MUTED, label="control")
-    ax.scatter([], [], s=200, facecolor="none", edgecolor=GREEN, lw=2.5, label="2,740 units after two hours more")
+    ax.scatter([6004] * 3, later6, s=200, facecolor="none", edgecolor=GREEN, lw=2.5, zorder=4)
     main = [u for u in sorted(pts) if u not in (76, 92, 96, 100)]
+    ten = [u for u in main if len(pts[u][0]) >= 10]
+    ax.plot(ten, [float(np.mean(pts[u][0])) for u in ten], color=BLUE, lw=2.5, zorder=2)  # the mean of the ten lives at each size
+    ax.scatter([], [], s=200, color=BLUE, label="camera dark, after the hour of life"); ax.scatter([], [], s=200, color=MUTED, label="control")
+    ax.scatter([], [], s=200, facecolor="none", edgecolor=GREEN, lw=2.5, label="the two largest, after two and four hours more")
     ax.set_xscale("log"); ax.set_xticks(main); ax.set_xticklabels([f"{u:,}" for u in main], rotation=40, ha="right"); ax.minorticks_off()
     ax.set_ylim(0, 0.6); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=12, loc="upper left")
     save(fig, "fig_size.png")

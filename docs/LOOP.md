@@ -5401,4 +5401,12 @@ Still Kris's own:
   out/bench/orient_hunt16.jsonl). Running: hunt16 x12, paper-people s33 (its swap's last age). **Next**: hunt16
   against 68; what at the fovea lengthens the eye's wait (literature, then statements); the controllers' seeds;
   the figures on the new numbers; what in seed 34's room teaches badly.
+- 2026-12-09 03:23 The Doc's head note and dateline say 2026-12-09 (one more guarded batch by the subagent; nothing
+  left). **Three figures redrawn on the new numbers** (docs/paper/fig_emergence.py, which now reads the lives'
+  logs: fig_dark with the twenty-three lives and the poor childhood marked, fig_swap with the ten lives, fig_size
+  with every size on the same ten lives, its mean line, and the two largest heads after more life; the four
+  side sizes are in the table and no longer in the figure). A subagent is putting the three in the team's
+  figures folder under new names ("BORRADOR 2 (2026-12-09) - ..."); the Doc's embedded images are still draft
+  1's and are Kris's to replace. Running: hunt16 x12, paper-people s33. **Next**: hunt16 against 68; the fovea
+  lengthening the eye's wait; the controllers' seeds; what in seed 34's room teaches badly.
 
