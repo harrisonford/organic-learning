@@ -5427,4 +5427,19 @@ Still Kris's own:
   state): **next design, statements before code: the body's stage keeps the bearing of the place that called it
   for a few seconds, in its own frame, worked off by the turns it feels**; a diagnostic first (how long a resting
   prey stays where its mark was; how many bouts the body needs). Running: hunt16 x12, paper-base x10.
+- 2026-12-09 04:59 Pulled; inboxes empty; all healthy. **hunt16 read (prey record "68 read")**: the hunter as it
+  stands lives among three fast prey (twelve of twelve never empty); the need's synapses onto the body do there
+  what they did not with one slow prey (rests fed, goes hungry, three of three); statements 1, 2, 4, 5 hold, 3
+  fails for `now` in one hunter (one hold of 13 s on nothing, not seen again in six minutes of examination).
+  **The controllers on the rooms of the ten standard lives** (PAPER_DATA_V2): classical 0.45, network 0.43,
+  linear 0.41, head 0.39, oracle 0.67; statement 1 holds, 2 fails by the letter (0.067 once); the draft's
+  paragraph, table and abstract sentence carry the ten; `organic-paper-base-s30..39` running for statement 3
+  (seed 33's rooms). **The Doc is one edit behind the draft** (the controllers' passage): sync after the
+  30..39 rows are read. **Prey record 70 (diagnostic, expectations first, measure checked)**: a look on a prey
+  beyond reach lasts a third of a second; a body walking to the place kept would be within reach in 0.79 to 0.90
+  of looks, standing still 0.08 to 0.15, the hunter catches 0.07 to 0.08: **the hunter lacks the place kept for
+  a second or two**. A literature search is out on the circuit that keeps a place (colliculus quasi-visual and
+  delay cells, updating by own movement, frog and larva tectum). **Next**: that circuit's design with
+  statements before code; controllers 30..39 against statement 3, then the Doc; what in seed 34's room
+  teaches badly.
 
