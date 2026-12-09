@@ -5413,4 +5413,11 @@ Still Kris's own:
   connector's file reference, sizes equal to the local files; named "BORRADOR 2 (2026-12-09) - Figura 2 / 3 / 5
   ..."). The set of 2026-12-07 for those three figures is still there beside them, superseded (not moved, not
   trashed: Kris's to say, or to an "anteriores" subfolder). The Doc's embedded images remain draft 1's.
+- 2026-12-09 04:06 Pulled; both inboxes empty. Nothing ended (hunt16 is at ten minutes; the poor childhood's swap ends
+  at 0.37 by 120 minutes, as the other ten). Started for the paper: **the typical controllers on the head's own
+  examination rooms** (`organic-paper-base-s10..19`, out/tmp/paper_base.sh; three statements in PAPER_DATA_V2
+  first); seeds 30..39 after. A literature search is out for the one number the next part of the eye needs (by
+  how much what is at the fovea lengthens a fixation). Running: hunt16 x12, paper-base x10. **Next**: hunt16
+  against 68; the controllers' rows against their statements, then the draft's sentence on them; the fovea's
+  number, then statements and code; what in seed 34's room teaches badly.
 
