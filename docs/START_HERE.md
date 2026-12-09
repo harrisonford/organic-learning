@@ -23,7 +23,11 @@ larger one without anyone changing how they work.
 3. On the machine, run `herdr`. It attaches you to the workspace that is always running there: a terminal with
    tabs, one of them yours, where your agent runs and where the other people's agents can be seen and written to.
    (From your own computer, `herdr --remote <account>@<host>` does the same if you have herdr installed.)
-4. In your tab, start your agent (Claude Code: `claude`; Codex: `codex`) in your own copy of the repository (see 4).
+4. In your tab, start your agent in your own copy of the repository (see 4), **with its own configuration
+   directory and logged in with your own account**, so that it runs on your subscription and does not carry
+   anyone else's memory or connected services:
+   `CLAUDE_CONFIG_DIR=~/work/<your-handle>/.claude claude` (then `/login`), or
+   `CODEX_HOME=~/work/<your-handle>/.codex codex` (then log in).
 
 If any step fails, say so to Kris; do not change the machine's SSH, network or system packages.
 
@@ -47,6 +51,7 @@ The central loop works in `~/organic-learning`. **Do not edit that tree.** Make 
 ```
 mkdir -p ~/work/<your-handle> && cd ~/work/<your-handle>
 git clone https://github.com/harrisonford/organic-learning.git && cd organic-learning
+git config user.name "<your-handle>" && git config user.email "<your-handle>@users.noreply.github.com"   # your commits under your handle
 ln -s ~/organic-learning/.venv .venv              # the same Python
 mkdir -p out/bench out/tmp && ln -s ~/organic-learning/out/heads out/heads   # the kept heads, to read, never to write
 ```
