@@ -1364,3 +1364,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   own turns persist in this hunter (its own bouts are too rare, 10 to 30 s apart, for the side's persistence to
   show).
 
+- **2026-12-09 17:58 (prey record "83 read").** *Stage 2a, where prey are scarce*: **may be said**: the hunter as it
+  stands (with the far cells and the larva's own-bout circuit) lives in the room with one slow prey (ten lives:
+  the store above half at the hour in all ten, never empty, nothing unlearned), and **with the larva's
+  own-bout circuit it eats a fifth less than with the old rule** (median 46 against 59 in the hour; lower for
+  each of the three adults, the copies crossing once; rank test p = 0.0004), the two alike in two-minute
+  examinations from the room's middle. **To be said with it**: ten lives a kind are copies of three adults;
+  the circuit stays (a real mechanism, built right). **Not yet**: why (section 84 reads it).

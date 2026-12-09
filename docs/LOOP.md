@@ -5654,8 +5654,16 @@ Still Kris's own:
   own bouts are a circuit now, the memory and far cells added). All healthy. **hunt22 read (prey record "83
   read")**: the hunter as it stands lives where prey are scarce (store 0.54 or more at the hour, ten of ten; never
   empty; nothing unlearned; no hold over 1.2 s), and **with the larva's own-bout circuit it eats a fifth less than
-  with the rule** (median 46 against 59, every copy of each adult below every copy with the rule; p = 0.0004),
+  with the rule** (median 46 against 59, lower for every adult, the copies crossing once (s6: 55 against 54); p = 0.0004),
   while in the two-minute examinations the two eat alike. The circuit stays (built right, nothing unlearned).
   **Running**: section 84's reading of where the loss comes from (`organic-diag86-<now|rule>-s6..8-<a|b>`,
   out/tmp/diag_86.py, thirty minutes of life each; expectations committed before it: the straighter own bouts
   carry the body to the floor's edge, and the prey is found later).
+- 2026-12-09 18:15 **84 read**: the walk with the larva's own bouts is no more at the floor's edge and is stopped
+  there no more (0.44 against 0.42 of the life; 8.7 against 9.2 stops a minute), and the first look comes no
+  later: **the edge account is withdrawn**. The loss did not show in half-hour lives (140 against 147; not
+  powered to see a fifth). What eats the time is search, with a long tail (50 s on average from the prey's return
+  to the first look, two minutes or more one time in ten). A claim of 17:58 corrected ("every copy below every
+  copy": s6's copies cross once). **Running**: seven more adults (`organic-adult-prey3f-s9..15`, section 85's
+  rule for using them stated first; about 18:50 and 19:05) and section 86's lives on ten adults, one copy each
+  (`organic-hunt23-<now|rule>-s<seed>`, out/tmp/tick1814.sh; s6..8 started, the rest when their adults pass).

@@ -5680,9 +5680,9 @@ empty.
 3. **Holds** (1.2 s at most).
 4. **Read** (4,323 pairs): 0.52 to the same side; no persistence, as "82 read" said it might be (own bouts come
    further apart than the pair's dwell).
-5. **`now` eats less**: median 46 against 59, every adult's copies below every copy of the same adult with the
-   rule (s6 46 to 55 against 54 to 70; s7 45 to 52 against 59 to 78; s8 42 to 46 against 54 to 59); rank test
-   p = 0.0004. **In the examinations (two-minute stretches from the room's middle) the two eat alike**; the loss
+5. **`now` eats less**: median 46 against 59; by adult, s6 46 to 55 against 54 to 70 (one copy each way across:
+   55 above 54), s7 45 to 52 against 59 to 78, s8 42 to 46 against 54 to 59; rank test p = 0.0004. (Written first
+   at 17:58 as "every copy below every copy", which s6 does not bear out; corrected 18:14.) **In the examinations (two-minute stretches from the room's middle) the two eat alike**; the loss
    is in the long life.
 **What stands.** The hunter as it stands (`now`) lives where prey are scarce. The larva's own-bout circuit stays
 (a real mechanism built as designed; no harm to what was learned), and it costs here: a fifth of the food. Where
@@ -5715,3 +5715,54 @@ to the first look (the gaze within 10 degrees of the prey) and from it to the ca
    look to the catch takes about as long (within a fifth).
 If 2, 3 and 5 hold, the account stands: the loss is in the search, by the body's straighter own bouts in a closed
 floor seen through a narrow camera. If 2 or 5 fail, the account is withdrawn and the loss is looked for elsewhere.
+
+## 85. More adults to start hunters from (2026-12-09 18:01; the rule for using them, before they are raised)
+
+Every hunter so far starts from one of three adults (`prey3f_s6..8`, raised 2026-12-06 18:09 in the prey room with
+the eye's fields: out/tmp/tick1822.sh `prey`), so ten lives a kind are ten copies of three. Seven more adults are
+raised by the same command (`prey3f_s9..15`, `organic-adult-prey3f-s<seed>`, logs out/bench/orient_gaze_prey3f_s*.log),
+on today's code: since 2026-12-06 the changes to the head and the rooms are options left off in this command, but
+some shared lines were rewritten (the body that can move, the room's draws), so the new adults are not claimed to be
+the old build; a seed names a life. *Stated before they are raised:* an adult starts hunters if its row "lived with
+eyes and ears, tested with both" shows the reflex at 0.85 or more, the eye's model at 0.85 or more and the gaze on a
+buzzing prey at 0.2 or more (the three old ones: 0.95 to 0.96, 0.93 to 0.95, 0.30 to 0.42); every adult that passes
+is used, none is chosen by how it hunts. Then a kind's ten lives come from ten adults, one copy each.
+
+### 84 read (18:14): the walk with the larva's bouts is no more at the edge; the account is withdrawn, and the loss did not show in half an hour
+
+Six lives a kind (three adults, two copies), thirty minutes each as the life is (out/tmp/diag_86.jsonl).
+| | `rule` | `now` |
+|---|---|---|
+| own bouts' mean turn size (degrees); share with no turn | 22.6; 0.09 | 12.0; 0.39 |
+| share of the life within 0.3 m of the floor's edge, pooled | 0.42 | 0.44 |
+| bouts stopped at the edge a minute, pooled (steps) | 9.2 | 8.7 |
+| the prey in the camera's frame, share of its time up | 0.23 | 0.23 |
+| from the prey's return to the first look (s): median; mean; a tenth over | 10.8; 50.0; 135 | 7.8; 50.9; 165 |
+| from the first look to the catch (s): median; mean | 11.3; 14.2 | 10.8; 16.3 |
+| prey eaten in the half hour (six lives) | 14, 24, 24, 24, 25, 35 (147) | 17, 20, 23, 25, 27, 28 (140) |
+1. **Holds** (the reading sees the two forms as built).
+2. **Fails**: 1.06 times, not 1.3. 3. **Fails**: no more stops at the edge. 4. Alike. 5. **Fails**: the first look
+   comes no later (rank test p = 0.29); the catch after it takes as long (p = 0.69).
+Statements 2 and 3 are properties of the walk and do not need the loss to show; they fail, so **the account is
+withdrawn**: the larva's straighter own bouts do not carry this body to the edge of its floor more than the rule's.
+And **the loss itself did not show** in these lives (140 against 147); six against six over half an hour cannot
+see a fifth (it would be about one standard error), so this neither confirms nor denies hunt22.
+What the reading does show: **what the hunter eats here is set by its search**, whose time has a long tail (from
+the prey's return, which takes 1 to 4 s, the first look comes after 50 s on average, after more than two minutes
+one time in ten, after seven to nine minutes at the longest), while the catch after a look takes some 11 s. A
+fifth less food is a fifth longer search on average, which a few long searches can make.
+Next (section 86): the loss read again on ten adults, one copy each, paired by adult, before any account is sought.
+
+## 86. The loss on ten adults (2026-12-09 18:14; statements before the lives)
+
+hunt22 found the loss on copies of three adults; the half-hour reading could not see it. Section 85's seven new
+adults that pass its rule, with `prey3f_s6..8`, give up to ten adults; each lives an hour as `now` and as `rule`,
+one copy each, side by side, in the room with one slow prey, exactly as hunt22 (out/tmp/tick1814.sh,
+`organic-hunt23-<now|rule>-s<seed>`, out/bench/orient_hunt23.jsonl).
+*Stated before any runs:*
+1. **The loss**: paired by adult, `now` eats less than `rule` in the hour (Wilcoxon signed-rank, one-sided,
+   p < 0.05). If it fails, hunt22's loss is said to belong to its three adults and their rooms, not to the circuit.
+2. Section 83's statements 1 to 3 again, each kind (store above 0.3 at the hour in at least seven; nothing
+   unlearned in at least eight; no hold on nothing above 10 s).
+3. With fewer than eight adults passing section 85's rule, statement 1 is reported and not taken as decisive.
+Whatever 1 says, the circuit stays; what 1 decides is whether its cost is sought further.
