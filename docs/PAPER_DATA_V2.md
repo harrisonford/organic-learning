@@ -295,3 +295,19 @@ without seed 33.
 Over the twenty sets of rooms: cross-correlation 0.45, the head 0.38 (0.39 without the poor childhood). The
 draft's paragraph on the controllers says both tens.
 
+*What made the poor childhood: the room, the head, or chance (08:27; stated before the lives run).* Seed 33's life
+is half an hour with eyes in room 33 and half an hour with eyes and ears in room 34; no other life has its ears'
+half hour in room 34 (seed 34 only looks there, ears off). Four lives of the standard head, an hour each
+(`organic-paper-room-<ears' room>-s<seed>`, out/tmp/paper_room.sh; `EARS_ROOM` in experiments/orient_gaze.py
+names the room of the second half hour, by default seed + 1): seed 33 with room 34 again; seed 33 with room 36
+(where seed 35's ears learned well: 0.40); seed 35 with room 34; seed 35 with room 36 again.
+1. **If the room teaches badly** (what I expect, from the low agreement of the sound map with the head in that
+   life): both lives with ears in room 34 end under 0.25 in the dark and both lives with ears in room 36 end
+   above 0.30.
+2. If instead seed 33 is low in both rooms and seed 35 good in both: it is what that head brought from its
+   first half hour (its eyes' room, or its birth).
+3. If seed 33 with room 34 is above 0.30 this time: the same seed does not repeat a life, and one life in
+   twenty-three was poor by chance; then only that can be said.
+Whatever comes out is for the record; the paper's sentence ("one poor childhood, mended by more life") does not
+wait on it, and if the room is the cause the paper says which room and why.
+

@@ -300,7 +300,10 @@ if __name__ == "__main__":
                 test(f"ears' life: dark at {a:g} min", h, res, vision=False)
                 keep(f"ears{a:g}", h)
         else:
-            live(h, Room(SEED + 1), EARS_MIN)
+            # (2026-12-09; docs/PAPER_DATA_V2.md, the poor childhood) EARS_ROOM: the room of the half hour with ears, if
+            # not the usual one (seed + 1); for reading whether a room or a head made a poor life
+            live(h, Room(int(E("EARS_ROOM", SEED + 1))), EARS_MIN)
+            res["ears_room"] = int(E("EARS_ROOM", SEED + 1))
     keep("adult", h)
     test("lived with eyes and ears, tested with both", h, res)
     if getattr(h, "store", None) is not None:
