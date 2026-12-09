@@ -174,7 +174,7 @@ Each rule uses only what is present at the connection it changes; none sends an 
 | the sound map `A` (32 x 30) | while the eye is at rest and one place in view stands out as something sounds: `A <- A + 0.02 x s v' - 0.0005 x A`, with `s` the direction cells and `v` the sharpened locus's bearing, written in the head's columns by where the eye was when it saw it | what is seen changing while it sounds |
 
 The first and the third rows are old ideas put to work: the copy of a command that foretells what the movement
-will do to the senses (von Holst & Mittelstaedt 1950), and a gaze-holding reflex taught by the slip that its
+will do to the senses (von Holst & Mittelstaedt 1950), and a gaze-stabilising reflex taught by the slip that its
 own command leaves (Munoz & Wurtz 1995, J Neurophysiol 73:2313 (the colliculus's burst and build-up cells). Miles & Lisberger 1981), in the form of a rule that removes what the command still has in
 common with the slip (Dean, Porrill & Stone 2002).
 
@@ -413,7 +413,7 @@ of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what wa
 | kind of system | needs labels | needs reward | adapts while it runs | reported |
 |---|---|---|---|---|
 | engineered localisation and tracking (LOCATA challenge, real room; Evers et al. 2020) | no | no | no | mean azimuth error 7-16 degrees with a binaural array, 0.7-9 with 12 microphones |
-| network on binaural cues plus a head turn (Ma, May & Brown 2017) | yes | no | no | 95-96% of sources within 5 degrees, simulated rooms |
+| network on binaural cues plus a head turn (Ma, May & Brown 2017) | yes | no | no | 95-96% of sources within 5 degrees; 1-3 talkers, through impulse responses measured in real rooms |
 | deep networks on the real-room recordings we also use (DCASE 2023 task 3, STARSS23) | yes | no | no | localisation error 20.5 degrees (audio-only baseline), 11-13 (best audio-only and audiovisual entries); F-score at 20 degrees 29% and 63-64% |
 | reinforcement learning of gaze (Lathuilière et al. 2019) | no | yes (faces in view, more when a speaker is among them) | not tested | in simulation 48% above one hand-made policy on its reward (21% above the best; 11% on recorded data), about 150,000 steps |
 | a sound-to-movement map taught by a face detector on a humanoid head (Hörnstein et al. 2006) | labels first, then sight as teacher | no | small changes claimed; no swap tested | under 1 to 6 degrees |
@@ -422,8 +422,8 @@ of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what wa
 
 The closest relative is the owl model of Rucci and colleagues: the same ingredients (a camera, two microphones, a
 map aligned by sight) on a real pan head, and it recovers from a shifted image and a changed motor. It differs in
-what teaches: there a value signal, released when a target is foveated, gates the learning (without it their model
-does not adapt), and the targets are still lamps with loudspeakers. Here the sound map is written by plain
+what teaches: there a value signal, released when a target is foveated, gates the learning (without it their simulated owl
+does not adapt to a shifted image: Rucci, Tononi & Edelman 1997), and the targets are still lamps with loudspeakers. Here the sound map is written by plain
 coincidence of sound with seen change, with no value signal, among people who walk and take turns. We found no
 earlier report of a robot or model readapting after its two microphones are swapped (the owl models shift the
 image), and none of time on a talker in the dark among several people.
@@ -432,7 +432,7 @@ image), and none of time on a talker in the dark among several people.
 a boast. Owls shift their map over weeks (the tectum's tuning moves about a microsecond a day: Brainard & Knudsen
 1998) and adults hardly at all (Knudsen & Knudsen 1990). People who wear their ears swapped for days to weeks mostly go on hearing unseen
 sounds reversed (Young 1928; Willey, Inglis & Pearce 1937; Aoyama & Kuriki 2017), though with active head movement
-and feedback most find them within one session of about 90 minutes, except at the far sides (Bermejo et al. 2020). The gaze-holding reflex in people changes by a
+and feedback most find them within one session of about 90 minutes, except at the far sides (Bermejo et al. 2020). The gaze-stabilising reflex in people changes by a
 quarter of its gain in 16 minutes of reversed vision, falls to a quarter of normal in a week of reversing prisms,
 and comes near to reversing only after two weeks (Gonshor & Melvill Jones 1976a, b); ours can be
 unlearned in 20 seconds (section 7). A life here is an hour and must learn everything in it, so every rate is set
@@ -681,7 +681,7 @@ Naturwissenschaften 37:464 (reafference). Hörnstein, Lopes, Santos-Victor & Lac
 Sparks 1984, Nature 309:345 (auditory fields move with the eyes). Knapp & Carter 1976, IEEE Trans Acoust Speech Signal Process 24:320 (generalised cross-correlation). Knudsen &
 Knudsen 1989, J Neurosci 9:3306; 1990, J Neurosci 10:222 (sound localisation recalibrated by sight in young owls). Knudsen & Konishi 1978, Science 200:795 (the owl's neural map of auditory space); 1979, J Comp Physiol 133:13 (the cues of sound localisation). Lathuilière
 et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Jardim-Messeder et al. 2017, Front Neuroanat 11:118 (neuron counts in carnivores; one cat, olfactory bulb excluded). Lee, Rohrer & Sparks 1988, Nature 332:357 (the saccade as the average of the colliculus's active population). Liu, Kidd, Dobosiewicz & Bargmann 2018, Cell 175:57 (calcium action potentials in a neuron of *C. elegans*). Ma, May & Brown 2017, IEEE/ACM TASLP
-25:2444. Miles & Lisberger 1981 (plasticity of the vestibulo-ocular reflex). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016 (bird neuron
+25:2444. Miles & Lisberger 1981, Annu Rev Neurosci 4:273 (plasticity of the vestibulo-ocular reflex). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016, PNAS 113:7255 (bird neuron
 counts). Payne 1971, J Exp Biol 54:535 (the barn owl locates prey by sound in the dark). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
 (the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1944, J Neurophysiol 7:57 (the frog's rotated eye). Stein & Meredith 1993, MIT Press (the merging of the senses). White et al. 1986, Phil Trans R Soc Lond B 314:1 (*C. elegans*). Willey, Inglis & Pearce 1937, J Exp Psychol 20:114 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
 worm's brain wired across development, eight animals). Young 1928, J Exp Psychol 11:399 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.

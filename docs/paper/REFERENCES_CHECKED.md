@@ -53,3 +53,25 @@ REFERENCES_TO_OPEN.md (the earlier rule that a person open each one is dropped).
 | 38 | Munoz DP, Wurtz RH (1995) Saccade-related activity in monkey superior colliculus. I. J Neurophysiol 73:2313–2333 | https://doi.org/10.1152/jn.1995.73.6.2313 | partly (abstract): build-up cells, no threshold and no 0.2 s | "began to discharge at a low frequency after the signal to make a saccade and the discharge continued until generation of the saccade" [V] | reworded; the 0.2 s said to be ours; added to the list |
 | 39 | Lee C, Rohrer WH, Sparks DL (1988) Population coding of saccadic eye movements by neurons in the superior colliculus. Nature 332:357–360 | https://doi.org/10.1038/332357a0 | supported | "consistent with the predictions of the latter population-averaging hypothesis" [V] | added to the list |
 | + | Jardim-Messeder D et al. (2017) Dogs have the most neurons, though not the largest brain: trade-off between body mass and number of neurons in the cerebral cortex of large carnivoran species. Front Neuroanat 11:118 | https://doi.org/10.3389/fnana.2017.00118 | supported (one cat; whole brain without the olfactory bulb) | "cat, 1.2 billion neurons"; Table 1: 1,215.21 x 10^6 [V] | added |
+
+## Batch C (2026-12-09)
+
+| # | reference | link | verdict | from the source | fixed in the draft |
+|---|---|---|---|---|---|
+| 24 | Liu Q, Kidd PB, Dobosiewicz M, Bargmann CI (2018) C. elegans AWA olfactory neurons fire calcium-mediated all-or-none action potentials. Cell 175:57–70 | https://doi.org/10.1016/j.cell.2018.08.018 | supported | "AWA fires calcium spikes" [V] | — |
+| 25 | Ma N, May T, Brown GJ (2017) Exploiting deep neural networks and head movements for robust binaural localization of multiple sources in reverberant environments. IEEE/ACM TASLP 25:2444–2453 | https://doi.org/10.1109/TASLP.2017.2750760 | partly: the rooms are measured, not simulated (impulse responses recorded in real rooms on a dummy head) | "the Surrey BRIR database [21] and a BRIR set recorded at TU Berlin [9] were used" [V] | table cell reworded |
+| 26 | Miles FA, Lisberger SG (1981) Plasticity in the vestibulo-ocular reflex: a new hypothesis. Annu Rev Neurosci 4:273–299 | https://doi.org/10.1146/annurev.ne.04.030181.001421 | partly: the idea holds; "gaze-holding" is the wrong term for a reflex that stabilises the image during head turns | "should the VOR consistently fail to stabilize the retinal images during head turns, it will gradually undergo long-term adaptive gain changes" [V] | "gaze-stabilising" in both places; journal added |
+| 27 | Oldfield CS et al. (2020) Experience, circuit dynamics, and forebrain recruitment in larval zebrafish prey capture. eLife 9:e56619 | https://doi.org/10.7554/eLife.56619 | supported | "experience of live prey compared to inert food increases capture success by boosting capture initiation" [V] | — |
+| 28 | Olkowicz S et al. (2016) Birds have primate-like numbers of neurons in the forebrain. PNAS 113:7255–7260 | https://doi.org/10.1073/pnas.1517131113 | supported (barn owl 689.54 ± 39.64 million, n = 3) | Table S1 [V] | journal added |
+| 29 | Randi F, Sharma AK, Dvali S, Leifer AM (2023) Neural signal propagation atlas of Caenorhabditis elegans. Nature 623:406–414 | https://doi.org/10.1038/s41586-023-06683-4 | supported | "extrasynaptic signalling not visible from anatomy contributes to this difference" [V] | — |
+| 30 | Rucci M, Tononi G, Edelman GM (1997) Registration of neural maps through value-dependent learning. J Neurosci 17:334–352; Rucci M, Edelman GM, Wray J (1999) Adaptation of orienting behavior: from the barn owl to a robotic system. IEEE Trans Robot Autom 15:96–110 | https://doi.org/10.1523/JNEUROSCI.17-01-00334.1997 ; https://doi.org/10.1109/70.744606 | table row supported; "without it does not adapt" is the 1997 simulation, not the robot | 1997: "removal of the global term related to the value of behavioral events, the system did not adapt to shifts of the visual inputs" [V] | reworded and cited to 1997 |
+| 31 | Sasakura H, Mori I (2013) Behavioral plasticity, learning, and memory in C. elegans. Curr Opin Neurobiol 23:92–99 | https://doi.org/10.1016/j.conb.2012.09.005 | supported | "insulin, monoamines, and neuropeptides are required for the plasticity" [V] | — |
+
+## Summary
+
+All 35 listed references and 5 more (two cited without an entry, three added for claims that lacked one) were
+found and checked on 2026-12-09. One was the wrong paper (Sperry 1943 is a newt; the frog is Sperry 1944); 16
+sentences or table cells were reworded to say what the sources say; 4 could not be opened (von Holst &
+Mittelstaedt 1950, Knapp & Carter 1976, Hassenstein & Reichardt 1956 beyond its abstract, Stein & Meredith
+1993) and are cited for what they are standardly cited for; 2 (Young 1928, Willey et al. 1937) rest on a later
+paper's account of them.
