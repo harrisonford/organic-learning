@@ -4574,3 +4574,39 @@ section 67) were each read alone. Here they are read in the other room, alone an
    more in at least two of three each.
 Nothing here decides what is in the hunter; it says what the hunter as it stands is worth in this room.
 
+## 69. By how much the fovea lengthens a look: the literature has no such number, and what there is is small (2026-12-09 04:24; nothing built)
+
+Asked because of "67 read": the cells mark a still prey and the look ends with the eye's next saccade, some 0.6 s
+later, too soon for the body. Section 67 named the next part (what is at the fovea lengthening the eye's wait)
+and asked for its number first. From a search agent ([V] it read the sentence, [S] secondary; none opened by me).
+
+- **No source gives how much longer a fixation lasts because something worth looking at is at the fovea.** What
+  is measured is lengthening when what is at the fovea is hard to make out or missing: 15 and 39 in a hundred
+  when a scene is dimmed during one fixation (Walshe & Nuthmann 2014 [V]); when the scene is taken away for a
+  moment only a share of the fixations wait for it, fewer the longer it is away (79 in a hundred at 175 ms, 13
+  at 1,175 ms: Henderson & Pierce 2008 [V]). The one direct contrast found, an informative patch against a
+  blank one at the fovea: 3 to 7 in a hundred (Einhaeuser, Atzert & Nuthmann 2020 [V]). In the models the timer's
+  mean is about 250 ms and its pace falls to 0.3 of itself only while nothing is there to see (Nuthmann et al.
+  2010 [V]).
+- For a toad, a mantis or a jumping spider: no figure for how long the gaze stays on a prey, moving or stopped
+  (a spider's principal eyes scan a thing with a period of 1 to 2 s: Land 1969 [V]).
+- **So the part I named is not the lever.** In people the fovea's content moves a fixation's length by tens in a
+  hundred at most. A look of 0.6 s would become one of 0.7 or 0.8, and a body that needs a second or two to walk
+  up to a resting prey would be where it is now. It is not built, and it is said why.
+
+*Where the animals that do walk up to a resting prey keep it.* Not in a long look. The toad "plans its route
+before starting out", and what it set at the start is not corrected until it pauses (Lock & Collett 1979,
+section 50); some jumping spiders finish a stalk on prey that has stopped (Tarsitano & Jackson 1992, section 67);
+in the frog one class of tectal unit goes on firing for a few seconds after a brief movement and makes a snap
+there easier (Ingle 1975; 3 to 6 seconds in a secondary source, section 61); the larva's state of hunting
+outlasts its single bouts (section 61). **The place is held for seconds on the side of what moves the body, not
+by the eye staying on it.** That is the candidate section 50 first wrote down ("a place on the map that outlasts
+the movement by seconds") and it comes back now with a reason: the marking cells give the body a place for half
+a second; what the body lacks is to keep it for the few seconds an approach takes.
+
+*To be designed next, with statements before code* (nothing is built from this section): in the body's own
+stage, the bearing of the place that called it, kept for a few seconds after the place is gone from the map
+(the frog's figure), in the body's own frame, so that the eye's leaving does not move it, and worked off by
+the turns the body feels itself make. What has to be read first, on the hunter as it stands: how long after a
+mark a resting prey is still where the mark was (their rests last 0.3 to 2.5 s), and how many bouts the body
+needs from where a mark finds it.

@@ -5420,4 +5420,11 @@ Still Kris's own:
   how much what is at the fovea lengthens a fixation). Running: hunt16 x12, paper-base x10. **Next**: hunt16
   against 68; the controllers' rows against their statements, then the draft's sentence on them; the fovea's
   number, then statements and code; what in seed 34's room teaches badly.
+- 2026-12-09 04:24 The literature on how much the fovea lengthens a look is in prey record 69: **there is no such
+  number, and what is measured is small** (tens in a hundred at most), so the part named in "67 read" is not
+  the lever and is not built. Where animals that walk up to resting prey keep the place is on the side of what
+  moves the body, for seconds (the toad's planned approach, the frog's tectal persistence, the larva's hunting
+  state): **next design, statements before code: the body's stage keeps the bearing of the place that called it
+  for a few seconds, in its own frame, worked off by the turns it feels**; a diagnostic first (how long a resting
+  prey stays where its mark was; how many bouts the body needs). Running: hunt16 x12, paper-base x10.
 
