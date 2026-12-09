@@ -912,6 +912,12 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-09 12:08) Decided by Kris**: (1) **run the far field's twelve lives** on the build as it is
+  (started 12:10: `organic-hunt20-<bare|far>-s6..8-<a|b>`, out/tmp/tick1200.sh, out/bench/orient_hunt20.jsonl,
+  the five statements of section 79 unchanged); (2) **the floor and the paper: my recommendation**, which is the
+  sentence (the paper's head stays as it was run; section 8 of the draft now says the fault, the floor and that
+  it changes none of the numbers; heads from here on carry the floor). He said he had not followed the
+  question: explained again in plain words in the reply.
 - **(2026-12-09 11:51) The far field: run its lives on the build as it now is?** (prey record 79 to 81 and the
   checks.) I set "if this check fails the far field is put down and goes to Kris". It failed by the letter on
   two of three criteria: the false answers are gone (1 to 2 quiet steps in 100; calls with nothing moving one
@@ -5602,4 +5608,8 @@ Still Kris's own:
   unless `HUNT_FAR=1`.** **Waiting for Kris**: the far field's lives; the floor in the paper's head.
   **Next without him**: the still-rule parts of the body (own bouts' rhythm and draw, the turn at the edge):
   literature first; more adults to start hunters from.
+- 2026-12-09 12:10 **Kris decided both** (see "Decisions waiting for Kris"): the far field's lives run (hunt20 x12,
+  about 13:25); the paper takes the sentence on the floor (section 8, Limits; **the Doc is one edit behind**:
+  a subagent is syncing it). **Next**: hunt20 against section 79's five statements (life rows first, six a
+  kind); meanwhile the literature on the body's own bouts (their rhythm, their draw, the turn at the edge).
 

@@ -629,6 +629,12 @@ first two. We count them as gifts, not as findings.
   head.
 - The reflex is one strength by default and is pulled by the head's pose.
 - The teacher cannot tell "nothing to see" from "nothing moved".
+- The fixation zone compares two sums that fall together when nothing is seen, so it can go on holding the gaze
+  with nothing in it. In this room something always moves and it does not show; among prey it held a gaze on
+  nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends
+  that and changes none of the numbers here: in the dark 0.39 on ten lives with it against 0.38 on five run
+  beside them without, the control, the reflex and the eye's map alike. The lives of this paper were run
+  without it; the swap was not run with it.
 - Times of readaptation are ages of examinations, not rates, and are not an animal's times.
 - The orienting strategy is designed; the claim is about what calibrates and generalises inside it.
 - Lives are an hour or two of simulated time. Nothing here says what a month would do.
