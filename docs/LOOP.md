@@ -5630,4 +5630,13 @@ Still Kris's own:
   abstract no longer blames the poor childhood's room; Bizzi 1976 and Chen 2020 dropped; captions on the new
   lives; **the PDF of draft 2 compiled (19 pages) and put in the team folder**, the old one marked "ANTERIOR";
   the Doc in sync (37 reference paragraphs; Willey before Witvliet in the draft too, as the Doc has it).
+- 2026-12-09 15:23 **The body's own bouts (prey record 82)**: the literature (the larva's waits peaked, about a
+  second; four bouts in ten are turns of a 34-degree spread; the side persists, set by a mutual-inhibition pair
+  with a 20 s period; a blocked worm backs and turns 70 to 170 degrees); design and five statements committed
+  before the code; **built** (`gen` in the trunk: a drive cell rising to threshold with noise, a side pair that
+  tires, the bout's form; after a blocked bout the turn goes to the pair's side; `HUNT_OWN=1`); the check holds
+  where it can be read, and shows **the hunter among three fast prey hardly makes bouts of its own** (0.3 to 3.3
+  a minute: the state cell keeps the drive near still). Started `organic-hunt21-<far|own>-s6..8-<a|b>` (twelve,
+  out/tmp/tick1525.sh, about 16:30). **Next**: read them (statement 4 only with 30 pairs a kind); then the room
+  with one slow prey, ten lives a kind, where own bouts matter.
 
