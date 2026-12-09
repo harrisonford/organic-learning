@@ -4480,3 +4480,14 @@ slow prey, then three fast prey.
 If 1 to 3 hold, the cells go into the hunter and stay, whatever 5 says. If 5 fails, a look of half a second is
 too short for a body that moves in bouts to use, and the part of the animals that would lengthen it (the fovea
 slowing the timer) is what is built next, with its number read first.
+
+*Built and smoke-tested (00:25; two minutes of life and examinations of thirty seconds on one hunter, the output
+deleted; it runs, nothing mended, not a reading).* In organic/orient.py the sustained cells no longer enter what
+the eye acts on when `spot_marks` is set; at the end of the eye's step, with nothing else standing out, they give
+the map its place by the map's own test. `h.spot = {"zone": True, "marks": True}` (organic/gaze_head.py);
+`HUNT_SPOT=marks` (experiments/orient_hunt.py; `zone` and `1` are the two earlier forms, references). Seen in the
+smoke test, as the sign that it is connected and nothing more: the eye driven as the standard eye is (0.02 and
+0.06 a second with the ears off), the longest hold on nothing 0.6 s, a still prey at the gaze marked on a third
+to a half of the steps. The lives (out/tmp/tick0030.sh room label seed; `organic-hunt15-<one|three>-
+<standard|marks>-s6..8`; out/bench/orient_hunt15.jsonl) start when memory allows.
+

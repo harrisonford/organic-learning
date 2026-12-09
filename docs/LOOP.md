@@ -5350,4 +5350,16 @@ Still Kris's own:
   thing; the latch's correction (set only by a saccade called by change or sound) with statements; section 65's
   lives on `standard` (`rests` against `standard`); the larger sizes' readings, then the draft's size paragraph
   and abstract in one rewrite; the controllers' seeds; the figures; 6,004 at 240 more.
+- 2026-12-09 00:25 The literature on what ends a look is in prey record 67 ([V]/[S]): the eye's own saccade timer
+  runs on whatever is at the fovea, which can only slow it; a still eye loses a still thing in seconds; no
+  duration found for any prey fixator. **Corrected design, six statements committed before any code (9818ca3):
+  the sustained cells mark and hold nothing**: the eye's control is computed without them (so only a change or a
+  sound calls a saccade, and the eye's own saccades go on), and while latched they give the map a place for the
+  body and the state cell. Built (`spot_marks` in organic/orient.py; `HUNT_SPOT=marks`), smoke-tested. **To
+  start when memory allows (4.9 GB available with 31 lives)**: `tick0030.sh one <standard|marks> <6|7|8>` →
+  `organic-hunt15-one-...`, out/bench/orient_hunt15.jsonl. Started earlier this hour: section 65's lives on the
+  standard hunter (`organic-hunt14-one-<standard|rests>-s6..8`, out/bench/orient_hunt14.jsonl). Running:
+  paper-people x1, paper-size x21, hunt14 x6, liveon-size96 x3. **Next**: start hunt15; hunt14 against 65's
+  four statements; the larger sizes; the last swap life; the draft's size paragraph and abstract; the
+  controllers' seeds; the figures; 6,004 at 240 more.
 

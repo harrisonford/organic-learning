@@ -39,7 +39,9 @@ if os.environ.get("HUNT_STORE") == "1":  # (section 60) the store and the need c
 if os.environ.get("HUNT_EYE_LEAD") == "1" and os.environ.get("HUNT_STORE") == "1":
     KIND = "fed"  # with a store the row is named by HUNT_LABEL below
 KIND = os.environ.get("HUNT_LABEL", KIND)  # (section 62) `standard`: the hunter as it stands; `timer`: the reference beside it
-if os.environ.get("HUNT_SPOT") == "zone":  # (section 66) the latch at the fovea: the hunter's
+if os.environ.get("HUNT_SPOT") == "marks":  # (section 67) the sustained cells mark the place for the body and hold nothing
+    h.spot = {"zone": True, "marks": True}
+if os.environ.get("HUNT_SPOT") == "zone":  # (section 66) the latch that also holds the eye: a reference only (the hunter starved)
     h.spot = {"zone": True}
 if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot cell, a reference only; HUNT_HABIT=1: and the site that tires (5 s, back in 10 s)
     h.spot = {}

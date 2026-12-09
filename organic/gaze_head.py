@@ -501,6 +501,7 @@ class GazeHead:
             # picture whether or not the thing moves; nothing is remembered. It enters the map as the inborn
             # answer to a face does (organic/orient.py `spot_f`): its departure from the sites' own slow average in
             # units of their spread, 0 to 1. Shut while the neck or the body moves; it does not teach the ears.
+            e.spot_marks = bool(sp.get("marks"))  # (section 67) the cells mark a place for the body and hold nothing
             if sp.get("zone"):
                 # (2026-12-08; section 66) the latch at the fovea: the cells speak only at the fixation zone's sites, and
                 # only while latched. Set when a saccade the map called has landed (the arrival by movement); wiped by

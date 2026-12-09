@@ -441,7 +441,7 @@ class CollicularHead:
                 self.sal_usual += 0.01 * (float(sal.max()) - self.sal_usual)
             if has_face and self.vision:
                 sal = sal + np.asarray(ff, np.float32).reshape(sal.shape) * self.sal_usual
-            if has_spot and self.vision:
+            if has_spot and self.vision and not getattr(self, "spot_marks", False):
                 sal = sal + np.asarray(sf, np.float32).reshape(sal.shape) * self.sal_usual
         ht = getattr(self, "habit_tau", 0.0)
         if ht and self.vision:
@@ -799,6 +799,15 @@ class CollicularHead:
             cmd = np.array(cmd, np.float32)
             cmd[1] *= max(0.0, float(moved / asked)) if abs(asked) > 1e-9 else 1.0
             self.v[1] = 0.0
+        if getattr(self, "spot_marks", False) and has_spot and self.vision and self.locus is None:
+            # (2026-12-09; docs/RESEARCH_LADDER_PREY.md section 67) the sustained cells mark and hold nothing: everything
+            # above (what calls a saccade, what holds the gaze, the eye's own saccades) was computed without them.
+            # Here, with nothing else standing out, a dark thing at the fixation zone that the eye was called to
+            # gives the map a place for the body and the state cell, by the map's own test.
+            e2 = e + np.asarray(sf, np.float32).reshape(e.shape) * (self.sal_usual if getattr(self, "sal_usual", None) is not None else 0.2)
+            if e2.max() > (4 * np.median(e2) + 0.05) * kh:
+                w2 = (e2 / e2.max()) ** 8
+                self.locus = (float((w2 * self.cell_dx.ravel()).sum() / w2.sum()), float((w2 * self.cell_dy.ravel()).sum() / w2.sum()))
         return cmd
 
     def _ei_settle(self, x, a=0.18, self_e=0.6, g=1.0, th=3.0, iters=60):
