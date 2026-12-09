@@ -5501,3 +5501,38 @@ are gone ((b)); (a) is just under its mark in two hunters; (d) failed on a measu
 read wider says nineteen calls in twenty come with a prey moving. Whether that is enough to run the lives of
 section 79 on this build is his to say; I would run them, with the five statements as they stand.
 
+### 79 read on the build of 11:49 (14:59): the far cells are in the hunter, and with them it eats a third more
+
+Kris's word (12:08) to run section 79's lives on the build whose check failed by its letter ("80 read" and the
+checks); the five statements unchanged. Six lives a kind (two from each adult), three fast prey, an hour,
+side by side (`organic-hunt20-<bare|far>-s6..8-<a|b>`; out/bench/orient_hunt20.jsonl). No hunter was ever empty.
+
+| | `bare` (six lives) | `far` (six lives) |
+|---|---|---|
+| prey eaten in the hour | 67, 72, 73, 73, 87, 88 (median 73) | 93, 94, 107, 108, 108, 111 (median 107.5) |
+| store at the hour, lowest | 0.89 | 0.91 |
+| stays within reach ending in a catch, pooled | 106 of 468: 0.23 | 134 of 518: 0.26 |
+| looks on a prey beyond reach caught within 5 s, pooled | 265 of 1,723: 0.15 | 373 of 2,372: 0.16 |
+| caught a minute in the examinations: both senses / ears off / camera dark | 1.53 / 0.99 / 0.76 | 2.07 / 1.68 / 0.67 |
+| longest hold on nothing (s) | 1.0 | 1.1 |
+| the reflex with the neck alone / the eye's model | 0.83 to 0.96 / 0.91 to 0.96 | 0.86 to 0.95 / 0.91 to 0.94 |
+
+1. **Holds**: it lives (six of six above 0.9).
+2. **Holds**: nothing unlearned (six of six on both).
+3. **Holds**: no hold above 1.1 s.
+4. **Holds, by little**: 0.26 of the stays within reach end in a catch against 0.23.
+5. **Holds, by much**: every one of the six hunters with the far cells ate more in its hour than every one of
+   the six without (two-sided rank test p = 0.005); against all fifteen lives of the hunter without them in
+   hunt18 to hunt20, the six are above twelve (p = 0.003).
+Where the gain comes from, as read: the far cells' hunter makes more looks (2,372 against 1,723 in the
+examinations) at the same rate of catching after a look, and by sight alone it catches 1.68 a minute against
+0.99; in the dark it is as before (0.67 against 0.76), as it should be (the cells see). It is not the last step
+at arm's length (0.26 against 0.23): it finds more prey to go to.
+
+**What stands.** By the rule set beforehand (built right, by Kris's word on its check; 1 to 3), **the far cells
+are in the hunter**, and the hunter as it stands from here is `far`: lead, the state cell with both synapses,
+the store and the need with the body's synapses, the eye's lead, the memory cells, the fixation pool's floor,
+and the far field. Said with it: the build's check failed by its letter on two criteria, one of them on a
+measure too narrow ("the checks" of section 81); the lives of hunt19 (the first build) are withdrawn; these are
+six lives a kind in one room, and one room with one slow prey is not run.
+

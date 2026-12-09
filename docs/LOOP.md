@@ -5616,4 +5616,12 @@ Still Kris's own:
   unchanged; no comments). A literature search is out on what makes an animal's own bouts (their timing, the
   turn's side and size, what a blocked bout does next, what hunger changes), for the parts of the body that are
   still rules of mine. Running: hunt20 x12 (about 13:25).
+- 2026-12-09 14:59 (Kris switched the session to Opus 5.5 until tomorrow; the literature search on own bouts
+  died on the credit limit and is sent again.) Pulled; inboxes empty; all healthy. **hunt20 read (prey record
+  "79 read on the build of 11:49")**: all five statements hold; **the far cells make the hunter eat a third
+  more** (median 107.5 against 73, six of six above six of six; p = 0.005), by finding more prey (more looks,
+  same rate after a look; by sight alone 1.68 against 0.99 a minute); nothing unlearned. **The hunter as it
+  stands is `far`** (HUNT_FAR=1 with HUNT_MEM, HUNT_FLOOR, HUNT_NEED_BODY, HUNT_STORE, HUNT_EYE_LEAD; kind
+  state2; no HUNT_SPOT). **Next**: the literature on own bouts (out again), then its design with statements;
+  the far field in the room with one slow prey only with ten lives a kind (it is at the edge of a living).
 

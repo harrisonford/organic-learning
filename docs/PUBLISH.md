@@ -1341,4 +1341,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   over in the picture); what "79 read" said of a periphery's effect on the hunt is withdrawn. A mend failed its
   check and was not run. **May be said**: what a periphery inside this camera's frame could see (a moving prey
   in half to two thirds of the stays lost at arm's length, for a third to half a second).
+- **2026-12-09 14:59 (prey record "79 read on the build of 11:49").** *Stage 2a, the periphery*: **may be said**:
+  twelve wide cells around the eye's map (seen change; a cell's strongest subunit less the strongest change
+  outside its field; they excite the map's edge sites) make the hunter among three fast prey eat a third more
+  in its hour (median 107.5 prey against 73; six of six above six of six side by side; p = 0.005), finding more
+  prey to go to (more looks at the same rate of catching after one; by sight alone 1.68 a minute against 0.99),
+  with nothing unlearned and no hold on nothing. **To be said with it**: the build's own check failed by its
+  letter on two of three criteria and the lives were run at Kris's word; the first build's lives are withdrawn;
+  one room, six lives a kind. **Not yet**: the room with one slow prey; the robot's own camera.
 
