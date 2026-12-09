@@ -4554,3 +4554,23 @@ make anything of. **The cells go into the hunter and stay** (it lives; no trap; 
 failed in one hunter by a margin I set too tight and say so). What is built next, with its number read first: what
 is at the fovea lengthening the eye's wait (the models of section 67 have it; a still thing does not stop the
 timer, it slows it).
+
+## 68. The hunter as it stands, among three fast prey (2026-12-09 03:18; statements before the lives)
+
+The two parts read today with one slow prey (the need's synapses onto the body, section 65; the cells that mark,
+section 67) were each read alone. Here they are read in the other room, alone and together: `standard` (section
+62), `rests`, `marks`, and `now` (both: the hunter as it stands). Three hunters, three fast prey, an hour;
+`organic-hunt16-three-<standard|rests|marks|now>-s6..8` (out/tmp/tick0345.sh; out/bench/orient_hunt16.jsonl).
+
+*Stated before any of them runs*, at 60 minutes and over the hour.
+1. Every kind lives: the store above 0.3 in at least two of three, for each of the four.
+2. Section 65's first statement in this room: `rests` travels fewer metres in its hour than `standard` in at least
+   two of three, and spends less of its store on bouts in at least two of three.
+3. Section 67's trap in this room: for `marks` and for `now` the eye is never held more than 10 seconds by a place
+   with no prey near, in three of three each.
+4. The two together cost nothing that either alone does not: `now` eats in its hour at least what the lesser of
+   `rests` and `marks` eats less a fifth, in at least two of three.
+5. Nothing unlearned in any kind: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or
+   more in at least two of three each.
+Nothing here decides what is in the hunter; it says what the hunter as it stands is worth in this room.
+
