@@ -133,3 +133,27 @@ they are.
    much more spread. The sentence of the paper to change when the controls are in: not "whole by 108 units" but
    "by 108 units nearly so (0.33 against 0.39 on ten lives each), and more uneven from life to life".
 
+*The sizes read whole (23:04; all 21 new size lives ended).* Camera dark / control, the ten lives of each size
+(three earlier, seven new):
+
+| units | the ten lives, camera dark | mean | above twice their own control |
+|---|---|---|---|
+| 64 | 0.07, 0.13, 0.13; 0.10, 0.11, 0.12, 0.12, 0.08, 0.11, 0.08 | 0.10 | none |
+| 84 | 0.28, 0.29, 0.42; 0.05, 0.34, 0.36, 0.29, 0.24, 0.32, 0.32 | 0.29 | nine of ten |
+| 108 | 0.36, 0.40, 0.42; 0.21, 0.38, 0.36, 0.28, 0.23, 0.26, 0.38 | 0.33 | ten of ten |
+| 244 (the standard head) | 0.44, 0.35, 0.40, 0.38; 0.38, 0.40, 0.39, 0.40, 0.39, 0.39 | 0.39 | ten of ten |
+
+Statement 3: at 64 at least six of the seven new lives under 0.20: **holds** (seven). At 84 at least five of seven
+above twice their control: **holds** (six; one life at 0.05, under its control). At 108 at least six of seven
+above twice their control: **holds** (seven); the mean of the ten within 0.06 of the standard head's: **fails by
+a hair** (0.33 against 0.39: 0.065). As written beforehand, the sentences change: the ability comes in between
+64 and 84 units (ten lives each: none of ten, then nine of ten), and **it goes on growing to 244: 0.10, 0.29,
+0.33, 0.39**. "Whole by 108" is withdrawn.
+
+**That puts the sizes above 108 in question too**: 172, 460 and 756 units stand on three lives each, and the
+paper says of them that size adds nothing. Seven more lives of each are started now (`organic-paper-size-
+<12x8|24x15|32x20>-s33..39`; `size` in out/tmp/paper10.sh with 24, 48 and 64 direction cells). *Stated before
+they run*: at each of the three sizes at least nine of the ten lives are above twice their own control, and the
+mean of the ten is within 0.06 of the standard head's 0.39. If a size's mean is outside that, the paper gives
+the curve as the ten lives draw it, whatever its shape.
+
