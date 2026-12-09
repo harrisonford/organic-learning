@@ -5612,4 +5612,8 @@ Still Kris's own:
   about 13:25); the paper takes the sentence on the floor (section 8, Limits; **the Doc is one edit behind**:
   a subagent is syncing it). **Next**: hunt20 against section 79's five statements (life rows first, six a
   kind); meanwhile the literature on the body's own bouts (their rhythm, their draw, the turn at the edge).
+- 2026-12-09 12:11 The Doc holds the new item of Limits (one guarded batch; a bullet of the same list; counts
+  unchanged; no comments). A literature search is out on what makes an animal's own bouts (their timing, the
+  turn's side and size, what a blocked bout does next, what hunger changes), for the parts of the body that are
+  still rules of mine. Running: hunt20 x12 (about 13:25).
 
