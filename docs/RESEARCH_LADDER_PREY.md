@@ -4664,3 +4664,12 @@ If 3 fails (the walk to the kept place reaches no more prey than the hunter alre
 half times), a kept place is not what this hunter lacks in this room, and the next part is looked for elsewhere
 first; it is not thereby struck from what the animal has.
 
+*First reading (04:55), and a check of the measure before it is believed.* The walk to the kept place comes within
+reach of the prey within five seconds in 0.79, 0.79, 0.90 of the looks beyond reach (109, 143, 68 looks; median
+distance 1.2 m), the hunter catches that prey in 0.08, 0.08, 0.07. That is a tenfold gap, larger than expected,
+and "within reach" is not a catch: in a room of this size a prey may pass within half a metre of a body by
+chance. So the same reading again with two bodies that keep nothing (out/tmp/diag_70b.py): one that stands where
+it was, one that walks as far to a place a quarter turn aside. *Expected before it runs*: standing still reaches
+the prey in under 0.2 of the looks, the walk aside in under 0.4; if either is within 0.15 of the kept place's
+share, the measure cannot tell a kept place from walking about and statement 3 is not read from it.
+
