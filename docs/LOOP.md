@@ -912,6 +912,10 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-09 09:20) Decided by Kris, on the three of 09:25 below**: (1) **the periphery: build it inside the
+  present camera's frame** (option A: coarse sites, seen change only, that turn the head; no change of camera);
+  (2) **the marking cells go out of the hunter**, the code stays as a reference; (3) **the floor in the stage-1
+  head: ten standard lives with it beside, then decide with the numbers** (running).
 - **(2026-12-09 08:26) Stage 2a, three things only you can say** (prey record 73 to 77, "74 read"):
   1. *The robot's camera and its field of view.* The hunter loses its catch at arm's length to prey standing
      beside it, outside its eye's 60 by 40 degree field; it has no periphery. A wide, coarse far field (seen
@@ -5534,4 +5538,15 @@ Still Kris's own:
   **Next**: read them; then, for stage 2a, nothing is built before Kris's word on the camera: what can go on
   meanwhile is more lives a kind (only three adults `prey3f_s6..8` exist to start hunters from: more adults
   first) and the reading of the still-rule parts of the body (own bouts' rhythm and draw, the turn at the edge).
+- 2026-12-09 09:26 **Kris decided the three** (09:20; see "Decisions waiting for Kris"): periphery inside the
+  present camera's frame; marking cells out of the hunter; ten stage-1 lives with the floor beside. **The
+  hunter as it stands from here: `bare`** of hunt18 (lead, state cell with both synapses, store and need with
+  the body's synapses, the eye's lead, the memory cells, the fixation pool's floor; no marking cells:
+  `HUNT_SPOT` unset; the cells' code stays, with the latch and the whole-map forms, as references).
+  **The poor childhood read** (PAPER_DATA_V2): the same seed and rooms give 0.32 this time, another head learns
+  in that room at 0.40: not the room; "its ears' room taught badly" withdrawn in the draft (**the Doc is one
+  edit behind**: that paragraph). **Started**: `organic-paper-floor-s10..19` and `organic-paper-plain-s10..14`
+  (out/tmp/paper_floor.sh; four statements in PAPER_DATA_V2; about 25 minutes a life). **Next**: read them;
+  the Doc; **the periphery: read the camera's frame and the map's code, then the design with statements
+  before code**.
 

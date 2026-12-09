@@ -231,8 +231,10 @@ nothing changed, so that the number does not rest on seven: six that go on to th
 of section 5 (0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09, 0.40 / 0.08, 0.36 / 0.08, 0.37 / 0.08,
 0.38 / 0.07, 0.39 / 0.07). Over the twenty-three lives the mean is 0.38 against 0.08, and twenty-two lives are between
 0.33 and 0.45. One is not: at 0.14 it is hardly above its control, with its eye, its reflex and its neck calibrated as
-well as any. Its half hour with ears was spent in a room that taught its ears badly (its map follows the place of a
-sound at 0.44 where the others are at 0.58 to 0.75); the same head, living on in other rooms with its ears swapped,
+well as any. Its ears learned poorly in their half hour (its map follows the place of a
+sound at 0.44 where the others are at 0.58 to 0.75). No one room is at fault: run again from the same seed the life
+ends at 0.32, with its half hour of ears spent in another life's room at 0.36, and another head learns in that same
+room at 0.40; a seed names a life here and does not repeat it. The same head, living on in other rooms with its ears swapped,
 is at 0.34 thirty minutes later and 0.38 after an hour, in the very examination where it had 0.14. A poor childhood,
 not a poor head, and it is the one case in twenty-three. In height its gaze is 9 to 13 degrees from the
 talker: it is brought near level by its reflexes of posture and has no aim in height at a voice. Read directly, the

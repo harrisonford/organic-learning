@@ -5154,3 +5154,10 @@ loss by sight alone that was seen and not stated.** By Kris's rule a real circui
 doubt here is whether it is one. It goes to him with these numbers; until he says, the hunter that things are
 read on is `floor` (with them), and `bare` runs beside it.
 
+*Decided (09:26; Kris, on the three questions of "74 read" and section 76).* The cells that mark a still thing for
+the body go out of the hunter: no animal was found behind that use, and it was my reading, not a circuit
+(their code, with the two earlier forms, stays as a reference). The hunter as it stands is `bare` of hunt18.
+The periphery is to be built inside the present camera's frame (about 114 by 80 degrees, of which the eye's
+map reads 60 by 40): coarse sites, seen change only, that turn the head. Its design, with what the animals have
+and the statements, is the next section, before any code.
+

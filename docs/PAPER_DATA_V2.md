@@ -311,3 +311,31 @@ names the room of the second half hour, by default seed + 1): seed 33 with room 
 Whatever comes out is for the record; the paper's sentence ("one poor childhood, mended by more life") does not
 wait on it, and if the room is the cause the paper says which room and why.
 
+*Read (09:26): what made the poor childhood.* Camera dark / control: seed 33 with ears in room 34 again **0.32** /
+0.08 (it was 0.14); seed 33 with ears in room 36 0.36 / 0.08; seed 35 with ears in room 34 0.40 / 0.08; seed 35
+with ears in room 36 again 0.42 / 0.08 (it was 0.40).
+- **Outcome 3, by the letter**: the same seed with the same rooms is above 0.30 this time. A seed does not repeat
+  a life (0.14 and 0.32; 0.40 and 0.42), so the poor childhood was not the room's doing alone: another head
+  learns in room 34 at 0.40.
+- Not nothing, though, and said as seen: the two lives of seed 33 are the two lowest of the four, and in the
+  size study the same seed was the low life at five sizes. Lives from that seed tend low and once fell very
+  low; whether that is its first half hour (room 33) or how that head is born is not told apart by four lives.
+- "Its ears' room taught badly" was my reading of one life and is withdrawn; the draft now says what was run.
+  The paper's claim (twenty-two of twenty-three; the one mended by more life) is as it was.
+
+*The floor under the fixation pool in the stage-1 head (Kris, 2026-12-09 09:20: run ten standard lives with the
+floor beside, decide with the numbers; stated before any of them runs).* The fault is in prey record 13 and 74:
+the pool can hold the gaze with nothing in it. `HOLD_FLOOR=0.005` in experiments/orient_gaze.py (the value of
+2026-12-06). Ten lives with it, seeds 10 to 19, no swap, and five plain lives beside them, seeds 10 to 14, since
+a seed does not repeat a life (`organic-paper-floor-s10..19`, `organic-paper-plain-s10..14`; out/tmp/paper_floor.sh).
+The plain reference on these seeds, from the paper's ten: camera dark 0.39 (0.35 to 0.44), both senses 0.40 (0.35
+to 0.43), control 0.11 or under, the reflex 0.82 to 0.97.
+1. Camera dark with the floor: the mean of ten within 0.03 of the plain lives' (0.39, and the five beside), and
+   at least nine of ten between 0.30 and 0.50.
+2. Both senses with the floor: the mean within 0.03 of the plain lives' (0.40).
+3. The control at 0.12 or under in ten of ten.
+4. What is learned is learned as before: the reflex at 0.80 or more and the eye's map between 0.9 and 1.1 in at
+   least nine of ten.
+If all four hold, the floor changes nothing the paper reports and the paper can say so in a sentence; whether
+the frozen head then takes it is Kris's to say. If one fails, the numbers go to him as they are.
+

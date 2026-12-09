@@ -158,6 +158,9 @@ if __name__ == "__main__":
     # now on; SAC_SUM=0 is the head as it was through 2026-12-05 (the paper's first draft)
     h.eye.sac_sum = float(E("SAC_SUM", 1))
     res["sac_sum"] = h.eye.sac_sum
+    if E("HOLD_FLOOR"):  # (2026-12-09; docs/PAPER_DATA_V2.md) the floor under the fixation pool's hold, off in the standard head of the paper
+        h.eye.hold_floor = float(E("HOLD_FLOOR"))
+        res["hold_floor"] = h.eye.hold_floor
     if E("FACES"):
         # (2026-12-06 10:36; docs/RESEARCH_VALUE_AND_COST.md 6.6) FACES=1: the room's people have eyes and face
         # somebody, and the head has a fovea (organic/sim_room.py WORLD["faces"]); FACE_SENSE=1: the head has the
