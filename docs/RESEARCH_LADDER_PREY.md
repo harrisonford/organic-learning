@@ -5470,3 +5470,34 @@ steps in 100, the steps after a movement included; (d) at least half of the far 
 on that side. **If it fails, the far field is put down as it is, not in the hunter, and goes to Kris with what
 was found**: four rules tried on one check is where setting a rule becomes fitting it.
 
+### The check of the last rule (11:51): the false answers are gone; two criteria fail by their letter; put down and taken to Kris
+
+"Less the most excited subunit outside its own field", the same adults and rooms (logs diag_84):
+- **(b) holds**: a far cell above the level in 0.017, 0.023, 0.010 of the quiet steps, the steps just after a
+  movement included (there: 0.01 to 0.06; they were 0.08 to 0.24). The far cells now call 26, 67, 56 saccades in
+  six minutes (8 to 13 in a hundred of all called saccades; they called 35 to 40).
+- **(a) fails in two of three**: with a prey moving in the periphery for 0.2 s and the hunter at rest, the map's
+  strongest site is an edge site on its side in 0.46, 0.57, 0.46 of the steps (stated: at least half).
+- **(d) fails as measured**: a prey moving on that side, by its centre, at the step before the saccade: 0.27,
+  0.28, 0.29 (stated: at least half).
+Before saying the cells do not do their work, the measure of (d) was read (out/tmp/diag_85.py: what was moving
+at each far call, at that step or in the 0.3 s before, to the side or above and below):
+
+| of the far cells' calls | s6 (26) | s7 (67) | s8 (56) |
+|---|---|---|---|
+| a prey moving in the periphery on that side | 10 | 24 | 21 |
+| a prey moving in the periphery, another side | 2 | 1 | 2 |
+| a prey moving at the edge of the fine map (its centre still on the map) | 7 | 27 | 24 |
+| a prey moving with its centre out of the frame (part of it in) | 6 | 14 | 6 |
+| no prey moving anywhere | 1 | 1 | 3 |
+
+So a call with nothing moving is one in twenty or fewer, and the calls that (d) counted as false are mostly a
+prey that is moving at the map's edge or half inside the frame: the measure counted a prey by its centre and
+by the map's border, and a prey half a metre away is 14 degrees wide. (d) as I wrote it could not see that.
+**By the rule I set before this check ("if it fails, the far field is put down and goes to Kris") no life is
+run.** What goes to him: the first build was wrong (false answers from the slip of a head still turning) and
+its lives are withdrawn; with the surround taken from the strongest change outside the field the false answers
+are gone ((b)); (a) is just under its mark in two hunters; (d) failed on a measure that was too narrow, and
+read wider says nineteen calls in twenty come with a prey moving. Whether that is enough to run the lives of
+section 79 on this build is his to say; I would run them, with the five statements as they stand.
+

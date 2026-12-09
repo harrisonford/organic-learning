@@ -912,6 +912,13 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-09 11:51) The far field: run its lives on the build as it now is?** (prey record 79 to 81 and the
+  checks.) I set "if this check fails the far field is put down and goes to Kris". It failed by the letter on
+  two of three criteria: the false answers are gone (1 to 2 quiet steps in 100; calls with nothing moving one
+  in twenty), the strongest site is on the prey's side in 0.46, 0.57, 0.46 of the steps (mark: half), and the
+  third criterion failed on a measure that counted a prey by its centre (read wider: nineteen calls in twenty
+  come with a prey moving). My recommendation: run the twelve lives with the five statements of section 79
+  unchanged. Until you say: not run, not in the hunter.
 - **(2026-12-09 10:44) The floor in the stage-1 head: the numbers are in** (PAPER_DATA_V2, the end): ten lives
   with it 0.39 in the dark, five plain beside 0.38, the paper's ten 0.39; control, both senses, reflex and eye's
   map alike; all four statements hold. Yours to say: (a) the paper's head stays as it was run and the paper
@@ -5584,4 +5591,15 @@ Still Kris's own:
   built with statements first, and its check holds. **Rule for myself, added**: a check of a build that fails is
   mended or the build is not run; "taken as right, with this said" is not an outcome.
   **Waiting for Kris**: the floor in the paper's head (a sentence, or the swap run again).
+- 2026-12-09 11:51 **The far field, four rounds on its build check (prey record 81 and the checks)**: the
+  literature on suppression around own movements (a cut of tens in a hundred for a tenth of a second; not
+  silence); a mend from a guess (the eye's model's phantom shift) failed; **then the false answers were
+  measured: a neck still turning under the "busy" speed, the reflex leaving a slip that shows at a few strong
+  edges**; the two failed mends were taken out of the code; a last rule (a cell's strongest subunit less the
+  strongest outside its field) makes the false answers go (check (b) holds), and (a), (d) fail by their letter,
+  (d) on a measure that was too narrow. By the rule set beforehand no life is run; it is written for Kris
+  under "Decisions waiting". **Standing: the hunter is `bare`; the far cells' code is in gaze_head.py, off
+  unless `HUNT_FAR=1`.** **Waiting for Kris**: the far field's lives; the floor in the paper's head.
+  **Next without him**: the still-rule parts of the body (own bouts' rhythm and draw, the turn at the edge):
+  literature first; more adults to start hunters from.
 
