@@ -35,12 +35,12 @@ under every earlier result.
 
 *Figure 1, `emergence/fig_ladder.png`, is the picture this paper starts from.* Across animals, counted neurons run
 over nine orders of magnitude, and abilities are not spread evenly along them. Some are there with a few hundred
-neurons (moving toward what is good: the nematode *Caenorhabditis elegans*, 302 in the adult hermaphrodite). Some need about a hundred thousand (tracking prey with the
+neurons (moving toward what is good: the nematode *Caenorhabditis elegans*, 302 in the adult hermaphrodite: White et al. 1986). Some need about a hundred thousand (tracking prey with the
 eyes: the zebrafish larva; turning toward a sound: the fruit fly, 139,255 neurons in its brain). Some are known
-only from brains of hundreds of millions and more (the barn owl, about 690 million, hunts in the dark by hearing and
+only from brains of hundreds of millions and more (the barn owl, about 690 million: Olkowicz et al. 2016, hunts in the dark by hearing and
 realigns its map of sound to its eyes when prisms shift its view; the cat, 1.2 billion, joins sight and sound in one
-map). Language is known from one brain of 86 billion. There are documented absences too: a frog, with some 16
-million neurons, never corrects its strike after an eye is rotated.
+map: Stein & Meredith 1993). Language is known from one brain of 86 billion (Azevedo et al. 2009). There are documented absences too: a frog, with some 16
+million neurons, never corrects its strike after an eye is rotated (Sperry 1943).
 
 The usual way to get an ability into a machine is to train for it: a loss that names the ability, and gradients
 sent back through every layer. A brain is not made that way. It grows, its parts learn by rules that use only what
@@ -141,7 +141,7 @@ sent is the mean of the sites' learned commands weighted by what has gathered (t
 of its active population: Lee, Rohrer & Sparks 1988), as a burst of 0.1 s; that the endpoint is set by activity summed
 over the latency is our reading of those findings together, not a finding. A saccade called by sound, which tells no
 height, goes to the middle of the orbit in height;
-during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression). When nothing
+during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression: Burr, Morrone & Ross 1994). When nothing
 stands out, a spontaneous saccade is made in a random direction, up to 15 degrees, followed by a hold of about 0.6 s;
 and the gaze is held, with no spontaneous saccade, while the sites at the fovea have been more active over the last
 second than the map as a whole (the fixation zone). The eye is a first-order plant: each step its speed goes 80% of
@@ -168,6 +168,11 @@ Each rule uses only what is present at the connection it changes; none sends an 
 | the reflex `Fn` (2 x 8 weights) | as the forward model, with copies of the neck's command (50 to 400 ms) and rate 0.01, taught only while the eye itself is at rest | the slip left while the neck turns |
 | the neck's gain `Wn` (2 x 2) | at the end of a movement, `Wn <- Wn + 0.1 x (C - Wn D) D' / (D.D)`, with `C` the command sent and `D` the turn felt | the turn the neck feels |
 | the sound map `A` (32 x 30) | while the eye is at rest and one place in view stands out as something sounds: `A <- A + 0.02 x s v' - 0.0005 x A`, with `s` the direction cells and `v` the sharpened locus's bearing, written in the head's columns by where the eye was when it saw it | what is seen changing while it sounds |
+
+The first and the third rows are old ideas put to work: the copy of a command that foretells what the movement
+will do to the senses (von Holst & Mittelstaedt 1950), and a gaze-holding reflex taught by the slip that its
+own command leaves (Miles & Lisberger 1981), in the form of a rule that removes what the command still has in
+common with the slip (Dean, Porrill & Stone 2002).
 
 Two things follow from the last row. The ears are taught only by coincidence with sight, so a head that never sees
 has no teacher for them (section 3, raised blind). And when the ears are swapped the same rule goes on writing, now
@@ -351,7 +356,7 @@ engineer would put in the head's place. Each is *given* what the head has to lea
 a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
 talker's true direction: the ceiling for this body in this room, where talkers change, walk and stand behind the
 head. (2) The classical controller: the delay between the microphones by generalised cross-correlation with phase
-transform, turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
+transform (Knapp & Carter 1976), turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
 small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
 16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
 swapped, where none of them can do anything: nothing in them learns while they run. The oracle has the talker in
