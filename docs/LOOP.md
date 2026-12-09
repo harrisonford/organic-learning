@@ -5527,4 +5527,11 @@ Still Kris's own:
   status he reads); (b) more lives a kind where a room is marginal (ten, as for the paper) before anything
   else is compared there; (c) what in seed 34's room teaches badly (paper); (d) a periphery only after he
   says which camera.
+- 2026-12-09 08:28 Three decisions for Kris written at the top of "Decisions waiting for Kris" (the camera's
+  field; the marking cells; the floor in the stage-1 head). **Paper, the poor childhood**: four lives started
+  to tell room from head from chance (`organic-paper-room-<34|36>-s<33|35>`, out/tmp/paper_room.sh, `EARS_ROOM`
+  in experiments/orient_gaze.py; three outcomes stated in PAPER_DATA_V2). Running: those four (about 09:40).
+  **Next**: read them; then, for stage 2a, nothing is built before Kris's word on the camera: what can go on
+  meanwhile is more lives a kind (only three adults `prey3f_s6..8` exist to start hunters from: more adults
+  first) and the reading of the still-rule parts of the body (own bouts' rhythm and draw, the turn at the edge).
 
