@@ -5679,3 +5679,12 @@ Still Kris's own:
   larva's bouts turn the body half as much, and turning is what sweeps the camera over the room); hunt22's
   examinations bear it only in the first minutes. **Section 88** examines it directly (twenty silent-prey searches
   per adult and kind, ten adults; `organic-diag88-s6..15`, out/tmp/diag_88.py; statements committed first).
+- 2026-12-09 20:32 Pulled; inboxes empty; all healthy. **86 read**: on ten adults the larva's own-bout circuit
+  costs nothing (five of ten ate less; p = 0.41): hunt22's loss belonged to its three adults; the claim is
+  withdrawn in PUBLISH. **88 read**: the circuit turns the body less (p = 0.003) and finds a silent prey no later
+  (p = 0.25); four trials in ten end with no look in four minutes, and in those the prey almost never came into
+  the camera's frame: **the search fails at bringing a silent prey into view**, while the state cell stays at 0.89
+  through four empty minutes. **89**: the literature on the larva's states (exploitation is local and minutes
+  long, and comes and goes without prey; no paper has a larva turn more after eating): nothing built.
+  **Next**: what keeps the state cell up through an empty search (a reading, expectations first), then, by what it
+  finds, the literature on how an animal with a narrow eye searches when nothing is in sight.

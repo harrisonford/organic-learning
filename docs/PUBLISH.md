@@ -1371,3 +1371,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   each of the three adults, the copies crossing once; rank test p = 0.0004), the two alike in two-minute
   examinations from the room's middle. **To be said with it**: ten lives a kind are copies of three adults;
   the circuit stays (a real mechanism, built right). **Not yet**: why (section 84 reads it).
+- **2026-12-09 20:32 (prey records "86 read", "88 read").** *Stage 2a*: **the loss of a fifth above is withdrawn
+  as a property of the larva's own-bout circuit**: on ten adults, one copy each, paired, `now` ate less for five of
+  ten (p = 0.41; median ratio 1.00); hunt22's loss belonged to its three adults and their rooms. **May be said**:
+  the circuit changes nothing measurable in what the hunter eats, with three fast prey or one slow; it turns the
+  body less (by a fifth to a quarter in searches) and finds a silent prey no later. **May be said**: a silent,
+  slow prey that starts behind the hunter is not looked at within four minutes in some four trials in ten, and in
+  those the prey almost never came into the camera's frame: the search fails at bringing it into view, not at
+  seeing it. **To be said with it**: one room; examination trials begin with the state cell as after a catch.

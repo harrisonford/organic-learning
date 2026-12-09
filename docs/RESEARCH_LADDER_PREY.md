@@ -5884,3 +5884,42 @@ does not. Nothing in the literature gives the state cell a synapse onto the shar
 none is built. The same-side chains of the larva's pair are its way to search a restricted area; in this hunter
 the state cell makes own bouts too rare for them to form (82 read), except in the long searches, where they come
 every seven seconds against the pair's 9.5 s.
+
+### 86 read (20:32): on ten adults the larva's own bouts cost nothing; hunt22's loss belonged to its three adults
+
+Ten adults, one copy each, an hour, one slow prey (out/bench/orient_hunt23.jsonl).
+| adult | s6 | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| eaten, `now` | 45 | 46 | 49 | 63 | 45 | 69 | 48 | 52 | 48 | 66 |
+| eaten, `rule` | 52 | 55 | 46 | 50 | 58 | 64 | 41 | 56 | 71 | 49 |
+1. **Fails**: `now` ate less for five adults of ten (medians 48.5 and 53.5; the median ratio 1.00); signed-rank,
+   one-sided, p = 0.41. **As said beforehand, hunt22's loss belongs to its three adults and their rooms, not to the
+   circuit** (here those three adults again ate less with `now` in two of three).
+2. **Holds**, each kind: the store 0.48 or more at the hour (ten of ten), never empty; nothing unlearned in nine of
+   ten each (`now` s11's neck-alone reflex 0.79, `rule` s8's 0.76); no hold on nothing above 1.7 s.
+3. All ten adults passed section 85's rule: the reading is decisive.
+In the examinations with the ears off the body turned less with `now` at once (101 against 137 degrees a minute,
+p = 0.002), less clearly later (196 against 235, p = 0.06; 201 against 235, p = 0.23), and caught alike.
+**What stands**: the larva's own-bout circuit changes nothing measurable in what the hunter eats, among three fast
+prey (82 read) or one slow prey (here). Statement 5 of 83 is withdrawn as a property of the circuit.
+
+### 88 read (20:32): the larva's bouts turn the body less and find a silent prey no later; the prey that is not found never comes into the camera's frame
+
+Twenty trials per adult and kind, ten adults (out/tmp/diag_88.jsonl).
+| | `rule` | `now` |
+|---|---|---|
+| mean time to the first look (s; four minutes for none), median over adults | 157.5 | 167.5 |
+| the body's turn, degrees a minute, median over adults | 128.5 | 102.0 |
+| no look within four minutes | 85 of 200 (0.42) | 89 of 200 (0.45) |
+| the body's own bouts a minute; the eye's saccades a second; the state cell | 6.5; 0.31; 0.89 | 4.3; 0.31; 0.89 |
+1. **Fails**: `now` was slower for six adults of ten; p = 0.25. 2. **Holds**: `now` turned less for nine of ten;
+p = 0.003. 3. Some 43 trials in a hundred end with no look, each kind.
+**As said beforehand, the body's turning is not what finds a silent prey here**, and with 86 read the account of
+83's loss is closed (there is no loss to account for).
+**What the trials show** (read after, not stated): of the 174 trials with no look, the prey never came into the
+camera's frame in 87 of a hundred, and was in it under a second on average; where a look came, it came after the
+prey had been in the frame for a sixth of the trial. **The eye sees a silent prey once it is in the frame; the
+search fails at bringing it there.** The prey starts behind (144 degrees off, median); with turns of random side
+the heading wanders (some 90 degrees in four minutes at these rates), the eye's saccades stay inside its orbit, and
+the state cell stays at 0.89 through four minutes with nothing there (its fall is two minutes, and the brief places
+that stand out, a few steps in a hundred, keep it up), so the body's own bouts stay slow and short.
