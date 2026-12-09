@@ -509,9 +509,8 @@ class GazeHead:
                 # side, and 30 up and down of those; fields 0.74 x (eccentricity + 3) degrees across (a field's size
                 # grows with eccentricity and is constant on the colliculus's map: Marino et al. 2008). Each field is
                 # made of subunits a fine site apart, each seeing change as a fine site does (the eye's model of its
-                # own movement taken out); a cell answers as its most excited subunit less the mean change over the
-                # whole far field: a small thing moving somewhere in its field, not the whole view changing, nothing
-                # for a thing at rest (the colliculus's wide-field cells: Gale & Murphy 2016; Hoy, Bishop & Niell
+                # own movement taken out); a cell answers to a small thing moving somewhere in its field, not to
+                # the whole view changing, and with nothing to a thing at rest (the rule is below) (the colliculus's wide-field cells: Gale & Murphy 2016; Hoy, Bishop & Niell
                 # 2019). The cells have no motor map of their own: each excites, as a seen change, the site at the
                 # edge of the eye's map that lies its way. Given: all of it. Absent: the head as it was.
                 if "X" not in fr:
@@ -531,8 +530,16 @@ class GazeHead:
                 pv_, m0_ = room.sample(prev, fr["X"] + pw[0] + s0_, fr["Y"] + pw[1] + s1_, smooth=True, mask=True)
                 ok_ = m0_ & m1_
                 ch_ = np.abs(nv_ - pv_) * ok_
-                ch_ = np.maximum(ch_ - (float(ch_[ok_].mean()) if ok_.any() else 0.0), 0.0) * ok_
-                resp = np.array([float(ch_[ix].max()) if len(ix) else 0.0 for ix in fr["sub"]], np.float32)
+                # (2026-12-09, after "80 read": the first build took the mean change over the whole far field off each
+                # subunit; what the eye's model leaves over after a movement then came in over the map's own median
+                # test, and three far calls in four answered nothing) a cell answers as its most excited subunit less
+                # four times the median change of its own field's subunits: the map's own test and factor, inside
+                # each field. Change spread over the field raises what a subunit must stand above.
+                resp = np.zeros(len(fr["sub"]), np.float32)
+                for k_, ix in enumerate(fr["sub"]):
+                    inn = ix[ok_[ix]]
+                    if len(inn) >= 4:
+                        resp[k_] = max(float(ch_[inn].max()) - 4.0 * float(np.median(ch_[inn])), 0.0)
                 cmf = cm.ravel().copy()
                 fr["fine_max"] = float(cmf.max())  # for reading
                 for k_, st_ in enumerate(fr["site"]):

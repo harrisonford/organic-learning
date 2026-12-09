@@ -5332,3 +5332,41 @@ in fact moving on that side inside the frame and outside the map.
 If 1 and 2 hold, what this build lacks is what holds an animal on the prey it is taking while others move at
 the side (the fixation zone against the far field; the state of hunting), and that is the next literature.
 
+### 80 read (11:32): three far calls in four have no prey moving on that side; the build was wrong, as its own check had said
+
+Three `far` adults, six minutes each; called saccades 297, 729, 524, of which the far cells called 107, 256, 212.
+
+| the saccades the far cells call | s6 | s7 | s8 |
+|---|---|---|---|
+| a prey was moving on that side, inside the frame | 0.21 | 0.27 | 0.23 |
+| started with the gaze on a prey | 0.19 | 0.16 | 0.16 |
+| of those, the gaze on no prey 0.4 s after (other saccades: 0.52, 0.49, 0.46) | 0.55 | 0.66 | 0.62 |
+| from no prey: a prey on the fine map after / the gaze on one | 0.37 / 0.14 | 0.46 / 0.09 | 0.44 / 0.10 |
+
+1. **Fails**: under a fifth of the far calls start with the gaze on a prey (expected more than a third).
+2. Holds by the letter (0.55 to 0.66) and says little: other saccades leave a prey as often.
+3. **Fails, and this is the finding**: a prey was moving on that side in 0.21 to 0.27 of the far cells' calls.
+4. Fails for the first half (a prey on the fine map after in under half), holds for the second.
+The far cells call a third of all the hunter's saccades and three in four of those calls answer nothing. That
+is check (b) of the build, which failed and which I let pass ("taken as built right, with this said, and not
+mended") against what I had written two paragraphs above it ("if (a) or (b) fails the build is wrong and is
+mended before any life"). My reason then was that the fine map is noisier at those steps than the far cells.
+It is, and it does not matter there: what the eye's model leaves over after a movement is spread over many
+sites, so the map's own test (a place must stand four times above the map's median) lets none of it through.
+A far cell takes the strongest of 50 to 150 subunits and puts it on one edge site: the leftover that the
+map's median was holding back comes in over its head. **The lives of "79 read" are lives of a wrong build**;
+what was written there about what a periphery does to the hunt is withdrawn, and only its statements 1 to 3
+(it lives; nothing held) stand as read.
+
+**The mend, stated before it is checked.** A wide cell answers to a small thing moving against its own field,
+"not to full-field motion" (Gale & Murphy 2016). In the build: **a far cell's answer is its most excited
+subunit less four times the median change of its own field's subunits** (the map's own test and its factor,
+applied inside each field), in place of "less the mean over the whole far field". Change spread over a cell's
+field raises what a subunit must stand above; one small moving thing in a quiet field passes as before.
+*Check, the same adults and rooms with the mended cells* (out/tmp/diag_81.py), all three to hold before any
+life: (a) as before, the strongest site is an edge site on the prey's side in at least half of the steps with a
+prey moving in the periphery for 0.2 s; (b) at steps with the hunter at rest and no prey moving inside the
+frame, **the first 0.2 s after its own movements included**, a far cell is above 0.05 in under 5 steps in 100;
+(d) of the saccades the far cells call, a prey was moving on that side in at least half. If (b) or (d) fails
+again, no life is run on it and the cells' rule is read again against the literature.
+
