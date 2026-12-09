@@ -1356,4 +1356,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   their standard reading. The rule "every reference opened by a person" (above, several times) is dropped. The
   statement on the use of AI is written (the assistant's part stated plainly); the author line is "Kristofher
   Muñoz" with his ORCID, put in at build time and in the Doc only. Left before Codex's review: none.
+- **2026-12-09 16:24 (prey record "82 read").** *Stage 2a*: the body's own bouts now come from the larva's circuit (a
+  drive cell rising to threshold with noise; a side pair that tires; the larva's mix of turns and forward bouts).
+  **May be said**: it is built as stated (waits of 1.2 s with a coefficient of variation of 0.5 at full drive; the
+  side held some 9.5 s; own turns go to the pair's side) and the hunter lives with it, nothing unlearned. **Not to
+  be said**: that it changes what the hunter eats among three fast prey (it does not: 97 against 99), or that
+  own turns persist in this hunter (its own bouts are too rare, 10 to 30 s apart, for the side's persistence to
+  show).
 

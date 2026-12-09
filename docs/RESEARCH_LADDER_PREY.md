@@ -5616,3 +5616,29 @@ its six lives' examinations; otherwise it is unreadable here, and the room where
 prey, at the edge of a living) needs ten lives a kind, to be run after. Statement 5 (eats no less) is expected
 to show nothing either way here.
 
+### 82 read (16:24): the larva's own-bout circuit is in the hunter; among three fast prey it changes nothing measurable
+
+Six lives a kind, three fast prey, an hour (out/bench/orient_hunt21.jsonl). No hunter was ever empty.
+| | `far` (the rule) | `own` (the larva's circuit) |
+|---|---|---|
+| prey eaten in the hour | 84, 90, 93, 105, 108, 121 (median 99) | 76, 86, 89, 105, 112, 113 (median 97) |
+| own bouts a minute in the examinations | 0.3 to 2.2 | 0.1 to 1.3 |
+| pairs of consecutive own turns, pooled; to the same side | 73; 36 | 22; 3 |
+| the reflex with the neck alone / the eye's model, lowest | 0.84 / 0.92 | 0.87 / 0.93 |
+| longest hold on nothing (s) | 1.1 | 1.1 |
+1. **Holds** (store 0.97 or more, twelve of twelve). 2. **Holds** (six of six). 3. **Holds**.
+4. **Unreadable, as said beforehand** (22 pairs with `own`, under 30). What it shows was read at once, because 3
+   of 22 to the same side is the opposite of what the circuit is for (out/tmp/diag_84own.py: the `own` adults in
+   the room with one slow prey, ten minutes each): own turns go to the side the pair holds in 0.86, 0.88 and
+   1.00 of them (the rest are forward bouts, whose small turn has no side) — the build is right; and **own bouts
+   come 10 to 32 s apart** (the median), one to three of the pair's dwells (9.5 s, and very regular: its noise
+   was set low). So consecutive own turns fall in alternate dwells as often as not, and with a regular pair more
+   often. In the larva bouts come every second and several turns fall in one dwell; here the state cell holds
+   the drive near still while anything stands out (its synapse on the pace), so the hunter's own bouts are a
+   tenth to a thirtieth as frequent, and the pair's persistence cannot show. Said as found: the pair's noise
+   (mine, set low) makes its flips more regular than the larva's.
+5. **Holds**: median 97 against 99 (at least 0.8 of it); no difference (rank test p = 0.75).
+**What stands.** Built right, 1 to 3 hold: **the larva's own-bout circuit is in the hunter**, which as it stands is
+`far` + `own`; the rule's code stays as the reference. Where own bouts could matter is the room with one slow
+prey (fewer things stand out); it is at the edge of a living, so it is read with ten lives a kind (section 83).
+
