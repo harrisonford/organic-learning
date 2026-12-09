@@ -5945,3 +5945,33 @@ answering; and how much it raises the state cell.
 5. The share in the map's outer quarter, and with the far cells or memory cells answering, is read (no direction).
 If 2 holds, the state cell is kept up by the hunter's own movement. If 2 fails and the steps come with all still,
 something in the still picture stands out again and again, and that is read next.
+
+### 90 read (20:38): three false places in four come with the hunter's own movements; brief, they keep the state cell up
+
+Ten adults, six trials each (60; 36 ended with a look); 185,828 steps with the prey out of the frame
+(out/tmp/diag_90.jsonl).
+| a place other than the prey stands out, prey out of the frame | steps | share | the state cell raised by |
+|---|---|---|---|
+| during a bout of the body | 3,966 | 0.26 | 7.5 |
+| within half a second after a bout | 2,642 | 0.17 | 7.2 |
+| while the neck moves | 1,266 | 0.08 | 4.3 |
+| within 0.3 s of an eye's saccade | 3,594 | 0.24 | 15.8 |
+| all still | 3,799 | 0.25 | 16.1 |
+| in all | 15,267 (8.2 in a hundred) | | 50.9 (its fall: 63.0) |
+1. **Fails by its letter**: 8.2 steps in a hundred, not 2 to 8.
+2. **Holds, barely**: 51 in a hundred come during a bout of the body, within half a second after one, or while the
+   neck moves; with the 24 within 0.3 s of a saccade, three in four come with the hunter's own movements. By what
+   they raise the state cell, the share is less (37 in a hundred by the body and neck, 31 by the eye's saccades,
+   32 with all still): the cell is lower, and rises more, a while after a movement.
+3. **Holds**: runs of 0.25 s (median; one in ten over 0.35 s).
+4. **Holds**: the places raise the state cell by 51 against its fall of 63; it ends the trials above 0.8 in 78 in a
+   hundred (median 0.90).
+5. Read: 35 in a hundred in the map's outer quarter (mostly its lower edge and its sides); the memory cells hold
+   something above 0.05 in 95 in a hundred of these steps; the far cells' answer is above nothing in 76 (a weak
+   reading: it is seldom exactly nothing).
+**What stands.** The state cell's trigger, any place that stands out, fires about once every three seconds in an
+empty room, for a quarter of a second, and mostly around the hunter's own movements; that keeps the cell (and so
+the body's search) in the local state through minutes with nothing there. The animal's own cut of its visual map
+around its movements (section 81: some tens in a hundred, about a tenth of a second, around saccades; in the larva's
+tectum, through each swim) is known and not built here. It is the next design (section 91), with its sizes from
+the literature and its statements before code.

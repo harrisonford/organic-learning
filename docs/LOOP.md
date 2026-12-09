@@ -5690,3 +5690,9 @@ Still Kris's own:
   finds, the literature on how an animal with a narrow eye searches when nothing is in sight.
 - 2026-12-09 20:34 **Section 90** started (what keeps the state cell up through an empty search; five expectations
   committed first): `organic-diag90-s6..15` (out/tmp/diag_90.py, six silent-prey trials per adult; about 21:20).
+- 2026-12-09 20:38 **90 read**: in an empty search a false place stands out on the map about once every three
+  seconds for a quarter of a second, three in four of them around the hunter's own movements (the body's bouts,
+  the neck, the eye's saccades), and they keep the state cell near 0.9 (and the body's search local) through
+  minutes with nothing there. **Next**: section 91, the animal's cut of its visual map around its own movements
+  (known since section 81, not built): the literature's sizes for it (an agent out), then the design and its
+  statements before code.
