@@ -5313,4 +5313,15 @@ Still Kris's own:
   reference paragraphs, no comments). One cosmetic loss noted and left: the file name of Figure 1 in its
   placeholder line is no longer in the typewriter face (the placeholders go when the figures are replaced). The
   draft may be edited again.
+- 2026-12-08 22:05 Pulled; both inboxes empty. **Paper lives, read so far** (PAPER_DATA_V2, the end; reader
+  out/tmp/read_paper10.py): the standard life's statement holds (six new lives 0.38 to 0.40 in the dark; ten of
+  ten between 0.35 and 0.44, mean 0.39); the swap at once holds; 64 units holds (ten of ten at the control's
+  level); 84 will hold if its last controls are ordinary; **at 108 units the ten lives average 0.33, not 0.39**
+  (0.21 to 0.42): the paper's "whole by 108" is to become "nearly so, and more uneven", once the controls are in.
+  Twelve size lives have ended; with the memory freed (6.2 GB available) the latch's lives started:
+  `organic-hunt13-one-<standard|latch>-s6..8` (prey record 66; out/bench/orient_hunt13.jsonl). Running:
+  paper-people x6 (the swap, through the night), paper-size x9, hunt13 x6, liveon-size96 x3. **Next**: the last
+  size controls, then the draft's size sentence and the abstract's ("is whole by 108"); the swap at 120 minutes;
+  hunt13 against 66's six statements; section 65's lives on the corrected hunter; the controllers' seeds; the
+  figures; 6,004 at 240 more.
 

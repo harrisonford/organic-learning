@@ -111,3 +111,25 @@ If 3 fails at 84, the sentence "the ability comes in between 64 and 84 units" be
 is written so. If 1 or 2 fails, the abstract's numbers are replaced by the ten lives' and their spread, whatever
 they are.
 
+*Read so far (22:05; reader out/tmp/read_paper10.py; the swap's later ages and some controls are not in).*
+
+| set | the earlier lives | the new lives |
+|---|---|---|
+| the standard life, camera dark / control | 0.44 / 0.08, 0.35 / 0.05, 0.40 / 0.07, 0.38 / 0.10 (std4_s10..13) | 0.38 / 0.06, 0.40 / 0.11, 0.39 / 0.07, 0.40 / 0.11, 0.39 / 0.06, 0.39 / 0.08 (s14..19) |
+| ears swapped, at once | 0.01, 0.02, 0.01, 0.03 | 0.01, 0.02, 0.01, 0.02, 0.03, 0.01 |
+| 64 units, camera dark / control | 0.07 / 0.10, 0.13 / 0.08, 0.13 / 0.14 | 0.10 / 0.04, 0.11 / 0.07, 0.12 / 0.05, 0.12 / 0.07, 0.08 / 0.08, 0.11 / 0.10, 0.08 / 0.08 |
+| 84 units | 0.28 / 0.08, 0.29 / 0.10, 0.42 / 0.08 | 0.05 / 0.07, 0.34 / 0.10, 0.36 / 0.09, 0.29 / 0.07, 0.24, 0.32, 0.32 (three controls not in) |
+| 108 units | 0.36 / 0.09, 0.40 / 0.10, 0.42 / 0.08 | 0.21 / 0.08, 0.38, 0.36, 0.28, 0.23, 0.26, 0.38 (six controls not in) |
+
+1. The standard life: **holds**. Every new life is between 0.38 and 0.40 in the dark with its control at 0.11 or
+   under; the mean of the ten is 0.39, the mean of the four was 0.39. Ten lives of ten: 0.35 to 0.44.
+2. The swap: its first half **holds** (at once every new life is under 0.03); the 120-minute examinations are to
+   come.
+3. The sizes, on the dark values alone until the controls are in: at 64 units seven of seven new lives are under
+   0.20 (**holds**; ten of ten at 0.07 to 0.13). At 84 six of the seven are at 0.24 or above and one is at 0.05:
+   it will hold if the three controls not yet in are ordinary. **At 108 the last part will fail**: the ten lives
+   are 0.21 to 0.42 with a mean of 0.33, which is 0.065 under the standard head's 0.39 where the statement
+   allowed 0.06. With three lives 108 units looked level with 244 (0.39); with ten they are a little under and
+   much more spread. The sentence of the paper to change when the controls are in: not "whole by 108 units" but
+   "by 108 units nearly so (0.33 against 0.39 on ten lives each), and more uneven from life to life".
+
