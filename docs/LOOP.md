@@ -5382,4 +5382,14 @@ Still Kris's own:
   paper-size-16x10 x9, paper-people s33 (its swap), hunt15 x6 (the marking cells, about 03:00). **Next**: hunt15
   against 67; the standard head on seeds 30..39; the rewrite and the Doc; the controllers' seeds; the figures;
   the life of seed 33.
+- 2026-12-09 03:17 Pulled; both inboxes empty. **The standard head on the size study's ten lives: 0.36** (its
+  statement holds): the curve on the same lives is 0.10, 0.29, 0.33, 0.35, 0.36, 0.37, 0.37; the hard life of
+  seed 33 is a poor childhood (0.14 as an adult, 0.38 an hour later in the same examination rooms after living on
+  elsewhere). **The draft is rewritten** (abstract, section 3's result and swap, section 4's table, section 5's
+  table and text); a subagent is bringing the Doc to it (**do not edit the draft until it reports**; the size
+  table's cells change). **hunt15 read** (prey record "67 read"): the marking cells are in the hunter (1, 3, 4, 6
+  hold; 2 fails by the letter in one hunter; 5 fails: it eats no more). All lives have ended except the swap of
+  seed 33. **Next**: the Doc's report; what at the fovea lengthens the eye's wait (its number from the
+  literature, then statements); the three-prey rooms of 65 and 67 on the hunter as it stands; the controllers'
+  seeds; the figures redrawn on the new numbers (fig_size above all); what in seed 34's room teaches badly.
 

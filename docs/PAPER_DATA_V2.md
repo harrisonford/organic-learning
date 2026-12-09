@@ -229,3 +229,24 @@ against 0.58 to 0.75). So the hardness is not in the hearing alone: either this 
 to look into (the examination's rooms follow from the seed), or its life is. To be told apart by examining an
 adult of another life in seed 33's examination rooms and seed 33's adult in another's (kept adults; to set up).
 
+*The standard head on the size study's ten lives, and what the hard life is (03:17).* `size 16,10 32`, seeds 30 to 39
+(seed 33 from `people 33`): camera dark / control 0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09,
+0.40 / 0.08, 0.36 / 0.08, 0.37 / 0.08, 0.38 / 0.07, 0.39 / 0.07: mean 0.36. The statement: the nine other lives
+each between 0.30 and 0.50 (**holds**: 0.36 to 0.45), and the mean within 0.04 of 172, 460 and 756 on the same lives
+(**holds**: 0.36 against 0.35, 0.37, 0.37). **The curve, all on the same ten lives: 0.10, 0.29, 0.33, 0.35, 0.36,
+0.37, 0.37 at 64, 84, 108, 172, 244, 460, 756 units**: absent at 64, most of the way at 84, level from 172 up. The
+"108 is a little under" of yesterday stands only as 0.33 against 0.35 to 0.37, inside what one low life moves.
+
+*The hard life is a poor childhood.* The examinations of the swap use the same examination rooms as the adult's
+(experiments/orient_gaze.py `test`: rooms 9,000 + 10 x seed + j). Seed 33's head, at 0.14 in them as an adult,
+is at 0.05 at once with its ears swapped, 0.08 after 10 minutes, **0.34 after 30 and 0.38 after 60** of living on in
+other rooms. So the examination is not hard and the head is not weak: its half hour with ears (the room of seed
+34) taught its ears badly (the sound map's r from the head 0.44; 0.58 to 0.75 in the other lives), and more life
+mends it. Still to look at, for the record and not for the paper's claim: what in that room teaches badly.
+
+*The draft is rewritten on all of this* (03:17): the abstract (0.38 over twenty-three lives, one poor childhood
+said; the swap on ten lives; the sizes on ten lives; 6,004 units after four hours more), section 3 (the sixteen
+further lives; the six further swaps), section 4's table, and section 5 (the table's seven main rows as mean and
+range on ten lives; "whole by 108" withdrawn and said to have been written on three lives; the 6,004-unit head
+living on). A subagent brings the Doc to it.
+

@@ -1,6 +1,6 @@
 # Exploring Emergent Intelligence through Organic Learning
 
-**Draft 2 of the emergence paper, 2026-12-07: every number run again on the standard head of 2026-12-06. Not for
+**Draft 2 of the emergence paper, 2026-12-07 (the lives behind the headline numbers raised to ten and more on 2026-12-09): every number run again on the standard head of 2026-12-06. Not for
 circulation.** Sets still running are marked [running] here and are not put into the paper's Doc until read. The frame
 was rewritten on 2026-12-08 (section 1's last two paragraphs: the ladder begins with prey and need,
 docs/RESEARCH_LADDER_PREY.md, and this head, raised among people, only looks); the knobs are section 6. The dated record is docs/EXPERIMENT_ORIENTING.md and
@@ -20,13 +20,17 @@ camera's frame and a slow neck is born with a rough map, a drive to look at what
 movements that fall short: every command moves it a third of what it should. Nothing fixes that strength: from its own
 activity it calibrates its eye and its neck, learns a reflex that holds its gaze while its head turns, and lets what it
 sees teach its ears where sounds are. In a simulated room with three people who walk and talk, after an hour of life it
-turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 of the talk time on average (seven
-lives), against 0.08 for a control that hears another room. With its ears swapped it looks away from every talker at
-once (0.01 to 0.03), and with sight as its only teacher it is back at 0.40 two hours later. It carries to rooms it
+turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 of the talk time on average over
+twenty-three lives (twenty-two of them between 0.33 and 0.45; one at 0.14, whose half hour with ears was spent in a
+room that taught it badly, and which living on mended), against 0.08 for a control that hears another room. With its
+ears swapped it looks away from every talker at once (0.01 to 0.03), and with sight as its only teacher it is back
+at 0.39 two hours later, in ten lives of ten. It carries to rooms it
 never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer (0.37, 0.40
 and 0.47 against 0.09 to 0.11) and to nine of ten bodies it never had. It has 244 units and 1,316
-learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units, is whole
-by 108 and does not improve to 756; with 2,740 and 6,004 units the same hour of life is not enough, and with two hours more the 2,740-unit head is level with the small ones. A classical controller given the
+learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units (0.10, then 0.29, on ten lives
+a size), is nearly whole at 108 (0.33) and level from 172 to 756 (0.35 to 0.37); with 2,740 and 6,004 units the same
+hour of life is not enough, and living on, the 2,740-unit head is level with the small ones after two hours more and
+the 6,004-unit head after four. A classical controller given the
 microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.40) and cannot recover
 from swapped ears. We report what is given and what is learned, and the faults we found on the way, one of which sat
 under every earlier result.
@@ -221,7 +225,16 @@ of the neck's turn (born at 0.33); the neck's gain settles at 1.02 to 1.03. Seve
 | 7 | 0.38 | 0.16 | 0.38 | 0.10 |
 
 A newborn scores 0.07 to 0.14. With the camera dark the adult is on the talker's bearing about four to seven times as
-often as its control, on seven lives of seven (0.38 on average against 0.08). In height its gaze is 9 to 13 degrees from the
+often as its control, on seven lives of seven (0.38 on average against 0.08). Sixteen more lives were then run with
+nothing changed, so that the number does not rest on seven: six that go on to the swap below (camera dark / control:
+0.38 / 0.06, 0.40 / 0.11, 0.39 / 0.07, 0.40 / 0.11, 0.39 / 0.06, 0.39 / 0.08) and ten on the lives of the size study
+of section 5 (0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09, 0.40 / 0.08, 0.36 / 0.08, 0.37 / 0.08,
+0.38 / 0.07, 0.39 / 0.07). Over the twenty-three lives the mean is 0.38 against 0.08, and twenty-two lives are between
+0.33 and 0.45. One is not: at 0.14 it is hardly above its control, with its eye, its reflex and its neck calibrated as
+well as any. Its half hour with ears was spent in a room that taught its ears badly (its map follows the place of a
+sound at 0.44 where the others are at 0.58 to 0.75); the same head, living on in other rooms with its ears swapped,
+is at 0.34 thirty minutes later and 0.38 after an hour, in the very examination where it had 0.14. A poor childhood,
+not a poor head, and it is the one case in twenty-three. In height its gaze is 9 to 13 degrees from the
 talker: it is brought near level by its reflexes of posture and has no aim in height at a voice. Read directly, the
 learned map points to the talker's side in 0.71 to 0.89 of readings. Nothing in the head was told what a voice is or
 where one was. Examined in the dark as its life with ears goes on (three lives, at ages fixed beforehand: 0, 2, 5, 10,
@@ -256,7 +269,10 @@ wires of the two ears exchanged, and are examined in the dark at ages fixed befo
 
 At once every head looks *away* from the talker, below its own control (0.05 to 0.10): its map is the mirror of
 the ears it now has, and it stays so through the 30-minute examination. At 60 minutes all four are on the way back
-and at 120 all four are at their old level. Read directly, the map's agreement with the talker's direction goes from
+and at 120 all four are at their old level. Six more lives, run later with nothing changed, do the same: at once
+0.01 to 0.03; at 60 minutes 0.29, 0.19, 0.21, 0.32, 0.32 and 0.02; at 120 minutes 0.36, 0.42, 0.39, 0.37, 0.37 and
+0.38. Ten lives of ten are back between 0.36 and 0.42 two hours after the swap (0.39 on average, which is where the
+same ten stood before it), and the slowest of them was still at 0.02 after one. Read directly, the map's agreement with the talker's direction goes from
 -0.55 to -0.74 at once to 0.02 to 0.37 at 60 minutes and 0.35 to 0.69 at 120: on this head the map is found between
 the two, not only on one side or the other. This is the barn owl's prism experiment, run on a head of 244 units. We
 give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 7) the age
@@ -415,11 +431,11 @@ Against the three conditions of section 1:
 
 | condition | what was measured | holds? |
 |---|---|---|
-| absent in controls | newborn 0.07-0.14; another room's sound 0.05-0.10; ears off 0.11-0.19 | yes, seven lives of seven |
+| absent in controls | newborn 0.07-0.14; another room's sound 0.05-0.11; ears off 0.11-0.19 | yes, twenty-two lives of twenty-three (one poor childhood, mended by living on) |
 | grows with no signal that names it | maps and gaze from birth to adult; no label, no reward | yes |
 | rooms, people, voices never met | every examination is in rooms never lived in | yes |
 | a sense removed | camera dark: as good as both senses | yes |
-| a sense changed | ears swapped: back by the 120-minute examination, four of four | yes |
+| a sense changed | ears swapped: back by the 120-minute examination, ten of ten | yes |
 | a sense never had | raised blind, raised deaf | as expected with one sense missing from birth: raised blind, only the neck's gain is learned; raised deaf, the body and no map of sound (three lives of three each) |
 | the body changed | ten bodies never met | nine of ten, three lives each; one ear plugged is absorbed only with timing cells (three of three, against one of three with levels alone) |
 | another renderer | Isaac Sim | three lives of three (0.37, 0.40, 0.47 against 0.09-0.11) |
@@ -434,44 +450,52 @@ thirds.
 ## 5. How large does it have to be?
 
 The head above has 244 units. To find where the ability first appears, the same head is born at other sizes (the
-map's sites and the ears' direction cells scaled together; everything else as it is) and lives the same life, three
-lives a size:
+map's sites and the ears' direction cells scaled together; everything else as it is) and lives the same life: ten lives a size for the seven sizes
+from 64 to 756 units (the same ten lives at every size, the standard head among them), three for the rest:
 
-| sites | direction cells | units | learned connections | camera dark / control, by life | lives that orient |
+| sites | direction cells | units | learned connections | camera dark: mean (range) / control (range) | lives above twice their own control |
 |---|---|---|---|---|---|
-| 8 (4 x 2) | 4 | 64 | 80 | 0.07 / 0.10, 0.13 / 0.08, 0.12 / 0.14 | 0 of 3 |
-| 24 (6 x 4) | 8 | 84 | 172 | 0.28 / 0.08, 0.29 / 0.10, 0.42 / 0.07 | 3 of 3 |
-| 40 (8 x 5) | 16 | 108 | 356 | 0.36 / 0.09, 0.40 / 0.10, 0.41 / 0.08 | 3 of 3 |
-| 96 (12 x 8) | 24 | 172 | 756 | 0.34 / 0.09, 0.40 / 0.11, 0.43 / 0.08 | 3 of 3 |
-| 160 (16 x 10) | 32 | 244 | 1,316 | 0.33-0.44 / 0.05-0.10 | 7 of 7 |
-| 360 (24 x 15) | 48 | 460 | 2,916 | 0.40 / 0.09, 0.40 / 0.10, 0.45 / 0.08 | 3 of 3 |
-| 640 (32 x 20) | 64 | 756 | 5,156 | 0.37 / 0.07, 0.37 / 0.10, 0.47 / 0.08 | 3 of 3 |
-| 2,560 (64 x 40) | 128 | 2,740 | 20,388 | 0.12 / 0.09, 0.14 / 0.12, 0.16 / 0.09 | 0 of 3 |
-| 5,760 (96 x 60) | 192 | 6,004 | 45,924 | 0.14 / 0.11, 0.15 / 0.09, 0.17 / 0.08 | 0 of 3 |
+| 8 (4 x 2) | 4 | 64 | 80 | 0.10 (0.07-0.13) / 0.08 (0.04-0.14) | 2 of 10 (their controls 0.04 and 0.05) |
+| 24 (6 x 4) | 8 | 84 | 172 | 0.29 (0.05-0.42) / 0.09 (0.07-0.11) | 9 of 10 |
+| 40 (8 x 5) | 16 | 108 | 356 | 0.33 (0.21-0.41) / 0.09 (0.06-0.10) | 10 of 10 |
+| 96 (12 x 8) | 24 | 172 | 756 | 0.35 (0.13-0.43) / 0.09 (0.07-0.11) | 9 of 10 |
+| 160 (16 x 10) | 32 | 244 | 1,316 | 0.36 (0.14-0.45) / 0.08 (0.07-0.10) | 9 of 10 |
+| 360 (24 x 15) | 48 | 460 | 2,916 | 0.37 (0.16-0.45) / 0.08 (0.07-0.11) | 10 of 10 |
+| 640 (32 x 20) | 64 | 756 | 5,156 | 0.37 (0.17-0.47) / 0.08 (0.06-0.10) | 10 of 10 |
+| 2,560 (64 x 40) | 128 | 2,740 | 20,388 | 0.12 / 0.09, 0.14 / 0.12, 0.16 / 0.09 (three lives) | 0 of 3 |
+| 5,760 (96 x 60) | 192 | 6,004 | 45,924 | 0.14 / 0.11, 0.15 / 0.09, 0.17 / 0.08 (three lives) | 0 of 3 |
 | 8 (4 x 2) | 16 | 76 | 164 | 0.07 / 0.09, 0.13 / 0.08, 0.12 / 0.12 | 0 of 3 |
 | 40 (8 x 5) | 4 | 96 | 176 | 0.16 / 0.09, 0.07 / 0.08, 0.29 / 0.09 | 1 of 3, 1 weakly |
 | 24 (6 x 4) | 16 | 92 | 260 | 0.34 / 0.09, 0.24 / 0.08, 0.37 / 0.07 | 3 of 3 |
 | 40 (8 x 5) | 8 | 100 | 236 | 0.29 / 0.08, 0.33 / 0.09, 0.38 / 0.10 | 3 of 3 |
 
-(*Figure 5, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talker: in the dark it is
-at its control. With 84 it does, on three lives of three (0.33 on average); with 108 it is at the level of the
-larger heads (0.39), and from 108 units to 756 the level is the same (0.38 to 0.42 on average). So in this room the
-ability comes in between 64 and 84 units and is whole by 108; above that, size adds nothing here. And with 2,740
-and with 6,004 units the head is at its control again, on three lives of three each. We had stated it would be level with the smaller
+(*Figure 5, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talker: in the dark all
+ten lives are at 0.13 or under, the control's level. With 84 it does, in nine lives of ten (0.29 on average); with
+108 it is at 0.33, and from 172 units to 756 the level is the same (0.35 to 0.37; the standard head, on these same
+ten lives, 0.36). So in this room the ability comes in between 64 and 84 units, is nearly whole at 108 and whole by
+172; above that, size adds nothing here. (With three lives a size we had first written that it was whole by 108,
+at 0.39; seven more lives a size put 108 a little under and showed how far one life can lie from another: at every
+size from 84 up one life of the ten is low, at five sizes the same one, the poor childhood of section 3.) And with
+2,740 and with 6,004 units the head is at its control again, on three lives of three each. We had stated it would be level with the smaller
 heads; on the head of draft 1 it was. Its hour ends with its eye half calibrated (its map asks for 0.49 to 0.51 of
 the turn) and yet that is not what holds it: the classical controller's hearing driving this head's own learned body
 reads 0.32, 0.32 and 0.42 in the dark, while its own hearing reads 0.12 to 0.16 on any body. What is unfinished after
 the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. The same three heads, living on, read 0.24, 0.11 and 0.41 after 30 minutes more,
 0.49, 0.33 and 0.44 after an hour more and 0.47, 0.37 and 0.44 after two (their control 0.08 to 0.09): what was
-short is the hour, not the head. We had stated that more life alone would not finish it. A larger head needs a longer childhood (here about three hours against one), and given the same one it is the worse head. Two things grow
+short is the hour, not the head. We had stated that more life alone would not finish it. The three heads of 6,004
+units, living on in the same way, read 0.07, 0.08 and 0.45 after an hour more, 0.10, 0.17 and 0.46 after two, and
+**0.36, 0.44 and 0.47 after four** (controls 0.09 and 0.10), with the eye's map at 0.65 to 0.70 and still rising: five
+hours into its life the largest head orients as the standard head does after one. A larger head needs a longer
+childhood (here about three hours against one at 2,740 units and five at 6,004), and given the same one it is the
+worse head. Two things grow
 together between 64 and 108, the map's grain and the ears' direction cells. Varied one at a time (the last four
 rows), they fail in different ways. A coarse map (4 x 2) does not turn to sound whatever its ears: with 16 direction
 cells it is at its control as with 4, and it makes almost no saccades called by sound (0.03 to 0.29 a second, where
 the others make 1.5). A fine enough map with few direction cells (8 x 5 with 4) turns as often as any head (1.4 to
 1.6 saccades a second) and lands on the talker by the life: it turns without aim. One caution on the coarse map: a
 site of a 4 x 2 map is 28 degrees wide, wider than the 15 degrees the measure allows, so the measure itself is hard
-on it. (Three lives a size, one examination each: an order, not a law. We had stated beforehand that the coarse map
-with 16 cells would do better than with 4; it did not.) Two cautions about reading this against Figure 1. First, the
+on it. (These four rows and the two largest sizes are three lives each, one examination a life: an order, not a law. We had
+stated beforehand that the coarse map with 16 cells would do better than with 4; it did not.) Two cautions about reading this against Figure 1. First, the
 animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
 things; the comparison says how little the ability itself needs here, not how small an owl could be. Second, a
 larger head is not a better one unless something asks for the size: the ladder's next rungs are where size should

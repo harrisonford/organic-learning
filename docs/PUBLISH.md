@@ -1283,4 +1283,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   rising.** **To be said with it**: the mark set beforehand for its eye's map (0.70) was reached in one life of
   three; one life (seed 33) is low at every size it was run at and has not yet been run on the standard head.
   **Not yet**: 460 and 756 units on ten lives.
+- **2026-12-09 03:17 (PAPER_DATA_V2, the end; the draft rewritten; prey record "67 read").** *Paper of stage 1, as the
+  draft now says it*: gaze on the talker in the dark 0.38 on average over twenty-three lives, twenty-two of them
+  between 0.33 and 0.45, against 0.08; one life at 0.14 is a poor childhood (its ears' room taught badly) and is
+  at 0.38 after an hour more of life; the swap back at 0.36 to 0.42 in ten lives of ten; **the size curve on the
+  same ten lives: 0.10, 0.29, 0.33, 0.35, 0.36, 0.37, 0.37 at 64, 84, 108, 172, 244, 460, 756 units**; the
+  6,004-unit head at 0.36 to 0.47 after four hours more. **Withdrawn**: "whole by 108 units" (it was written on
+  three lives). **Still on three lives and said so**: 2,740 and 6,004 units, the four side sizes, the bodies, the
+  raised-blind and raised-deaf lives, the real rooms, the second renderer. *Stage 2a*: the sustained cells that
+  mark and hold nothing are in the hunter (it lives, its eye is free, a still prey is marked); **not to be said**:
+  that it eats more for it.
 

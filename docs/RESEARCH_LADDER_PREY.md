@@ -4519,3 +4519,38 @@ travel is the bouts the map calls, and the need reaches those only through the m
 stay in the hunter** (section 62). What would make "fed, it rests" a large thing is the need's hand on the hunt
 itself (the larva hunts a third as often when fed: a matter of how readily a hunt begins), which is the map's
 level and already there; its size here is what there is to read next, not a new part.
+
+## 67 read (2026-12-09 03:17): the cells mark the still prey, the eye is free, the hunter lives; it eats no more
+
+Six lives, one slow prey (out/bench/orient_hunt15.jsonl). The three hunters in order.
+
+| the hour, one slow prey | `standard` | `marks` |
+|---|---|---|
+| prey eaten in the hour | 46, 51, 35 | 44, 32, 47 |
+| the store at 60 minutes; minutes empty | 0.79, 0.94, 0.27; 0, 0, 0 | 0.68, 0.12, 0.82; 0, 1, 0 |
+| the longest hold on a place with no prey near, seconds | 0.4, 0.5, 0.9 | 2.2, 4.2, 2.8 |
+| with a still prey at the gaze, a place stands out (both senses) | 0.03, 0.03, 0.16 | 0.76, 0.82, 0.39 |
+| driven saccades a second, ears off | 0.03, 0.04, 0.04 | 0.03, 0.14, 0.04 |
+| metres travelled in the hour | 151, 145, 125 | 166, 177, 169 |
+| the reflex, the neck alone; the eye's model; the eye's map | 0.91, 0.91, 0.90; 0.94, 0.96, 0.94; 0.92, 0.94, 0.95 | 0.91, 0.89, 0.92; 0.95, 0.94, 0.95; 0.92, 0.94, 0.95 |
+
+1. It lives (the store above 0.3 in two of three; eats at least its twin's less a fifth in two of three):
+   **holds**, two of three each (the second hunter ends its hour at 0.12 with 32 prey; so does a `standard` hunter
+   at 0.27 with 35: an hour's catch differs that much between two lives).
+2. The eye is the standard eye (with the ears off no more than one and a half times the driven saccades, in three
+   of three): **fails by the letter**, two of three (0.14 against 0.04 in one hunter). It is far from the 0.7 to
+   1.1 of the two eyes that were trapped; and the statement was too simple: the eye's control is the same, but a
+   body that goes to resting prey puts more in front of the eye.
+3. No trap (never held more than 10 seconds by a place with no prey): **holds**, three of three (2 to 4 seconds).
+4. A still prey the eye was called to is marked (at least twice the share of steps): **holds**, three of three.
+5. It walks up to a prey that rests (eats more in its hour, two of three): **fails**, one of three.
+6. Nothing unlearned: **holds**.
+
+*Read.* For the first time a sustained channel is in the hunter and the hunter lives, with its eye free. The cells
+do what they were given to do: a still prey at the gaze is marked on 0.4 to 0.8 of the steps instead of none. And
+it changes nothing in what is eaten: as section 67 said beforehand for this case, a look that ends with the eye's
+next saccade of its own (some 0.6 s) is too short for a body that moves in bouts of 0.3 s and rests of 0.2 to
+make anything of. **The cells go into the hunter and stay** (it lives; no trap; nothing unlearned; statement 2
+failed in one hunter by a margin I set too tight and say so). What is built next, with its number read first: what
+is at the fovea lengthening the eye's wait (the models of section 67 have it; a still thing does not stop the
+timer, it slows it).
