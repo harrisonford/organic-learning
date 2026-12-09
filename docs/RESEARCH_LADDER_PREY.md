@@ -5432,3 +5432,41 @@ steps after a movement included; (d) of the far cells' calls, a prey moving on t
 (b) or (d) fails, the suppression by the copies of the hunter's own commands is designed next from the numbers
 above, with its own statements, and still no life is run.
 
+### The check of section 81's mend (11:47): it fails too; then the false answers were measured instead of guessed
+
+With "an eye felt at rest has moved nothing": (a) 0.50, 0.56, 0.61; **(b) 0.065, 0.049, 0.076; (d) 0.28, 0.30,
+0.29**. No better: the phantom shift was not the cause, or not the main one. Two guesses of mine in a row. So
+the false answers themselves were read (out/tmp/diag_83.py: every far answer above the level at a quiet step
+just after a movement; 104, 56, 96 of them):
+
+| at a false answer | s6 | s7 | s8 |
+|---|---|---|---|
+| the neck's speed, degrees a second (median) | 2.8 | 3.2 | 3.0 |
+| the eye's own speed felt (median) | 0.0 | 0.1 | 0.8 |
+| the eye's step in its orbit since the last frame, degrees (median) | 0.24 | 0.25 | 0.27 |
+| the strongest subunit within 8 degrees of a prey | 0.08 | 0.09 | 0.09 |
+| ... within 6 degrees of the frame's edge | 0.36 | 0.29 | 0.44 |
+| steps since a bout ended (median) | 42 | 19 | 45 |
+
+**The neck is still turning**, slowly, under the 5 degrees a second above which this head counts the view as
+moving, and the eye is being turned back by the reflex a quarter of a degree a step. What the reflex leaves
+(it is learned, and its model lags the neck) slips the whole picture by a fraction of a degree a step; in this
+room that shows as change at a few strong edges and nowhere else. It is not a prey (one case in eleven is near
+one), not the body's bouts, not the eye's own saccade. It is the retinal slip of a head that is turning, which
+every animal has, and which the animal's wide cells do not answer because the rest of what they see slips with
+it ("only if the wider surround moves with a different trajectory": Oelveczky et al. 2003).
+
+**The build's rule, set a last time from this and stated before its check.** The two mends that failed are
+taken out again (four times the field's median; the eye at rest), so that nothing stays in the code for having
+been tried. The first build took the *mean* change of the whole far field off a cell's answer; with change at
+a few edges that mean is near nothing. In the retina's circuit the inhibition comes from wide cells with
+transient answers pooled over the surround, and it cancels a centre that changes when the surround does.
+**A far cell's answer is its most excited subunit less the most excited subunit outside its own field**: a
+thing moving in one place while the rest is still passes whole; a picture that slips, wherever it has an edge
+to show it, cancels itself. Known and not built: the cut of some tens in a hundred by the copies of the
+animal's own commands (section 81).
+*Check* (out/tmp/diag_81.py on this build, logs diag_84), all to hold: (a) at least half; (b) under 5 quiet
+steps in 100, the steps after a movement included; (d) at least half of the far cells' calls with a prey moving
+on that side. **If it fails, the far field is put down as it is, not in the hunter, and goes to Kris with what
+was found**: four rules tried on one check is where setting a rule becomes fitting it.
+

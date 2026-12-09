@@ -526,31 +526,33 @@ class GazeHead:
                         tx_, ty_ = float(np.clip(cx_, e.cell_dx.min(), e.cell_dx.max())), float(np.clip(cy_, e.cell_dy.min(), e.cell_dy.max()))
                         fr["site"].append(int(np.argmin(np.hypot(e.cell_dx.ravel() - tx_, e.cell_dy.ravel() - ty_))))
                 s0_, s1_ = float(e.reaff.s[0]), float(e.reaff.s[1])
-                if float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9:
-                    # (section 81) an eye felt at rest has moved nothing: the model's command traces outlast the
-                    # saccade and go on predicting a shift that is not there (found for the reflex's teacher on
-                    # 2026-12-05, `rest_is_rest`); read through it, every strong edge is put off its place
-                    s0_ = s1_ = 0.0
                 nv_, m1_ = room.sample(after, fr["X"] + win[0], fr["Y"] + win[1], smooth=True, mask=True)
                 pv_, m0_ = room.sample(prev, fr["X"] + pw[0] + s0_, fr["Y"] + pw[1] + s1_, smooth=True, mask=True)
                 ok_ = m0_ & m1_
                 ch_ = np.abs(nv_ - pv_) * ok_
-                # (2026-12-09, after "80 read": the first build took the mean change over the whole far field off each
-                # subunit; what the eye's model leaves over after a movement then came in over the map's own median
-                # test, and three far calls in four answered nothing) a cell answers as its most excited subunit less
-                # four times the median change of its own field's subunits: the map's own test and factor, inside
-                # each field. Change spread over the field raises what a subunit must stand above.
+                # (2026-12-09, prey record 79 to 81 and the checks) a cell answers as its most excited subunit less the
+                # most excited subunit outside its own field: a thing moving in one place while the rest is still
+                # passes whole; a picture that slips (a head still turning slowly, the reflex a little behind it)
+                # shows change wherever it has a strong edge, in and out of the field, and cancels itself (the
+                # retina's object-motion cells answer "only if the wider surround moves with a different
+                # trajectory": Oelveczky, Baccus & Meister 2003). The first build took the mean of the whole far
+                # field off, which a few strong edges hardly raise: three of its calls in four answered nothing.
                 resp = np.zeros(len(fr["sub"]), np.float32)
                 for k_, ix in enumerate(fr["sub"]):
-                    inn = ix[ok_[ix]]
-                    if len(inn) >= 4:
-                        resp[k_] = max(float(ch_[inn].max()) - 4.0 * float(np.median(ch_[inn])), 0.0)
+                    if "rest" not in fr:
+                        fr["rest"] = [np.setdiff1d(np.arange(len(fr["X"])), ix2) for ix2 in fr["sub"]]
+                    if len(ix):
+                        resp[k_] = max(float(ch_[ix].max()) - float(ch_[fr["rest"][k_]].max()), 0.0)
                 cmf = cm.ravel().copy()
                 fr["fine_max"] = float(cmf.max())  # for reading
                 for k_, st_ in enumerate(fr["site"]):
                     cmf[st_] += resp[k_]
                 cm = cmf.reshape(e.cell_dx.shape)
                 fr["resp"], fr["cm"] = resp, cm  # for reading
+                kk_ = int(np.argmax(resp))
+                ix_ = fr["sub"][kk_]
+                jj_ = ix_[int(np.argmax(ch_[ix_]))] if len(ix_) else 0
+                fr["top"] = (float(fr["X"][jj_]), float(fr["Y"][jj_]), float(ch_[jj_]), float(win[0] - pw[0]), float(win[1] - pw[1]), s0_, s1_)  # for reading: the strongest subunit, the eye's step in its orbit, the shift used
             # (13:30) the reflex is taught only while the eye is not making a movement of its own: what an eye's
             # saccade leaves unexplained slips the same way the neck is turning whenever the eye is running ahead of
             # the neck toward a sound, and was being counted as the reflex's error (in real rooms the reflex grew to
