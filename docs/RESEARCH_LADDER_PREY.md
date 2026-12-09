@@ -4491,3 +4491,31 @@ smoke test, as the sign that it is connected and nothing more: the eye driven as
 to a half of the steps. The lives (out/tmp/tick0030.sh room label seed; `organic-hunt15-<one|three>-
 <standard|marks>-s6..8`; out/bench/orient_hunt15.jsonl) start when memory allows.
 
+## 65 read, one slow prey, on the hunter of section 62 (2026-12-09 02:23): fed, it rests a little; hungry, it does not clearly go
+
+Six lives (out/bench/orient_hunt14.jsonl): `standard` and `rests` (the need cell's two synapses onto the pace and
+the stride of the body's own bouts). The three hunters in order.
+
+| the hour, one slow prey | `standard` | `rests` |
+|---|---|---|
+| metres travelled in the hour | 141, 148, 127 | 129, 140, 135 |
+| of the store, spent on bouts | 0.216, 0.231, 0.210 | 0.198, 0.206, 0.206 |
+| prey eaten; the store at 60 minutes | 48, 45, 35; 0.92, 0.74, 0.26 | 51, 45, 41; 0.94, 0.65, 0.56 |
+| the `rests` adult, its need held at 0.9; at 0.1: metres a minute | | 2.0, 2.5, 2.7; 2.5, 2.1, 2.2 |
+| the reflex, the neck alone; the eye's model | 0.92, 0.93, 0.92; 0.94, 0.96, 0.96 | 0.94, 0.91, 0.91; 0.94, 0.94, 0.91 |
+
+1. Fed, it rests (fewer metres in the hour than the hunter beside it in at least two of three, and less of the
+   store spent on bouts in at least two of three): **holds, and by little** (two of three, by 5 and 9 in a
+   hundred; three of three on the store, by 2 to 11 in a hundred).
+2. It still lives: **holds** (0.94, 0.65, 0.56; never empty).
+3. Hungry, it goes (more metres a minute with the need held at 0.9 than at 0.1, in three of three): **fails**
+   (two of three).
+4. Nothing unlearned: **holds**.
+
+The synapses do what they were given to do and it is small, for the reason section 65 named beforehand: in this
+hunter the body's own bouts are a small share of what it does. The state cell sits at 0.66 to 0.90, which
+already holds those bouts to a fraction, and the need then moves that fraction by half. Most of the hunter's
+travel is the bouts the map calls, and the need reaches those only through the map's level. **The two synapses
+stay in the hunter** (section 62). What would make "fed, it rests" a large thing is the need's hand on the hunt
+itself (the larva hunts a third as often when fed: a matter of how readily a hunt begins), which is the map's
+level and already there; its size here is what there is to read next, not a new part.

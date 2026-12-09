@@ -189,3 +189,35 @@ longer childhood" carries to this size for the ability; the number I set for the
 two lives, and that is said. The course of the three: as kept 0.14, 0.15, 0.17; +60 min 0.07, 0.08, 0.45; +120
 min 0.10, 0.17, 0.46; +240 min 0.36, 0.44, 0.47.
 
+*The size curve on ten lives a size (02:23; all the size lives ended; seeds 30 to 39).*
+
+| units | camera dark, the ten lives in the order of their seeds | mean | spread (sd) | above twice their own control | controls |
+|---|---|---|---|---|---|
+| 64 | 0.07, 0.13, 0.12, 0.10, 0.11, 0.12, 0.12, 0.07, 0.11, 0.08 | 0.10 | 0.02 | two of ten (their controls 0.04 and 0.05) | 0.04 to 0.14 |
+| 84 | 0.28, 0.29, 0.42, 0.05, 0.34, 0.36, 0.29, 0.24, 0.32, 0.32 | 0.29 | 0.09 | nine of ten | 0.07 to 0.11 |
+| 108 | 0.36, 0.40, 0.41, 0.21, 0.38, 0.36, 0.28, 0.23, 0.26, 0.38 | 0.33 | 0.07 | ten of ten | 0.06 to 0.10 |
+| 172 | 0.34, 0.40, 0.43, 0.13, 0.36, 0.38, 0.36, 0.32, 0.39, 0.36 | 0.35 | 0.08 | nine of ten | 0.07 to 0.11 |
+| 460 | 0.40, 0.40, 0.45, 0.16, 0.43, 0.39, 0.34, 0.36, 0.41, 0.40 | 0.37 | 0.08 | ten of ten | 0.07 to 0.11 |
+| 756 | 0.37, 0.37, 0.47, 0.35, 0.40, 0.40, 0.37, 0.38, 0.41, 0.17 | 0.37 | 0.07 | ten of ten | 0.06 to 0.10 |
+
+(A correction to what was written an hour ago for 64 units: two of its ten lives are above twice their own
+control, because those two controls are very low; all ten are at 0.13 or under, the control's level.)
+
+The statement for 172, 460 and 756 (at least nine of ten above twice their control; the mean within 0.06 of the
+standard head's 0.39): **holds for all three** (0.35, 0.37, 0.37).
+
+**But the standard head's ten lives are other lives.** Its 0.39 is on seeds 10 to 19; the sizes are on seeds 30
+to 39, and one of those, seed 33, is low at four sizes of six. Run once on the standard head (`people 33`) it
+gives **0.14 in the dark against a control of 0.09**: it is a hard life for the standard head too, not a matter
+of size. So the curve above and the standard head's 0.39 cannot be set side by side as they are: a seed names a
+life, and I compared sizes across different lives. **Started now: the standard head on the same ten lives**
+(`organic-paper-size-16x10-s30..39` less 33, which is in: `size 16,10 32` in out/tmp/paper10.sh). *Stated before
+they are read*: the nine other lives are each between 0.30 and 0.50; with seed 33's 0.14 the mean of the ten is
+within 0.04 of the means of 172, 460 and 756 on the same lives (0.35, 0.37, 0.37). If so, the curve is: absent
+at 64, most of the way at 84, and level from about 172 units up, with one hard life in ten at every size. If the
+standard head is above all three by more than 0.04, 244 is a best size on these lives and that is what is
+written.
+
+To be looked at before the paper says anything about it: what the life of seed 33 is (who talks, from where,
+how often), since it defeats the head at four sizes and the standard one; and seed 39, which is low only at 756.
+

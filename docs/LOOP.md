@@ -5371,4 +5371,15 @@ Still Kris's own:
   liveon-size96 x1 (its last control). **Next**: hunt14 against 65's statements; 460 and 756; then **the
   draft's size paragraph, the abstract and section 5 in one rewrite, with the 6,004 result, and the Doc**;
   hunt15 against 67; the controllers' seeds; the figures.
+- 2026-12-09 02:23 Pulled; both inboxes empty. **The size curve is in on ten lives a size** (PAPER_DATA_V2): 0.10,
+  0.29, 0.33, 0.35, 0.37, 0.37 at 64, 84, 108, 172, 460, 756 units; the statement for the three larger sizes
+  holds. **A fault of mine in the comparison found and being mended**: the standard head's 0.39 is on seeds 10
+  to 19 and the sizes are on seeds 30 to 39, which hold a hard life (seed 33: 0.14 on the standard head too).
+  Started: the standard head on the same ten lives (`organic-paper-size-16x10-s30..32,34..39`; a statement in
+  PAPER_DATA_V2). **The size paragraph, the abstract and section 5 are rewritten when these are in, not
+  before.** To look at: what the life of seed 33 is. **hunt14 read** (prey record "65 read"): the need's
+  synapses onto the body hold by little (statements 1, 2, 4 hold, 3 fails); they stay in the hunter. Running:
+  paper-size-16x10 x9, paper-people s33 (its swap), hunt15 x6 (the marking cells, about 03:00). **Next**: hunt15
+  against 67; the standard head on seeds 30..39; the rewrite and the Doc; the controllers' seeds; the figures;
+  the life of seed 33.
 
