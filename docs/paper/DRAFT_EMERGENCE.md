@@ -21,8 +21,8 @@ movements that fall short: every command moves it a third of what it should. Not
 activity it calibrates its eye and its neck, learns a reflex that holds its gaze while its head turns, and lets what it
 sees teach its ears where sounds are. In a simulated room with three people who walk and talk, after an hour of life it
 turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 of the talk time on average over
-twenty-three lives (twenty-two of them between 0.33 and 0.45; one at 0.14, whose half hour with ears was spent in a
-room that taught it badly, and which living on mended), against 0.08 for a control that hears another room. With its
+twenty-three lives (twenty-two of them between 0.33 and 0.45; one at 0.14, whose ears learned poorly in their half
+hour, and which living on mended), against 0.08 for a control that hears another room. With its
 ears swapped it looks away from every talker at once (0.01 to 0.03), and with sight as its only teacher it is back
 at 0.39 two hours later, in ten lives of ten. It carries to rooms it
 never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer (0.37, 0.40
@@ -663,10 +663,9 @@ experiments/orient_gaze.py and its companions). The voices and the real-room rec
 ## References (to be completed and each opened before sending)
 
 Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009 (human neuron
-count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Bizzi, Polit &
-Morasso 1976, J Neurophysiol 39:435 (final head position). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
-tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body). Chen et al. 2020, ECCV
-(SoundSpaces). Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
+count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
+tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body).
+ Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
 2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024, Nature 634:124 (the wiring diagram of an adult fly's brain). Evers et al. 2020,
 IEEE/ACM TASLP (the LOCATA challenge). Gonshor & Melvill Jones 1976, J Physiol 256:361, 381 (the reflex under
 reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956 (the correlation detector). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950

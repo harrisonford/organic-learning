@@ -11,12 +11,10 @@ How each was first read is in [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) where it is lis
 | 1 | Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). | 1 | |
 | 2 | Azevedo et al. 2009 (human neuron count). | 1 | now cited where its claim is made (2026-12-08 21:30); to be opened |
 | 3 | Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). | 1 | |
-| 4 | Bizzi, Polit & Morasso 1976, J Neurophysiol 39:435 (final head position). | 0 | not used in draft 2 (left from draft 1): to be dropped from the list unless a place is found |
 | 5 | Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's tectum shifts a microsecond a day). | 1 | |
 | 6 | Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). | 2 | |
 | 7 | Burr, Morrone & Ross 1994 (saccadic suppression). | 1 | now cited where its claim is made (2026-12-08 21:30); to be opened |
 | 8 | Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body). | 1 | |
-| 9 | Chen et al. 2020, ECCV (SoundSpaces). | 0 | not used in draft 2 (left from draft 1): to be dropped from the list unless a place is found |
 | 10 | Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). | 1 | |
 | 11 | DCASE 2023 Task 3 results; Shimada et al. 2023, arXiv:2306.09126 (STARSS23). | 1 | |
 | 12 | Dean, Porrill & Stone 2002, Proc R Soc B 269:1895 (decorrelation control). | 1 | now cited where its claim is made (2026-12-08 21:30); to be opened |
@@ -48,3 +46,5 @@ How each was first read is in [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) where it is lis
 
 References of stage 2 (the hunter) are not in this list: they are in [../RESEARCH_LADDER_PREY.md](../RESEARCH_LADDER_PREY.md),
 each with the mark of how it was read ([V] the sentence read by a search agent, [S] a snippet), and none of them is in the paper of stage 1 beyond "Next".
+
+Dropped 2026-12-09: Bizzi, Polit & Morasso 1976 and Chen et al. 2020 (SoundSpaces), not used in draft 2.
