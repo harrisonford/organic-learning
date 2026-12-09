@@ -6074,3 +6074,30 @@ check with enough cases of a place left behind (two places standing out at once,
 read the hand-on. **What remains to be understood is what charges the memory with false places while the hunter
 is still**: brief false changes that pass the map's test (37 in a hundred of the false places would stand out by
 the fresh change alone; section 81 found, for the far cells, the slip a slowly turning head leaves at strong edges).
+
+## 92. The visual map held down around the animal's own movements: the sizes (2026-12-09 20:54; literature, nothing built)
+
+A search agent ([V] read in the full text; [V*] abstract or snippet; [S] synthesis), adding to section 81.
+- **The larva's swims** (Ali, Lischka, Preuss, Trivedi & Bollmann 2023, Nat Commun, 10.1038/s41467-023-43255-6):
+  an inhibitory current begins "124 ms ± 5 ms" after a swim's onset, ahead of the excitation the swim's own visual
+  motion brings (161 ms) by "70 ± 25 ms", and ends "shortly after the swim bout" [V]; 32 of 56 cells received it
+  [V]; the inhibited cells' spikes were "strongly reduced during a swim bout" (a drop of 2.8 mV on average) [V];
+  it grows with the swim's power [V]. No percentage; not tested with prey-like stimuli; subtractive or divisive
+  not tested (the authors say it will "shunt" self-made excitation) [V].
+- **The larva's eye saccades** (Soto et al., bioRxiv 2025, not reviewed): suppression in the tectum lasting long
+  after the saccade, and "much weaker and more short-lived for stimuli related to hunting" [V*].
+- **The monkey's saccades**: the superficial colliculus's answer cut by 16.4 in a hundred, from before the saccade
+  to over 100 ms after, in total darkness too (Berman et al. 2017, 10.1152/jn.00679.2016 [V]); some 30 in a
+  hundred around microsaccades, from 70 ms before to 70 ms after (Hafed & Krauzlis 2010 [V*]); a good part is
+  made by the picture's own shift in the retina (Idrees et al. 2020 [V]; Hunt et al. 2024 [V]).
+- **The head's turns**: no recording of the colliculus or tectum held down by a head turn. In freely moving mice,
+  **"sSC neurons are not responsive to compensatory movements"** (57.9 in a hundred answer to gaze shifts, 22.0 to
+  compensatory movements; Sharp et al. 2025, Cell Rep, 10.1016/j.celrep.2025.116284 [V]); flies hold their visual
+  answers down during turns that change course, not during turns that keep it (Fenk et al. 2021 [V*]).
+- **That it prevents false choices of a target**: not shown by any experiment found [S].
+**What it says here.** The animal's cut around its own movements is partial (some 15 to 30 in a hundred around a
+saccade; a shunt during a swim) and short; this head already cuts the seen change to nothing while its neck or
+body moves (90b), more than any animal. What the animal has and this head lacks is the colliculus's silence to
+the picture's slip during **compensatory** movements, the slow turn of a head held steady by its reflexes, when
+the eye's own model leaves a residue at strong edges (section 81). That is the condition 90b points to (false
+places charged while the hunter counts as still). Read next, with expectations first.
