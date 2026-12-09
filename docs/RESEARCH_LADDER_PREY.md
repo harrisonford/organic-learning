@@ -5207,3 +5207,64 @@ starts 0.2 s after a place stands out and goes to where it stood. So a periphery
 and will not by itself close the last step; that is said before it is built, so that what it does is read for
 what it is (how often the lost prey is looked at, and only then what is caught).
 
+## 79. The far field: what animals have, the design, and what is expected of it (2026-12-09 09:48; statements before code)
+
+*The literature* (a search agent; [V] it read the sentence in an abstract or open full text, [S] secondary; none
+opened by me; several of the papers asked for could not be read and give no numbers here).
+- **Fields grow with eccentricity**, steadily, with no step: in the monkey's colliculus a field's size grows in the
+  visual field and is constant on the map (Marino et al. 2008 [V]), which with the map's known form makes the
+  diameter go as the eccentricity plus 3 degrees; fields of 0.6 to 20 degrees across are reported out to 24
+  degrees (Chen et al. 2018 [V]). By that rule the largest would be some 30 degrees across at 40 and 45 at 60:
+  the agent's extrapolation, no data found that far out.
+- **What the wide cells answer to**: in the mouse's colliculus they "respond strongly to small objects that move
+  slowly anywhere through a large region of space, but not to stationary objects or full-field motion" (Gale &
+  Murphy 2016 [V]); objects of 4 to 5 degrees (Hoy, Bishop & Niell 2019 [V]); in the cat "the optimum stimulus
+  ... can be much smaller than the size of the activating region" (Berman & Cynader 1972 [V]); the toad's
+  prey cells are "strongly inhibited" when the background moves with the prey (Tsai & Ewert 1987 [V]). One cell
+  does not say where in its field (Hoy et al. 2019 [V]).
+- **What they are for**: with them silenced a mouse still goes for prey in front and stops answering prey to the
+  side; its approaches begin at bearings of 12 or of 75 degrees (Hoy et al. 2019 [V]). A rat without colliculus
+  answers at 40 degrees and not at 120 (Overton, Dean & Redgrave 1985 [V]).
+- **How a far target is reached**: one gaze shift of eye and head together, the eye's own part saturating near 35
+  to 45 degrees and the head doing the rest (Freedman & Sparks 1997 [V]; Guitton & Volle 1987 [V]), landing about
+  a tenth short and corrected (Kapoula & Robinson 1986 [V]); a frog's turn to a stimulus to the side is smaller
+  than the stimulus's angle (Claas & Dean 2006 [V]).
+- Said plainly by the agent: a camera of 57 degrees to each side crops what these animals use (the mouse's side
+  approaches begin at 75).
+
+*The design* (`far`; organic/gaze_head.py). Twelve wide cells around the eye's map, in the eye's frame: centres
+40 degrees out (to each side, and at 30 degrees up and down of those), 65 degrees out (the same six places
+further), their fields 0.74 x (eccentricity + 3) degrees across (32 and 50 degrees: the rule above), overlapping.
+Each field is made of subunits the size of a fine site (4 degrees apart), each seeing change as a fine site
+does (what the eye's own movement explains taken out by the eye's model). **A cell answers as its most excited
+subunit, less the mean change over the whole far field** (a small thing moving somewhere in its field, not the
+whole view changing; nothing for a thing at rest). Subunits outside the camera's frame see nothing. **The cells
+have no motor map of their own: each excites the site at the edge of the eye's map that lies its way**, as a
+seen change there, so the eye goes to the map's edge and the neck follows as it does for a sound from the side;
+a thing 40 degrees out is then 10 from the gaze, in the fine map; one 65 out takes two steps. Given: the
+cells, their places and sizes, the subunit rule, where they project. Learned: nothing new (the vectors used
+are the map's own, learned). **Where it departs from the animals, said beforehand**: no cell has its own large
+vector (animals make one eye-and-head shift, about a tenth short); no cell tires at a place; the fine map and
+the far cells are two tiers with an edge at 30 degrees, where the animal's map has none.
+
+*Check of the build, before any life* (out/tmp/diag_79.py: the three `bare` adults with the cells on, not
+learning, six minutes). Expected: (a) at steps where a prey has been moving inside the frame and outside the
+map for 0.2 s or more, with eye, neck and body at rest, the strongest site of the map is an edge site on that
+prey's side in at least half; (b) at steps with eye, neck and body at rest and no prey moving inside the frame,
+the far cells put more than the map's standing-out level (0.05) on any site in under 5 steps in 100; (c) the
+longest hold on a place with no prey near is under 5 s in three of three. If (a) or (b) fails the build is
+wrong and is mended before any life.
+
+*Lives* (`organic-hunt19-three-<bare|far>-s6..8-<a|b>`: two lives from each adult and kind, since a seed does not
+repeat a life: six lives a kind, three fast prey, an hour; out/bench/orient_hunt19.jsonl; a new row in the
+examinations: of the stays of a prey within reach, the share ending in a catch). Stated before any runs:
+1. It lives: the store above 0.3 at the hour in at least five of six, none empty for more than five minutes.
+2. Nothing unlearned: the reflex with the neck alone at 0.8 or more and the eye's model at 0.85 or more in at
+   least five of six.
+3. No hold above 10 s on a place with no prey near, six of six.
+4. What it is for: over the six lives' examinations pooled, the share of stays within reach that end in a catch
+   is higher with the far cells than without.
+5. It eats no less: the median of the six lives' prey in the hour is at least `bare`'s median.
+**What decides.** The far cells stay if they are built right and 1 to 3 hold. Statements 4 and 5 are what is
+found (section 78 already says the last step will not be closed by seeing alone).
+
