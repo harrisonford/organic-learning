@@ -5308,4 +5308,9 @@ Still Kris's own:
   paper-size x21, liveon-size96 x3. **Next**: the Doc's report; the paper lives' readings as they come; then
   the latch's lives (`tick1935.sh one <standard|latch> <6|7|8>`) and section 65's on the corrected hunter; the
   controllers' seeds; the figures; 6,004 at 240 more.
+- 2026-12-08 21:23 The Doc holds the ten citations (one guarded batch by the subagent: three paragraphs replaced, one
+  inserted under the learning-rules table; gen.py finds nothing left; 17 headings, 11 tables, 5 images, 39
+  reference paragraphs, no comments). One cosmetic loss noted and left: the file name of Figure 1 in its
+  placeholder line is no longer in the typewriter face (the placeholders go when the figures are replaced). The
+  draft may be edited again.
 
