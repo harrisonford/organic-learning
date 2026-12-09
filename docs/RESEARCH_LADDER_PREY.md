@@ -4610,3 +4610,34 @@ stage, the bearing of the place that called it, kept for a few seconds after the
 the turns the body feels itself make. What has to be read first, on the hunter as it stands: how long after a
 mark a resting prey is still where the mark was (their rests last 0.3 to 2.5 s), and how many bouts the body
 needs from where a mark finds it.
+
+### 68 read (04:51): the hunter as it stands lives among three fast prey; one long hold on nothing in one hunter
+
+The hour's rows first (hunters s6, s7, s8; out/bench/orient_hunt16.jsonl).
+
+| kind | store at 60 min | eaten in the hour | metres in the hour | store spent on bouts | longest hold on nothing (s) | still prey at the gaze marked |
+|---|---|---|---|---|---|---|
+| `standard` | 0.90, 0.99, 0.99 | 74, 71, 89 | 212, 213, 206 | 0.30, 0.29, 0.29 | 0.6, 0.5, 0.6 | 0.13, 0.17, 0.13 |
+| `rests` | 0.95, 0.98, 0.95 | 66, 71, 74 | 156, 197, 180 | 0.24, 0.29, 0.26 | 0.6, 0.9, 0.6 | 0.11, 0.20, 0.13 |
+| `marks` | 0.98, 0.97, 0.95 | 84, 79, 81 | 266, 274, 259 | 0.35, 0.34, 0.34 | 2.7, 3.9, 2.9 | 0.59, 0.68, 0.74 |
+| `now` | 1.00, 0.96, 0.92 | 67, 77, 55 | 224, 247, 192 | 0.30, 0.31, 0.26 | 2.6, 3.6, 13.1 | 0.66, 0.87, 0.64 |
+
+No hunter was ever empty; the lowest ten-minute reading of any store is 0.64.
+1. **Holds**: every kind lives (twelve of twelve above 0.9 at the hour).
+2. **Holds**: `rests` travels less than `standard` in three of three (156, 197, 180 against 212, 213, 206 m) and
+   spends less of its store on bouts in two of three (equal in the third). With the need held, `rests` hunts more
+   hungry than sated in three of three (1.62, 1.69, 2.00 against 0.75, 1.12, 1.25 prey a minute; 4.4, 4.9, 5.1
+   against 2.7, 3.9, 3.8 m a minute): in this room the need's synapses onto the body do what section 65 asked of
+   them and did not get with one slow prey.
+3. **Holds for `marks` (three of three), fails for `now` (two of three)**: one hunter with both parts was held
+   13.1 s once by a place with no prey near. It is one event in one hour of one hunter and it is not explained;
+   to be looked at before anything is said of it (what stood there, and whether the body was resting).
+4. **Holds** (two of three): `now` eats 67, 77, 55 against the lesser of the two alone less a fifth (53, 57, 59);
+   the one below is the hunter of statement 3.
+5. **Holds**: the reflex with the neck alone 0.83 to 0.96 and the eye's model 0.90 to 0.97 in twelve of twelve.
+
+Seen and not stated beforehand (so only seen): with three fast prey the marking cells' hunters travel more (259
+to 274 m against 206 to 213) and eat 84, 79, 81 against the standard's 74, 71, 89; together with the need's
+synapses onto the body the hunter travels about as the standard does and eats 67, 77, 55. Three hunters and one
+room: nothing is said of gain. The hunter as it stands (`now`) lives in both rooms.
+

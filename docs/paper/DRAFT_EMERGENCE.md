@@ -31,7 +31,7 @@ learned connections: fewer units than *C. elegans* has neurons. The ability appe
 a size), is nearly whole at 108 (0.33) and level from 172 to 756 (0.35 to 0.37); with 2,740 and 6,004 units the same
 hour of life is not enough, and living on, the 2,740-unit head is level with the small ones after two hours more and
 the 6,004-unit head after four. A classical controller given the
-microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.40) and cannot recover
+microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.39, over the rooms of ten lives) and cannot recover
 from swapped ears. We report what is given and what is learned, and the faults we found on the way, one of which sat
 under every earlier result.
 
@@ -367,7 +367,7 @@ learns both. This does not bring the gaze to the talker more often: three lives 
 0.25 in the dark and three without, run beside them, 0.45, 0.39 and 0.39. So the sets stay an option, off in the
 standard head, and we report them as a reading of what was learned, not as an improvement.
 
-**Against typical controllers** (three seeds). The same room, the same examinations and the same measure, for what an
+**Against typical controllers** (ten runs, each in the examination rooms of one of ten lives of the head). The same room, the same examinations and the same measure, for what an
 engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
 a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
 talker's true direction: the ceiling for this body in this room, where talkers change, walk and stand behind the
@@ -376,10 +376,13 @@ transform (Knapp & Carter 1976), turned into an angle with the known spacing of 
 small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
 16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
 swapped, where none of them can do anything: nothing in them learns while they run. The oracle has the talker in
-its gaze 0.66 to 0.67 of the talk time: that is the ceiling. The engineered and the supervised controllers reach
-0.38 to 0.49, this head 0.33 to 0.44, with nothing told to it about its microphones and no label. With the ears
-swapped every one of them looks away from the talker (0.00 to 0.06) and stays so; this head is back by the 120-minute
-examination. Paired in the same rooms on four adults, the classical controller with its ideal body reads 0.43, 0.39,
+its gaze 0.67 of the talk time on average (0.58 to 0.72): that is the ceiling. In the same ten sets of rooms the
+classical controller reaches 0.45 (0.40 to 0.52), the network 0.43 (0.40 to 0.46), the linear map 0.41 (0.36 to
+0.46), and this head 0.39 (0.35 to 0.44), with nothing told to it about its microphones and no label. Room for
+room the classical controller is above the head in nine of the ten, by 0.06 on average and by under 0.10 in eight;
+the linear map is above it in five. With the ears swapped every one of them looks away from the talker (0.00 to
+0.07) and stays so; this head is back at 0.36 to 0.42 by the 120-minute examination in ten of ten. In an earlier
+pairing on four adults, the classical controller with its ideal body reads 0.43, 0.39,
 0.47 and 0.53 (mean 0.45) and the heads as they are 0.44, 0.33, 0.41 and 0.41 (mean 0.40): a gap of 0.06, under
 0.10 in three of the four. The classical hearing driving the head's own learned body does no better than the head
 (0.35, 0.31, 0.40, 0.41). We do not split the gap into a part for hearing and a part for the body: the reading that
@@ -388,11 +391,14 @@ map, not the head's use of it, and one adult of four reads far lower that way th
 
 | system | given from outside | camera dark | control | ears swapped | after living with them |
 |---|---|---|---|---|---|
-| this head | the layout of section 2 | 0.33-0.44 | 0.05-0.10 | 0.01-0.03 | 0.38-0.41 (by the 120-minute examination) |
-| oracle | the talker's direction | 0.66, 0.67, 0.67 | | | |
-| cross-correlation + controller | microphone geometry, body's gains | 0.39, 0.49, 0.38 | 0.07, 0.07, 0.13 | 0.03, 0.01, 0.05 | cannot change |
-| linear map with labels | labels, body's gains | 0.40, 0.44, 0.38 | 0.06, 0.07, 0.14 | 0.06, 0.01, 0.04 | needs new labels |
-| network (backprop) with labels | labels, body's gains | 0.43, 0.46, 0.41 | 0.08, 0.10, 0.12 | 0.00, 0.00, 0.03 | needs new labels |
+| this head | the layout of section 2 | 0.39 (0.35-0.44) | 0.08 (0.05-0.11) | 0.02 (0.01-0.03) | 0.39 (0.36-0.42) by the 120-minute examination |
+| oracle | the talker's direction | 0.67 (0.58-0.72) | | | |
+| cross-correlation + controller | microphone geometry, body's gains | 0.45 (0.40-0.52) | 0.09 (0.06-0.12) | 0.03 (0.01-0.07) | cannot change |
+| linear map with labels | labels, body's gains | 0.41 (0.36-0.46) | 0.08 (0.05-0.12) | 0.03 (0.01-0.04) | needs new labels |
+| network (backprop) with labels | labels, body's gains | 0.43 (0.40-0.46) | 0.08 (0.04-0.12) | 0.01 (0.00-0.02) | needs new labels |
+
+Mean and range over the same ten sets of examination rooms (the head's ten lives with swapped ears and the
+controllers run with those lives' seeds).
 
 **Beside published systems.** Most published work reports an error in degrees toward a still or single source, not
 time on a talker among several people who walk, so the contrast is of kind (what is given, what adapts) more than

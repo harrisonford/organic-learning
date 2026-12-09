@@ -264,3 +264,24 @@ size study (30 to 39) after.
 If 1 fails upward, the sentence "a little better in the same rooms (0.45 against 0.40)" is rewritten with the
 ten rooms' numbers, whatever they are.
 
+*Read (04:51): the controllers on the rooms of the ten standard lives (seeds 10 to 19).* Gaze on the talker,
+camera dark, mean and range over the ten sets of rooms.
+
+| | camera dark | control | ears swapped |
+|---|---|---|---|
+| oracle | 0.67 (0.58-0.72) | | |
+| cross-correlation | 0.45 (0.40-0.52) | 0.09 (0.06-0.12) | 0.03 (0.01-0.07) |
+| linear map, labels | 0.41 (0.36-0.46) | 0.08 (0.05-0.12) | 0.03 (0.01-0.04) |
+| network, labels | 0.43 (0.40-0.46) | 0.08 (0.04-0.12) | 0.01 (0.00-0.02) |
+| this head, the same rooms | 0.39 (0.35-0.44) | 0.08 (0.05-0.11) | 0.02 (0.01-0.03); 0.39 (0.36-0.42) at 120 min |
+
+Room for room, the classical controller less the head: +0.06 on average (from -0.02 to +0.14), above it in nine of
+ten, within 0.10 in eight; the network +0.04 (above in nine); the linear map +0.01 (above in five).
+1. **Holds**: the classical controller's mean is 0.45 (stated 0.37 to 0.47) and 0.06 above the head's (stated: by
+   no more than 0.08).
+2. **Fails by the letter**: with the ears swapped it is under 0.06 in nine of ten (0.067 in the rooms of seed 18).
+   What the statement was for stands: none of the ten comes near its control, none can learn.
+3. Not yet read (seed 33's rooms: `organic-paper-base-s30..39`, started 04:51).
+The draft's sentence "0.45 against 0.40" stood on four adults; it now reads 0.45 against 0.39 on ten sets of rooms,
+and the paragraph and the table of the controllers carry the ten.
+

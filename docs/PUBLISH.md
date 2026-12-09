@@ -1293,4 +1293,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   raised-blind and raised-deaf lives, the real rooms, the second renderer. *Stage 2a*: the sustained cells that
   mark and hold nothing are in the hunter (it lives, its eye is free, a still prey is marked); **not to be said**:
   that it eats more for it.
+- **2026-12-09 04:51 (PAPER_DATA_V2, the end; prey record "68 read").** *Paper of stage 1*: **may be said**: in the
+  examination rooms of ten of the head's lives the classical controller (cross-correlation, the microphones'
+  geometry and a perfect body given) has the talker in its gaze 0.45 of the talk time, a network with labels
+  0.43, a linear map with labels 0.41, this head 0.39, an oracle 0.67; the classical one is above the head in nine
+  of the ten rooms, by 0.06 on average; with the ears swapped all three stay at 0.07 or under and the head is back
+  at 0.36 to 0.42 in two hours. **Withdrawn**: "0.45 against 0.40" as a pairing on four adults (the sentence now
+  stands on ten). *Stage 2a*: **may be said**: the hunter as it stands lives among three fast prey as among one
+  slow one (no hunter of twelve ever empty), and there its need makes the body rest when fed and go when hungry.
+  **Not to be said**: that the marking cells or the two parts together make it eat more (three hunters, seen
+  after the fact); **to be said with it**: one hunter of three was once held 13 s by a place with no prey.
 
