@@ -5112,3 +5112,45 @@ the next part stands as in "76 read": this head has no periphery; what an animal
 change anywhere around, coarse, that turns the head) is what is missing, and it is the robot's camera that
 decides what can be given.
 
+### 74 read (08:26): the floor ends the long holds; the hunter eats no less without the marking cells; one slow prey is at the edge of a living for every kind
+
+The hour's rows first (hunters s6, s7, s8; out/bench/orient_hunt18.jsonl).
+
+| room, kind | store at 60 min | eaten in the hour | minutes empty | longest hold on nothing (s) | metres |
+|---|---|---|---|---|---|
+| three fast, `keeps` | 0.94, 0.99, 0.99 | 86, 72, 70 | 0, 0, 0 | 10.2, 4.5, 6.4 | 268, 263, 235 |
+| three fast, `floor` | 0.98, 0.99, 0.95 | 92, 61, 62 | 0, 0, 0 | 2.1, 1.7, 1.7 | 261, 233, 226 |
+| three fast, `bare` | 0.88, 0.99, 0.79 | 99, 95, 71 | 0, 0, 0 | 0.7, 0.8, 1.0 | 208, 269, 190 |
+| one slow, `keeps` | 0.28, 0.76, 0.09 | 37, 47, 29 | 0, 0, 6.0 | 6.3, 3.7, 5.5 | 204, 222, 189 |
+| one slow, `floor` | 0.00, 0.67, 0.74 | 25, 50, 46 | 8.6, 0, 0 | 2.5, 2.4, 2.0 | 172, 209, 182 |
+| one slow, `bare` | 0.68, 0.12, 0.61 | 44, 29, 43 | 0, 5.9, 0 | 1.1, 1.4, 1.0 | 136, 141, 139 |
+
+1. **Holds**: with the floor no hunter is held more than 10 s by a place with no prey near: 2.5 s at most for
+   `floor`, 1.4 s at most for `bare`, twelve of twelve. Without it: up to 10.2 s here, 19.5 s in hunt17.
+2. **Holds for the kinds with the floor (two of three each); fails for `keeps` with one slow prey (one of three
+   above 0.3).** And the same kind, `keeps`, in the same room an hour earlier (hunt17) ended at 0.68, 0.73, 0.73.
+   See below.
+3. **Holds**: the reflex with the neck alone 0.83 to 0.98, the eye's model 0.88 to 0.96, eighteen of eighteen.
+4. **Holds in both rooms**: without the marking cells the hunter eats 99, 95, 71 against 92, 61, 62 among three
+   fast prey (three of three) and 44, 29, 43 against 25, 50, 46 with one slow prey (two of three).
+
+**One slow prey is at the edge of a living, and three lives do not tell kinds apart there.** A hunter there needs
+some 40 to 48 prey an hour to hold its store; over hunt17 and hunt18 the fifteen lives of the four kinds ate
+between 25 and 53. The same kind run twice gave 44, 53, 46 and 37, 47, 29: a spread between two runs of one kind
+as wide as any between kinds. So in that room: who starves in an hour is decided by ten prey more or less,
+which is chance at this number of lives; statement 2's failure for `keeps` and the starved hunter of `floor` and
+of `bare` say that the room is marginal for the hunter as it stands, not which part is at fault. (What I wrote
+in "72 read" on that room, that a looked-at prey is caught more often with the memory cells, 0.45 to 0.49
+against 0.31 to 0.39, was read on one run of three lives a kind; the same row here for `keeps` is 0.37, 0.56,
+0.40. It is not to be said.)
+
+Seen and not stated beforehand, among three fast prey: by sight alone (ears off) the hunter without the marking
+cells catches 0.94, 1.19, 1.00 a minute against 0.31, 0.44, 0.50 with them (`floor`) and 0.56, 1.00, 0.62
+(`keeps`); and `bare` travels less for what it eats (208, 269, 190 m).
+
+**What stands.** The floor is in the hunter (a silent pool holds nothing; the long holds are gone). The memory
+cells are in. **The marking cells: no animal found behind their use (section 73), no gain in either room, a
+loss by sight alone that was seen and not stated.** By Kris's rule a real circuit stays whatever it earns; the
+doubt here is whether it is one. It goes to him with these numbers; until he says, the hunter that things are
+read on is `floor` (with them), and `bare` runs beside it.
+

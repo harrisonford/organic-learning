@@ -1320,4 +1320,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   to 20 s facing nothing); the floor that ends this was built on 2026-12-06 and wrongly left off for the catch;
   it is on from here (lives running). **Open**: the marking of still things has no animal found behind it (a
   frog does not go to a still thing by sight).
+- **2026-12-09 08:26 (prey record "74 read", 75 to 77).** *Stage 2a*: **may be said**: with the floor under the
+  fixation pool no hunter of twelve is held more than 2.5 s by a place with no prey (10 to 20 s without);
+  the hunter's body follows a look through (five or six bouts, 0.7 to 0.8 m nearer) and **the catch is lost at
+  arm's length to prey that stand beside it outside the eye's 60 by 40 degree field**; without the cells that
+  mark still things the hunter eats no less in either room. **Not to be said**: anything between kinds in the
+  room with one slow prey on three lives (the same kind run twice differs as much as kinds do; the room is at
+  the edge of a living); that the memory cells raise the catch after a look there (withdrawn, it was one run).
+  **Open, Kris's to say**: the marking cells; the camera's field of view and a periphery; the floor in the
+  stage-1 head.
 

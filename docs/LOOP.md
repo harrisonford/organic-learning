@@ -5503,4 +5503,15 @@ Still Kris's own:
   that end in a catch are of a prey looked at before, entering near the gaze. Nothing built. **Waiting**:
   hunt18 x18 (about 08:25) against 74. **For Kris**: the camera's field of view / a coarse periphery; whether
   the marking cells stay; whether the stage-1 head gets the floor.
+- 2026-12-09 08:26 Pulled; inboxes empty; all healthy. **hunt18 read (prey record "74 read")**: the floor ends the
+  long holds (2.5 s at most, twelve of twelve); nothing unlearned; without the marking cells the hunter eats
+  no less in both rooms (and by sight alone catches twice as much among three fast prey: seen, not stated).
+  **One slow prey is at the edge of a living for every kind and three lives cannot tell kinds apart there**
+  (the same kind run twice: 44, 53, 46 and 37, 47, 29 prey an hour): a sentence of "72 read" is withdrawn.
+  **The hunter as it stands from here: `floor`** (lead, state cell with both synapses, store and need with the
+  body's synapses, the eye's lead, the memory cells, the fixation pool's floor, the marking cells until Kris
+  says). **Next (nothing waits on a life)**: (a) the questions to Kris, gathered in one place (ROADMAP or the
+  status he reads); (b) more lives a kind where a room is marginal (ten, as for the paper) before anything
+  else is compared there; (c) what in seed 34's room teaches badly (paper); (d) a periphery only after he
+  says which camera.
 
