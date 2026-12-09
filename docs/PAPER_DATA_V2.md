@@ -339,3 +339,23 @@ to 0.43), control 0.11 or under, the reflex 0.82 to 0.97.
 If all four hold, the floor changes nothing the paper reports and the paper can say so in a sentence; whether
 the frozen head then takes it is Kris's to say. If one fails, the numbers go to him as they are.
 
+*Read (10:44): the floor under the fixation pool in the stage-1 head changes nothing the paper reports.* Ten lives
+with the floor (seeds 10 to 19), five plain lives run beside them (seeds 10 to 14), and the paper's ten.
+
+| | camera dark | control | both senses | the reflex | the eye's map |
+|---|---|---|---|---|---|
+| with the floor (10) | 0.39 (0.36-0.42) | 0.05-0.11 | 0.39 (0.36-0.42) | 0.83-0.96 | 0.96-1.00 |
+| plain, beside (5) | 0.38 (0.36-0.41) | 0.05-0.11 | 0.39 (0.36-0.41) | 0.87-0.99 | 0.92-0.96 |
+| plain, the paper's (10) | 0.39 (0.35-0.44) | 0.05-0.11 | 0.40 (0.35-0.43) | 0.82-0.97 | 0.91-0.98 |
+
+1. **Holds**: camera dark 0.387 with the floor against 0.384 beside and 0.393 in the paper's ten; ten of ten
+   between 0.30 and 0.50.
+2. **Holds**: both senses 0.391 against 0.388 and 0.396.
+3. **Holds**: the control at 0.11 or under in ten of ten.
+4. **Holds**: the reflex 0.83 or more and the eye's map 0.96 to 1.00 in ten of ten.
+Also alike: the share of time with everything at rest (0.42 and 0.39 to 0.42), saccades a second (1.69 and 1.69
+to 1.71), the neck's moves a minute (23.6 and 22.4 to 23.1), and with eyes alone (0.15 in all three). In the
+room with people something always moves and the pool is never silent for long, as expected. **For Kris**: the
+numbers say the stage-1 head can take the floor or leave it; with the swap (two hours more a life) not run with
+it.
+

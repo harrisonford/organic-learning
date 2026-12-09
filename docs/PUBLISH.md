@@ -1329,4 +1329,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the edge of a living); that the memory cells raise the catch after a look there (withdrawn, it was one run).
   **Open, Kris's to say**: the marking cells; the camera's field of view and a periphery; the floor in the
   stage-1 head.
+- **2026-12-09 10:44 (PAPER_DATA_V2, the end).** *Paper of stage 1*: **may be said**: a floor under the fixation
+  pool's hold (needed among prey, where the pool could hold the gaze with nothing in it) leaves the stage-1
+  numbers as they are: in the dark 0.39 on ten lives with it against 0.38 on five beside and 0.39 on the
+  paper's ten; the control, both senses, the reflex and the eye's map alike. **Not run with it**: the swap.
+  **Withdrawn**: that the poor childhood's room taught its ears badly (the same seed and rooms gave 0.32 the
+  second time; another head learned in that room at 0.40).
 

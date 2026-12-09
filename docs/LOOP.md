@@ -912,6 +912,11 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-09 10:44) The floor in the stage-1 head: the numbers are in** (PAPER_DATA_V2, the end): ten lives
+  with it 0.39 in the dark, five plain beside 0.38, the paper's ten 0.39; control, both senses, reflex and eye's
+  map alike; all four statements hold. Yours to say: (a) the paper's head stays as it was run and the paper
+  says in a sentence that the floor changes none of its numbers, heads from here on carry it; or (b) the floor
+  becomes part of the paper's head and the swap (two hours a life, ten lives) is run again with it.
 - **(2026-12-09 09:20) Decided by Kris, on the three of 09:25 below**: (1) **the periphery: build it inside the
   present camera's frame** (option A: coarse sites, seen change only, that turn the head; no change of camera);
   (2) **the marking cells go out of the hunter**, the code stays as a reference; (3) **the floor in the stage-1
@@ -5563,4 +5568,9 @@ Still Kris's own:
   lives, out/tmp/tick1000.sh: `for k in bare far; for s in 6 7 8; for c in a b` with
   `systemd-run --user --unit=organic-hunt19-$k-s$s-$c ... /bin/bash .../out/tmp/tick1000.sh $k $s $c`. **Then**:
   read the floor lives against their four statements (PAPER_DATA_V2) and bring the numbers to Kris.
+- 2026-12-09 10:44 **The floor in the stage-1 head read (PAPER_DATA_V2)**: all four statements hold; the floor
+  changes nothing the paper reports (0.39 against 0.38 beside and 0.39 in the paper's ten). The choice between
+  a sentence in the paper and running the swap again is written for Kris. Running: hunt19 x12 (the far field;
+  about 11:30). **Next**: hunt19 against 79 (life rows first, six lives a kind); the still-rule parts of the
+  body; more adults to start hunters from.
 
