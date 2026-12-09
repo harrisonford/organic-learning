@@ -443,6 +443,30 @@ class CollicularHead:
                 sal = sal + np.asarray(ff, np.float32).reshape(sal.shape) * self.sal_usual
             if has_spot and self.vision and not getattr(self, "spot_marks", False):
                 sal = sal + np.asarray(sf, np.float32).reshape(sal.shape) * self.sal_usual
+        mm = getattr(self, "mem", None)
+        if mm is not None and self.vision:
+            # (2026-12-09; docs/RESEARCH_LADDER_PREY.md sections 71-72) `mem`: the memory response of the map. One
+            # cell beside each site, charged by its own site's visual answer when what is seen there stands out by the
+            # map's own test and the eye is at rest (nothing seen during a saccade charges it), falling with its own
+            # time constant once the input is gone, and handed on across the map by the eye's own movement
+            # (organic/gaze_head.py does the fall and the hand-on each step, with the eye's learned model of its own
+            # movement). The colliculus's quasi-visual cells hold the place of a target no longer on the retina
+            # until a saccade goes there (Mays & Sparks 1980); its visual cells keep a memory response that the
+            # eye's movement updates (Dash et al. 2015); what keeps it going is recurrent excitation (Goddard et al.
+            # 2012). It counts in the competition as a seen change usually does (`sal_usual`). It is charged by
+            # seen change only, never by sound, the sustained cells or itself. Given: the cells, their time
+            # constant, that they count as a seen change. Absent: the head as it was.
+            m_ = mm.get("m")
+            if m_ is None or m_.size != sal.size:
+                m_ = mm["m"] = np.zeros(sal.size, np.float32)
+            still_ = float(np.linalg.norm(self.v)) < 5.0 and getattr(self, "sac_left", 0.0) <= 1e-9 and not getattr(self, "busy", False)
+            if still_ and sal.max() > 4 * np.median(sal) + 0.05:
+                np.maximum(m_, ((sal / sal.max()) ** 8).ravel().astype(np.float32), out=m_)
+                mm["charged"] = mm.get("charged", 0) + 1
+                mm["last_peak"] = float(sal.max())  # (for reading only) how strong the seen change was that charged it
+            if getattr(self, "sal_usual", None) is None:
+                self.sal_usual = 0.2
+            sal = sal + m_.reshape(sal.shape) * self.sal_usual
         ht = getattr(self, "habit_tau", 0.0)
         if ht and self.vision:
             # (2026-12-06 07:20; docs/RESEARCH_VALUE_AND_COST.md section 6, part 1) `habit_tau`: a site's answer to what

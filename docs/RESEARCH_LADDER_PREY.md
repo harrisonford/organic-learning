@@ -4803,3 +4803,37 @@ cells; out/bench/orient_hunt17.jsonl). Stated before any of them runs, at 60 min
 it learned intact (1, 4, 5). Statements 2, 3 and 6 are what is found about them: if they fail, the circuit lacks
 something and that is written, and the cells are not switched off for it.
 
+### The check of the build (05:46): the hand-on was wrong where the head turns in the room, and is mended; one long hold that is not the memory's
+
+Three `now` adults with the cells on, six minutes each, not learning (out/tmp/diag_72.py, 72b, 72d).
+
+- **(a) failed on the first build, and the failure was the design's premise.** The memory's peak lay within a
+  site and a half of where the place had gone in 0.67, 0.63, 0.83 of the cases. (Stated: within one site, 4
+  degrees. The peak is read at a site's centre and the sites are 3.75 by 4 degrees apart, so one site is under
+  the measure's grain; the check was coded at a site and a half, 6 degrees. My error in stating it.) Split by
+  what had moved the gaze: the eye alone, right (median error 3.1 to 4.5 degrees); a bout of the body or a turn
+  of the head in the room in between, off (in one hunter by 14 degrees). Section 72 said "the head already holds
+  its gaze in the room against the body's turns". It does not in the bouts the body begins of itself (the head
+  is carried round with it, by design: section 52) nor when the eye stands at its orbit's edge.
+- **Mended before any life**: the hand-on now also takes the head's own turn in the room that the reflexes did
+  not take out: what the neck's command is predicted to do to the view less what the eye's reflex carried out
+  (the reflex's learned model), and the body's turn, felt, that the neck did not answer. That remembered places
+  are updated across an animal's own rotations with the labyrinth's help is shown in behaviour (Wei et al. 2006;
+  Klier & Angelaki 2008; section 71); where in the brain is not known, and this is said as given. The body's
+  advance (the shift of a near thing as the body walks) is not accounted for. After the mend: 0.86, 0.78, 0.84
+  within a site and a half (eye alone 0.93, 0.82, 0.94; with a bout 0.80, 0.85, 0.78; the head turned, few
+  cases, 0.5 to 0.6).
+- **(b) holds**: two seconds after the last charge the memory's peak is 0.01 to 0.03 (median), 0.12 at most.
+- **(c) fails in one of three, and the memory is not the cause**: holds on a place with no prey of 4.0, 0.9 and
+  18.2 s. The long one, read step by step: no charge of the memory in it at all; the nearest prey 93 degrees or
+  more from the gaze; the eye nearly where it was from first to last, one step of saccade; the body in a bout in
+  six steps of ten. It is the hold of "68 read" (13 s in the same hunter, without these cells), now seen: **a
+  dark still place at the gaze is marked for the body, the body goes at it bout after bout, and while the body
+  moves the eye is kept from a saccade of its own; nothing ends it.** That is a trap of the marking cells with
+  the eye-first body, there before today. What ends an approach to a thing that is not prey has to be found in
+  the animals (the toad's prey-catching wanes at a dummy that does not pay: to be read) and is the next
+  question after these lives.
+The lives of section 72 are started on the mended build; statement 4 (no hold above 10 s) is expected to fail
+where this trap is met, in `now` as in `keeps`, and will be read with that in mind: it is said here before the
+lives run, not after.
+

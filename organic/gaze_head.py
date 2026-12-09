@@ -312,6 +312,7 @@ class GazeHead:
         """The body's 50 ms, before the head's: the turn felt is answered by the neck within the step, and a bout
         that has ended teaches its gains."""
         b = self.trunk
+        neck0_ = self.neck_yaw
         turn, went = room.move_body()
         if b["move"] is not None:
             b["move"]["turned"] += turn
@@ -331,6 +332,7 @@ class GazeHead:
             # meant to carry the head round (a reflex that would undo the animal's own movement is cancelled by the
             # command's copy: von Holst & Mittelstaedt 1950)
             self.neck_yaw = float(np.clip(self.neck_yaw - turn, -b["stop"], b["stop"]))
+        self.carried = float(turn + (self.neck_yaw - neck0_))  # the body's turn, felt, that the neck did not take out: the head's turn in the room by the body this step
         return bool(room.bout_on)
 
     def _body_after(self, room):
@@ -465,6 +467,35 @@ class GazeHead:
         dx, dy = e.cell_dx.ravel(), e.cell_dy.ravel()
         neck_busy = self.neck_left > 1e-9 or float(np.linalg.norm(self.vn)) >= 5.0 or body_busy
         cm = np.zeros(e.cell_dx.shape, np.float32)
+        mm = getattr(e, "mem", None)
+        if mm is not None and mm.get("m") is not None:
+            # (2026-12-09; docs/RESEARCH_LADDER_PREY.md section 72) the memory response of the eye's map falls with its
+            # own time constant and is handed on by the eye's own movement: each cell takes what lay where the eye's
+            # learned model of its own command says its site was looking a step ago (`e.reaff.s`: the corollary
+            # discharge through the eye's forward model, the shift its change detector already uses). Between sites
+            # the activity is shared by nearness; at the map's edge there is no cell to hand to.
+            gy_, gx_ = e.cell_dx.shape
+            sx_, sy_ = float(e.cell_dx[0, 1] - e.cell_dx[0, 0]), float(e.cell_dy[1, 0] - e.cell_dy[0, 0])
+            # (same day, after the check of the build) ... and by the head's own turn in the room where the reflexes
+            # did not take it out: what the neck's command is predicted to do to the view less what the eye's reflex
+            # carried out (the reflex's learned model; nothing, unless the eye stood at its orbit's edge), and the
+            # body's turn, felt, that the neck did not answer (the bouts the body begins of itself carry the head
+            # round). The premise of section 72 ("the head holds its gaze in the room") is false in those cases.
+            # Remembered places are updated across the animal's own rotations with the labyrinth's help (Wei et al.
+            # 2006; Klier & Angelaki 2008); where in the brain is not known. The body's advance is not accounted for.
+            rn_ = self.re_n
+            sh_ = np.array(e.reaff.s[:2], np.float64) + (np.array(rn_.s[:2], np.float64) - np.asarray(getattr(rn_, "applied", np.zeros(2)), np.float64)[:2])
+            sh_[0] += float(getattr(self, "carried", 0.0))
+            cc = np.arange(gx_)[None, :] + float(sh_[0]) / sx_ + np.zeros((gy_, 1))
+            rr = np.arange(gy_)[:, None] + float(sh_[1]) / sy_ + np.zeros((1, gx_))
+            c0, r0 = np.floor(cc).astype(int), np.floor(rr).astype(int)
+            fc, fr = cc - c0, rr - r0
+            old, new = mm["m"].reshape(gy_, gx_), np.zeros((gy_, gx_), np.float32)
+            for dr, dc, wgt in ((0, 0, (1 - fr) * (1 - fc)), (0, 1, (1 - fr) * fc), (1, 0, fr * (1 - fc)), (1, 1, fr * fc)):
+                r_, c_ = r0 + dr, c0 + dc
+                ok = (r_ >= 0) & (r_ < gy_) & (c_ >= 0) & (c_ < gx_)
+                new[ok] += (wgt[ok] * old[r_[ok], c_[ok]]).astype(np.float32)
+            mm["m"] = (new * np.exp(-self.dt / mm.get("tau", 1.0))).ravel().astype(np.float32)
         learn_view = learn and not body_busy  # the body's own bout moves the view: the eye's model and the reflex are not taught by it
         if e.vision and self.prev is not None:
             pw, prev = self.prev_win, self.prev
