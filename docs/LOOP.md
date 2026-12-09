@@ -5710,3 +5710,9 @@ Still Kris's own:
   mend stays as an option, not in the hunter. **Next**: what false fresh changes charge the memory while the hunter
   is still (a reading of them, expectations first), then a design from the retina's object-motion cells if the
   slip of a turning head is what they are.
+- 2026-12-09 20:59 **92** (literature): the animal's cut of its visual map around its own movements is partial and
+  short; the mouse's colliculus is silent to compensatory movements. **93 read**: the false places come from the
+  slip of a neck still turning at 2.5 to 5 degrees a second (just under this head's all-or-nothing cut at 5),
+  barely over the map's test, at one site; real ones at about 2 degrees a second, further over. **Next**: the
+  literature on the retina's object-motion cells as the fine map's input (a search agent), then a design with
+  statements; the far cells already use that rule.

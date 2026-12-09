@@ -6118,3 +6118,28 @@ whether it is in the map's outer quarter.
 3. False ones are single sites more often than real ones (one site over the test).
 If 1 holds, the false places are the slip of a head still turning, and what the colliculus has (silence to the
 picture's slip during a compensatory movement) is the design to read next; if 1 fails, the cause is elsewhere.
+
+### 93 read (20:59): the false changes are the slip of a neck still turning just under the cut; they stand barely over the map's test, at one site
+
+Ten adults, six trials each: 3,440 false still steps, 99 real ones (out/tmp/diag_93.jsonl).
+| | false (prey out of the frame) | real (on the prey) |
+|---|---|---|
+| the neck turning above 0.5 degrees a second | 0.96 | 0.96 |
+| the neck's speed, median (a tenth to nine tenths) | 3.9 (1.3 to 4.9) | 2.0 (0.9 to 3.5) |
+| the eye moving above 0.5 degrees a second | 0.13 | 0.05 |
+| the peak over the map's level, median | 1.14 | 1.38 |
+| a single site over the level | 0.76 | 0.57 |
+| in the map's outer quarter | 0.49 | 0.69 |
+| since the last bout; since the last saccade (s, median) | 1.6; 0.9 | 0.2; 0.6 |
+1. **Holds** (0.96), but it does not tell false from real: the neck nearly always turns slowly. What tells them apart
+   is how fast: the false ones come at 2.5 to 5 degrees a second, just under the 5 at which this head already cuts
+   the seen change to nothing; the real ones at about 2.
+2. **Holds**: false ones stand 1.14 times over the level, real ones 1.38.
+3. **Holds**: three false ones in four are a single site; real ones a little over half.
+**What stands.** The false places are the residue of a head still turning, in the band under its all-or-nothing
+cut: the eye's model of its own shift leaves a slip at a strong edge, one site, barely over the test. The animal's
+answer is not a sharper cut: its colliculus is silent to compensatory movements (92), and its retina has cells
+that answer to a thing moving in one place only when it moves otherwise than the rest of the picture
+(Oelveczky, Baccus & Meister 2003; the rule the far cells already have, 81). **Next**: that literature read for
+the fine map (which retinal cells feed the colliculus and the tectum; how strongly a slip of the whole picture
+holds them down; whether the larva has them), then a design with statements. Nothing built tonight without it.
