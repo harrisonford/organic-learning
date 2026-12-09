@@ -4418,3 +4418,9 @@ people and monkeys looking freely, how long a fixation lasts and what is taken t
 holds a prey that has stopped). The eye of this head already has a rhythm of its own saccades that anything
 standing out silences; whether a still thing at the fovea should silence it is the question, and it is the
 animals' to answer. Then statements, then code, then lives.
+
+*Section 65's lives, started again (00:06) on the hunter of section 62.* The six lives of 2026-12-08 were stopped
+because their base carried the whole-map channel. The same four statements, with `standard` in the place of
+`tires` as the hunter beside: `organic-hunt14-one-<standard|rests>-s6..8` (out/tmp/tick0010.sh room label seed;
+out/bench/orient_hunt14.jsonl); three fast prey when there is room. Nothing else is changed.
+
