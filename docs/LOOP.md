@@ -912,6 +912,19 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-09 08:26) Stage 2a, three things only you can say** (prey record 73 to 77, "74 read"):
+  1. *The robot's camera and its field of view.* The hunter loses its catch at arm's length to prey standing
+     beside it, outside its eye's 60 by 40 degree field; it has no periphery. A wide, coarse far field (seen
+     change only, few sites, that turns the head) is what animals have; what can be given depends on the camera.
+     Nothing is built until you say.
+  2. *The cells that mark a still prey for the body.* No animal was found that goes to a still thing by sight
+     (a frog starves among still food); the hunter eats no less without them in both rooms. Your rule keeps a
+     real circuit whatever it earns: is this one? Until you say they stay on, and the hunter without them runs
+     beside.
+  3. *The floor under the fixation pool in the stage-1 head.* The pool can hold the gaze with nothing in it (a
+     fault found 2026-12-06 whose mend I wrongly left off for the catch). It is on in the hunter. The paper's
+     head is frozen at your word and in its room something always moves; putting the floor in means its
+     numbers are run again.
 - **(2026-11-28 13:55) More data, and from where.** He proposed YouTube through its API. My answer: the API gives
   no media and its captions call serves only a video's owner; a downloader is against YouTube's terms and most
   videos are all rights reserved: his call, and not one I take quietly for a public project. We hold 711 hours
