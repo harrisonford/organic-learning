@@ -1335,4 +1335,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   paper's ten; the control, both senses, the reflex and the eye's map alike. **Not run with it**: the swap.
   **Withdrawn**: that the poor childhood's room taught its ears badly (the same seed and rooms gave 0.32 the
   second time; another head learned in that room at 0.40).
+- **2026-12-09 11:34 (prey record 78 to 80 and the checks).** *Stage 2a, the periphery*: **nothing may be said for
+  it yet.** A first build of wide cells around the eye's map was run in six lives with a failed check of its
+  build let pass (my error); three of its calls in four answered no prey (what the hunter's own movements leave
+  over in the picture); what "79 read" said of a periphery's effect on the hunt is withdrawn. A mend failed its
+  check and was not run. **May be said**: what a periphery inside this camera's frame could see (a moving prey
+  in half to two thirds of the stays lost at arm's length, for a third to half a second).
 

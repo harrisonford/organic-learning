@@ -5573,4 +5573,15 @@ Still Kris's own:
   a sentence in the paper and running the swap again is written for Kris. Running: hunt19 x12 (the far field;
   about 11:30). **Next**: hunt19 against 79 (life rows first, six lives a kind); the still-rule parts of the
   body; more adults to start hunters from.
+- 2026-12-09 11:34 Pulled; inboxes empty; all healthy. **hunt19 read and then withdrawn (prey record "79 read", "80
+  read")**: the far cells' lives lived and held nothing, and caught less at arm's length; the diagnostic of
+  what their calls do showed **three calls in four with no prey moving on that side**: check (b) of the build,
+  which had failed and which I let pass against my own written rule. A mend (the map's own test inside each
+  field) was stated, checked, and **failed its check; no life was run on it**. What it says: the leftover of
+  the hunter's own movements is a few strong places, not spread change; no rule on the picture tells it from a
+  small thing moving; the animal holds its wide cells down around its own movements (saccadic suppression).
+  **The far cells are not in the hunter (`bare` stands)** until that is read (a literature search is out),
+  built with statements first, and its check holds. **Rule for myself, added**: a check of a build that fails is
+  mended or the build is not run; "taken as right, with this said" is not an outcome.
+  **Waiting for Kris**: the floor in the paper's head (a sentence, or the swap run again).
 

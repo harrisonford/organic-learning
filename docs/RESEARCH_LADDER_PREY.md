@@ -5370,3 +5370,24 @@ frame, **the first 0.2 s after its own movements included**, a far cell is above
 (d) of the saccades the far cells call, a prey was moving on that side in at least half. If (b) or (d) fails
 again, no life is run on it and the cells' rule is read again against the literature.
 
+### The check of the mend (11:34): it fails; no life is run on it
+
+The three `bare` adults with the mended cells (out/tmp/diag_81.py): (a) 0.47, 0.58, 0.62 (one under half);
+**(b) 0.052, 0.070, 0.046** (stated: under 0.05); in the first 0.2 s after the hunter's own movements a far cell
+is above the level in 0.09 to 0.17 of the steps, at rest for longer in 0.007 to 0.025; **(d) of the saccades
+the far cells call, a prey was moving on that side in 0.17, 0.31, 0.26** (stated: at least half). As written
+beforehand: no life, and the rule is read again.
+
+What the two failures say together. Taking off the mean of the whole far field, then four times the median of
+the cell's own field, both take out change that is *spread*. Neither helped, so what is left over after the
+hunter's own movement is not spread: it is a few strong places (a dark thing near by, an edge of furniture,
+put a little off by what the eye's model missed or by the body's last step), and to a cell that answers to a
+small thing moving, that is a small thing moving. No rule on the picture alone tells the two apart. The animal
+does not tell them apart by the picture either: around its own movements the visual cells of the colliculus's
+upper layers are held down by a signal from the cells that make the movement (saccadic suppression; the fine
+map here has its form of it: nothing seen while the head moves drives a turn, and a place must then stand out
+for 0.2 s). The far cells were given none. **That is the part to read and then build: what holds the wide
+cells down around the animal's own movements, from which cells, for how long, and whether the body's and the
+head's movements do it as the eye's do.** Until it is built and its check holds, the far cells are not in the
+hunter: the hunter as it stands is `bare`.
+
