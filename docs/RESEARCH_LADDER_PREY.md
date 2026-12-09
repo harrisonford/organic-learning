@@ -5975,3 +5975,20 @@ the body's search) in the local state through minutes with nothing there. The an
 around its movements (section 81: some tens in a hundred, about a tenth of a second, around saccades; in the larva's
 tectum, through each swim) is known and not built here. It is the next design (section 91), with its sizes from
 the literature and its statements before code.
+
+### 90b. At the false places, the fresh change or the memory cells? (20:39; expectations before the reading)
+
+Read in the code after 90 read: while the neck turns or the body's bout runs, the seen change is already cut to
+nothing before it reaches the map (organic/gaze_head.py: `salience(cm if not neck_busy else zeros)`), a full
+cut, wider than the animal's. Yet a quarter of the false places came during the body's bouts. The memory cells
+are not cut (they hold a place through the hunter's own movements, as they are meant to), and they held something
+in 95 of a hundred false-place steps. So, at each false-place step (prey out of the frame), what the map was given
+is read apart: the fresh seen change and the memory cells' part (out/tmp/diag_90b.py; ten adults, section 88's
+first three trials; nothing changed).
+*Expected before the reading:*
+1. In more than half of the false-place steps the memory cells give more than the fresh change at the place that
+   stands out.
+2. During the body's or the neck's movement more than nine in ten of them come from the memory cells.
+3. In under half of them the fresh change alone would pass the map's test of standing out.
+If 1 and 3 hold, the false places are mostly held by the memory cells, charged by brief false changes while the
+hunter is still: the question then is what charges them, not a cut around movements.
