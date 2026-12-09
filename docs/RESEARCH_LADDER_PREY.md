@@ -4641,3 +4641,26 @@ to 274 m against 206 to 213) and eat 84, 79, 81 against the standard's 74, 71, 8
 synapses onto the body the hunter travels about as the standard does and eats 67, 77, 55. Three hunters and one
 room: nothing is said of gain. The hunter as it stands (`now`) lives in both rooms.
 
+## 70. Would a place kept for seconds reach the prey? What the room allows, read before any design (2026-12-09 04:52; expectations before the reading)
+
+Section 69 left one candidate: the body's stage keeps the bearing of the place that called it for a few seconds.
+Before a design, what this room allows a body that did so, read beside the hunter as it stands (the three `now`
+adults kept from hunt16, three fast prey, both senses, not learning, two examination rooms of three minutes;
+out/tmp/diag_70.py). At each moment the gaze comes onto a prey that is beyond reach (a look begins): where the
+prey is, whether it rests, and then for five seconds where it goes. Beside it, computed and not lived: a body
+that walked straight to where the prey was when the look began, at the bouts' top pace (0.3 m each half second),
+and whether the prey came within its reach (0.5 m) in those five seconds. That is the most a kept place could
+give; the hunter's own catches of the same prey in the same five seconds stand beside it.
+
+*Expected, written before it runs.*
+1. A look on a prey beyond reach is short: the median under one second.
+2. Seen from where the look began, a prey that rested at that moment has moved by under 15 degrees two seconds
+   later (the median); one that was moving, by more.
+3. The body that walks to the kept place comes within reach of the prey within five seconds in at least 0.4 of
+   the looks; the hunter as it is catches that prey within five seconds in under half as many.
+4. In the six minutes no place with no prey near holds the eye for more than ten seconds, in at least two of the
+   three (the one long hold of "68 read" is rare).
+If 3 fails (the walk to the kept place reaches no more prey than the hunter already catches, less than one and a
+half times), a kept place is not what this hunter lacks in this room, and the next part is looked for elsewhere
+first; it is not thereby struck from what the animal has.
+
