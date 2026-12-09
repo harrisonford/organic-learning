@@ -5391,3 +5391,44 @@ cells down around the animal's own movements, from which cells, for how long, an
 head's movements do it as the eye's do.** Until it is built and its check holds, the far cells are not in the
 hunter: the hunter as it stands is `bare`.
 
+## 81. What holds visual cells down around the animal's own movements: the literature, and a fault of this build found by it (2026-12-09 11:44)
+
+From a search agent ([V] it read the sentence, [V*] relayed by a reading tool, [S] secondary; none opened by me).
+- **In the colliculus**: the cells that make a saccade excite inhibitory cells that inhibit the visual cells of the
+  upper layers (Phongphanphanee et al. 2011 [V]); of six of those cells drawn, most looked like wide-field cells
+  (Lee et al. 2007 [V*]). In the monkey six in ten of the cells that answer to a fast-moving stimulus "did not
+  respond when an eye movement swept the receptive field over a stationary stimulus", in total darkness too
+  (Robinson & Wurtz 1976 [V]).
+- **How much and how long**: in later recordings a cut of the answer, not silence: 11 in a hundred in purely
+  visual cells, 22 in the others, over by about 100 ms (Chen & Hafed 2017 [V*]); 16 in a hundred from about
+  100 ms before to over 100 ms after (Berman et al. 2017 [V*]); in seeing, from 50 ms before to 50 ms after
+  (Diamond, Ross & Morrone 2000 [V]). A good part is made in the retina by the shift itself and peaks about
+  150 ms after it, more over coarse, strong patterns (Idrees et al. 2020 [V]).
+- **The body's bouts**: in the larva's tectum an inhibition from the motor side begins 124 ms after a swim's
+  onset, before what the swim does to the picture arrives (161 ms), and ends shortly after the bout (Ali et al.
+  2023 [V]). Steady walking does not hold a mouse's colliculus down (Savier, Chen & Cang 2019 [V*]). Inhibitory
+  fibres from the ventral lateral geniculate reach the wide-field cells with copies of "locomotion, saccades and
+  pupil dilation" (Vega-Zuniga et al. 2025 [V]).
+- **The head's turns**: nothing recorded in a colliculus or a tectum.
+- **By the picture alone**: retinal cells that answer to a thing moving only if the surround moves otherwise
+  (Oelveczky, Baccus & Meister 2003 [V]); tested with jitter, not with saccades or sparse scenes.
+So the animal's suppression is a cut of some tens in a hundred for about a tenth of a second around a movement,
+partly made by the picture's own shift. It would not by itself have removed three false calls in four.
+
+**Reading that against this build finds a fault of the build, not a missing circuit.** The far cells read the
+last frame where the eye's model says the view has shifted. That model keeps traces of the eye's commands for
+up to 0.4 s, so for some steps after a saccade it still predicts a little shift while the eye stands still: a
+shift that is not there, which puts every strong edge off its place, step after step, exactly in the "first
+0.2 s after a movement" where the false answers are. This was found once already, for the teacher of the
+neck's reflex (2026-12-05: "an eye felt at rest has moved nothing", `rest_is_rest`), and I did not carry it
+into the far cells. The fine map reads through the same phantom and is protected by its median test.
+
+**The mend, stated before it is checked**: for the far cells, an eye felt at rest (under 5 degrees a second, no
+saccade under way: the test used elsewhere here) has moved nothing, and the last frame is read where it was.
+Nothing else changes (the cell's rule stays as mended in "80 read": its strongest subunit less four times its
+field's median). *Check* (the same adults and rooms; out/tmp/diag_81.py on the new build, logs diag_82), all
+three to hold before any life: (a) at least half; (b) a far cell above 0.05 in under 5 quiet steps in 100, the
+steps after a movement included; (d) of the far cells' calls, a prey moving on that side in at least half. If
+(b) or (d) fails, the suppression by the copies of the hunter's own commands is designed next from the numbers
+above, with its own statements, and still no life is run.
+

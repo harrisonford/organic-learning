@@ -526,6 +526,11 @@ class GazeHead:
                         tx_, ty_ = float(np.clip(cx_, e.cell_dx.min(), e.cell_dx.max())), float(np.clip(cy_, e.cell_dy.min(), e.cell_dy.max()))
                         fr["site"].append(int(np.argmin(np.hypot(e.cell_dx.ravel() - tx_, e.cell_dy.ravel() - ty_))))
                 s0_, s1_ = float(e.reaff.s[0]), float(e.reaff.s[1])
+                if float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9:
+                    # (section 81) an eye felt at rest has moved nothing: the model's command traces outlast the
+                    # saccade and go on predicting a shift that is not there (found for the reflex's teacher on
+                    # 2026-12-05, `rest_is_rest`); read through it, every strong edge is put off its place
+                    s0_ = s1_ = 0.0
                 nv_, m1_ = room.sample(after, fr["X"] + win[0], fr["Y"] + win[1], smooth=True, mask=True)
                 pv_, m0_ = room.sample(prev, fr["X"] + pw[0] + s0_, fr["Y"] + pw[1] + s1_, smooth=True, mask=True)
                 ok_ = m0_ & m1_
