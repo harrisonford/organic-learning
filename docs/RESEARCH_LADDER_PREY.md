@@ -6341,3 +6341,37 @@ Read after, not stated: the body makes four times as many bouts of its own and t
 in the camera's frame hardly longer (0.10 against 0.09): a body that turns more, at random, does not by that bring a
 prey behind it into view much more often in four minutes; a quarter fewer trials end with no look.
 The lives (hunt24) end about 23:40; they are read against section 97's statements before anything else.
+
+### 97 read, the lives (23:53): with the state cell from its source the hunter eats more where prey are scarce
+
+Ten adults, one copy a kind, an hour with one slow prey (out/bench/orient_hunt24.jsonl).
+| adult | s6 | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| eaten, `now` | 58 | 53 | 42 | 55 | 44 | 52 | 46 | 45 | 54 | 54 |
+| eaten, `state3` | 78 | 56 | 68 | 55 | 53 | 60 | 51 | 71 | 57 | 69 |
+- Section 83's statements 1 to 3 **hold for `state3`**: the store above 0.3 at the hour ten of ten (0.73 to 1.00),
+  never empty; nothing unlearned ten of ten; no hold on nothing above 1.9 s.
+- **What it eats**: more for nine adults, the same for one (median 58.5 against 52.5); signed-rank p = 0.004. It
+  went further (173 m against 141 in the hour, medians).
+- Read after: in the life the state stays on (its activity in the examinations 0.63 to 0.88): a catch a minute adds
+  more to it than its fall takes, as the source has it for a place that pays ("to prolong the exploitation state
+  in an advantageous environment"). So the gain is not that it leaves the local state; it is that what holds it is
+  no longer what stands out on the map.
+**What stands.** The state cell's old trigger (any place standing out) was not its source's; `state3` is built
+from the source, its check held, nothing is unlearned, so **it is the state cell of the hunter as it stands from
+now** (`HUNT_STATE3=1`; the old cell's code stays as the reference), by the rule that a build mended to its source
+stays, not because it eats more. That it eats more is one room on ten adults: to be read again in other rooms of
+the same world and in the world with three fast prey before it is said beyond that (section 99).
+
+## 99. The state cell from its source, read again: other rooms, and the world with three fast prey (2026-12-09 23:53; statements before the lives)
+
+(a) **Other rooms of the same world**: ten adults, `now` (the hunter of hunt24's `now`) against `state3`, one slow
+prey, an hour, the life's two rooms moved by a thousand seeds (`HUNT_ROOM_SHIFT=1000`; experiments/orient_hunt.py),
+`organic-hunt25-<now|state3>-s6..15` (out/tmp/tick2353.sh, out/bench/orient_hunt25.jsonl).
+(b) **Three fast prey**, after (a): the same two kinds, the usual rooms (`organic-hunt26-*`, out/bench/orient_hunt26.jsonl).
+*Stated before any runs:*
+1. (a) `state3` eats more than `now`, paired by adult (signed-rank, one-sided, p < 0.05): 97's finding again in
+   rooms it has not lived in. If it fails, 97's gain is said to belong to its rooms.
+2. (b) `state3` eats no less than nine tenths of `now`'s median; the signed-rank test is reported both ways.
+3. Section 83's statements 1 to 3 hold for `state3` in both.
+Whatever 1 and 2 say, `state3` stays (a build mended to its source); they decide what may be said.

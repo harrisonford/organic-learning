@@ -173,7 +173,7 @@ def exam(stage, clamp=None, senses=3):
 exam("at once")
 age = 0.0
 for a in AGES:
-    room = G.Room(seed + 800 + int(a))
+    room = G.Room(seed + 800 + int(os.environ.get("HUNT_ROOM_SHIFT", 0)) + int(a))  # (section 99) HUNT_ROOM_SHIFT: other rooms of the same world
     hold_ = 0
     for _ in range(int((a - age) * 60 / DT)):
         h.step(room, learn=True)

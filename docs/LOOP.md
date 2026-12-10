@@ -5743,3 +5743,10 @@ Still Kris's own:
   of 7.8 minutes, gaps of 6.9; a catch adds a fifth of a trigger); one number set to its stated intent (0.58).
   **Running**: `organic-hunt24-<now|state3>-s6..15` (twenty lives, out/tmp/tick2200.sh, about 23:35) and
   `organic-diag98-s6..15` (the silent-prey examination, about 22:45).
+- 2026-12-09 23:54 **98 read**: in the silent-prey examination `state3`'s state cell is half as active (ten of ten)
+  and its body moves four times as often; the prey is found a little more often, not shown sooner (p = 0.053).
+  **97 read (the lives)**: with `state3` the hunter eats more where prey are scarce (nine of ten adults, one the
+  same; 58.5 against 52.5; p = 0.004), nothing unlearned. **`state3` is the hunter's state cell from now** (a
+  build mended to its source; the old cell's code kept as the reference). **Section 99** (statements first): the
+  same in other rooms (`organic-hunt25-*`, HUNT_ROOM_SHIFT=1000, running, about 01:25) and among three fast prey
+  (`organic-hunt26-*`, out/tmp/tick2354.sh, to start when hunt25 ends, for memory).

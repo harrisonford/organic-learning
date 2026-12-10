@@ -1386,3 +1386,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   at single strong edges (read step by step on ten adults). Two mends taken from the sources were built and put
   down by their own checks (the memory spent at its saccade: check unreadable; an object-motion surround: false
   places down by a quarter, not half). **Not to be said**: that either mend helps the hunter (no life ran on them).
+- **2026-12-09 23:54 (prey records 96 to 98, "97 read").** *Stage 2a, the state cell from its source*: **may be
+  said**: the hunter's state cell, first built as excited by whatever stands out on its eye's map, was rebuilt
+  from the larva's exploitation state as its source describes it (Marques et al. 2020: discrete triggers,
+  spontaneous at random and weakly a catch; a trigger signal falling in some 46 s; a state that integrates it and
+  runs down linearly over minutes; the form and three constants the source's, three numbers mine and stated
+  before any run); with it, on ten adults in the room with one slow prey, the hunter ate more (nine of ten adults,
+  one the same; median 58.5 against 52.5 prey an hour; p = 0.004), nothing unlearned; in four-minute searches
+  for a silent prey its state cell was half as active and its body moved four times as often, and it found the
+  prey a little more often (65 trials of 200 with no look against 89), not shown sooner (p = 0.053). **To be said
+  with it**: one world, one pair of rooms per adult; read again in other rooms and with three fast prey (99).
