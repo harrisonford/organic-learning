@@ -6878,3 +6878,28 @@ thread the minute takes a third path and still differs at the sixth digit in one
 computed when the head listens, are the likeliest source; not pinned down further.
 The comparisons of this record are between ten adults with rank tests, where it is one more source of noise and no
 bias; a single life cannot be replayed exactly.
+
+### 109 read (10:56): holds; the size cells stay, and the hunter eats less with them
+
+Ten adults, an hour each kind, one slow prey, a fresh room set (out/bench/orient_hunt30.jsonl; out/tmp/read102.py
+and the rows' stride fields).
+2. **Holds** (section 83's statements 1 to 3 for `size`): the store 0.76 or more at the hour, ten of ten, none empty
+   a minute; the neck-alone reflex 0.82 to 0.96 and the eye's model 0.92 to 0.97, ten of ten; no hold on nothing
+   above 1.1 s. `now` likewise (store 0.73 or more; reflex 0.81 to 0.93).
+3. **Holds**: a size was read in 0.985 to 0.995 of the bouts toward a prey with a stride; the stride asked followed
+   the true distance with rank correlations of **0.48 to 0.62 in each adult** (some 800 bouts each; mark 0.3, stated
+   pooled: each adult is above it, the pooled pairs were not kept). Median strides: 0.045 m toward a prey under
+   0.8 m, 0.09 m at 0.8 to 1.5 m, 0.128 m beyond (the eye's grain, as stated); `now` 0.2 m at all distances.
+4. **Read**: it **eats less**: median 53.5 against 60 an hour (less for nine of ten adults; p = 0.004 two-sided);
+   38 bouts a catch over the lives against 27; travel 147 m against 184 m; the store at the hour 0.81 against 0.87;
+   the state cell's mean 0.64 against 0.77 (the cell is raised a little by each catch); bumps alike (2.5 and 2.7
+   a minute).
+**`size` stays in the hunter as it stands** (statements 1 to 3 hold; Kris's rule: a mechanism from its source stays
+whatever it eats, only a wrong build or damage takes one out): from here `HUNT_SIZE=1` is part of every hunter, and
+`now` names the hunter with `state3`, the escape and the size cells. Why it eats less is plain: in this world nothing
+punishes a long stride (the prey does not flee the hunter and the reach is half a metre), so the larva's share of a
+tenth of the distance a bout only slows the last metre (from a metre to the reach some six bouts where three did). What would make the
+shorter stride pay is a prey that flees a hunter coming on fast, or a strike that misses when it starts too far:
+neither is in this world, and the world is not to be changed to suit a result. Still mine: the gate of 30 degrees
+(roughly the larva's: J-turns for prey 15 to 60 degrees aside); the share and the size-to-distance synapses are
+given (the larva's), not learned.

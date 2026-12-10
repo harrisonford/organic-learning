@@ -1433,3 +1433,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   turns away from the edge it touched in nearly every case (328 of 330; 144 of 144), and runs into the edge some
   60 % less often (3.2 against 9.0, 1.4 against 3.5 steps stopped a minute; ten adults of ten fewer in each world);
   it eats the same (p = 0.41, 0.36). **Not to be said**: that it eats more.
+- **2026-12-10 10:56 (prey records 104 to 109).** *Stage 2a, how far the body goes a bout*: the sources give the
+  larva's advance as its own command, graded by the prey's distance near it (a tenth of the distance a bout:
+  Bolton et al. 2019). The hunter has one eye. **May be said**: (1) the parallax of its own forward advance cannot
+  tell the distance of a prey it heads toward (two thirds of its strides go within 10 degrees of the prey, where the
+  shift is below the eye's map's error); a build that read it was checked and not run (a distance read in 6 of
+  321 readings); say so with the next point. (2) Cells that read a dark spot's size at the place, with what each
+  size means for the world's prey given (as the larva's prey cells are tuned at birth), give a stride that follows
+  the prey's distance (rank correlation 0.48 to 0.62 in each of ten adults, an hour, one slow prey), and the hunter
+  keeps living with it. (3) **It eats less**: 53.5 against 60 an hour (nine of ten adults less; p = 0.004), 38 bouts
+  a catch against 27: in this world nothing punishes a long stride. **Not to be said**: that grading the stride
+  helps the hunter; that the head learned the distance (it is given). The mechanism stays (it is the source's).

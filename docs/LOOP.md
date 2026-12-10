@@ -5849,3 +5849,11 @@ Still Kris's own:
   code version gives the same minute, so 107's and 109's builds leave the default unchanged). **Running**:
   `organic-hunt30-<now|size>-s6..15` (out/tmp/hunt30.sh, out/bench/orient_hunt30.jsonl, `HUNT_ROOM_SHIFT=5000`, from
   09:27, about 10:40). **Next**: read 109's statements 2 to 4.
+- 2026-12-10 10:57 **109 read**: holds (store 0.76 or more, nothing unlearned, holds 1.1 s at most; stride against
+  true distance 0.48 to 0.62 in each adult; strides 0.045, 0.09, 0.128 m by distance); it **eats less** (53.5 against
+  60, nine of ten adults, p = 0.004; 38 bouts a catch against 27). **The size cells stay** (`HUNT_SIZE=1` part of the
+  hunter as it stands; Kris's rule: a mechanism from its source stays whatever it eats). PUBLISH entry for 104 to
+  109. **Next**: in the queue's order, what is still mine in the body: the gate of 30 degrees (roughly the larva's
+  J-turns), the turn after a head-on stop, the size-to-distance synapses (given; whether a hunter could learn them
+  from its own advance, as the toad shifts from angle to size), a world where a long stride costs (not to be made to
+  suit a result: only if a source says prey flee an approach).
