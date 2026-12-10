@@ -6323,3 +6323,21 @@ lives a kind with one slow prey (`organic-hunt24-<now|state3>-s6..15`, out/tmp/t
 out/bench/orient_hunt24.jsonl). In the examination, "as just after a catch" is for `now` its cell at 1 (as section
 88) and for `state3` a state under way at the model's mean peak (S = 0.58, the trigger spent): the local state, for
 about six minutes more, longer than a trial.
+
+### 98 read, section 97's examination (23:08): the state from its source frees the body; the silent prey is found a little more often, not shown sooner
+
+Ten adults, twenty trials a kind, the same rooms for both (out/tmp/diag_98.jsonl). `now`'s numbers are those of
+section 88 to the digit (the examination, not learning, repeats exactly: a check that it reads the same hunter).
+| | `now` | `state3` |
+|---|---|---|
+| the state cell's activity through the trials (median over adults) | 0.89 | 0.43 |
+| the body's own bouts a minute; its turn, degrees a minute | 4.3; 103 | 18.9; 202 |
+| the prey in the camera's frame, share of the trial | 0.09 | 0.10 |
+| mean time to the first look (s; four minutes for none), median over adults | 167.5 | 147.0 |
+| no look within four minutes | 89 of 200 | 65 of 200 |
+1. **The state cell lower: holds** (ten adults of ten; p = 0.001).
+2. **Found sooner: not shown** (six adults of ten; one-sided p = 0.053; stated p < 0.05).
+Read after, not stated: the body makes four times as many bouts of its own and turns twice as much, yet the prey is
+in the camera's frame hardly longer (0.10 against 0.09): a body that turns more, at random, does not by that bring a
+prey behind it into view much more often in four minutes; a quarter fewer trials end with no look.
+The lives (hunt24) end about 23:40; they are read against section 97's statements before anything else.
