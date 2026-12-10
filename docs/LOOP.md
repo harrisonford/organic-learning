@@ -5821,3 +5821,12 @@ Still Kris's own:
   prey's nearness (rank correlation 0.61, 88 bouts; through the map's place alone 0.41), near out to some 1.2 m and
   blind beyond, its scale short. **Running**: hunt29 (about 09:00). **Next**: read 103; then section 107, the sense
   of what is near and the stride read from it, statements before code.
+- 2026-12-10 08:27 **Section 107** written before code (the near cells: nine cells preferring nearnesses, each
+  answering how well a place's shift over a bout matches what its nearness foretells for the advance felt; read as
+  the map is; the stride a tenth of a distance read). Built (organic/gaze_head.py `_near_read`, `_near_stride`, the
+  cells in `_body_after`; `HUNT_NEAR=1`; readings against the room's truth in experiments/orient_hunt.py only; the
+  default path unchanged). A smoke test and a look into the cells (out/tmp/diag_107.py) show nothing standing out:
+  the bouts that advance go toward places nearly ahead (two thirds within 10 degrees of the prey, from 106's data),
+  where an advance barely shifts a place, so all nine cells answer alike; 106's check had kept only places 10 to
+  120 degrees aside. **Running**: the formal build check, `organic-check107-<now|near>-s6..8` (out/tmp/check107.sh,
+  out/tmp/check107.jsonl, about 08:45), and hunt29 (about 09:00). **Next**: read both.

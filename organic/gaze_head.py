@@ -322,6 +322,8 @@ class GazeHead:
             b["move"]["tr"] = b["move"].get("tr", 0.0) + tch_[1]
             if not room.bout_on:  # the bout is over: the command that was sent is what a movement this large should call for
                 m, b["move"] = b["move"], None
+                if b.get("near") is not None and m.get("b0") is not None:  # (section 107) a bout a place called: read its shift when the eye is on a place again
+                    b["near"]["watch"] = {"b0": float(m["b0"]), "turned": float(m["turned"]), "went": float(m["went"]), "wait": 0}
                 if b.get("roam"):  # was it stopped by something in the way? (felt; the next bout of its own turns away)
                     b["away"] = (b.get("away") or float(self.rng.choice([-1.0, 1.0]))) if room.bumped else 0.0
                     # (section 102, for reading) the touch's side: left (+1) or right (-1) when one cell had at least
@@ -410,6 +412,37 @@ class GazeHead:
                 th_ = b.setdefault("touch_heading", [0, 0])
                 th_[0] += int(np.sign(d_) == -w_[1]); th_[1] += 1
             b["touch_watch"] = [w_ for w_ in tw_ if w_[2] > 0]
+        nr_ = b.get("near")
+        if nr_ is not None:
+            # (2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 104-107) `near`: the near cells. Nine cells, each preferring
+            # a nearness (0.25 to 4 per metre). After a bout a place called, at the first step within a second and before
+            # another bout at which the eye rests on a place inside its fixation zone, each answers how well the room
+            # bearing's shift over the bout matches the shift its nearness foretells for the advance felt at that bearing
+            # (the cells that combine image motion with the animal's own movement: Nadler et al. 2008; the mantis's
+            # parallax against its neck's sense: Kral 2012): a Gaussian of the difference, 3 degrees wide (the map's own
+            # error, section 106). The answers add to what the cells hold, which falls with a time of a second (the larva's
+            # interval between bouts). Given: the cells, their preferences, the width, the fall; nothing learned.
+            nr_["a"] *= float(np.exp(-self.dt / nr_["tau"]))
+            w_ = nr_.get("watch")
+            if w_ is not None:
+                if room.bout_on or b["move"] is not None:
+                    nr_["watch"] = None  # another bout began first
+                else:
+                    w_["wait"] += 1
+                    loc_ = getattr(e, "locus", None)
+                    rest_ = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
+                    if loc_ is not None and rest_ and abs(loc_[0]) <= e.fovea and abs(loc_[1]) <= e.fovea:
+                        b1_ = float(self.neck_yaw + float(e.yaw) + loc_[0])
+                        dphi_ = (b1_ + w_["turned"] - w_["b0"] + 180.0) % 360.0 - 180.0  # the place's shift in the room
+                        phi_ = w_["b0"] - w_["turned"] / 2.0  # its bearing from the direction of travel
+                        s_ = float(np.degrees(w_["went"] * np.sin(np.radians(phi_))))  # the shift a nearness of one foretells
+                        nr_["a"] = nr_["a"] + np.exp(-(dphi_ - nr_["pref"] * s_) ** 2 / (2.0 * nr_["width"] ** 2))
+                        nr_["reads"] = nr_.get("reads", 0) + 1
+                        k_ = self._near_read()
+                        nr_.setdefault("log", []).append((None if k_ is None else float(1.0 / nr_["pref"][k_]), b1_))  # for reading
+                        nr_["watch"] = None
+                    elif w_["wait"] >= int(round(1.0 / self.dt)):
+                        nr_["watch"] = None
         if room.bout_on or b["move"] is not None:
             return
         if b.get("touch") and b.get("touched"):
@@ -440,7 +473,7 @@ class GazeHead:
                 kind_ = "gaze" if at_gaze else "far" if far else "wait"
             if kind_ != "wait":
                 turn = b["share"] * bearing
-                go = b["stride"] if abs(bearing) < b["face"] else 0.0
+                go = self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0)
             else:
                 b["calls"]["wait"] += 1  # steps on which the body waited for the eye
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
@@ -449,7 +482,7 @@ class GazeHead:
             if not turn and not go:  # the eye has gone and rests: the body goes where the gaze now points
                 bearing = self.neck_yaw + float(e.yaw)
                 turn = b["share"] * bearing
-                go = b["stride"] if abs(bearing) < b["face"] else 0.0
+                go = self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0)
                 kind_ = "after"
             b["eye_went"] = False
         rm, own = b.get("roam"), False
@@ -508,9 +541,28 @@ class GazeHead:
             return
         C = (b["W"][0] * turn, b["W"][1] * go)
         if room.go(C[0], C[1]):
-            b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far}
+            placed_ = (loc is not None and kind_ != "wait") or kind_ == "after"  # a bout a place called (its bearing is known)
+            b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far, "b0": float(bearing) if placed_ else None}
+            if placed_:
+                b.setdefault("go_log", []).append((float(go), float(bearing)))  # (section 107, for reading) the stride asked
             if (loc is not None or kind_ == "after") and "calls" in b:
                 b["calls"][kind_] = b["calls"].get(kind_, 0) + 1
+
+    def _near_read(self):
+        """(section 107) The near cells read as the map is: the strongest stands out above four times their median and a
+        twentieth (the map's own test); returns its index, or None when nothing near is read."""
+        a_ = self.trunk["near"]["a"]
+        k_ = int(np.argmax(a_))
+        return k_ if float(a_[k_]) > 4.0 * float(np.median(a_)) + 0.05 else None
+
+    def _near_stride(self, go):
+        """(section 107) The stride of a bout toward a place: as given, unless the near cells read a distance; then a
+        tenth of it (0.105, the larva's share a bout: Bolton et al. 2019), never more than given."""
+        nr_ = self.trunk.get("near")
+        if not go or nr_ is None:
+            return go
+        k_ = self._near_read()
+        return go if k_ is None else min(go, nr_["share"] / float(nr_["pref"][k_]))
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only

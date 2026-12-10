@@ -58,6 +58,37 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot c
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
 LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0}
+NEARLOG = {"read": [], "go": [], "reads_off_prey": 0, "go_off_prey": 0}  # (section 107, for reading) paired with the room's truth here only
+
+
+def _prey_at(room, bearing):
+    """(for reading) the true distance of the prey nearest a bearing from the body's midline, if within 10 degrees."""
+    best = None
+    for i in range(room.n):
+        if room.gone[i] > 0:
+            continue
+        v = np.asarray(room.pos[i][:2], float) - room.head[:2]
+        dev = abs((np.degrees(np.arctan2(v[1], v[0])) - room.heading - bearing + 180.0) % 360.0 - 180.0)
+        if dev <= 10.0 and (best is None or dev < best[0]):
+            best = (dev, float(np.linalg.norm(v)))
+    return None if best is None else best[1]
+
+
+def _near_rows():
+    """(section 107, for reading) the life's near readings and strides against the true distance."""
+    from scipy.stats import spearmanr
+    rd = [(r, t) for r, t in NEARLOG["read"] if r is not None]
+    out = {"near_reads_in_life (on prey, distance stood out, off prey)": [len(NEARLOG["read"]), len(rd), NEARLOG["reads_off_prey"]]}
+    if len(rd) >= 10:
+        a = np.array(rd)
+        out["near_read_vs_true (rho, n)"] = [round(float(spearmanr(a[:, 0], a[:, 1])[0]), 3), len(rd)]
+        out["near_read_median_by_true (under 0.8, 0.8-1.5, over 1.5 m)"] = [round(float(np.median(a[(a[:, 1] >= lo) & (a[:, 1] < hi), 0])), 2) if ((a[:, 1] >= lo) & (a[:, 1] < hi)).sum() else None for lo, hi in ((0, 0.8), (0.8, 1.5), (1.5, 99))]
+    g = [(s, t) for s, t in NEARLOG["go"] if s > 0]
+    if len(g) >= 10:
+        a = np.array(g)
+        out["stride_vs_true (rho, n)"] = [round(float(spearmanr(a[:, 0], a[:, 1])[0]), 3), len(g)]
+        out["stride_median_by_true (under 0.8, 0.8-1.5, over 1.5 m)"] = [round(float(np.median(a[(a[:, 1] >= lo) & (a[:, 1] < hi), 0])), 3) if ((a[:, 1] >= lo) & (a[:, 1] < hi)).sum() else None for lo, hi in ((0, 0.8), (0.8, 1.5), (1.5, 99))]
+    return out
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
     if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
@@ -66,6 +97,8 @@ if kind != "floor":
         h.trunk["state"]["src"] = {"T": 0.0, "S": 0.0, "a": 0.56, "every_min": 6.5, "half": 0.58}
     if os.environ.get("HUNT_TOUCH") == "1":  # (section 102) the crossed path from the touch cells onto the side pair
         h.trunk["touch"] = 2.0
+    if os.environ.get("HUNT_NEAR") == "1":  # (section 107) the near cells, and the stride read from them
+        h.trunk["near"] = {"pref": 0.25 * np.sqrt(2.0) ** np.arange(9), "width": 3.0, "tau": 1.0, "share": 0.105, "a": np.zeros(9), "watch": None}
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
@@ -167,7 +200,7 @@ def exam(stage, clamp=None, senses=3):
                "gaze_on_prey_stretch_s (median, longest)": [round(float(np.median(c["runs"])), 2), round(float(max(c["runs"])), 2)] if c["runs"] else None,
                **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),
                    "spent_on_bouts": round(h.store.get("spent_trunk", 0.0), 3), "need_held": clamp if clamp is not None else getattr(h, "hunger_clamp", None)} if getattr(h, "store", None) is not None else {}),
-               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
+               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, **_near_rows(),"eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
                "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)
@@ -181,6 +214,20 @@ for a in AGES:
     hold_ = 0
     for _ in range(int((a - age) * 60 / DT)):
         h.step(room, learn=True)
+        if h.trunk is not None:  # (section 107, for reading) the near readings and the strides asked, against the truth
+            nr_ = h.trunk.get("near")
+            for r_, b1_ in (nr_.pop("log", []) if nr_ is not None else []):
+                t_ = _prey_at(room, b1_)
+                if t_ is None:
+                    NEARLOG["reads_off_prey"] += 1
+                else:
+                    NEARLOG["read"].append((r_, t_))
+            for g_, br_ in h.trunk.pop("go_log", []):
+                t_ = _prey_at(room, br_)
+                if t_ is None:
+                    NEARLOG["go_off_prey"] += 1
+                else:
+                    NEARLOG["go"].append((g_, t_))
         # (section 66) the eye held by a place inside its fixation zone with no prey within 10 degrees of the gaze
         lc_ = getattr(h.eye, "locus", None)
         if lc_ is not None and abs(lc_[0]) <= h.eye.fovea and abs(lc_[1]) <= h.eye.fovea:
