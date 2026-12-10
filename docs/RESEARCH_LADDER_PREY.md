@@ -6448,7 +6448,7 @@ What it does to the eating: more in one room set where prey are scarce, the same
 another, alike where prey are many. Said: it costs the hunter nothing measured. Not said: that it makes it eat
 more. Section 100 reads the examinations' disagreement.
 
-## 101. The turn after a touch: what the sources say (2026-12-10 04:37; literature before any design)
+## 101. The turn after a touch: what the sources say (2026-12-10 04:36; literature before any design)
 
 The turn at the edge is still a rule of mine (organic/gaze_head.py `_body_after`): a bout stopped at the floor's
 edge makes the next own bout a full 60-degree turn with no stride, to the side the side pair holds, until a bout
