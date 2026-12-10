@@ -1428,3 +1428,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   nothing). The first build, the touch put onto the cells that hold the side of the body's turns, failed its check
   (0.57) and was mended to the source before any life ran; say so with it. **Not to be said**: that it eats more
   or less (56.5 against 59 an hour, p = 0.41). One world (one slow prey), one room set; three fast prey next.
+- **2026-12-10 09:16 (prey record 103, "103 read").** *The escape from a touch, three fast prey*: **may be said**,
+  over two worlds (one slow prey; three fast prey), ten adults each, an hour: the hunter with the escape keeps living,
+  turns away from the edge it touched in nearly every case (328 of 330; 144 of 144), and runs into the edge some
+  60 % less often (3.2 against 9.0, 1.4 against 3.5 steps stopped a minute; ten adults of ten fewer in each world);
+  it eats the same (p = 0.41, 0.36). **Not to be said**: that it eats more.

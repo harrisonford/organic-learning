@@ -6813,3 +6813,46 @@ eye's grain. Unlike the parallax of 106 and 107 it works for a prey straight ahe
 distance from size needs the prey's real size; the larva's prey cells are tuned to the angular size of its prey
 at hunting range (an innate given: Bianco et al. 2011; Preuss et al. 2014), the young toad goes by angle and the
 older by size (Ewert & Burghagen 1979). Nothing is built from this yet; the design and its statements next.
+
+### 103 read (09:16): holds; the escape costs nothing among three fast prey either
+
+Ten adults, an hour each kind, three fast prey, a fresh room set (out/bench/orient_hunt29.jsonl; out/tmp/read102.py,
+read_touch.py). Read after sections 104 to 108 were written; nothing in them depends on it.
+1. **Holds**: with `touch` the store 0.92 or more at the hour, ten of ten, none empty a minute; the neck-alone reflex
+   0.85 to 0.97 and the eye's model 0.91 to 0.96, ten of ten; no hold on nothing above 1.4 s. `now` likewise.
+2. **Holds**: the heading two seconds after a one-sided bump turned away from the touched side in **144 of 144**
+   with `touch`, 156 of 336 (0.46) with `now`.
+3. **Read**: bumps 1.4 a minute against 3.5 (medians; fewer in ten of ten, p = 0.002 two-sided); eaten 102 against
+   99.5 an hour (six more, four less; p = 0.36); the store alike (0.98, 0.98); travel 262 m against 242 m.
+Over sections 102 and 103: the escape from a touch keeps the hunter living, turns it away from the edge it touched
+nearly always, and takes some 60 % of its bumps away, in two worlds; what it eats is the same in both.
+
+## 109. Cells that read a dark spot's size, and the stride read from them: design and statements (2026-12-10 09:17; before code)
+
+From section 108: where a place stands out, cells that read the size of a dark spot tell a prey's distance near,
+straight ahead too. One option of the body (`size`, `HUNT_SIZE=1`; absent: the body as it stands). It replaces
+nothing of 107's (which stays off).
+- **The size cells (given)**: off-centre centre-surround cells of eight sizes, the disc's radius 1 to 11.3 degrees
+  a factor of the square root of two apart, the ring from it to twice it, read from the eye's own frame where the
+  place stands at the step a bout toward it is asked (the larva's retina sorts what it sees by size, the classes
+  arriving in separate layers of the tectum: Preuss et al. 2014; a spot of 1 degree draws the larva toward it, of 10
+  away: Bianco et al. 2011). The size read is that of the cell that answers most, if its answer is above nothing (a
+  dark spot is there); else no size is read.
+- **What a size means (given, innate)**: each size cell's synapse onto the stride carries the distance at which the
+  world's prey shows that size (its radius over the tangent of the cell's: the larva's prey cells are tuned to its
+  prey's angular size at hunting range, from birth). The stride of a bout toward the place is a tenth of that
+  distance (0.105, the larva's share: Bolton et al. 2019), never more than the body's stride (0.2 m): cells of 1.4
+  degrees and less mean the largest stride. At the eye's grain cells under 2.8 degrees seldom win (108), so a prey
+  beyond 1.5 m is read at some 1.2 m and gets a stride of 0.13 m rather than 0.2: reported, not mended.
+- **Mine, set once**: that the size is read where the place stands at the bout's asking; the ring's outer edge
+  (twice the disc); the gate of 30 degrees, as before.
+*Stated before any code runs:*
+1. **Build check** (three adults, s6 to s8, ten minutes each kind, one slow prey, fresh rooms): pooled over bouts
+   asked toward a prey (the place within 10 degrees of it) with a stride, a size is read in at least half; the
+   stride asked follows the true distance (rank correlation 0.3 or more); the median stride toward a prey under 0.8 m
+   is shorter than toward a prey beyond 1.5 m. If it fails, the build is mended to its source or not run.
+2. **Lives**, if 1 holds: ten adults, `now` (the hunter as it stands, the escape on) and `size`, an hour, one slow
+   prey, a fresh room set: section 83's statements 1 to 3 hold for `size`.
+3. Over the hour the stride asked toward a prey follows its distance: rank correlation 0.3 or more pooled, with
+   `size` (read beside it for `now`).
+4. What it eats, and the bouts a catch takes, read and reported; no mark. `size` stays if 1 to 3 hold.
