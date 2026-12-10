@@ -5927,3 +5927,8 @@ Still Kris's own:
   sense's worth, 240 minutes among decoys, examined at 0, 60, 120, 240 and put back (out/tmp/decoy115.sh;
   experiments/orient_prey_senses.py gained `PS_SENSES`). **Running**: `organic-decoy115-go` starting
   `organic-decoy115-<plain|over>-s6..15` beside section 114's lives (at most twenty of both at once); some six hours.
+- 2026-12-10 19:14 **Kris allowed the odd phrasings in his part to be mended**: training, species, the camera dark
+  as "hearing alone", the share stated plainly, the swap's return "taught only by what it sees", what appears between
+  64 and 84 units (orienting by ear, not adapting the senses), the ladder sentence, the start-small sentence, "the
+  next stage". The eight empty paragraphs (his way to put Figure 1 on its own page) replaced by a page break before
+  section 1; the caption's double space. Draft and Doc in sync.
