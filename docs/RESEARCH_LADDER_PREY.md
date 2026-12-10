@@ -6871,6 +6871,10 @@ busy. The same minute of a kept adult, run alone from the shell, gives the same 
 version since section 106 (so the builds of 107 and 109 leave the hunter as it stands unchanged, checked so); run
 in units beside many others it sometimes takes another path (one run in four, starting from a difference too small
 to see). It is not Python's hash order (checked under four seeds, and the head holds no sets); something below the
-head sums in an order that depends on the machine's load (not found; the room's sound is the likeliest place).
+head sums in an order that depends on the machine's load. The room stepped alone, under load, repeats exactly (four
+of four); the head's minute does not (three of four); with every library on one thread it repeats (four of four);
+with only the room's sound engine (pyroomacoustics, which takes its thread count from `OMP_NUM_THREADS`) on one
+thread the minute takes a third path and still differs at the sixth digit in one run of six. The sound's echoes,
+computed when the head listens, are the likeliest source; not pinned down further.
 The comparisons of this record are between ten adults with rank tests, where it is one more source of noise and no
 bias; a single life cannot be replayed exactly.
