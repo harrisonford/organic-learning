@@ -1,11 +1,11 @@
 # Exploring Emergent Intelligence through Organic Learning
 
-**Draft 2 of the emergence paper, 2026-12-07 (the lives behind the headline numbers raised to ten and more on 2026-12-09): every number run again on the standard head of 2026-12-06. Not for
-circulation.** Sets still running are marked [running] here and are not put into the paper's Doc until read. The frame
-was rewritten on 2026-12-08 (section 1's last two paragraphs: the ladder begins with prey and need,
-docs/RESEARCH_LADDER_PREY.md, and this head, raised among people, only looks); the knobs are section 6. The dated record is docs/EXPERIMENT_ORIENTING.md and
-docs/PAPER_DATA_V2.md; what may be claimed is kept in docs/PUBLISH.md. Draft 1's numbers are the record of the head
-through 2026-12-05.
+**Draft 2 of the emergence paper, 2026-12-10, for the team's comments and edits (in the Google Doc: comment or
+suggest there). Not for circulation outside the team.** Every number was run again on the standard head of
+2026-12-06, the headline numbers on ten lives and more; sets that stand on three lives are said so where they
+appear. The frame (section 1's last two paragraphs) begins the ladder with prey and need; the knobs are section 6.
+The dated record is docs/EXPERIMENT_ORIENTING.md and docs/PAPER_DATA_V2.md; what may be claimed is kept in
+docs/PUBLISH.md.
 
 ## Abstract
 

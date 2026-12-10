@@ -5865,3 +5865,11 @@ Still Kris's own:
   distance 0.75 to 0.86 by adult; near stride 0.064 m); default path unchanged. **Running**:
   `organic-hunt31-<now|tile>-s6..15` (out/tmp/hunt31.sh, out/bench/orient_hunt31.jsonl, `HUNT_ROOM_SHIFT=5400`, from
   11:13, about 12:45). **Next**: read 111's statements 2 to 4.
+- 2026-12-10 12:26 **Kris: the paper of stage 1 goes to his colleagues for review in the Google Doc; the last PDF
+  after their comments.** The Doc was already in sync with docs/paper/DRAFT_EMERGENCE.md (no comments, no
+  suggestions); its opening note and title were stale (draft 1's figures, "borrador 1", "not for circulation"):
+  the note now asks the team to comment or suggest in the Doc (not for circulation outside the team), the date
+  2026-12-10, the file named "borrador 2". The PDF compiled from the same text (19 pages; the author line set at
+  build time only) is in the team folder; the older PDFs marked ANTERIOR and moved to the folder's subfolder of old
+  PDFs (none trashed). **Next for the paper**: read the colleagues' comments and edits from the Doc into the draft,
+  then the last PDF.
