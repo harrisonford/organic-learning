@@ -5800,7 +5800,7 @@ Still Kris's own:
   (out/tmp/hunt29_go.sh) waits for hunt28's units (in their last sense examinations) to end, then starts
   `organic-hunt29-<now|touch>-s6..15` (out/tmp/hunt29.sh, out/bench/orient_hunt29.jsonl; an hour and its
   examinations, about 70 minutes). **Next**: read 103's statements 1 to 3.
-- 2026-12-10 07:37 hunt28's units ended (no tracebacks); `organic-hunt29-<now|touch>-s6..15` started 07:32 to 07:34
+- 2026-12-10 07:36 hunt28's units ended (no tracebacks); `organic-hunt29-<now|touch>-s6..15` started 07:32 to 07:34
   by `organic-hunt29-go` (twenty lives, no tracebacks a minute in; about 09:00 with their examinations). A literature
   search is out (generic queries, no memory writes) on how an animal sets the forward part of an approach bout (by
   the prey's bearing, its distance, or the bout's type; larval zebrafish first), for the body's stride, still a rule
