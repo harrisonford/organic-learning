@@ -6216,3 +6216,24 @@ the build is put down as it is, not mended to its check):
     stand out on a prey stay at 0.8 or more of what they were;
 (c) in the silent-prey trials the state cell's mean falls, and the silent prey is found as often or more.
 If it holds, lives (ten adults, one copy each, `now` against `oms`) with statements written before them.
+
+### 95 read (21:31): the surround halves nothing; it keeps every real place and lowers the state cell a little; put down as it is
+
+Ten adults, both builds side by side (out/tmp/diag_95.jsonl).
+- **(a) fails**: still places standing out with the prey out of the frame fall to 0.76 of what they were (8.6 to 6.5
+  in a hundred still steps; by adult 0.49 to 0.97), not to half.
+- **(b) holds**: still places on a prey among three fast prey stay at 1.02 of what they were (by adult 0.81 to
+  1.27); the examination copies caught 186 prey against 164.
+- **(c) holds**: the state cell's mean through the silent trials falls from 0.875 to 0.848 (lower for eight adults
+  of ten; p = 0.04); the silent prey found 38 times of 60 against 36 (in 85 s against 104, median).
+**As said beforehand, it is put down as it is**: one criterion of three fails, so no life runs on it and it is not
+mended to its check. `oms` stays in the code as an option (faithful to its sources, off). Said as found: it
+removed a quarter of the false places, none of the real ones, and the copies with it caught more prey among three
+fast prey; that is not a claim, it is a reason the design may be read again by someone else.
+**Where the search stands** (sections 84 to 95): what holds a silent-prey search still is the state cell, kept up by
+false places about once every three seconds, mostly held by the memory cells and charged by the slip a slowly
+turning head leaves at single strong edges. Two mends from the sources (the memory spent at its saccade; an
+object-motion surround) each take away part of them (the ones at the gaze; a quarter) and neither changes the
+search. What is left to read is the state cell's trigger itself: in the larva the exploitation state comes and goes
+with no prey (89), while here any place that stands out holds it. That is a question of biology first (put to the
+neuroscience loop on 2026-12-08, now with these numbers), not a parameter to set.

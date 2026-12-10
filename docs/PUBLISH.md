@@ -1379,3 +1379,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   slow prey that starts behind the hunter is not looked at within four minutes in some four trials in ten, and in
   those the prey almost never came into the camera's frame: the search fails at bringing it into view, not at
   seeing it. **To be said with it**: one room; examination trials begin with the state cell as after a catch.
+- **2026-12-09 21:31 (prey records 87 to 95).** *Stage 2a, the search*: **may be said**: where prey are scarce, what
+  the hunter eats is set by its search for silent prey; through such a search a "state cell" (built from the
+  larva's persistent raphe group) is kept in its local state by false places on the eye's map, about one every
+  three seconds, most of them held by the map's memory cells and charged by the slip a slowly turning head leaves
+  at single strong edges (read step by step on ten adults). Two mends taken from the sources were built and put
+  down by their own checks (the memory spent at its saccade: check unreadable; an object-motion surround: false
+  places down by a quarter, not half). **Not to be said**: that either mend helps the hunter (no life ran on them).

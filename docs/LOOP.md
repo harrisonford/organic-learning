@@ -5722,3 +5722,11 @@ Still Kris's own:
   the two hardly overlap). **Section 95**: `oms`, an object-motion surround on the eye's map (organic/gaze_head.py,
   `HUNT_OMS=1`), built as designed from the sources; its check (three criteria, all to hold or it is put down)
   running: `organic-diag95-s6..15` (out/tmp/diag_95.py, both builds side by side).
+- 2026-12-09 21:31 **95 read**: the object-motion surround takes away a quarter of the false places (stated: half;
+  fails), keeps every real one (1.02) and lowers the state cell a little (p = 0.04); put down as it is, an option,
+  no life. **Where stage 2a stands**: the hunter as it stands lives in both rooms; the larva's own-bout circuit
+  costs nothing; the search for silent prey is held local by the state cell, which false places keep up; two
+  mends from the sources each took part of them and neither changed the search. **Next**: the state cell's own
+  dynamics from its source (Marques et al. 2020: the exploitation state comes and goes with no prey, by trigger
+  events and the raphe's persistence; a search agent for the paper's model and numbers), then a design with
+  statements; the question is also in the neuroscience inbox with the numbers.
