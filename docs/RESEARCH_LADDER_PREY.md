@@ -6766,3 +6766,26 @@ rest on the place again. One option of the body (`near`, `HUNT_NEAR=1`; absent: 
    `near` (read beside it for `now`, whose stride is one size).
 4. What it eats, and the bouts a catch takes, read and reported; no mark. The larva's hunt is some five bouts;
    shorter strides near make more bouts. `near` stays if 1 to 3 hold, whatever it eats.
+
+### 107, the build check (08:40): fails; not mended, not run
+
+Three adults, ten minutes each kind (out/tmp/check107.jsonl): of 321 readings on a prey a distance stood out in
+**6 (0.02, against a fifth)**; too few to read the correlation; the stride asked was the body's 0.2 m in median at
+every distance (rank correlation with the true distance 0.10, -0.04, 0.04). Statement 1 fails.
+*Why* (out/tmp/diag_107.py, the cells' answers at each reading): the bouts that carry a stride are those toward a
+place within 30 degrees of the midline, and the body turns half the bearing as it goes, so two thirds of them head
+within 10 degrees of the prey (from 106's data: median 8.5 degrees). There an advance of 0.2 m foretells a shift of
+about one degree per unit of nearness: every cell foretells less than the map's own error, all nine answer alike,
+and nothing stands out. Section 106 had kept only places 10 to 120 degrees off the direction of travel and so
+read the cue where it is and not where the body's strides go; that filter should have been questioned before a
+design was built on it.
+**Not mended**: no source gives a forward-going animal the parallax of a place straight ahead; animals that use
+parallax move across the line of sight (the mantis sways sideways; the gerbil bobs), and for what is ahead they
+use the eyes' two views (the larva), the lens (toads), or the image's size and its growth as they go. This head
+has none of these: its map's sites are 7.5 degrees wide and carry change, not size. The build stays in the code,
+off (`HUNT_NEAR` unset: the body as it stands; checked: a kept adult's minute with learning on gives the same
+catches, bouts, travel, heading, gains and gaze to the sixth decimal before and after the build, out/tmp/same107.py),
+for a later cue to feed. **Next for the stride**:
+a cue for what is ahead, the image's size and its growth over the advance felt, which needs cells that read size
+(the larva's retina already sorts by size: Preuss et al. 2014; the toad first by angle, later by size: Ewert &
+Burghagen 1979; section 105). A design with its own check before any build.

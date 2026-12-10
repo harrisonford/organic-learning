@@ -5830,3 +5830,10 @@ Still Kris's own:
   where an advance barely shifts a place, so all nine cells answer alike; 106's check had kept only places 10 to
   120 degrees aside. **Running**: the formal build check, `organic-check107-<now|near>-s6..8` (out/tmp/check107.sh,
   out/tmp/check107.jsonl, about 08:45), and hunt29 (about 09:00). **Next**: read both.
+- 2026-12-10 08:42 **107's build check fails** (a distance stood out in 6 of 321 readings, against a fifth; strides
+  the same at every distance): the strides go toward places nearly ahead, where an advance barely shifts a place.
+  Not mended (no source gives a forward-going animal parallax straight ahead; for what is ahead animals use two
+  eyes, the lens, or the image's size and its growth), not run. The build stays, off; the default path checked
+  unchanged (out/tmp/same107.py: the same minute to the sixth decimal before and after). **Running**: hunt29
+  (about 09:00). **Next**: read 103; then a design for a cue to what is ahead (cells that read the image's size,
+  and its growth over the advance felt), with its own check first.
