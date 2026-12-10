@@ -577,6 +577,40 @@ class GazeHead:
         sz_ = self.trunk.get("size")
         if not go or sz_ is None or loc is None or getattr(self, "prev", None) is None:
             return go
+        if sz_.get("tile"):
+            # (2026-12-10; section 111) `tile`: the size cells are a sheet across the retina, as retinal cells are (each
+            # size class tiles the retina: Preuss et al. 2014); each size's answer is that of its best-centred cell within
+            # 4.5 degrees of the place (mine: a little more than half the map's site), the frame read at half a degree.
+            # 109's set, centred where the map puts the place, read the spot off its centre and so too large (section 110).
+            if hasattr(room, "ready") and not room.ready():
+                return go  # the body cannot begin a bout now: the stride would not be used (nothing else depends on it)
+            from scipy.signal import fftconvolve
+            if sz_.get("tgrid") is None:
+                ax_ = np.arange(-28.0, 28.0 + 1e-9, 0.5)
+                px_, py_ = np.meshgrid(ax_, ax_)
+                kr_ = np.arange(-2 * sz_["r"][-1], 2 * sz_["r"][-1] + 1e-9, 0.5)
+                kx_, ky_ = np.meshgrid(kr_, kr_)
+                kd_ = np.hypot(kx_, ky_)
+                sz_["tgrid"] = (px_, py_, [(kd_ <= r).astype(np.float64) for r in sz_["r"]], [((kd_ > r) & (kd_ <= 2.0 * r)).astype(np.float64) for r in sz_["r"]],
+                                np.hypot(px_, py_) <= 4.5)
+            px_, py_, KD_, KR_, near_ = sz_["tgrid"]
+            pw_ = self.prev_win
+            img_, in_ = room.sample(self.prev, px_.ravel() + pw_[0] + float(loc[0]), py_.ravel() + pw_[1] + float(loc[1]), smooth=True, mask=True)
+            img_ = img_.reshape(px_.shape).astype(np.float64); m_ = in_.reshape(px_.shape).astype(np.float64)
+            ans_ = []
+            for q in range(len(sz_["r"])):
+                dn_, dc_ = fftconvolve(img_ * m_, KD_[q], mode="same"), fftconvolve(m_, KD_[q], mode="same")
+                rn_, rc_ = fftconvolve(img_ * m_, KR_[q], mode="same"), fftconvolve(m_, KR_[q], mode="same")
+                a_ = np.where((dc_ > 0.5) & (rc_ > 0.5), rn_ / np.maximum(rc_, 1e-9) - dn_ / np.maximum(dc_, 1e-9), -9.0)
+                ans_.append(float(a_[near_].max()))
+            k_ = int(np.argmax(ans_))
+            sz_["asked"] = sz_.get("asked", 0) + 1
+            if ans_[k_] <= 0.0:
+                sz_["last"] = None
+                return go
+            sz_["read"] = sz_.get("read", 0) + 1
+            sz_["last"] = float(sz_["R"] / np.tan(np.radians(sz_["r"][k_])))
+            return min(go, sz_["share"] * sz_["last"])
         if sz_.get("grid") is None:
             gx_, gy_ = np.meshgrid(np.arange(-24.0, 24.01, 0.25), np.arange(-24.0, 24.01, 0.25))
             rr_ = np.hypot(gx_, gy_).ravel()

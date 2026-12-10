@@ -77,6 +77,11 @@ class HuntRoom(PreyRoom):
         self.bouts += 1
         return True
 
+    def ready(self):
+        """Whether a bout asked now would begin (nothing running, no rest left). Read only to spare work that a refused
+        bout would not use; it changes nothing."""
+        return self._plan is None and self._rest <= 0
+
     def move_body(self):
         """The body's 50 ms, taken before the head's own (a head that holds itself in the room against the body's
         turn has to feel that turn within the step: organic/gaze_head.py). Returns what is felt: (turn, advance)."""

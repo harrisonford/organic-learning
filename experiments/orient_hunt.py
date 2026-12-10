@@ -104,6 +104,8 @@ if kind != "floor":
     if os.environ.get("HUNT_SIZE") == "1":  # (section 109) the size cells, and the stride read from them
         from organic.prey_room import PREY as _PREY
         h.trunk["size"] = {"r": 1.0 * np.sqrt(2.0) ** np.arange(8), "R": float(_PREY["radius"]), "share": 0.105}
+        if os.environ.get("HUNT_SIZE_TILE") == "1":  # (section 111) the size cells tile the retina around the place
+            h.trunk["size"]["tile"] = True
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
