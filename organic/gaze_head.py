@@ -328,6 +328,8 @@ class GazeHead:
                     # twice the other over the bout, else none (head-on)
                     tl_, tr_ = m.get("tl", 0.0), m.get("tr", 0.0)
                     b["touched"] = (1.0 if tl_ >= 2.0 * tr_ and tl_ > 0 else -1.0 if tr_ >= 2.0 * tl_ and tr_ > 0 else 0.0) if room.bumped else 0.0
+                    if b["touched"]:
+                        b.setdefault("touch_watch", []).append([room.heading, b["touched"], int(round(2.0 / self.dt))])
                 if learn and b["learn"]:
                     if abs(m["turned"]) > 2.0:
                         b["W"][0] += 0.1 * (m["C"][0] - b["W"][0] * m["turned"]) / m["turned"]
@@ -380,12 +382,8 @@ class GazeHead:
             sp_, rg_ = gen["pair"], self.rng
             L_, R_, aL_, aR_ = sp_
             k_ = self.dt / 0.1
-            # (2026-12-10; sections 101-102) the crossed path from touch: each touch cell excites the opposite cell of
-            # the pair, as strongly as the pair's own crossed inhibition (2, given, set once). `trunk["touch"]`; absent: none.
-            tw_ = b.get("touch")
-            tl_, tr_ = getattr(room, "touch", (0.0, 0.0)) if tw_ else (0.0, 0.0)
-            L_ = max(0.0, L_ + k_ * (-L_ + max(0.0, 1.0 - 2.0 * R_ - aL_ + (tw_ or 0.0) * tr_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
-            R_ = max(0.0, R_ + k_ * (-R_ + max(0.0, 1.0 - 2.0 * L_ - aR_ + (tw_ or 0.0) * tl_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            L_ = max(0.0, L_ + k_ * (-L_ + max(0.0, 1.0 - 2.0 * R_ - aL_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            R_ = max(0.0, R_ + k_ * (-R_ + max(0.0, 1.0 - 2.0 * L_ - aR_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
             aL_ += self.dt / 8.0 * (-aL_ + 1.5 * L_)
             aR_ += self.dt / 8.0 * (-aR_ + 1.5 * R_)
             gen["pair"] = [L_, R_, aL_, aR_]
@@ -403,7 +401,31 @@ class GazeHead:
             if b.get("sacs") is not None and sc > b["sacs"]:
                 b["eye_went"] = True  # the map has called a saccade since the body last looked
             b["sacs"] = sc
+        tw_ = b.get("touch_watch")  # (section 102, for reading) the heading two seconds after a one-sided bump
+        if tw_:
+            for w_ in tw_:
+                w_[2] -= 1
+            for w_ in [w_ for w_ in tw_ if w_[2] <= 0]:
+                d_ = (room.heading - w_[0] + 180.0) % 360.0 - 180.0
+                th_ = b.setdefault("touch_heading", [0, 0])
+                th_[0] += int(np.sign(d_) == -w_[1]); th_[1] += 1
+            b["touch_watch"] = [w_ for w_ in tw_ if w_[2] > 0]
         if room.bout_on or b["move"] is not None:
+            return
+        if b.get("touch") and b.get("touched"):
+            # (2026-12-10; sections 101-102, mended after its check) the escape from a touch: the touch cells of a side
+            # drive the bout of the other side's turn at once, as the touched side's Mauthner cell and its homologs
+            # drive the fish's (its axon crosses; crossed inhibition lets one side win; innate). A bout stopped at the
+            # edge with a one-sided touch (one side's cell at least twice the other's over the bout) is followed, as soon
+            # as the body can move, by a full turn away from the touched side with no stride. A head-on touch leaves the
+            # side to the pair, as before. Given: the crossing, the turn's form (the body's largest turn, as before).
+            turn = -60.0 * b["touched"]
+            C = (b["W"][0] * turn, 0.0)
+            if room.go(C[0], C[1]):
+                b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": True}
+                tt2_ = b.setdefault("touch_turns", [0, 0])
+                tt2_[0] += int(np.sign(turn) == -b["touched"]); tt2_[1] += 1
+                b["touched"], b["escapes"] = 0.0, b.get("escapes", 0) + 1
             return
         neck_rest = not self.following and float(np.linalg.norm(self.vn)) < 5.0 and self.neck_left <= 1e-9
         eye_rest = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9

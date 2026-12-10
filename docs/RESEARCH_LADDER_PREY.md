@@ -6546,3 +6546,25 @@ touched side's cells drive the other side of the body), onto the pair that holds
 3. The share of 1 holds over the hour too (0.9 or more, pooled), for `touch`.
 4. Bumps a minute over the life and what it eats are read and reported; no mark for either. `touch` stays if 1 to
    3 hold, whatever it eats (a mechanism from its source; only a wrong build or damage takes one out).
+
+### 102, the build check (06:00): failed; the path was put on the wrong cells; mended to its source
+
+Three adults, ten minutes, each kind (out/tmp/check102.jsonl): after a one-sided bump the next own turn went away
+from the touched side in **51 of 90 (0.57)** with `touch`, 34 of 63 (0.54) with `now`. Statement 1 (0.9) fails.
+*Why* (the pair run alone, out of the head, from states of its own free run, a one-sided touch for one to six
+steps): the pair holds the opposite side 0.7 to 0.9 of the time at a quarter of a second, but only 0.64 to 0.73 a
+second later, when the next own bout comes: a pair that tires gives up a side it was pushed to (the pushed cell's
+own adaptation). So the fault is the build's, not the weight's: section 102 put the crossed path onto the side
+pair, which no source gives a touch input, while the sources put it on the cells that command the turn itself
+(the touched side's Mauthner cell and its homologs, whose crossed output bends the body away at once).
+**Mended to the source** (organic/gaze_head.py `_body_after`, under `HUNT_TOUCH=1`; the pair's input from touch
+removed): a bout stopped at the edge with a one-sided touch is followed, as soon as the body can move, by a full turn
+away from the touched side with no stride (the escape, ahead of anything else the body would do); a head-on touch
+leaves the side to the pair, as before. Given: the crossing and that the escape comes at once (innate in the fish
+from 45 hours); mine, as before: the one-sidedness (one cell at least twice the other) and the turn's form.
+A reading independent of the code's path is added: the body's heading two seconds after a one-sided bump, turned
+away from the touched side or not (`touch_heading`).
+*Stated before the check is run again* (the same three adults in other rooms, `HUNT_ROOM_SHIFT=3600`,
+out/tmp/tick0601.sh, out/tmp/check102b.jsonl): statement 1 as written (0.9, now by the escape), and the heading two
+seconds after a one-sided bump turned away in at least 0.8 of such bumps with `touch` (other bouts may follow
+within the two seconds); `now` read beside it. Bumps and eating read only.
