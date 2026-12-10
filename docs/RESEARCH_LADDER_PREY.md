@@ -6965,3 +6965,12 @@ frame read at half a degree. Everything else as 109.
 4. What it eats, read and reported (`tile` makes the near strides longer, as the larva's share asks; nothing
    about eating is stated). `tile` replaces 109's reading if 1 to 3 hold (109's was a build that read off the
    spot's centre: a wrong reading, mended to the source).
+
+### 111, the build check (11:11): holds
+
+Three adults, ten minutes each kind (out/tmp/check111.sh, check111.jsonl, `HUNT_ROOM_SHIFT=4800`): with `tile` the
+stride asked followed the true distance with rank correlations of **0.79, 0.86 and 0.75** (mark 0.6 in each), `now`
+(109's reading) 0.32, 0.42 and 0.52; the median stride toward a prey under 0.8 m **0.064 m** in each (mark 0.055;
+`now` 0.045), at 0.8 to 1.5 m 0.128 (`now` 0.064 to 0.09), beyond 1.5 m 0.18 to 0.19 (`now` 0.09 to 0.128). Read only:
+eaten 13, 9, 15 against 10, 12, 17. The default path checked unchanged (out/tmp/same107.py, the machine quiet).
+**Statement 1 holds; the lives run** (out/tmp/hunt31.sh).

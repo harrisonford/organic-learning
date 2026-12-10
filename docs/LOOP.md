@@ -5857,3 +5857,11 @@ Still Kris's own:
   J-turns), the turn after a head-on stop, the size-to-distance synapses (given; whether a hunter could learn them
   from its own advance, as the toad shifts from angle to size), a world where a long stride costs (not to be made to
   suit a result: only if a source says prey flee an approach).
+- 2026-12-10 11:14 **Sections 110 and 111**: learning what each size cell means from the hunter's own advance
+  (a rule from its own signals, anchored at catches) does not learn with cells 1.4 apart (110), and the check showed
+  109's reading off the spot's centre (a prey at 0.79 m read by cells that mean 0.30 to 0.43 m: near strides half
+  the larva's share). **Section 111**: size cells that tile the retina (each size's best-centred cell near the place;
+  `HUNT_SIZE_TILE=1`): the check before design gave 0.75 against 0.48; build check holds (stride against true
+  distance 0.75 to 0.86 by adult; near stride 0.064 m); default path unchanged. **Running**:
+  `organic-hunt31-<now|tile>-s6..15` (out/tmp/hunt31.sh, out/bench/orient_hunt31.jsonl, `HUNT_ROOM_SHIFT=5400`, from
+  11:13, about 12:45). **Next**: read 111's statements 2 to 4.
