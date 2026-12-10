@@ -75,3 +75,10 @@ sentences or table cells were reworded to say what the sources say; 4 could not 
 Mittelstaedt 1950, Knapp & Carter 1976, Hassenstein & Reichardt 1956 beyond its abstract, Stein & Meredith
 1993) and are cited for what they are standardly cited for; 2 (Young 1928, Willey et al. 1937) rest on a later
 paper's account of them.
+
+**Added 2026-12-10 (the pain paragraph of section 6, at Kris's word):** Craig AD (2002), How do you feel?
+Interoception: the sense of the physiological condition of the body, *Nat Rev Neurosci* 3:655–666,
+doi:10.1038/nrn894; Xia T & Frey Law LA (2008), A theoretical approach for modeling peripheral muscle fatigue and
+recovery, *J Biomech* 41:3046–3052, doi:10.1016/j.jbiomech.2008.07.013. Both checked against their abstracts on
+2026-12-03 (docs/RESEARCH_BODY_SIGNALS.md, its reference list), and cited here for what those abstracts say: the
+afferents of the body's condition as a dedicated system, and a three-compartment model of motor-unit fatigue.

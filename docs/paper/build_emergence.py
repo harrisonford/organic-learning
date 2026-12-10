@@ -13,6 +13,7 @@ CAP = {"fig_ladder.png": "Neurons, and what animals do with them. This paper's h
        "fig_geometry.png": "The reflex's learned strength by how high the gaze points, three lives, and the cosine the geometry gives.",
        "fig_size.png": "Gaze on the talker in the dark (blue) and the control (grey) by size, on the same ten lives (the line is their mean); the two largest heads after two and four hours more of life (open circles, three lives each).",
        "fig_architecture.png": "The head. Grey: given at birth. Blue: learned by a local rule. Orange: what teaches each learned part.",
+       "fig_pain.png": "Pain. Three lives with the range where the neck begins to follow fixed at 15 degrees, three with it learned from the joint's fatigue, camera dark: the share of the time the neck is fatigued (left) and the gaze on the talker (right; the band is the controls). Lines are means.",
        "fig_escape.png": "Heads put into the state that trapped lives: how many of six leave it."}
 paras, out, done = src.split("\n\n"), [], set()
 for p in paras:

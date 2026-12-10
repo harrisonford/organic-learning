@@ -527,11 +527,18 @@ inputs are wired apparently at random (Caron et al. 2013); insulin, monoamines a
 & Mori 2013). That is the form depth will take on the next rung, where a body that advances needs stages between
 the map and its movement. Depth is kept as a knob that does nothing yet.
 
-**Pain.** The neck's joint is felt: it tires with use and aches past that. Left as it is, the neck begins to follow
-the eye when the eye rests 15 degrees out. If that range is learned from the joint's fatigue, it runs out to 23 to
-24 degrees (the eye does more of the work), the neck is fatigued 0.015 of the time against 0.13, and the gaze is on
-the talker as often (0.39 against 0.41 in the dark; three lives each, side by side). A felt cost changes how the
-body is used at no cost in the ability.
+**Pain.** The neck carries a body. Each of its two motors has metabolites that build with effort, heat in its
+core and housing as a servo's motor has, and motor units that tire (Xia & Frey Law 2008); the head feels these by
+four separate channels, as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from the
+metabolites, and heat. The ache and the heat are aversive from birth. In these lives the body is felt and does not
+yet act on the motors (a hot motor's shutdown and a tired motor's weakening are built and left off).
+(*Figure 7, `emergence/fig_pain.png`*.) Left as it is, the neck begins to follow the eye when the eye rests 15
+degrees out. If that range is learned from the joint's fatigue, it runs out to 23 to 24 degrees (the eye does more of
+the work), the neck is fatigued 0.015 of the time against 0.13, and the gaze is on the talker as often (0.39 against
+0.41 in the dark; three lives each, side by side). A felt cost changes how the body is used at no cost in the
+ability. Not shown yet: that the head learns what fatigue means. On an earlier head, a critic and an actor taught
+by these channels kept the neck fatigued less often than an innate brake alone, but controls fed the same afferents
+replayed, or yoked to the learner's, did as well: the brake and the time course of the motors' vigour explain it.
 
 **Reward and need.** The same head in a room of prey that move in bouts, half of them buzzing, where holding a prey
 in the fovea for a second catches it: 1.4 to 2.6 caught a minute with both senses, 1.1 to 1.6 with the ears off, 0.8
@@ -581,7 +588,7 @@ asking, for each learned number, who taught it.
    the GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small
    moving shape), and a life amplifies it. The same seed run three times gives 0.26 to 0.31 in the dark: as wide as
    different seeds. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
-4. **A test that does not depend on luck** (*Figure 7, `emergence/fig_escape.png`*). Every head is *put* into the
+4. **A test that does not depend on luck** (*Figure 8, `emergence/fig_escape.png`*). Every head is *put* into the
    state that trapped lives (tilt at its stop, eye at its orbit's corner, reflex nil) and read: 1 of 6 leaves it
    with the head as it was, 2 of 6 with the felt turn, 6 of 6 with the eye free (in 6 to 66 seconds, the reflex
    learned again).
@@ -656,7 +663,7 @@ Each was checked against its source on 2026-12-09; the record, with links, is do
 Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009, J Comp Neurol 513:532 (human neuron
 count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
 tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994, Nature 371:511 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body).
- Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). DCASE 2023 Task 3 results (dcase.community/challenge2023); Shimada et al. 2023, NeurIPS Datasets and Benchmarks, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
+ Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). Craig 2002, Nat Rev Neurosci 3:655 (the body's own afferents, kept apart by kind). DCASE 2023 Task 3 results (dcase.community/challenge2023); Shimada et al. 2023, NeurIPS Datasets and Benchmarks, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
 2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024, Nature 634:124 (the wiring diagram of an adult fly's brain). Evers et al. 2020,
 IEEE/ACM TASLP 28:1620 (the LOCATA challenge). Gonshor & Melvill Jones 1976a, b, J Physiol 256:361, 381 (the reflex under
 reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956, Z Naturforsch B 11:513 (the correlation detector). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950,
@@ -667,4 +674,4 @@ et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Lee, 
 25:2444. Miles & Lisberger 1981, Annu Rev Neurosci 4:273 (plasticity of the vestibulo-ocular reflex). Munoz & Wurtz 1995, J Neurophysiol 73:2313 (the colliculus's burst and build-up cells). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016, PNAS 113:7255 (bird neuron
 counts). Payne 1971, J Exp Biol 54:535 (the barn owl locates prey by sound in the dark). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
 (the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1944, J Neurophysiol 7:57 (the frog's rotated eye). Stein & Meredith 1993, MIT Press (the merging of the senses). White et al. 1986, Phil Trans R Soc Lond B 314:1 (*C. elegans*). Willey, Inglis & Pearce 1937, J Exp Psychol 20:114 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
-worm's brain wired across development, eight animals). Young 1928, J Exp Psychol 11:399 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
+worm's brain wired across development, eight animals). Xia & Frey Law 2008, J Biomech 41:3046 (a three-compartment model of muscle fatigue). Young 1928, J Exp Psychol 11:399 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.
