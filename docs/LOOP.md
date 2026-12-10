@@ -5814,3 +5814,10 @@ Still Kris's own:
   prey's distance without two eyes (the parallax of its own movement, the image's size, the sound's level), and
   what of it is learned. **Running**: hunt29 (about 09:00). **Next**: read 103; then a design for the sense of
   what is near from the search, statements before code.
+- 2026-12-10 08:19 **Sections 105 and 106**: the second search (distance without two eyes: the parallax of the
+  animal's own movement against what it feels of it, the mantis and one-eyed mice; image size; sound level) and a
+  check before any design, on five kept adults with nothing changed (out/tmp/diag_106.py, diag_106b.py): a bout's
+  advance read against the shift of the place it began on, read where the eye is on the place again, follows the
+  prey's nearness (rank correlation 0.61, 88 bouts; through the map's place alone 0.41), near out to some 1.2 m and
+  blind beyond, its scale short. **Running**: hunt29 (about 09:00). **Next**: read 103; then section 107, the sense
+  of what is near and the stride read from it, statements before code.

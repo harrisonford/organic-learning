@@ -6698,3 +6698,32 @@ that it is read only for a place at rest. Learned: its scale (a gain), and later
 taught by the parallax. Its limits: a place straight ahead barely shifts; a moving prey's own movement adds to
 the shift (the mantis is fooled by it); a bout that closes a tenth of the distance shifts a place at 20 degrees
 by some 2 to 5 degrees, a few of the map's sites.
+
+## 106. Can the head see a prey's distance by its own advance? A check before any design (2026-12-10 08:19)
+
+Nothing in the head was changed; this only reads. Five kept adults (section 100's `state3` hunters, s6 to s10, the
+escape on), learning off, one slow prey, four fresh rooms of three minutes each (`Room(9500 + 10 seed + j)`;
+out/tmp/diag_106.py and diag_106b.py, the same runs read twice; out/tmp/read106.py, read106b.py). At each bout that
+began with a place standing out: the place's bearing from the body's midline before the bout (from the neck's and
+the eye's positions and the place on the map), the turn and advance felt, and the bearing after, read (a) at the
+first place standing out with the eye at rest and (b) at the first place with the eye on it again (inside the
+fixation zone). From these, the nearness a bout says: the room bearing's shift over the advance felt times the sine
+of the bearing from the direction of travel (a place aside shifts more when near). The truth from the room is used
+for reading only. Kept: bouts begun on the prey (the place within 10 degrees of it), an advance of 5 cm or more,
+not stopped at the edge, the prey 10 to 120 degrees off the direction of travel.
+| read after the bout | bouts | nearness read against true nearness (rank correlation) | the same from the true bearings | the place's error after |
+|---|---|---|---|---|
+| (a) first place, eye at rest | 97 | 0.41 (p = 3e-5) | 0.59 | 3.0 degrees |
+| (b) the eye on a place again | 88 | **0.61 (p = 3e-10)** | 0.56 | 2.3 degrees |
+For a prey at rest the geometry is all there (0.95 from the true bearings, 12 to 14 bouts) but the prey was at rest
+in only one bout of seven; a moving prey's own shift adds to the bout's. Read at the gaze, by distance (88 bouts):
+under 0.8 m the shift had the parallax's sign in 0.88 of bouts, 0.8 to 1.2 m in 0.81, 1.2 to 1.7 m in 0.64, beyond
+1.7 m in 0.31 (noise and the prey's own movement); the scale read is short (a prey at 0.58 m read at 0.33 m, at
+0.99 m at 0.48 m), which a learned gain would set. Averaging the last bouts of a chain helped a little in (a)
+(0.41 to 0.45).
+**What it says.** The head can tell near from far by its own advance, read where the eye has come to rest on the
+place again: a sense of what is near out to some 1.2 m (about two reaches), coarse, its scale to be learned, and
+blind beyond. That is what the sources give the larva (section 104: the advance follows the distance only near,
+within some four strike-zone lengths; beyond, more bouts, not longer). Read through the map's place alone (a), the
+map's error (some 3 degrees) is as large as a bout's parallax (some 3 degrees), and the sense is weaker.
+Nothing is built from this yet; the design and its statements come next (section 107).
