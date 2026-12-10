@@ -6659,3 +6659,42 @@ how an animal with one eye, or outside its binocular zone, judges a prey's dista
 of known size; the parallax of its own movement, as a mantis peers; the lens's accommodation, as toads and
 chameleons use; the sound's level), and which of these the head could have from what it already senses (the
 advance felt, the place's shift on the map during a bout).
+
+## 105. Distance without two eyes: what the sources say (2026-12-10 08:02; literature, nothing built)
+
+Section 104 left the stride waiting for a sense of what is near. A second search (generic queries; marks as in 104,
+T: only the citation checked; the mantis papers themselves were closed, their numbers come from a review read in
+full; I have opened none myself).
+- **Parallax from the animal's own movement, compared with what it feels of that movement.** A mantis sways from
+  side to side before a jump (some 10 to 16 mm at 12 to 14 mm/s); the sway's amplitude grows with the target's
+  distance; a target moved against the sway makes the jump fall short, with it overshoot; with the neck's hair
+  plates cut (its sense of its own head's movement) the estimates go wrong (Kral 2012, Eur J Entomol 109:295, R).
+  Present from hatching (Poteser & Kral 1995, J Exp Biol 198:2127, A). A locust's jump follows the parallax's
+  distance, better than the image's shift alone (Sobel 1990, J Comp Physiol A 167:579, S). Gerbils bob more
+  before longer jumps (Ellard, Goodale & Timney 1984, A). One-eyed mice jump as accurately across 10 to 22 cm,
+  moving the head more and deciding more slowly (5.6 against 2.5 s; Parker et al. 2022, eLife 11:e74708, R).
+- **The cells.** The macaque's MT tells near from far by parallax only by combining the image's motion with a
+  signal of the animal's own movement (Nadler, Angelaki & DeAngelis 2008, Nature 452:642, A); in the mouse's V1
+  about half the cells are tuned to depth through image motion together with running speed, and only while it runs
+  (He et al. 2024, a preprint, S). Looming cells (the pigeon's tau cells) do not answer the animal's own approach
+  to a still object (Wang & Frost 1992; Sun & Frost 1998, A): they are not a sense of range.
+- **The image's size.** The larva sorts by angle on the retina (a spot of 1 degree draws a turn toward it, of 10
+  degrees a turn away; Bianco, Kampff & Engert 2011, A; size classes already in the retina: Preuss et al. 2014,
+  A); its distance in the strike needs both eyes (Mearns et al. 2020, A). Young toads judge prey by its angle,
+  older ones by its size (Ewert & Burghagen 1979, A). Frogs with raised eyes snap short, as if their eyes stood
+  some 3 cm up: height in the view used as distance (Collett & Udin 1988, A).
+- **Accommodation** (toads, chameleons; Collett 1977, S; Harkness 1977, T) and **blur** (jumping spiders; Nagata
+  et al. 2012, A): the camera has neither.
+- **Sound.** Level, the share of the direct sound to the echoes, the spectrum; rough in infants at six months
+  and calibrated by sight or by moving (Kolarik et al. 2016, A); level needs the source's loudness known.
+- **What is learned.** The mantis's sway scales with its eyes' spacing over growth (Kral & Poteser 2009, S);
+  larvae that have hunted live prey catch more, their first turn and strike changed (Lagogiannis, Diana & Meyer
+  2020, eLife 9:e55119, A); kittens need movement of their own for sight to guide them (Held & Hein 1963, T).
+**What it gives the head.** The cue that fits a head with one camera, a map of places, and a felt advance is the
+parallax of its own advance: a place aside shifts on the map during a bout by an angle that, for the advance
+felt, says how far it is (near shifts more). The prey's size need not be known. Given: the comparison of the
+place's shift with the advance felt (the cells that combine image motion with the animal's own movement), and
+that it is read only for a place at rest. Learned: its scale (a gain), and later what the image's size says,
+taught by the parallax. Its limits: a place straight ahead barely shifts; a moving prey's own movement adds to
+the shift (the mantis is fooled by it); a bout that closes a tenth of the distance shifts a place at 20 degrees
+by some 2 to 5 degrees, a few of the map's sites.
