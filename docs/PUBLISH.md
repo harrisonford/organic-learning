@@ -1410,3 +1410,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   among three fast prey (median 96.5 against 97.0 an hour, ten adults; the mark stated before, nine tenths, met)
   and keeps living (store, nothing unlearned, no long holds on nothing). Over section 99: it costs the hunter
   nothing measured in two worlds and three room sets. **Not to be said**: that it makes the hunter eat more.
+- **2026-12-10 05:52 (prey record 100, "100 read").** *Stage 2a, the examinations*: the lean of the two-minute
+  examinations against the rebuilt state cell (01:26 entry) is **withdrawn**: its sign changes from room set to
+  room set, and in ten-minute examinations (eighty minutes a hunter) the two cells catch alike (p = 0.92). In a
+  third room set the rebuilt cell's hunter ate more again (eight of ten adults; p = 0.004); by the statement made
+  before that run it does not restore the claim. **May be said**: over three room sets of the one-slow-prey world
+  the hour's eating went the same way each time (nine, seven and eight adults of ten more), at the stated mark in
+  two; the kept hunters, examined in fresh rooms, catch alike. **Not to be said**: that the rebuilt cell makes the
+  hunter eat more.

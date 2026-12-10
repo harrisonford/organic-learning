@@ -6481,3 +6481,68 @@ opposite cell of the side pair (the crossed path), the head-on touch driving bot
 whether the size of the turn after a touch is the escape's (a hundred degrees and more) or the larva's own turn
 (34 degrees), and whether the "no stride until a bout goes through" has a source (the cockroach's stop is the
 nearest). The design and its statements come after section 100 is read.
+
+### 100 read (05:52): the examinations' lean was a short examination's noise; the life's gain is the life's
+
+(a) **The third room set** (out/bench/orient_hunt27.jsonl), read and reported only (statement 1):
+| adult | s6 | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| eaten, `now` | 53 | 55 | 54 | 41 | 54 | 38 | 45 | 43 | 48 | 57 |
+| eaten, `state3` | 68 | 53 | 68 | 61 | 60 | 63 | 67 | 46 | 59 | 57 |
+More for eight, the same for one, less for one (60.5 against 50.5; one-sided p = 0.004). By statement 1 this does
+not restore the claim withdrawn at "99 read (a)". Over three room sets of the one-slow-prey world the direction is
+the same each time (nine, seven and eight adults of ten more), at the mark in two of them. Section 83's statements
+hold for `state3` here too (store 0.70 to 0.98; reflex with the neck alone at 0.8 or more nine of ten, s15 at 0.78;
+the eye's model 0.92 to 0.97; longest hold on nothing 1.4 s).
+(b) **The long examination** (out/tmp/diag_100.jsonl; out/tmp/read100.py). *Its check*: its first two minutes with
+learning off are the two-minute examination itself, and they give the same numbers (0.94 and 1.22 a minute): the
+examination is deterministic and the reading sees it.
+| catches a minute, medians of ten | learning off: `now` | `state3` | learning on: `now` | `state3` |
+|---|---|---|---|---|
+| the ten minutes | 0.81 | 0.84 (six more, four less; p = 0.92) | 0.93 | 0.86 (four more, six less; p = 0.23) |
+| first two minutes | 0.94 | 1.22 (seven more, three less; p = 0.11) | 1.25 | 1.03 (two more, seven less; p = 0.074) |
+| minutes three to ten | 0.84 | 0.74 (p = 0.70) | 0.83 | 0.77 (p = 0.54) |
+- **Statement 2 (noise)**: over eighty minutes with learning off the two kinds are not apart (p = 0.92). And the
+  two-minute examination's sign itself changes from room set to room set: `state3` less for six and eight of ten
+  in hunt24 and hunt25, more for seven of ten in hunt26 and in hunt27. **The examinations' lean was the noise of
+  a short examination.**
+- **Statement 3 (the start)**: no deficit lies in the start here (with learning off `state3` is ahead in the first
+  two minutes); not supported.
+- **Statement 4 (learning)**: the ratio is lower with learning on (0.92) than off (1.03), not higher; not supported.
+- What the long examination does **not** show is the life's gain: the kept hunters catch alike in the examination
+  rooms, while in their lives `state3` ate more both in the first ten minutes (medians 11.5, 12 and 14 against
+  10.5, 6.5 and 9.5 over the three room sets) and in the fifty after (0.97, 0.88, 0.92 against 0.80, 0.80, 0.81 a
+  minute). The examination puts the kept hunter in a fresh room every ten minutes with its neck centred; the life
+  runs on in one room. So where the gain is seen it is the life's (time spent on in one room), not a property the
+  kept hunter carries into a new room.
+**What stands.** The examinations and the life do not contradict each other: the two-minute examinations are too
+short to see a difference of this size, and in ten-minute runs the two cells catch alike. The examinations' lean
+noted at "99 read (a)" is withdrawn as a finding. `state3` stays.
+
+## 102. The turn after a touch, from its sources: design and statements (2026-12-10 05:53; before code)
+
+From section 101: in every animal read the touched side sets the turn's side through a crossed path where one side
+wins by inhibition, and a head-on touch leaves the side to the body. The hunter's side pair is the larva's turning
+region; no touch input to it is reported, so the crossed path is put where the sources put the fish's own (the
+touched side's cells drive the other side of the body), onto the pair that holds the side of the body's turns.
+- **Felt (the room)**: on a step stopped at the floor's edge, the push into the edge has a bearing from the body's
+  midline; two touch cells, one a side, each covering its side and the front (the whiskers or antennae of a side
+  reach forward): left = max(0, cos(bearing − 45°)), right = max(0, cos(bearing + 45°)); nothing on a step not
+  stopped. A head-on touch excites both alike. (organic/hunt_room.py `room.touch`; always computed, read only by
+  a head that has the path.)
+- **The crossed path (the head)**: each touch cell excites the opposite cell of the side pair with a weight of 2,
+  as strong as the pair's own crossed inhibition (`HUNT_TOUCH=1`, `trunk["touch"]`). Given, set once.
+- **Unchanged and still mine**: the form of the bout after a stopped one (a full turn, no stride, until a bout goes
+  through; the nearest source is the cockroach's stop at a barrier, 80.6 %), and its side is still the pair's: the
+  path changes only what the pair holds.
+*Stated before any code runs:*
+1. **Build check** (a ten-minute life of three adults, s6 to s8, each kind; before any hour): after a bump whose
+   touch was one-sided (one cell at least twice the other), the next own turn goes away from the touched side in
+   at least 0.9 of such bumps pooled, with `touch` (the source: 93 to 98 %); `now` is read beside it (a coin's
+   half is expected). If it fails, the build is mended to its source or not run; the weight is not moved to a
+   life's result.
+2. **Lives**, if 1 holds: ten adults, `now` (the hunter as it stands, `state3`) and `touch`, an hour with one slow
+   prey, a fresh room set (`HUNT_ROOM_SHIFT=3000`): section 83's statements 1 to 3 hold for `touch`.
+3. The share of 1 holds over the hour too (0.9 or more, pooled), for `touch`.
+4. Bumps a minute over the life and what it eats are read and reported; no mark for either. `touch` stays if 1 to
+   3 hold, whatever it eats (a mechanism from its source; only a wrong build or damage takes one out).
