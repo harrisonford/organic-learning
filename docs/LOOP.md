@@ -5897,3 +5897,12 @@ Still Kris's own:
   copepod-like prey that flee an approach (set once from 112's numbers, scaled by the reach), to read whether the
   graded stride pays where the sources say it should; design and statements before code. The paper's comments
   first when they come.
+- 2026-12-10 13:52 **Kris: pain in the paper, with a figure.** Section 6's pain paragraph now says what the neck's body
+  is (per motor: metabolites, heat in core and housing as a servo's, motor units that tire; four channels kept apart,
+  effort, fatigue, ache and heat; ache and heat aversive from birth; felt, not yet acting on the motors in these
+  lives) and what is not shown (that the head learns what fatigue means: the earlier actor-critic's gain was the
+  brake's, by its controls). **Figure 7** (docs/paper/fig_pain.py, emergence/fig_pain.png): the six pain lives, range
+  fixed against learned, camera dark: fatigued 0.13 against 0.015 of the time, gaze 0.41 against 0.39. The escape
+  figure is now Figure 8. Craig 2002 and Xia & Frey Law 2008 added to the references (checked 2026-12-03,
+  REFERENCES_CHECKED.md). The Doc: text, the two references and the image with its caption put in place (eight
+  images); synced. The PDF waits for the round of comments.
