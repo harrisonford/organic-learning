@@ -6272,3 +6272,54 @@ fast-decaying trigger signal (46 s), and falls linearly for minutes. Built that 
 would not hold it at all. Given and known: the form, α, β, γ, durations of minutes, a catch as a weak trigger. Not
 known: the spontaneous rate, the amplitudes' mean, how the state scales the bouts. That is too much unknown to set
 tonight without fitting; the design (section 97) states first which numbers come from where.
+
+## 97. The state cell from its source: triggers, a trigger signal, a state that runs down (2026-12-09 21:57; design and statements before code)
+
+An open copy of Marques et al. 2020 could not be reached (a repository refused the connection), so the design takes
+from it what its legends give and says which numbers are mine. `state3` (organic/gaze_head.py; `HUNT_STATE3=1`;
+absent: the state cell as sections 56 to 59 built it). It replaces only what excites the state cell and how it
+falls; its two synapses on the body's own bouts (pace and stride, each scaled by one less its activity) stay.
+- **A trigger cell** `T`: a trigger event raises it at once by the event's amplitude; it falls exponentially at
+  1.3 a minute (γ, the source; some 46 s).
+- **The state cell** `S`: it integrates the trigger cell (gain 1.5, α, the source) and falls linearly at 0.1 a minute
+  (β, the source), never below nothing. The hunter is in its local state while S is above nothing (the source's
+  definition). **What it no longer does**: rise with any place that stands out on the map.
+- **Triggers**: (i) spontaneous, at random times (a Poisson process) while S is at nothing (the source); (ii) a catch,
+  a weak trigger (the source: "a weak activation of the trigger network", read as prolonging the state).
+- **Amplitudes**: drawn from an exponential distribution (the source); their mean set from the source's durations:
+  a state lasts about α·a/(γ·β) minutes for an amplitude a, so a mean of 6.5 minutes ("about 5 to 8 minutes")
+  gives a mean amplitude of 6.5 × 1.3 × 0.1 / 1.5 = 0.56. Derived, not mine.
+- **Mine** (no number found; set once here and not to be tuned): the spontaneous rate, one in 6.5 minutes while
+  exploring (the exploring state taken as long as the other, nothing known of it); a catch's amplitude, a fifth of
+  the mean ("weak"); the activity the body's synapses read, S / (S + 0.65), so that the mean state's peak (α·0.56/γ =
+  0.65) sets them at a half.
+Given: all of it. Learned: nothing new.
+*Check of the build, before any life* (out/tmp/diag_97.py; the three `now` adults s9..11, silent-prey trials, and
+the cell alone): (a) the cell alone over ten simulated hours with no catches: states of 6.5 minutes on average (5 to
+8), separated by 6.5 minutes on average (5 to 8); (b) in the silent-prey trials no place that stands out raises S
+(it changes only at triggers and by its fall); (c) a catch raises S by a fifth of a mean state's peak on average.
+*Then, if it holds*, the silent-prey examination (ten adults, as section 88: `now` against `state3`) and ten lives
+a kind in the room with one slow prey. Stated now: in the examination `state3`'s state cell averages lower and the
+silent prey is found sooner (signed-rank, one-sided); in the lives, section 83's statements 1 to 3 hold for
+`state3`, and what it eats is reported with the signed-rank test, no direction stated.
+
+### The check of section 97's build (22:00): it failed first, for a fault of mine; mended to the model and read again
+
+- **First run: (a) failed**: 154,487 "states" of no length in ten hours. My build let the linear fall act only while
+  the state or the trigger was above nothing; a trigger fallen to a few millionths then raised the state by a hair
+  and the fall took it back, step after step. The model is dS/dt = αT − β with S never below nothing, the fall
+  always on; built so. (c) as I measured it (a catch from rest) was the wrong reading of "prolongs" (the source: a
+  catch prolongs a state under way).
+- **Read again** (out/tmp/diag_97.py and the reading after it; the head's own method called on a bare object):
+  **(a) holds**: 40 states in ten hours, 7.8 minutes on average (median 3.9: exponential amplitudes), gaps of 6.9
+  minutes on average; in the state 52 in a hundred of the time. **(b) holds**: the trigger cell never rose but at a
+  trigger. **(c) holds**: a catch two minutes into a state leaves the state cell 0.128 higher four minutes later
+  than without it (a fifth of a mean trigger's integral: 0.129).
+- **A number corrected to its stated intent**: the activity the body reads was to be at a half at "the mean state's
+  peak", written as 0.65 from a formula that left out the fall during the rise; the model's own mean peak, read
+  from the cell alone, is 0.58, and that is used (`half`). Not set from any hunter's result.
+**Next, as stated**: the silent-prey examination, ten adults, `now` against `state3` (out/tmp/diag_98.py), and ten
+lives a kind with one slow prey (`organic-hunt24-<now|state3>-s6..15`, out/tmp/tick2200.sh,
+out/bench/orient_hunt24.jsonl). In the examination, "as just after a catch" is for `now` its cell at 1 (as section
+88) and for `state3` a state under way at the model's mean peak (S = 0.58, the trigger spent): the local state, for
+about six minutes more, longer than a trial.

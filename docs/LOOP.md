@@ -5736,3 +5736,10 @@ Still Kris's own:
   swims' visual motion, flow, sound, darkness, hunger, and no source has it answer the sight of prey. The hunter's
   state cell (held by any place that stands out) is not that. **Next**: section 97, the state cell redesigned from
   the source as an option, with which numbers are the source's and which are mine stated before any code.
+- 2026-12-09 22:01 **Section 97**: `state3`, the state cell rebuilt from its source (a trigger cell falling in 46 s, a
+  state that integrates it and falls linearly; triggers spontaneous at random and weakly a catch; what is seen no
+  longer excites it; organic/gaze_head.py `_state3_step`, `HUNT_STATE3=1`); three numbers of mine stated first.
+  Its check failed first for a fault of my build (the fall not always on), mended to the model, then held (states
+  of 7.8 minutes, gaps of 6.9; a catch adds a fifth of a trigger); one number set to its stated intent (0.58).
+  **Running**: `organic-hunt24-<now|state3>-s6..15` (twenty lives, out/tmp/tick2200.sh, about 23:35) and
+  `organic-diag98-s6..15` (the silent-prey examination, about 22:45).

@@ -62,6 +62,8 @@ if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
     if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
         h.trunk["need_w"] = {"pace": 1.0, "stride": 1.0}
+    if os.environ.get("HUNT_STATE3") == "1" and h.trunk.get("state") is not None:  # (section 97) the state cell from its source
+        h.trunk["state"]["src"] = {"T": 0.0, "S": 0.0, "a": 0.56, "every_min": 6.5, "half": 0.58}
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 

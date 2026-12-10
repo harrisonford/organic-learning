@@ -335,6 +335,30 @@ class GazeHead:
         self.carried = float(turn + (self.neck_yaw - neck0_))  # the body's turn, felt, that the neck did not take out: the head's turn in the room by the body this step
         return bool(room.bout_on)
 
+    def _state3_step(self, st):
+        """One step of `state3` (sections 96-97): the trigger cell and the state cell from their source."""
+        s3_ = st["src"]
+        # (2026-12-09; docs/RESEARCH_LADDER_PREY.md sections 96-97) `state3`: the state cell from its source (the
+        # larva's exploitation state, Marques et al. 2020, Extended Data Fig. 7): trigger events raise a trigger cell
+        # at once, which falls exponentially (γ = 1.3 a minute); the state cell integrates it (α = 1.5) and falls
+        # linearly (β = 0.1 a minute), never below nothing; the local state is S above nothing. Triggers come at
+        # random times while S is at nothing (a Poisson process), their amplitudes exponentially distributed with a
+        # mean of 0.56 (from the source's durations of about 6.5 minutes), and weakly with a catch (the source: "a
+        # weak activation of the trigger network"). What is seen no longer excites it. Mine, set once: the rate (one
+        # in 6.5 minutes), a catch's amplitude (a fifth of the mean), the activity the body reads, S / (S + half), half the
+        # model's own mean state's peak (0.58, read from the cell alone: section 97's check).
+        if getattr(self, "caught_now", 0):
+            s3_["T"] += 0.2 * s3_["a"]
+            s3_["catches"] = s3_.get("catches", 0) + 1
+        if s3_["S"] <= 0.0 and float(self.rng.random()) < self.dt / (s3_["every_min"] * 60.0):
+            s3_["T"] += float(self.rng.exponential(s3_["a"]))
+            s3_["spont"] = s3_.get("spont", 0) + 1
+        s3_["T"] *= float(np.exp(-1.3 * self.dt / 60.0))
+        s3_["S"] = max(0.0, s3_["S"] + self.dt / 60.0 * (1.5 * s3_["T"] - 0.1))  # dS/dt = α T − β, S never below nothing
+        st["x"] = s3_["S"] / (s3_["S"] + s3_.get("half", 0.65))
+        st["sum"] += st["x"]
+        st["n"] += 1
+
     def _body_after(self, room):
         """Ask the body for a bout, if the stage above calls for one."""
         b, e = self.trunk, self.eye
@@ -356,7 +380,10 @@ class GazeHead:
             gen["pair"] = [L_, R_, aL_, aR_]
             gen["side"] = 1.0 if L_ >= R_ else -1.0
         st = b.get("state")
-        if st is not None:  # the state cell: excited by the map while a place stands out, else falling by itself
+        s3_ = st.get("src") if st is not None else None
+        if s3_ is not None:
+            self._state3_step(st)
+        elif st is not None:  # the state cell: excited by the map while a place stands out, else falling by itself
             st["x"] += self.dt * ((1.0 - st["x"]) / st["rise"] if getattr(e, "locus", None) is not None else -st["x"] / st["tau"])
             st["sum"] += st["x"]
             st["n"] += 1
