@@ -2,21 +2,21 @@
 
 ## Abstract
 
-The strongest AI models today use the same train paradigm: a flavour of gradients propagate through every layer in the
-architecture which result in very optimized models for a narrow scope, but real brains of any specie achieve a much
-wider scope of possibilities by learning quite differently: biological neurons and architectures use local rules and
-just by living their skills emerge, for example, nothing rewards a newborn directly for calibrating its eyes yet we
-achieve it. In this paper we explore if this concept of emergent capabilities is what allows an architecture to
+The strongest AI models today use the same training paradigm: a flavour of gradients propagate through every layer in
+the architecture which result in very optimized models for a narrow scope, but real brains of any species achieve a
+much wider scope of possibilities by learning quite differently: biological neurons and architectures use local rules
+and just by living their skills emerge, for example, nothing rewards a newborn directly for calibrating its eyes yet
+we achieve it. In this paper we explore if this concept of emergent capabilities is what allows an architecture to
 improve generalization without the need to patch and at what scale can we expect said emergence. We build a learner
 from the parts of a nervous system (local rules only: no backpropagation, no labels, no reward for the ability) and
 raise its size step by step. The first stage that pertains to this paper is a simple head with a camera, two
 microphones, an eye that jumps and a slow neck, born with movements only a third as strong as they should be, living
-in a simulated room where three targets walk and talk. After one hour of life, with its camera dark (simulating
-adaptation), it turns its gaze to whoever is making sound (0.38 of correct target over 23 lives; 0.08 for a control;
-0.45 for a classical controller). If we swap its ears it will look the wrong way; but by its own behavioural rules two
-hours later goes back to normal in ten lives out of ten, where a classical controller never recovers unless it’s
-patched in advance to expect this possibility. The emergent ability to adapt senses in this simple body, appears
-between 64 and 84 units and it holds in many different sense-sabotage configurations.
+in a simulated room where three targets walk and talk. After one hour of life, with its camera dark (hearing alone),
+it turns its gaze to whoever is making sound (its gaze is on the talking target 0.38 of the time, over 23 lives; 0.08
+for a control; 0.45 for a classical controller). If we swap its ears it looks the wrong way; two hours later, taught
+only by what it sees, it is back to normal in ten lives out of ten, where a classical controller never recovers unless
+it’s patched in advance to expect this possibility. The ability to orient by ear appears between 64 and 84 units, and
+it holds in many different sense-sabotage configurations.
 
 ## 1. The idea: abilities that appear with size
 
@@ -50,19 +50,19 @@ grows may be a way to gain height without giving up breadth: to scale horizontal
 measures one ability at one simple configuration stage; the claim to breadth rests on the configurations that will
 follow.
 
-The plan is to climb a ladder, we scale each stage to a species' ability and the size at which animals show it. It
+The plan is to climb a ladder: we match each stage to a species' ability and the size at which animals show it. It
 begins where small nervous systems begin which is finding food: we simulate that with a static head that turns to what
 moves and sounds (stage 1, this paper); then a body that goes to its prey, moved by a need (stage 2); then use the
 same setting but introducing a necessity to move to its own kind (stage 3), then planning to scale further towards
 emergent language. At every step we ask the same three questions: does it emerge, does it generalise, and how large
 did the learner have to be.
 
-Starting at the smallest scale possible, an animal of this size finds food effectively, we simplify so turning towards
-a thing and “catching” are one act (in the fish larva the approach to a prey is made of the same turns and slow swims
+We start at the smallest scale, where an animal already finds food effectively, and simplify so that turning towards a
+thing and “catching” it are one act (in the fish larva the approach to a prey is made of the same turns and slow swims
 it moves about with: Budick & O'Malley 2000). Our head was raised among targets who walk and talk, and most of the
 numbers in this paper come from that room. It has been examined among prey too (section 6), where to look at a prey
 for long enough is counted as catching it. A head that follows and does not approach is an animal with its body held;
-going to the prey is the next rung.
+going to the prey is the next stage.
 
 ## 2. The first stage: a head that orients
 
