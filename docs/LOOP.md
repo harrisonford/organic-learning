@@ -5916,3 +5916,14 @@ Still Kris's own:
   units (stage-1 adults). **Running**: `organic-size114-go` (out/tmp/size114_go.sh: at most fourteen at once, a 3 GB
   floor) starting `organic-size114-u<units>-s<seed>` (out/tmp/size114.sh: raise, then hunt); some four to five
   hours in all. **Next**: read 114 as lives end.
+- 2026-12-10 19:03 **Kris edited the paper up to section 1 in the Doc** (title "Small Emergent Intelligence through
+  Organic Learning", the author line in one line, his abstract, section 1: targets, not people; "stage" for "rung")
+  and asked for it to be carried through the rest, his part untouched. Brought into the draft as he wrote it (a
+  hidden marker keeps Figure 1's place for the PDF; out/tmp/docv2/gen.py skips such markers and takes his author
+  line). Sections 2 to 9: people, talker, speaker and someone became targets, the talking target, a target (humans
+  where the text cites studies of people), rung became stage; the figure captions numbered as his Figure 1's and
+  worded the same way (Doc and PDF). The Doc is in sync. **Kris also asked: a lying sound for 240 minutes at least,
+  iterated** — **section 115** (statements first): ten adults, the head as it is and with the third rule for a
+  sense's worth, 240 minutes among decoys, examined at 0, 60, 120, 240 and put back (out/tmp/decoy115.sh;
+  experiments/orient_prey_senses.py gained `PS_SENSES`). **Running**: `organic-decoy115-go` starting
+  `organic-decoy115-<plain|over>-s6..15` beside section 114's lives (at most twenty of both at once); some six hours.

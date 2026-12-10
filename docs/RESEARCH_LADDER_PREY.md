@@ -7057,3 +7057,28 @@ with one slow prey in a fresh room set (`HUNT_ROOM_SHIFT=6000`). Nothing in the 
 What would change the plan: if 64 units hunt as well as 244, hunting by sight does not need what orienting by ear
 needs, and the size at which it appears lies lower; if 756 hunts worse in its hour, the larger head needs longer,
 as in stage 1.
+
+## 115. A sound that lies, for four hours: statements (2026-12-10 19:01; before any run)
+
+Kris (2026-12-10): a prey whose buzz lies makes sense as a test; let the head live among them far longer than an
+hour, 240 minutes at least, and iterate. Section 38 gave a head an hour among decoys (each buzz heard from somewhere
+else in the room) and it went on following the lying sound (0.50 to 0.81 caught a minute with both senses against
+1.25 to 1.62 with its ears off); of three rules for a learned worth of each sense the third (`TRUST=over`, section 43)
+pointed the right way and freed one adult of three in an hour of long examinations (44). Here: ten adults (the
+hunters' adults, prey3f_s6 to s15), each in two copies, the head as it is (`plain`) and with the third rule
+(`over`), 240 minutes among decoys (experiments/orient_prey_senses.py, `SENSE_AGES=60,120,240`), examined at once
+and after 60, 120 and 240 minutes with both senses and with its ears off (`PS_SENSES`, examinations of one minute a
+room and start, eight minutes a sense; the camera dark is not read here), then put back among honest prey.
+"Freed" means: with both senses it catches no less than 0.4 a minute under its own catch with its ears off at the
+same stage (it no longer loses prey to the lying sound). Nothing in the head or the rule is changed.
+*Stated before any run:*
+1. At 60 minutes the `plain` head is not freed in at least seven adults of ten (section 38 again, on ten).
+2. At 240 minutes the `over` head is freed in at least seven adults of ten.
+3. The `plain` head at 120 and 240 minutes, and the `over` head at 60 and 120, are read and reported (does time
+   alone free a head with no rule for a sense's worth? section 38's doubt: a map taught by meaningless coincidences
+   could go flat).
+4. Put back among honest prey, each copy catches with both senses no less than 0.4 a minute under its catch with both
+   senses at once, in at least seven of ten (nothing lasting lost).
+If 2 fails, the rule is too gentle for any time we can give it, and a sense's worth needs another source in the
+literature (the colliculus learns consistency, not truth: section 38); if 1 fails, the head of today is not the head
+of section 38.

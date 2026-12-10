@@ -56,7 +56,10 @@ def exam(stage, w):
         out = {"adult": name, "world lived in": world, "stage": stage, "sound map": m}
         print(json.dumps(out), flush=True)
         open(OUT.replace(".jsonl", "_maps.jsonl"), "a").write(json.dumps(out) + "\n")
-    for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False})):
+    senses = (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False}))
+    if os.environ.get("PS_SENSES"):  # (2026-12-10, section 115) only these senses examined, e.g. "both senses,ears off"
+        senses = tuple(x for x in senses if x[0] in os.environ["PS_SENSES"].split(","))
+    for sense, kw in senses:
         res = {}
         G.test("x", h, res, **kw)
         r = res["x"]
