@@ -1396,3 +1396,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   for a silent prey its state cell was half as active and its body moved four times as often, and it found the
   prey a little more often (65 trials of 200 with no look against 89), not shown sooner (p = 0.053). **To be said
   with it**: one world, one pair of rooms per adult; read again in other rooms and with three fast prey (99).
+- **2026-12-10 01:26 (prey record 99 (a), "99 read").** *Stage 2a, the state cell from its source, other rooms*:
+  **the 23:54 entry's "the hunter ate more" is withdrawn as a finding**: read again on the same ten adults in
+  rooms of the same world they had not lived in, the hunter with the rebuilt cell ate more for seven, the same
+  for one, less for two (median 54.5 against 47.5 an hour), short of the mark stated before the run (one-sided
+  p = 0.080); by that statement the first gain belongs to its rooms. Also missed at 23:54: in the short
+  examinations (two minutes, learning off) the rebuilt cell catches fewer a minute, in one sense of each room
+  set (eight of ten adults less; p = 0.021 and 0.035, two-sided). **May be said**: the cell was rebuilt from its
+  source and the hunter keeps living with it (store, nothing unlearned, no long holds on nothing, in both room
+  sets). **Not to be said**: that the rebuilt cell makes the hunter eat more. (The 23:54 p was two-sided.)

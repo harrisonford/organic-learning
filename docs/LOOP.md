@@ -5750,3 +5750,12 @@ Still Kris's own:
   build mended to its source; the old cell's code kept as the reference). **Section 99** (statements first): the
   same in other rooms (`organic-hunt25-*`, HUNT_ROOM_SHIFT=1000, running, about 01:25) and among three fast prey
   (`organic-hunt26-*`, out/tmp/tick2354.sh, to start when hunt25 ends, for memory).
+- 2026-12-10 01:26 **99 read (a), other rooms**: with `state3` the hunter ate more for seven adults, the same for
+  one, less for two (54.5 against 47.5), one-sided p = 0.080: **statement 1 fails**, so by its own terms 97's gain
+  belongs to its rooms, and PUBLISH withdraws "eats more". Statement 3 holds (store 0.68 to 0.99, nothing
+  unlearned, longest hold on nothing 3.0 s). Found while reading, missed at 97: in the two-minute examinations
+  `state3` catches fewer a minute (eight of ten adults less in one sense of each room set). `state3` stays (built
+  from its source). **Running**: `organic-hunt26-<now|state3>-s6..15` (three fast prey, from 01:23, about 02:25;
+  out/tmp/tick2354.sh; read with out/tmp/read99.py against 99's statements 2 and 3). **Next**: after hunt26, why
+  the life's hour and the examinations disagree (the examinations start from the life's state and run two minutes
+  in fixed rooms; read the state and the body's travel in them before any change).

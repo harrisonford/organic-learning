@@ -6375,3 +6375,31 @@ prey, an hour, the life's two rooms moved by a thousand seeds (`HUNT_ROOM_SHIFT=
 2. (b) `state3` eats no less than nine tenths of `now`'s median; the signed-rank test is reported both ways.
 3. Section 83's statements 1 to 3 hold for `state3` in both.
 Whatever 1 and 2 say, `state3` stays (a build mended to its source); they decide what may be said.
+
+### 99 read, (a) other rooms (01:26): the gain does not hold at the mark; by the statement it belongs to 97's rooms
+
+Ten adults, one copy a kind, an hour with one slow prey, the life's rooms moved by a thousand seeds
+(out/bench/orient_hunt25.jsonl; out/tmp/read99.py reads it).
+| adult | s6 | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| eaten, `now` | 57 | 49 | 55 | 43 | 48 | 40 | 47 | 36 | 42 | 66 |
+| eaten, `state3` | 48 | 58 | 55 | 64 | 54 | 56 | 54 | 59 | 51 | 54 |
+- **Statement 1 fails**: more for seven adults, the same for one, less for two (median 54.5 against 47.5);
+  signed-rank one-sided p = 0.080. By the statement, **97's gain is said to belong to its rooms**: that the state
+  cell from its source makes the hunter eat more is not said. The direction is the same; the mark is not met.
+- **Statement 3 holds for `state3`**: the store above 0.3 at the hour ten of ten (0.68 to 0.99), never empty;
+  the reflex with the neck alone 0.83 to 0.97 and the eye's model 0.92 to 0.95, ten of ten; the longest hold on
+  nothing 3.0 s. (`now` here: one store below 0.3, s13 at 0.25.)
+- It went further again (164 m against 133 in the hour, medians), and its state cell was lower over the
+  examinations here (0.35 to 0.79) than in 97's rooms (0.63 to 0.88).
+- **Not stated before, and missed in "97 read"**: in the short examinations (two minutes, learning off, the same
+  examination rooms in both) `state3` catches fewer a minute than `now`, not more. hunt24: both senses 1.12
+  against 1.25 (three more, six less, two-sided p = 0.15), camera dark 0.47 against 0.66 (two more, eight less,
+  p = 0.021); hunt25: both senses 1.00 against 1.25 (two more, eight less, p = 0.035), camera dark and ears off
+  not apart. So what the life's hour shows and what the examinations show go in opposite directions; until that
+  is understood, neither is said as the cell's effect on hunting. (A correction to "97 read": its p = 0.004 was
+  two-sided; one-sided, as statement 1 here is put, it is 0.002.)
+**What stands.** `state3` stays the state cell (a build mended to its source; its checks hold in both room sets).
+What it does to the hunting is not settled: one room set says more in the life's hour, the other says the same
+direction short of the mark, and the examinations lean the other way. Section 99 (b), three fast prey, is running
+(`organic-hunt26-*`, from 01:23, about 02:25).
