@@ -5759,3 +5759,9 @@ Still Kris's own:
   out/tmp/tick2354.sh; read with out/tmp/read99.py against 99's statements 2 and 3). **Next**: after hunt26, why
   the life's hour and the examinations disagree (the examinations start from the life's state and run two minutes
   in fixed rooms; read the state and the body's travel in them before any change).
+- 2026-12-10 03:01 **Section 100** (statements first, committed cbb1a97): why the life's hour and the two-minute
+  examinations disagree for `state3`: a third room set with the hour's hunter kept (`organic-hunt27-*`,
+  out/tmp/tick0235.sh, HUNT_ROOM_SHIFT=2000, HUNT_KEEP=h27), then in the same unit the long examination of each
+  kept hunter (out/tmp/diag_100.py: ten-minute runs, learning off and on, minute by minute; smoke-tested on an
+  adult, sixteen runs, 0.14 GB). **Running**: hunt27 s6 to s8 both kinds (from 03:00); s9 to s15 when hunt26 ends,
+  for memory. hunt26 (three fast prey) still running, 13 of 20 at 02:59.
