@@ -6614,3 +6614,48 @@ check of 102 stands.
 3. Bumps a minute and what it eats are read and reported, no mark. Here prey are many and fast, so a chase runs to
    the edge more often; a turn away from the edge may lose a prey that is there. Whatever it eats, `touch` stays if
    1 and 2 hold.
+
+## 104. The forward part of a bout: what the sources say (2026-12-10 07:56; literature, nothing built)
+
+The stride is still a rule of mine (section 48; organic/gaze_head.py `_body_after`): a bout toward a place that
+stands out carries a fixed 0.2 m forward when the place is within 30 degrees of the body's midline, none otherwise.
+A search agent read the sources (generic queries; R: the number read in the paper itself, A: the abstract only, S:
+a secondary summary; I have opened none myself, each is to be opened before it goes into a paper).
+- **Larval zebrafish: the advance is set apart from the turn, by the prey's distance.** Displacement a bout =
+  0.105 x the prey's distance + 0.053 x its radial speed (mm, mm/s; the speed term only within 2 mm), linear only
+  within about 4 mm and gone beyond 6 mm; each bout leaves 0.84 of the distance (Bolton et al. 2019, eLife
+  8:e51975, Figs 3C, 5D, R). Hunts begin 3.4 mm out and last about five bouts (R). The distance a bout covers is
+  "decoupled" from its turn: for a given turn every distance occurs; on average linear in the prey's distance,
+  with large spread (Rubinstein et al. 2025, iScience 28:112213, R). The advance a swim, 0 to 3 mm, larger early
+  in the hunt, set by the size of the tail's beat, not its rate or count (Trivedi & Bollmann 2013, Front Neural
+  Circuits 7:86, R). For prey further off the larva makes more bouts, not longer ones; it backs up when the prey
+  comes toward it, in 55 of 183 moves after a turn (Patterson et al. 2013, J Exp Biol 216:3071, R).
+- **The bearing's part is soft, through the bout's kind.** J-turns for prey some 15 to 60 degrees aside (little
+  advance, a slow and moderate turn), approach swims once the prey is ahead (Mearns et al. 2020, Curr Biol 30:54,
+  Fig 3H, R; Johnson et al. 2020, Curr Biol 30:70, R; McElligott & O'Malley 2005, A). The direction of movement
+  is 1.45 x the bearing (it goes toward a prey that is aside, not only once it faces it; Bolton, Fig 2C, R).
+- **Where the distance comes from.** Within the zone both eyes see once they converge (Bianco et al. 2011, A);
+  with one lens removed larvae still hunt but strike from further and approach less (R). Outside the binocular
+  zone how larvae judge distance is not known (Zhu & Goodhill 2023 review, R), and the advance follows distance
+  only near (within some 4 mm). The tectum's output maps bearing onto the bout's angle (r = 0.98); no distance map
+  was found (Helmbrecht et al. 2018, Neuron 100:1429, R in a thesis, A).
+- **Two commands.** A symmetric forward command and a one-sided turn command in the spinal-projecting brainstem
+  (Trivedi & Bollmann 2013, R); killing one side's turn cells turns bouts into forward swims (Huang et al. 2013,
+  A); the nMLF sets the bout's speed and, one-sided, its bend (Severi et al. 2014; Thiele et al. 2014, A).
+- **Other animals.** The toad plans the distance of a walk from the distance at its start (Lock & Collett 1979,
+  S). A frog's hop is graded by the prey's distance and survives the loss of one eye; after a brainstem cut it no
+  longer turns to the cut side but its forward movements still scale with distance (Grobstein et al. 1985;
+  Masino & Grobstein 1989, S): turn and distance travel apart. A mouse runs forward while still turning (Hoy et
+  al. 2016, Curr Biol 26:3046, R).
+**What it gives the body, and what it cannot yet.** The advance should be its own command, graded by the prey's
+distance near it (a share of the distance a bout, about a tenth to a sixth), with little advance when the prey is
+well aside, and none or a step back when it is in the strike zone or coming on; beyond some four strike-zone
+lengths, bouts of the largest stride, more of them. The fixed stride at a 30-degree gate has no source; the half
+turn keeps one (0.43 to 0.58 of the bearing measured from the eyes). **But the head has no sense of distance**:
+one camera, two ears; nothing it senses says how far a place is (section 77: what it loses at arm's length walks
+in from the side, unseen). Reading the room's distance into the stride would hand the head a number it does not
+sense. So the stride waits for a sense of what is near (a candidate since section 53). Open, for the next search:
+how an animal with one eye, or outside its binocular zone, judges a prey's distance (the image's size for a prey
+of known size; the parallax of its own movement, as a mantis peers; the lens's accommodation, as toads and
+chameleons use; the sound's level), and which of these the head could have from what it already senses (the
+advance felt, the place's shift on the map during a bout).

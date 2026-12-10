@@ -5806,3 +5806,11 @@ Still Kris's own:
   the prey's bearing, its distance, or the bout's type; larval zebrafish first), for the body's stride, still a rule
   of mine (organic/gaze_head.py `_body_after`: a fixed 0.2 m stride when the place is within 30 degrees, none
   otherwise; section 48). **Next**: read 103 when hunt29 ends; section 104 from the search, statements before code.
+- 2026-12-10 07:56 **Section 104** (literature, nothing built): in the larva the advance is its own command, graded
+  by the prey's distance near it (about a tenth to a sixth of the distance a bout; more bouts, not longer, for prey
+  further off; a step back when the prey comes on), the bearing's part soft (little advance in J-turns for prey
+  aside); the fixed stride at a 30-degree gate has no source. The head senses no distance, so the stride waits for
+  a sense of what is near. A second search is out (generic queries, no memory writes): how an animal judges a
+  prey's distance without two eyes (the parallax of its own movement, the image's size, the sound's level), and
+  what of it is learned. **Running**: hunt29 (about 09:00). **Next**: read 103; then a design for the sense of
+  what is near from the search, statements before code.
