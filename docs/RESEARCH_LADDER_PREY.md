@@ -6990,3 +6990,33 @@ in eating (53.5 against 60 without the size cells) is not the misreading's: read
 of the distance a bout still eats as 109's did in this world, where a long stride costs nothing.
 Added to "kept with no gain yet" (docs/LOOP.md): `state3` (its gain where prey are scarce not said), the escape from a
 touch (no change in eating; fewer bumps), the size cells and the stride from them (they cost eating here).
+
+## 112. Prey that flee an approach: what the sources say (2026-12-10 12:55; literature, nothing built)
+
+Sections 109 and 111: the larva's graded stride costs the hunter food in this world, where nothing punishes a long
+fast approach. Do real prey of such hunters flee one? A search agent (generic queries; R: read in the text, A:
+abstract, S: secondary; I have opened none myself):
+- **Copepods flee a larval fish's approach.** Hunted by larval clownfish, 18 % of approaches (46 of 259) set off an
+  escape before the strike; reaction distance 1.6 mm on average (1.2 in young stages, 1.9 in adults); the fish was
+  approaching at 2.7 to 6.4 mm/s; the water's deformation rate at the prey when it reacted 0.04 to 1.78 per second
+  (median about 0.2); escapes peak at 70 to 370 mm/s and carry the copepod 1.6 to 7.2 mm, 87 % away from the fish
+  (Tuttle et al. 2019, J R Soc Interface 16:20180776, R). The authors describe a "slow and stealthy approach … that
+  did not alert the copepod", then a fast strike. What triggers it is the water's deformation, not its acceleration
+  (Kiørboe, Saiz & Visser 1999, MEPS 179:97, S), within a few milliseconds (Buskey, Lenz & Hartline 2002, S). An
+  approaching fish's bow wave falls steeply with distance (about its cube) and grows with speed (Holzman & Wainwright
+  2009, Limnol Oceanogr 54:2201, R, adult fish), who expect larvae to approach slowly for it.
+- **The larva's own prey hardly flee.** The rotifers zebrafish larvae are fed are "not known to mount an effective
+  evasive response" (Lagogiannis, Diana & Meyer 2020, eLife 9:e55119, R); with them experienced larvae strike from
+  further and faster and catch more (32 against 18 to 21 %). Paramecium has a graded escape to strong stimuli
+  (Hamel et al. 2011, A), not shown against a fish.
+- **Capture once the prey flees** falls (larval sea bream: Sommerfeld & Holzman 2019, A; clownfish larvae: about half
+  to a quarter, S). On land: prey flee from further when a predator comes faster or more directly (a meta-analysis:
+  Stankowich & Blumstein 2005, Proc R Soc B 272:2627, A); flies jump from a looming disk (96 %, about 0.2 s: Card &
+  Dickinson 2008, R); mice flee a looming disk and freeze under one that sweeps past (De Franceschi et al. 2016, A).
+**What it gives.** A world whose prey flee an approach has sources, for copepod-like prey only: the prey senses a
+disturbance that grows with the hunter's approach speed and falls with about the cube of its distance, flees when it
+passes a threshold, fast, a few of its own lengths, away from the hunter; a slow approach stays under it, and the
+sources reward a slow approach and then a fast strike. For the larva's own prey (rotifers, paramecia) the short
+stride has little backing in what the prey do: its reasons would lie elsewhere (the strike's precision, the
+binocular zone). Not built yet; a world with such prey would be a third world beside the two (set once from these
+numbers, scaled to the hunter's body by its reach), not a change to the present ones.

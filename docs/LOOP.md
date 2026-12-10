@@ -5890,3 +5890,10 @@ Still Kris's own:
   escape from a touch (fewer bumps, no change in eating), the size cells and the graded stride (they cost eating in
   this world, 53.5 to 54 against 60). PUBLISH entry. **Next**: the queue's next item in the body (the gate of 30
   degrees, the turn after a head-on stop), or the paper's comments when they come.
+- 2026-12-10 12:55 **Section 112** (literature, nothing built): copepods flee a larval fish's approach (18 % of
+  approaches; reaction at 1.2 to 1.9 mm when the fish comes at 3 to 6 mm/s; triggered by the water's deformation,
+  which grows with the approach's speed and falls with about the cube of distance; the slow approach is read as
+  stealth); the larva's own prey (rotifers, paramecia) hardly flee. **Next for the body**: a third world with
+  copepod-like prey that flee an approach (set once from 112's numbers, scaled by the reach), to read whether the
+  graded stride pays where the sources say it should; design and statements before code. The paper's comments
+  first when they come.
