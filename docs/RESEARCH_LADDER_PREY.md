@@ -6578,3 +6578,39 @@ if anything, toward the edge it touched). Read only: bumps (steps stopped at the
 against 137, 57, 229; eaten in the ten minutes 19, 21, 12 against 11, 19, 15. **Statement 1 holds on the mended
 build; the lives run**: `organic-hunt28-<now|touch>-s6..15` (out/tmp/tick0605.sh, out/bench/orient_hunt28.jsonl,
 `HUNT_ROOM_SHIFT=3000`, from 06:04, about 07:10), read against statements 2 to 4.
+
+### 102 read (07:26): holds; the escape stays
+
+Ten adults, an hour each kind, one slow prey, a fresh room set (out/bench/orient_hunt28.jsonl; out/tmp/read102.py
+and the touch fields pooled by hand).
+2. **Holds** (section 83's statements 1 to 3 for `touch`): the store 0.68 or more at the hour, ten of ten, none
+   empty a minute; the neck-alone reflex 0.85 to 0.92 and the eye's model 0.92 to 0.96, ten of ten; no hold on
+   nothing above 1.3 s. `now` likewise (store 0.79 or more, reflex 0.86 to 0.95, holds 1.4 s at most).
+3. **Holds**: after a one-sided bump the next turn went away from the touched side in **330 of 330** with `touch`
+   (482 such bumps with `now`, 0.47 away). That count is the escape's own and cannot fail while it fires; the
+   reading the code does not make, the heading two seconds on, turned away in **328 of 330 (0.99)**, against 247 of
+   774 (0.32) with `now`. Without the path the body turns toward the edge it touched more often than away: it goes
+   back where the gaze rests, and the gaze rests where the body was going.
+4. **Read**: bumps (steps stopped at the edge) **3.2 a minute against 9.0** (medians; fewer in ten of ten, p = 0.002
+   two-sided; the escape removes about two thirds of them). Eaten: median 56.5 against 59 (five more, one the
+   same, four less; p = 0.41 two-sided); the store at the hour 0.93 against 0.99 (p = 0.20); travel alike (167 m
+   against 167 m). Nothing about eating is said.
+**`touch` stays in the hunter as it stands** (statements 1 to 3 hold): from here `HUNT_TOUCH=1` is part of every
+hunter, and `now` names `state3` with it. Still mine, unchanged: the one-sidedness (one cell at least twice the
+other), the escape's form (a full turn, no stride), and that a head-on touch leaves the side to the pair.
+
+## 103. The escape from a touch among three fast prey: statements (2026-12-10 07:30; before the runs)
+
+Section 102 read the escape in one world. The same hunters with and without it among three fast prey (the world of
+sections 83 and 99 (b)), a fresh room set (`HUNT_ROOM_SHIFT=4000`), an hour, ten adults each kind (`now` is
+`state3` without the escape, as in 102, so that the pair differs in the escape alone). No code changes; the build
+check of 102 stands.
+*Stated before the runs:*
+1. Section 83's statements 1 to 3 hold for `touch` (store above 0.3 at the hour in at least seven of ten, no more
+   than two of ten empty for more than five minutes; the neck-alone reflex at 0.8 or more and the eye's model at
+   0.85 or more in at least eight of ten; no hold on nothing above 10 s, ten of ten).
+2. The heading two seconds after a one-sided bump turned away from the touched side in at least 0.9 of such bumps
+   pooled, with `touch`; `now` read beside it.
+3. Bumps a minute and what it eats are read and reported, no mark. Here prey are many and fast, so a chase runs to
+   the edge more often; a turn away from the edge may lose a prey that is there. Whatever it eats, `touch` stays if
+   1 and 2 hold.

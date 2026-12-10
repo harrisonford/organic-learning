@@ -1418,3 +1418,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the hour's eating went the same way each time (nine, seven and eight adults of ten more), at the stated mark in
   two; the kept hunters, examined in fresh rooms, catch alike. **Not to be said**: that the rebuilt cell makes the
   hunter eat more.
+- **2026-12-10 07:26 (prey record 102, "102 read").** *Stage 2a, the turn after a touch, from its sources*: the
+  floor's edge is felt as a touch with a side (two touch cells, a side each), and a one-sided touch is followed at
+  once by a full turn away from the touched side (the crossed escape of every animal read in section 101; given:
+  the crossing and that it comes at once). **May be said**: with it the body turns away from the edge it touched in
+  nearly every case (the heading two seconds on, 328 of 330, against 247 of 774 without it, where the body goes
+  back toward the edge more often than not), runs into the edge a third as often (3.2 against 9.0 steps stopped a
+  minute; ten adults of ten fewer, p = 0.002), and keeps living (store, nothing unlearned, no long holds on
+  nothing). The first build, the touch put onto the cells that hold the side of the body's turns, failed its check
+  (0.57) and was mended to the source before any life ran; say so with it. **Not to be said**: that it eats more
+  or less (56.5 against 59 an hour, p = 0.41). One world (one slow prey), one room set; three fast prey next.
