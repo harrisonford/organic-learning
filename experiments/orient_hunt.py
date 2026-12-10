@@ -43,6 +43,8 @@ if os.environ.get("HUNT_SPOT") == "marks":  # (section 67) the sustained cells m
     h.spot = {"zone": True, "marks": True}
 if os.environ.get("HUNT_FAR") == "1":  # (section 79) the far field: twelve wide cells around the eye's map
     h.far = {}
+if os.environ.get("HUNT_OMS") == "1":  # (section 95) an object-motion surround on the eye's map
+    h.oms = {}
 if os.environ.get("HUNT_FLOOR") == "1":  # (section 74) the fixation pool holds only while it is itself active: the value of 2026-12-06, not tuned
     h.eye.hold_floor = 0.005
 if os.environ.get("HUNT_MEM") == "1":  # (section 72) the memory response of the eye's map: one second, set once

@@ -5716,3 +5716,9 @@ Still Kris's own:
   barely over the map's test, at one site; real ones at about 2 degrees a second, further over. **Next**: the
   literature on the retina's object-motion cells as the fine map's input (a search agent), then a design with
   statements; the far cells already use that rule.
+- 2026-12-09 21:15 **94** (literature and a reading): the retina's object-motion cells and the mouse's W3 cells,
+  which feed the colliculus, are held down by the slip of the whole picture (at most halved, in step); here the
+  surround of a false place changes about twice as much as a real one's (1.9 times; stated 2, failed by its letter,
+  the two hardly overlap). **Section 95**: `oms`, an object-motion surround on the eye's map (organic/gaze_head.py,
+  `HUNT_OMS=1`), built as designed from the sources; its check (three criteria, all to hold or it is put down)
+  running: `organic-diag95-s6..15` (out/tmp/diag_95.py, both builds side by side).

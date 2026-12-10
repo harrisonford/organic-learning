@@ -6177,3 +6177,42 @@ the map's level, its largest change, and the share of its sites changing at all)
 large at false places as at real ones (medians). 2. The share of the surround's sites changing is larger at false
 places. If 1 holds, a surround gain (at most halving, from the retina) is the design to state next; if it fails,
 no pooled surround can tell them apart in this room, and that is said.
+
+### 94 read (21:14): the surround of a false place changes about twice as much as a real one's; it can tell them apart, though not by the margin stated
+
+Ten adults: 3,440 false still places, 99 real (out/tmp/diag_94.jsonl). Medians (a quarter to three quarters):
+| the surround, 8 to 30 degrees | false | real | false / real |
+|---|---|---|---|
+| its mean change, as a share of the centre's | 0.107 (0.085 to 0.129) | 0.056 (0.034 to 0.076) | 1.90 (p ~ 1e-34) |
+| its mean change, against the map's level | 0.126 | 0.081 | 1.56 |
+| its largest change, as a share of the centre's | 0.54 | 0.35 | 1.52 |
+| the share of its sites changing | 0.151 | 0.052 | 2.90 |
+1. **Fails by its letter**: 1.90 times, not 2. What I had said would follow from a failure ("no pooled surround can
+   tell them apart in this room") would be false: the two hardly overlap (a quarter of false places under 0.085,
+   three quarters of real ones under 0.076). The margin of 2 was mine.
+2. **Holds**: the share of the surround's sites changing is 2.9 times larger at false places.
+So in this room the slip of a still-turning head does show in the wide surround, as the retina's object-motion
+cells need, and the design is stated next, its numbers from the sources and nothing set from this reading but the
+ring's outer edge, said as mine.
+
+## 95. An object-motion surround on the eye's map: the design and its check (2026-12-09 21:14; statements before code)
+
+`oms` (organic/gaze_head.py; `HUNT_OMS=1`; absent: the head as it was). Before the seen change reaches the map,
+each site's change is divided by a surround: one pooling cell per site (the retina's polyaxonal amacrine cells;
+the colliculus's surround) takes the mean rectified change of the sites around it, from beyond its own
+neighbourhood (8 degrees, two sites) to 30 degrees (half the map's width: mine), at the same step (in step, as
+the retina's inhibition must arrive with the excitation to silence it). Its activity is that mean over its own
+usual level, a running mean of the whole map's pooled change with the one time constant the source gives for this
+circuit (7.2 s, Oelveczky et al. 2007). The site's change is scaled by one less 0.51 times A / (1 + A), A that
+activity: at most halved (the bipolar output scaled "by at most a factor of 0.49", Baccus et al. 2008), less when
+the surround is quiet. While the neck or the body moves the change is already cut to nothing (as before), and the
+usual level is not updated then.
+Given: the pooling cells, their ring, the bound, the time constant. Learned: nothing new.
+*Check of the build* (out/tmp/diag_95.py; ten adults; side by side with the build as it was; all three to hold, or
+the build is put down as it is, not mended to its check):
+(a) in section 88's first six silent-prey trials, still places standing out with the prey out of the frame fall to
+    half or less;
+(b) in the room with three fast prey (two minutes from the room's middle, as the examinations), still places that
+    stand out on a prey stay at 0.8 or more of what they were;
+(c) in the silent-prey trials the state cell's mean falls, and the silent prey is found as often or more.
+If it holds, lives (ten adults, one copy each, `now` against `oms`) with statements written before them.

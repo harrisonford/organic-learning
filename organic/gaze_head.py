@@ -546,6 +546,33 @@ class GazeHead:
             now_s = lambda a, b: room.sample(after, a + win[0], b + win[1], smooth=True, mask=True)  # noqa: E731
             prev_s = lambda a, b: room.sample(prev, a + pw[0], b + pw[1], smooth=True, mask=True)  # noqa: E731
             cm = e.reaff.change(now_s, prev_s, dx, dy, learn_view).reshape(e.cell_dx.shape)
+            om = getattr(self, "oms", None)
+            if om is not None and not neck_busy:
+                # (2026-12-09; docs/RESEARCH_LADDER_PREY.md sections 93-95) `oms`: an object-motion surround. Each site's
+                # seen change is divided by one pooling cell (the retina's polyaxonal amacrine cells; the colliculus's
+                # surround) that takes the mean rectified change of the sites from 8 to 30 degrees around it at the same
+                # step: a thing moving in one place while the rest is still passes; the slip of a head still turning,
+                # which shows at the edges of the surround too, is held down. Object-motion cells are "strongly
+                # suppressed by global image motion, as produced by the observer's head or eye movements" (Baccus et
+                # al. 2008), their input scaled "by at most a factor of 0.49"; the mouse's W3 cells, which end in the
+                # colliculus, see small moving things "only if the background is featureless or stationary" (Zhang et
+                # al. 2012). The cell's activity is its pooled change over its usual level (a running mean of the whole
+                # map's pooled change, 7.2 s: Oelveczky et al. 2007), and the site's change is scaled by one less 0.51
+                # times A / (1 + A). Given: the cells, their ring (its outer edge, 30 degrees, mine), the bound, the time
+                # constant. Absent: the head as it was. While the neck or the body moves the change is cut already.
+                c_ = np.maximum(cm.ravel(), 0.0).astype(np.float32)
+                if om.get("ring") is None:
+                    X_, Y_ = e.cell_dx.ravel(), e.cell_dy.ravel()
+                    D_ = np.hypot(X_[:, None] - X_[None, :], Y_[:, None] - Y_[None, :])
+                    R_ = ((D_ > 8.0) & (D_ <= 30.0)).astype(np.float32)
+                    om["ring"] = R_ / np.maximum(R_.sum(1, keepdims=True), 1.0)
+                S_ = om["ring"] @ c_
+                mS_ = float(S_.mean())
+                om["usual"] = mS_ if om.get("usual") is None else om["usual"] + self.dt / 7.2 * (mS_ - om["usual"])
+                A_ = S_ / (om["usual"] + 1e-9)
+                g_ = 1.0 - 0.51 * A_ / (1.0 + A_)
+                cm = (cm.ravel() * g_).reshape(e.cell_dx.shape).astype(cm.dtype)
+                om["gain_min"], om["gain_mean"] = float(g_.min()), float(g_.mean())  # for reading
             fr = getattr(self, "far", None)
             if fr is not None:
                 # (2026-12-09; docs/RESEARCH_LADDER_PREY.md sections 76-79; Kris: a periphery inside the camera's frame)
