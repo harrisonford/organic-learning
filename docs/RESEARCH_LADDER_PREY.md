@@ -6789,3 +6789,27 @@ for a later cue to feed. **Next for the stride**:
 a cue for what is ahead, the image's size and its growth over the advance felt, which needs cells that read size
 (the larva's retina already sorts by size: Preuss et al. 2014; the toad first by angle, later by size: Ewert &
 Burghagen 1979; section 105). A design with its own check before any build.
+
+## 108. Can the eye see a prey's distance by its image's size, where the gaze rests on it? A check before any design (2026-12-10 08:49)
+
+Nothing in the head was changed; this only reads (out/tmp/diag_108.py, read108.py). Three kept adults (s6 to s8,
+as in 106), learning off, one slow prey, four fresh rooms of three minutes (`Room(9800 + 10 seed + j)`). At steps
+where the eye rests with a prey within 3 degrees of the gaze (one in three such steps), dark-spot cells of eight
+sizes were read at the gaze from the eye's own frame (its grain, some 2.2 pixels a degree; the hunt room has no
+foveal camera): each the mean light of a ring from r to 2r less that of the disc within r (an off-centre
+centre-surround cell), r from 1 to 11.3 degrees, a factor of the square root of two apart; the size of the cell
+that answers most is the size read. 293 readings, the prey 1.4 m away in median.
+| the prey's distance | readings | true angular radius (median) | radius read (median) |
+|---|---|---|---|
+| under 0.7 m | 19 | 6.10 degrees | 5.66 |
+| 0.7 to 1.0 m | 47 | 3.94 | 4.00 |
+| 1.0 to 1.5 m | 96 | 2.75 | 2.83 |
+| 1.5 to 2.2 m | 82 | 1.87 | 2.83 |
+| beyond 2.2 m | 49 | 1.24 | 2.83 |
+Over all readings the size read follows the true size with a rank correlation of 0.47 (the answers' weighted
+centre, 0.17: the strongest cell is the reading). **What it says**: where the gaze rests on a prey, cells that
+read the size of a dark spot tell its distance out to some 1.5 m (three reaches) and are flat beyond, at the
+eye's grain. Unlike the parallax of 106 and 107 it works for a prey straight ahead, where the strides go. A
+distance from size needs the prey's real size; the larva's prey cells are tuned to the angular size of its prey
+at hunting range (an innate given: Bianco et al. 2011; Preuss et al. 2014), the young toad goes by angle and the
+older by size (Ewert & Burghagen 1979). Nothing is built from this yet; the design and its statements next.
