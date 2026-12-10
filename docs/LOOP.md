@@ -5906,3 +5906,13 @@ Still Kris's own:
   figure is now Figure 8. Craig 2002 and Xia & Frey Law 2008 added to the references (checked 2026-12-03,
   REFERENCES_CHECKED.md). The Doc: text, the two references and the image with its caption put in place (eight
   images); synced. The PDF waits for the round of comments.
+- 2026-12-10 18:21 **Kris (after the paper's comments): go on improving stage 2.** **Section 113**: the world whose prey
+  flee, worked out from 112 and not built (scaled by the reach, both hunters would be sensed before the reach; the
+  larva passes by pausing and then striking, and this hunter has no strike of its own: the world would show the
+  scaling chosen, not the stride). It comes back with a strike of the hunter's own. **Section 114** (statements
+  first): does hunting appear with size? The hunter as it stands at 64, 108, 244 and 756 units (the stage-1
+  curve's grids), ten seeds each, every adult raised anew in the room of three fast prey (about 45 minutes), then an
+  hour's hunt with one slow prey (`HUNT_ROOM_SHIFT=6000`, out/bench/orient_hunt32.jsonl). Smoke-tested at 64 and 756
+  units (stage-1 adults). **Running**: `organic-size114-go` (out/tmp/size114_go.sh: at most fourteen at once, a 3 GB
+  floor) starting `organic-size114-u<units>-s<seed>` (out/tmp/size114.sh: raise, then hunt); some four to five
+  hours in all. **Next**: read 114 as lives end.

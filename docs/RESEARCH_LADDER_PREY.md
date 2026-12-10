@@ -7020,3 +7020,40 @@ sources reward a slow approach and then a fast strike. For the larva's own prey 
 stride has little backing in what the prey do: its reasons would lie elsewhere (the strike's precision, the
 binocular zone). Not built yet; a world with such prey would be a third world beside the two (set once from these
 numbers, scaled to the hunter's body by its reach), not a change to the present ones.
+
+## 113. A world whose prey flee: worked out and not built (2026-12-10 18:19)
+
+From section 112's numbers, scaled to this hunter by its reach (the larva's strike distance, about 0.7 mm, to 0.5 m)
+and by its bout's time (the larva's 0.18 s to 0.3 s): a copepod-like prey reacting at 1.6 mm to a larva coming at
+4.5 mm/s gives a threshold, on an approach's speed over the cube of the distance, of about 1.3 (metres, seconds).
+Worked through: the hunter with a fixed stride would be sensed from some 0.9 m, and with the larva's graded stride
+from some 0.65 m, both before the reach (0.5 m); to pass under it at the reach the body would have to be nearly
+still (the larva itself would have to slow to some 0.4 mm/s at its strike distance, which it does: it pauses, then
+strikes fast). This hunter has no strike of its own (the room takes a prey within reach and in the fovea), so in such
+a world both hunters would lose nearly every prey they approach and eat what wanders into reach while the body is
+still, and what the world showed would be decided by the scaling chosen, not by the stride. **Not built.** It comes
+back with a strike of the hunter's own (the larva's capture strike: a fast bout fired when the prey stands in the
+strike zone), a body-side mechanism with its own sources, which the size cells now make possible (they read when a
+prey is near enough).
+
+## 114. Does hunting appear with size? Design and statements (2026-12-10 18:19; before any run)
+
+The frame of the papers is abilities that appear with size (stage 1: orienting by ear appears between 64 and 84
+units and is level from 108 to 756). The hunter so far had one size (244 units). Here the hunter as it stands
+(`state3`, the escape, the tiled size cells, everything of the state2 kind) at four sizes of the stage-1 curve: 64
+units (a map of 4 by 2 sites, 4 direction cells), 108 (8 by 5, 16), 244 (16 by 10, 32, the standard) and 756 (32 by
+20, 64), ten seeds each (6 to 15). Each adult is raised anew in the room of three fast prey, as the hunters' adults
+were (`ROOM=prey PREY_SOUNDING=0.5 SUBUNITS=3 SUB_POOL=max`, `GRID`, `N_DIR`; about 45 minutes; kept as
+`psz<units>_s<seed>`), so that all four sizes have the same code and the same childhood; then each hunts an hour
+with one slow prey in a fresh room set (`HUNT_ROOM_SHIFT=6000`). Nothing in the head or the world is changed.
+*Stated before any run:*
+1. The raising, read by size and reported (each adult's reflex, eye's model and gaze on a buzzing prey in its own
+   examination); every adult hunts whatever it reads.
+2. At 244 and 756 units section 83's statements 1 to 3 hold; at 64 and 108 they are read and reported.
+3. Eaten in the hour: lower at 64 units than at 244 for at least seven seeds of ten (as orienting by ear is absent
+   at 64); 108 and 756 against 244, read with the rank test, no direction stated.
+4. Read by size, no marks: looks at a prey and catches after a look, the stride against the true distance (the size
+   cells read the frame, not the map, so it should not depend on the map's size), bumps, the state cell.
+What would change the plan: if 64 units hunt as well as 244, hunting by sight does not need what orienting by ear
+needs, and the size at which it appears lies lower; if 756 hunts worse in its hour, the larger head needs longer,
+as in stage 1.
