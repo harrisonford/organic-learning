@@ -6856,3 +6856,21 @@ nothing of 107's (which stays off).
 3. Over the hour the stride asked toward a prey follows its distance: rank correlation 0.3 or more pooled, with
    `size` (read beside it for `now`).
 4. What it eats, and the bouts a catch takes, read and reported; no mark. `size` stays if 1 to 3 hold.
+
+### 109, the build check (09:26): holds
+
+Three adults, ten minutes each kind (out/tmp/check109.sh, out/tmp/check109.jsonl, `HUNT_ROOM_SHIFT=4600`): a size
+was read in **0.94 to 1.0** of the bouts asked toward a prey with a stride (mark: half); the stride asked followed
+the true distance with rank correlations of **0.57, 0.74 and 0.58** by adult (mark: 0.3); the median stride toward a
+prey under 0.8 m was 0.045, 0.045 and 0.064 m, beyond 1.5 m 0.128, 0.128 and 0.18 m (shorter near, as stated). With
+`now` the stride is 0.2 m at every distance. Read only: eaten in the ten minutes 11, 11, 11 with `size` against 14,
+18, 13; the store 0.75 to 0.77 against 0.87 to 0.99 (shorter strides near, more bouts to a catch). **Statement 1
+holds; the lives run** (out/tmp/hunt30.sh).
+*Found on the way, for every reading since stage 2a began*: a life is not repeated bit for bit when the machine is
+busy. The same minute of a kept adult, run alone from the shell, gives the same numbers every time, with every code
+version since section 106 (so the builds of 107 and 109 leave the hunter as it stands unchanged, checked so); run
+in units beside many others it sometimes takes another path (one run in four, starting from a difference too small
+to see). It is not Python's hash order (checked under four seeds, and the head holds no sets); something below the
+head sums in an order that depends on the machine's load (not found; the room's sound is the likeliest place).
+The comparisons of this record are between ten adults with rank tests, where it is one more source of noise and no
+bias; a single life cannot be replayed exactly.

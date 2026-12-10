@@ -473,7 +473,7 @@ class GazeHead:
                 kind_ = "gaze" if at_gaze else "far" if far else "wait"
             if kind_ != "wait":
                 turn = b["share"] * bearing
-                go = self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0)
+                go = self._size_stride(self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0), room, loc)
             else:
                 b["calls"]["wait"] += 1  # steps on which the body waited for the eye
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
@@ -482,7 +482,7 @@ class GazeHead:
             if not turn and not go:  # the eye has gone and rests: the body goes where the gaze now points
                 bearing = self.neck_yaw + float(e.yaw)
                 turn = b["share"] * bearing
-                go = self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0)
+                go = self._size_stride(self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0), room, (0.0, 0.0))
                 kind_ = "after"
             b["eye_went"] = False
         rm, own = b.get("roam"), False
@@ -544,7 +544,8 @@ class GazeHead:
             placed_ = (loc is not None and kind_ != "wait") or kind_ == "after"  # a bout a place called (its bearing is known)
             b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far, "b0": float(bearing) if placed_ else None}
             if placed_:
-                b.setdefault("go_log", []).append((float(go), float(bearing)))  # (section 107, for reading) the stride asked
+                sz_ = b.get("size")
+                b.setdefault("go_log", []).append((float(go), float(bearing), None if sz_ is None else sz_.get("last") is not None))  # (sections 107, 109, for reading) the stride asked; was a size read
             if (loc is not None or kind_ == "after") and "calls" in b:
                 b["calls"][kind_] = b["calls"].get(kind_, 0) + 1
 
@@ -563,6 +564,35 @@ class GazeHead:
             return go
         k_ = self._near_read()
         return go if k_ is None else min(go, nr_["share"] / float(nr_["pref"][k_]))
+
+    def _size_stride(self, go, room, loc):
+        """(2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 108-109) `size`: the stride of a bout toward a place from
+        cells that read a dark spot's size there. Off-centre centre-surround cells of eight sizes (the disc's radius 1 to
+        11.3 degrees, a factor of the square root of two apart; the ring from it to twice it), read from the eye's own
+        frame where the place stands (the larva's retina sorts by size: Preuss et al. 2014; Bianco et al. 2011). The
+        size read is that of the cell that answers most, if its answer is above nothing. Each cell's synapse onto the
+        stride carries the distance at which the world's prey shows that size (innate, as the larva's prey cells are
+        tuned to its prey's angular size), and the stride is a tenth of it (0.105: Bolton et al. 2019), never more than
+        given. Given: all of it; nothing learned. Absent: the stride as given."""
+        sz_ = self.trunk.get("size")
+        if not go or sz_ is None or loc is None or getattr(self, "prev", None) is None:
+            return go
+        if sz_.get("grid") is None:
+            gx_, gy_ = np.meshgrid(np.arange(-24.0, 24.01, 0.25), np.arange(-24.0, 24.01, 0.25))
+            rr_ = np.hypot(gx_, gy_).ravel()
+            sz_["grid"] = (gx_.ravel(), gy_.ravel(), [rr_ <= r for r in sz_["r"]], [(rr_ > r) & (rr_ <= 2.0 * r) for r in sz_["r"]])
+        GX_, GY_, D_, R_ = sz_["grid"]
+        pw_ = self.prev_win
+        img_, in_ = room.sample(self.prev, GX_ + pw_[0] + float(loc[0]), GY_ + pw_[1] + float(loc[1]), smooth=True, mask=True)
+        ans_ = [float(img_[R_[q] & in_].mean() - img_[D_[q] & in_].mean()) if (R_[q] & in_).any() and (D_[q] & in_).any() else 0.0 for q in range(len(sz_["r"]))]
+        k_ = int(np.argmax(ans_))
+        sz_["asked"] = sz_.get("asked", 0) + 1
+        if ans_[k_] <= 0.0:
+            sz_["last"] = None
+            return go
+        sz_["read"] = sz_.get("read", 0) + 1
+        sz_["last"] = float(sz_["R"] / np.tan(np.radians(sz_["r"][k_])))  # the distance this size means (for reading too)
+        return min(go, sz_["share"] * sz_["last"])
 
     def old_reflex(self):
         """The head as it was through 2026-12-04 (for comparison): three-point motion detectors, the reflex taught only

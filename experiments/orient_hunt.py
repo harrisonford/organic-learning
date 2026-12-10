@@ -83,6 +83,8 @@ def _near_rows():
         a = np.array(rd)
         out["near_read_vs_true (rho, n)"] = [round(float(spearmanr(a[:, 0], a[:, 1])[0]), 3), len(rd)]
         out["near_read_median_by_true (under 0.8, 0.8-1.5, over 1.5 m)"] = [round(float(np.median(a[(a[:, 1] >= lo) & (a[:, 1] < hi), 0])), 2) if ((a[:, 1] >= lo) & (a[:, 1] < hi)).sum() else None for lo, hi in ((0, 0.8), (0.8, 1.5), (1.5, 99))]
+    if NEARLOG.get("size_read"):
+        out["size_read_in_bouts_toward_prey (share, bouts)"] = [round(NEARLOG["size_read"][0] / max(NEARLOG["size_read"][1], 1), 3), NEARLOG["size_read"][1]]
     g = [(s, t) for s, t in NEARLOG["go"] if s > 0]
     if len(g) >= 10:
         a = np.array(g)
@@ -99,6 +101,9 @@ if kind != "floor":
         h.trunk["touch"] = 2.0
     if os.environ.get("HUNT_NEAR") == "1":  # (section 107) the near cells, and the stride read from them
         h.trunk["near"] = {"pref": 0.25 * np.sqrt(2.0) ** np.arange(9), "width": 3.0, "tau": 1.0, "share": 0.105, "a": np.zeros(9), "watch": None}
+    if os.environ.get("HUNT_SIZE") == "1":  # (section 109) the size cells, and the stride read from them
+        from organic.prey_room import PREY as _PREY
+        h.trunk["size"] = {"r": 1.0 * np.sqrt(2.0) ** np.arange(8), "R": float(_PREY["radius"]), "share": 0.105}
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
@@ -222,12 +227,14 @@ for a in AGES:
                     NEARLOG["reads_off_prey"] += 1
                 else:
                     NEARLOG["read"].append((r_, t_))
-            for g_, br_ in h.trunk.pop("go_log", []):
+            for g_, br_, sr_ in h.trunk.pop("go_log", []):
                 t_ = _prey_at(room, br_)
                 if t_ is None:
                     NEARLOG["go_off_prey"] += 1
                 else:
                     NEARLOG["go"].append((g_, t_))
+                    if sr_ is not None and g_ > 0:  # (section 109) bouts toward a prey with a stride: was a size read?
+                        NEARLOG.setdefault("size_read", [0, 0]); NEARLOG["size_read"][0] += int(sr_); NEARLOG["size_read"][1] += 1
         # (section 66) the eye held by a place inside its fixation zone with no prey within 10 degrees of the gaze
         lc_ = getattr(h.eye, "locus", None)
         if lc_ is not None and abs(lc_[0]) <= h.eye.fovea and abs(lc_[1]) <= h.eye.fovea:

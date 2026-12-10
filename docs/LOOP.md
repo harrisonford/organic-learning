@@ -5837,3 +5837,15 @@ Still Kris's own:
   unchanged (out/tmp/same107.py: the same minute to the sixth decimal before and after). **Running**: hunt29
   (about 09:00). **Next**: read 103; then a design for a cue to what is ahead (cells that read the image's size,
   and its growth over the advance felt), with its own check first.
+- 2026-12-10 09:28 **103 read**: holds among three fast prey (store, nothing unlearned, holds 1.4 s at most; heading
+  away 144 of 144, `now` 156 of 336; bumps 1.4 against 3.5 a minute, ten of ten fewer; eaten 102 against 99.5, p =
+  0.36); PUBLISH says it over two worlds. **Section 108** (a check before design): dark-spot cells of eight sizes at
+  the gaze, read from the eye's frame, tell a prey's size, so its distance, out to 1.5 m, straight ahead too.
+  **Section 109** (design, statements first; `HUNT_SIZE=1`, organic/gaze_head.py `_size_stride`): the stride a tenth
+  of the distance the size read means for the world's prey (innate, as the larva's prey cells). Build check holds
+  (a size read in 0.94 to 1.0 of bouts toward a prey; stride against true distance 0.57 to 0.74 by adult; shorter
+  near); it ate less in the ten minutes (11, 11, 11 against 14, 18, 13), read only. Found: a life is not replayed
+  bit for bit on a busy machine (one run in four takes another path; not the hash order; alone from the shell every
+  code version gives the same minute, so 107's and 109's builds leave the default unchanged). **Running**:
+  `organic-hunt30-<now|size>-s6..15` (out/tmp/hunt30.sh, out/bench/orient_hunt30.jsonl, `HUNT_ROOM_SHIFT=5000`, from
+  09:27, about 10:40). **Next**: read 109's statements 2 to 4.
