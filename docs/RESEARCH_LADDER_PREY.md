@@ -6143,3 +6143,37 @@ that answer to a thing moving in one place only when it moves otherwise than the
 (Oelveczky, Baccus & Meister 2003; the rule the far cells already have, 81). **Next**: that literature read for
 the fine map (which retinal cells feed the colliculus and the tectum; how strongly a slip of the whole picture
 holds them down; whether the larva has them), then a design with statements. Nothing built tonight without it.
+
+## 94. The retina's object-motion cells: the literature, and whether the map's surround tells false from real (2026-12-09 21:09; a reading before any design)
+
+A search agent ([V] read on the source page; [V*] abstract or snippet; [S] synthesis).
+- **The rule**: object-motion-sensitive ganglion cells "respond sensitively to differential motion between the
+  receptive field center and surround … but are strongly suppressed by global image motion, as produced by the
+  observer's head or eye movements" (Baccus et al. 2008, 10.1523/JNEUROSCI.4206-07.2008 [V]); a centre's motion
+  counts "only if the wider surround moves with a different trajectory" (Oelveczky, Baccus & Meister 2003 [V*]).
+  Spiking "almost completely suppressed by global motion"; below threshold the depolarisation falls to 0.45 of its
+  value; in their model the inhibition scales the bipolar cells' output "by at most a factor of 0.49" [V]: **a
+  gain, at most halved, not a subtraction**. The pooling amacrine cells reach over more than 3 mm and act within
+  about 25 ms [V]. Only a surround moving in step with the centre (the same timing) silences it [V].
+- **Into the colliculus**: the mouse's W3 cells see small moving things "only if the background is featureless or
+  stationary"; global motion halves their excitation; on films taken from a moving rat's head "none fired a single
+  spike in 250 s" (Zhang et al. 2012 [V]); they end in the colliculus's most superficial layer (Kim et al. 2010;
+  Ellis et al. 2016 [V]); an amacrine type cancels their answer to global but not local motion (Kim &
+  Kerschensteiner 2017 [V]). In the colliculus itself a surround moving the same way shrinks the answer in 83 cells
+  of a hundred, about by half, "to detect object motion … and distinguish it from self-induced global motion"
+  (Barchini et al. 2018 [V]).
+- **The larva**: the tectum's superficial inhibitory cells answer the full screen and not small bars (Del Bene et
+  al. 2010 [V]); tectal fields are mostly small-size selective (Wang et al. 2020 [V*]); no retinal object-motion
+  cell was found for it, and no test of a small object during whole-field motion [S].
+- Sharp et al. 2025 give no mechanism for the colliculus's silence to compensatory movements; they point to the
+  retina's input being stabilised [V].
+**Before any design, a reading**: an object-motion surround can only tell false from real here if, at the same
+step, the wide surround of a false place changes more than that of a real one. In this sparse room (walls and a
+few pieces of furniture) the slip may show at one edge only, and then no pooled surround sees it (the far cells'
+first rule failed for that reason, 81). *The reading* (out/tmp/diag_94.py; as section 93, adding at each still
+place that stands out the surround from 8 to 30 degrees around it: its mean change against the centre's, against
+the map's level, its largest change, and the share of its sites changing at all).
+*Expected before the reading:* 1. The surround's mean change, as a share of the centre's, is at least twice as
+large at false places as at real ones (medians). 2. The share of the surround's sites changing is larger at false
+places. If 1 holds, a surround gain (at most halving, from the retina) is the design to state next; if it fails,
+no pooled surround can tell them apart in this room, and that is said.
