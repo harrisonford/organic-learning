@@ -1405,3 +1405,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   set (eight of ten adults less; p = 0.021 and 0.035, two-sided). **May be said**: the cell was rebuilt from its
   source and the hunter keeps living with it (store, nothing unlearned, no long holds on nothing, in both room
   sets). **Not to be said**: that the rebuilt cell makes the hunter eat more. (The 23:54 p was two-sided.)
+- **2026-12-10 03:07 (prey record 99 (b)).** *Stage 2a, the state cell from its source, three fast prey*: **may
+  be said**: with the state cell rebuilt from the larva's exploitation state the hunter eats as much as before
+  among three fast prey (median 96.5 against 97.0 an hour, ten adults; the mark stated before, nine tenths, met)
+  and keeps living (store, nothing unlearned, no long holds on nothing). Over section 99: it costs the hunter
+  nothing measured in two worlds and three room sets. **Not to be said**: that it makes the hunter eat more.

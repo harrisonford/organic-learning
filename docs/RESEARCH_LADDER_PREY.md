@@ -6426,3 +6426,24 @@ on; catches, the state cell and the travel minute by minute (out/tmp/diag_100.js
 4. (b) Learning: the deficit with learning off is set beside the deficit with learning on; if it lies in learning,
    it is smaller with learning on.
 These are readings, not marks for the cell: `state3` stays the state cell whatever they say.
+
+### 99 read, (b) three fast prey (03:07): no loss; statements 2 and 3 hold
+
+Ten adults, one copy a kind, an hour among three fast prey (out/bench/orient_hunt26.jsonl).
+| adult | s6 | s7 | s8 | s9 | s10 | s11 | s12 | s13 | s14 | s15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| eaten, `now` | 104 | 90 | 95 | 122 | 93 | 109 | 95 | 99 | 76 | 100 |
+| eaten, `state3` | 111 | 99 | 90 | 97 | 96 | 102 | 85 | 89 | 105 | 85 |
+- **Statement 2 holds**: `state3`'s median 96.5 against `now`'s 97.0 (the mark was 87.3); more for four, less
+  for six; signed-rank one-sided p = 0.79 for more and 0.22 for less. Where prey are many, the two cells feed the
+  hunter alike.
+- **Statement 3 holds**: the store 0.92 to 1.00 at the hour, never empty; the reflex with the neck alone 0.83 to
+  0.98 and the eye's model 0.91 to 0.94, ten of ten; the longest hold on nothing 1.4 s.
+- Here the state stays high in both (`state3` 0.90 to 0.94 over the examinations, `now` 0.93 to 0.99): with a catch
+  every half minute the source's state is held on, as it is in a place that pays. In the two-minute examinations
+  `state3` catches a little more with both senses (1.91 against 1.69 a minute; seven more, three less; two-sided
+  p = 0.14), so the examinations' lean in "99 read (a)" is not seen here.
+**What stands for section 99.** `state3` stays the state cell, its checks hold in three room sets and two worlds.
+What it does to the eating: more in one room set where prey are scarce, the same direction short of the mark in
+another, alike where prey are many. Said: it costs the hunter nothing measured. Not said: that it makes it eat
+more. Section 100 reads the examinations' disagreement.
