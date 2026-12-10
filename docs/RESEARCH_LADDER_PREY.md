@@ -6727,3 +6727,42 @@ blind beyond. That is what the sources give the larva (section 104: the advance 
 within some four strike-zone lengths; beyond, more bouts, not longer). Read through the map's place alone (a), the
 map's error (some 3 degrees) is as large as a bout's parallax (some 3 degrees), and the sense is weaker.
 Nothing is built from this yet; the design and its statements come next (section 107).
+
+## 107. A sense of what is near, from the body's own advance, and the stride read from it: design and statements (2026-12-10 08:21; before code)
+
+From sections 104 to 106: the advance of a bout should follow the prey's distance where the animal can tell it,
+and the head can tell near from far by the shift of a place over its own advance, read where the eye has come to
+rest on the place again. One option of the body (`near`, `HUNT_NEAR=1`; absent: the body as it stands).
+- **The near cells (given: the cells, their preferences, their tuning's width, their fall).** Nine cells, each
+  preferring a nearness (0.25 to 4 per metre, a factor of the square root of two apart: 4 m to 0.25 m, the room's
+  open floor). After a bout that a place called, the cells read the place's bearing from the body's midline before
+  the bout (the neck's and eye's positions and the place on the map) and again at the first step, within a second
+  and before another bout, at which the eye rests on a place inside its fixation zone; with the turn and advance
+  felt, each cell answers how well the room bearing's shift matches the shift its nearness foretells for that
+  advance at that bearing (the cells that combine image motion with the animal's own movement: Nadler et al. 2008;
+  the mantis's parallax against its neck's sense: Kral 2012): a Gaussian of the difference, its width 3 degrees
+  (the map's own error read in 106). The answers add to what the cells hold, which falls with a time of a second
+  (the larva's interval between bouts). A bout with no advance, or straight at the place, foretells no shift at any
+  nearness: every cell answers alike and nothing stands out.
+- **What stands out.** The near cells are read as the map is: the strongest stands out when it is above four
+  times their median and a twentieth (the map's own test, unchanged); then the distance it prefers is the
+  distance read. Else nothing near is read.
+- **The stride read from it.** A bout toward a place carries, as now, a stride only when the place is within 30
+  degrees of the midline (still mine); its size is the body's stride (0.2 m), unless a distance is read: then a
+  tenth of that distance (0.105, the larva's share a bout: Bolton et al. 2019), never more than the body's stride.
+  Beyond what can be read, the bouts are the largest, more of them (the larva's, section 104).
+- **Mine, set once**: the read only at the eye's rest within a second; the nine preferences; the gate of 30
+  degrees, as before. Nothing is learned anew; the read scale is short (106: a prey at 0.6 m read near 0.35 m), so
+  the strides near are shorter than the source's share would give, and that is reported, not tuned.
+*Stated before any code runs:*
+1. **Build check** (three adults, s6 to s8, ten minutes each kind, one slow prey, fresh rooms): pooled over the
+   readings at which a distance stood out, the distance read follows the true distance of the prey nearest the
+   place read (rank correlation 0.4 or more; 106 by formula: 0.61), and a distance stands out in at least a fifth
+   of readings; the stride asked for bouts toward a prey under 0.8 m is shorter, in median, than toward a prey
+   beyond 1.5 m. If it fails, the build is mended to its source or not run; no number is moved to a result.
+2. **Lives**, if 1 holds: ten adults, `now` (the hunter as it stands, the escape on) and `near`, an hour, one slow
+   prey, a fresh room set: section 83's statements 1 to 3 hold for `near`.
+3. Over the hour the stride asked toward a prey follows its distance: rank correlation 0.3 or more pooled with
+   `near` (read beside it for `now`, whose stride is one size).
+4. What it eats, and the bouts a catch takes, read and reported; no mark. The larva's hunt is some five bouts;
+   shorter strides near make more bouts. `near` stays if 1 to 3 hold, whatever it eats.
