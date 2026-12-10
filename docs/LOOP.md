@@ -5791,7 +5791,7 @@ Still Kris's own:
   holds (28 of 28 both readings; `now` 0.42 and 0.37). **Running**: `organic-hunt28-<now|touch>-s6..15` (an hour,
   one slow prey, HUNT_ROOM_SHIFT=3000, out/tmp/tick0605.sh, about 07:10). **Next**: read them against 102's
   statements 2 to 4 (out/tmp/read99.py reads the life rows; the touch fields by hand).
-- 2026-12-10 07:33 **102 read**: holds. `touch` keeps living (store 0.68 or more, nothing unlearned, holds 1.3 s at
+- 2026-12-10 07:27 **102 read**: holds. `touch` keeps living (store 0.68 or more, nothing unlearned, holds 1.3 s at
   most, ten of ten); after a one-sided bump the next turn went away 330 of 330 (the escape's own count), the heading
   two seconds on 328 of 330 against 247 of 774 with `now` (without it the body turns back toward the edge more often
   than not); bumps 3.2 a minute against 9.0 (ten of ten fewer, p = 0.002); eaten 56.5 against 59 (p = 0.41), read

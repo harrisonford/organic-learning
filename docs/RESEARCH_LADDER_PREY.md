@@ -6599,7 +6599,7 @@ and the touch fields pooled by hand).
 hunter, and `now` names `state3` with it. Still mine, unchanged: the one-sidedness (one cell at least twice the
 other), the escape's form (a full turn, no stride), and that a head-on touch leaves the side to the pair.
 
-## 103. The escape from a touch among three fast prey: statements (2026-12-10 07:30; before the runs)
+## 103. The escape from a touch among three fast prey: statements (2026-12-10 07:27; before the runs)
 
 Section 102 read the escape in one world. The same hunters with and without it among three fast prey (the world of
 sections 83 and 99 (b)), a fresh room set (`HUNT_ROOM_SHIFT=4000`), an hour, ten adults each kind (`now` is
