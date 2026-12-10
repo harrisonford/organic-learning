@@ -1,12 +1,5 @@
 # Exploring Emergent Intelligence through Organic Learning
 
-**Draft 2 of the emergence paper, 2026-12-10, for the team's comments and edits (in the Google Doc: comment or
-suggest there). Not for circulation outside the team.** Every number was run again on the standard head of
-2026-12-06, the headline numbers on ten lives and more; sets that stand on three lives are said so where they
-appear. The frame (section 1's last two paragraphs) begins the ladder with prey and need; the knobs are section 6.
-The dated record is docs/EXPERIMENT_ORIENTING.md and docs/PAPER_DATA_V2.md; what may be claimed is kept in
-docs/PUBLISH.md.
-
 ## Abstract
 
 The strongest AI systems today are trained: a loss names the ability and gradients flow back through every layer.
