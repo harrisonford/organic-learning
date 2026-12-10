@@ -6237,3 +6237,38 @@ object-motion surround) each take away part of them (the ones at the gaze; a qua
 search. What is left to read is the state cell's trigger itself: in the larva the exploitation state comes and goes
 with no prey (89), while here any place that stands out holds it. That is a question of biology first (put to the
 neuroscience loop on 2026-12-08, now with these numbers), not a parameter to set.
+
+## 96. What starts, keeps and ends the larva's exploitation state: the literature (2026-12-09 21:54; nothing built)
+
+A search agent ([V] read on the page; [V*] abstract, slides or press; [S] synthesis). Marques et al. 2020 (Nature,
+10.1038/s41586-019-1858-z) has no open copy that could be fetched (an author manuscript on Harvard's repository
+refused automated reading); its figure legends were read.
+- **The model** (Extended Data Fig. 7 [V]): "Spontaneous and stimulus-evoked trigger events are represented by delta
+  functions with variable (integrated) amplitudes"; "the spontaneous trigger events arrive according to a Poisson
+  process during exploration state"; "each delta function causes the trigger signal to undergo an impulsive rise,
+  followed by rapid exponential decay"; "the state signal integrates the trigger signal, and then undergoes a slow
+  linear decay back to baseline"; "exploitation state corresponds to the time intervals when the state signal is
+  elevated above baseline"; the triggers' amplitudes are "exponentially distributed", which "effectively determines
+  the duration of the ensuing exploitation state". Fitted on 14 states of 10 minutes or more: "α = 1.5, β = 0.1
+  min−1, and γ = 1.3 min−1" [V]; the trigger signal decays at rate γ (slides [V*]: a time constant of some 46 s [S]);
+  β is most likely the state's linear fall and α the trigger's gain onto it [S]. **Not read**: the spontaneous rate,
+  the amplitudes' mean, the equations.
+- **Durations**: "about 5 to 8 minutes … it shoots up to a really high level and slowly winds down, like the
+  discharging of a battery" (Robson, press [V*]); the raphe's state cells' peak activity "correlate[s] with the
+  duration of exploitation state" [V].
+- **What triggers it**: spontaneous events; a whole-field event (light after ten minutes of darkness triggered it in
+  9 of 9 fish [V*]); a catch gives "a weak activation of the trigger network and a brief increase in dorsal raphe
+  state activity", read as a way "to prolong the exploitation state in an advantageous environment" [V*]; it comes
+  and goes "in the absence of prey" and is "not modulated by starvation" [V]. The trigger network's cells lie mostly
+  in the ventrolateral habenula [V*].
+- **What drives the raphe elsewhere**: the visual motion the larva's own swims make, little that it does not make
+  (Kawashima et al. 2016 [V*]); a brief water flow (Yokogawa et al. 2012 [V*]); a startling sound (Pantoja et al.
+  2016 [V*]); darkness (Cheng et al. 2016 [V*]); hunger (Filosa et al. 2016, via a review [V*]). **No source found in
+  which the raphe answers the sight of prey** [S].
+**What it says for the hunter's state cell** (built in sections 56 to 59 as excited by the map whenever a place
+stands out, rising in a second and falling over two minutes): the source's state is not held up by what is seen; it
+is set by discrete triggers (spontaneous, or a whole-field event, or weakly a catch), integrates them through a
+fast-decaying trigger signal (46 s), and falls linearly for minutes. Built that way, the false places of 90 to 95
+would not hold it at all. Given and known: the form, α, β, γ, durations of minutes, a catch as a weak trigger. Not
+known: the spontaneous rate, the amplitudes' mean, how the state scales the bouts. That is too much unknown to set
+tonight without fitting; the design (section 97) states first which numbers come from where.

@@ -5730,3 +5730,9 @@ Still Kris's own:
   dynamics from its source (Marques et al. 2020: the exploitation state comes and goes with no prey, by trigger
   events and the raphe's persistence; a search agent for the paper's model and numbers), then a design with
   statements; the question is also in the neuroscience inbox with the numbers.
+- 2026-12-09 21:54 **96** (literature): the larva's exploitation state (Marques et al. 2020, legends read) is set by
+  discrete triggers (spontaneous at a Poisson rate, a whole-field event, weakly a catch), integrated through a trigger
+  signal that falls in some 46 s, and falls linearly over minutes (5 to 8); the raphe answers the larva's own
+  swims' visual motion, flow, sound, darkness, hunger, and no source has it answer the sight of prey. The hunter's
+  state cell (held by any place that stands out) is not that. **Next**: section 97, the state cell redesigned from
+  the source as an option, with which numbers are the source's and which are mine stated before any code.
