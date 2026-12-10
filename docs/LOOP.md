@@ -5873,3 +5873,9 @@ Still Kris's own:
   build time only) is in the team folder; the older PDFs marked ANTERIOR and moved to the folder's subfolder of old
   PDFs (none trashed). **Next for the paper**: read the colleagues' comments and edits from the Doc into the draft,
   then the last PDF.
+- 2026-12-10 12:34 **Kris: his two colleagues are co-authors of the paper of stage 1.** The author line (three
+  names) is in the Google Doc and set at build time only (docs/paper/build_emergence.py now takes several names in
+  `AUTHOR`, separated by ";"); no names in the repository. The statement on the use of AI no longer says "one
+  author": the first author set the questions and the direction, the authors are responsible for the claims (no
+  roles invented). The Doc is in sync with the draft; the PDF with the three names is in the team folder, the one
+  of 12:25 marked ANTERIOR beside the other old PDFs.

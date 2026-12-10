@@ -29,6 +29,8 @@ tmp = os.path.join(ROOT, "out", "paper", "emergence_draft.md")
 open(tmp, "w", encoding="utf-8").write(md)
 dst = os.path.join(ROOT, "out", "paper", "emergence_draft.pdf")
 cmd = ["pandoc", tmp, "-o", dst, "--pdf-engine=pdflatex", "-V", "geometry:margin=2.3cm", "-V", "fontsize=10.5pt", "-V", "colorlinks=true",
-       "-M", f"title={title}", "-M", f"author={os.environ.get('AUTHOR', '')}", "-M", "date=Draft 2, 2026-12-10"]
+       "-M", f"title={title}", "-M", "date=Draft 2, 2026-12-10"]
+for a in [x.strip() for x in os.environ.get("AUTHOR", "").split(";") if x.strip()]:  # AUTHOR: names separated by ";", set at build time only
+    cmd += ["-M", f"author={a}"]
 print(subprocess.run(cmd, capture_output=True, text=True).stderr[-1500:])
 print("written", dst, os.path.getsize(dst) // 1024, "kB")
