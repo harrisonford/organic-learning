@@ -57,13 +57,15 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot c
     h.spot = {}
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
-LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0}
+LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0}
 if kind != "floor":
     h.grow_body(learn=kind != "weak", roam=kind in ("roam", "lead", "after", "state", "state2"), lead=kind in ("lead", "after", "state", "state2"), after=kind == "after", state=kind in ("state", "state2"), rhythm=kind == "state2")  # lead: roam, and the eye goes first (section 54)
     if os.environ.get("HUNT_NEED_BODY") == "1":  # (section 65) the need cell's two synapses onto the body's own bouts
         h.trunk["need_w"] = {"pace": 1.0, "stride": 1.0}
     if os.environ.get("HUNT_STATE3") == "1" and h.trunk.get("state") is not None:  # (section 97) the state cell from its source
         h.trunk["state"]["src"] = {"T": 0.0, "S": 0.0, "a": 0.56, "every_min": 6.5, "half": 0.58}
+    if os.environ.get("HUNT_TOUCH") == "1":  # (section 102) the crossed path from the touch cells onto the side pair
+        h.trunk["touch"] = 2.0
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
@@ -155,6 +157,7 @@ def exam(stage, clamp=None, senses=3):
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
                "bumps_per_min": round(c["bumps"] / mins, 1), "own_bouts_per_min": round(c.get("ownb", 0) / mins, 1),
+               "touch_turns_away_in_life (share, bumps)": ([round(h.trunk["touch_turns"][0] / h.trunk["touch_turns"][1], 3), h.trunk["touch_turns"][1]] if (h.trunk is not None and h.trunk.get("touch_turns") and h.trunk["touch_turns"][1]) else None),  # (section 102)
                "own_turns_same_side (share, pairs)": [round(c.get("ts", 0) / c["tp"], 3) if c.get("tp") else None, c.get("tp", 0)], "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
                "body_gains (turn, advance)": [round(float(x), 3) for x in h.trunk["W"]] if h.trunk is not None else None, "body_lessons": h.trunk["lessons"] if h.trunk is not None else None, "own_bouts": h.trunk.get("own") if h.trunk is not None else None, "calls_in_exam": c["calls"] or None,
                "still_prey_at_gaze_marked": [round(c["still"][1] / c["still"][0], 3) if c["still"][0] else None, c["still"][0]],
@@ -186,7 +189,7 @@ for a in AGES:
         elif not getattr(room, "bout_on", False):
             hold_ = 0
         LIFE["longest_hold_on_nothing_s"] = max(LIFE["longest_hold_on_nothing_s"], hold_ * DT)
-    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts
+    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts; LIFE["bumps"] += room.bumps
     age = a
     exam(f"after {a:g} min")
 if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard", "rests"):  # the need held high and low in the same adult (both senses)

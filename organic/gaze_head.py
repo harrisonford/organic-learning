@@ -317,10 +317,17 @@ class GazeHead:
         if b["move"] is not None:
             b["move"]["turned"] += turn
             b["move"]["went"] += went
+            tch_ = getattr(room, "touch", (0.0, 0.0))  # (section 102, for reading) the touch felt over the bout
+            b["move"]["tl"] = b["move"].get("tl", 0.0) + tch_[0]
+            b["move"]["tr"] = b["move"].get("tr", 0.0) + tch_[1]
             if not room.bout_on:  # the bout is over: the command that was sent is what a movement this large should call for
                 m, b["move"] = b["move"], None
                 if b.get("roam"):  # was it stopped by something in the way? (felt; the next bout of its own turns away)
                     b["away"] = (b.get("away") or float(self.rng.choice([-1.0, 1.0]))) if room.bumped else 0.0
+                    # (section 102, for reading) the touch's side: left (+1) or right (-1) when one cell had at least
+                    # twice the other over the bout, else none (head-on)
+                    tl_, tr_ = m.get("tl", 0.0), m.get("tr", 0.0)
+                    b["touched"] = (1.0 if tl_ >= 2.0 * tr_ and tl_ > 0 else -1.0 if tr_ >= 2.0 * tl_ and tr_ > 0 else 0.0) if room.bumped else 0.0
                 if learn and b["learn"]:
                     if abs(m["turned"]) > 2.0:
                         b["W"][0] += 0.1 * (m["C"][0] - b["W"][0] * m["turned"]) / m["turned"]
@@ -373,8 +380,12 @@ class GazeHead:
             sp_, rg_ = gen["pair"], self.rng
             L_, R_, aL_, aR_ = sp_
             k_ = self.dt / 0.1
-            L_ = max(0.0, L_ + k_ * (-L_ + max(0.0, 1.0 - 2.0 * R_ - aL_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
-            R_ = max(0.0, R_ + k_ * (-R_ + max(0.0, 1.0 - 2.0 * L_ - aR_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            # (2026-12-10; sections 101-102) the crossed path from touch: each touch cell excites the opposite cell of
+            # the pair, as strongly as the pair's own crossed inhibition (2, given, set once). `trunk["touch"]`; absent: none.
+            tw_ = b.get("touch")
+            tl_, tr_ = getattr(room, "touch", (0.0, 0.0)) if tw_ else (0.0, 0.0)
+            L_ = max(0.0, L_ + k_ * (-L_ + max(0.0, 1.0 - 2.0 * R_ - aL_ + (tw_ or 0.0) * tr_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
+            R_ = max(0.0, R_ + k_ * (-R_ + max(0.0, 1.0 - 2.0 * L_ - aR_ + (tw_ or 0.0) * tl_)) + 0.05 * np.sqrt(self.dt) * float(rg_.normal()))
             aL_ += self.dt / 8.0 * (-aL_ + 1.5 * L_)
             aR_ += self.dt / 8.0 * (-aR_ + 1.5 * R_)
             gen["pair"] = [L_, R_, aL_, aR_]
@@ -456,6 +467,10 @@ class GazeHead:
                 go = go * need_stride
                 if b.get("away"):  # the last bout was stopped: a full turn and no stride, the same way until a bout goes through
                     turn, go = 60.0 * (gen["side"] if gen is not None else b["away"]), 0.0  # (section 82) with `gen`: to the side the pair holds
+                    if b.get("touched"):  # (section 102, for reading) did it turn away from the touched side?
+                        tt2_ = b.setdefault("touch_turns", [0, 0])
+                        tt2_[0] += int(np.sign(turn) == -b["touched"]); tt2_[1] += 1
+                        b["touched"] = 0.0
                 elif abs(turn) >= 10.0:  # (for reading) consecutive own turns of 10 degrees or more: to the same side?
                     sg_ = 1.0 if turn > 0 else -1.0
                     if b.get("tlast") is not None:

@@ -51,6 +51,7 @@ class HuntRoom(PreyRoom):
         self.brng = np.random.default_rng(seed + 9_300)  # the body's own stream of chance
         self._plan, self._k, self._rest = None, 0, 0  # the bout running (its steps), the step it is at, steps of rest left
         self.felt, self.bout_on, self.bumped, self._moved = (0.0, 0.0), False, False, False
+        self.touch = (0.0, 0.0)  # (section 102) the two touch cells, left and right, at this step
         self.bouts, self.travel, self.turned, self.bumps = 0, 0.0, 0.0, 0
         super().__init__(seed=seed, reach=reach, **kw)
         lo, hi = np.array([self.spawn_margin] * 2), np.array([ROOM[0] - self.spawn_margin, ROOM[1] - self.spawn_margin])
@@ -84,6 +85,7 @@ class HuntRoom(PreyRoom):
         return self.felt
 
     def _move_body(self):
+        self.touch = (0.0, 0.0)
         if self._plan is None:
             self._rest = max(0, self._rest - 1)
             self.felt, self.bout_on = (0.0, 0.0), False
@@ -97,6 +99,12 @@ class HuntRoom(PreyRoom):
         if not np.array_equal(p, q):
             self.bumps += 1
             self.bumped = True  # felt: this bout was stopped at the floor's edge
+            # (2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 101-102) felt as a touch with a side: the push into the
+            # edge has a bearing from the body's midline (left positive); two touch cells, one a side, each covering its
+            # side and the front (a side's whiskers or antennae reach forward). A head-on push excites both alike.
+            d_ = p - q
+            b_ = (np.degrees(np.arctan2(d_[1], d_[0])) - self.heading + 180.0) % 360.0 - 180.0
+            self.touch = (max(0.0, float(np.cos(np.radians(b_ - 45.0)))), max(0.0, float(np.cos(np.radians(b_ + 45.0)))))
         went = float(np.linalg.norm(q - self.head[:2]))
         self.head[:2] = q
         self.felt, self.bout_on = (dth, went), True

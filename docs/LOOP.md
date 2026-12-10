@@ -5776,3 +5776,11 @@ Still Kris's own:
   after a touch, innate or learned, and its circuit (larval zebrafish, rodents' whiskers, insects, C. elegans),
   for the turn at the edge, still a rule of mine (organic/gaze_head.py `_body_before`: a bumped bout makes the
   next own bout turn to a side chosen at random).
+- 2026-12-10 05:54 **100 read**: the two-minute examinations' lean was a short examination's noise (its sign changes
+  between room sets; in ten-minute runs the two cells catch alike, p = 0.92; the diagnostic's first two minutes
+  reproduce the examination exactly). The third room set ate more with `state3` again (eight of ten, p = 0.004),
+  reported only; PUBLISH says the direction over three room sets and not the claim. **Section 101** (literature)
+  and **102** (statements first): the edge felt as a touch with a side (two touch cells in organic/hunt_room.py,
+  `room.touch`), a crossed path onto the side pair (weight 2, `HUNT_TOUCH=1`, `trunk["touch"]`); counters for
+  reading (`touch_turns`, the life's bumps). **Running**: the build check, `organic-check102-<now|touch>-s6..8`
+  (ten minutes, out/tmp/tick0607.sh, out/tmp/check102.jsonl, about 06:25). **Next**: statement 1, then the lives.
