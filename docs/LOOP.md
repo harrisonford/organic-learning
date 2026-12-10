@@ -5770,7 +5770,7 @@ Still Kris's own:
   measured, its gain where prey are scarce is not said (PUBLISH). **Running**: all twenty of
   `organic-hunt27-<now|state3>-s6..15` (s6 to s8 from 03:00, the rest from 03:07; each life then its long
   examination, out/tmp/diag_100.jsonl; about 04:50). **Next**: read section 100's statements on them.
-- 2026-12-10 04:10 Pulled; inboxes unchanged; all healthy (6.0 GB available). hunt27 in its hour (120 rows of
+- 2026-12-10 04:07 Pulled; inboxes unchanged; all healthy (6.0 GB available). hunt27 in its hour (120 rows of
   twenty lives; the long examinations follow in each unit, about 05:15). A literature search is out (generic
   queries, no memory writes) on what a body does after it runs into something: the side and size of the turn
   after a touch, innate or learned, and its circuit (larval zebrafish, rodents' whiskers, insects, C. elegans),

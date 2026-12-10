@@ -6447,3 +6447,37 @@ Ten adults, one copy a kind, an hour among three fast prey (out/bench/orient_hun
 What it does to the eating: more in one room set where prey are scarce, the same direction short of the mark in
 another, alike where prey are many. Said: it costs the hunter nothing measured. Not said: that it makes it eat
 more. Section 100 reads the examinations' disagreement.
+
+## 101. The turn after a touch: what the sources say (2026-12-10 04:37; literature before any design)
+
+The turn at the edge is still a rule of mine (organic/gaze_head.py `_body_after`): a bout stopped at the floor's
+edge makes the next own bout a full 60-degree turn with no stride, to the side the side pair holds, until a bout
+goes through. The touch's side plays no part. A search agent read the sources (generic queries; R: the number
+read in the paper itself, A: the abstract only, S: a secondary summary).
+- **Larval zebrafish.** A water pulse at one side of the head gives escapes to the other side in 98 % (n = 108,
+  45 to 74 hours old) and 93 % (n = 133, older) [Kohashi, Nakata & Oda 2012, J Neurosci 32:5810, R]. With the
+  Mauthner cell of one side killed, 0 % of fast escapes come from that side [Koyama et al. 2016, eLife 5:e16808,
+  Fig 10C, R]. Tail touch: mean initial head angle 113 to 124 degrees [Hale et al. 2004, J Neurosci 24:3070,
+  Table 1, R]. The path is crossed: skin, trigeminal, the Mauthner cell of the touched side (and its homologs),
+  whose axon crosses; crossed inhibition lets one side win. It is present from 45 hours: innate [Kohashi 2012, R].
+  At a dish's wall larvae "often appeared to contact [the barrier] then move away" [Horstick et al. 2017, BMC
+  Biol 15:4, R]. The turning region (ARTR) has visual inputs reported (light at one eye excites the same half:
+  Wolf et al. 2017, R); **no touch input to it is reported**; ablating one half shifts the side, not the size,
+  of turns [Dunn et al. 2016, eLife 5:e12741, R].
+- **Rodents.** Mice in the dark "tend to turn away from the wall, with sharper turn angles for closer wall
+  distances", without training [Sofroniew et al. 2014, J Neurosci 34:9537, Fig 8, R]. One-sided brainstem Chx10
+  cells turn the body to their own side, fed by the opposite superior colliculus [Cregg et al. 2020, Nat
+  Neurosci, R].
+- **Insects.** A cockroach turns away from the touched antenna, by the left-right difference of its descending
+  cells [Ye & Comer 1996, J Neurosci 16:5844, A]; head-on at a barrier it stops (80.6 %), climbs (10.8 %), turns
+  (4.6 %) or reverses (4 %) [Baba, Tsukada & Comer 2010, J Exp Biol 213:2294, R]. A fly larva's head touch: a
+  heading change of 69 to 94 degrees with force [Zhou et al. 2012, Mol Brain 5:39, Fig 1C, R].
+- **C. elegans.** Anterior touch: reversal, then a turn whose side is the body's (ventral), not the touch's;
+  reorientation grows with the reversal's length, 40 to 170 degrees [Gray, Hill & Bargmann 2005, PNAS, R].
+**What it gives the body.** In every animal read the touch's side sets the turn's side, through a crossed path
+in which one side wins by inhibition; a head-on touch stops the bout and the next turn's side is the body's own.
+For the hunter: the edge felt as a touch with a side (where the edge lies from the body's midline), driving the
+opposite cell of the side pair (the crossed path), the head-on touch driving both alike. Open before a design:
+whether the size of the turn after a touch is the escape's (a hundred degrees and more) or the larva's own turn
+(34 degrees), and whether the "no stride until a bout goes through" has a source (the cockroach's stop is the
+nearest). The design and its statements come after section 100 is read.
