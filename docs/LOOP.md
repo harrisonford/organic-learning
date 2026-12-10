@@ -5879,3 +5879,7 @@ Still Kris's own:
   author": the first author set the questions and the direction, the authors are responsible for the claims (no
   roles invented). The Doc is in sync with the draft; the PDF with the three names is in the team folder, the one
   of 12:25 marked ANTERIOR beside the other old PDFs.
+- 2026-12-10 12:37 **Kris's first comment on the paper**: the abstract too long; it should give the problem with
+  current models, the proposal (architecture and experiments), the results and the conclusion, no introduction, the
+  achievement up front. Rewritten (507 words to 254) in the draft and in the Doc (synced, guarded; the Doc's author
+  lines, split in two by hand there, kept as they are). The PDF waits for the round of comments.
