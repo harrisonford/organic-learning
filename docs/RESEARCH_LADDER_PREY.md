@@ -6403,3 +6403,26 @@ Ten adults, one copy a kind, an hour with one slow prey, the life's rooms moved 
 What it does to the hunting is not settled: one room set says more in the life's hour, the other says the same
 direction short of the mark, and the examinations lean the other way. Section 99 (b), three fast prey, is running
 (`organic-hunt26-*`, from 01:23, about 02:25).
+
+## 100. Why the life's hour and the examinations disagree (2026-12-10 02:28; statements before the runs)
+
+"99 read (a)" found that the life's hour and the two-minute examinations lean opposite ways for `state3`. The
+examination differs from the life in three ways, each a candidate: it is short (eight runs of two minutes, so a
+count of some sixteen catches a sense: noise); learning is off in it; and each run starts afresh (neck centred, a
+new room, the prey to be found), where in the life the hunter goes on from where it is.
+(a) **A third room set**: ten adults, `now` and `state3`, an hour with one slow prey, the life's rooms moved by
+two thousand seeds (`HUNT_ROOM_SHIFT=2000`), the hour's hunter kept (`HUNT_KEEP=h27`, out/heads, not in git);
+`organic-hunt27-<now|state3>-s6..15` (out/tmp/tick0235.sh, out/bench/orient_hunt27.jsonl).
+(b) **The long examination** of each kept hunter (out/tmp/diag_100.py, in the same unit after its life): the
+examination's four rooms and two headings, ten minutes a run instead of two, both senses, learning off and then
+on; catches, the state cell and the travel minute by minute (out/tmp/diag_100.jsonl).
+*Stated before any runs:*
+1. (a) is read and reported, and it does not restore 97's withdrawn claim whatever it says (the claim fell on the
+   statement made for it).
+2. (b) Noise: if the two-minute deficit was noise, over the eighty minutes with learning off the two kinds' catches
+   are not apart (two-sided signed-rank p ≥ 0.05, paired by adult).
+3. (b) The start: the deficit, if there is one, is read separately in each run's first two minutes and in minutes
+   three to ten; if it lies in the start, `state3`'s ratio to `now` is lower in the first two minutes than after.
+4. (b) Learning: the deficit with learning off is set beside the deficit with learning on; if it lies in learning,
+   it is smaller with learning on.
+These are readings, not marks for the cell: `state3` stays the state cell whatever they say.
