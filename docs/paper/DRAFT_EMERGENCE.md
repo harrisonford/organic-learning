@@ -9,31 +9,19 @@ docs/PUBLISH.md.
 
 ## Abstract
 
-Animals with more neurons do more, and what they do appears in an order: the nematode *Caenorhabditis elegans*, with 302
-neurons, steers toward food; a zebrafish larva (*Danio rerio*) of a hundred thousand tracks prey with its eyes; a
-fruit fly (*Drosophila melanogaster*) of the same size turns toward a sound; a young barn owl (*Tyto alba*) re-aims its
-hearing by sight when its world is shifted; a cat joins sight and sound; a person talks. We ask whether
-abilities appear the same way in a machine that is grown rather than trained: a learner with local learning rules,
-no backpropagation, no labels and no reward for the ability in question, whose size we raise step by step along that
-ladder of species. This paper is the first rung. A head with a camera, two microphones, an eye that jumps inside the
-camera's frame and a slow neck is born with a rough map, a drive to look at what changes, two reflexes of posture, and
-movements that fall short: every command moves it a third of what it should. Nothing fixes that strength: from its own
-activity it calibrates its eye and its neck, learns a reflex that holds its gaze while its head turns, and lets what it
-sees teach its ears where sounds are. In a simulated room with three people who walk and talk, after an hour of life it
-turns its gaze to the bearing of whoever is talking with its camera dark: 0.38 of the talk time on average over
-twenty-three lives (twenty-two of them between 0.33 and 0.45; one at 0.14, whose ears learned poorly in their half
-hour, and which living on mended), against 0.08 for a control that hears another room. With its
-ears swapped it looks away from every talker at once (0.01 to 0.03), and with sight as its only teacher it is back
-at 0.39 two hours later, in ten lives of ten. It carries to rooms it
-never lived in, to recordings of real rooms (0.37, 0.37 and 0.16 against 0.09 to 0.11), to a second renderer (0.37, 0.40
-and 0.47 against 0.09 to 0.11) and to nine of ten bodies it never had. It has 244 units and 1,316
-learned connections: fewer units than *C. elegans* has neurons. The ability appears between 64 and 84 units (0.10, then 0.29, on ten lives
-a size), is nearly whole at 108 (0.33) and level from 172 to 756 (0.35 to 0.37); with 2,740 and 6,004 units the same
-hour of life is not enough, and living on, the 2,740-unit head is level with the small ones after two hours more and
-the 6,004-unit head after four. A classical controller given the
-microphones' geometry and a perfect body does a little better in the same rooms (0.45 against 0.39, over the rooms of ten lives) and cannot recover
-from swapped ears. We report what is given and what is learned, and the faults we found on the way, one of which sat
-under every earlier result.
+The strongest AI systems today are trained: a loss names the ability and gradients flow back through every layer.
+Brains grow instead, learning by local rules, and nobody rewards a newborn for calibrating its eyes. Can abilities
+appear in a machine that is grown rather than trained, and at what size? We build a learner from the parts of a
+nervous system (local rules only: no backpropagation, no labels, no reward for the ability) and raise its size step
+by step. The first rung is a head with a camera, two microphones, an eye that jumps and a slow neck, born with
+movements only a third as strong as they should be, living in a simulated room where three people walk and talk.
+After one hour of life, with its camera dark, it turns its gaze to whoever is talking (0.38 of the talk time over 23
+lives; 0.08 for a control). Swap its ears and it looks the wrong way; taught by sight alone, it is back two hours
+later in ten lives of ten, where a classical controller given the microphones' geometry, slightly better in an
+unchanged room, never recovers. The ability appears between 64 and 84 units, fewer than the 302 neurons of the worm
+*C. elegans*, and carries to new rooms, recordings of real rooms, a second renderer and nine of ten new bodies.
+Grown, not trained, a machine smaller than a worm's nervous system lets its eyes teach its ears, and teaches them
+again when its ears are swapped.
 
 ## 1. The idea: abilities that appear with size
 
