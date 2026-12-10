@@ -5784,3 +5784,10 @@ Still Kris's own:
   `room.touch`), a crossed path onto the side pair (weight 2, `HUNT_TOUCH=1`, `trunk["touch"]`); counters for
   reading (`touch_turns`, the life's bumps). **Running**: the build check, `organic-check102-<now|touch>-s6..8`
   (ten minutes, out/tmp/tick0607.sh, out/tmp/check102.jsonl, about 06:25). **Next**: statement 1, then the lives.
+- 2026-12-10 06:04 **102**: the touch's build check failed (0.57; the crossed path was on the side pair, which tires
+  and gives up the side before the next bout: the pair run alone shows it); **mended to its source** as an escape
+  at once (the touched side's crossed command: a full turn away, no stride, ahead of anything else; head-on left to
+  the pair), a reading independent of the code added (the heading two seconds on). The check of the mended build
+  holds (28 of 28 both readings; `now` 0.42 and 0.37). **Running**: `organic-hunt28-<now|touch>-s6..15` (an hour,
+  one slow prey, HUNT_ROOM_SHIFT=3000, out/tmp/tick0605.sh, about 07:10). **Next**: read them against 102's
+  statements 2 to 4 (out/tmp/read99.py reads the life rows; the touch fields by hand).

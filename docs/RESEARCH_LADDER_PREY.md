@@ -6568,3 +6568,13 @@ away from the touched side or not (`touch_heading`).
 out/tmp/tick0601.sh, out/tmp/check102b.jsonl): statement 1 as written (0.9, now by the escape), and the heading two
 seconds after a one-sided bump turned away in at least 0.8 of such bumps with `touch` (other bouts may follow
 within the two seconds); `now` read beside it. Bumps and eating read only.
+
+### 102, the check of the mended build (06:04): holds
+
+The same three adults in other rooms, ten minutes (out/tmp/check102b.jsonl): with `touch` the next turn after a
+one-sided bump went away from the touched side in **28 of 28**, and the heading two seconds later had turned away in
+**28 of 28** (marks 0.9 and 0.8); with `now` 13 of 31 and 23 of 62 (0.42 and 0.37: the body without the path turns,
+if anything, toward the edge it touched). Read only: bumps (steps stopped at the edge) 34, 22, 104 with `touch`
+against 137, 57, 229; eaten in the ten minutes 19, 21, 12 against 11, 19, 15. **Statement 1 holds on the mended
+build; the lives run**: `organic-hunt28-<now|touch>-s6..15` (out/tmp/tick0605.sh, out/bench/orient_hunt28.jsonl,
+`HUNT_ROOM_SHIFT=3000`, from 06:04, about 07:10), read against statements 2 to 4.
