@@ -6934,3 +6934,34 @@ answers most: a prey at 0.79 m (4.3 degrees) is read by the 8 and 11.3 degree ce
 In 108 the eye rested within 3 degrees of the prey and the size read was the true one. So the strides near were
 about half the larva's share; that is part of why 109's hunter ate less. Nothing built from the learning; the
 reading is looked at next (111).
+
+## 111. Size cells that tile the retina: a check, the design and its statements (2026-12-10 11:05; before code)
+
+*The check* (out/tmp/diag_111.py; the hunter as it stands, size cells on; five kept adults, learning off, four fresh
+rooms of four minutes; 1,163 bouts asked toward a prey). At each bout's asking, the size read as built in 109 (the
+cells centred where the map puts the place) beside the size read by cells that tile the retina around it: each
+size's answer is that of its best-centred cell within 4.5 degrees of the place (the frame read at half a degree).
+| | distance meant against true (rank correlation) | under 0.8 m: meant / true (medians) | 0.8 to 1.5 m | beyond 1.5 m |
+|---|---|---|---|---|
+| as built (109) | 0.48 | 0.43 / 0.63 | 0.86 / 1.07 | 1.21 / 1.94 |
+| tiled | **0.75** | **0.61 / 0.63** | **1.21 / 1.07** | **1.72 / 1.94** |
+Tiled, the cells of 1 to 5.7 degrees read prey at close to the distances their sizes mean (2.70, 2.17, 1.57, 1.13,
+0.80, 0.60 m against 3.44, 2.43, 1.72, 1.21, 0.86, 0.61); the 8 and 11.3 degree cells still win now and then (109 of
+1,163) for prey near 0.7 to 0.85 m.
+*The design* (`tile`, `HUNT_SIZE_TILE=1`, on top of `size`; absent: 109's reading). The size cells are not one set
+at the place but a sheet across the retina, as retinal cells are (each size class tiles the retina: Preuss et al.
+2014); the size read is that of the size whose best-centred cell near the place answers most. Mine, set once: the
+neighbourhood, 4.5 degrees (a little more than half the map's site, 3.75 degrees; the map's place error, 3), and the
+frame read at half a degree. Everything else as 109.
+*Stated before any code runs:*
+1. **Build check** (three adults, s6 to s8, ten minutes each kind, one slow prey, fresh rooms): the stride asked
+   follows the true distance with a rank correlation of 0.6 or more in each adult (109's build gave 0.57 to 0.74 in
+   its check and 0.48 to 0.62 in its lives); the median stride toward a prey under 0.8 m is 0.055 m or more (the
+   larva's share of a true 0.63 m is 0.066; 109's gave 0.045). If it fails, mended to its source or not run.
+2. **Lives**, if 1 holds: ten adults, `now` (the hunter as it stands: `state3`, the escape, 109's size cells) and
+   `tile`, an hour, one slow prey, a fresh room set: section 83's statements 1 to 3 hold for `tile`.
+3. The stride follows the distance more closely than with `now`: the rank correlation higher in at least seven of
+   ten adults.
+4. What it eats, read and reported (`tile` makes the near strides longer, as the larva's share asks; nothing
+   about eating is stated). `tile` replaces 109's reading if 1 to 3 hold (109's was a build that read off the
+   spot's centre: a wrong reading, mended to the source).
