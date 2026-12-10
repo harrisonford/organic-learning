@@ -1444,3 +1444,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   keeps living with it. (3) **It eats less**: 53.5 against 60 an hour (nine of ten adults less; p = 0.004), 38 bouts
   a catch against 27: in this world nothing punishes a long stride. **Not to be said**: that grading the stride
   helps the hunter; that the head learned the distance (it is given). The mechanism stays (it is the source's).
+- **2026-12-10 12:45 (prey records 110, 111).** *Stage 2a, the stride*: 109's size cells read a prey off the spot's
+  centre at a bout's asking and so too near (a prey at 0.79 m read as 0.30 to 0.43 m); cells that tile the retina
+  (each size's best-centred cell near the place) read it right. **May be said**: with them the stride follows the
+  prey's distance more closely in ten adults of ten (rank correlation 0.75 to 0.90 against 0.47 to 0.62), the hunter
+  keeps living, and it eats as with 109's reading (54 against 55.5, p = 0.96). **Still to be said with it**: the
+  hunter with a graded stride eats less than with the fixed one (109). **Not to be said**: that the size cells were
+  learned (given), or that a hunter learned what a size means (a rule tried offline did not learn: 110).

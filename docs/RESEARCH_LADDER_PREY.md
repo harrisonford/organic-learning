@@ -6974,3 +6974,19 @@ stride asked followed the true distance with rank correlations of **0.79, 0.86 a
 `now` 0.045), at 0.8 to 1.5 m 0.128 (`now` 0.064 to 0.09), beyond 1.5 m 0.18 to 0.19 (`now` 0.09 to 0.128). Read only:
 eaten 13, 9, 15 against 10, 12, 17. The default path checked unchanged (out/tmp/same107.py, the machine quiet).
 **Statement 1 holds; the lives run** (out/tmp/hunt31.sh).
+
+### 111 read (12:45): holds; the tiled size cells replace 109's reading
+
+Ten adults, an hour each kind, one slow prey, a fresh room set (out/bench/orient_hunt31.jsonl).
+2. **Holds**: with `tile` the store 0.68 or more at the hour, ten of ten, none empty a minute; the neck-alone reflex
+   0.83 to 0.94 and the eye's model 0.92 to 0.97, ten of ten; the longest hold on nothing 3.5 s (s8; `now`'s s8 3.4 s).
+3. **Holds**: the stride follows the true distance more closely with `tile` in **ten adults of ten** (rank correlations
+   0.75 to 0.90, against 0.47 to 0.62); median strides 0.064, 0.128 and 0.18 to 0.2 m by distance (under 0.8, 0.8 to
+   1.5, beyond 1.5 m), against 0.045, 0.09 and 0.128 m.
+4. **Read**: eaten 54 against 55.5 an hour (four more, two the same, four less; p = 0.96); 35 bouts a catch against
+   38; travel 159 m against 144 m; the store 0.87 against 0.85.
+**`tile` replaces 109's reading in the hunter as it stands** (`HUNT_SIZE_TILE=1` with `HUNT_SIZE=1`). What 109 cost
+in eating (53.5 against 60 without the size cells) is not the misreading's: read right, the larva's share of a tenth
+of the distance a bout still eats as 109's did in this world, where a long stride costs nothing.
+Added to "kept with no gain yet" (docs/LOOP.md): `state3` (its gain where prey are scarce not said), the escape from a
+touch (no change in eating; fewer bumps), the size cells and the stride from them (they cost eating here).

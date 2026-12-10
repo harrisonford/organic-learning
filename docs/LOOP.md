@@ -5883,3 +5883,10 @@ Still Kris's own:
   current models, the proposal (architecture and experiments), the results and the conclusion, no introduction, the
   achievement up front. Rewritten (507 words to 254) in the draft and in the Doc (synced, guarded; the Doc's author
   lines, split in two by hand there, kept as they are). The PDF waits for the round of comments.
+- 2026-12-10 12:45 **111 read**: holds (store 0.68 or more, nothing unlearned, longest hold on nothing 3.5 s; the
+  stride follows the distance more closely in ten adults of ten, 0.75 to 0.90 against 0.47 to 0.62); eats the same
+  as 109's reading (54 against 55.5, p = 0.96). **The tiled size cells replace 109's reading** (`HUNT_SIZE=1
+  HUNT_SIZE_TILE=1` in every hunter from here). **Added to "kept with no gain yet"**: `state3` (no gain said), the
+  escape from a touch (fewer bumps, no change in eating), the size cells and the graded stride (they cost eating in
+  this world, 53.5 to 54 against 60). PUBLISH entry. **Next**: the queue's next item in the body (the gate of 30
+  degrees, the turn after a head-on stop), or the paper's comments when they come.
