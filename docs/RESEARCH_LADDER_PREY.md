@@ -6903,3 +6903,34 @@ shorter stride pay is a prey that flees a hunter coming on fast, or a strike tha
 neither is in this world, and the world is not to be changed to suit a result. Still mine: the gate of 30 degrees
 (roughly the larva's: J-turns for prey 15 to 60 degrees aside); the share and the size-to-distance synapses are
 given (the larva's), not learned.
+
+## 110. Could the hunter learn what each size means from its own advance? A check before any design (2026-12-10 11:01)
+
+The size cells' meaning (the distance at which the world's prey shows each size) is given (109). A toad learns it
+(by angle when young, by size later: Ewert & Burghagen 1979), the mantis's parallax scales with growth (Kral &
+Poteser 2009). The check: the hunter as it stands (size cells on), five kept adults, learning off, four fresh rooms
+of five minutes (out/tmp/diag_110.py), logging each bout asked toward a place with a size read (1,727 bouts) and the
+catches; then, offline (out/tmp/read110.py), a rule from the head's own signals only: each size cell holds a
+distance, born alike (1 m); two bouts in a row toward a place teach the first cell's distance toward the second's
+plus the advance felt along the line of sight; a catch within a second of a bout teaches that bout's cell toward
+the reach plus its advance (the strike zone innate). 1,184 teaching pairs (823 of 825 checkable were one prey), 58
+catches.
+| size cell (radius) | readings | learned | given (109) | true distance, median |
+|---|---|---|---|---|
+| 1.0 degrees | 105 | 2.34 m | 3.44 m | 1.32 m |
+| 1.4 | 107 | 2.33 | 2.43 | 2.11 |
+| 2.0 | 180 | 2.39 | 1.72 | 1.79 |
+| 2.8 | 220 | 2.24 | 1.21 | 1.47 |
+| 4.0 | 252 | 2.24 | 0.86 | 1.15 |
+| 5.7 | 301 | 2.11 | 0.61 | 0.94 |
+| 8.0 | 250 | 2.05 | 0.43 | 0.79 |
+| 11.3 | 312 | 2.01 | 0.30 | 0.79 |
+**The rule does not learn** (all near 2 m, the order barely there, the same after forty passes): the cells are a
+factor of 1.4 apart and a bout closes a tenth of the distance, so most pairs read the same cell twice and each adds
+its advance, and 58 catches cannot hold that down. **And the table shows a fault in 109's reading that its check
+did not catch**: at a bout's asking, the place on the map lies up to the fixation zone's edge from the gaze and its
+place on the map is some 3 degrees off (106), so the cells are read off the spot's centre, where a larger cell
+answers most: a prey at 0.79 m (4.3 degrees) is read by the 8 and 11.3 degree cells, which mean 0.43 and 0.30 m.
+In 108 the eye rested within 3 degrees of the prey and the size read was the true one. So the strides near were
+about half the larva's share; that is part of why 109's hunter ate less. Nothing built from the learning; the
+reading is looked at next (111).
