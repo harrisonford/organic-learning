@@ -7298,3 +7298,32 @@ failure (117) was the world's. **The strike and the mended strike world become t
 here** (`HUNT_STRIKE=1`, `PREY_RULE=strike`): a catch that is the hunter's own act is closer to the animal than a
 rule of the room; earlier sections stand as run, in the world of their time. Still to read: strikes at places that
 are not a prey; a prey that flees (section 113), which this world now allows.
+
+## 119. A prey that flees an approach: design and statements (2026-12-11 11:13; before code)
+
+Section 113 left this world unbuilt for two reasons: the hunter had no strike of its own (it has one now, 118), and
+the scaling from the larva would decide the result. The scaling is set here once, by each animal's own units, and
+not by a result: lengths in strike lengths (the larva's 0.87 mm, Bolton et al. 2019; the hunter's 0.55 m), times in
+bouts (the larva's 0.18 s; the hunter's 0.3 s).
+- **What the prey senses (the sources, section 112)**: the water an approaching fish pushes, which grows with the
+  approach's speed and falls with about the cube of the distance; copepods reacted at 1.6 mm (1.84 strike lengths) to
+  a larva closing at 4.5 mm/s (0.93 strike lengths a bout): a threshold, in those units, of 0.93 / 1.84^3 = 0.149,
+  which in this room is a closing speed over the cube of the distance of **1.64** (metres, seconds). The closing
+  speed is the mean over the last 0.3 s (a bout's time) of how fast the head and the prey come together.
+- **What it does**: at once it darts straight away from the head (87 % of copepods' escapes point away), 1 to 4.6 m
+  (the copepods' 1.6 to 7.2 mm in strike lengths), in a quarter of a second, turning at the walls as any prey does.
+  A strike is not sensed in time (the sources: the strike is built to beat the escape; 70 % of captures are of
+  prey that never fled), so only approach bouts and the prey's own drift toward the head can alert it.
+- **The world**: the strike world of 118 with one slow prey and `PREY_FLEE=1`. Nothing in the hunter changes.
+- **What the numbers foretell, said before any run**: a stride of 0.2 m closes at 0.67 m/s and is sensed from 0.74 m,
+  outside the strike's reach (0.55 m); the graded strides (0.128, 0.09, 0.064 m where the size cells read 1.21, 0.86,
+  0.61 m) are sensed from 0.64, 0.57 and 0.51 m, each inside the distance at which it is made. So a hunter with the
+  fixed stride should alert nearly every prey it goes for, and the hunter as it stands should pass under, by a
+  margin of centimetres that its noise may not keep.
+*Stated before any code runs:*
+1. **Build check** (three adults, ten minutes, each kind: `graded`, the hunter as it stands; `fixed`, the same with
+   the stride of 0.2 m at every distance, its size cells kept for the strike): prey flee in both (at least one flight
+   an adult); the flights an approach are read.
+2. **Lives** (ten adults, an hour, a fresh room set): `graded` eats more than `fixed` in at least seven seeds of ten.
+3. Read for both: section 83's statements, flights an hour, strikes and the share that catch. If `graded` does not
+   keep its store here, the world of fleeing prey is too hard for this hunter as it stands, and that is the finding.
