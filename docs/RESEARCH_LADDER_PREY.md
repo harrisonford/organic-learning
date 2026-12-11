@@ -7112,3 +7112,28 @@ about 10 degrees) and the size cells read it inside a strike zone, one fast bout
 catch decided by where the prey is when it ends; a miss ends nothing in particular (not measured). It would change
 what the room counts as a catch, so it is a new rule of the world beside the present one, with the hunter able to
 use it (a design with statements next).
+
+## 117. A strike of the hunter's own, and a world where only a strike catches: design and statements (2026-12-10 21:54; before code)
+
+From section 116. Two parts, each an option; nothing of the present hunter or worlds changes.
+- **The world** (`rule="strike"`, `PREY_RULE=strike`): a prey is taken only at the end of a bout the body marks as a
+  strike, if it is then touching the head (its centre within the prey's radius plus the head's half-width, 0.06 +
+  0.09 = 0.15 m: contact, nothing tuned). Gaze and hold no longer catch. Everything else as the room of one slow prey.
+- **The strike** (`strike`, `HUNT_STRIKE=1`; given, innate as in the larva): when the gaze rests on a place straight
+  ahead of the body (its bearing from the midline within 10 degrees: Gebhardt et al. 2019) and the tiled size cells
+  read it no further than the body can strike (a strike covers at most the body's largest advance, 0.3 m, plus
+  contact: 0.45 m), the body makes a strike instead of an approach bout: the whole bearing as its turn, the distance
+  read as its advance, in half an approach bout's time (0.15 s: the larva's strike is about twice as fast and reaches
+  its prey in under 0.15 s: Patterson et al. 2013; Lagogiannis et al. 2020), then the usual rest. A miss is followed by
+  nothing in particular (the sources do not measure it).
+- **Mine, set once**: contact as the catch; the strike's reach as the body's own advance plus contact; a turn of the
+  whole bearing (the larva's strike aims; its approach bouts take a share).
+*Stated before any code runs:*
+1. **Build check** (three adults, ten minutes, the strike world, the hunter as it stands with the strike): strikes are
+   made (at least one a minute pooled), every catch comes at a strike's end, and each adult catches at least once.
+   The share of strikes that catch is read (the larva's: about half). If it fails, mended to its source or not run.
+2. **Lives**, if 1 holds: ten adults, an hour, one slow prey, a fresh room set; `touch` (the hunter as it stands in
+   the present world) beside `strike` (the hunter with the strike, in the strike world), paired by seed and rooms.
+   Read for `strike`: section 83's statements 1 to 3 (a hunter that must strike may not keep its store; if it does
+   not, that is the finding, not a fault).
+3. Read, no marks: strikes a minute, the share that catch, eaten against `touch`, bouts a catch.
