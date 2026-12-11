@@ -202,13 +202,15 @@ off.
 
 ## 3. What emerges
 
-All numbers in this section are with the standard head of 2026-12-06 (section 2; section 7 says how it got there).
-The measure: of the time a target is talking, the share with the gaze (neck plus eye) within 15 degrees of the
-talking target's bearing. It is a measure of bearing: how far the gaze is from the talking target in height is given beside it.
+All numbers in this section come from the standard head of 2026-12-06 (section 2; section 7 describes how we arrived
+at it). The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
+degrees of the talking target's bearing. This measure covers bearing only. We report separately how far the gaze is
+from the talking target in height.
 
-**It learns its body.** After the eyes' life the eye's map asks for 0.67 to 0.74 of the right turn (born at 0.33)
-and 0.91 to 0.98 by the end; its forward model predicts 0.93 to 0.96 of its own turns; the reflex holds 0.82 to 0.97
-of the neck's turn (born at 0.33); the neck's gain settles at 1.02 to 1.03. Seven lives of seven.
+**The head learns its body.** After the part of the life lived with eyes alone, the eye's map commands 0.67 to 0.74 of
+the correct turn (it starts at 0.33 at birth), and 0.91 to 0.98 by the end of the life. The eye's forward model
+predicts 0.93 to 0.96 of its own turns. The reflex compensates for 0.82 to 0.97 of the neck's turn (it starts at 0.33
+at birth). The neck's gain settles at 1.02 to 1.03. This holds in all seven lives.
 
 **Sight teaches the ears, and the head orients by sound alone** (*Figure 3, `emergence/fig_dark.png`*).
 
@@ -222,137 +224,147 @@ of the neck's turn (born at 0.33); the neck's gain settles at 1.02 to 1.03. Seve
 | 6 | 0.43 | 0.15 | 0.40 | 0.07 |
 | 7 | 0.38 | 0.16 | 0.38 | 0.10 |
 
-A newborn scores 0.07 to 0.14. With the camera dark the adult is on the talking target's bearing about four to seven times as
-often as its control, on seven lives of seven (0.38 on average against 0.08). Sixteen more lives were then run with
-nothing changed, so that the number does not rest on seven: six that go on to the swap below (camera dark / control:
-0.38 / 0.06, 0.40 / 0.11, 0.39 / 0.07, 0.40 / 0.11, 0.39 / 0.06, 0.39 / 0.08) and ten on the lives of the size study
-of section 5 (0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09, 0.40 / 0.08, 0.36 / 0.08, 0.37 / 0.08,
-0.38 / 0.07, 0.39 / 0.07). Over the twenty-three lives the mean is 0.38 against 0.08, and twenty-two lives are between
-0.33 and 0.45. One is not: at 0.14 it is hardly above its control, with its eye, its reflex and its neck calibrated as
-well as any. Its ears learned poorly in their half hour (its map follows the place of a
-sound at 0.44 where the others are at 0.58 to 0.75). No one room is at fault: run again from the same seed the life
-ends at 0.32, with its half hour of ears spent in another life's room at 0.36, and another head learns in that same
-room at 0.40; a seed names a life here and does not repeat it. The same head, living on in other rooms with its ears swapped,
-is at 0.34 thirty minutes later and 0.38 after an hour, in the very examination where it had 0.14. A poor childhood,
-not a poor head, and it is the one case in twenty-three. In height its gaze is 9 to 13 degrees from the
-talking target: it is brought near level by its reflexes of posture and has no aim in height at a voice. Read directly, the
-learned map points to the talking target's side in 0.71 to 0.89 of readings. Nothing in the head was told what a voice is or
-where one was. Examined in the dark as its life with ears goes on (three lives, at ages fixed beforehand: 0, 2, 5, 10,
-15, 20, 30, 45, 60, 90 and 120 minutes), the mean of the three runs 0.09, 0.17, 0.31, 0.31, 0.37, 0.39, 0.41, 0.44,
-0.41, 0.42, 0.42: at chance at the start, most of it there by five minutes (0.30 to 0.32 in three of three), rising to
-about 20 to 45 minutes and flat after.
+A newborn head scores 0.07 to 0.14. With the camera dark, the adult head is on the talking target's bearing about four
+to seven times as often as its control, in all seven lives (0.38 on average against 0.08). We then ran sixteen more
+lives with nothing changed, so that the result does not rest on seven lives. Six of them go on to the swap described
+below (camera dark / control: 0.38 / 0.06, 0.40 / 0.11, 0.39 / 0.07, 0.40 / 0.11, 0.39 / 0.06, 0.39 / 0.08). The other
+ten are the lives of the size study of section 5 (0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09,
+0.40 / 0.08, 0.36 / 0.08, 0.37 / 0.08, 0.38 / 0.07, 0.39 / 0.07). Over the twenty-three lives the mean is 0.38 against
+0.08, and twenty-two lives are between 0.33 and 0.45. One life is not. It scores 0.14, hardly above its control,
+although its eye, its reflex and its neck are calibrated as well as in any other life. Its ears learned poorly in
+their half hour: its map follows the position of a sound at 0.44, where the other lives are at 0.58 to 0.75. No single
+room is at fault. Run again from the same seed, the life ends at 0.32. With its half hour of ears spent in another
+life's room, it ends at 0.36. Another head that learns in that same room reaches 0.40. Here a seed identifies a life
+but does not reproduce it. The same head then lived on in other rooms with its ears swapped. It scores 0.34 thirty
+minutes later and 0.38 after an hour, in the same examination where it had scored 0.14. The cause is a poor childhood,
+not a poor head, and this is the one case in twenty-three. In height, the head's gaze is 9 to 13 degrees from the
+talking target. The posture reflexes keep the gaze near level, and the head does not aim at a voice in height. Read
+directly, the learned map points to the talking target's side in 0.71 to 0.89 of readings. Nothing in the head was
+told what a voice is or where a voice was. We also examined three lives in the dark while the part of the life with
+ears went on, at ages fixed beforehand: 0, 2, 5, 10, 15, 20, 30, 45, 60, 90 and 120 minutes. At these ages the mean of
+the three lives is 0.09, 0.17, 0.31, 0.31, 0.37, 0.39, 0.41, 0.44, 0.41, 0.42, 0.42. The score is at chance at the
+start. Most of the final level is reached by five minutes (0.30 to 0.32 in all three lives). The score rises until
+about 20 to 45 minutes and is flat afterwards.
 
-**A sense taken away.** Cut the camera of an adult and it orients as well by ear (0.33 to 0.44) as with both
-senses (0.32 to 0.45). Cut its ears and it falls to 0.11 to 0.19: in this room, orienting to a talking target is done by
-ear, and sight's part was to teach the ear.
+**A sense taken away.** When the camera of an adult head is switched off, the head orients as well by ear (0.33 to
+0.44) as with both senses (0.32 to 0.45). When its ears are switched off, the score falls to 0.11 to 0.19. In this
+room, the head orients to a talking target by ear, and the role of sight was to teach the ear.
 
-**A sense never had.** A head that lives its whole hour with the camera dark has ears and no teacher for them, and
-no slip to calibrate its eye by. After that hour its eye's map still asks for a third of the turn (0.33) and its
-reflex is at its inborn third (0.31 to 0.32); only its neck's gain, which is taught by the turn felt, is learned
-(1.01 to 1.02). In the dark it is on a talking target 0.08, 0.09 and 0.08 of the talk time, exactly as with another room's
-sound, and not one of its saccades is called by sound; with both senses switched on for the first time 0.09 to 0.17
-(three lives). Sound alone, in this head, teaches nothing: what a sound *means* (a place to look) is given to it by
-sight. And a head that lives its hour with eyes and no ears learns its body as any other, and has no map of sound when
-its ears are switched on: in the dark 0.06, 0.09 and 0.12, the control's level, no saccade called by sound (three
-lives). Nothing about where sounds are is inborn here beyond the empty map. Sight alone gives the body and no hearing;
-hearing alone gives nothing; the two together give orienting by ear.
+**A sense the head never had.** A head that lives its whole hour with the camera dark has ears but no teacher for
+them, and it has no slip to calibrate its eye with. After that hour its eye's map still commands one third of the turn
+(0.33), and its reflex is still at its inborn third (0.31 to 0.32). Only its neck's gain is learned (1.01 to 1.02),
+because that gain is taught by the turn the neck senses. In the dark, this head is on a talking target for 0.08, 0.09
+and 0.08 of the talk time, exactly the same as with another room's sound, and none of its saccades is triggered by
+sound. With both senses switched on for the first time, it scores 0.09 to 0.17 (three lives). In this head, sound
+alone teaches nothing: sight gives a sound its *meaning* (a place to look). A head that lives its hour with eyes and
+no ears learns its body like any other head, but it has no map of sound when its ears are switched on. In the dark it
+scores 0.06, 0.09 and 0.12, which is the control's level, and no saccade is triggered by sound (three lives). Nothing
+about where sounds are is inborn here, apart from the empty map. Sight alone gives the body but no hearing. Hearing
+alone gives nothing. The two together give orienting by ear.
 
-**A sense changed: the ears swapped** (*Figure 4, `emergence/fig_swap.png`*). Copies of the adult live on with the
-wires of the two ears exchanged, and are examined in the dark at ages fixed beforehand.
+**A sense changed: the ears swapped** (*Figure 4, `emergence/fig_swap.png`*). Copies of the adult head live on with
+the wires of the two ears exchanged. They are examined in the dark at ages fixed beforehand.
 
-| life | before | at once | 10 min | 30 min | 60 min | 120 min |
+| life | before | immediately | 10 min | 30 min | 60 min | 120 min |
 |---|---|---|---|---|---|---|
 | 4 | 0.44 | 0.01 | 0.01 | 0.02 | 0.19 | 0.40 |
 | 5 | 0.35 | 0.02 | 0.02 | 0.02 | 0.32 | 0.38 |
 | 6 | 0.40 | 0.01 | 0.02 | 0.02 | 0.36 | 0.40 |
 | 7 | 0.38 | 0.03 | 0.02 | 0.02 | 0.25 | 0.41 |
 
-At once every head looks *away* from the talking target, below its own control (0.05 to 0.10): its map is the mirror of
-the ears it now has, and it stays so through the 30-minute examination. At 60 minutes all four are on the way back
-and at 120 all four are at their old level. Six more lives, run later with nothing changed, do the same: at once
-0.01 to 0.03; at 60 minutes 0.29, 0.19, 0.21, 0.32, 0.32 and 0.02; at 120 minutes 0.36, 0.42, 0.39, 0.37, 0.37 and
-0.38. Ten lives of ten are back between 0.36 and 0.42 two hours after the swap (0.39 on average, which is where the
-same ten stood before it), and the slowest of them was still at 0.02 after one. Read directly, the map's agreement with the talking target's direction goes from
--0.55 to -0.74 at once to 0.02 to 0.37 at 60 minutes and 0.35 to 0.69 at 120: on this head the map is found between
-the two, not only on one side or the other. This is the barn owl's prism experiment (Knudsen & Knudsen 1989), run on a head of 244 units. We
-give the ages of the examinations and not a rate: simulated minutes are not an animal's time, and (section 7) the age
-at which a given life is found readapted is that life's own chance. Copies of the four adults lived the same 120
-minutes again with the rooms in the life's order, in the opposite order, and in one room never left: none is back at
-30 minutes and all twelve runs are back at 120 (0.34 to 0.43), whatever the rooms; in between, when a head is found
-back differs from run to run of the same adult in the same rooms. With the wires then put back, every one of the twelve looks
-away from the talking target again at once (0.01 to 0.04) and still does 30 minutes later: the old map is not kept beside
-the new one, it is written over.
+Immediately after the swap, every head looks *away* from the talking target and scores below its own control (0.05 to
+0.10). Its map is the mirror image of what its new ears require, and it stays that way through the 30-minute
+examination. At 60 minutes all four lives are on the way back, and at 120 minutes all four are at their old level. Six
+more lives, run later with nothing changed, do the same. Immediately after the swap they score 0.01 to 0.03. At 60
+minutes they score 0.29, 0.19, 0.21, 0.32, 0.32 and 0.02. At 120 minutes they score 0.36, 0.42, 0.39, 0.37, 0.37 and
+0.38. All ten lives are back between 0.36 and 0.42 two hours after the swap (0.39 on average, which is where the same
+ten lives stood before the swap). The slowest of them was still at 0.02 after one hour. Read directly, the map's
+agreement with the talking target's direction goes from -0.55 to -0.74 immediately after the swap, to 0.02 to 0.37 at
+60 minutes, and to 0.35 to 0.69 at 120 minutes. In this head the map is therefore also found between the mirrored
+state and the readapted state, not only in one or the other. This is the barn owl's prism experiment (Knudsen &
+Knudsen 1989), run on a head of 244 units. We report the ages of the examinations, not a rate. Simulated minutes are
+not an animal's time, and the age at which a given life is found readapted depends on chance in that life (section 7).
+Copies of the four adult heads lived the same 120 minutes again: once with the rooms in the life's order, once with
+the rooms in the opposite order, and once in a single room that they never left. No run is back at 30 minutes, and all
+twelve runs are back at 120 minutes (0.34 to 0.43), whatever the rooms. Between these two ages, the time at which a
+head is found readapted differs from run to run, even for the same adult in the same rooms. When the wires are then
+put back, every one of the twelve runs immediately looks away from the talking target again (0.01 to 0.04), and it
+still does so 30 minutes later. The old map is not kept beside the new one; it is overwritten.
 
-**How fast it reacts.** The measure above is a share of time; this one is time itself. For each moment a target begins
-to talk (about 190 in an examination), two times are read on four adults: to the first saccade the map calls, and to
-the gaze being within 15 degrees of that target while it still talks. In the dark the first saccade comes at a
-median of 0.15 seconds, which is the saccade's own latency and nothing more; the gaze is on the talking target at a median
-of 1.05 to 1.25 seconds when it gets there, and it gets there for 0.57 to 0.76 of the talking targets it has to reach before
-they stop (0.39 to 0.57 within two seconds), against 0.14 to 0.18 for the control that hears another room. With both
-senses the times are the same within a fifth of a second. The classical controller of the comparison below, in the
-same rooms and with its ideal body, moves first (0.05 to 0.10 seconds), arrives no sooner (0.95 to 1.20) and reaches
-no more of the talking targets (0.49 to 0.64; 0.35 to 0.43 within two seconds). We had stated it would reach more. Where it
-is ahead is in staying on the talking target once there. Steps here are 50 ms, and none of these is an animal's time.
+**How fast the head reacts.** The measure above is a share of time. This measure is a time. In an examination, a
+target begins to talk about 190 times. For each of these moments we read two times, in four adult heads. The first is
+the time to the first saccade triggered by the map. The second is the time until the gaze is within 15 degrees of that
+target while the target is still talking. In the dark, the first saccade comes at a median of 0.15 seconds, which is
+the saccade's own latency and nothing more. When the gaze reaches the talking target, it does so at a median of 1.05
+to 1.25 seconds. The gaze reaches 0.57 to 0.76 of the talking targets it has to reach before they stop talking (0.39
+to 0.57 within two seconds), against 0.14 to 0.18 for the control that hears another room. With both senses, the times
+are the same to within a fifth of a second. The classical controller of the comparison below, in the same rooms and
+with its ideal body, moves first (0.05 to 0.10 seconds), arrives no sooner (0.95 to 1.20) and reaches no more of the
+talking targets (0.49 to 0.64; 0.35 to 0.43 within two seconds). We had stated that it would reach more. The classical
+controller is ahead in staying on the talking target once it is there. Steps here are 50 ms, and none of these times
+is an animal's time.
 
-**A body never met** (ten bodies, three lives each). Copies of the adult wake in a changed body and live on;
-examined in the dark at once and 10, 30 and 60 minutes later. Before the change the three are at 0.35, 0.42 and 0.46
-(mean 0.41).
+**A body the head has never met** (ten bodies, three lives each). Copies of the adult head wake up in a changed body
+and live on. They are examined in the dark immediately and 10, 30 and 60 minutes later. Before the change, the three
+lives score 0.35, 0.42 and 0.46 (mean 0.41).
 
-| body | at once | 10 min | 30 min | 60 min |
+| body | immediately | 10 min | 30 min | 60 min |
 |---|---|---|---|---|
 | eye half as strong | 0.32 | 0.43 | 0.42 | 0.42 |
-| eye half again as strong | 0.40 | 0.40 | 0.43 | 0.42 |
+| eye one and a half times as strong | 0.40 | 0.40 | 0.43 | 0.42 |
 | neck half as strong | 0.34 | 0.43 | 0.44 | 0.43 |
-| neck half again as strong | 0.42 | 0.44 | 0.42 | 0.41 |
-| neck sluggish | 0.40 | 0.42 | 0.41 | 0.42 |
+| neck one and a half times as strong | 0.42 | 0.44 | 0.42 | 0.41 |
+| sluggish neck | 0.40 | 0.42 | 0.41 | 0.42 |
 | neck three times heavier | 0.41 | 0.43 | 0.41 | 0.43 |
-| orbit narrower | 0.38 | 0.38 | 0.37 | 0.39 |
-| ears half again as far apart | 0.43 | 0.42 | 0.41 | 0.42 |
+| narrower orbit | 0.38 | 0.38 | 0.37 | 0.39 |
+| ears one and a half times as far apart | 0.43 | 0.42 | 0.41 | 0.42 |
 | a magnifying lens | 0.41 | 0.40 | 0.40 | 0.40 |
 | one ear plugged | 0.08 | 0.16 | 0.20 | 0.26 |
 
-(Mean of three lives.) Nine of the ten are absorbed. Only the weaker eye and the weaker neck cost anything at once,
-and both are back by ten minutes in three lives of three; the narrower orbit stays 0.02 to 0.04 under. The plugged
-ear is the one this head does not absorb in an hour: the plug takes it to its control's level and one life of three
-is back by 60 minutes.
+(Mean of three lives.) The head absorbs nine of the ten changes. Only the weaker eye and the weaker neck lower the
+score immediately, and both are back by ten minutes in all three lives. The narrower orbit stays 0.02 to 0.04 lower.
+The plugged ear is the one change that this head does not absorb in an hour. The plug takes the head to its control's
+level, and one life of three is back by 60 minutes.
 
-**One ear plugged, and what a second cue is for.** A plug that cuts one ear's level by 10 decibels leaves the time
-between the ears untouched, so a head whose ears give timing as well has a cue left whole. The same lives were run
-with ears that also give timing, in the code mammals use (32 coincidence cells beside the 32 cells of
-level), each to 120 minutes with the plug, three lives each.
+**One ear plugged, and what a second cue is for.** A plug that lowers the level in one ear by 10 decibels does not
+change the time difference between the ears. A head whose ears also give timing therefore keeps one cue intact. We ran
+the same lives with ears that also give timing, in the code that mammals use (32 coincidence cells, the timing cells,
+in addition to the 32 level cells). Each life ran to 120 minutes with the plug, with three lives for each kind of
+ears.
 
-| ears | before | at once | 10 min | 30 min | 60 min | 120 min |
+| ears | before | immediately | 10 min | 30 min | 60 min | 120 min |
 |---|---|---|---|---|---|---|
-| levels alone | 0.38, 0.42, 0.46 | 0.10, 0.08, 0.07 | 0.14, 0.10, 0.18 | 0.11, 0.12, 0.13 | 0.12, 0.17, 0.38 | 0.18, 0.28, 0.41 |
-| levels and timing | 0.37, 0.39, 0.48 | 0.13, 0.10, 0.07 | 0.23, 0.36, 0.40 | 0.32, 0.34, 0.41 | 0.34, 0.38, 0.44 | 0.37, 0.39, 0.45 |
+| level alone | 0.38, 0.42, 0.46 | 0.10, 0.08, 0.07 | 0.14, 0.10, 0.18 | 0.11, 0.12, 0.13 | 0.12, 0.17, 0.38 | 0.18, 0.28, 0.41 |
+| level and timing | 0.37, 0.39, 0.48 | 0.13, 0.10, 0.07 | 0.23, 0.36, 0.40 | 0.32, 0.34, 0.41 | 0.34, 0.38, 0.44 | 0.37, 0.39, 0.45 |
 
-We had stated that timing cells would soften the loss at once. They do not: at once both heads are at their
-control's level. What the timing cells give is the way back: three lives of three, most of it within ten minutes,
-against one of three in two hours without them. Over those two hours the share of the map's weight that rests on the
-cells of level falls from 0.63-0.65 to 0.21-0.22: the map moves onto the cue the plug left whole. Silencing one set
-of cells in copies of the same adults says why the loss at once is the same. Before the plug either set alone
-orients (timing cells silenced: 0.35, 0.39, 0.46; cells of level silenced: 0.25, 0.28, 0.37; whole: 0.37, 0.39,
-0.48). At once after the plug the head with its cells of level silenced is where it was before the plug (0.26, 0.28,
-0.35), while the whole head is at its control's level (0.10, 0.09, 0.07): the timing cells still point right, and
-(our reading) the head does not follow them because its map rests more on level. After 60 minutes with the plug the
-whole head is back (0.34, 0.40, 0.44), its map's weight is on timing (0.72 to 0.86), and either set alone orients
-again: with the timing cells silenced 0.24, 0.24, 0.40, with the cells of level silenced 0.26, 0.34, 0.39 (a random
-half of all the cells silenced, as a control: 0.29, 0.33, 0.40). So two things happened in that hour: the map leaned
-onto the cue left whole, and the cells of level were taught again under the plug. We had stated that silencing timing
-would then cost more than silencing a random half in three adults of three; it does in two, and costs the same in
-the third.
+We had stated that timing cells would soften the immediate loss. They do not: immediately after the plug, both kinds
+of head are at their control's level. What the timing cells give is the recovery. With them, all three lives recover,
+and most of the recovery happens within ten minutes. Without them, one life of three recovers in two hours. Over those
+two hours, the share of the map's weight that rests on the level cells falls from 0.63-0.65 to 0.21-0.22. The map
+moves onto the cue that the plug left intact. Silencing one set of cells in copies of the same adult heads shows why
+the immediate loss is the same. Before the plug, the head orients with either set alone (timing cells silenced: 0.35,
+0.39, 0.46; level cells silenced: 0.25, 0.28, 0.37; whole head: 0.37, 0.39, 0.48). Immediately after the plug, the
+head with its level cells silenced is where it was before the plug (0.26, 0.28, 0.35), while the whole head is at its
+control's level (0.10, 0.09, 0.07). The timing cells still point in the correct direction. Our reading is that the
+head does not follow them because its map rests more on level. After 60 minutes with the plug, the whole head is back
+(0.34, 0.40, 0.44), and its map's weight is on timing (0.72 to 0.86). The head again orients with either set alone: it
+scores 0.24, 0.24, 0.40 with the timing cells silenced and 0.26, 0.34, 0.39 with the level cells silenced. As a
+control, silencing a random half of all the cells gives 0.29, 0.33, 0.40. So two things happened in that hour. The map
+shifted its weight onto the intact cue, and the level cells were taught again under the plug. We had stated that
+silencing the timing cells would then cost more than silencing a random half in all three adults. It costs more in two
+adults and the same in the third.
 
-**Another renderer, and real rooms.** In the same room drawn by Isaac Sim: in the dark 0.37 against 0.10, 0.40 against 0.11
-and 0.47 against 0.09, on three lives of three. In recordings of real rooms (40 lived in, 8 never met for the examinations): gaze on
-the talking target's bearing with the camera dark **0.37 against 0.09 for the control, 0.37 against 0.11 and 0.16 against
-0.09**, on three lives of three. The third is weak, and in that life the head with both senses (0.16) is under the
-same life raised by sight alone (0.21), though its map of sound formed: its eight test recordings are the hard ones
-of the set.
+**Another renderer, and real rooms.** In the same room rendered by Isaac Sim, the scores in the dark are 0.37 against
+0.10, 0.40 against 0.11 and 0.47 against 0.09, in all three lives. In recordings of real rooms (40 lived in, 8 never
+met and kept for the examinations), the share of talk time with the gaze on the talking target's bearing, with the
+camera dark, is **0.37 against 0.09 for the control, 0.37 against 0.11 and 0.16 against 0.09**, in all three lives.
+The third life is weak. In that life the head with both senses (0.16) scores below the same life raised by sight alone
+(0.21), although its map of sound did form. Its eight test recordings are the hard ones of the set.
 
-**An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical, so
-when the gaze points up or down, a turn of the neck shifts the picture by less: by the cosine of how high the gaze
-points. If the reflex is allowed one strength per range of elevation (five sets of weights, born identical, taught by
-the same slip), the sets come to these shares of the neck's turn, on three lives:
+**An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical axis.
+When the gaze points up or down, a turn of the neck therefore shifts the image by less: by the cosine of the gaze's
+elevation. When the reflex is allowed one strength per range of elevation (five sets of weights, identical at birth
+and taught by the same slip), the sets reach these shares of the neck's turn, in three lives:
 
 | gaze | 60 down | 30 down | level | 30 up | 60 up |
 |---|---|---|---|---|---|
@@ -361,39 +373,42 @@ the same slip), the sets come to these shares of the neck's turn, on three lives
 | life 3 | 0.40 | 0.85 | 1.12 | 0.77 | 0.44 |
 | the cosine | 0.50 | 0.87 | 1.00 | 0.87 | 0.50 |
 
-(*Figure 5, `emergence/fig_geometry.png`*.) Nobody told the head a cosine. On the head of draft 1 only the lower half
-was learned (its gaze lived at the tilt's stop under a plain ceiling); kept near level by its reflexes of posture, it
-learns both. This does not bring the gaze to the talking target more often: three lives with the sets read 0.40, 0.41 and
-0.25 in the dark and three without, run beside them, 0.45, 0.39 and 0.39. So the sets stay an option, off in the
-standard head, and we report them as a reading of what was learned, not as an improvement.
+(*Figure 5, `emergence/fig_geometry.png`*.) Nobody told the head about a cosine. In the head of draft 1, only the
+lower half was learned (its gaze stayed at the tilt's stop under a plain ceiling). Now that the posture reflexes keep
+the gaze near level, the head learns both halves. This does not bring the gaze to the talking target more often. Three
+lives with the sets score 0.40, 0.41 and 0.25 in the dark, and three lives without the sets, run alongside them, score
+0.45, 0.39 and 0.39. The sets therefore remain an option that is switched off in the standard head. We report them as
+a reading of what was learned, not as an improvement.
 
-**Against typical controllers** (ten runs, each in the examination rooms of one of ten lives of the head). The same room, the same examinations and the same measure, for what an
-engineer would put in the head's place. Each is *given* what the head has to learn: a body with the right gains and
-a perfect reflex, and a way of telling where a sound is that is built or fitted from outside. (1) An oracle told the
-talking target's true direction: the ceiling for this body in this room, where talking targets change, walk and stand behind the
-head. (2) The classical controller: the delay between the microphones by generalised cross-correlation with phase
-transform (Knapp & Carter 1976), turned into an angle with the known spacing of the microphones; no learning. (3) A linear map and (4) a
-small network trained by backpropagation, both fitted with the simulator's true directions as labels, from the same
-16 bands the head's direction cells get. Each is examined in the dark, with another room's sound, and with the ears
-swapped, where none of them can do anything: nothing in them learns while they run. The oracle has the talking target in
-its gaze 0.67 of the talk time on average (0.58 to 0.72): that is the ceiling. In the same ten sets of rooms the
-classical controller reaches 0.45 (0.40 to 0.52), the network 0.43 (0.40 to 0.46), the linear map 0.41 (0.36 to
-0.46), and this head 0.39 (0.35 to 0.44), with nothing told to it about its microphones and no label. Room for
-room the classical controller is above the head in nine of the ten, by 0.06 on average and by under 0.10 in eight;
-the linear map is above it in five. With the ears swapped every one of them looks away from the talking target (0.00 to
-0.07) and stays so; this head is back at 0.36 to 0.42 by the 120-minute examination in ten of ten. In the rooms of
-ten further lives (those of the size study, examined without the swap) the order is the same: the classical
-controller 0.46, the network 0.41, the linear map 0.39, the head 0.36, or 0.39 without the life of the poor
-childhood. In that life's rooms the controllers read 0.41, 0.34 and 0.34, within their range elsewhere: the
-rooms are no harder to be examined in; the head that grew up beside them learned less (0.14). In an earlier
-pairing on four adults, the classical controller with its ideal body reads 0.43, 0.39,
-0.47 and 0.53 (mean 0.45) and the heads as they are 0.44, 0.33, 0.41 and 0.41 (mean 0.40): a gap of 0.06, under
-0.10 in three of the four. The classical hearing driving the head's own learned body does no better than the head
-(0.35, 0.31, 0.40, 0.41). We do not split the gap into a part for hearing and a part for the body: the reading that
-would do so (the peak of the head's sound map driving the ideal body: 0.38, 0.32, 0.40, 0.25) is our read-out of the
-map, not the head's use of it, and one adult of four reads far lower that way than as itself.
+**Against typical controllers** (ten runs, each in the examination rooms of one of ten lives of the head). We use the
+same room, the same examinations and the same measure for the systems that an engineer would put in the head's place.
+Each system is *given* what the head has to learn: a body with the correct gains and a perfect reflex, and a way of
+locating a sound that is built or fitted from outside. (1) An oracle is told the talking target's true direction. It
+is the ceiling for this body in this room, where the talking target changes and the targets walk and stand behind the
+head. (2) The classical controller estimates the delay between the microphones by generalised cross-correlation with
+phase transform (Knapp & Carter 1976) and converts it into an angle using the known spacing of the microphones. It
+does not learn. (3) A linear map and (4) a small network trained by backpropagation are both fitted with the
+simulator's true directions as labels, from the same 16 bands that the head's direction cells receive. Each system is
+examined in the dark, with another room's sound, and with the ears swapped. With the ears swapped none of them can do
+anything, because nothing in them learns while they run. The oracle has the talking target in its gaze for 0.67 of the
+talk time on average (0.58 to 0.72). That is the ceiling. In the same ten sets of rooms, the classical controller
+reaches 0.45 (0.40 to 0.52), the network 0.43 (0.40 to 0.46), the linear map 0.41 (0.36 to 0.46), and this head 0.39
+(0.35 to 0.44). The head reaches this with nothing told to it about its microphones and with no labels. Room for room,
+the classical controller is above the head in nine of the ten, by 0.06 on average and by less than 0.10 in eight. The
+linear map is above the head in five. With the ears swapped, every one of them looks away from the talking target
+(0.00 to 0.07) and stays that way. This head is back at 0.36 to 0.42 by the 120-minute examination in all ten lives.
+In the rooms of ten further lives (those of the size study, examined without the swap), the order is the same: the
+classical controller 0.46, the network 0.41, the linear map 0.39, and the head 0.36, or 0.39 without the life with the
+poor childhood. In that life's rooms the controllers score 0.41, 0.34 and 0.34, which is within their range elsewhere.
+The rooms are therefore no harder to be examined in; the head that grew up beside them learned less (0.14). In an
+earlier pairing on four adult heads, the classical controller with its ideal body scores 0.43, 0.39, 0.47 and 0.53
+(mean 0.45), and the heads as they are score 0.44, 0.33, 0.41 and 0.41 (mean 0.40). The gap is 0.06, and it is under
+0.10 in three of the four. When the classical hearing drives the head's own learned body, it does no better than the
+head (0.35, 0.31, 0.40, 0.41). We do not split the gap into a part for hearing and a part for the body. The reading
+that would do so is the peak of the head's sound map driving the ideal body (0.38, 0.32, 0.40, 0.25). That reading is
+our read-out of the map, not the head's use of it, and one adult of four scores far lower that way than as itself.
 
-| system | given from outside | camera dark | control | ears swapped | after living with them |
+| system | given from outside | camera dark | control | ears swapped | after living with swapped ears |
 |---|---|---|---|---|---|
 | this head | the layout of section 2 | 0.39 (0.35-0.44) | 0.08 (0.05-0.11) | 0.02 (0.01-0.03) | 0.39 (0.36-0.42) by the 120-minute examination |
 | oracle | the talking target's direction | 0.67 (0.58-0.72) | | | |
@@ -401,68 +416,72 @@ map, not the head's use of it, and one adult of four reads far lower that way th
 | linear map with labels | labels, body's gains | 0.41 (0.36-0.46) | 0.08 (0.05-0.12) | 0.03 (0.01-0.04) | needs new labels |
 | network (backprop) with labels | labels, body's gains | 0.43 (0.40-0.46) | 0.08 (0.04-0.12) | 0.01 (0.00-0.02) | needs new labels |
 
-Mean and range over the same ten sets of examination rooms (the head's ten lives with swapped ears and the
-controllers run with those lives' seeds).
+The values are the mean and range over the same ten sets of examination rooms (the head's ten lives with swapped ears,
+and the controllers run with those lives' seeds).
 
-**Beside published systems.** Most published work reports an error in degrees toward a still or single source, not
-time on a talking target among several targets that walk, so the contrast is of kind (what is given, what adapts) more than
-of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what was read at the source).
+**Compared with published systems.** Most published work reports an error in degrees toward a still or single source,
+not the time on a talking target among several targets that walk. The contrast is therefore one of kind (what is
+given, what adapts) more than of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what was read
+at the source).
 
 | kind of system | needs labels | needs reward | adapts while it runs | reported |
 |---|---|---|---|---|
 | engineered localisation and tracking (LOCATA challenge, real room; Evers et al. 2020) | no | no | no | mean azimuth error 7-16 degrees with a binaural array, 0.7-9 with 12 microphones |
 | network on binaural cues plus a head turn (Ma, May & Brown 2017) | yes | no | no | 95-96% of sources within 5 degrees; 1-3 sound sources, through impulse responses measured in real rooms |
 | deep networks on the real-room recordings we also use (DCASE 2023 task 3, STARSS23) | yes | no | no | localisation error 20.5 degrees (audio-only baseline), 11-13 (best audio-only and audiovisual entries); F-score at 20 degrees 29% and 63-64% |
-| reinforcement learning of gaze (Lathuilière et al. 2019) | no | yes (faces in view, more when a speaker is among them) | not tested | in simulation 48% above one hand-made policy on its reward (21% above the best; 11% on recorded data), about 150,000 steps |
+| reinforcement learning of gaze (Lathuilière et al. 2019) | no | yes (faces in view, more when a talking human is among them) | not tested | in simulation 48% above one hand-made policy on its reward (21% above the best; 11% on recorded data), about 150,000 steps |
 | a sound-to-movement map taught by a face detector on a humanoid head (Hörnstein et al. 2006) | labels first, then sight as teacher | no | small changes claimed; no swap tested | under 1 to 6 degrees |
 | a model of the owl's tectum on a real pan head, camera and two microphones (Rucci, Edelman & Wray 1999) | no | a scalar "value" signal | yes: a shifted image, a changed motor gain | 1.5-2.2 degrees to static sound sources, after about 15,000 targets |
 | this head | no | no | yes: swapped ears, a plugged ear, changed bodies | gaze on the talking target's bearing 0.33-0.44 of talk time in the dark, three targets walking |
 
-The closest relative is the owl model of Rucci and colleagues: the same ingredients (a camera, two microphones, a
-map aligned by sight) on a real pan head, and it recovers from a shifted image and a changed motor. It differs in
-what teaches: there a value signal, released when a target is foveated, gates the learning (without it their simulated owl
-does not adapt to a shifted image: Rucci, Tononi & Edelman 1997), and the targets are still lamps with loudspeakers. Here the sound map is written by plain
-coincidence of sound with seen change, with no value signal, among targets that walk and take turns. We found no
-earlier report of a robot or model readapting after its two microphones are swapped (the owl models shift the
-image), and none of time on a talking target in the dark among several targets.
+The closest relative is the owl model of Rucci and colleagues. It has the same ingredients (a camera, two microphones,
+a map aligned by sight) on a real pan head, and it recovers from a shifted image and a changed motor. It differs in
+what teaches. There, a value signal, released when a target is foveated, gates the learning (without it their
+simulated owl does not adapt to a shifted image: Rucci, Tononi & Edelman 1997), and the targets are stationary lamps
+with loudspeakers. Here, the sound map is written by plain coincidence of sound with seen change, with no value
+signal, among targets that walk and take turns talking. We found no earlier report of a robot or model that readapts
+after its two microphones are swapped (the owl models shift the image). We also found no earlier report of time on a
+talking target in the dark among several targets.
 
-**Beside animals and humans.** Here the head is *more* plastic than what it is modelled on, and that is a limit, not
-a boast. Owls shift their map over weeks (the tectum's tuning moves about a microsecond a day: Brainard & Knudsen
-1998) and adults hardly at all (Knudsen & Knudsen 1990). Humans who wear their ears swapped for days to weeks mostly go on hearing unseen
-sounds reversed (Young 1928; Willey, Inglis & Pearce 1937; Aoyama & Kuriki 2017), though with active head movement
-and feedback most find them within one session of about 90 minutes, except at the far sides (Bermejo et al. 2020). The gaze-stabilising reflex in humans changes by a
-quarter of its gain in 16 minutes of reversed vision, falls to a quarter of normal in a week of reversing prisms,
-and comes near to reversing only after two weeks (Gonshor & Melvill Jones 1976a, b); ours can be
-unlearned in 20 seconds (section 7). A life here is an hour and must learn everything in it, so every rate is set
-fast; rates that fall with age are what biology does and what this head does not yet do.
+**Compared with animals and humans.** Here the head is *more* plastic than what it is modelled on, and that is a
+limit, not a boast. Owls shift their map over weeks (the tectum's tuning moves about a microsecond a day: Brainard &
+Knudsen 1998), and adult owls hardly shift it at all (Knudsen & Knudsen 1990). Humans who wear their ears swapped for
+days to weeks mostly continue to hear unseen sounds reversed (Young 1928; Willey, Inglis & Pearce 1937; Aoyama &
+Kuriki 2017). With active head movement and feedback, however, most find the sounds within one session of about 90
+minutes, except at the far sides (Bermejo et al. 2020). The gaze-stabilising reflex in humans changes by a quarter of
+its gain in 16 minutes of reversed vision, falls to a quarter of normal in a week of reversing prisms, and comes close
+to reversing only after two weeks (Gonshor & Melvill Jones 1976a, b). Ours can be unlearned in 20 seconds (section 7).
+A life here is an hour, and the head must learn everything within it, so every rate is set fast. Rates that fall with
+age are what biology does and what this head does not yet do.
 
 ## 4. Does it generalise?
 
-Against the three conditions of section 1:
+We test the result against the three conditions of section 1:
 
-| condition | what was measured | holds? |
+| condition | what was measured | does it hold? |
 |---|---|---|
-| absent in controls | newborn 0.07-0.14; another room's sound 0.05-0.11; ears off 0.11-0.19 | yes, twenty-two lives of twenty-three (one poor childhood, mended by living on) |
+| absent in controls | newborn 0.07-0.14; another room's sound 0.05-0.11; ears off 0.11-0.19 | yes, in twenty-two of twenty-three lives (one life had a poor childhood, and it recovered by living longer) |
 | grows with no signal that names it | maps and gaze from birth to adult; no label, no reward | yes |
-| rooms, targets and voices never met | every examination is in rooms never lived in | yes |
-| a sense removed | camera dark: as good as both senses | yes |
-| a sense changed | ears swapped: back by the 120-minute examination, ten of ten | yes |
-| a sense never had | raised blind, raised deaf | as expected with one sense missing from birth: raised blind, only the neck's gain is learned; raised deaf, the body and no map of sound (three lives of three each) |
-| the body changed | ten bodies never met | nine of ten, three lives each; one ear plugged is absorbed only with timing cells (three of three, against one of three with levels alone) |
-| another renderer | Isaac Sim | three lives of three (0.37, 0.40, 0.47 against 0.09-0.11) |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: three lives of three above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third weakly; the robot is next |
+| rooms, targets and voices never met | every examination takes place in rooms the head has never lived in | yes |
+| a sense removed | camera dark: as good as with both senses | yes |
+| a sense changed | ears swapped: recovered by the 120-minute examination, in ten of ten lives | yes |
+| a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all three lives of each) |
+| the body changed | ten bodies never met | nine of ten, three lives each; one plugged ear is absorbed only with timing cells (three of three lives, against one of three with level differences alone) |
+| another renderer | Isaac Sim | in all three lives (0.37, 0.40, 0.47 against 0.09-0.11) |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all three lives are above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third only weakly; the robot is next |
 
-What this is not: the strategy of orienting (a map, competition, saccades, sight teaching sound) is designed, after
-the superior colliculus, and so are the reflexes of posture and the remapping of sound by the eye's place. What
-emerges is the calibration inside it and the use of a sense that was never rewarded. And the behaviour is modest: the
-gaze is on a talking target's bearing a little under two fifths of the time, where an oracle with this body reaches two
-thirds.
+What this result is not. The strategy of orienting (a map, competition, saccades, sight teaching sound) is designed,
+modelled on the superior colliculus. The posture reflexes and the shift of the sound map with eye position are
+designed too. What emerges is the calibration inside this design, and the use of a sense that was never rewarded. The
+behaviour is also modest: the gaze is on a talking target's bearing a little under two fifths of the time, while an
+oracle with this body reaches two thirds.
 
 ## 5. How large does it have to be?
 
-The head above has 244 units. To find where the ability first appears, the same head is born at other sizes (the
-map's sites and the ears' direction cells scaled together; everything else as it is) and lives the same life: ten lives a size for the seven sizes
-from 64 to 756 units (the same ten lives at every size, the standard head among them), three for the rest:
+The head above has 244 units. To find where the ability first appears, we build the same head at other sizes and give
+it the same life. We scale the map's sites and the ears' direction cells together and leave everything else unchanged.
+The seven sizes from 64 to 756 units have ten lives each (the same ten lives at every size, with the standard head
+among them). The other sizes have three lives each:
 
 | sites | direction cells | units | learned connections | camera dark: mean (range) / control (range) | lives above twice their own control |
 |---|---|---|---|---|---|
@@ -480,180 +499,169 @@ from 64 to 756 units (the same ten lives at every size, the standard head among 
 | 24 (6 x 4) | 16 | 92 | 260 | 0.34 / 0.09, 0.24 / 0.08, 0.37 / 0.07 | 3 of 3 |
 | 40 (8 x 5) | 8 | 100 | 236 | 0.29 / 0.08, 0.33 / 0.09, 0.38 / 0.10 | 3 of 3 |
 
-(*Figure 6, `emergence/fig_size.png`*.) With 64 units the head does not come to look at a talking target: in the dark all
-ten lives are at 0.13 or under, the control's level. With 84 it does, in nine lives of ten (0.29 on average); with
-108 it is at 0.33, and from 172 units to 756 the level is the same (0.35 to 0.37; the standard head, on these same
-ten lives, 0.36). So in this room the ability comes in between 64 and 84 units, is nearly whole at 108 and whole by
-172; above that, size adds nothing here. (With three lives a size we had first written that it was whole by 108,
-at 0.39; seven more lives a size put 108 a little under and showed how far one life can lie from another: at every
-size from 84 up one life of the ten is low, at five sizes the same one, the poor childhood of section 3.) And with
-2,740 and with 6,004 units the head is at its control again, on three lives of three each. We had stated it would be level with the smaller
-heads; on the head of draft 1 it was. Its hour ends with its eye half calibrated (its map asks for 0.49 to 0.51 of
-the turn) and yet that is not what holds it: the classical controller's hearing driving this head's own learned body
-reads 0.32, 0.32 and 0.42 in the dark, while its own hearing reads 0.12 to 0.16 on any body. What is unfinished after
-the hour is its map of sound: 119 columns of bearing for 128 cells to be taught in the same thirty minutes. The same three heads, living on, read 0.24, 0.11 and 0.41 after 30 minutes more,
-0.49, 0.33 and 0.44 after an hour more and 0.47, 0.37 and 0.44 after two (their control 0.08 to 0.09): what was
-short is the hour, not the head. We had stated that more life alone would not finish it. The three heads of 6,004
-units, living on in the same way, read 0.07, 0.08 and 0.45 after an hour more, 0.10, 0.17 and 0.46 after two, and
-**0.36, 0.44 and 0.47 after four** (controls 0.09 and 0.10), with the eye's map at 0.65 to 0.70 and still rising: five
-hours into its life the largest head orients as the standard head does after one. A larger head needs a longer
-childhood (here about three hours against one at 2,740 units and five at 6,004), and given the same one it is the
-worse head. Two things grow
-together between 64 and 108, the map's grain and the ears' direction cells. Varied one at a time (the last four
-rows), they fail in different ways. A coarse map (4 x 2) does not turn to sound whatever its ears: with 16 direction
-cells it is at its control as with 4, and it makes almost no saccades called by sound (0.03 to 0.29 a second, where
-the others make 1.5). A fine enough map with few direction cells (8 x 5 with 4) turns as often as any head (1.4 to
-1.6 saccades a second) and lands on the talking target by the life: it turns without aim. One caution on the coarse map: a
-site of a 4 x 2 map is 28 degrees wide, wider than the 15 degrees the measure allows, so the measure itself is hard
-on it. (These four rows and the two largest sizes are three lives each, one examination a life: an order, not a law. We had
-stated beforehand that the coarse map with 16 cells would do better than with 4; it did not.) Two cautions about reading this against Figure 1. First, the
-animals that show sound-guided orienting with recalibration have 10^5 to 10^9 neurons, most of them doing other
-things; the comparison says how little the ability itself needs here, not how small an owl could be. Second, a
-larger head is not a better one unless something asks for the size: the ladder's next stages are where size should
-begin to matter, and saying at which size each ability appears is the purpose of the whole project.
+(*Figure 6, `emergence/fig_size.png`*.) With 64 units the head does not learn to look at a talking target. In the
+dark, all ten lives score 0.13 or less, which is the level of the control. With 84 units the head does learn, in nine
+of ten lives (0.29 on average). With 108 units it scores 0.33. From 172 to 756 units the level is the same (0.35 to
+0.37; the standard head scores 0.36 on these same ten lives). So in this room the ability appears between 64 and 84
+units, is nearly complete at 108 and is complete by 172. Above that, size adds nothing here. (With three lives per
+size, we had first written that the ability was complete by 108 units, at 0.39. Seven more lives per size put 108 a
+little lower. They also showed how far one life can lie from another: at every size from 84 up, one of the ten lives
+is low, and at five sizes it is the same life, the poor childhood of section 3.) With 2,740 units and with 6,004 units
+the head is back at the level of its control, in all three lives at each size. We had stated that it would be level
+with the smaller heads; on the head of draft 1 it was. The smaller of these two heads ends its hour with its eye half
+calibrated (its map asks for 0.49 to 0.51 of the turn). Yet this is not what holds it back. When the classical
+controller's hearing drives this head's own learned body, the score in the dark is 0.32, 0.32 and 0.42. The head's own
+hearing scores 0.12 to 0.16 on any body. What is unfinished after the hour is its sound map, which has 119 columns of
+bearing and 128 cells and must be taught in the same thirty minutes. When the same three heads live longer, they score
+0.24, 0.11 and 0.41 after 30 more minutes, 0.49, 0.33 and 0.44 after another hour, and 0.47, 0.37 and 0.44 after two
+more hours (their control is 0.08 to 0.09). The hour was too short; the head was not the problem. We had stated that a
+longer life alone would not be enough. The three heads of 6,004 units, living longer in the same way, score 0.07, 0.08
+and 0.45 after another hour, 0.10, 0.17 and 0.46 after two more hours, and **0.36, 0.44 and 0.47 after four**
+(controls 0.09 and 0.10). Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
+largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
+about three hours at 2,740 units and five at 6,004, against one hour). With the same childhood, the larger head is the
+worse head. Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
+ears have. When we vary them one at a time (the last four rows), they fail in different ways. A coarse map (4 x 2)
+does not turn toward sound, whatever its ears. With 16 direction cells it stays at its control, as it does with 4. It
+makes almost no saccades triggered by sound (0.03 to 0.29 a second, where the other heads make 1.5). A map that is
+fine enough but has few direction cells (8 x 5 with 4) turns as often as any head (1.4 to 1.6 saccades a second), but
+whether it lands on the talking target depends on the life. It turns without aim. One caution about the coarse map: a
+site of a 4 x 2 map is 28 degrees wide, which is wider than the 15 degrees that the measure allows, so the measure
+itself is hard on this map. (These four rows and the two largest sizes have three lives each, with one examination per
+life. They give an order, not a law. We had stated beforehand that the coarse map would do better with 16 cells than
+with 4; it did not.) Two cautions apply when reading this against Figure 1. First, the animals that show sound-guided
+orienting with recalibration have 10^5 to 10^9 neurons, and most of those neurons do other things. The comparison
+shows how little the ability itself needs here, not how small an owl could be. Second, a larger head is not a better
+head unless something requires the size. Size should begin to matter at the next stages of the ladder, and the purpose
+of the whole project is to say at which size each ability appears.
 
 ## 6. What each knob does
 
-A learner like this has a handful of knobs, and a paper about one stage owes the reader what each of them does there,
-the ones that do nothing included. Size has its own section (5). The others, each read with lives run side by side:
+A learner like this has a handful of knobs (settings). A paper about one stage should tell the reader what each knob
+does at that stage, including the knobs that do nothing. Size has its own section (5). We tested each of the other
+knobs with lives run side by side:
 
-**Time.** *The length of a life*: most of the ability is there within five minutes of the ears' life and all of it
-by 20 to 45 (section 3); a head sixteen times larger needs about three hours for the same (section 5). *After a
-change*: with the ears swapped none is back at 30 minutes and all are at 120; with one ear plugged and timing cells,
-most is back in ten minutes; a weaker eye or neck is absorbed in ten. *What is kept*: nothing of an old map (wires
-put back: the gaze goes the other way at once and still thirty minutes later). *Reaction*: 0.15 seconds to the first
-saccade, about a second to the talking target (section 3).
+**Time.** *The length of a life*: most of the ability is present within five minutes of the life with ears, and all of
+it by 20 to 45 minutes (section 3). A head sixteen times larger needs about three hours to reach the same level
+(section 5). *After a change*: with the ears swapped, no life has recovered at 30 minutes and all have recovered at
+120. With one ear plugged and timing cells, most of the ability is back within ten minutes. A weaker eye or neck is
+absorbed within ten minutes. *What is kept*: nothing of an old map. (When the wires are put back, the gaze goes the
+opposite way at once, and it still does thirty minutes later.) *Reaction*: 0.15 seconds to the first saccade, and
+about a second to reach the talking target (section 3).
 
-**Depth.** We grew a second route from the ears to the map, through 64 units between, with more connections than
-would be used and a rule that removes what is not: three lives with it beside three without. The longer route was
-thinned (an eighth to a quarter of its synapses onto the map removed in the life) and it cost: 0.33 on the
-talking target in the dark against 0.40 without it, each life under its pair. In the adults grown with it the gaze was
-higher, on average, the less the route's synapses weighed (0.37 with the route out, 0.33 as grown, 0.31 at
-twice its weight; out above doubled in three of three). The route is not empty: with the direct
-route cut these adults still orient at 0.17 to 0.20, twice their controls. It is a second, poorer copy of what
-the direct route already says, and adding a poorer copy costs. (On the head of draft 1, whose sound map was where
-the eye looks, the units between told the sound's place at chance, and the route cost as much.) Here there is nothing more in these ears for a second stage to
-read, and a relay can only lose. The one job here that a single stage cannot do (reading a sound's place through
-where the eye is) was not learned in a life by coincidence, which is why that remapping is given (section 2). In a
-worm, a fly and a fish larva most of the stages are laid out by development: the worm's connections that are
-present in every animal from birth to adulthood carry about 72% of its synapses (Witvliet et al. 2021), and a larva that has never met
-prey hunts, experience changing how often it begins a capture and not the tectum's map of where the prey is
-(Oldfield et al. 2020). Learning sits at few synapses and needs a signal besides the coincidence: dopamine at the
-output synapses of the fly's Kenyon cells, compartment by compartment (Hige et al. 2015), on an expansion whose
-inputs are wired apparently at random (Caron et al. 2013); insulin, monoamines and peptides in the worm (Sasakura
-& Mori 2013). That is the form depth will take at the next stage of the ladder, where a body that advances needs stages between
-the map and its movement. Depth is kept as a knob that does nothing yet.
+**Depth.** We grew a second route from the ears to the map, passing through 64 intermediate units. It started with
+more connections than it would use, and a rule removed the unused ones. We ran three lives with this route beside
+three lives without it. The longer route was pruned (the rule removed an eighth to a quarter of its synapses onto the
+map during the life), and it had a cost: the gaze was on the talking target 0.33 of the time in the dark, against 0.40
+without the route, and each life with the route scored below its paired life. In the adults grown with the route, the
+gaze score was higher, on average, the less weight the route's synapses had (0.37 with the route removed, 0.33 as
+grown, 0.31 at twice its weight; the score with the route removed was above the score at twice the weight in all three
+adults). The route is not empty: with the direct route cut, these adults still orient at 0.17 to 0.20, which is twice
+their controls. The route carries a second, poorer copy of what the direct route already says, and adding a poorer
+copy has a cost. (On the head of draft 1, whose sound map was anchored to where the eye looks, the intermediate units
+reported the sound's position at chance level, and the route cost as much.) Here these ears hold nothing more for a
+second processing stage to read, so a relay can only lose. One job here cannot be done by a single processing stage:
+reading a sound's position through the eye's position. The head did not learn this job from coincidence within a life,
+which is why that shift is given (section 2). In a worm, a fly and a fish larva, development lays out most of the
+processing stages. In the worm, the connections that are present in every animal from birth to adulthood carry about
+72% of its synapses (Witvliet et al. 2021). A fish larva that has never met prey still hunts; experience changes how
+often it begins a capture, not the tectum's map of where the prey is (Oldfield et al. 2020). In these animals learning
+happens at few synapses and needs a signal in addition to coincidence. In the fly this signal is dopamine at the
+output synapses of the Kenyon cells, compartment by compartment (Hige et al. 2015), on an expansion whose inputs
+appear to be wired at random (Caron et al. 2013). In the worm the signals are insulin, monoamines and peptides
+(Sasakura & Mori 2013). Depth will take this form at the next stage of the ladder, where a body that advances needs
+processing stages between the map and its movement. For now we keep depth as a knob that does nothing yet.
 
-**Pain.** The neck carries a body. Each of its two motors has metabolites that build with effort, heat in its
-core and housing as a servo's motor has, and motor units that tire (Xia & Frey Law 2008); the head feels these by
-four separate channels, as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from the
-metabolites, and heat. The ache and the heat are aversive from birth. In these lives the body is felt and does not
-yet act on the motors (a hot motor's shutdown and a tired motor's weakening are built and left off).
-(*Figure 7, `emergence/fig_pain.png`*.) Left as it is, the neck begins to follow the eye when the eye rests 15
-degrees out. If that range is learned from the joint's fatigue, it runs out to 23 to 24 degrees (the eye does more of
-the work), the neck is fatigued 0.015 of the time against 0.13, and the gaze is on the talking target as often (0.39 against
-0.41 in the dark; three lives each, side by side). A felt cost changes how the body is used at no cost in the
-ability. Not shown yet: that the head learns what fatigue means. On an earlier head, a critic and an actor taught
-by these channels kept the neck fatigued less often than an innate brake alone, but controls fed the same afferents
-replayed, or yoked to the learner's, did as well: the brake and the time course of the motors' vigour explain it.
+**Pain.** The neck has a physical body. Each of its two motors has metabolites that build up with effort, heat in its
+core and housing like a servo motor, and motor units that tire (Xia & Frey Law 2008). The head senses these through
+four separate channels, just as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from
+the metabolites, and heat. The ache and the heat are aversive from birth. In these lives the head senses the body's
+state, but that state does not yet act on the motors (the shutdown of a hot motor and the weakening of a tired motor
+are built but switched off). (*Figure 7, `emergence/fig_pain.png`*.) By default, the neck begins to follow the eye
+when the eye rests 15 degrees from the centre. If this range is instead learned from the joint's fatigue, it widens to
+23 to 24 degrees (the eye does more of the work). The neck is then fatigued 0.015 of the time against 0.13, and the
+gaze is on the talking target as often (0.39 against 0.41 in the dark; three lives each, side by side). A sensed cost
+changes how the head uses its body, at no cost to the ability. We have not yet shown that the head learns what fatigue
+means. On an earlier head, a critic and an actor taught by these channels kept the neck fatigued less often than an
+innate brake alone did. But controls did equally well when they were fed the same afferents replayed, or afferents
+yoked to the learner's. The brake and the time course of the motors' vigour explain the result.
 
-**Reward and need.** The same head in a room of prey that move in bouts, half of them buzzing, where holding a prey
-in the fovea for a second catches it: 1.4 to 2.6 caught a minute with both senses, 1.1 to 1.6 with the ears off, 0.8
-to 0.9 with the camera dark, 0.25 to 0.31 for the control (three lives). With a store that prey fill and living
-empties, and a need cell that reads it, the head that must hold fast prey runs empty and the head that strikes stays
-full; with hunger the eye's range ends short of its stop where prey are hard to hold (16.7 to 21.5 degrees
-against 24) and not elsewhere. What reward does not yet do here is
-teach how much a sense is worth. Put among prey whose buzz comes from somewhere else, the head follows the lying
-sound for the whole hour and catches 0.4 to 0.8 a minute where with its ears off it catches 1.1 to 1.6 (three
-adults of three). Three rules for a learned worth, taught by what the eye finds or by prey eaten, were tried, and
-none frees the head from the liar within the hour (the last, read with examinations of an hour, frees one adult of
-three): in a room this full a prey is often caught soon after a call whether the call was true or not, and a judge
-of that kind rates a lying sound (0.10 to 0.15) almost as an honest one (0.11 to 0.22). They are kept as options. One
-mechanism of this family does its job: at dusk, when a noisy picture drowned the ears' call and the head caught more
-with its camera dark than with poor sight, a floor that takes sight's own noise out before the senses meet brings the
-catch back to the dark's level in two hunters of three, with nothing changed in full light or among targets (three lives each). A
-second guards what was already learned: an hour of dusk wears down the eye's model of its own movements (from 0.93
-to 0.69, 0.75 and 0.80), because a noisy picture teaches less while forgetting goes on as before; with the lesson
-and the forgetting both gated by the picture's quality the model is kept (0.92, 0.91, 0.92), and among targets
-nothing is lost (0.40 against 0.37 in the dark, three lives each).
+**Reward and need.** We put the same head in a room of prey that move in bouts; half of the prey buzz. The head
+catches a prey by holding it in the fovea for a second. It catches 1.4 to 2.6 prey a minute with both senses, 1.1 to
+1.6 with the ears off and 0.8 to 0.9 with the camera dark; the control catches 0.25 to 0.31 (three lives). We then add
+a store that prey fill and living empties, and a need cell that reads the store. The head that must hold fast prey
+runs empty, and the head that strikes stays full. With hunger, the eye's range ends short of its stop where prey are
+hard to hold (16.7 to 21.5 degrees against 24), and not elsewhere. Reward does not yet teach the head how much a sense
+is worth. When we put the head among prey whose buzz comes from somewhere else, it follows the misleading sound for
+the whole hour. It catches 0.4 to 0.8 prey a minute, where it catches 1.1 to 1.6 with its ears off (in all three
+adults). We tried three rules for learning the worth of a sense, taught either by what the eye finds or by prey eaten.
+None of them frees the head from the misleading sound within the hour (the last rule, tested with examinations of an
+hour, frees one adult of three). The reason is that in a room this full, a prey is often caught soon after a call,
+whether the call was true or not. A judge of this kind therefore rates a misleading sound (0.10 to 0.15) almost as
+high as a truthful one (0.11 to 0.22). We keep the three rules as options. One mechanism of this family does its job.
+At dusk, a noisy image drowned out the ears' call, and the head caught more with its camera dark than with poor sight.
+A floor that removes sight's own noise before the senses are combined brings the catch back to the level of the dark
+in two of three hunters. It changes nothing in full light or among targets (three lives each). A second mechanism
+protects what was already learned. An hour of dusk wears down the eye's model of its own movements (from 0.93 to 0.69,
+0.75 and 0.80), because a noisy image teaches less while forgetting continues as before. When both the learning and
+the forgetting are gated by the quality of the image, the model is kept (0.92, 0.91, 0.92), and nothing is lost among
+targets (0.40 against 0.37 in the dark, three lives each).
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
-spikes, no dendrites and no chemistry of its own; there are six kinds, alike within a kind. A neuron of *C. elegans*
-is one of 302 in the hermaphrodite (Cook et al. 2019), each one its own; those recorded signal in graded potentials with no sodium
-spikes (Goodman et al. 1998), some fire calcium spikes (Liu et al. 2018), and signals also travel by peptides
-outside the synapses, so that the wiring alone does not tell what one neuron does to another (Randi et al. 2023). A
-fly's is one of 139,255 (Dorkenwald et al. 2024) in about 8,400 types (Schlegel et al. 2024). Counting 244 units
-against 302 neurons is generous to the units.
+spikes, no dendrites and no chemistry of its own. There are six kinds of unit, and the units of one kind are all
+alike. A neuron of *C. elegans* is one of 302 in the hermaphrodite (Cook et al. 2019), and each one is individual. The
+neurons that have been recorded signal with graded potentials and no sodium spikes (Goodman et al. 1998), and some
+fire calcium spikes (Liu et al. 2018). Signals also travel by peptides outside the synapses, so the wiring alone does
+not tell what one neuron does to another (Randi et al. 2023). A fly's neuron is one of 139,255 (Dorkenwald et al.
+2024) in about 8,400 types (Schlegel et al. 2024). Counting 244 units against 302 neurons is generous to the units.
 
 ## 7. What went wrong, and how we found it
 
-A learned system that mostly works hides its faults well. These were found by keeping every step of a life and
-asking, for each learned number, who taught it.
+A learned system that mostly works hides its faults well. We found the faults below by keeping every step of a life
+and asking, for each learned number, what taught it.
 
-1. **The teacher was not what its name said.** The "motion detectors" that teach each head what its own movement
-   does to its view compared three points and answered on a still picture, as much as a 0.6-degree turn gives.
-   Rebuilt as mirrored correlators they answer exactly zero when nothing moves. This fault was under every earlier
-   result of the project's orienting work.
-2. **One life in six was lost, and the first mend only moved the loss.** Born with a weak reflex instead of none,
-   the lost life lived and two others were lost. Read step by step, all three went the same way: the head looked up
-   to the end of its tilt, where (a) a turn shifts the picture by half as much, so one strength of reflex cannot be
-   right, and (b) the ceiling is plain, so the teacher reads "no shift"; the reflex was unlearned in 20 seconds; and
-   a neck movement ended only when the reflex had brought the eye back. Mended by a sense (the neck feels its turn,
-   so a movement ends where it was planned) and by removing an inconsistency (the eye makes its spontaneous
-   movements while the neck turns). A real pan-tilt neck under a real ceiling has the same geometry.
-3. **A seed is not a life.** The same seed, code and settings give the same head at birth and different lives:
-   the GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small
-   moving shape), and a life amplifies it. The same seed run three times gives 0.26 to 0.31 in the dark: as wide as
-   different seeds. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
-4. **A test that does not depend on luck** (*Figure 8, `emergence/fig_escape.png`*). Every head is *put* into the
-   state that trapped lives (tilt at its stop, eye at its orbit's corner, reflex nil) and read: 1 of 6 leaves it
-   with the head as it was, 2 of 6 with the felt turn, 6 of 6 with the eye free (in 6 to 66 seconds, the reflex
-   learned again).
+1. **The teacher was not what its name said.** The "motion detectors" teach each head what its own movement does to its view. They compared three points, and on a still image they gave an output as large as a 0.6-degree turn gives. Rebuilt as mirrored correlators, they output exactly zero when nothing moves. This fault lay under every earlier result of the project's orienting work.
+2. **One life in six was lost, and the first fix only moved the loss.** When the heads were born with a weak reflex instead of none, the lost life survived and two other lives were lost. Read step by step, all three lost lives went the same way. The head looked up to the end of its tilt. There, (a) a turn shifts the image by half as much, so a single reflex strength cannot be right, and (b) the ceiling is plain, so the teacher reads "no shift". The reflex was unlearned in 20 seconds, and a neck movement ended only when the reflex had brought the eye back. We fixed this by adding a sense (the neck senses its turn, so a movement ends where it was planned) and by removing an inconsistency (the eye makes its spontaneous movements while the neck turns). A real pan-tilt neck under a real ceiling has the same geometry.
+3. **A seed is not a life.** The same seed, code and settings give the same head at birth but different lives. The GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small moving shape), and a life amplifies the difference. The same seed run three times gives 0.26 to 0.31 in the dark, which is as wide a range as different seeds give. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
+4. **A test that does not depend on luck** (*Figure 8, `emergence/fig_escape.png`*). We *put* every head into the state that trapped lives (tilt at its stop, eye at the corner of its orbit, reflex at zero) and examine it. 1 of 6 leaves the state with the head as it was, 2 of 6 with the sensed turn, and 6 of 6 with the eye free (in 6 to 66 seconds, with the reflex learned again).
 
-What the mends bought is that no life is lost. They did not buy a higher share of time on the talking target (0.29 against
-0.33 in the five good lives before).
+The fixes ensured that no life is lost. They did not raise the share of time on the talking target (0.29 against 0.33
+in the five good lives before).
 
-**What was given afterwards, and said so.** The head of this draft differs from the head those mends were made on in
-four ways, all stated in section 2. A saccade is called by activity gathered at a site over a few steps, not by one
-step's winner. The sound's map is kept in the head's coordinates, its shift by the eye's place laid out as a
-primate's is and not learned. Each site of the eye's map reads its patch at nine points instead of one (the bearing
-among targets unchanged in paired lives). And two reflexes of posture bring the tilt back to level and a saccade with
-no reason to go up or down to the orbit's middle: with them the gaze's height error among targets falls from 21-50
-degrees to 8-14 with the bearing unchanged in paired lives, and the trapping state of item 2 has a given way out: put
-there, every head leaves the stop in 1.6 seconds and is never at it again, and its reflex, set to nil, is back at
-0.70 to 0.99 of the turn after eight minutes (six of six). The level in the dark went from 0.29 to 0.38 with the
-first two. We count them as gifts, not as findings.
+**What was given afterwards, and we say so.** The head of this draft differs in four ways from the head on which those
+fixes were made. All four are stated in section 2. First, a saccade is triggered by activity accumulated at a site
+over a few steps, not by the winner of a single step. Second, the sound map is kept in the head's coordinates, and its
+shift with eye position is built in as a primate's is, not learned. Third, each site of the eye's map samples its
+patch at nine points instead of one (the bearing among targets is unchanged in paired lives). Fourth, two posture
+reflexes bring the tilt back to level and send a saccade with no reason to move vertically to mid-height in the orbit.
+With these reflexes, the gaze's height error among targets falls from 21-50 degrees to 8-14, with the bearing
+unchanged in paired lives. The trapping state of item 2 also has a given way out: when put there, every head leaves
+the stop in 1.6 seconds and is never at it again, and its reflex, set to zero, is back at 0.70 to 0.99 of the turn
+after eight minutes (six of six). The level in the dark went from 0.29 to 0.38 with the first two. We count them as
+gifts, not as findings.
 
 ## 8. Limits
 
-- One simulated room of one shape; three lives in recordings of real rooms, one of them weak; the real robot is not
-  yet in the claims.
-- The measure is of bearing. In height the gaze is 9 to 13 degrees from the talking target in the dark: the head is brought
-  near level by reflex and has no aim in height at a voice.
-- The remapping of sound by the eye's place, the reflexes of posture and the way out of the trapping state are given.
-- A plugged ear is not absorbed with levels alone; with timing cells it is, and those are not part of the standard
-  head.
-- The reflex is one strength by default and is pulled by the head's pose.
+- We used one simulated room of one shape. Three lives were examined in recordings of real rooms, and one of them is weak. The real robot is not yet part of the claims.
+- The measure is of bearing. In height, the gaze is 9 to 13 degrees from the talking target in the dark: a reflex brings the head near level, and the head does not aim in height at a voice.
+- The shift of the sound map with eye position, the posture reflexes and the way out of the trapping state are given.
+- A plugged ear is not absorbed with level differences alone. It is absorbed with timing cells, and those are not part of the standard head.
+- By default the reflex has a single strength, and the head's pose pulls this strength.
 - The teacher cannot tell "nothing to see" from "nothing moved".
-- The fixation zone compares two sums that fall together when nothing is seen, so it can go on holding the gaze
-  with nothing in it. In this room something always moves and it does not show; among prey it held a gaze on
-  nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends
-  that and changes none of the numbers here: in the dark 0.39 on ten lives with it against 0.38 on five run
-  beside them without, the control, the reflex and the eye's map alike. The lives of this paper were run
-  without it; the swap was not run with it.
-- Times of readaptation are ages of examinations, not rates, and are not an animal's times.
-- The orienting strategy is designed; the claim is about what calibrates and generalises inside it.
-- Lives are an hour or two of simulated time. Nothing here says what a month would do.
+- The fixation zone compares two sums that fall together when nothing is seen, so it can keep holding the gaze on nothing. In this room something always moves, so the problem does not show. Among prey, the zone held the gaze on nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends this and changes none of the numbers here: in the dark, 0.39 on ten lives with the floor against 0.38 on five lives run beside them without it, and the control, the reflex and the eye's map are alike. The lives of this paper were run without the floor. The ear swap was not run with it.
+- Readaptation times are the ages at the examinations, not rates, and they are not an animal's times.
+- The orienting strategy is designed. The claim is about what calibrates and generalises inside it.
+- Lives last an hour or two of simulated time. Nothing here says what a month would do.
 
 ## 9. Next
 
-The next stage is a body that advances and hunts: first one that moves in bouts, as a fish larva does when it lines
-itself up with its prey by small turns and short slow swims (Budick & O'Malley 2000), then one
-that walks, with the stages
-between the map and its movement laid out as a larva's are and learning at their last synapses. On the way to it: a
-childhood long enough for the large heads; a head that weighs its senses; a teacher that a noisy picture does not
-fool; and the real neck (two servos, a camera, two microphones), where the pictures are not drawn by us. We have also made advances on a later stage,
-language (hearing and speaking), which will be reported on their own.
+The next stage is a body that advances and hunts: first a body that moves in bouts, as a fish larva does when it lines
+itself up with its prey using small turns and short slow swims (Budick & O'Malley 2000), and then a body that walks.
+The processing stages between the map and its movement will be laid out as a larva's are, with learning at their last
+synapses. On the way to it we will need a childhood long enough for the large heads; a head that weighs its senses; a
+teacher that a noisy image does not fool; and the real neck (two servos, a camera, two microphones), where we do not
+render the images ourselves. We have also made advances on a later stage, language (hearing and speaking), which we
+will report separately.
 
 ## Statement on the use of AI
 
