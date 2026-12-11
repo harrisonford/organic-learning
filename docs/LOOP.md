@@ -6021,3 +6021,7 @@ Still Kris's own:
   (section 1's heading, "emerge" for "appear") brought into the draft; Doc and draft agree (ops needed 0).
   **Running** (load 30 on 16 cores, so slow): `organic-hunt35-*` (121, twenty four-hour lives; a waiter is armed)
   and `organic-paper11-bodies-s33..39`. **Next**: read 121; the bodies; the strikes at places that are not a prey.
+  *Memory*: the twenty lives' sound caches still grow (3.5 GB available at 13:33, each life can add some 150 MB);
+  `organic-guard35` (out/tmp/guard35.sh, log out/tmp/guard35.log) stops one pair of 121's lives by name, the last
+  seeds first, if under 2.3 GB are available: **any pair it stops is run again from the start** (and its
+  rows of the stopped run left out when 121 is read).
