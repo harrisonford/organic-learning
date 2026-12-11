@@ -1506,3 +1506,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   hour against 56; ten adults). **With its cost**: twice the strikes (0.34 catch against 0.69). **Not to be said**:
   that the marks stated for the synapses were met (five adults of ten; the marks were too tight and are recorded as
   failed), or that the learned call is the hunter's standard (it is not yet).
+- **2026-12-11 20:39 (prey record 124).** *Stage 2a, why a lying sound keeps half of sight's say.* **May be said**:
+  among prey whose buzz lies, what a call by sound earns is sight's meals and nothing else (every one of 21 such
+  calls that ended in a meal had a call by sight before the meal; 209 calls that landed on the decoy with no call
+  by sight after them ended in none; three adults, 20 minutes). That alone would leave the sound a fifth of
+  sight's say or less; the rest of the half seen at four hours comes from the rule's own drift back, which was
+  built to act at every step and not only while a sense rests (the rule replayed over the recorded calls gives
+  the lives' worths to 0.002). **Not to be said**: that the mend (section 125) works; it is not read yet. Section
+  121's result (the rule frees the hunter, ten of ten) was obtained with the drift as built and stands as that.

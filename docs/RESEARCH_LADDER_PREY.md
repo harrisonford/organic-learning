@@ -7564,3 +7564,57 @@ its window, and the calls that came between it and the meal.
 If both hold, the worth's lesson is confounded by a later call's meal, and the next section builds the remedy from
 what is known of how a trace of an action ends when another action begins. If 1 fails, the sound's worth has another
 source and that is looked for first.
+
+### 124 read (20:37): both statements hold, and the larger source is another one: the worth's own drift back
+
+Three kept adults, 20 minutes each among decoys, `over` (out/tmp/diag_124.jsonl, read by out/tmp/read_124.py; 2,889
+calls, 17 meals; no traceback).
+1. **Holds, 21 of 21**: every call with sound's share the larger that ended in a meal had a call by sight between
+   it and the meal (12 of them had also landed on the prey itself).
+2. **Holds, 0 of 209**: calls by sound that landed on the decoy, with no later call by sight in their window, ended
+   in no meal at all.
+So what a sound's call earns among decoys is sight's meals and nothing else. *How much that is*: calls by sound
+end in a meal 0.018, 0.006 and 0.002 of the time in the three adults, calls by sight 0.081, 0.033 and 0.121. That
+is a fifth of sight's rate or less, **not the half that the worths show at four hours** (121). So the confound is
+real and is the smaller part.
+*The larger part, found in the rule's own code and checked on these lives.* The third version (section 43) lets a
+worth "not exercised" drift back toward the more worthy sense's over twenty minutes. As built it drifts at every
+step, exercised or not (organic/gaze_head.py). Replayed over the recorded calls (their shares, outcomes and
+times), the rule gives the lives' own worths at 20 minutes (sound 0.045, 0.028, 0.030 against 0.046, 0.028, 0.030
+in the lives; sight the same to 0.002), so the replay is the rule. Without the drift the same calls leave the sound
+at 0.034, 0.018 and 0.018, still falling toward 0.019, 0.005 and 0.005. Where the two settle, from each adult's own
+rates (lessons a second, outcomes): **with the drift the sound's say is 0.44 to 0.48 of sight's; without it 0.05
+to 0.24.** The drift balances the lessons: the less a sense is believed, the less it calls, the less it is
+taught, and the drift then holds it near half. That is the half seen in 121.
+**What it says.** Two things hold a lying sound's worth up among decoys: the drift back, which acts while the sense
+is being tried and failing (the larger), and the meals of sight's calls that fall in its window (the smaller). The
+drift was built otherwise than it was described: an extinguished response returns with time away from its
+trials, not during them (spontaneous recovery: Pavlov 1927; Rescorla 2004, Learning & Memory 11:501-509; extinction
+is new learning laid over the old, not its erasure: Bouton 2004, Learning & Memory 11:485-494; the two reviews'
+titles, places and abstracts opened 2026-12-11, not their full text). Section 125 mends the drift first, alone; the
+confound waits for what that shows.
+
+## 125. The drift back only while a sense rests (2026-12-11 20:38; before any run)
+
+**What is built** (`TRUST=rest`; `rest` in the worth's dictionary; organic/gaze_head.py; off unless asked for, the
+default path checked unchanged and `TRUST=over` runs the lines it ran). The drift of a worth toward the more
+worthy sense's (twenty minutes, as before) is held back by the sense's own calls that still wait for their outcome:
+it is multiplied by one less the largest share the sense has among the waiting calls. A sense that is being tried
+is taught by its outcomes alone; a sense that calls nothing rests and comes back. *Given*: the drift and its
+twenty minutes (as before), and that a waiting call's trace holds it. *Learned*: the worths, as before. No number
+is new or changed.
+*What should follow, from 124's rates*: among decoys the sound's calls wait nearly all the time, so its worth
+goes to what its calls earn (0.05 to 0.24 of sight's). Under some 0.17 of sight's say a sound alone no longer
+stands out on the map (the map's own level, 0.05), so it stops calling, rests, drifts up and is tried again.
+*What I do not know*: among honest prey. There the old drift may have been what held the sound's worth up; if four
+seconds do not reach from the sound's call to the meal, the mended rule lets an honest sound sink. So the full run
+is both worlds.
+
+**Build check first** (out/tmp/diag_125.py: 124's diagnostic with `rest`; the same three adults, rooms and 20
+minutes; out/tmp/diag_125.jsonl). *Stated before the run:*
+1. The sound's worth at 20 minutes is under its worth in 124's life (0.046, 0.028, 0.030) in three of three.
+2. The sound rested less than a fifth of the 20 minutes in three of three (the gate is closed while it calls), and
+   sight's worth is within 0.03 of 124's (0.070, 0.040, 0.097) in at least two (the mend is not meant to move it).
+If the check fails the build is mended or not run. **The full run** (stated when the check is read, run when 123's
+lives have ended and memory allows): ten adults, four hours, decoys and honest prey, `rest` beside 121's `over`
+and 118's standard.

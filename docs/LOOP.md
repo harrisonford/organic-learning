@@ -6088,3 +6088,13 @@ Still Kris's own:
   `organic-guard38` (out/tmp/guard38.sh, same log), which under 2.3 GB stops **the real-room unit first** (its
   unfinished life is then run again from its start, the seeds after it too) and one of 123's lives only when that
   unit is not running. Bodies: s33 done, s34..39 near their end. No inbox change.
+- 2026-12-11 20:39 **124 read; 125 built and its check running.** *124*: both statements hold (21 of 21 calls by
+  sound that ended in a meal had a call by sight before the meal; 0 of 209 calls landing on the decoy alone ended
+  in one), **and the larger source of the sound's half say is another**: the rule's drift back acts at every step,
+  also while the sense is tried and failing (the rule replayed over the recorded calls gives the lives' worths;
+  with the drift the sound settles at 0.44 to 0.48 of sight's say, without it at 0.05 to 0.24). *125* (stated
+  first): `TRUST=rest`, the drift held back by the sense's own calls that wait for an outcome (no number new;
+  default path checked unchanged: same107 ends as it must; `TRUST=over` runs its old lines). Build check running
+  (`organic-diag125`, out/tmp/diag_125.py, the same three adults and rooms; out/tmp/diag_125.jsonl). References
+  for the drift opened (Rescorla 2004; Bouton 2004: titles, places, abstracts). **Next**: read the build check;
+  state the full run (ten adults, four hours, decoys and honest prey) and start it when 123's lives end; read 123.

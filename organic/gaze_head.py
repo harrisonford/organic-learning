@@ -1070,8 +1070,23 @@ class GazeHead:
                     # seconds (an extinguished response returns with time: spontaneous recovery, Pavlov 1927), so a
                     # sense once set aside is tried again; if it still misleads its own calls bring it down again
                     top = max(tr["s"], tr["v"])
-                    tr["s"] += self.dt / tr["recover"] * (top - tr["s"])
-                    tr["v"] += self.dt / tr["recover"] * (top - tr["v"])
+                    if tr.get("rest"):
+                        # (2026-12-11; docs/RESEARCH_LADDER_PREY.md sections 124-125) `rest`: the drift as it was
+                        # described. As built above it acts at every step, also while the sense is being tried and
+                        # failing, and it then holds a lying sense near half of the other's worth (124). An
+                        # extinguished response returns with time away from its trials, not during them: here the
+                        # drift of a sense is held back by its own calls still waiting for their outcome, by the
+                        # largest share it has among them (the trace of a call is what the lesson uses; while it
+                        # stands the worth is being taught, not resting). Given: that the trace holds the drift.
+                        hs_ = max([float(sh[0]) for sh, _ in pend if sh is not None], default=0.0)
+                        hv_ = max([float(sh[1]) for sh, _ in pend if sh is not None], default=0.0)
+                        tr["s"] += self.dt / tr["recover"] * (top - tr["s"]) * (1.0 - hs_)
+                        tr["v"] += self.dt / tr["recover"] * (top - tr["v"]) * (1.0 - hv_)
+                        tr["rest_s"] = tr.get("rest_s", 0.0) + self.dt * (1.0 - hs_)  # (for reading) seconds each sense rested
+                        tr["rest_v"] = tr.get("rest_v", 0.0) + self.dt * (1.0 - hv_)
+                    else:
+                        tr["s"] += self.dt / tr["recover"] * (top - tr["s"])
+                        tr["v"] += self.dt / tr["recover"] * (top - tr["v"])
                 for sh, age in pend:
                     age += self.dt
                     if ate or age >= tr.get("window", 4.0):
