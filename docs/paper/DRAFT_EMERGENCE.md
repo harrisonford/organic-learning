@@ -587,10 +587,10 @@ core and housing like a servo motor, and motor units that tire (Xia & Frey Law 2
 four separate channels, just as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from
 the metabolites, and heat. The ache and the heat are aversive from birth. In these lives the head senses the body's
 state, but that state does not yet act on the motors (the shutdown of a hot motor and the weakening of a tired motor
-are built but switched off). (*Figure 7*.) By default, the neck begins to follow the eye
-when the eye rests 15 degrees from the centre. If this range is instead learned from the joint's fatigue, it widens to
-23 to 24 degrees (the eye does more of the work). The neck is then fatigued 0.015 of the time against 0.13, and the
-gaze is on the talking target as often (0.39 against 0.41 in the dark; three lives each, side by side). A sensed cost
+are built but switched off). (*Figure 7*.) By default, the neck begins to follow the eye when the eye rests 15 degrees
+from the centre. If this range is instead learned from the joint's fatigue, it widens to 20 to 24 degrees (the eye
+does more of the work). The neck is then fatigued 0.043 of the time against 0.167, about a quarter as much, and the
+gaze is on the talking target as often (0.38 against 0.37 in the dark; ten lives each, side by side). A sensed cost
 changes how the head uses its body, at no cost to the ability. We have not yet shown that the head learns what fatigue
 means. On an earlier head, a critic and an actor taught by these channels kept the neck fatigued less often than an
 innate brake alone did. But controls did equally well when they were fed the same afferents replayed, or afferents

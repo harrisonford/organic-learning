@@ -384,3 +384,13 @@ the neck's gain 1.01 to 1.02, ten of ten. **Statement 1 holds** (under 0.15 in t
 (deaf4_s30..39): in the dark 0.06 to 0.12 (0.057, 0.086, 0.115, 0.089, 0.077, 0.063, 0.094, 0.069, 0.123, 0.101), no
 saccade called by sound; by sight 0.11 to 0.19. **Statement 2 holds** (under 0.15 in ten of ten). The paper's
 paragraph now says ten lives and these ranges. Pain and the bodies: running.
+
+**Read 10:34 (2026-12-11): pain, on ten lives each** (pain4_learned_s70..79, pain4_fixed_s70..79; camera dark). *The
+range learned*: fatigued 0.009, 0.035, 0.0, 0.05, 0.012, 0.075, 0.107, 0.032, 0.086, 0.028 of the time (mean 0.043),
+aching 0.002, the gaze 0.34 to 0.44 (mean 0.378; control 0.082), the range at 20.3 to 24.0 degrees, the neck's travel
+674 degrees a minute. *Fixed at 15 degrees*: fatigued 0.122, 0.104, 0.164, 0.0, 0.077, 0.325, 0.189, 0.305, 0.249,
+0.134 (mean 0.167), aching 0.019, the gaze 0.29 to 0.42 (mean 0.372; control 0.078), travel 782. With both senses:
+fatigued 0.094 against 0.245. **Statement 3 holds** on ten: fatigued a quarter as much (0.26 of the fixed group's
+mean; the three lives had said a ninth), the gaze within 0.05 (0.38 against 0.37), the range above 20 degrees in ten
+of ten. The paper's paragraph and Figure 7 now stand on the twenty lives ("about a quarter", not the three lives'
+ninth).
