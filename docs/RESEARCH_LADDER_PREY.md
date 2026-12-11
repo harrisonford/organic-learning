@@ -7178,3 +7178,11 @@ Forty adults raised anew (ten seeds a size, the same code and childhood), then a
 units, and for the same reason on the face of it (a map of eight sites finds nothing to go to). Unlike orienting by
 ear, which was level from 172 to 756 units in stage 1, hunting goes on improving with size in the same hour of
 life: 52, 58, 63.5. One world, one hour, ten seeds a size; 84 and 172 units and larger heads not run.
+
+### 114, the curve's knee: 84 and 172 units, stated before the runs (03:41)
+
+In stage 1 orienting by ear came in between 64 and 84 units (0.10, then 0.29) and was level from 172. The same two
+sizes here (84: a map of 6 by 4, 8 direction cells; 172: 12 by 8, 24), ten seeds each, raised and hunted exactly as
+the four above (out/tmp/size114.sh; rows `u84`, `u172` in out/bench/orient_hunt32.jsonl), behind the other lives.
+*Stated before*: (1) 84 units eat more than 64 in at least seven seeds of ten; whether they keep their store is read.
+(2) 172 against 108 and against 244, read with the rank test, no direction stated.
