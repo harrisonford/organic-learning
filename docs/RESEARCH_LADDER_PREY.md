@@ -7082,3 +7082,33 @@ same stage (it no longer loses prey to the lying sound). Nothing in the head or 
 If 2 fails, the rule is too gentle for any time we can give it, and a sense's worth needs another source in the
 literature (the colliculus learns consistency, not truth: section 38); if 1 fails, the head of today is not the head
 of section 38.
+
+## 116. The capture strike: what the sources say (2026-12-10 21:53; literature, nothing built)
+
+Section 113 left a world whose prey flee waiting for a strike of the hunter's own. Today the room takes a prey that is
+within reach and in the fovea at any step; the larva has to strike. A search agent (generic queries; R: read in the
+text, A: abstract, S: secondary; I have opened none myself):
+- **Where it fires.** The prey at the strike's onset: 0.53 ± 0.19 mm from the mouth (range 0.27 to 1.09 mm, 50
+  captures; Patterson et al. 2013, J Exp Biol 216:3071, R); in three dimensions a mean of 0.87 mm, 0.9 degrees in
+  azimuth (SD 7.2, the fish's own steering error) and 17 degrees above (Bolton et al. 2019, eLife 8:e51975, R);
+  about 0.5 mm and within 10 degrees (Gebhardt et al. 2019, Nat Commun 10:5471, R). The eyes converge before it
+  (about 70 degrees; both eyes see from some 0.4 mm ahead: Bianco, Kampff & Engert 2011, R); killing the cells that
+  join the two halves of the tectum stops strikes at a prey in that zone and leaves the approach (Gebhardt 2019, R).
+  No latency from the prey's entering the zone to the strike was found; small adjustments, even backing up, come first.
+- **What it is.** One fast bout: the tail beats 37 against 30 Hz, peak speed about 30 against 15 mm/s (Patterson,
+  R; Westphal & O'Malley 2013, R); fast captures reach the prey in under 0.15 s (Lagogiannis, Diana & Meyer 2020,
+  eLife 9:e55119, R), covering about the prey's distance; the kind (suction near, attack swim, S-strike far) is graded
+  by distance (the order firm, the boundaries not).
+- **How often it works.** A hunt ends in a capture 18 to 32 % of the time (1,739 hunts; more with experience of live
+  prey: Lagogiannis 2020, R; experience did not change success once a strike was made: Oldfield et al. 2020, R);
+  about half of strikes catch (brine shrimp, eight days old: Westphal 2013, R). Hunts that end in a strike take a
+  median of five bouts (Bolton, R). **60 % of hunts end with no strike** (the eyes de-converge within 0.35 s; only 3 %
+  pick up again; no cause found: Henriques et al. 2019, Curr Biol 29:1771, R). After a miss: not measured.
+- **The circuit and what is given.** The pretectum by the retina's prey area starts hunts (Antinucci et al. 2019,
+  R); the cells joining the tectum's halves trigger the strike (Gebhardt 2019, R); the tectum and two reticulospinal
+  cells are needed for capture (Gahtan et al. 2005, S). Innate: strikes catch from the first feeds (Westphal 2013, R).
+**What it gives.** A strike of the hunter's own: when the gaze rests on a prey straight ahead of the body (within
+about 10 degrees) and the size cells read it inside a strike zone, one fast bout covering the distance read, and the
+catch decided by where the prey is when it ends; a miss ends nothing in particular (not measured). It would change
+what the room counts as a catch, so it is a new rule of the world beside the present one, with the hunter able to
+use it (a design with statements next).
