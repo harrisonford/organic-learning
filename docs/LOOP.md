@@ -6036,3 +6036,10 @@ Still Kris's own:
   life's memory shows, so it was stopped by name and `organic-hunt36b-go` (out/tmp/hunt36b_go.sh) starts s9..15,
   each when 3.3 GB are free and two minutes apart. **Next**: read 121 and 122;
   then change what is in reach (legs at half strength, a larger prey) for the learned call beside the given.
+- 2026-12-11 15:39 **Waiting, and 123 thought through (not stated yet; it waits for 122's read).** All lives run (121:
+  20, the 120-minute exams in; 122: s6..8, s9..15 wait for 3.3 GB; the bodies: 7); memory steady (2.7 GB available,
+  the guard has stopped nothing); no inbox change. For the section after 122: *legs at half strength do not change
+  what is in reach*, because the body's own gains (`trunk["W"]`) are already learned and make it up to the
+  largest advance; so the test is **a prey of another size** (`PREY_SIZE` 0.67 and 1.5: the given call's sizes then
+  mean other distances), the given call beside the learned, born to the call in that world, four hours (Kris:
+  240 minutes at least for an adaptation), the smaller prey first. To run when 121's lives have ended.
