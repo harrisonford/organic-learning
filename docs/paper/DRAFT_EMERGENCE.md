@@ -610,14 +610,20 @@ adults). We tried three rules for learning the worth of a sense, taught either b
 None of them frees the head from the misleading sound within the hour (the last rule, tested with examinations of an
 hour, frees one adult of three). The reason is that in a room this full, a prey is often caught soon after a call,
 whether the call was true or not. A judge of this kind therefore rates a misleading sound (0.10 to 0.15) almost as
-high as a truthful one (0.11 to 0.22). We keep the three rules as options. One mechanism of this family does its job.
-At dusk, a noisy image drowned out the ears' call, and the head caught more with its camera dark than with poor sight.
-A floor that removes sight's own noise before the senses are combined brings the catch back to the level of the dark
-in two of three hunters. It changes nothing in full light or among targets (three lives each). A second mechanism
-protects what was already learned. An hour of dusk wears down the eye's model of its own movements (from 0.93 to 0.69,
-0.75 and 0.80), because a noisy image teaches less while forgetting continues as before. When both the learning and
-the forgetting are gated by the quality of the image, the model is kept (0.92, 0.91, 0.92), and nothing is lost among
-targets (0.40 against 0.37 in the dark, three lives each).
+high as a truthful one (0.11 to 0.22). Time changes this. We then let ten adults live four hours among such prey, with
+and without the last rule (prey eaten soon after a saccade teaches the worth of the sense that called it). Without the
+rule, the head is still misled after four hours: only one adult of ten catches as well with both senses as with its
+ears off, although its catch with both senses rises from 0.44 to 1.25 prey a minute. With the rule, four adults of ten
+are free of the misleading sound after one hour and eight of ten after four hours. Sound is not switched off; it is
+weighed below sight. Put back among truthful prey, both kinds of head catch as before on the medians, but one adult
+with the rule was then misled by truthful sound. We keep the three rules as options. Another mechanism of this family
+also does its job. At dusk, a noisy image drowned out the ears' call, and the head caught more with its camera dark
+than with poor sight. A floor that removes sight's own noise before the senses are combined brings the catch back to
+the level of the dark in two of three hunters. It changes nothing in full light or among targets (three lives each). A
+second mechanism protects what was already learned. An hour of dusk wears down the eye's model of its own movements
+(from 0.93 to 0.69, 0.75 and 0.80), because a noisy image teaches less while forgetting continues as before. When both
+the learning and the forgetting are gated by the quality of the image, the model is kept (0.92, 0.91, 0.92), and
+nothing is lost among targets (0.40 against 0.37 in the dark, three lives each).
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
 spikes, no dendrites and no chemistry of its own. There are six kinds of unit, and the units of one kind are all
