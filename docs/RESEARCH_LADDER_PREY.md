@@ -7186,3 +7186,33 @@ sizes here (84: a map of 6 by 4, 8 direction cells; 172: 12 by 8, 24), ten seeds
 the four above (out/tmp/size114.sh; rows `u84`, `u172` in out/bench/orient_hunt32.jsonl), behind the other lives.
 *Stated before*: (1) 84 units eat more than 64 in at least seven seeds of ten; whether they keep their store is read.
 (2) 172 against 108 and against 244, read with the rank test, no direction stated.
+
+### 115 read (04:28): with four hours and the rule for a sense's worth the head is freed from a lying sound; time alone does not free it
+
+Ten adults, two copies each, 240 minutes among decoys (out/bench/orient_prey_senses_115_plain.jsonl, `_over.jsonl`;
+out/tmp/read115.py). Caught a minute, medians of ten (examinations of eight minutes a sense: a reading moves by some
+half a prey a minute by itself); "freed": with both senses no less than 0.4 under its own catch with ears off.
+| | at once | 60 min | 120 min | 240 min | put back among honest prey |
+|---|---|---|---|---|---|
+| the head as it is: both senses / ears off | 0.44 / 1.69 | 0.56 / 1.56 | 0.88 / 1.69 | 1.25 / 2.12 | 1.56 / 1.88 |
+| freed, of ten | 1 | 1 | 3 | 1 | |
+| with the rule (`TRUST=over`): both senses / ears off | 0.44 / 1.69 | 1.12 / 1.75 | 1.19 / 1.75 | 1.50 / 1.75 | 1.75 / 1.69 |
+| freed, of ten | 1 | 4 | 4 | **8** | |
+1. **Holds**: at 60 minutes the head as it is is not freed in nine adults of ten (section 38's finding, on ten).
+2. **Holds**: at 240 minutes the head with the rule is freed in **eight adults of ten**. Its worth of sound ends at
+   0.08 to 0.22 and of sight at 0.23 to 0.36 (both born at 0.05): sound is not shut off, it is weighed under sight.
+   With both senses it catches more than the head as it is at 60 minutes (seven adults higher, one lower; p = 0.02)
+   and at 240 (seven higher, two lower; p = 0.02).
+3. **Read**: the head with no rule catches more with both senses as the hours pass (0.44, 0.56, 0.88, 1.25) and is
+   still not freed at 240 minutes (one of ten; its catch with ears off is 2.12 there). Time alone does not free it
+   within four hours, though it moves that way; the saccades its sound calls fall a little (1.65 to 1.45 a second).
+   With the rule the hour's 4 of 10 becomes 8 of 10 at four hours: the rule needed the time Kris asked for.
+4. **As written, holds and says little**: I compared the catch put back with the catch "at once", which is among
+   decoys (ten of ten, trivially). What is worth reading: put back among honest prey the head as it is catches 1.56 a
+   minute with both senses and with the rule 1.75 (ears off 1.88 and 1.69): nothing lasting lost on the medians. One
+   adult with the rule (s14) catches 0.12 with both senses put back, against 1.88 with its ears off: for that adult
+   an honest sound now misleads; one of ten, to be watched.
+**The rule is kept** (`TRUST=over`, an option of the eye; section 44's condition met on ten adults at four hours):
+it is the first of the three that frees the head, given time. Not yet: in the hunter with a body (stage 2a's rooms
+have no decoys), and from birth (here it starts in an adult). The one adult misled when put back says the rule's way
+back (its recovery over 1,200 s) wants reading with a longer stay among honest prey.

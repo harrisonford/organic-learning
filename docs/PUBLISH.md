@@ -1459,3 +1459,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   (nine of ten; p = 0.010), read with no direction stated. Hunting appears between 64 and 108 units, as orienting by
   ear did, and unlike it goes on rising with size to 756 in the same hour. **To be said with it**: one world, one
   hour; 84 and 172 units not run; the 756-unit eye's map is not whole in its hour (0.66).
+- **2026-12-11 04:28 (prey record 115, "115 read"; Kris: let it adapt for 240 minutes at least).** *A sound that lies*:
+  ten adults lived four hours among prey whose buzz comes from somewhere else. **May be said**: the head as it is goes
+  on following the lying sound (freed in one adult of ten at one hour and at four, though its catch with both senses
+  rises from 0.44 to 1.25 a minute); with a learned worth for each sense, taught by prey eaten soon after a saccade
+  that sense called (`TRUST=over`), it is freed in four adults of ten at one hour and **eight of ten at four hours**,
+  sound weighed under sight and not shut off; put back among honest prey both catch as before on the medians.
+  **To be said with it**: examinations of eight minutes; one adult with the rule was misled by honest sound when put
+  back; the rule starts in an adult, not from birth; not yet in the hunter with a body. This replaces the paper's
+  sentence that none of three rules frees the head within the hour (true of the hour; say the four hours with it).

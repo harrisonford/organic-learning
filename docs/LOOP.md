@@ -5964,3 +5964,9 @@ Still Kris's own:
   nothing else read (six half-hourly checks, all healthy). **Running**: section 115's last decoy lives, section
   117's strike lives (hunt33), the paper's extra lives (blind, deaf, pain; bodies last). **Next**: read each as it
   ends; then 84 and 172 units for the size curve's knee, if the machine is free.
+- 2026-12-11 04:28 **115 read**: the head as it is is not freed from a lying sound in four hours (one adult of ten;
+  its catch with both senses rises 0.44 to 1.25 a minute); with the rule for a sense's worth (`TRUST=over`) four of ten
+  at an hour and **eight of ten at four hours** (statements 1 and 2 hold); my statement 4 compared with the wrong
+  stage and says little; one adult with the rule misled by honest sound when put back. The rule is kept as an
+  option. PUBLISH entry (the paper's sentence on the three rules gains the four hours). **Running**: hunt33 (strike),
+  the paper's lives, the knee sizes (84, 172). **Next**: read them; the worth rule from birth and in the hunter.
