@@ -18,7 +18,7 @@ only by what it sees, it is back to normal in ten lives out of ten, where a clas
 it’s patched in advance to expect this possibility. The ability to orient by ear appears between 64 and 84 units, and
 it holds in many different sense-sabotage configurations.
 
-## 1. The idea: abilities that appear with size
+## 1. The idea: abilities that emerge with size
 
 <!-- figure 1 goes here: `emergence/fig_ladder.png` -->
 

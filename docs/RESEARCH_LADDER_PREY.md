@@ -7398,3 +7398,17 @@ four seconds of a saccade a sense called, and here a prey is eaten by the hunter
    each age; the store. Beside them, the same hunters' hour among honest prey (118: 56 an hour).
 If 1 fails, the rule that frees a head that only looks does not help a hunter that must go to its prey (a wrong call
 costs it a walk, not a glance), and the worth of a sense needs to act on the body's calls too.
+
+### 120, a check owed (13:20; stated before it is read): is the limit the camera, or reading only the winner?
+
+120 said one camera reads a prey's size "to a factor of 1.4 and no finer". That was said of a reading that takes
+only the cell that answers most. A sheet of tuned cells carries more than its winner (the colliculus reads a place
+from the whole hill of activity, finer than one cell's field: Lee, Rohrer & Sparks 1988), and the verdict was given
+without looking for it. *The check* (out/tmp/diag_122.py; three kept adults, the hunter as it stands, learning off,
+the standard strike world): at each bout toward a prey, the eight cells' answers and the true distance. Two
+readings: the winner's (as built), and the hill's (the mean of the cells' sizes on a log scale, each weighted by its
+answer above nothing). *The measure*: among bouts with the prey 0.4 to 0.9 m away, how far the true distance
+spreads at a given reading: the residual of log distance about its running median against the reading, as a
+factor (the 10th to 90th centile). *Stated before it is read*: the winner's spread is some 1.4 (its spacing). If
+the hill's is under 1.15 (the fifth to spare that 119 needs), the distance is in the eye and a reading by the hill
+is designed, with its own statements; if it is not, 120's verdict stands, now looked for.

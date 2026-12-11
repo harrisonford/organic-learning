@@ -612,6 +612,7 @@ class GazeHead:
                 a_ = np.where((dc_ > 0.5) & (rc_ > 0.5), rn_ / np.maximum(rc_, 1e-9) - dn_ / np.maximum(dc_, 1e-9), -9.0)
                 ans_.append(float(a_[near_].max()))
             k_ = int(np.argmax(ans_))
+            sz_["ans"] = ans_  # a record for reading (out/tmp/diag_122.py); nothing uses it
             sz_["asked"] = sz_.get("asked", 0) + 1
             if ans_[k_] <= 0.0:
                 sz_["last"] = None
