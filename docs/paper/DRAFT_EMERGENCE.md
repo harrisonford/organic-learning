@@ -66,129 +66,139 @@ going to the prey is the next stage.
 
 ## 2. The first stage: a head that orients
 
-**The body.** A camera (113 by 80 degrees), two microphones 18 cm apart, an eye that is a window of 60 by 40
-degrees moving inside the camera's frame (within 26 degrees aside and 20 up or down of the frame's middle, as an
-eye in its orbit), and a neck that pans and tilts slowly (60 degrees a second at most, tilt to 40 degrees). As in a human, the eye moves fast and the neck follows.
+**The body.** The head has a camera with a field of 113 by 80 degrees and two microphones 18 cm apart. Its eye is a
+window of 60 by 40 degrees that moves inside the camera's frame, up to 26 degrees to either side and 20 degrees up or
+down from the centre, like an eye in its orbit. Its neck pans and tilts slowly (at most 60 degrees a second; tilt up
+to 40 degrees). As in a human, the eye moves fast and the neck follows.
 
-**What is given and what is learned.** Each part is born rough, as a newborn's is laid out before birth, and is
-tuned by the head's own movement. Nothing is learned with a label or a reward.
+**What is given and what is learned.** Every part starts out rough, the way a newborn's wiring is laid out before
+birth, and the head tunes it through its own movements. Nothing is learned from labels or rewards.
 
-| part | given at birth | learned, and from what |
+| part | given at birth | learned, and what teaches it |
 |---|---|---|
-| the map: 160 sites over the eye's window, which compete; the winner moves the eye | a rough layout; each site reads its patch of the view at nine points and takes the largest; a saccade is called when the activity gathered at a site over a few steps crosses a threshold; each site's command a third of the turn it should make | each site's command, from what its own saccades did to the view |
-| the eye | it moves in jumps, makes spontaneous ones, and is drawn to what changes | what its own movement does to the picture, from the slip its command does not explain |
-| the reflex from neck to eye | there, at a third of its strength | its strength, from the slip left while the neck turns |
-| the neck | it follows the eye when the eye rests far from the middle; it feels how far it has turned | its gain, from the turn felt against the command sent |
-| posture | two reflexes: the neck's tilt returns to level, and a saccade with no reason to go up or down goes to the middle of the orbit in height | nothing |
-| the ears | 32 direction cells, random mixtures of the level difference in 16 bands, tuned to nothing; a map of 30 bearings from the head, empty; the shift between that map and the eye's by the eye's place in its orbit | which cells stand for which bearing, from what is seen changing while something sounds |
+| the map: 160 sites covering the eye's window; the sites compete and the winner moves the eye | a rough layout. Each site samples its patch of the view at nine points and keeps the largest value. A saccade is triggered when the activity accumulated at a site over a few steps crosses a threshold. Each site's motor command starts at one third of the correct size | each site's motor command, from the effect of its own saccades on the view |
+| the eye | it moves in jumps (saccades), makes spontaneous saccades, and is attracted to whatever changes | a model of how its own movement shifts the image, from the image motion its command fails to predict |
+| the reflex from neck to eye | present, at one third of the correct strength | its strength, from the image motion that remains while the neck turns |
+| the neck | it follows the eye when the eye rests far from the centre; it senses how far it has turned | its gain, by comparing the turn it senses with the command it sent |
+| posture | two reflexes: the neck's tilt returns to level, and a saccade with no reason to move vertically goes to mid-height in the orbit | nothing |
+| the ears | 32 direction cells, each a random mixture of the level differences in 16 frequency bands, tuned to nothing; an empty map of 30 bearings around the head; the shift between that map and the eye's map according to the eye's position in its orbit | which cells stand for which bearing, from what the eye sees changing while a sound is heard |
 
-Three of these are plain gifts and are to be read as such: the reflexes of posture, the shift of the sound's map
-by the eye's place (a primate's colliculus remaps sound by where the eye is; here that remapping is laid out, not
-learned), and the way a saccade is called. The motion signal that teaches the first three learned parts is a pair of
-mirrored correlators (Hassenstein and Reichardt's detector), which answers exactly nothing on a still picture. That
-sentence cost us a night; see section 7.
+Three of these are simply given, and we say so: the posture reflexes, the shift of the sound map with eye position (in
+a primate's colliculus the sound map also shifts with the eyes; here that shift is built in, not learned), and the
+rule that triggers a saccade. The first three learned parts are taught by a motion signal from pairs of mirrored
+correlators (Hassenstein and Reichardt's detector), which outputs exactly zero on a still image. That property cost us
+a night of work; see section 7.
 
-**Its size, counted.** 160 sites, 32 direction cells, 32 ear channels, and 20 motor and model units: 244 units,
-and 1,316 learned connections (320 from the map's sites to the eye's command, 960 from the direction cells to the
-sound's map, 36 in the reflex, the eye's model and the neck). A unit here is a rate unit, not a neuron, and stands for
-many. Counted as it is, the head sits below *C. elegans* on Figure 1.
+**Its size.** The head has 160 sites, 32 direction cells, 32 ear channels and 20 motor and model units: 244 units in
+total, with 1,316 learned connections (320 from the map's sites to the eye's command, 960 from the direction cells to
+the sound map, and 36 in the reflex, the eye's model and the neck). A unit here is a rate unit, not a neuron; it
+stands for many neurons. Counted this way, the head sits below *C. elegans* in Figure 1.
 
 ### The units and their dynamics
 
-*Figure 2, `emergence/fig_architecture.png`, is the whole head.* Everything runs in steps of 50 ms. There are six
-kinds of unit; each is a rate unit (a number that stands for the activity of a small population), and each is
-described here by what it computes in one step.
+*Figure 2, `emergence/fig_architecture.png`, shows the whole head.* Everything runs in steps of 50 ms. There are six
+kinds of unit. Each is a rate unit (a number that stands for the activity of a small population of neurons). Below we
+describe what each kind computes in one step.
 
-**Sites of the eye's window (160).** A grid of 16 by 10 places, 3.75 by 4 degrees apart, each reading the light of
-its patch of the camera's frame at nine points (3 by 3) and keeping the largest answer. What a site passes on is not the light but its *change that the eye's own movement
-does not explain*: the light now, less the light a step ago read where the forward model says the picture came
-from. An eye that predicts its own movement well sees a still room as still while it moves.
+**Sites of the eye's window (160).** The sites form a grid of 16 by 10, spaced 3.75 by 4 degrees apart. Each site
+samples the light in its patch of the camera's frame at nine points (3 by 3) and keeps the largest response. A site
+does not pass on the light itself. It passes on the *change in light that the eye's own movement does not explain*:
+the light now, minus the light one step earlier at the place where the forward model says the image came from. An eye
+that predicts its own movement well therefore sees a still room as still, even while it moves.
 
-**Motion detectors (the teacher's sense).** Pairs of mirrored correlators, after Hassenstein and Reichardt, at four
-distances (1, 3, 6 and 12 degrees) along each axis. One half-detector compares the light now at a point with the
-light before at a point a little further one way; its mirror compares the other way; the detector's answer is their
-difference over their sum, between -1 and 1, pooled over the window. Summed over the distances this is the *slip*:
-which way, and roughly how much, the picture still moves after the predicted shift is taken out. On a still picture
-the two halves are equal and the answer is exactly zero.
+**Motion detectors (the teacher's sense).** These are pairs of mirrored correlators, after Hassenstein and Reichardt,
+at four spacings (1, 3, 6 and 12 degrees) along each axis. One half of a detector compares the light now at one point
+with the earlier light at a point slightly to one side; its mirror image compares in the other direction. The
+detector's output is the difference of the two halves divided by their sum, between -1 and 1, averaged over the
+window. Summed over the four spacings, this gives the *slip*: the direction, and roughly the amount, of image motion
+that remains after the predicted shift is removed. On a still image the two halves are equal and the output is exactly
+zero.
 
-**Direction cells of the ears (32).** Each ear's sound of the last 50 ms is split into 16 bands (150 to 7,900 Hz);
-the input is the level difference between the ears in each band. A direction cell is a random weighted sum of the 16
-differences plus a random threshold, cut at zero; the 32 are normalised together, and each then gives its departure
-from its own slow average (about 50 s), so that what every sound shares excites nothing. They are born random and
-never change: they are not tuned to directions, they only differ from one another.
+**Direction cells of the ears (32).** Each ear's sound over the last 50 ms is split into 16 frequency bands (150 to
+7,900 Hz). The input is the level difference between the two ears in each band. A direction cell computes a random
+weighted sum of the 16 differences plus a random threshold, clipped at zero. The 32 cells are normalised together, and
+each then reports how far it departs from its own slow average (about 50 s), so anything that all sounds share excites
+no cell. The cells are random from birth and never change. They are not tuned to directions; they only differ from one
+another.
 
-**The map (160 sites, the same grid).** A site's excitation is what it sees changing, raised where a sound agrees:
-`e = change x (1 + sound) + 0.3 x sound`, and `e = sound` in the dark. `sound` comes through the learned sound
-map, which is kept where the ears are: 30 columns of bearing from the head, 3.75 degrees apart, as far to each side
-as the eye can ever see. A column's activity is the direction cells' through its incoming weights, held to one norm
-(synaptic scaling) so that the columns taught most do not win by size. The eye's sites read it through the eye's
-place in its orbit: a site at some bearing from the eye reads the head's column that much further round by where the
-eye is (in the monkey's colliculus the auditory fields move with the eyes: Jay & Sparks 1984). That shift is given,
-not learned. Two ears without pinnae tell no height, so a sound excites the two rows at the eye's own level. Sites compete: the map acts only if its peak stands above four times its median, and
-then a site counts by its excitation to the eighth power, which leaves one locus.
+**The map (160 sites, the same grid).** A site is excited by the change it sees, and more so where a sound agrees: `e
+= change x (1 + sound) + 0.3 x sound`, and `e = sound` in the dark. The `sound` term comes through the learned sound
+map, which is anchored to the head, where the ears are: 30 columns of bearing, 3.75 degrees apart, covering as far to
+each side as the eye can ever see. A column's activity is the direction cells' activity passed through its incoming
+weights. These weights are held to a fixed norm (synaptic scaling), so the columns that were taught most do not win by
+size alone. The eye's sites read the sound map through the eye's position in its orbit: a site at a given bearing from
+the eye reads the head column shifted by the eye's position (in the monkey's colliculus the auditory fields move with
+the eyes: Jay & Sparks 1984). This shift is given, not learned. Two ears without pinnae give no information about
+height, so a sound excites the two rows at the eye's own level. The sites compete: the map acts only if its peak is
+more than four times its median, and then each site is weighted by its excitation raised to the eighth power, which
+leaves a single location (the locus).
 
-**The saccade generator.** A locus must stand out for 0.2 s (the build-up of activity in the colliculus's build-up
-cells between the signal to move and the saccade: Munoz & Wurtz 1995; the 0.2 s is our setting), and over those four steps each site's share of the competition gathers. Then the command
-sent is the mean of the sites' learned commands weighted by what has gathered (the colliculus's saccade is the average
-of its active population: Lee, Rohrer & Sparks 1988), as a burst of 0.1 s; that the endpoint is set by activity summed
-over the latency is our reading of those findings together, not a finding. A saccade called by sound, which tells no
-height, goes to the middle of the orbit in height;
-during the burst and until the eye is at rest, nothing seen drives or teaches (saccadic suppression, here made total; in humans it is selective for coarse patterns of light: Burr, Morrone & Ross 1994). When nothing
-stands out, a spontaneous saccade is made in a random direction, up to 15 degrees, followed by a hold of about 0.6 s;
-and the gaze is held, with no spontaneous saccade, while the sites at the fovea have been more active over the last
-second than the map as a whole (the fixation zone). The eye is a first-order plant: each step its speed goes 80% of
-the way to what the command asks, up to 400 degrees a second, inside its orbit. Commands carry noise in proportion
-to their size (a tenth).
+**The saccade generator.** A locus must stand out for 0.2 s before the eye moves. (In the colliculus, build-up cells
+raise their activity between the signal to move and the saccade: Munoz & Wurtz 1995; the 0.2 s is our setting.) During
+those four steps, each site's share of the competition accumulates. The command sent is then the average of the sites'
+learned commands, weighted by what has accumulated (the colliculus's saccade is the average of its active population:
+Lee, Rohrer & Sparks 1988), delivered as a burst of 0.1 s. That the endpoint is set by activity summed over the
+latency is our reading of those findings taken together, not a finding of theirs. A saccade triggered by sound, which
+carries no height, goes to mid-height in the orbit. During the burst, and until the eye is at rest, nothing the eye
+sees can drive or teach it (saccadic suppression, made total here; in humans it is selective for coarse patterns of
+light: Burr, Morrone & Ross 1994). When nothing stands out, the eye makes a spontaneous saccade in a random direction,
+of up to 15 degrees, followed by a pause of about 0.6 s. The gaze is held, with no spontaneous saccade, while the
+sites at the fovea have been more active over the last second than the map as a whole (the fixation zone). The eye is
+a first-order plant: at each step its speed moves 80% of the way to the commanded speed, up to 400 degrees a second,
+within its orbit. Commands carry noise proportional to their size (one tenth).
 
-**The neck and the reflex.** When the eye rests more than 15 degrees from the middle of its orbit, the neck turns
-toward where the eye looks: its command is the eye's place times the neck's learned gain, renewed every step; the
-neck is slow (each step 30% of the way to the commanded speed, at most 60 degrees a second). The movement ends when
-the eye is back within 5 degrees of the middle or when the neck feels it has turned as far as the eye was out. All
-the while the reflex turns the eye back by what the neck's command is predicted to do to the picture, so that the
-gaze stays where it was while the head comes round under it. One more thing is given to the neck: it knows which
-way is down, and its tilt returns to level over five seconds (the righting of the head by the otoliths), whatever
-else drives it.
+**The neck and the reflex.** When the eye rests more than 15 degrees from the centre of its orbit, the neck turns
+toward where the eye is looking. Its command is the eye's position times the neck's learned gain, updated at every
+step. The neck is slow (at each step it moves 30% of the way to the commanded speed, at most 60 degrees a second). The
+movement ends when the eye is back within 5 degrees of the centre, or when the neck senses that it has turned as far
+as the eye was off-centre. Throughout the movement, the reflex turns the eye back by the amount that the neck's
+command is predicted to shift the image, so the gaze stays in place while the head turns underneath it. The neck is
+given one more thing: it knows which way is down, and its tilt returns to level over five seconds (the righting of the
+head by the otoliths), whatever else is driving it.
 
 ### The learning rules
 
-Each rule uses only what is present at the connection it changes; none sends an error back through another part.
+Each rule uses only signals available at the connection it changes. No rule sends an error back through another part.
 
-| what | rule, in one step | who teaches |
+| what is learned | rule, in one step | what teaches it |
 |---|---|---|
-| the eye's forward model `F` (2 x 8 weights) | copies of the last commands at four time constants (10 to 300 ms) make a vector `u`; the predicted shift is `F u`; then `F <- F - 0.03 x slip x u / (0.02 + u.u)` | the slip left in the picture |
-| the eye's motor map `M` (160 commands) | over the last 0.5 and 1.5 s, the summed predicted shifts say which site's place the view moved by; that site's command moves a twentieth of the way to the mean command sent over that time | its own movements, through the forward model |
-| the reflex `Fn` (2 x 8 weights) | as the forward model, with copies of the neck's command (50 to 400 ms) and rate 0.01, taught only while the eye itself is at rest | the slip left while the neck turns |
-| the neck's gain `Wn` (2 x 2) | at the end of a movement, `Wn <- Wn + 0.1 x (C - Wn D) D' / (D.D)`, with `C` the command sent and `D` the turn felt | the turn the neck feels |
-| the sound map `A` (32 x 30) | while the eye is at rest and one place in view stands out as something sounds: `A <- A + 0.02 x s v' - 0.0005 x A`, with `s` the direction cells and `v` the sharpened locus's bearing, written in the head's columns by where the eye was when it saw it | what is seen changing while it sounds |
+| the eye's forward model `F` (2 x 8 weights) | copies of the last commands, filtered at four time constants (10 to 300 ms), form a vector `u`; the predicted shift is `F u`; then `F <- F - 0.03 x slip x u / (0.02 + u.u)` | the slip that remains in the image |
+| the eye's motor map `M` (160 commands) | the predicted shifts summed over the last 0.5 and 1.5 s tell which site's position the view moved by; that site's command moves one twentieth of the way toward the mean command sent over that time | its own movements, through the forward model |
+| the reflex `Fn` (2 x 8 weights) | same as the forward model, using copies of the neck's command (50 to 400 ms) and a rate of 0.01; taught only while the eye itself is at rest | the slip that remains while the neck turns |
+| the neck's gain `Wn` (2 x 2) | at the end of a movement, `Wn <- Wn + 0.1 x (C - Wn D) D' / (D.D)`, where `C` is the command sent and `D` the turn sensed | the turn the neck senses |
+| the sound map `A` (32 x 30) | while the eye is at rest, one location in view stands out, and a sound is heard: `A <- A + 0.02 x s v' - 0.0005 x A`, where `s` is the direction cells' activity and `v` the bearing of the sharpened locus, written into the head's columns according to where the eye was when it saw it | what the eye sees changing while a sound is heard |
 
-The first and the third rows are old ideas put to work: the copy of a command that foretells what the movement
-will do to the senses (von Holst & Mittelstaedt 1950), and a gaze-stabilising reflex taught by the slip that its
-own command leaves (Miles & Lisberger 1981), in the form of a rule that removes what the command still has in
+The first and third rows put old ideas to work. One is the copy of a motor command that predicts what the movement
+will do to the senses (von Holst & Mittelstaedt 1950). The other is a gaze-stabilising reflex taught by the slip that
+its own command leaves (Miles & Lisberger 1981), written as a rule that removes whatever the command still has in
 common with the slip (Dean, Porrill & Stone 2002).
 
-Two things follow from the last row. The ears are taught only by coincidence with sight, so a head that never sees
-has no teacher for them (section 3, raised blind). And when the ears are swapped the same rule goes on writing, now
-with the new ears' cells, while the old weights decay: the map is rewritten by living, with nothing told to it.
+Two things follow from the last row. First, the ears are taught only when a sound coincides with something seen, so a
+head that never sees has no teacher for its ears (section 3, raised blind). Second, when the ears are swapped, the
+same rule keeps writing, now with the new ears' cells, while the old weights decay. The map is rewritten simply by
+living; nothing tells the head that anything changed.
 
 ### One moment of its life
 
-A target to the left begins to talk while the head looks ahead. The left ear is louder in most bands; a pattern of
-direction cells departs from its average; through the sound map it excites the head's columns to the left, and
-through the eye's place the sites on the left of the map's middle rows. If the camera is on and the talking target's face moves there, sight and sound agree and that locus stands out twice
-over. After 0.2 s the saccade generator fires the command stored at that locus and the eye jumps; the forward model
-predicts the jump's shift, so the room does not appear to move. The eye now rests 20 degrees left in its orbit: the
-neck begins to turn left, the reflex turns the eye right by as much, the gaze stays on the face, and the movement
-ends with the eye near the middle of its orbit and the head facing the talking target. Whatever was wrong in any of this
-(the jump fell short, the picture slipped while the neck turned, the neck turned too far) is exactly what teaches
-the next one.
+A target on the left begins to talk while the head is looking straight ahead. The left ear is louder in most bands, so
+a pattern of direction cells departs from its average. Through the sound map, this pattern excites the head's columns
+on the left, and, through the eye's position, the sites on the left of the map's middle rows. If the camera is on and
+the talking target's face is moving there, sight and sound agree and that locus stands out twice over. After 0.2 s the
+saccade generator sends the command stored at that locus, and the eye jumps. The forward model predicts the shift
+caused by the jump, so the room does not appear to move. The eye now rests 20 degrees to the left in its orbit. The
+neck begins to turn left while the reflex turns the eye right by the same amount, so the gaze stays on the face. The
+movement ends with the eye near the centre of its orbit and the head facing the talking target. Every error along the
+way (the jump fell short, the image slipped while the neck turned, the neck turned too far) is exactly what teaches
+the next movement.
 
-**The world.** A room of 6 by 5 by 3 metres with textured walls, furniture and three targets that walk and talk in
-turns, drawn by MuJoCo from the head's camera; the sound is real recorded speech carried to the two microphones
-through the room's acoustics (pyroomacoustics). The same room is also drawn by Isaac Sim behind the same interface.
-Real rooms are recordings with 360-degree video and four-channel sound (STARSS23) inside which the head turns. No
-label of where anyone is ever reaches the learner; labels are read from outside to score. One step is 50 ms. A life
-is 30 minutes with eyes alone and then 30 with eyes and ears; every examination is in rooms never lived in, from
-two starting directions, with learning off.
+**The world.** The room measures 6 by 5 by 3 metres. It has textured walls, furniture and three targets that walk and
+take turns talking. MuJoCo renders it from the head's camera. The sound is real recorded speech, carried to the two
+microphones through the room's acoustics (pyroomacoustics). Isaac Sim can render the same room behind the same
+interface. The real rooms are recordings with 360-degree video and four-channel sound (STARSS23), inside which the
+head turns. The learner never receives a label saying where anything is; labels are read from outside, only to score
+it. One step is 50 ms. A life is 30 minutes with eyes alone, followed by 30 minutes with eyes and ears. Every
+examination takes place in rooms the head has never lived in, from two starting directions, with learning switched
+off.
 
 ## 3. What emerges
 
