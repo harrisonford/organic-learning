@@ -7382,3 +7382,19 @@ degree reads a prey's size to a factor of 1.4 and no finer; the larva closes on 
 limit of the body (the robot's one camera), not of the stride or the strike, and it is recorded as such. The
 fleeing world stays an option (`PREY_FLEE=1`) for a hunter with a finer sense of what is near; the standard world is
 the strike world without it.
+
+## 121. The worth of a sense in the hunter with a body: design and statements (2026-12-11 12:22; before any run)
+
+Section 115: among prey whose buzz lies, the head with no body is freed by the rule for a sense's worth (`TRUST=over`)
+given four hours. Here the same in the hunter as it stands (the strike world, one slow prey of which a half buzz,
+`PREY_DECOY=1`: each buzz is heard from somewhere else in the room): ten adults, each `plain` (no rule) and `over`
+(the rule, as in 115, born at the hour's start), four hours, examined at once and after 60, 120 and 240 minutes with
+both senses and with ears off (one minute a run). Nothing in the rule is changed; it is taught by prey eaten within
+four seconds of a saccade a sense called, and here a prey is eaten by the hunter's own strike.
+*Stated before any run:*
+1. Over the four hours `over` eats more than `plain` in at least seven seeds of ten.
+2. Read, no marks: prey eaten hour by hour for each (does the hunter with no rule mend with time alone, as the head
+   did a little?); the worths of sound and sight at the end; caught a minute with both senses and with ears off at
+   each age; the store. Beside them, the same hunters' hour among honest prey (118: 56 an hour).
+If 1 fails, the rule that frees a head that only looks does not help a hunter that must go to its prey (a wrong call
+costs it a walk, not a glance), and the worth of a sense needs to act on the body's calls too.

@@ -57,6 +57,8 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot c
     h.spot = {}
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
+if os.environ.get("TRUST") == "over":  # (sections 43, 115, 121) the worth of each sense, the third rule, as experiments/orient_prey_senses.py sets it
+    h.eye.trust = {"rule": "need", "s": 0.05, "v": 0.05, "base": 0.05, "rate": 0.003, "base_rate": 0.02, "window": 4.0, "recover": 1200.0, "n": 0, "found": 0}
 LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0, "strikes": 0, "flights": 0}
 NEARLOG = {"read": [], "go": [], "reads_off_prey": 0, "go_off_prey": 0}  # (section 107, for reading) paired with the room's truth here only
 
@@ -116,7 +118,7 @@ if kind != "floor":
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
 
-def exam(stage, clamp=None, senses=3):
+def exam(stage, clamp=None, senses=int(os.environ.get("HUNT_SENSES", 3))):  # HUNT_SENSES=2: both senses and ears off only
     for sense, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camera dark", {"vision": False}))[:senses]:
         c = {"looks": [0, 0], "stays": [0, 0], "steps": 0, "caught": 0, "silent": 0, "reach": 0.0, "bouts": 0, "travel": 0.0, "turned": 0.0, "bumps": 0, "dist": [], "dist_buzz": [], "gaze": 0, "talk": 0, "stop": 0, "sac": 0, "pred": [], "pred_neck": [], "calls": {}, "x": [0.0, 0], "still": [0, 0], "runs": []}
         for j in range(4):
@@ -213,7 +215,7 @@ def exam(stage, clamp=None, senses=3):
                "gaze_on_prey_stretch_s (median, longest)": [round(float(np.median(c["runs"])), 2), round(float(max(c["runs"])), 2)] if c["runs"] else None,
                **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),
                    "spent_on_bouts": round(h.store.get("spent_trunk", 0.0), 3), "need_held": clamp if clamp is not None else getattr(h, "hunger_clamp", None)} if getattr(h, "store", None) is not None else {}),
-               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, **_near_rows(),"eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
+               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "trust (sound, sight, base)": ([round(float(h.eye.trust[q]), 3) for q in ("s", "v", "base")] if getattr(h.eye, "trust", None) is not None else None), **_near_rows(),"eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
                "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)

@@ -6008,3 +6008,8 @@ Still Kris's own:
   and hunter unchanged** (the strike world, no flee, eight size cells). **Running**: the paper's bodies. **Next**:
   strikes at places that are not a prey; the worth rule (`TRUST=over`) in the hunter and from birth; the paper's
   comments when they come.
+- 2026-12-11 12:23 **Section 121** (statements first): the worth rule (`TRUST=over`) in the hunter with a body, among
+  decoys, in the strike world, four hours, ten adults, with and without it (experiments/orient_gaze.py's hunt room
+  takes `PREY_DECOY`; experiments/orient_hunt.py takes `TRUST=over` and `HUNT_SENSES`; smoke-tested). **Running**:
+  `organic-hunt35-<plain|over>-s6..15` (out/tmp/hunt35.sh, out/bench/orient_hunt35.jsonl; some six hours) beside the
+  paper's bodies. **Next**: read 121; the bodies when they end.

@@ -39,7 +39,7 @@ if E("ROOM") == "hunt":
     # (2026-12-08; docs/RESEARCH_LADDER_PREY.md section 47) stage 2a's world: the prey room with a reach of half a metre
     # and a body that advances in bouts (organic/hunt_room.py)
     from organic.hunt_room import HuntRoom
-    Room = lambda seed, ears_only=False: HuntRoom(seed=seed, H=144, W=264, n_prey=int(E("PREY_N", 3)), sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)))  # noqa: E731
+    Room = lambda seed, ears_only=False: HuntRoom(seed=seed, H=144, W=264, n_prey=int(E("PREY_N", 3)), sounding=float(E("PREY_SOUNDING", 0.5)), rule=E("PREY_RULE", "hold"), speed=float(E("PREY_SPEED", 1)), decoy=E("PREY_DECOY") == "1")  # noqa: E731  (decoy: section 121)
 
 
 JOINT_METER = bool(E("RANGE") or E("JOINT"))
