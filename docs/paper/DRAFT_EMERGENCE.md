@@ -543,8 +543,8 @@ knobs with lives run side by side:
 
 **Time.** *The length of a life*: most of the ability is present within five minutes of the life with ears, and all of
 it by 20 to 45 minutes (section 3). A head sixteen times larger needs about three hours to reach the same level
-(section 5). *After a change*: with the ears swapped, no life has recovered at 30 minutes and all have recovered at
-120. With one ear plugged and timing cells, most of the ability is back within ten minutes. A weaker eye or neck is
+(section 5). *After a change*: with the ears swapped, no life has recovered at 30 minutes and all have recovered at 120.
+With one ear plugged and timing cells, most of the ability is back within ten minutes. A weaker eye or neck is
 absorbed within ten minutes. *What is kept*: nothing of an old map. (When the wires are put back, the gaze goes the
 opposite way at once, and it still does thirty minutes later.) *Reaction*: 0.15 seconds to the first saccade, and
 about a second to reach the talking target (section 3).
