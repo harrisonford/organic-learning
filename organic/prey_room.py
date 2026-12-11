@@ -21,6 +21,8 @@ of a second after a saccade lands; "touch": the gaze is on the prey at any step.
     room.caught, room.prey_seconds      # the count so far; seconds with at least one prey within reach
     room.caught_silent                  # how many of them made no sound (an ear alone cannot find those)
 """
+import os
+
 import numpy as np
 
 from organic.sim_room import BODY, DT, HEAD, ROOM, SR, SimRoom
@@ -57,6 +59,7 @@ class PreyRoom(SimRoom):
         self.z = self.prng.uniform(*self.heights, n)
         self.sounds = self.prng.random(n) < self.share  # which prey buzz when they move
         self.vel = np.zeros((n, 3))
+        self.flee, self.flights = os.environ.get("PREY_FLEE") == "1", 0  # (section 119) a prey that flees an approach; off unless asked for
         self.bout, self.rest = np.zeros(n), self.prng.uniform(*PREY["rest"], n)
         self.gone = np.zeros(n)  # seconds until a caught prey's successor appears
         self.held = np.zeros(n)  # seconds the gaze has held each prey
@@ -111,9 +114,28 @@ class PreyRoom(SimRoom):
                 self.gone[i] -= DT
                 if self.gone[i] <= 0:
                     self._spawn(i)
+                    self.__dict__.get("_fd", {}).pop(i, None)
                 else:
                     self.d.mocap_pos[i] = [0.4, 0.4 + 0.3 * i, -5.0]
                     continue
+            if getattr(self, "flee", False):
+                # (2026-12-11; docs/RESEARCH_LADDER_PREY.md sections 112, 119) `flee`: the prey senses an approach as a
+                # copepod senses a larval fish's (the water pushed: closing speed over the cube of the distance; Tuttle et
+                # al. 2019; Holzman & Wainwright 2009), the threshold set in each animal's own units (strike lengths and
+                # bouts): 1.64 here; the closing speed is the mean of the last 0.3 s. It then darts straight away, 1 to
+                # 4.6 m in a quarter of a second. A strike is not sensed in time (the strike is built to beat the escape).
+                fd_ = self.__dict__.setdefault("_fd", {}).setdefault(i, [])
+                d_ = float(np.linalg.norm(np.asarray(self.pos[i][:2], float) - self.head[:2]))
+                if getattr(self, "_strike", False) and getattr(self, "_plan", None) is not None:
+                    fd_.clear()
+                else:
+                    fd_.append(d_); del fd_[:-7]
+                    if len(fd_) == 7 and (fd_[0] - fd_[-1]) / (6 * DT) / max(d_, 1e-3) ** 3 > 1.64:
+                        away_ = (np.asarray(self.pos[i][:2], float) - self.head[:2]) / max(d_, 1e-9)
+                        far_ = float(self.prng.uniform(1.0, 4.6))
+                        self.vel[i] = [away_[0] * far_ / 0.25, away_[1] * far_ / 0.25, 0.0]
+                        self.bout[i], self.flights = 0.25, getattr(self, "flights", 0) + 1
+                        fd_.clear()
             if self.bout[i] > 0:
                 self.bout[i] -= DT
                 p = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) + self.vel[i] * DT

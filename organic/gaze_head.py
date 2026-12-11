@@ -618,6 +618,8 @@ class GazeHead:
                 return go
             sz_["read"] = sz_.get("read", 0) + 1
             sz_["last"] = float(sz_["R"] / np.tan(np.radians(sz_["r"][k_])))
+            if sz_.get("no_stride"):  # (section 119, a comparison only) the size is read for the strike; the stride stays as given
+                return go
             return min(go, sz_["share"] * sz_["last"])
         if sz_.get("grid") is None:
             gx_, gy_ = np.meshgrid(np.arange(-24.0, 24.01, 0.25), np.arange(-24.0, 24.01, 0.25))

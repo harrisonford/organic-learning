@@ -57,7 +57,7 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot c
     h.spot = {}
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
-LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0, "strikes": 0}
+LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0, "strikes": 0, "flights": 0}
 NEARLOG = {"read": [], "go": [], "reads_off_prey": 0, "go_off_prey": 0}  # (section 107, for reading) paired with the room's truth here only
 
 
@@ -106,6 +106,8 @@ if kind != "floor":
         h.trunk["size"] = {"r": 1.0 * np.sqrt(2.0) ** np.arange(8), "R": float(_PREY["radius"]), "share": 0.105}
         if os.environ.get("HUNT_SIZE_TILE") == "1":  # (section 111) the size cells tile the retina around the place
             h.trunk["size"]["tile"] = True
+        if os.environ.get("HUNT_SIZE_NOSTRIDE") == "1":  # (section 119) the fixed stride beside the graded one: size read for the strike only
+            h.trunk["size"]["no_stride"] = True
     if os.environ.get("HUNT_STRIKE") == "1":  # (section 117) a strike of the hunter's own: aim within 10 degrees, reach the body's largest advance plus contact
         h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.25}  # (section 118) the largest advance plus the room's stand-off, where contact now is
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
@@ -248,7 +250,7 @@ for a in AGES:
         elif not getattr(room, "bout_on", False):
             hold_ = 0
         LIFE["longest_hold_on_nothing_s"] = max(LIFE["longest_hold_on_nothing_s"], hold_ * DT)
-    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts; LIFE["bumps"] += room.bumps; LIFE["strikes"] += getattr(room, "strikes", 0)
+    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts; LIFE["bumps"] += room.bumps; LIFE["strikes"] += getattr(room, "strikes", 0); LIFE["flights"] += getattr(room, "flights", 0)
     age = a
     exam(f"after {a:g} min")
 if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard", "rests"):  # the need held high and low in the same adult (both senses)
