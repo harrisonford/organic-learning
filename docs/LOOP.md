@@ -6049,3 +6049,13 @@ Still Kris's own:
   a pair of 121's four-hour lives only when none of 122's runs. *Paper*: Kris asked what "born with movements only a
   third as strong as they should be" means in the abstract; explained, and a plainer sentence offered (his part of
   the text: changed only if he says so).
+- 2026-12-11 17:31 **121 read: the worth rule frees the hunter with a body too, ten of ten.** Four hours among prey
+  whose buzz lies: with the rule 163 to 192 prey (median 181), without 80 to 171 (median 122), more in every adult
+  (p = 0.002). Read beside it: without the rule the hunter also mends with time (19 prey in the first hour, 41 an
+  hour in the last two); with it the hunter still eats a fifth less than among honest prey and its store runs low
+  (median 0.37); the lying buzz draws the body to the floor's edge (12 bumps a minute, 0.29 of strikes catch).
+  Recorded (RESEARCH_LADDER_PREY "121 read", PUBLISH, memoize). **Paper**: seven more lives among recordings of real
+  rooms stated and started (`organic-real-std4c`, one after another, 3 GB cap; docs/PAPER_DATA_V2.md).
+  **Running**: 122's last seven hour lives (three done; not read until all ten), the paper's seven bodies, the
+  real rooms. **Next**: read 122, then state and run 123 (a prey of another size, the given call beside the
+  learned); the worth on the body's bouts toward a place the ear called (from 121's read).

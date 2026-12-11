@@ -1492,3 +1492,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   twice as fine reads worse, not better, at this eye's grain). **Not to be said**: that the larva's graded stride lets
   this hunter pass under a fleeing prey's threshold (the numbers say it would with the distance known exactly; this
   hunter does not know it so). No hour lives were run in this world.
+- **2026-12-11 17:29 (prey record 121).** *Stage 2a, the worth of a sense in the hunter with a body.* **May be said**:
+  among prey whose buzz lies, the hunter with the rule for a sense's worth (taught by the need met) ate more than the
+  same hunter without it in ten adults of ten over four hours (median 181 prey against 122; p = 0.002), and the
+  lying sound, which costs nearly half the catch at first, costs nothing by four hours. **With its limits**: the
+  hunter without the rule also mends with time (19 prey in the first hour, 41 an hour in the last two); with the
+  rule it still eats a fifth less than among honest prey (45 an hour against 56) and its store runs low (median 0.37,
+  empty a median 12 minutes of 240). **Not to be said**: that the rule makes the hunter whole among decoys.

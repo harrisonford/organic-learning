@@ -7461,3 +7461,32 @@ in each adult (28 to 46 strikes). After ten minutes the synapses of the 8 and 11
 cell, pooled (strikes made, prey caught): 12, 0; 14, 0; 21, 0; 22, 0; 15, 3; 12, 5; 13, 9; 8, 8, but for one catch
 at the 1 degree cell. The hunters ate 11, 10 and 5 prey in the ten minutes. The lives of statement 2 are queued
 (`organic-hunt36-learned-s6..15`, out/tmp/hunt36.sh, out/bench/orient_hunt36.jsonl), each when 3 GB are free.
+
+### 121 read (17:29): the worth rule frees the hunter with a body too, ten of ten; it does not make it whole
+
+Ten adults, four hours among prey whose buzz lies, the strike world, `plain` beside `over`
+(out/bench/orient_hunt35.jsonl; no life lost, no traceback).
+1. **Holds, ten of ten**: over the four hours `over` ate 163 to 192 prey (median 181) and `plain` 80 to 171 (median
+   122); the difference 10 to 83 in every adult (p = 0.002, two-sided, signed rank).
+2. **Read.**
+   - *Hour by hour* (median prey an hour): `plain` 19, 25.5, then 41 an hour over the last two; `over` 34.5, 47.5,
+     49. So the hunter with no rule also mends with time alone (the map from sound to a turn is taught by sight, and
+     a sound that lies teaches it nothing to turn to), and the rule brings in the first hour what time alone brings
+     in the third. Among honest prey the same hunters eat 56 an hour (118).
+   - *The store*: at four hours `over` holds a median 0.37 (0.06 to 0.71) and was empty 0 to 43 minutes of the 240
+     (median 12); `plain` holds 0.20 (0 to 0.41) and was empty 13 to 132 minutes (median 80). Among honest prey the
+     store is 0.75 or more and never empty: **neither hunter is whole among decoys**.
+   - *The exams* (prey caught a minute, mean of ten): at once 0.19 with both senses against 0.34 with ears off (the
+     lying sound costs nearly half); at four hours 0.61 against 0.65 for `over` and 0.64 against 0.64 for `plain`:
+     by then the sound no longer costs either.
+   - *The worths at the end* (`over`): sight 0.13 to 0.23, sound 0.05 to 0.12; sight above sound in ten of ten.
+   - *What the lying sound does to a body*: 517 to 1,095 strikes in the four hours, of which 0.29 catch (`over`) and
+     0.20 (`plain`), against 0.69 among honest prey; 2,400 to 5,100 bumps (some 12 a minute against 2.6): the buzz
+     calls the body to where nothing is, often the floor's edge, and it strikes at what it reads large there.
+   - Kept: the neck-alone reflex 0.81 to 0.95, the eye's model 0.94 to 0.97, no hold on nothing above 2.8 s.
+**What it says.** 115's result carries from the head that only looks to the hunter that must go to its prey: the
+rule for a sense's worth, taught by the need met, frees it faster and further than time alone, in every adult. What
+is new with a body: a wrong call costs a walk and a wasted strike, the hunter with the rule still eats a fifth
+less than among honest prey and its store runs low, and time alone does part of the work. The worth acts on the
+eye's calls only; the body's bouts toward a place the ear called are not yet weighed by it, which is the next thing
+to look at here.

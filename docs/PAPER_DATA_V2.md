@@ -394,3 +394,10 @@ fatigued 0.094 against 0.245. **Statement 3 holds** on ten: fatigued a quarter a
 mean; the three lives had said a ninth), the gaze within 0.05 (0.38 against 0.37), the range above 20 degrees in ten
 of ten. The paper's paragraph and Figure 7 now stand on the twenty lives ("about a quarter", not the three lives'
 ninth).
+
+**Real rooms, seven more lives (stated 17:29, 2026-12-11, before any is read).** The recordings of real rooms stand on
+three lives (camera dark / control 0.37 / 0.09, 0.37 / 0.11, 0.16 / 0.09). Seven more (seeds 3..9, the same command,
+one after another under a 3 GB cap: `organic-real-std4c`, out/tmp/real7.sh, logs orient_gaze_starss_std4c_s3..9.log;
+some 70 minutes a life on a free machine). *Stated*: on the ten lives, the dark is above its control in at least
+nine, and above twice its control in at least seven. If either fails, the paper's sentence is changed to what ten
+lives say (the third life's weak score is already said there).
