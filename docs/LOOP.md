@@ -5998,3 +5998,13 @@ Still Kris's own:
   HUNT_SIZE_TILE=1 HUNT_TOUCH=1 HUNT_STATE3=1` and the rest). PUBLISH entry. **Running**: the paper's bodies (seven
   lives of seven hours). **Next**: the prey that flees (section 113, now possible), statements first; strikes at
   places that are not a prey; the worth rule in the hunter.
+- 2026-12-11 11:36 **Sections 119 and 120: the prey that flees.** Built as an option (`PREY_FLEE=1`: closing speed over
+  the cube of the distance above 1.64, from the copepod's numbers in strike lengths and bouts; a dart of 1 to 4.6 m
+  that ends at a wall). Build check: prey flee and **both hunters starve** (0 to 1 caught in ten minutes, graded or
+  fixed stride). The flights read (out/tmp/diag_119.py): 45 % were darts turned back by a wall (mended), the rest
+  the hunter's last strides before the strike, lost by millimetres to the size cells' spacing. Section 120 (a sheet
+  twice as fine, `HUNT_SIZE_FINE=1`): fails its check (stride against distance 0.40 to 0.54; alerted more): the
+  eye's grain does not carry it. Not run in lives; recorded as a limit of one camera. PUBLISH entry. **Standard world
+  and hunter unchanged** (the strike world, no flee, eight size cells). **Running**: the paper's bodies. **Next**:
+  strikes at places that are not a prey; the worth rule (`TRUST=over`) in the hunter and from birth; the paper's
+  comments when they come.

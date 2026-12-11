@@ -1484,3 +1484,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   finding that the hunter starves), the hunter strikes 1.4 times a minute, 0.69 of strikes catch, it keeps its store
   (ten of ten) and eats as much as under the room's rule (56 against 57; p = 0.40). **To be said with it**: the
   strike is given, not learned; one world, one hour.
+- **2026-12-11 11:36 (prey records 119, 120).** *Stage 2a, a prey that flees an approach* (copepod-like: it senses the
+  closing speed over the cube of the distance, the threshold set in each animal's own units; it darts 1 to 4.6 m
+  away). **May be said**: the hunter as it stands starves among such prey (0 to 1 caught in ten minutes, three
+  adults; with a fixed or a graded stride alike), and why: its last approach before the strike alerts the prey by
+  millimetres, because one camera reads a prey's distance to a factor of 1.4 and no finer (a sheet of size cells
+  twice as fine reads worse, not better, at this eye's grain). **Not to be said**: that the larva's graded stride lets
+  this hunter pass under a fleeing prey's threshold (the numbers say it would with the distance known exactly; this
+  hunter does not know it so). No hour lives were run in this world.

@@ -7364,3 +7364,21 @@ carry it: that is what the check is for.
    with the fixed stride: the graded eats more in at least seven seeds of ten (119's statement 2), and whether either
    keeps its store is read. If 2 fails, the eye's grain does not carry a finer sheet, and reading distance near
    needs another source (the larva's is two eyes).
+
+### 120, the build checks (11:36): the finer sheet fails; not run; the prey that flees stays beyond this hunter
+
+Three adults, ten minutes each (out/tmp/check120.jsonl, `HUNT_ROOM_SHIFT=8000`).
+1. **Fails** (the standard strike world, `fine`): the stride follows the true distance with rank correlations of
+   0.40, 0.54 and 0.44 (mark 0.6 in each; the eight cells gave 0.75 to 0.86 in 111's check). Strikes: 33 of 75 catch
+   (0.44; the mark of a third is met), but one adult is at 6 of 35. The eye's grain does not carry cells a quarter
+   of an octave apart: neighbours answer nearly alike and the reading wanders.
+2. **Not met as hoped** (the fleeing world): `fine` catches 3, 6 and 2 prey in the ten minutes against 2, 1 and 5
+   with the eight cells (11 against 8, within what three adults say), and is alerted more, not less (70, 85 and 40
+   flights against 48, 55 and 61). Both lose their store (0.28 to 0.49 against 0.24 to 0.43 after ten minutes).
+**Not mended, not run**: the fine sheet stays off (`HUNT_SIZE_FINE` unset), and 119's lives are not run: both
+hunters are known to starve among prey that flee. **What stands**: a prey that senses an approach as a copepod does
+is beyond this hunter, and by a small margin that its sense of distance cannot keep: one camera at 2.2 pixels a
+degree reads a prey's size to a factor of 1.4 and no finer; the larva closes on such prey with two eyes. That is a
+limit of the body (the robot's one camera), not of the stride or the strike, and it is recorded as such. The
+fleeing world stays an option (`PREY_FLEE=1`) for a hunter with a finer sense of what is near; the standard world is
+the strike world without it.
