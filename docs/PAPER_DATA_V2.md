@@ -359,3 +359,20 @@ room with people something always moves and the pool is never silent for long, a
 numbers say the stage-1 head can take the floor or leave it; with the swap (two hours more a life) not run with
 it.
 
+
+## More lives behind the sets that stood on three (2026-12-10 22:10; Kris: whatever the paper of stage 1 still lacks)
+
+The paper says of several sets that they stand on three lives. Seven more of each, on the head as it stands (the
+paper's head; the same commands as the first three: out/tmp/paper11.sh), to make ten. Run behind the stage-2 lives
+(sections 114, 115), so they end over the night. *Stated before any of them is read:*
+1. **Raised blind** (blind4_s33..39): in the dark under 0.15 (the control's level) in at least nine lives of ten.
+2. **Raised deaf** (deaf4_s33..39): in the dark under 0.15 in at least nine of ten.
+3. **Pain** (pain4_learned_s73..79, pain4_fixed_s73..79): with the range learned the neck is fatigued under half as
+   much as with it fixed (means of ten); the gaze in the dark within 0.05 between the two means; the learned range
+   ends above 20 degrees in at least nine of ten.
+4. **Bodies never met** (bodies4_s33..39; seven hours a life, run last): on the means of ten, each of the nine bodies
+   other than the plug is within 0.05 of the head's own bearing before the change by 60 minutes; the plugged ear
+   (levels alone) is not.
+Not run again here: the second renderer and the real rooms (three hours and 3 GB a life; next, if the machine is
+free), the heads of 2,740 and 6,004 units (hours of life each; they stay on three lives and the paper says so).
+If a statement fails, the paper's sentence is changed to what ten lives say.
