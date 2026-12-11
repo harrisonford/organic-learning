@@ -7532,3 +7532,35 @@ world where prey do not flee that costs nothing known).
    beside the standard world (56 to 57 an hour).
 If 2 holds and 1 fails, the call follows the prey and it was not the call that limited the hunter. The larger prey
 (`PREY_SIZE=1.5`) follows, with its own statements.
+
+## 124. What earns a lying sound its worth: a diagnostic (2026-12-11 19:32; before any run)
+
+121 left one thing open, worded there as "the worth acts on the eye's calls only". Read again from 121's own rows
+before building anything (out/bench/orient_hunt35.jsonl, the exams at four hours, `over`, mean of ten): with both
+senses the hunter catches 0.61 a minute against 0.65 with ears off, but it makes 2.3 strikes a minute against 1.1,
+0.28 of them catch against 0.68, it bumps 9.5 times a minute against 5.1 and travels 4.7 m a minute against 3.5. So
+at four hours the lying sound no longer costs prey; it costs strikes and walking (and the store pays for bouts).
+The worths at four hours: sound 0.05 to 0.12, sight 0.13 to 0.23, what a spontaneous saccade earns 0 to 0.09
+(median 0.002). **The sound keeps about half of sight's say, though its place is never the prey's.** The map's
+test for a place is relative (the peak against four times the median), so half a say still calls the eye and the
+body whenever nothing is seen.
+
+Why does a sound that lies earn more than looking at random? In this world the buzz is heard while the prey moves,
+and a moving prey is what sight calls to. So a call by sound and a call by sight often fall in the same four
+seconds, and a prey eaten in that time is the outcome of every call still waiting (organic/gaze_head.py, the rule
+of section 41). *Supposed, not yet seen*: the sound is paid for sight's meals.
+
+**The diagnostic** (out/tmp/diag_124.py; nothing in the repository's code changes): three kept adults
+(`hunt_h27_state3_prey3f_s6..8`), the hunter as it stands with `TRUST=over`, 20 minutes of life among decoys, one
+room each. Every saccade the map calls is written down with each sense's share in calling it, where the gaze
+landed against the prey's and the decoy's bearings (the truth, for reading only), whether a prey was eaten inside
+its window, and the calls that came between it and the meal.
+*Stated before the run:*
+1. Of the calls in which sound has the larger share and that end in a meal, at least 70% have a call with sight's
+   share the larger between them and the meal, or landed on the prey itself (within 15 degrees) and not on the
+   decoy.
+2. Calls by sound that land on the decoy (within 15 degrees of it, more than 30 from the prey) and have no later
+   call by sight in their window end in a meal no more often than 0.03 (looking at random earns some 0.002 to 0.05).
+If both hold, the worth's lesson is confounded by a later call's meal, and the next section builds the remedy from
+what is known of how a trace of an action ends when another action begins. If 1 fails, the sound's worth has another
+source and that is looked for first.

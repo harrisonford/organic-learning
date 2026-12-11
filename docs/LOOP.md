@@ -6070,3 +6070,15 @@ Still Kris's own:
   the last-started of them under 2.3 GB, log out/tmp/guard37.log). **Also running**: the paper's seven bodies and
   the real rooms (`organic-real-std4c`, life 1 of 7). **Next**: read 123; the larger prey; the worth on the body's
   bouts (from 121); the bodies and real rooms into the paper as they end.
+- 2026-12-11 19:34 **Waiting on 123; the paper's Doc; 124 stated and running.** *123*: all twenty four-hour lives
+  started by 19:11 and run (4.4 GB available; the guard has stopped nothing). *Paper*: the Doc read with comments:
+  no comments or suggestions from the colleagues; **the abstract was edited in the Doc** (shorter first sentence,
+  "raise its size systematically", "this experiment", "taught only by what it sees" gone) and is brought into the
+  draft as it stands there (his part of the text); Doc and draft agree (ops needed 0). The bodies (s33..39) and the
+  real rooms (life 1 of 7 done) still run. *124* (statements first): 121's open item read again from its own rows:
+  at four hours the lying sound no longer costs prey (0.61 against 0.65 a minute with ears off) but twice the
+  strikes, of which 0.28 catch against 0.68, and a third more walking; the sound keeps half of sight's say. Supposed:
+  the sound is paid for sight's meals (both calls fall in the same four seconds). A diagnostic writes every call
+  with its shares, its landing against the truth and its outcome (`organic-diag124`, out/tmp/diag_124.py, three
+  kept adults one after another, 20 minutes each; out/tmp/diag_124.jsonl). **Next**: read 124 against its two
+  statements; read 123 when its lives end; the bodies and real rooms into the paper as they end.

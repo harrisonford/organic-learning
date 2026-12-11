@@ -2,21 +2,20 @@
 
 ## Abstract
 
-The strongest AI models today use the same training paradigm: a flavour of gradients propagate through every layer in
-the architecture which result in very optimized models for a narrow scope, but real brains of any species achieve a
-much wider scope of possibilities by learning quite differently: biological neurons and architectures use local rules
-and just by living their skills emerge, for example, nothing rewards a newborn directly for calibrating its eyes yet
-we achieve it. In this paper we explore if this concept of emergent capabilities is what allows an architecture to
-improve generalization without the need to patch and at what scale can we expect said emergence. We build a learner
-from the parts of a nervous system (local rules only: no backpropagation, no labels, no reward for the ability) and
-raise its size step by step. The first stage that pertains to this paper is a simple head with a camera, two
-microphones, an eye that jumps and a slow neck, born with movements only a third as strong as they should be, living
-in a simulated room where three targets walk and talk. After one hour of life, with its camera dark (hearing alone),
-it turns its gaze to whoever is making sound (its gaze is on the talking target 0.38 of the time, over 23 lives; 0.08
-for a control; 0.45 for a classical controller). If we swap its ears it looks the wrong way; two hours later, taught
-only by what it sees, it is back to normal in ten lives out of ten, where a classical controller never recovers unless
-it’s patched in advance to expect this possibility. The ability to orient by ear appears between 64 and 84 units, and
-it holds in many different sense-sabotage configurations.
+The strongest AI models today use the same training paradigms which result in very optimized models for a narrow
+scope, but real brains achieve a much wider scope of possibilities by learning differently: biological neurons and
+architectures use local rules and just by living their skills emerge, for example, nothing rewards a newborn directly
+for calibrating its eyes yet we achieve it. In this paper we explore if this concept of emergent capabilities is what
+allows an architecture to improve generalization without the need to patch it out, and at what scale can we expect
+said emergence. We build a learner from the parts of a nervous system (local rules only: no backpropagation, no
+labels, no reward for the ability) and raise its size systematically. The first stage that pertains to this experiment
+is a simple head with a camera, two microphones, an eye that jumps and a slow neck, born with movements only a third
+as strong as they should be, living in a simulated room where three targets walk and talk. After one hour of life,
+with its camera dark (hearing alone), it turns its gaze to whoever is making sound (its gaze is on the talking target
+0.38 of the time, over 23 lives; 0.08 for a control; 0.45 for a classical controller). If we swap its ears it looks
+the wrong way; two hours later it is back to normal in ten lives out of ten, where a classical controller never
+recovers unless it’s patched in advance to expect this possibility. The ability to orient by ear appears between 64
+and 84 units, and it holds in many different sense-sabotage configurations.
 
 ## 1. The idea: abilities that emerge with size
 
