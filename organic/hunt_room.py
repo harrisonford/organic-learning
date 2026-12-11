@@ -64,13 +64,16 @@ class HuntRoom(PreyRoom):
         self.neck = float(yaw)
         super().set_head(self.heading + self.neck, pitch)
 
-    def go(self, turn, advance):
-        """Ask the body for a bout: `turn` degrees (left positive) and `advance` metres. Returns whether it began."""
+    def go(self, turn, advance, strike=False):
+        """Ask the body for a bout: `turn` degrees (left positive) and `advance` metres. Returns whether it began.
+        (2026-12-10; docs/RESEARCH_LADDER_PREY.md section 117) `strike`: the same bout made in half the time (the
+        larva's strike is about twice as fast as an approach bout); in a room whose rule is "strike" only its end catches."""
         if self._plan is not None or self._rest > 0:
             return False
         turn = float(np.clip(turn * self.body_gain[0], -BOUT["turn"], BOUT["turn"])) * (1.0 + BOUT["noise"] * self.brng.normal())
         adv = float(np.clip(advance * self.body_gain[1], 0.0, BOUT["advance"])) * (1.0 + BOUT["noise"] * self.brng.normal())
-        n = max(1, int(round(BOUT["time"] / DT)))
+        n = max(1, int(round(BOUT["time"] / DT / (2.0 if strike else 1.0))))
+        self._strike, self.strikes = bool(strike), getattr(self, "strikes", 0) + int(bool(strike))
         w = np.sin(np.pi * (np.arange(n) + 0.5) / n)  # fast in the middle, slow at the ends
         w = w / w.sum()
         self._plan, self._k, self.bumped = (turn * w, max(adv, 0.0) * w), 0, False
@@ -91,6 +94,7 @@ class HuntRoom(PreyRoom):
 
     def _move_body(self):
         self.touch = (0.0, 0.0)
+        self.struck = False  # (section 117) set on the step a strike ends
         if self._plan is None:
             self._rest = max(0, self._rest - 1)
             self.felt, self.bout_on = (0.0, 0.0), False
@@ -117,6 +121,7 @@ class HuntRoom(PreyRoom):
         self._k += 1
         if self._k >= len(self._plan[0]):
             self._plan, self._rest = None, int(round(BOUT["rest"] / DT))
+            self.struck = bool(getattr(self, "_strike", False))
 
     def _rir(self, src):
         """The room's echoes from a source to the two ears, as organic/sim_room.py computes them, on a finer grid:

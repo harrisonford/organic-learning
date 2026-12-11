@@ -464,7 +464,7 @@ class GazeHead:
         eye_rest = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
         loc = getattr(e, "locus", None) if eye_rest else None
         turn = go = 0.0
-        far, kind_ = False, "plain"
+        far, kind_, strike_ = False, "plain", False
         if loc is not None:  # a place stands out on the map: a bout toward it, and forward if it is ahead
             bearing = self.neck_yaw + float(e.yaw) + loc[0]  # from the body's midline
             if b.get("lead"):
@@ -474,7 +474,15 @@ class GazeHead:
             if kind_ != "wait":
                 turn = b["share"] * bearing
                 go = self._size_stride(self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0), room, loc)
-            else:
+                sk_ = b.get("strike")
+                if sk_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"]:
+                    # (2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 116-117) `strike`: the gaze rests on a place straight
+                    # ahead (within 10 degrees of the body's midline: Gebhardt et al. 2019) and the size cells read it within
+                    # the body's strike (its largest advance plus contact): the whole bearing and the distance read, in a
+                    # strike (half a bout's time). Innate, as the larva's. Given: the aim, the reach; nothing learned.
+                    d_ = (b.get("size") or {}).get("last")
+                    if d_ is not None and d_ <= sk_["zone"]:
+                        turn, go, strike_ = bearing, float(d_), True
                 b["calls"]["wait"] += 1  # steps on which the body waited for the eye
         elif neck_rest and abs(self.neck_yaw) > b["neck_only"]:  # nothing stands out: the body comes round under the head
             turn = b["share"] * self.neck_yaw
@@ -540,7 +548,7 @@ class GazeHead:
         if not turn and not go:
             return
         C = (b["W"][0] * turn, b["W"][1] * go)
-        if room.go(C[0], C[1]):
+        if (room.go(C[0], C[1], strike=True) if strike_ else room.go(C[0], C[1])):
             placed_ = (loc is not None and kind_ != "wait") or kind_ == "after"  # a bout a place called (its bearing is known)
             b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far, "b0": float(bearing) if placed_ else None}
             if placed_:

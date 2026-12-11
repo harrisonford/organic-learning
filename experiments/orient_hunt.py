@@ -57,7 +57,7 @@ if os.environ.get("HUNT_SPOT") == "1":  # (section 64) the whole-map dark-spot c
     h.spot = {}
     if os.environ.get("HUNT_HABIT") == "1":
         h.eye.habit_tau, h.eye.habit_rec = 5.0, 10.0
-LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0}
+LIFE = {"caught": 0, "travel_m": 0.0, "bouts": 0, "longest_hold_on_nothing_s": 0.0, "bumps": 0, "strikes": 0}
 NEARLOG = {"read": [], "go": [], "reads_off_prey": 0, "go_off_prey": 0}  # (section 107, for reading) paired with the room's truth here only
 
 
@@ -106,6 +106,8 @@ if kind != "floor":
         h.trunk["size"] = {"r": 1.0 * np.sqrt(2.0) ** np.arange(8), "R": float(_PREY["radius"]), "share": 0.105}
         if os.environ.get("HUNT_SIZE_TILE") == "1":  # (section 111) the size cells tile the retina around the place
             h.trunk["size"]["tile"] = True
+    if os.environ.get("HUNT_STRIKE") == "1":  # (section 117) a strike of the hunter's own: aim within 10 degrees, reach the body's largest advance plus contact
+        h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.15}
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
@@ -181,7 +183,7 @@ def exam(stage, clamp=None, senses=3):
                 if run:
                     c["runs"].append(run * DT)
                 c["caught"] += room.caught; c["silent"] += room.caught_silent; c["reach"] += room.prey_seconds
-                c["bouts"] += room.bouts; c["travel"] += room.travel; c["turned"] += room.turned; c["bumps"] += room.bumps
+                c["bouts"] += room.bouts; c["travel"] += room.travel; c["turned"] += room.turned; c["bumps"] += room.bumps; c["strikes"] = c.get("strikes", 0) + getattr(room, "strikes", 0)
                 c["sac"] += getattr(hd.eye, "sac_count", 0)
                 c["ownb"] = c.get("ownb", 0) + hd.trunk.get("own", 0) - own0_
                 c["tp"] = c.get("tp", 0) + hd.trunk.get("tpairs", 0) - tp0_; c["ts"] = c.get("ts", 0) + hd.trunk.get("tsame", 0) - ts0_
@@ -196,7 +198,7 @@ def exam(stage, clamp=None, senses=3):
                "prey_in_reach": round(c["reach"] / (c["steps"] * DT), 3), "nearest_prey_m": round(float(np.mean(c["dist"])), 2) if c["dist"] else None,
                "buzzing_prey_m": round(float(np.mean(c["dist_buzz"])), 2) if c["dist_buzz"] else None, "gaze_on_buzzing": round(c["gaze"] / max(1, c["talk"]), 3),
                "bouts_per_min": round(c["bouts"] / mins, 1), "travel_m_per_min": round(c["travel"] / mins, 2), "body_turn_deg_per_min": round(c["turned"] / mins, 0),
-               "bumps_per_min": round(c["bumps"] / mins, 1), "own_bouts_per_min": round(c.get("ownb", 0) / mins, 1),
+               "bumps_per_min": round(c["bumps"] / mins, 1), "strikes_per_min": round(c.get("strikes", 0) / mins, 2), "caught_per_strike": (round(c["caught"] / c["strikes"], 3) if c.get("strikes") else None), "own_bouts_per_min": round(c.get("ownb", 0) / mins, 1),
                "touch_heading_away_2s_in_life (share, bumps)": ([round(h.trunk["touch_heading"][0] / h.trunk["touch_heading"][1], 3), h.trunk["touch_heading"][1]] if (h.trunk is not None and h.trunk.get("touch_heading") and h.trunk["touch_heading"][1]) else None), "escapes_in_life": (h.trunk.get("escapes", 0) if h.trunk is not None else None),  # (section 102)
                "touch_turns_away_in_life (share, bumps)": ([round(h.trunk["touch_turns"][0] / h.trunk["touch_turns"][1], 3), h.trunk["touch_turns"][1]] if (h.trunk is not None and h.trunk.get("touch_turns") and h.trunk["touch_turns"][1]) else None),  # (section 102)
                "own_turns_same_side (share, pairs)": [round(c.get("ts", 0) / c["tp"], 3) if c.get("tp") else None, c.get("tp", 0)], "neck_at_stop": round(c["stop"] / c["steps"], 3), "driven_saccades_per_s": round(c["sac"] / (c["steps"] * DT), 2),
@@ -246,7 +248,7 @@ for a in AGES:
         elif not getattr(room, "bout_on", False):
             hold_ = 0
         LIFE["longest_hold_on_nothing_s"] = max(LIFE["longest_hold_on_nothing_s"], hold_ * DT)
-    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts; LIFE["bumps"] += room.bumps
+    LIFE["caught"] += room.caught; LIFE["travel_m"] += room.travel; LIFE["bouts"] += room.bouts; LIFE["bumps"] += room.bumps; LIFE["strikes"] += getattr(room, "strikes", 0)
     age = a
     exam(f"after {a:g} min")
 if os.environ.get("HUNT_STORE") == "1" and KIND in ("fed", "standard", "rests"):  # the need held high and low in the same adult (both senses)

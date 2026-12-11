@@ -23,7 +23,7 @@ of a second after a saccade lands; "touch": the gaze is on the prey at any step.
 """
 import numpy as np
 
-from organic.sim_room import DT, HEAD, ROOM, SR, SimRoom
+from organic.sim_room import BODY, DT, HEAD, ROOM, SR, SimRoom
 
 PREY = {"radius": 0.06, "speed": (0.3, 1.0), "bout": (0.3, 1.5), "rest": (0.3, 2.5), "height": (0.8, 1.7), "back": (1.0, 4.0)}
 
@@ -187,7 +187,10 @@ class PreyRoom(SimRoom):
             near = near or d <= self.reach
             on = d <= self.reach and abs(P[i][0] - eye_yaw) <= self.fov and abs(P[i][1] - eye_pitch) <= self.fov
             self.held[i] = self.held[i] + DT if on else 0.0
-            if (self.held[i] >= self.hold) if self.rule == "hold" else (on and (landed or self.rule == "touch")):
+            # (2026-12-10; docs/RESEARCH_LADDER_PREY.md section 117) rule "strike": only a strike's end catches, a prey
+            # then touching the head (its centre within its radius plus the head's half-width: contact)
+            if (getattr(self, "struck", False) and d <= PREY["radius"] * getattr(self, "size", 1.0) + BODY["ear_half"]) if self.rule == "strike" else \
+               (self.held[i] >= self.hold) if self.rule == "hold" else (on and (landed or self.rule == "touch")):
                 got += 1
                 self.caught += 1
                 self.caught_silent += int(not self.sounds[i])
