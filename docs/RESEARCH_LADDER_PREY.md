@@ -7260,3 +7260,10 @@ largest advance plus contact: now 0.55 m (the same two size cells as before, 0.3
 2. **Lives** (ten adults, an hour, `touch` beside `strike`, a fresh room set): section 83's statements 1 to 3 read
    for `strike`; eaten against `touch`, the share of strikes that catch, bouts a catch: read, no marks.
 What stays to be read after: strikes at places that are not a prey (24 of 136 here), which cost the hunter time.
+
+### 118, the build check of the mended world (06:48): holds
+
+Three adults, ten minutes (out/tmp/check118.jsonl, `HUNT_ROOM_SHIFT=7400`): 15, 20 and 18 strikes, 10, 12 and 13
+caught: **0.66 of strikes catch** (mark: a third; the larva: about half). Read: the store 0.71, 0.82, 0.86 after
+the ten minutes (it fell to 0.34 to 0.50 in the first world); the reflex 0.85 to 0.95, the eye's model 0.93 to 0.95.
+**The lives run** (out/tmp/hunt34.sh, out/bench/orient_hunt34.jsonl, `HUNT_ROOM_SHIFT=7600`, behind the others).

@@ -5982,3 +5982,6 @@ Still Kris's own:
   floor). The strike world was wrong; mended (contact on the floor within the room's stand-off; organic/prey_room.py),
   statements first. PUBLISH entry for 117 as read. **Running**: `organic-check118-s6..8` (the mended world's build
   check), the pain lives, the knee sizes. **Next**: read the check; if it holds, hunt34 (twenty lives).
+- 2026-12-11 06:48 **118's build check holds**: in the mended strike world 0.66 of strikes catch (35 of 53) and the
+  store holds over ten minutes. **Running**: `organic-hunt34-go` (twenty lives, touch beside strike,
+  out/tmp/hunt34.sh), the pain lives, the knee sizes. **Next**: read them as they end.
