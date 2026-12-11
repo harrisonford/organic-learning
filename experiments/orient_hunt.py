@@ -104,6 +104,8 @@ if kind != "floor":
     if os.environ.get("HUNT_SIZE") == "1":  # (section 109) the size cells, and the stride read from them
         from organic.prey_room import PREY as _PREY
         h.trunk["size"] = {"r": 1.0 * np.sqrt(2.0) ** np.arange(8), "R": float(_PREY["radius"]), "share": 0.105}
+        if os.environ.get("HUNT_SIZE_FINE") == "1":  # (section 120) fifteen sizes over the same range, a quarter of an octave apart
+            h.trunk["size"]["r"] = 1.0 * 2.0 ** (np.arange(15) / 4.0)
         if os.environ.get("HUNT_SIZE_TILE") == "1":  # (section 111) the size cells tile the retina around the place
             h.trunk["size"]["tile"] = True
         if os.environ.get("HUNT_SIZE_NOSTRIDE") == "1":  # (section 119) the fixed stride beside the graded one: size read for the strike only

@@ -7345,3 +7345,22 @@ to spare (the last bout from 0.61 m to the strike at 0.55 m gives 1.28 against t
 **So what stands between this hunter and a prey that flees is how finely it reads distance near the strike.** The
 lives of statement 2 are not run on a hunter known to fail by its cells' spacing; a finer sheet of size cells is
 the next section, with its own statements.
+
+## 120. A finer sheet of size cells: design and statements (2026-12-11 11:26; before code)
+
+From 119's build check. The size cells were eight, a factor of 1.41 apart (109: mine, set once). `fine`
+(`HUNT_SIZE_FINE=1`): fifteen sizes over the same range (1 to 11.3 degrees), a factor of 1.19 apart (a quarter of an
+octave), everything else as 111 (tiled; each size's best-centred cell near the place; the innate meaning of a size;
+a tenth of the distance a bout; the strike when the distance read is within 0.55 m). The reason is stated, not
+fitted: the spacing of the distances read must be finer than the margin by which a stride passes under the prey's
+threshold near the strike (a fifth), which 1.41 is not and 1.19 is. The eye's grain (2.2 pixels a degree) may not
+carry it: that is what the check is for.
+*Stated before any code runs:*
+1. **Build check, the standard strike world** (three adults, ten minutes, `fine`): the stride follows the true
+   distance with a rank correlation of 0.6 or more in each adult (111's mark), and at least a third of strikes catch.
+2. **Build check, the fleeing world** (three adults, ten minutes, `fine` beside the eight cells): `fine` catches more
+   prey, pooled, and is alerted less (flights an adult), read.
+3. **Lives**, if 1 and 2 hold: the fleeing world, ten adults, an hour, `fine` with its graded stride beside `fine`
+   with the fixed stride: the graded eats more in at least seven seeds of ten (119's statement 2), and whether either
+   keeps its store is read. If 2 fails, the eye's grain does not carry a finer sheet, and reading distance near
+   needs another source (the larva's is two eyes).
