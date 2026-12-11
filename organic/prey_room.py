@@ -189,7 +189,10 @@ class PreyRoom(SimRoom):
             self.held[i] = self.held[i] + DT if on else 0.0
             # (2026-12-10; docs/RESEARCH_LADDER_PREY.md section 117) rule "strike": only a strike's end catches, a prey
             # then touching the head (its centre within its radius plus the head's half-width: contact)
-            if (getattr(self, "struck", False) and d <= PREY["radius"] * getattr(self, "size", 1.0) + BODY["ear_half"]) if self.rule == "strike" else \
+            # (2026-12-11; section 118) mended: the first contact (0.15 m in three dimensions) could never be met by a
+            # prey in motion, which the room itself holds `keep_off` from the head, nor by one 0.15 m above a body that
+            # moves on the floor. Contact is now on the floor, within the room's own stand-off (and 2 cm for rounding).
+            if (getattr(self, "struck", False) and float(np.linalg.norm(np.asarray(self.pos[i][:2], float) - self.head[:2])) <= self.keep_off + 0.02) if self.rule == "strike" else \
                (self.held[i] >= self.hold) if self.rule == "hold" else (on and (landed or self.rule == "touch")):
                 got += 1
                 self.caught += 1

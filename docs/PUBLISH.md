@@ -1468,3 +1468,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   **To be said with it**: examinations of eight minutes; one adult with the rule was misled by honest sound when put
   back; the rule starts in an adult, not from birth; not yet in the hunter with a body. This replaces the paper's
   sentence that none of three rules frees the head within the hour (true of the hour; say the four hours with it).
+- **2026-12-11 06:22 (prey records 116, 117, "117 read").** *Stage 2a, a strike of the hunter's own*: in a world
+  where only a strike's contact catches, the hunter with an innate strike (gaze on a prey straight ahead, read within
+  0.45 m by its size cells; one fast bout) strikes 2.7 times a minute and **catches with 0.23 of strikes** (the larva:
+  about half); it eats two thirds of what the hunter of the present world eats (37.5 against 56.5 an hour; ten of ten
+  less) and **does not keep its store** (above 0.3 at the hour in two adults of ten). **May be said**: exactly that;
+  nothing learned before is lost. **Not to be said**: that the hunter can live by striking. Why it misses is not read
+  yet.

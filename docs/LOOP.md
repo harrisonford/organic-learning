@@ -5975,3 +5975,10 @@ Still Kris's own:
   sound); the paper's paragraph says ten lives and the new ranges (draft and Doc, in sync after the four-hour
   paragraph was checked too). **Running**: pain (learned, fixed), then the bodies (seven hours a life); hunt33 (19 of
   20 read); the knee sizes (84, 172).
+- 2026-12-11 06:34 **117 read**: the hunter that must strike eats two thirds (37.5 against 56.5; ten of ten less) and
+  does not keep its store (two of ten above 0.3); 0.23 of strikes catch. **Section 118**: the misses read
+  (out/tmp/diag_118.py): a prey at rest is caught by 0.79 of strikes, a prey in motion by 0.03, because the room
+  holds a moving prey 0.25 m from the head and my contact was 0.15 m (and in three dimensions, for a body on the
+  floor). The strike world was wrong; mended (contact on the floor within the room's stand-off; organic/prey_room.py),
+  statements first. PUBLISH entry for 117 as read. **Running**: `organic-check118-s6..8` (the mended world's build
+  check), the pain lives, the knee sizes. **Next**: read the check; if it holds, hunt34 (twenty lives).

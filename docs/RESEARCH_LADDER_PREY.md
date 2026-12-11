@@ -7216,3 +7216,47 @@ half a prey a minute by itself); "freed": with both senses no less than 0.4 unde
 it is the first of the three that frees the head, given time. Not yet: in the hunter with a body (stage 2a's rooms
 have no decoys), and from birth (here it starts in an adult). The one adult misled when put back says the rule's way
 back (its recovery over 1,200 s) wants reading with a longer stay among honest prey.
+
+### 117 read (06:22): the hunter that must strike eats two thirds as much and does not keep its store
+
+Ten adults, an hour, one slow prey, a fresh room set (out/bench/orient_hunt33.jsonl): `touch` (the hunter as it
+stands, the present world) beside `strike` (the same hunter with the strike, in the world where only a strike's
+contact catches).
+2. **Read, and the first of section 83's statements fails for `strike`**: its store is above 0.3 at the hour in two
+   adults of ten (0.61, 0.45; the rest 0.03 to 0.24) and two are empty more than five minutes (11.4, 6.3); the median
+   store falls through the hour (0.49, 0.38, 0.32, 0.15, 0.12, 0.12 by ten minutes). Nothing is unlearned (the
+   neck-alone reflex 0.84 to 0.97, the eye's model 0.93 to 0.96, ten of ten) and no hold on nothing lasts above 4.2 s.
+   As stated, that it does not keep its store is the finding, not a fault of the build.
+3. **Read**: 127 to 272 strikes an hour (2.7 a minute); **0.23 of strikes catch** (383 of 1,656; the larva's: about
+   half); eaten 37.5 against 56.5 an hour (less in ten adults of ten; p = 0.002 two-sided); 87 bouts a catch against
+   34; travel 421 m against 154 m and 15.6 bumps a minute against 3.2 (a hunter that misses chases).
+**What it says.** With a strike of its own and contact as the catch, the hunter lives at the edge of this world: it
+strikes often and misses three times in four. The larva misses half. What is not known yet is where the misses come
+from: the distance read (the size cells are a factor of 1.4 apart, and contact allows 0.15 m), the aim (10 degrees
+at 0.45 m is 0.08 m aside), a prey that moves during the strike's 0.15 s and the rest before it, or the prey's
+keeping a quarter of a metre from the head while it moves (a rule of the room's that only a still prey escapes).
+The next step is to read the misses (how far from the prey each strike ends, and whether the prey moved), before
+anything is changed. The strike and its world stay options; the standard world and hunter are unchanged.
+
+## 118. Where the strike's misses come from: the strike world was wrong; mended; statements (2026-12-11 06:34)
+
+*The misses read* (out/tmp/diag_118.py: three kept adults with the strike, the strike world, learning off, four fresh
+rooms of five minutes; 136 strikes, 0.24 caught, as in the lives). At a strike's start the prey was within 0.6 m on
+the floor in 112 strikes and beyond in 24 (the place was something else, or a far prey read by the largest size
+cells: none caught). Within 0.6 m: **a prey at rest is caught in 0.79 of strikes (39), a prey in motion in 0.03
+(73)**. The misses end with the head 0.25 m from the prey on the floor, which is the room's own rule: a prey in
+motion keeps `keep_off` (0.25 m) from the head, so the contact I set (0.15 m) could never be met by one; and that
+contact was in three dimensions, while the body moves on the floor and prey fly up to 0.15 m above or below the
+head's height (caught 0.12 when more than 0.10 m off in height, 0.33 within 0.05 m). The distance read was right
+(read less true: 0.00 in median) and so was the aim (4.7 degrees).
+**The fault is the world's, and mine**: two of the room's rules could not both hold. *Mended* (organic/prey_room.py,
+rule "strike"): contact is on the floor (the world's prey fly within the head's own height band, set so in section
+49) and within the room's own stand-off, 0.25 m (and 2 cm for rounding). The hunter's strike reaches, as before, its
+largest advance plus contact: now 0.55 m (the same two size cells as before, 0.30 and 0.43 m). Nothing else changes.
+117's lives are the record of the first, wrong world.
+*Stated before the mended world is run:*
+1. **Build check** (three adults, ten minutes): at least a third of strikes catch (the larva: about half; read by
+   whether the prey was at rest is not possible in a life, so only the share).
+2. **Lives** (ten adults, an hour, `touch` beside `strike`, a fresh room set): section 83's statements 1 to 3 read
+   for `strike`; eaten against `touch`, the share of strikes that catch, bouts a catch: read, no marks.
+What stays to be read after: strikes at places that are not a prey (24 of 136 here), which cost the hunter time.

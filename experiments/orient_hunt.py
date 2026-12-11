@@ -107,7 +107,7 @@ if kind != "floor":
         if os.environ.get("HUNT_SIZE_TILE") == "1":  # (section 111) the size cells tile the retina around the place
             h.trunk["size"]["tile"] = True
     if os.environ.get("HUNT_STRIKE") == "1":  # (section 117) a strike of the hunter's own: aim within 10 degrees, reach the body's largest advance plus contact
-        h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.15}
+        h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.25}  # (section 118) the largest advance plus the room's stand-off, where contact now is
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
