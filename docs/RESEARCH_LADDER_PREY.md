@@ -7137,3 +7137,14 @@ From section 116. Two parts, each an option; nothing of the present hunter or wo
    Read for `strike`: section 83's statements 1 to 3 (a hunter that must strike may not keep its store; if it does
    not, that is the finding, not a fault).
 3. Read, no marks: strikes a minute, the share that catch, eaten against `touch`, bouts a catch.
+
+### 117, the build check (22:13): holds
+
+Three adults, ten minutes, the strike world, the hunter as it stands with the strike (out/tmp/check117.sh,
+check117.jsonl, `HUNT_ROOM_SHIFT=7000`): **12, 15 and 26 strikes** (1.8 a minute an adult; mark: one a minute pooled),
+every catch at a strike's end (the world's rule), **3, 3 and 6 prey caught** (each adult at least once). Of 53 strikes
+12 caught: **0.23** (the larva's: about half). Read only: the store fell from 0.6 to 0.34, 0.35 and 0.50 in the ten
+minutes (in the present world these adults eat 10 to 18 in ten minutes); bumps 166, 203 and 56 (the chase runs to
+the edge more); the reflex and the eye's model as before (0.87 to 0.91; 0.93 to 0.96). The default path checked
+unchanged (single-threaded, the machine busy). **Statement 1 holds; the lives run** (out/tmp/hunt33.sh,
+out/bench/orient_hunt33.jsonl, `HUNT_ROOM_SHIFT=7200`, behind the other lives).

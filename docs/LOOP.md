@@ -5940,3 +5940,12 @@ Still Kris's own:
   in half a bout's time). Built; the default path checked unchanged (single-threaded, the machine busy); a smoke life
   struck five times and caught twice. **Running**: the build check, `organic-check117-s6..8` (out/tmp/check117.sh,
   out/tmp/check117.jsonl), beside sections 114 and 115.
+- 2026-12-10 22:13 **117's build check holds** (12, 15, 26 strikes in ten minutes; 3, 3, 6 caught; 0.23 of strikes
+  catch against the larva's half; the store falls). **Kris: go on, and do whatever the paper of stage 1 lacks.**
+  (1) Seven more lives for each set the paper says stands on three (raised blind, raised deaf, pain learned and
+  fixed, bodies), stated first in docs/PAPER_DATA_V2.md; `organic-paper11-go` (out/tmp/paper11.sh) starts them behind
+  the stage-2 lives, bodies last (seven hours each). (2) The paper's prose made plainer from section 2 on (Kris: my
+  writing is hard for people to read; his part, title to section 1, is not touched): section 2 done in the draft,
+  every number and citation checked the same by script, being put into the Doc. **Running**: section 114 (sizes),
+  115 (decoys, 240 minutes), `organic-hunt33-go` (section 117's twenty lives, out/tmp/hunt33.sh), the paper's lives;
+  at most twenty units at once. **Next**: read each as it ends; sections 3 to 9 of the paper in plainer prose.
