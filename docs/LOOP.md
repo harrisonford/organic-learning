@@ -5985,3 +5985,8 @@ Still Kris's own:
 - 2026-12-11 06:48 **118's build check holds**: in the mended strike world 0.66 of strikes catch (35 of 53) and the
   store holds over ten minutes. **Running**: `organic-hunt34-go` (twenty lives, touch beside strike,
   out/tmp/hunt34.sh), the pain lives, the knee sizes. **Next**: read them as they end.
+- 2026-12-11 10:35 **The paper's pain lives read on ten each** (docs/PAPER_DATA_V2.md): the neck fatigued 0.043 of the
+  time with the range learned against 0.167 fixed (a quarter; the three lives had said a ninth), the gaze 0.38 against
+  0.37, the range 20 to 24 degrees in ten of ten: statement 3 holds. The paragraph, Figure 7 (redrawn on the twenty
+  lives) and its caption updated in the draft and the Doc (synced; the image from commit 39bca7c). **Running**: the
+  bodies (seven hours a life), the last knee-size and strike lives.
