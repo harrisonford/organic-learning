@@ -5949,3 +5949,12 @@ Still Kris's own:
   every number and citation checked the same by script, being put into the Doc. **Running**: section 114 (sizes),
   115 (decoys, 240 minutes), `organic-hunt33-go` (section 117's twenty lives, out/tmp/hunt33.sh), the paper's lives;
   at most twenty units at once. **Next**: read each as it ends; sections 3 to 9 of the paper in plainer prose.
+- 2026-12-10 22:26 **The paper in plainer prose, sections 2 to 9** (Kris's part, title to section 1, untouched):
+  section 2 by hand, 3 to 9 by two copy-edit agents under fixed rules (every number, citation, table, figure and
+  claim kept; targets, the talking target, humans, stage), each checked here by script (number and citation multisets
+  equal, headings, table rows, figures) and put into the Doc with out/tmp/docv2/gen.py; the Doc checked word for word
+  against the draft (it differs only by the captions and author line it alone holds). One wrapped line beginning
+  "120." read as a list item, by the tool and by pandoc: mended, and such lines are now caught. Figure references in
+  the text say "Figure N" only; hidden markers place the figures for the PDF. The PDF builds (21 pages); not
+  uploaded until the round of comments ends. The agents' questions on the original (kept as written): the plug's
+  numbers in the table and in the silencing probe are two examinations; "the map is found between the two".

@@ -96,9 +96,11 @@ stands for many neurons. Counted this way, the head sits below *C. elegans* in F
 
 ### The units and their dynamics
 
-*Figure 2, `emergence/fig_architecture.png`, shows the whole head.* Everything runs in steps of 50 ms. There are six
+*Figure 2 shows the whole head.* Everything runs in steps of 50 ms. There are six
 kinds of unit. Each is a rate unit (a number that stands for the activity of a small population of neurons). Below we
 describe what each kind computes in one step.
+
+<!-- figure goes here: `emergence/fig_architecture.png` -->
 
 **Sites of the eye's window (160).** The sites form a grid of 16 by 10, spaced 3.75 by 4 degrees apart. Each site
 samples the light in its patch of the camera's frame at nine points (3 by 3) and keeps the largest response. A site
@@ -212,7 +214,9 @@ the correct turn (it starts at 0.33 at birth), and 0.91 to 0.98 by the end of th
 predicts 0.93 to 0.96 of its own turns. The reflex compensates for 0.82 to 0.97 of the neck's turn (it starts at 0.33
 at birth). The neck's gain settles at 1.02 to 1.03. This holds in all seven lives.
 
-**Sight teaches the ears, and the head orients by sound alone** (*Figure 3, `emergence/fig_dark.png`*).
+**Sight teaches the ears, and the head orients by sound alone** (*Figure 3*).
+
+<!-- figure goes here: `emergence/fig_dark.png` -->
 
 | life | both senses | ears off | camera dark | control (dark, another room's sound) |
 |---|---|---|---|---|
@@ -262,8 +266,10 @@ scores 0.06, 0.09 and 0.12, which is the control's level, and no saccade is trig
 about where sounds are is inborn here, apart from the empty map. Sight alone gives the body but no hearing. Hearing
 alone gives nothing. The two together give orienting by ear.
 
-**A sense changed: the ears swapped** (*Figure 4, `emergence/fig_swap.png`*). Copies of the adult head live on with
+**A sense changed: the ears swapped** (*Figure 4*). Copies of the adult head live on with
 the wires of the two ears exchanged. They are examined in the dark at ages fixed beforehand.
+
+<!-- figure goes here: `emergence/fig_swap.png` -->
 
 | life | before | immediately | 10 min | 30 min | 60 min | 120 min |
 |---|---|---|---|---|---|---|
@@ -373,12 +379,14 @@ and taught by the same slip), the sets reach these shares of the neck's turn, in
 | life 3 | 0.40 | 0.85 | 1.12 | 0.77 | 0.44 |
 | the cosine | 0.50 | 0.87 | 1.00 | 0.87 | 0.50 |
 
-(*Figure 5, `emergence/fig_geometry.png`*.) Nobody told the head about a cosine. In the head of draft 1, only the
+(*Figure 5*.) Nobody told the head about a cosine. In the head of draft 1, only the
 lower half was learned (its gaze stayed at the tilt's stop under a plain ceiling). Now that the posture reflexes keep
 the gaze near level, the head learns both halves. This does not bring the gaze to the talking target more often. Three
 lives with the sets score 0.40, 0.41 and 0.25 in the dark, and three lives without the sets, run alongside them, score
 0.45, 0.39 and 0.39. The sets therefore remain an option that is switched off in the standard head. We report them as
 a reading of what was learned, not as an improvement.
+
+<!-- figure goes here: `emergence/fig_geometry.png` -->
 
 **Against typical controllers** (ten runs, each in the examination rooms of one of ten lives of the head). We use the
 same room, the same examinations and the same measure for the systems that an engineer would put in the head's place.
@@ -499,7 +507,7 @@ among them). The other sizes have three lives each:
 | 24 (6 x 4) | 16 | 92 | 260 | 0.34 / 0.09, 0.24 / 0.08, 0.37 / 0.07 | 3 of 3 |
 | 40 (8 x 5) | 8 | 100 | 236 | 0.29 / 0.08, 0.33 / 0.09, 0.38 / 0.10 | 3 of 3 |
 
-(*Figure 6, `emergence/fig_size.png`*.) With 64 units the head does not learn to look at a talking target. In the
+(*Figure 6*.) With 64 units the head does not learn to look at a talking target. In the
 dark, all ten lives score 0.13 or less, which is the level of the control. With 84 units the head does learn, in nine
 of ten lives (0.29 on average). With 108 units it scores 0.33. From 172 to 756 units the level is the same (0.35 to
 0.37; the standard head scores 0.36 on these same ten lives). So in this room the ability appears between 64 and 84
@@ -534,6 +542,8 @@ orienting with recalibration have 10^5 to 10^9 neurons, and most of those neuron
 shows how little the ability itself needs here, not how small an owl could be. Second, a larger head is not a better
 head unless something requires the size. Size should begin to matter at the next stages of the ladder, and the purpose
 of the whole project is to say at which size each ability appears.
+
+<!-- figure goes here: `emergence/fig_size.png` -->
 
 ## 6. What each knob does
 
@@ -577,7 +587,7 @@ core and housing like a servo motor, and motor units that tire (Xia & Frey Law 2
 four separate channels, just as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from
 the metabolites, and heat. The ache and the heat are aversive from birth. In these lives the head senses the body's
 state, but that state does not yet act on the motors (the shutdown of a hot motor and the weakening of a tired motor
-are built but switched off). (*Figure 7, `emergence/fig_pain.png`*.) By default, the neck begins to follow the eye
+are built but switched off). (*Figure 7*.) By default, the neck begins to follow the eye
 when the eye rests 15 degrees from the centre. If this range is instead learned from the joint's fatigue, it widens to
 23 to 24 degrees (the eye does more of the work). The neck is then fatigued 0.015 of the time against 0.13, and the
 gaze is on the talking target as often (0.39 against 0.41 in the dark; three lives each, side by side). A sensed cost
@@ -585,6 +595,8 @@ changes how the head uses its body, at no cost to the ability. We have not yet s
 means. On an earlier head, a critic and an actor taught by these channels kept the neck fatigued less often than an
 innate brake alone did. But controls did equally well when they were fed the same afferents replayed, or afferents
 yoked to the learner's. The brake and the time course of the motors' vigour explain the result.
+
+<!-- figure goes here: `emergence/fig_pain.png` -->
 
 **Reward and need.** We put the same head in a room of prey that move in bouts; half of the prey buzz. The head
 catches a prey by holding it in the fovea for a second. It catches 1.4 to 2.6 prey a minute with both senses, 1.1 to
@@ -623,7 +635,9 @@ and asking, for each learned number, what taught it.
 1. **The teacher was not what its name said.** The "motion detectors" teach each head what its own movement does to its view. They compared three points, and on a still image they gave an output as large as a 0.6-degree turn gives. Rebuilt as mirrored correlators, they output exactly zero when nothing moves. This fault lay under every earlier result of the project's orienting work.
 2. **One life in six was lost, and the first fix only moved the loss.** When the heads were born with a weak reflex instead of none, the lost life survived and two other lives were lost. Read step by step, all three lost lives went the same way. The head looked up to the end of its tilt. There, (a) a turn shifts the image by half as much, so a single reflex strength cannot be right, and (b) the ceiling is plain, so the teacher reads "no shift". The reflex was unlearned in 20 seconds, and a neck movement ended only when the reflex had brought the eye back. We fixed this by adding a sense (the neck senses its turn, so a movement ends where it was planned) and by removing an inconsistency (the eye makes its spontaneous movements while the neck turns). A real pan-tilt neck under a real ceiling has the same geometry.
 3. **A seed is not a life.** The same seed, code and settings give the same head at birth but different lives. The GPU's renderer draws the same state differently on 0.7% of steps (a few pixels, one grey level, at a small moving shape), and a life amplifies the difference. The same seed run three times gives 0.26 to 0.31 in the dark, which is as wide a range as different seeds give. So we report lives, not seeds, and we do not judge a change by "that seed lived this time".
-4. **A test that does not depend on luck** (*Figure 8, `emergence/fig_escape.png`*). We *put* every head into the state that trapped lives (tilt at its stop, eye at the corner of its orbit, reflex at zero) and examine it. 1 of 6 leaves the state with the head as it was, 2 of 6 with the sensed turn, and 6 of 6 with the eye free (in 6 to 66 seconds, with the reflex learned again).
+4. **A test that does not depend on luck** (*Figure 8*). We *put* every head into the state that trapped lives (tilt at its stop, eye at the corner of its orbit, reflex at zero) and examine it. 1 of 6 leaves the state with the head as it was, 2 of 6 with the sensed turn, and 6 of 6 with the eye free (in 6 to 66 seconds, with the reflex learned again).
+
+<!-- figure goes here: `emergence/fig_escape.png` -->
 
 The fixes ensured that no life is lost. They did not raise the share of time on the talking target (0.29 against 0.33
 in the five good lives before).
