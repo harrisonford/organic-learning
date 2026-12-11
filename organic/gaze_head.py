@@ -464,7 +464,7 @@ class GazeHead:
         eye_rest = float(np.linalg.norm(e.v)) < 5.0 and getattr(e, "sac_left", 0.0) <= 1e-9
         loc = getattr(e, "locus", None) if eye_rest else None
         turn = go = 0.0
-        far, kind_, strike_ = False, "plain", False
+        far, kind_, strike_, try_ = False, "plain", False, None
         if loc is not None:  # a place stands out on the map: a bout toward it, and forward if it is ahead
             bearing = self.neck_yaw + float(e.yaw) + loc[0]  # from the body's midline
             if b.get("lead"):
@@ -473,9 +473,21 @@ class GazeHead:
                 kind_ = "gaze" if at_gaze else "far" if far else "wait"
             if kind_ != "wait":
                 turn = b["share"] * bearing
+                if b.get("size") is not None:
+                    b["size"]["k"] = None  # the cell that reads a size at this step, if one does (section 122)
                 go = self._size_stride(self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0), room, loc)
                 sk_ = b.get("strike")
-                if sk_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"]:
+                if sk_ is not None and sk_.get("w") is not None:
+                    # (2026-12-11; docs/RESEARCH_LADDER_PREY.md section 122) `learned`: which sizes call a strike is found,
+                    # not given. Each size cell's synapse onto the strike's command holds the chance that the strike is
+                    # released when that cell reads the place the gaze rests on, straight ahead (the aim, given). The
+                    # synapse is taught by the strike's own end (a prey eaten or none; where the room's hunt is read).
+                    # Given: the cells, the aim, the strike's movement, the rule's numbers. Learned: the synapses.
+                    k_ = (b.get("size") or {}).get("k")
+                    if k_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"] \
+                            and float(self.rng.random()) < float(sk_["w"][k_]):
+                        turn, go, strike_, try_ = bearing, float(sk_["go"]), True, int(k_)
+                elif sk_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"]:
                     # (2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 116-117) `strike`: the gaze rests on a place straight
                     # ahead (within 10 degrees of the body's midline: Gebhardt et al. 2019) and the size cells read it within
                     # the body's strike (its largest advance plus contact): the whole bearing and the distance read, in a
@@ -549,6 +561,8 @@ class GazeHead:
             return
         C = (b["W"][0] * turn, b["W"][1] * go)
         if (room.go(C[0], C[1], strike=True) if strike_ else room.go(C[0], C[1])):
+            if try_ is not None:
+                b["strike"]["try"] = try_  # the cell that called this strike, until its end teaches it
             placed_ = (loc is not None and kind_ != "wait") or kind_ == "after"  # a bout a place called (its bearing is known)
             b["move"] = {"C": C, "turned": 0.0, "went": 0.0, "carry": own or far, "b0": float(bearing) if placed_ else None}
             if placed_:
@@ -618,6 +632,7 @@ class GazeHead:
                 sz_["last"] = None
                 return go
             sz_["read"] = sz_.get("read", 0) + 1
+            sz_["k"] = k_
             sz_["last"] = float(sz_["R"] / np.tan(np.radians(sz_["r"][k_])))
             if sz_.get("no_stride"):  # (section 119, a comparison only) the size is read for the strike; the stride stays as given
                 return go
@@ -1032,6 +1047,13 @@ class GazeHead:
             # (2026-12-06 11:38; docs/RESEARCH_LADDER_PREY.md section 9) a room with prey: the gaze of this step is
             # the hunt (the room's rule decides what is caught; the head is told nothing unless it has a store)
             self.caught_now = room.hunt(e.yaw, e.pitch)
+            sk_ = (self.trunk or {}).get("strike") if getattr(self, "trunk", None) is not None else None
+            if sk_ is not None and sk_.get("try") is not None and getattr(room, "struck", False):
+                # (section 122) the strike has ended: its cell's synapse moves toward what it brought (a prey eaten, or none)
+                k_, out_ = sk_["try"], 1.0 if self.caught_now > 0 else 0.0
+                sk_["n"][k_] += 1; sk_["hit"][k_] += out_; sk_["try"] = None
+                if learn:
+                    sk_["w"][k_] = max(sk_["floor"], float(sk_["w"][k_] + sk_["rate"] * (out_ - sk_["w"][k_])))
             tr = getattr(e, "trust", None)
             if tr is not None and tr.get("rule") == "need":
                 # (2026-12-07 15:30; docs/RESEARCH_LADDER_PREY.md section 41) `trust`, second version: the outcome that

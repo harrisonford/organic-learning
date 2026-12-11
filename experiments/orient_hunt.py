@@ -114,6 +114,9 @@ if kind != "floor":
             h.trunk["size"]["no_stride"] = True
     if os.environ.get("HUNT_STRIKE") == "1":  # (section 117) a strike of the hunter's own: aim within 10 degrees, reach the body's largest advance plus contact
         h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.25}  # (section 118) the largest advance plus the room's stand-off, where contact now is
+        if os.environ.get("HUNT_STRIKE_LEARN") == "1":  # (section 122) which sizes call a strike is learned from the strikes' ends
+            n_ = len(h.trunk["size"]["r"])
+            h.trunk["strike"].update({"w": np.full(n_, 0.5), "rate": 0.1, "floor": 0.05, "go": 0.3, "n": np.zeros(n_, int), "hit": np.zeros(n_), "try": None})
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 
@@ -215,7 +218,7 @@ def exam(stage, clamp=None, senses=int(os.environ.get("HUNT_SENSES", 3))):  # HU
                "gaze_on_prey_stretch_s (median, longest)": [round(float(np.median(c["runs"])), 2), round(float(max(c["runs"])), 2)] if c["runs"] else None,
                **({"store": round(h.store["E"], 3), "store_every_10_min": [x[0] for x in h.store["log"][9::10]], "eaten_in_life": int(h.store["eaten"]), "minutes_empty": round(h.store.get("empty_s", 0.0) / 60.0, 1),
                    "spent_on_bouts": round(h.store.get("spent_trunk", 0.0), 3), "need_held": clamp if clamp is not None else getattr(h, "hunger_clamp", None)} if getattr(h, "store", None) is not None else {}),
-               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "trust (sound, sight, base)": ([round(float(h.eye.trust[q]), 3) for q in ("s", "v", "base")] if getattr(h.eye, "trust", None) is not None else None), **_near_rows(),"eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
+               "life_so_far": {k: round(v, 1) for k, v in LIFE.items()}, "strike_synapses": ([round(float(x), 2) for x in h.trunk["strike"]["w"]] if (h.trunk.get("strike") or {}).get("w") is not None else None), "strikes_by_cell (made, caught)": ([[int(a), int(c)] for a, c in zip(h.trunk["strike"]["n"], h.trunk["strike"]["hit"])] if (h.trunk.get("strike") or {}).get("w") is not None else None), "trust (sound, sight, base)": ([round(float(h.eye.trust[q]), 3) for q in ("s", "v", "base")] if getattr(h.eye, "trust", None) is not None else None), **_near_rows(),"eye_lead_weight": round(float(h.eye.lead), 2) if getattr(h.eye, "lead", None) is not None else None, "state_cell_mean": round(c["x"][0] / c["x"][1], 3) if c["x"][1] else None,
                **{q: k.get(q) for q in ("eye_map_slope_yaw", "eye_model_slope", "neck_gain_yaw")}, "reflex_slope": round(float(np.polyfit(np.array(c["pred"])[:, 0], np.array(c["pred"])[:, 1], 1)[0]), 2) if len(c["pred"]) > 30 else None,
                "reflex_slope_neck_alone": round(float(np.polyfit(np.array(c["pred_neck"])[:, 0], np.array(c["pred_neck"])[:, 1], 1)[0]), 2) if len(c["pred_neck"]) > 30 else None}
         print(json.dumps(out), flush=True)

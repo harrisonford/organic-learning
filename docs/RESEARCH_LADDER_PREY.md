@@ -7421,3 +7421,34 @@ grain the eight cells together do not carry a prey's distance to a fifth. Also s
 steady (with the prey 0.55 to 0.65 m away the 5.7 degree cell wins in 54 bouts of 65), and it reads the prey a
 little small (a prey of 6.8 degrees is read by the 5.7 degree cell), so the strike, which waits for the 8 degree
 cell, begins nearer than 0.55 m (under some 0.45 to 0.5 m), as 119's reading of the flights said.
+
+## 122. The strike's call learned from its catches: design and statements (2026-12-11 14:28; before code)
+
+*Strikes at places that are not a prey, read first* (118 left it open; out/tmp/diag_118.jsonl, 136 strikes of the
+first strike world): 107 began with the prey within 0.6 m and 15 degrees; 18 with the prey near but more than 15
+degrees aside (it moved; an aim missed, not another place); 11 with the prey ahead but 0.6 to 3.5 m away (something
+read large there). So one strike in twelve goes to what is not a prey in reach: little to mend, and nothing is built
+for it.
+
+*What is built instead.* The strike's call is given (118): strike when the size cells read the place within 0.55 m.
+The hunter is told which sizes are in reach. An animal finds out: larval zebrafish that have hunted live prey
+strike better than those that have not (Lagogiannis et al. 2020), a toad learns what is in reach by size (Ewert &
+Burghagen 1979, section 110). `learned` (`HUNT_STRIKE_LEARN=1`): each size cell has a synapse onto the strike's
+command. When the gaze rests on a place straight ahead (the aim, given as before) and a size is read, the strike
+is released with the probability the winning cell's synapse holds (a synapse releases by chance); otherwise the bout
+is the approach as before. A strike that ends with a prey eaten strengthens that cell's synapse toward one; a
+strike that ends with none weakens it toward nothing: w += 0.1 (outcome - w), the outcome the hunter's own (a prey
+eaten at the strike's end, the signal the store already has). Born alike at 0.5 (as likely as not: it knows nothing
+of reach); never under 0.05 (a cell is not lost for good, so a changed body or prey can be found again). The
+strike itself is the body's largest advance in half a bout's time, as before. **Given**: the size cells, the aim,
+the strike's movement, the rule and its three numbers (mine, set once). **Learned**: which sizes call a strike.
+Not touched: the stride of the approach (its distances still given, 111).
+*Stated before any run:*
+1. **Build check** (three adults, ten minutes, the standard strike world): strikes are made from at least four
+   different cells in each adult, and at the end the two largest cells' synapses (8 and 11.3 degrees) are above
+   the four smallest's in each.
+2. **Lives** (ten adults, an hour, the rooms of 118's lives, beside 118's `strike` lives): in at least eight of ten
+   the 8 and 11.3 degree cells' synapses end above 0.5 and the five smallest's under 0.2. Read: prey eaten (the given
+   call: 56 an hour; a guess, 45 to 56), strikes and the share that catch, section 83's statements.
+3. If 2 holds, the next section changes what is in reach (legs at half strength; a prey half again as large) and
+   asks whether the learned call follows where the given one cannot.
