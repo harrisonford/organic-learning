@@ -5990,3 +5990,11 @@ Still Kris's own:
   0.37, the range 20 to 24 degrees in ten of ten: statement 3 holds. The paragraph, Figure 7 (redrawn on the twenty
   lives) and its caption updated in the draft and the Doc (synced; the image from commit 39bca7c). **Running**: the
   bodies (seven hours a life), the last knee-size and strike lives.
+- 2026-12-11 10:41 **114's knee read**: eaten in the hour 21.5, 49, 52, 56, 58, 63.5 at 64, 84, 108, 172, 244, 756
+  units: hunting appears between 64 and 84 units (84 above 64 in ten seeds of ten; 84 keeps its store), where
+  orienting by ear appeared in stage 1 (docs/figs/fig_hunt_size.png). **118 read**: in the mended strike world the
+  hunter lives by its own strike (store 0.75 or more, ten of ten; 0.69 of strikes catch; eats 56 against 57).
+  **The strike and the strike world become the standard** (`HUNT_STRIKE=1 PREY_RULE=strike`, with `HUNT_SIZE=1
+  HUNT_SIZE_TILE=1 HUNT_TOUCH=1 HUNT_STATE3=1` and the rest). PUBLISH entry. **Running**: the paper's bodies (seven
+  lives of seven hours). **Next**: the prey that flees (section 113, now possible), statements first; strikes at
+  places that are not a prey; the worth rule in the hunter.

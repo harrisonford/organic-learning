@@ -7267,3 +7267,34 @@ Three adults, ten minutes (out/tmp/check118.jsonl, `HUNT_ROOM_SHIFT=7400`): 15, 
 caught: **0.66 of strikes catch** (mark: a third; the larva: about half). Read: the store 0.71, 0.82, 0.86 after
 the ten minutes (it fell to 0.34 to 0.50 in the first world); the reflex 0.85 to 0.95, the eye's model 0.93 to 0.95.
 **The lives run** (out/tmp/hunt34.sh, out/bench/orient_hunt34.jsonl, `HUNT_ROOM_SHIFT=7600`, behind the others).
+
+### 114, the knee read (10:41): hunting appears between 64 and 84 units, as orienting by ear did
+
+Twenty more adults raised anew, 84 and 172 units (rows `u84`, `u172`; out/tmp/read114b.py; docs/figs/fig_hunt_size.png).
+Eaten in the hour, medians of ten: **21.5, 49, 52, 56, 58, 63.5 at 64, 84, 108, 172, 244 and 756 units.**
+1. **Holds**: 84 units eat more than 64 in ten seeds of ten (49 against 21.5; p = 0.002), and they keep their store
+   (0.63 or more, ten of ten; none empty). As raised they catch 1.25 a minute (control 0.25) and turn to a buzz in the
+   dark (0.31 against 0.08): at 84 units the hunter is there, as the orienting head was in stage 1 (0.29).
+2. **Read**: 172 eats more than 108 (ten of ten; 56 against 52; p = 0.002) and is not told from 244 (four higher,
+   one the same, five lower; 56 against 58; p = 0.31). 84 against 108: seven lower, three higher (p = 0.22).
+The whole curve: nothing at 64, most of it at 84, then a slow rise with every step up to 756 (each of 84, 108 below
+244, and 756 above it, p = 0.008 to 0.010). The size at which the ability appears is the same for both stages of
+the ladder so far.
+
+### 118 read (10:41): in the mended world the hunter lives by striking, and eats as much
+
+Ten adults, an hour, `touch` (the present world) beside `strike` (the hunter with the strike, the mended strike
+world), a fresh room set (out/bench/orient_hunt34.jsonl).
+2. **Section 83's statements hold for `strike`**: the store 0.75 or more at the hour, ten of ten, none empty a
+   minute; the neck-alone reflex 0.82 to 0.94, the eye's model 0.92 to 0.96; no hold on nothing above 1.4 s.
+   Read: 68 to 97 strikes an hour (1.4 a minute), **0.69 of strikes catch** (564 of 819; the larva: about half);
+   eaten 56 against 57 an hour (two more, one the same, seven less; p = 0.40 two-sided); 35 bouts a catch against 33;
+   travel 173 m against 155 m; bumps alike (2.6 and 2.5 a minute).
+**What it says.** The hunter no longer needs the room to take its prey for it: it decides when to strike (gaze on a
+prey straight ahead, read near by its size cells) and lives by what its strikes touch, eating as much as when the
+room's rule took any prey within half a metre of a gaze. The strike is innate and its numbers are given (aim 10
+degrees, reach the largest advance plus the stand-off); nothing is learned in it yet. The first strike world's
+failure (117) was the world's. **The strike and the mended strike world become the hunter's standard world from
+here** (`HUNT_STRIKE=1`, `PREY_RULE=strike`): a catch that is the hunter's own act is closer to the animal than a
+rule of the room; earlier sections stand as run, in the world of their time. Still to read: strikes at places that
+are not a prey; a prey that flees (section 113), which this world now allows.

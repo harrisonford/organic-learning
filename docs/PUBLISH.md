@@ -1475,3 +1475,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   less) and **does not keep its store** (above 0.3 at the hour in two adults of ten). **May be said**: exactly that;
   nothing learned before is lost. **Not to be said**: that the hunter can live by striking. Why it misses is not read
   yet.
+- **2026-12-11 10:41 (prey records 114 with its knee, 118).** *Stage 2a.* **The size curve whole** (six sizes, ten adults
+  each, raised anew): prey eaten in the hour 21.5, 49, 52, 56, 58, 63.5 at 64, 84, 108, 172, 244, 756 units; 64 units
+  starve (ten of ten), 84 live (ten of ten; more than 64 in ten seeds of ten); **hunting appears between 64 and 84
+  units, where orienting by ear appeared in stage 1**, and goes on rising slowly to 756. Figure:
+  docs/figs/fig_hunt_size.png. **A strike of the hunter's own**: in a world where only the hunter's strike catches
+  (contact on the floor within the room's stand-off; the first such world was wrong and is withdrawn with its
+  finding that the hunter starves), the hunter strikes 1.4 times a minute, 0.69 of strikes catch, it keeps its store
+  (ten of ten) and eats as much as under the room's rule (56 against 57; p = 0.40). **To be said with it**: the
+  strike is given, not learned; one world, one hour.
