@@ -141,7 +141,10 @@ class PreyRoom(SimRoom):
                 p = np.array([self.pos[i][0], self.pos[i][1], self.z[i]]) + self.vel[i] * DT
                 lo, hi = np.array([self.margin, self.margin, self.heights[0]]), np.array([ROOM[0] - self.margin, ROOM[1] - self.margin, self.heights[1]])
                 out = (p < lo) | (p > hi)
-                self.vel[i][out] *= -1.0  # it turns at a wall
+                if getattr(self, "flee", False) and float(np.linalg.norm(self.vel[i][:2])) > 2.0:
+                    self.vel[i][out] = 0.0  # (section 119, mended) a dart ends at a wall: turned back by it, the prey came at the head and fled again
+                else:
+                    self.vel[i][out] *= -1.0  # it turns at a wall
                 p = np.clip(p, lo, hi)
                 if np.linalg.norm(p[:2] - self.head[:2]) < self.keep_off:  # and keeps off the head itself
                     away = p[:2] - self.head[:2]

@@ -7327,3 +7327,21 @@ bouts (the larva's 0.18 s; the hunter's 0.3 s).
 2. **Lives** (ten adults, an hour, a fresh room set): `graded` eats more than `fixed` in at least seven seeds of ten.
 3. Read for both: section 83's statements, flights an hour, strikes and the share that catch. If `graded` does not
    keep its store here, the world of fleeing prey is too hard for this hunter as it stands, and that is the finding.
+
+### 119, the build check (11:26): prey flee, and both hunters starve; the flights read; one fault of the build mended
+
+Three adults, ten minutes each kind (out/tmp/check119.jsonl): 28, 22 and 31 flights with `graded`, 34, 35 and 70 with
+`fixed` (statement 1's mark, a flight an adult, is met), and **0 to 1 prey caught by either kind** (strikes 2 to 5
+and 0 to 16): the store falls to 0.19 to 0.24. *The flights read* (out/tmp/diag_119.py; 104 flights of the hunter as
+it stands): (a) **45 % were not the hunter's doing**: the prey, darting at 4 to 18 m/s, was turned back by a wall and
+came at the head, which set off another flight (its "approach" 1.4 m/s, the head still). A fault of the build:
+*mended*, a dart ends at the wall. (b) The rest were set off by the hunter's own strides at 0.5 to 0.6 m: strides of
+0.064 m (40 flights) and 0.09 m (23), as section 119 foretold by "a margin of centimetres". The margin is lost to
+the size cells' spacing: the strike begins when the cell of 0.43 m wins (a true distance under some 0.51 m), and a
+stride of 0.064 m is sensed from 0.51 m, so the last approach bout before the strike alerts the prey by millimetres;
+and a prey at 0.6 m read by the 0.86 m cell is approached with 0.09 m, sensed from 0.57 m. With the distance known
+exactly, as the larva's two eyes give it, the same share (a tenth of the distance a bout) passes under with a fifth
+to spare (the last bout from 0.61 m to the strike at 0.55 m gives 1.28 against the threshold of 1.64).
+**So what stands between this hunter and a prey that flees is how finely it reads distance near the strike.** The
+lives of statement 2 are not run on a hunter known to fail by its cells' spacing; a finer sheet of size cells is
+the next section, with its own statements.
