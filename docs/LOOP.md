@@ -6043,3 +6043,9 @@ Still Kris's own:
   largest advance; so the test is **a prey of another size** (`PREY_SIZE` 0.67 and 1.5: the given call's sizes then
   mean other distances), the given call beside the learned, born to the call in that world, four hours (Kris:
   240 minutes at least for an adaptation), the smaller prey first. To run when 121's lives have ended.
+- 2026-12-11 16:39 **Waiting.** All lives run; nothing new to read (121 at its 120-minute exams, 122's first three
+  past ten minutes, the bodies not done). Available memory creeps down (2.5 GB): the guard was replaced
+  (`organic-guard36`, out/tmp/guard36.sh, same log) so that under 2.3 GB it stops one of 122's hour lives first, and
+  a pair of 121's four-hour lives only when none of 122's runs. *Paper*: Kris asked what "born with movements only a
+  third as strong as they should be" means in the abstract; explained, and a plainer sentence offered (his part of
+  the text: changed only if he says so).
