@@ -6013,3 +6013,11 @@ Still Kris's own:
   takes `PREY_DECOY`; experiments/orient_hunt.py takes `TRUST=over` and `HUNT_SENSES`; smoke-tested). **Running**:
   `organic-hunt35-<plain|over>-s6..15` (out/tmp/hunt35.sh, out/bench/orient_hunt35.jsonl; some six hours) beside the
   paper's bodies. **Next**: read 121; the bodies when they end.
+- 2026-12-11 13:33 **A check owed to 120, and the paper's Doc.** 120's verdict (one camera reads a prey's distance to a
+  factor of 1.4) was given of the winner's reading only; stated and run: the whole hill of the eight cells
+  (out/tmp/diag_122.py, read_122.py; 592 bouts) reads the distance to a factor of 1.26 against the winner's 1.35,
+  not the 1.15 asked: **the verdict stands**. `organic/gaze_head.py` now keeps the cells' answers (`size["ans"]`, a
+  record). **Paper**: the Doc read with comments: no comments or suggestions yet from the colleagues; one edit there
+  (section 1's heading, "emerge" for "appear") brought into the draft; Doc and draft agree (ops needed 0).
+  **Running** (load 30 on 16 cores, so slow): `organic-hunt35-*` (121, twenty four-hour lives; a waiter is armed)
+  and `organic-paper11-bodies-s33..39`. **Next**: read 121; the bodies; the strikes at places that are not a prey.

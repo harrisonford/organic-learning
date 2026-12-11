@@ -7412,3 +7412,12 @@ spreads at a given reading: the residual of log distance about its running media
 factor (the 10th to 90th centile). *Stated before it is read*: the winner's spread is some 1.4 (its spacing). If
 the hill's is under 1.15 (the fifth to spare that 119 needs), the distance is in the eye and a reading by the hill
 is designed, with its own statements; if it is not, 120's verdict stands, now looked for.
+
+**Read (13:33; out/tmp/diag_122.jsonl, out/tmp/read_122.py; 592 bouts toward a prey with a size read, three
+adults, 254 with the prey 0.4 to 0.9 m away).** The true distance spreads at a given reading by a factor of **1.35
+with the winner and 1.26 with the hill** (10th to 90th centile; rank correlation with distance 0.73 and 0.76). The
+hill reads a little finer and not the 1.15 that was asked. **120's verdict stands, now looked for**: at this eye's
+grain the eight cells together do not carry a prey's distance to a fifth. Also seen, for the record: the winner is
+steady (with the prey 0.55 to 0.65 m away the 5.7 degree cell wins in 54 bouts of 65), and it reads the prey a
+little small (a prey of 6.8 degrees is read by the 5.7 degree cell), so the strike, which waits for the 8 degree
+cell, begins nearer than 0.55 m (under some 0.45 to 0.5 m), as 119's reading of the flights said.
