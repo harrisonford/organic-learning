@@ -5932,3 +5932,11 @@ Still Kris's own:
   64 and 84 units (orienting by ear, not adapting the senses), the ladder sentence, the start-small sentence, "the
   next stage". The eight empty paragraphs (his way to put Figure 1 on its own page) replaced by a page break before
   section 1; the caption's double space. Draft and Doc in sync.
+- 2026-12-10 21:59 **Sections 116 and 117**: the capture strike from its sources (the larva strikes at a prey 0.3 to
+  1.1 mm away within some 10 degrees, one fast bout reaching it in under 0.15 s; about half of strikes catch; 60 % of
+  hunts end with no strike), and a design (statements first): a world where only a strike catches (contact at its
+  end, `PREY_RULE=strike`) and a strike of the hunter's own (`HUNT_STRIKE=1`: gaze on a place within 10 degrees of the
+  midline, the tiled size cells reading it within the body's strike, 0.45 m; the whole bearing and the distance read
+  in half a bout's time). Built; the default path checked unchanged (single-threaded, the machine busy); a smoke life
+  struck five times and caught twice. **Running**: the build check, `organic-check117-s6..8` (out/tmp/check117.sh,
+  out/tmp/check117.jsonl), beside sections 114 and 115.
