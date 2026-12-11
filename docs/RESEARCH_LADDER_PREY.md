@@ -7490,3 +7490,45 @@ is new with a body: a wrong call costs a walk and a wasted strike, the hunter wi
 less than among honest prey and its store runs low, and time alone does part of the work. The worth acts on the
 eye's calls only; the body's bouts toward a place the ear called are not yet weighed by it, which is the next thing
 to look at here.
+
+### 122 read (18:29): the learned call sorts the sizes by what they catch and eats as much; my marks for it fail
+
+Ten adults, an hour, the rooms of 118's lives (out/bench/orient_hunt36.jsonl), beside 118's `strike` lives (the
+given call; out/bench/orient_hunt34.jsonl). No life lost.
+2. **Fails as stated** (five adults of ten meet both marks; eight were asked). The marks were mine and too tight in
+   two places: the 1 degree cell's synapse ends at 0.14 to 0.43 (it does catch: 11 of its 120 strikes, pooled), and
+   in one adult the 11.3 degree cell's ends at 0.44. What the ten lives show, by cell (1 to 11.3 degrees):
+   - strikes made, pooled: 120, 135, 162, 171, 175, 295, 310, 269; prey caught: 11, 1, 1, 2, 5, 116, 251, 171; the
+     share that catch: 0.09, 0.01, 0.01, 0.01, 0.03, **0.39, 0.81, 0.64**;
+   - the synapses at the hour: the 1.4 to 4 degree cells 0.05 to 0.19 in ten of ten; the 5.7 degree cell 0.16 to
+     0.50; **the 8 degree cell 0.65 to 0.87 in ten of ten**; the 11.3 degree cell 0.44 to 0.73.
+   So the synapses follow what each size catches, and they found one thing the given call does not use: the 5.7
+   degree cell (a prey some 0.6 m away, outside the given 0.55 m) catches two strikes in five.
+   *Read*: **prey eaten 46 to 58 (median 57) against 50 to 64 (median 56) with the given call** (more in five
+   adults, fewer in four, one the same; p = 0.85); 153 to 173 strikes an hour against 68 to 97, of which 0.34 catch
+   against 0.69 (it goes on trying the small cells now and then, by the floor of 0.05); the store 0.69 to 1.0 (nine
+   of ten at 0.75 or more; the given call ten of ten), none empty a minute; the neck-alone reflex 0.85 to 0.94, the
+   eye's model 0.92 to 0.96, no hold on nothing above 1.2 s; travel 153 to 241 m against 155 to 224.
+**What it says.** Which sizes call a strike need not be given: born knowing nothing of reach, the hunter finds it
+within the hour from its own strikes' ends and eats as much as the hunter that was told. It pays with twice the
+strikes. The statement's marks failed and are not moved; the next section is run on what the lives show, by my
+decision, and says so. The given call stays the standard until 123 is read.
+
+## 123. A prey of another size: the given call beside the learned (2026-12-11 18:29; before any run)
+
+The given call was set for this world's prey (a radius of 0.06 m: the 8 degree cell means 0.43 m). `PREY_SIZE=0.67`
+(a radius of 0.04 m): each distance now shows a size some one cell smaller (a factor of 1.5 against the cells' 1.41),
+so the given call waits for a prey within some 0.3 m, where the room's moving prey barely comes (it keeps 0.25 m
+off). The learned call is born knowing nothing and should find the cells that catch here. Ten adults, each `given`
+and `learned`, **four hours** (Kris: 240 minutes at least for an adaptation), examined at 60, 120 and 240 minutes
+with both senses, a fresh room set (`HUNT_ROOM_SHIFT=8600`; out/tmp/hunt37.sh, out/bench/orient_hunt37.jsonl). The
+approach's strides stay as given in both (they read the small prey as further than it is, so they are longer; in a
+world where prey do not flee that costs nothing known).
+*Stated before any run:*
+1. Over the four hours `learned` eats more than `given` in at least seven adults of ten.
+2. In `learned` the 5.7 degree cell's synapse ends above 0.5 in at least eight of ten (the standard world: 0.16 to
+   0.50), and the 4 degree cell's above 0.2 in at least seven (the standard world: 0.05 to 0.14).
+3. Read: prey eaten hour by hour, strikes and the share that catch by cell, the store, section 83's statements,
+   beside the standard world (56 to 57 an hour).
+If 2 holds and 1 fails, the call follows the prey and it was not the call that limited the hunter. The larger prey
+(`PREY_SIZE=1.5`) follows, with its own statements.

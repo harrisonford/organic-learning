@@ -6059,3 +6059,14 @@ Still Kris's own:
   **Running**: 122's last seven hour lives (three done; not read until all ten), the paper's seven bodies, the
   real rooms. **Next**: read 122, then state and run 123 (a prey of another size, the given call beside the
   learned); the worth on the body's bouts toward a place the ear called (from 121's read).
+- 2026-12-11 18:31 **122 read; 123 stated and running.** *122*: the learned strike call sorts the size cells by what
+  they catch (share of strikes that catch by cell 0.09, 0.01, 0.01, 0.01, 0.03, 0.39, 0.81, 0.64) and the hunter
+  eats as much as with the given call (median 57 against 56 an hour, p = 0.85) with twice the strikes; **my marks
+  for the synapses failed** (five of ten; the 1 degree cell catches one strike in eleven and sits above 0.2), not
+  moved. The given call stays the standard until 123. *123* (statements first; smoke-tested; the prey's sphere
+  checked at 0.040 m): a prey two thirds the size, `given` beside `learned`, ten adults, four hours
+  (`organic-hunt37-<given|learned>-s6..15`, out/tmp/hunt37.sh, out/bench/orient_hunt37.jsonl; launcher
+  `organic-hunt37-go` at 3.3 GB free and two minutes apart, its log out/tmp/hunt37_go.log; `organic-guard37` stops
+  the last-started of them under 2.3 GB, log out/tmp/guard37.log). **Also running**: the paper's seven bodies and
+  the real rooms (`organic-real-std4c`, life 1 of 7). **Next**: read 123; the larger prey; the worth on the body's
+  bouts (from 121); the bodies and real rooms into the paper as they end.

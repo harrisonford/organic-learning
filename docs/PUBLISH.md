@@ -1499,3 +1499,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   hunter without the rule also mends with time (19 prey in the first hour, 41 an hour in the last two); with the
   rule it still eats a fifth less than among honest prey (45 an hour against 56) and its store runs low (median 0.37,
   empty a median 12 minutes of 240). **Not to be said**: that the rule makes the hunter whole among decoys.
+- **2026-12-11 18:31 (prey record 122).** *Stage 2a, the strike's call learned.* **May be said**: which sizes call a
+  strike need not be given; a hunter born with every size cell as likely as not to call one finds within the hour,
+  from its own strikes' ends, which sizes catch (the share of strikes that catch by cell: 0.01 to 0.09 for the five
+  smallest, 0.39, 0.81, 0.64 for the three largest), and eats as much as the hunter that was told (median 57 prey an
+  hour against 56; ten adults). **With its cost**: twice the strikes (0.34 catch against 0.69). **Not to be said**:
+  that the marks stated for the synapses were met (five adults of ten; the marks were too tight and are recorded as
+  failed), or that the learned call is the hunter's standard (it is not yet).
