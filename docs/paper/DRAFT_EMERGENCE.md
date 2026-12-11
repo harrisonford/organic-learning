@@ -257,14 +257,14 @@ room, the head orients to a talking target by ear, and the role of sight was to 
 **A sense the head never had.** A head that lives its whole hour with the camera dark has ears but no teacher for
 them, and it has no slip to calibrate its eye with. After that hour its eye's map still commands one third of the turn
 (0.33), and its reflex is still at its inborn third (0.31 to 0.32). Only its neck's gain is learned (1.01 to 1.02),
-because that gain is taught by the turn the neck senses. In the dark, this head is on a talking target for 0.08, 0.09
-and 0.08 of the talk time, exactly the same as with another room's sound, and none of its saccades is triggered by
-sound. With both senses switched on for the first time, it scores 0.09 to 0.17 (three lives). In this head, sound
-alone teaches nothing: sight gives a sound its *meaning* (a place to look). A head that lives its hour with eyes and
-no ears learns its body like any other head, but it has no map of sound when its ears are switched on. In the dark it
-scores 0.06, 0.09 and 0.12, which is the control's level, and no saccade is triggered by sound (three lives). Nothing
-about where sounds are is inborn here, apart from the empty map. Sight alone gives the body but no hearing. Hearing
-alone gives nothing. The two together give orienting by ear.
+because that gain is taught by the turn the neck senses. In the dark, this head is on a talking target for 0.06 to
+0.12 of the talk time, exactly the same as with another room's sound, and none of its saccades is triggered by sound.
+With both senses switched on for the first time, it scores 0.09 to 0.18 (ten lives). In this head, sound alone teaches
+nothing: sight gives a sound its *meaning* (a place to look). A head that lives its hour with eyes and no ears learns
+its body like any other head, but it has no map of sound when its ears are switched on. In the dark it scores 0.06 to
+0.12, which is the control's level, and no saccade is triggered by sound (ten lives). Nothing about where sounds are
+is inborn here, apart from the empty map. Sight alone gives the body but no hearing. Hearing alone gives nothing. The
+two together give orienting by ear.
 
 **A sense changed: the ears swapped** (*Figure 4*). Copies of the adult head live on with
 the wires of the two ears exchanged. They are examined in the dark at ages fixed beforehand.

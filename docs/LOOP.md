@@ -5970,3 +5970,8 @@ Still Kris's own:
   stage and says little; one adult with the rule misled by honest sound when put back. The rule is kept as an
   option. PUBLISH entry (the paper's sentence on the three rules gains the four hours). **Running**: hunt33 (strike),
   the paper's lives, the knee sizes (84, 172). **Next**: read them; the worth rule from birth and in the hunter.
+- 2026-12-11 05:51 **The paper's extra lives, first two sets read** (docs/PAPER_DATA_V2.md): raised blind and raised
+  deaf hold on ten lives each (in the dark 0.06 to 0.12, the control's level, in ten of ten; no saccade called by
+  sound); the paper's paragraph says ten lives and the new ranges (draft and Doc, in sync after the four-hour
+  paragraph was checked too). **Running**: pain (learned, fixed), then the bodies (seven hours a life); hunt33 (19 of
+  20 read); the knee sizes (84, 172).

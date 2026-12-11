@@ -376,3 +376,11 @@ paper's head; the same commands as the first three: out/tmp/paper11.sh), to make
 Not run again here: the second renderer and the real rooms (three hours and 3 GB a life; next, if the machine is
 free), the heads of 2,740 and 6,004 units (hours of life each; they stay on three lives and the paper says so).
 If a statement fails, the paper's sentence is changed to what ten lives say.
+
+**Read 05:50 (2026-12-11): raised blind and raised deaf, on ten lives each.** *Raised blind* (blind4_s30..39): in the
+dark 0.06 to 0.12 (0.083, 0.085, 0.079, 0.061, 0.086, 0.108, 0.067, 0.091, 0.085, 0.117), each the same as its
+control, no saccade called by sound; with both senses 0.09 to 0.18; the eye's map at 0.33, the reflex at 0.31 to 0.32,
+the neck's gain 1.01 to 1.02, ten of ten. **Statement 1 holds** (under 0.15 in ten of ten). *Raised deaf*
+(deaf4_s30..39): in the dark 0.06 to 0.12 (0.057, 0.086, 0.115, 0.089, 0.077, 0.063, 0.094, 0.069, 0.123, 0.101), no
+saccade called by sound; by sight 0.11 to 0.19. **Statement 2 holds** (under 0.15 in ten of ten). The paper's
+paragraph now says ten lives and these ranges. Pain and the bodies: running.
