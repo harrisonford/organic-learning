@@ -7148,3 +7148,33 @@ minutes (in the present world these adults eat 10 to 18 in ten minutes); bumps 1
 the edge more); the reflex and the eye's model as before (0.87 to 0.91; 0.93 to 0.96). The default path checked
 unchanged (single-threaded, the machine busy). **Statement 1 holds; the lives run** (out/tmp/hunt33.sh,
 out/bench/orient_hunt33.jsonl, `HUNT_ROOM_SHIFT=7200`, behind the other lives).
+
+### 114 read (03:40): hunting appears with size, between 64 and 108 units, and goes on rising to 756
+
+Forty adults raised anew (ten seeds a size, the same code and childhood), then an hour's hunt with one slow prey
+(out/bench/orient_hunt32.jsonl; out/tmp/read114.py).
+| units (map, direction cells) | eaten in the hour (median; range) | store above 0.3 at the hour | bumps a minute | travel | stride against distance | caught a minute as raised (both senses / dark / control) | gaze on a buzzing prey in the dark / control |
+|---|---|---|---|---|---|---|---|
+| 64 (4 by 2, 4) | **21.5** (13 to 30) | 0 of 10, all empty more than five minutes | 21.3 | 458 m | 0.20 | 0.34 / 0.44 / 0.31 | 0.06 / 0.07 |
+| 108 (8 by 5, 16) | **52** (49 to 55) | 10 of 10 | 3.4 | 150 m | 0.74 | 1.56 / 0.84 / 0.15 | 0.37 / 0.10 |
+| 244 (16 by 10, 32) | **58** (52 to 63) | 10 of 10 | 2.5 | 155 m | 0.81 | 1.78 / 0.88 / 0.25 | 0.39 / 0.09 |
+| 756 (32 by 20, 64) | **63.5** (52 to 77) | 10 of 10 | 2.7 | 174 m | 0.84 | 1.94 / 1.00 / 0.22 | 0.43 / 0.09 |
+1. **The raising, read**: every size calibrates its body (reflex 0.91 to 0.94, the eye's model 0.94 to 0.95; the
+   eye's map 0.90, 1.02, 0.88 and, at 756 units, 0.66: the largest map is not yet whole in its hour, as in stage 1).
+   At 64 units the adult does not find prey as raised (0.34 caught a minute against 0.31 for its control) and does
+   not turn to a buzz in the dark (0.06 against 0.07); from 108 up it does both.
+2. **Holds**: at 244 and 756 units the store is 0.73 or more, none empty, the neck-alone reflex 0.84 to 0.97, the
+   eye's model 0.92 to 0.96, no hold on nothing above 2.1 s, ten of ten each. Read: 108 units the same (store 0.71
+   or more); **64 units starve** (no store at the hour in ten of ten) with their body calibrated as well as any
+   (reflex 0.86 to 0.95, the eye's model 0.92 to 0.97).
+3. **Holds**: 64 units eat less than 244 for **ten seeds of ten** (21.5 against 58; p = 0.002). Read: 108 eats less
+   than 244 (52 against 58; eight seeds lower, one the same, one higher; p = 0.008) and 756 more (63.5 against 58;
+   nine of ten higher; p = 0.010).
+4. **Read**: the 64-unit hunter moves three times as far and bumps eight times as often (it roams and finds little);
+   its stride barely follows the prey's distance (0.20), against my expectation that the size cells, reading the
+   frame, would not depend on the map: they are read where the map puts the place, and a map of eight sites puts it
+   too coarsely. The state cell's mean rises with size (0.23, 0.62, 0.73, 0.80: it is raised by catches).
+**What it says.** On this ladder's second stage the ability appears where the first stage's did, between 64 and 108
+units, and for the same reason on the face of it (a map of eight sites finds nothing to go to). Unlike orienting by
+ear, which was level from 172 to 756 units in stage 1, hunting goes on improving with size in the same hour of
+life: 52, 58, 63.5. One world, one hour, ten seeds a size; 84 and 172 units and larger heads not run.

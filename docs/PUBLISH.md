@@ -1451,3 +1451,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   keeps living, and it eats as with 109's reading (54 against 55.5, p = 0.96). **Still to be said with it**: the
   hunter with a graded stride eats less than with the fixed one (109). **Not to be said**: that the size cells were
   learned (given), or that a hunter learned what a size means (a rule tried offline did not learn: 110).
+- **2026-12-11 03:40 (prey record 114, "114 read").** *Stage 2a, does hunting appear with size*: the hunter as it
+  stands at four sizes of stage 1's curve, ten adults a size raised anew with the same code and childhood, an hour's
+  hunt with one slow prey. **May be said**: with 64 units the hunter starves (21.5 prey an hour, no store left in ten
+  of ten, its body calibrated as well as any); with 108 it lives (52; ten of ten); with 244, 58; with 756, 63.5.
+  64 eats less than 244 in ten seeds of ten (stated before); 108 less than 244 (eight of ten; p = 0.008) and 756 more
+  (nine of ten; p = 0.010), read with no direction stated. Hunting appears between 64 and 108 units, as orienting by
+  ear did, and unlike it goes on rising with size to 756 in the same hour. **To be said with it**: one world, one
+  hour; 84 and 172 units not run; the 756-unit eye's map is not whole in its hour (0.66).

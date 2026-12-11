@@ -5958,3 +5958,9 @@ Still Kris's own:
   the text say "Figure N" only; hidden markers place the figures for the PDF. The PDF builds (21 pages); not
   uploaded until the round of comments ends. The agents' questions on the original (kept as written): the plug's
   numbers in the table and in the silencing probe are two examinations; "the map is found between the two".
+- 2026-12-11 03:40 **114 read**: hunting appears with size. Eaten in the hour 21.5, 52, 58, 63.5 at 64, 108, 244 and
+  756 units (ten adults each, raised anew); 64 units starve in ten of ten and eat less than 244 in ten seeds of ten
+  (stated); 108 less than 244 (p = 0.008) and 756 more (p = 0.010). PUBLISH entry. Also done since the last entry:
+  nothing else read (six half-hourly checks, all healthy). **Running**: section 115's last decoy lives, section
+  117's strike lives (hunt33), the paper's extra lives (blind, deaf, pain; bodies last). **Next**: read each as it
+  ends; then 84 and 172 units for the size curve's knee, if the machine is free.
