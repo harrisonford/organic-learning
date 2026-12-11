@@ -6025,3 +6025,12 @@ Still Kris's own:
   `organic-guard35` (out/tmp/guard35.sh, log out/tmp/guard35.log) stops one pair of 121's lives by name, the last
   seeds first, if under 2.3 GB are available: **any pair it stops is run again from the start** (and its
   rows of the stopped run left out when 121 is read).
+- 2026-12-11 14:42 **Section 122: the strike's call learned from its catches** (statements first). 118's open item
+  read from its diagnostic: one strike in twelve goes to what is not a prey in reach; nothing built for it. Built
+  instead (`HUNT_STRIKE_LEARN=1`): each size cell's synapse onto the strike is the chance of its release, taught by
+  the strike's own end (a prey eaten or none); born alike at 0.5. Default path checked unchanged. **Build check
+  holds** (three adults, ten minutes: the two largest cells' synapses 0.51 to 0.67, the four smallest 0.22 to 0.42).
+  Also `PREY_SIZE` for the hunt room (the prey's radius times it), for the next section. **Running**: 121's twenty
+  lives (60-minute exams in; memory steady at some 270 MB a life, the guard has stopped nothing), the paper's
+  bodies, and `organic-hunt36-go` starting 122's ten one-hour lives as memory allows. **Next**: read 121 and 122;
+  then change what is in reach (legs at half strength, a larger prey) for the learned call beside the given.

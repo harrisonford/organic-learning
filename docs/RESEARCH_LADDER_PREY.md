@@ -7452,3 +7452,12 @@ Not touched: the stride of the approach (its distances still given, 111).
    call: 56 an hour; a guess, 45 to 56), strikes and the share that catch, section 83's statements.
 3. If 2 holds, the next section changes what is in reach (legs at half strength; a prey half again as large) and
    asks whether the learned call follows where the given one cannot.
+
+### 122, the build check (14:42): holds; the lives are queued
+
+Three adults, ten minutes (out/tmp/check122.jsonl, `HUNT_ROOM_SHIFT=8400`). Strikes were made from all eight cells
+in each adult (28 to 46 strikes). After ten minutes the synapses of the 8 and 11.3 degree cells stand at 0.64 and
+0.67, 0.55 and 0.60, 0.51 and 0.60; those of the four smallest cells at 0.22 to 0.42. **Statement 1 holds.** By
+cell, pooled (strikes made, prey caught): 12, 0; 14, 0; 21, 0; 22, 0; 15, 3; 12, 5; 13, 9; 8, 8, but for one catch
+at the 1 degree cell. The hunters ate 11, 10 and 5 prey in the ten minutes. The lives of statement 2 are queued
+(`organic-hunt36-learned-s6..15`, out/tmp/hunt36.sh, out/bench/orient_hunt36.jsonl), each when 3 GB are free.
