@@ -6032,5 +6032,7 @@ Still Kris's own:
   holds** (three adults, ten minutes: the two largest cells' synapses 0.51 to 0.67, the four smallest 0.22 to 0.42).
   Also `PREY_SIZE` for the hunt room (the prey's radius times it), for the next section. **Running**: 121's twenty
   lives (60-minute exams in; memory steady at some 270 MB a life, the guard has stopped nothing), the paper's
-  bodies, and `organic-hunt36-go` starting 122's ten one-hour lives as memory allows. **Next**: read 121 and 122;
+  bodies, and 122's ten one-hour lives: s6..8 running; the first launcher started them 15 s apart, before a
+  life's memory shows, so it was stopped by name and `organic-hunt36b-go` (out/tmp/hunt36b_go.sh) starts s9..15,
+  each when 3.3 GB are free and two minutes apart. **Next**: read 121 and 122;
   then change what is in reach (legs at half strength, a larger prey) for the learned call beside the given.
