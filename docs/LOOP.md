@@ -6082,3 +6082,9 @@ Still Kris's own:
   with its shares, its landing against the truth and its outcome (`organic-diag124`, out/tmp/diag_124.py, three
   kept adults one after another, 20 minutes each; out/tmp/diag_124.jsonl). **Next**: read 124 against its two
   statements; read 123 when its lives end; the bodies and real rooms into the paper as they end.
+- 2026-12-11 20:21 **Waiting; the guard changed.** 124's first two adults are done, the third runs (not read until
+  all three; the reader is out/tmp/read_124.py). Available memory fell to 2.9 GB (the real-room unit holds 2.8 GB,
+  the twenty hunt lives some 210 MB each and growing): `organic-guard37` stopped by name and replaced by
+  `organic-guard38` (out/tmp/guard38.sh, same log), which under 2.3 GB stops **the real-room unit first** (its
+  unfinished life is then run again from its start, the seeds after it too) and one of 123's lives only when that
+  unit is not running. Bodies: s33 done, s34..39 near their end. No inbox change.
