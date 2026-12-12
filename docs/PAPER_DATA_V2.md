@@ -483,3 +483,19 @@ do well in. Why these two heads learned poorly is not known: s3's sound map neve
 the speaker's side stays near -0.1), s2's did form (0.5) and suits other recordings than the strong heads' maps
 do. Not the site mix of the forty. *Next, stated before it runs (below)*: whether a weak head recovers by living
 longer, as the simulated room's one poor life did.
+
+**Real rooms: a weak head that lives on (stated 10:26, 2026-12-12, before it runs).** In the simulated room the one
+life with a poor childhood recovered by living longer. *The run* (out/tmp/diag_real_more.py, rows in
+out/tmp/diag_real_more.jsonl; one after another, `organic-realmore-s<seed>`): the kept adults of s3 and s2 (weak)
+and s4 (strong) live on with eyes and ears in the next forty recordings of their own order (never met, none of
+them their test recordings), examined with the camera dark in their own eight test recordings as kept, after
+twenty more and after forty more; the sound map read each time. No control examination (it is what needs the
+memory; each life's control is known: 0.144, 0.086, 0.060).
+*Stated:*
+1. The check: as kept, each adult's dark score is its life's (0.149, 0.162, 0.446).
+2. At least one of the two weak heads is at 0.25 or above after forty more recordings. I hold it at about even;
+   I expect it of s3 (whose sound map never formed) more than of s2 (whose map formed and does not suit).
+3. The strong head stays within 0.06 of its score (0.446).
+4. Read: the sound map's correlation with the speaker's side at each examination.
+If a weak head recovers, the paper says so with the number; if neither does, the paper says that forty more
+recordings did not mend them.
