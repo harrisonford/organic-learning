@@ -125,6 +125,10 @@ if kind != "floor":
                 h.trunk["strike"]["pair"] = len(h.trunk["size"]["r"]) + 1
                 n_ = n_ * h.trunk["strike"]["pair"]
             h.trunk["strike"].update({"w": np.full(n_, 0.5), "rate": 0.1, "floor": 0.05, "go": 0.3, "n": np.zeros(n_, int), "hit": np.zeros(n_), "try": None})
+            if os.environ.get("HUNT_STRIKE_HOLD") == "1":  # (section 145) the strike's cells hold the approach back
+                h.trunk["strike"]["hold"] = True
+    if os.environ.get("HUNT_FACE"):  # (section 144) the body advances toward a place only within this many degrees of its midline (15: the J-turn's angle)
+        h.trunk["face"] = float(os.environ["HUNT_FACE"])
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
 

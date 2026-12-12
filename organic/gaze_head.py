@@ -502,6 +502,15 @@ class GazeHead:
                     if k_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"] \
                             and float(self.rng.random()) < float(sk_["w"][k_]):
                         turn, go, strike_, try_ = bearing, float(sk_["go"]), True, int(k_)
+                    elif k_ is not None and sk_.get("hold") and go:
+                        # (2026-12-12; docs/RESEARCH_LADDER_PREY.md sections 142-145) `hold`: within its strike's zone the
+                        # larva does not keep approaching: it holds, aims and strikes (the anchovy's S-posture is held a second
+                        # with no forward movement: Hunter 1972; the fins hold the prey centred: Mearns et al. 2020). Here the
+                        # cell that calls the strike also holds the approach back: the advance of a bout that is not a strike
+                        # is what is left of it after the cell's synapse onto the strike (the chance of release it has
+                        # learned): nearly all of it where strikes do not catch, nearly none where they do. Given: that the
+                        # strike's cells hold the approach back. Learned: the synapses (122's rule), so where it holds.
+                        go = go * (1.0 - float(sk_["w"][k_]))
                 elif sk_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"]:
                     # (2026-12-10; docs/RESEARCH_LADDER_PREY.md sections 116-117) `strike`: the gaze rests on a place straight
                     # ahead (within 10 degrees of the body's midline: Gebhardt et al. 2019) and the size cells read it within

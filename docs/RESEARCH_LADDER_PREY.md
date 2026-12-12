@@ -8496,3 +8496,49 @@ The check of the build: with `face` 30 the first room is 134's to the last numbe
    place costs time); strikes and the share that catch.
 If 1 and 2 hold, four-hour lives in both worlds are stated (the fleeing world beside 132's `two_learned`, the
 standard world beside 133's). If they fail, the rows say whether the turn-only bout itself sends the prey off.
+
+### 144's check read (13:20): the flights halve and the walking falls by a third; the prey caught is the same
+
+Three adults, the twelve rooms of 134, no traceback (out/tmp/diag_144.jsonl beside out/tmp/diag_134.jsonl;
+out/tmp/read_144.py). The build's check holds (with `face` 30 the first room is 134's to the last number).
+1. **Holds**: 84 flights (134: 183).
+2. **Fails**: 20 prey caught (134: 20; stated at least 26).
+3. **Holds**: with the prey within 0.57 m and a place over 10 degrees off the midline, 12 bouts of 45 lose the
+   prey (0.27; 134: 36 of 56). Between 15 and 30 degrees, where the body now turns and does not step: 4 of 26
+   (134: 24 of 27). A turn alone does not send the prey off.
+4. *Read.* Travel 127 m against 179, bumps 106 against 190, strikes 58 against 76 with the same 20 catching (0.34
+   against 0.26). Turn-only bouts toward a place beyond 0.57 m: 508 against 188 (the approach from afar takes
+   more bouts). What still loses the prey within reach: a place within 10 degrees and not struck, 22 bouts of 27
+   (134: 34 of 44); a bearing of 10 to 15 degrees, 8 of 12.
+**What it says.** The J-turn does what its source says it is for: the prey is not sent off by the turn, the
+chase halves, the body walks a third less. It brings no more prey in these sixteen minutes, because the loss
+moves to the next step: aligned and within reach, the hunter whose call is not released steps toward the prey
+(5 cm) and loses it four times in five. That is the second thing the literature gave (143 b: within the zone
+the animal holds). By the rule stated, no lives on this alone; the hold is stated next and the two are checked
+together.
+
+## 145. The hold: the strike's cells hold the approach back (2026-12-12 13:23; the check on the kept adults, before it runs)
+
+*From its source* (143 b): within the strike's zone the larva stops approaching, holds and aims, then strikes
+(the anchovy's S-posture: 1.1 s with no forward movement, Hunter 1972; the fins hold the prey centred, Mearns et
+al. 2020). *The hunter* makes another approach bout whenever its call is not released, and 144 showed that this
+is where the prey is now lost (22 bouts of 27). *The mechanism* (`HUNT_STRIKE_HOLD=1`; organic/gaze_head.py):
+the cell that calls the strike also holds the approach back: the advance of a bout that is not a strike is what
+is left of it after that cell's synapse onto the strike, `advance x (1 - synapse)`. Where strikes do not catch
+(the far cells, at the floor of 0.05) nearly the whole stride is kept; where they do (0.5 to 0.9) the body nearly
+stands and turns. Given: that the strike's cells hold the approach back (the opposition is mine: no source opened
+shows the circuit). Learned: the synapses, by 122's rule, so *where* it holds is found and not given. Off unless
+asked for. *A cost foreseen*: at the start of a life every synapse is 0.5, so the young hunter approaches at half
+its stride until the far cells have been taught.
+*Checks of the build*: the default path (out/tmp/same107.py) to the last digit; the two-eyed hunter's first room
+of 134 and the first room of 144 (face 15, no hold) to the last number.
+*The check* (out/tmp/diag_145.py: 144's, `face` 15 and the hold; the same three adults with their own synapses,
+the same twelve rooms; out/tmp/diag_145.jsonl beside 144's and 134's). *Stated:*
+1. More prey: at least 26 caught (134 and 144: 20 each).
+2. No more flights than 144 (84).
+3. With the prey within 0.57 m, a place within 10 degrees and no strike, fewer than half of the bouts lose the
+   prey (144: 22 of 27).
+4. Read: strikes and the share that catch; travel, bumps; how long the hunter stands within reach before it
+   strikes; whether it stands in front of things that are not prey (bouts with a near read and no prey there).
+If 1 to 3 hold: four-hour lives with both changes, in the fleeing world beside 132's `two_learned` and in the
+standard world beside 133's, stated then. If 1 fails again, the rows are read for where the prey goes.
