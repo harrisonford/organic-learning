@@ -6459,3 +6459,12 @@ Still Kris's own:
   to out/film/stage2/cazador_etapa2.mp4. Memory is tight: 28 lives run (141's twenty have not ended; with 56
   threads on 16 cores the lives go slower than 2.4 hours: the launchers gate on memory only, which is my
   oversight); 2.8 GB available; the guard has stopped nothing.
+- 2026-12-12 15:46 **A life lost to my film's render; 146's launcher stopped by name.** The render took 0.5 GB (I
+  had reckoned 0.3); available fell to 2.24 GB at 15:44 and `organic-guard46` stopped the newest of 146's lives
+  (`flee_hold` s13, 25 minutes old; its "at once" row in out/bench/orient_hunt44.jsonl stays and the later one
+  is read when it is run again). `organic-hunt44-go` stopped by name so that nothing more starts while 141's
+  twenty lives finish. **Running**: 141's twenty lives (17 past their 120-minute exams), 146's `flee_hold`
+  s6..s12 (seven), `organic-film2` (scene 1; scenes 2 and 3 wait for 2.7 GB), `organic-guard46`. **To do when
+  141 ends**: a new launcher for 146's remaining lives (flee_hold s13..s15, flee_jturn s6..s15, std_hold
+  s6..s15) that also holds the number of lives at once to twelve (16 cores, two threads a life) and keeps 0.6 GB
+  for a render; read 141.
