@@ -6381,3 +6381,9 @@ Still Kris's own:
   PAPER_DATA_V2.md, PUBLISH.md. The adults are kept (out/heads/real_s2..5.pkl). 140: all ten lives started
   (the tenth at 10:24); 133's last ten follow. **Next**: whether a weak head recovers by living longer (to be
   stated; when memory allows); read 140 (near 13:00) and 133.
+- 2026-12-12 10:31 **"A weak head that lives on" stated and queued** (docs/PAPER_DATA_V2.md): the kept adults s3, s2
+  (weak) and s4 (strong) live forty more recordings, examined in the dark as kept, after twenty and after forty
+  (out/tmp/diag_real_more.py, rows out/tmp/diag_real_more.jsonl; smoke run clean, 1.2 GB peak).
+  `organic-realmore-go` (out/tmp/realmore_go.sh) waits for the lives' launcher to have started everything and for
+  5 GB available, then runs `organic-realmore-s3`, `-s2`, `-s4` one after another (cap 3 GB); a waiter is armed.
+  Running: 140's ten lives, 133's last ten (three started by 10:30), `organic-guard44`. 7.1 GB available.
