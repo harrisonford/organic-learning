@@ -6284,3 +6284,19 @@ Still Kris's own:
   row written; its pickle deleted). `organic-realweak-go` (out/tmp/realweak_go.sh) is started: it waits for the real
   rooms' unit and 132's lives to end, then runs `organic-realweak-s3` and `-s4`, then `-s2` and `-s5` (logs
   out/tmp/diag_real_weak_s<seed>.log; about an hour and a half a pair; "ALL DONE" in out/tmp/realweak_go.log).
+- 2026-12-12 07:21 **132 read: two eyes join the hunter's standard; 133 stated and started.** *132* (thirty four-hour
+  lives, none lost): all three statements hold. `two` ate 174 prey against `one`'s 117 (ten of ten, p = 0.002);
+  `two_learned` 181.5 (more than `two` in seven of ten, p = 0.08); the learned call ends on the cells for 0.47 to
+  0.57 m and under 0.2 beyond 0.63 m in ten of ten. Minutes empty: 87, 17, 9 (I had expected `two` over an hour:
+  wrong). Section 83's marks fail in every kind (the store ends under 0.3 in six of ten even in `two_learned`):
+  the chase costs 2.5 times the standard world's travel and 4 to 5 times its bumps; the prey still gets away five
+  times for each time eaten. **Decided: `HUNT_BINOC=1` is in the standard set** (docs/START_HERE.md updated).
+  *133* (stated before any run): the standard world, four hours, ten adults, `one_learned` beside `two_learned`
+  (out/tmp/hunt41.sh, out/bench/orient_hunt41.jsonl; `organic-hunt41-go` = out/tmp/hunt41_go.sh starts the lives
+  as memory allows, keeping 4.6 GB for the heavy jobs; `organic-guard43` = out/tmp/guard43.sh, log
+  out/tmp/guard43.log). **A slip of mine**: `organic-realweak-go` had failed at 07:01 (a relative path under
+  systemd-run; I did not look whether it was active); started again with the whole path; it waits for the real
+  rooms' last life (s9, near 08:25). Recorded: RESEARCH_LADDER_PREY.md ("132 read", 133), PUBLISH.md, memoize.
+  **Running**: 133's lives, the real rooms (s9), the launchers and the guard. **Next**: the ten real-room lives
+  into the paper; the weak-life diagnostic; read 133; then where the prey still gets away with the learned call
+  (a diagnostic) and what the chase to the floor's edge costs.

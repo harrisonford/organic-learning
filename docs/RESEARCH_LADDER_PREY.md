@@ -7962,3 +7962,69 @@ hunter's standard from here** (`HUNT_STRIKE_LEARN=1` with the rest of the standa
 given away (the reach), it has a source in the animal (larvae raised on live prey strike from further and
 succeed more: Lagogiannis et al. 2020), it costs no prey in any of the three worlds, and it is what lets the
 hunter meet a prey it was not built for. The given call stays as the comparison.
+
+### 132 read (07:19): two eyes take the hunter from starving to living at the edge where the prey flees; the learned call finds 0.47 to 0.57 m
+
+Thirty four-hour lives, none lost, no traceback, the guard stopped nothing (out/bench/orient_hunt40.jsonl; the
+two lives of s11 that were begun twice are read in their later rows; out/tmp/read_132.py).
+1. **Holds, at the mark** (seven of ten; p = 0.08): `two_learned` ate 161 to 184 prey in the four hours (median
+   181.5), `two` 149 to 182 (median 174); more in seven adults, fewer in three.
+2. **Holds, ten of ten** (p = 0.002): `two` ate 149 to 182 (median 174) and `one` 110 to 139 (median 117): half
+   again as much with two eyes. `two_learned` is above `one` in ten of ten as well.
+3. **Holds on both marks**: the 0.57 m cell's synapse ends above 0.3 in nine of ten (0.27 to 0.81, median 0.48);
+   every cell for 0.63 m and beyond ends under 0.2 in ten of ten (the largest of them 0.06 to 0.19). The call sits
+   on the cells for 0.52 and 0.47 m (medians 0.78 and 0.78), with 0.57 m at 0.48 and the nearer cells at 0.4 to
+   0.6. Strikes by cell, pooled (made; caught; share), from the 0.63 m cell inward: 318, 652, 723, 316, 219, 166,
+   166, 169, 194, 225; 35, 313, 586, 244, 137, 99, 75, 92, 112, 75; 0.11, 0.48, **0.81**, 0.77, 0.63, 0.60, 0.45,
+   0.54, 0.58, 0.33. Beyond 0.63 m: 3,185 strikes, 9 caught.
+4. *Read.*
+   - Prey an hour, medians (hour 1, hour 2, hours 3 and 4): `one` 26.5, 27, 33.5; `two` 36.5, 46.5, 45.5;
+     `two_learned` 42, 42, 46.5 (the standard world, where the prey does not flee: 56 to 57).
+   - Strikes and the share that catch: `one` 439 to 679, 0.24; `two` 258 to 371, 0.50; `two_learned` 579 to 677,
+     0.29 (it pays in strikes, as in 122, 123 and 127).
+   - Flights for each prey eaten, medians: 12.3, 6.6, 5.5 (flights in a life: 1,522, 1,150, 952).
+   - The minutes the store is empty: `one` 63 to 96 in every adult (**as I expected: over an hour**); `two` 7 to 50,
+     median 17 (**I expected over an hour: wrong**); `two_learned` 0 to 37, median 9. The store at four hours is
+     above 0.3 in 0, 2 and 4 adults of ten.
+   - Section 83's marks: "the store above 0.3 at the end in seven of ten" and "no more than two of ten empty for
+     more than five minutes" **fail in every kind** (above 0.3: 0, 2, 4; empty over five minutes: 10, 10, 6).
+     Nothing is unlearned (the neck-alone reflex 0.84 to 0.96, the eye's model 0.92 to 0.97, ten of ten each kind);
+     no hold on nothing above 4.1 s.
+   - The body: travel in the four hours, medians 2,034, 1,654 and 1,549 m (the standard world: some 620 m); bumps
+     4,504, 3,412 and 2,796 (some 600).
+
+**What it says.** Where the prey flees, the one-eyed hunter starves an hour and a half of four; the hunter with
+two eyes eats half again as much and is empty a quarter of an hour; with the learned call it is empty nine minutes
+and eats four fifths of what it eats where nothing flees. The learned call again found by itself where a strike
+catches (0.47 to 0.57 m, a little inside the given call's 0.55 m edge) and never strikes for long from further.
+By 128's mark (first-feeding larvae catch under one time in five) the hunter lives here. By 83's stricter marks it
+does not yet: the store ends low in six adults of ten, and what drains it is the chase (two and a half times the
+standard world's travel and four to five times its bumps: the prey flees to the floor's edge and the hunter
+follows it there). The prey still gets away five times for each time it is eaten.
+
+**Decided (mine): two eyes join the hunter's standard** (`HUNT_BINOC=1` with the rest of the standard set; the
+size cells stay and give the stride when the two eyes read nothing). Reasons: the mechanism has its source in the
+animal (128: the binocular strike zone), it reads distance to a factor 1.07 against 1.22 (129, 130), it is worth
+half again the prey where the prey flees in ten adults of ten, and in the short check of the standard world it
+cost nothing (130). Owed: the standard world for four hours on the ten adults (section 133).
+
+## 133. Two eyes in the standard world, four hours (2026-12-12 07:20; before any run)
+
+Two eyes are in the standard set by 132's decision; what they do where nothing flees has only 130's short check
+(40 prey against 32 in sixteen minutes, three adults). Ten adults (prey3f_s6..15), the standard world (one slow
+prey, the strike rule, no flight), four hours, examined at 60, 120 and 240 minutes with both senses, a fresh room
+set (`HUNT_ROOM_SHIFT=9400`); two kinds (out/tmp/hunt41.sh, out/bench/orient_hunt41.jsonl,
+`organic-hunt41-<kind>-s<seed>`): `one_learned` (the standard as 127 left it: size cells, the learned call) and
+`two_learned` (the standard from here: two eyes, the call learned over the 22 binocular cells).
+*Stated before any run:*
+1. `two_learned` eats no less: its median over the four hours is at least 0.95 of `one_learned`'s. I expect a
+   little more (more in six or more adults of ten), since nothing flees and both already eat near what the room
+   gives.
+2. A larger share of `two_learned`'s strikes catch, in at least eight adults of ten (22 cells a tenth apart
+   against 8 cells a factor 1.41 apart).
+3. In `two_learned` the 0.57 m cell's synapse ends above 0.3 in at least seven of ten and every cell for 0.63 m
+   and beyond under 0.2 in at least eight (as in 132: the reach is the same).
+4. Read: prey hour by hour, strikes, the store and the minutes it is empty (I expect no adult of either kind empty
+   for more than five minutes), travel and bumps, section 83's marks.
+Nothing here decides whether two eyes stay (they do: 132). If 1 fails, it is said beside the standard, and why is
+looked for (the floor of 3 leaves some bouts unread, where the size cells give the stride).

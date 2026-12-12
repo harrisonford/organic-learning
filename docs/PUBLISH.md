@@ -1543,3 +1543,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   against 194.5; 57 against 56 an hour; 201 against 198.5). The learned call is now the hunter's standard. **With
   its cost**: more strikes (0.34 to 0.44 catch against 0.45 to 0.69). **Not to be said**: that it eats more (it did
   in seven adults of ten with the smaller prey, five of ten with the larger; the statement for the larger failed).
+- **2026-12-12 07:20 (prey record 132).** *Stage 2a, the prey that flees, four hours.* **May be said**: where the
+  prey takes flight from a fast approach, the hunter with two eyes eats half again what the one-eyed hunter eats
+  (median 174 prey in four hours against 117; ten adults of ten, p = 0.002) and its store is empty a quarter of an
+  hour instead of an hour and a half; with the strike's call learned over the binocular cells it eats 181.5 (more
+  than with the given call in seven adults of ten, p = 0.08), is empty nine minutes, and its call ends on the
+  cells for 0.47 to 0.57 m in ten adults of ten (0.81 of the strikes from the 0.52 m cell catch; 9 of 3,185 from
+  beyond 0.63 m). That is four fifths of what it eats where nothing flees. Two eyes are now in the hunter's
+  standard. **With its limits**: the prey still gets away five times for each time it is eaten; the chase costs
+  two and a half times the standard world's travel and four to five times its bumps, and the store ends under 0.3
+  in six adults of ten (section 83's marks for "lives" fail in every kind); the learned call makes twice the
+  strikes (0.29 catch against 0.50). **Not to be said**: that two eyes help in the standard world over hours
+  (section 133 is running); that the hunter has learned to approach slowly (the stride near the prey is a given
+  share of the distance read).
