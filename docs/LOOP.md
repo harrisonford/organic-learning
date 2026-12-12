@@ -6213,3 +6213,11 @@ Still Kris's own:
   *Paper*: the real rooms s4..s9 again (`organic-real-std4c-b`, out/tmp/real7c.sh, cap 4.5 GB; the killed life's
   log kept as orient_gaze_starss_std4c_s4.oom.log). **Running**: 127's last lives, 132, the real rooms.
   **Next**: read 127 (the standard strike call decided with 122 and 123); read 132; the real rooms into the paper.
+- 2026-12-12 01:39 **127 read; the learned strike call becomes the hunter's standard.** The larger prey, twenty
+  four-hour lives, none lost: statement 1 fails (the learned call eats as much, not more: median 201 against
+  198.5, five adults each way; I had held it at even); 2 and 3 hold in ten of ten (the given call's strikes catch
+  0.44 to 0.47; the learned call sits on the 11.3 degree cell, 0.63 to 0.81, the 8 degree cell down to 0.07 to
+  0.44). With 122 and 123: the call follows the prey's size in every adult and costs no prey in any of the three
+  worlds. **Decided: `HUNT_STRIKE_LEARN=1` joins the standard set** (the given call stays as the comparison).
+  **Running**: 132 (eight lives started by 01:36, the rest as memory allows), the real rooms (cap 4.5 GB);
+  8.8 GB available; the guard has stopped nothing. **Next**: read 132; the real rooms into the paper.

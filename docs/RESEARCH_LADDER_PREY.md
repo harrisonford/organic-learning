@@ -7926,3 +7926,39 @@ binocular cells, born at 0.5 each). The smoke run of `two_learned` (five minutes
 The mark for this world is that the hunter lives (128: first-feeding larvae succeed under one time in five). If
 `two_learned` still starves, the approach's stride near the prey is the next thing (fish come up on copepods
 slowly), stated then.
+
+### 127 read (01:39): with the larger prey the learned call eats as much, not more; it follows the size again
+
+Ten adults, four hours, a prey half again the size, `given` beside `learned` (out/bench/orient_hunt37.jsonl, kinds
+`given_x1.5` and `learned_x1.5`; twenty lives, none lost, no traceback).
+1. **Fails** (I held it at about even): `learned` ate 191 to 213 prey (median 201) and `given` 191 to 213 (median
+   198.5); more in five adults, fewer in five (p = 0.90).
+2. **Holds, ten of ten**: in `given` 0.44 to 0.47 of the strikes catch (the standard world: 0.69); it strikes from
+   too far, as reckoned, and the next strike catches.
+3. **Holds, ten of ten, on all three marks**: in `learned` the 11.3 degree cell's synapse ends at 0.63 to 0.81;
+   the 8 degree cell's at 0.07 to 0.44 (the standard world: 0.65 to 0.87); the 5.7 degree cell's at 0.05 to 0.18.
+   **The call moved toward the large sizes, as the larger prey asks.** Medians by cell: 0.26, 0.10, 0.05, 0.05,
+   0.05, 0.05, 0.30, 0.74. The smallest cell (1 degree) keeps 0.15 to 0.37 and catches 60 of its 251 strikes: a
+   prey nearer than the largest cell's size is read by it (not looked into).
+4. *Read.* Hour by hour (median prey an hour): `given` 57, 46, 46.8; `learned` 54, 47.5, 48.8. Strikes: `given`
+   410 to 472, `learned` 473 to 555, of which 0.36 to 0.41 catch; by cell, pooled (made; caught; share): 251, 197,
+   262, 425, 476, 507, 869, 2,190; 60, 10, 5, 16, 23, 42, 240, 1,611; 0.24, 0.05, 0.02, 0.04, 0.05, 0.08, 0.28,
+   **0.74**. The store at four hours: medians 0.83 and 0.82, none empty a minute. Bumps a median 613 against 590,
+   travel 624 m against 616. The neck-alone reflex 0.77 to 0.96, the eye's model 0.92 to 0.96, no hold on nothing
+   above 1.8 s.
+
+**The three prey sizes together (122, 123, 127), and the standard.**
+
+| prey | the call's cells (learned) | prey eaten, learned against given | strikes that catch, learned against given |
+|---|---|---|---|
+| two thirds the size | 4 to 8 degrees | 201 against 194.5 in four hours (more in 7 of 10) | 0.44 against 0.68 |
+| the standard prey | 8 and 11.3 degrees | 57 against 56 in an hour | 0.34 against 0.69 |
+| half again the size | 11.3 degrees | 201 against 198.5 in four hours (5 and 5) | 0.39 against 0.45 |
+
+Born knowing nothing of reach, the hunter finds the sizes that catch for the prey it lives among, in every adult,
+within the first hour, and eats as much as the hunter that was told, or a little more. It pays with more strikes
+where the given call happens to be right, and no more where it is wrong. **Decided (mine): the learned call is the
+hunter's standard from here** (`HUNT_STRIKE_LEARN=1` with the rest of the standard set). Reasons: it takes a
+given away (the reach), it has a source in the animal (larvae raised on live prey strike from further and
+succeed more: Lagogiannis et al. 2020), it costs no prey in any of the three worlds, and it is what lets the
+hunter meet a prey it was not built for. The given call stays as the comparison.

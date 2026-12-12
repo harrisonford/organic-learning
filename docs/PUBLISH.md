@@ -1536,3 +1536,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   furniture the cells read a false near thing (4 bouts in 100 after a floor set once); the eyes do not turn
   inward; the prey still gets away at nine approaches in ten, at the hunter's last approach bout (126 flights of
   145). **Not to be said**: that the hunter lives among prey that flee (four-hour lives are running, section 132).
+- **2026-12-12 01:39 (prey record 127, and the three sizes).** *Stage 2a, the strike's call follows the prey.* **May
+  be said**: with prey of three sizes (two thirds, the standard, half again) the hunter born knowing nothing of
+  reach ends with its strike called by the size cells that catch for that prey (4 to 8 degrees; 8 and 11.3; 11.3),
+  in ten adults of ten each time, within the first hour, and eats as much as the hunter told its reach (201
+  against 194.5; 57 against 56 an hour; 201 against 198.5). The learned call is now the hunter's standard. **With
+  its cost**: more strikes (0.34 to 0.44 catch against 0.45 to 0.69). **Not to be said**: that it eats more (it did
+  in seven adults of ten with the smaller prey, five of ten with the larger; the statement for the larger failed).
