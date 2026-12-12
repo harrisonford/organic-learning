@@ -6552,3 +6552,12 @@ Still Kris's own:
   out/tmp/same107.py). Next in this line: the mask of living sites and the progenitors at the sheet's rim, with
   the rules of section 5, as an option; its statements before any life. The smoothness exam: 45 rows of 60.
   146: twenty lives run (three to start). 4.9 GB available; all healthy; no inbox change.
+- 2026-12-12 19:33 **Kris on the brain-map film: the schematic looks poor, the legends small and unclear; a page to
+  iterate its design.** Made as a private artifact (its link is in the local memory note; source
+  out/tmp/brainmap/index.html and data.json, not in git): a recorded minute of the two-eyed hunter (adult s7, the
+  film's room; every cell's activity ten times a second, the room from above, a small copy of the camera;
+  out/tmp/brainmap/capture.py) played on a canvas with three schematics to choose among (the atlas with cells,
+  regions that light as wholes, a circuit from senses to motors), names on the map or numbers or none, sliders
+  for the letter's size, the glow and the point's size, and a legend of the sixteen parts that highlights the
+  one touched. The design chosen there goes back into experiments/orient_hunt_film_brain.py afterwards. The
+  page's script was checked to parse; it was not looked at rendered (no preview in this session).
