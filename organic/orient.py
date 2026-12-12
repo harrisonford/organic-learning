@@ -156,6 +156,13 @@ class CollicularHead:
         self.cmd_hist, self.patch_hist = [], []
         self.babble_cmd, self.babble_left = np.zeros(2, np.float32), 0.0
 
+    def _med(self, x):
+        """(2026-12-12; docs/RESEARCH_NEUROGENESIS.md section 5) The median of the map's sites, over the living ones
+        when the sheet has places where no site is born yet (`alive`: a mask of the sites; absent: the head born whole,
+        and this is the median over all of them, as before)."""
+        al = getattr(self, "alive", None)
+        return np.median(x) if al is None else np.median(np.asarray(x).ravel()[al])
+
     def dir_cells(self, ild):
         if not self.hearing or ild is None:
             return None
@@ -437,7 +444,7 @@ class CollicularHead:
             # (organic/face.py) and that it counts as a seen change. The teacher of the ears is not touched.
             if getattr(self, "sal_usual", None) is None:
                 self.sal_usual = 0.2
-            if sal.max() > 4 * np.median(sal) + 0.05:
+            if sal.max() > 4 * self._med(sal) + 0.05:
                 self.sal_usual += 0.01 * (float(sal.max()) - self.sal_usual)
             if has_face and self.vision:
                 sal = sal + np.asarray(ff, np.float32).reshape(sal.shape) * self.sal_usual
@@ -460,7 +467,7 @@ class CollicularHead:
             if m_ is None or m_.size != sal.size:
                 m_ = mm["m"] = np.zeros(sal.size, np.float32)
             still_ = float(np.linalg.norm(self.v)) < 5.0 and getattr(self, "sac_left", 0.0) <= 1e-9 and not getattr(self, "busy", False)
-            if still_ and sal.max() > 4 * np.median(sal) + 0.05:
+            if still_ and sal.max() > 4 * self._med(sal) + 0.05:
                 np.maximum(m_, ((sal / sal.max()) ** 8).ravel().astype(np.float32), out=m_)
                 mm["charged"] = mm.get("charged", 0) + 1
                 mm["last_peak"] = float(sal.max())  # (for reading only) how strong the seen change was that charged it
@@ -505,7 +512,7 @@ class CollicularHead:
         # competition's own, four). In full light the level is near nothing and little changes. What teaches the
         # ears is not touched.
         of = getattr(self, "own_floor", 0.0)
-        sal_e = np.maximum(sal - of * float(np.median(sal)), 0.0) if (of and self.vision) else sal
+        sal_e = np.maximum(sal - of * float(self._med(sal)), 0.0) if (of and self.vision) else sal
         if tr is not None:
             if tr.get("base") is not None:
                 # (2026-12-07 18:10; docs/RESEARCH_LADDER_PREY.md section 43) third version: a sense's say is its worth
@@ -590,7 +597,7 @@ class CollicularHead:
         kh = 1.0 if hg is None else 1.0 + nw["level"] * (float(hg) - 0.5)
         kh_hold = 1.0 if hg is None else 1.0 + nw["hold"] * (float(hg) - 0.5)
         cv_now = None
-        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * np.median(e) + 0.05) * kh):
+        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * self._med(e) + 0.05) * kh):
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
@@ -606,7 +613,7 @@ class CollicularHead:
                 if self.vision and getattr(self, "ei_map", False):
                     Ev = self._ei_settle(sal)
                     wv = Ev if Ev.max() > 0 else None
-                elif self.vision and sal.max() > 4 * np.median(sal) + 0.05:
+                elif self.vision and sal.max() > 4 * self._med(sal) + 0.05:
                     wv = (sal / sal.max()) ** 8
                 up = float((wv * self.M[:, 1]).sum() / wv.sum()) if wv is not None else 0.0
                 cv_now = (wv[:, None] * self.M).sum(0) / wv.sum() if wv is not None else None  # where what is seen stands out, as a command (`lead`, below)
@@ -688,7 +695,7 @@ class CollicularHead:
             elif getattr(self, "tr_moved", False) and self._lead_rest:
                 self.tr_age = getattr(self, "tr_age", 0) + 1
                 found = False
-                if self.vision and sal.max() > 4 * np.median(sal) + 0.05:
+                if self.vision and sal.max() > 4 * self._med(sal) + 0.05:
                     fv = (np.abs(self.cell_dx) <= self.fovea).ravel() & (np.abs(self.cell_dy) <= self.fovea).ravel()
                     if not fv.any():
                         dd_ = np.hypot(self.cell_dx, self.cell_dy).ravel()
@@ -843,7 +850,7 @@ class CollicularHead:
             # Here, with nothing else standing out, a dark thing at the fixation zone that the eye was called to
             # gives the map a place for the body and the state cell, by the map's own test.
             e2 = e + np.asarray(sf, np.float32).reshape(e.shape) * (self.sal_usual if getattr(self, "sal_usual", None) is not None else 0.2)
-            if e2.max() > (4 * np.median(e2) + 0.05) * kh:
+            if e2.max() > (4 * self._med(e2) + 0.05) * kh:
                 w2 = (e2 / e2.max()) ** 8
                 self.locus = (float((w2 * self.cell_dx.ravel()).sum() / w2.sum()), float((w2 * self.cell_dy.ravel()).sum() / w2.sum()))
         return cmd
@@ -973,7 +980,7 @@ class CollicularHead:
             return
         if getattr(self, "saccadic", False) and not getattr(self, "was_still", True):
             return  # (2026-12-04 07:55) what is seen while the head moves does not teach (see act)
-        if sal.max() <= 4 * np.median(sal) + 0.05 * (0.0 if getattr(self, "bind_sync", False) else 1.0) or sal.max() <= 0:  # (22:45) nothing stands out in view: nothing to tie the sound to
+        if sal.max() <= 4 * self._med(sal) + 0.05 * (0.0 if getattr(self, "bind_sync", False) else 1.0) or sal.max() <= 0:  # (22:45) nothing stands out in view: nothing to tie the sound to
             return
         v = (sal / sal.max()) ** 8  # the locus the map's competition leaves, not the whole field and its noise
         v = v / (np.linalg.norm(v) + 1e-6)

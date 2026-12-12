@@ -108,7 +108,7 @@ class EyeInOrbit(CollicularHead):
                 return
             self.A += self.sound_rate * np.outer(s, v / n) - self.sound_decay * self.A
             return
-        if sal.max() <= 4 * np.median(sal) + 0.05 or sal.max() <= 0:
+        if sal.max() <= 4 * self._med(sal) + 0.05 or sal.max() <= 0:
             return
         prof = ((sal / sal.max()) ** 8).reshape(gy, gx).max(0)  # the locus's azimuth, in the eye's columns
         # where the eye WAS when it saw this (21:55: read after the eye had acted, a saccade just begun wrote the locus

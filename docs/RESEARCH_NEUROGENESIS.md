@@ -271,3 +271,13 @@ within 15 degrees (the spread of its error, degrees).
 3. Read, no direction stated: both senses beside the dark; saccades to come within 5 degrees.
 What it is for: the line that a grown or larger head would have to be smoother than. It is not a test of
 growth: none of these heads grew.
+
+**The build begins (2026-12-12 19:18): the map's own tests read the living sites only.** The map asks in nine places
+whether a site "stands out above four times the median" of all sites; a sheet with places not yet born would
+pull that median to nothing. Those medians now go through one helper (`CollicularHead._med` in organic/orient.py;
+organic/gaze_head.py uses it once): over the sites of `alive` when the sheet has such a mask, over all sites
+otherwise. Nothing else is changed and no head has a mask yet. *Checks*: a kept stage-1 adult and a kept newborn,
+one minute each with learning on, end in the same state to the last digit as before the edit
+(out/tmp/same_stage1.py: neck, eye, the sums of the eye's map, the sound's map and the reflex, the saccades made);
+the hunter's default path the same (out/tmp/same107.py). The files before: out/tmp/orient.before_alive.py,
+out/tmp/gaze_head.before_alive.py.

@@ -6547,3 +6547,8 @@ Still Kris's own:
   said to be). out/film/stage2/cazador_etapa2_cerebro.mp4, sent to Kris; a 4.9 MB copy in the team's Drive
   folder (a 7.6 MB copy was refused for its size; ids in the local memory note). The smoothness exam and 146's
   lives go on; 4.8 GB available.
+- 2026-12-12 19:18 **The growth build begins: medians over living sites** (organic/orient.py `_med`; the head born
+  whole is unchanged to the last digit: out/tmp/same_stage1.py, a new check for the stage-1 path, and
+  out/tmp/same107.py). Next in this line: the mask of living sites and the progenitors at the sheet's rim, with
+  the rules of section 5, as an option; its statements before any life. The smoothness exam: 45 rows of 60.
+  146: twenty lives run (three to start). 4.9 GB available; all healthy; no inbox change.
