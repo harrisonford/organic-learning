@@ -8239,3 +8239,40 @@ out/tmp/diag_138.jsonl). The winner is the cell (size, disparity) that answers m
 If 1 and 2 hold, the conjunction cells are built as an option with the learned call over them, the default path
 checked, and a short check on other adults stated before any life. If 2 fails, size does not tell them apart
 either, and the place itself (why the gaze rests at the furniture's foot) is the thing to look at.
+
+### 138 read (08:36): the size inside the new row does not tell a false near read; the middle eye's size read does, mostly
+
+Three adults, sixteen minutes each, no traceback (out/tmp/diag_138.jsonl, out/tmp/read_138.py): 1,233 place-called
+bouts with a winner among the 8 x 22 cells.
+1. **Holds**: with the winner's disparity under 0.5 m and the prey truly under 0.6 m (53 bouts), the winner's size
+   is one of the three largest in 52.
+2. **Fails**: with the winner's disparity under 0.5 m and the prey at 0.6 m or beyond (134 bouts), the winner's
+   size is one of the three largest in 94 (0.70; stated under 0.2). Dark tiles and chequers some 18 degrees to
+   either side are *large* spots too. (The heights again differ: 0.15 to 5.6 against 0.007 to 0.49.)
+3. *Read.* True near reads fall on 15 of the 176 cells. With the prey truly within 0.57 m (102 bouts) the winner
+   means under 0.6 m in 85.
+*Looked at after the failure, in the same rows* (so it is a thing found, not a thing stated): the **middle eye's**
+size cells, read at the place itself and not 18 degrees to its sides. Where the present binocular cells (floor 3)
+read under 0.5 m: with the prey truly under 0.6 m (46 bouts) the middle eye reads a large spot (8 or 11.3
+degrees) in 42 (0.91); with the prey beyond (44 bouts) it reads a large spot in 13 (0.30) and a small one in 31.
+So a cell for "near by the two eyes *and* large in the middle eye" would be right 42 times in 55 (0.76; the
+binocular cell alone: 46 in 90, 0.51), and a cell for "near and small" right 4 times in 35.
+The prey-cell row of 137 stays a record (off); it is not what tells them apart.
+
+## 139. The strike called by cells for a size and a disparity together: the check of the thought on other adults (2026-12-12 08:36; before it runs)
+
+*The candidate.* The strike's call is learned over cells that each stand for one size read by the middle eye
+(the eight size cells, or none) and one disparity read by the two eyes (the 22 binocular cells as they are): 9 x
+22 synapses, 122's rule unchanged (the cell's synapse is the chance of release; it moves a tenth of the way to
+what the strike brought; born 0.5, floor 0.05). Given: the cells and the rule, as before. Learned: which
+(size, disparity) pairs catch. Nothing is given about the prey's size or the reach. *Its source*: the cells that
+join the two tecta are prey cells, and prey cells are sorted by size (Gebhardt et al. 2019; Preuss et al. 2014;
+Bianco et al. 2011); a strike is called by a prey of the right size in the binocular zone, not by the zone alone.
+*Found on s6..s8, so checked on s9..s11 before it is built* (out/tmp/diag_138.py as it is, fresh rooms,
+out/tmp/diag_139.jsonl). *Stated:*
+1. Where the present binocular cells read under 0.5 m and the prey is truly under 0.6 m, the middle eye reads a
+   large spot (8 or 11.3 degrees) in at least eight of ten.
+2. Where they read under 0.5 m and the prey is at 0.6 m or beyond, the middle eye reads a large spot in at most
+   four of ten.
+If both hold it is built (`HUNT_STRIKE_PAIR=1`), the default path and the present two-eyed path checked to the
+last digit, and four-hour lives in the fleeing world stated (section 140). If either fails it is not built.

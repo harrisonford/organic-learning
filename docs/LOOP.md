@@ -6330,3 +6330,17 @@ Still Kris's own:
   0.33 against 0.09). The paper's paragraph, summary row and limits line give the ten lives (draft; the Doc
   updated and read back: no operation needed, no comment, no suggestion). Recorded: PAPER_DATA_V2.md, PUBLISH.md.
   The weak-life diagnostic began by itself (`organic-realweak-s3`, then `-s4`; then s2 and s5).
+- 2026-12-12 08:36 **137 and 138 read (each fails on one mark); 139 stated and running.** *137* (binocular cells fed
+  by the size cells, a record only): true and false near reads are a factor 90 apart in height (3.7 in the present
+  cells), but the new row still reads near where the present cells read falsely near (25 of 36; stated under 3 in
+  10), and the stated floor leaves it no better. *The pictures* (out/tmp/pics137/): at a false near read the place
+  is not on the prey; it is at the foot of dark chequered furniture on a chequered floor, and the cells join dark
+  tiles 17 to 19 degrees to both sides. *138* (the new row size by size): a true near read wins with a large size
+  (52 of 53: holds); a false one too (94 of 134: fails). *Found in the same rows*: the middle eye's size cells,
+  read at the place itself, say "large" at 42 of 46 true near reads of the present cells and at 13 of 44 false
+  ones. *139* (stated before it runs; RESEARCH_LADDER_PREY.md): that found thing checked on other adults (s9 to
+  s11; `organic-diag139`, out/tmp/diag_139.jsonl, out/tmp/read_139.py); if it holds, the strike's call is
+  learned over cells for a size and a disparity together (9 x 22 synapses, 122's rule), then lives. The record
+  options of 137/138 are in organic/gaze_head.py (off; default path and the two-eyed path checked to the last
+  digit after each edit). Running: 133 (ten lives; ten more when memory allows), the weak-life replicas (s3, s4),
+  139. 7.3 GB available; the guard has stopped nothing; no inbox change.
