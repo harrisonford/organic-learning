@@ -6426,3 +6426,19 @@ Still Kris's own:
   sentence added to the paper's real-rooms paragraph (draft; the Doc updated and read back: no operation needed,
   no comment, no suggestion). Recorded: PAPER_DATA_V2.md, PUBLISH.md. Running: 141's lives (the launcher starts
   them two minutes apart), `organic-guard45`; the literature agent for 143.
+- 2026-12-12 13:45 **143 to 146: the J-turn and the hold, from the literature, checked and sent to four-hour lives.**
+  *143* (literature): a turn toward a prey 15 degrees or more to the side is a J-turn that hardly moves the larva
+  forward; within its strike's zone the larva holds and aims. *144* (`HUNT_FACE=15`, the body advances only
+  within 15 degrees; its check on the kept adults, the rooms of 134): flights 84 against 183 (holds), the prey
+  off the midline lost 12 times in 45 (holds), prey caught 20 against 20 (fails), a third less walking. *145*
+  (`HUNT_STRIKE_HOLD=1`: the strike's cell holds the approach back by its learned synapse; built as an option,
+  the default, two-eyed and face-15 paths the same to the last digit; out/tmp/gaze_head.before145.py): flights
+  63, the aligned prey lost 5 times in 16 (both hold), prey caught 21 (fails again). Read by episode: of the
+  times the prey comes within reach, 0.15, 0.26 and 0.37 end in a catch. **My mark of 26 prey was beyond what a
+  48-minute check can see** (the gain reckoned is three or four prey; twenty vary by four or five). *146*
+  (stated before any run, against the letter of 144's rule and saying why): four-hour lives, ten adults,
+  `flee_hold` and `flee_jturn` beside 132's `two_learned`, `std_hold` beside 133's (out/tmp/hunt44.sh,
+  out/bench/orient_hunt44.jsonl; `organic-hunt44-go`, log out/tmp/hunt44_go.log; `organic-guard46` covers these
+  and 141's lives, `organic-guard45` stopped by name; smoke run clean; reader out/tmp/read_146.py; a waiter is
+  armed). 141: its twenty lives all started by 13:43, ending 15:30 to 16:10. 5.6 GB available; all healthy.
+  **Next**: read 141 (near 16:10); read 146 (its lives start as 141's end: late evening).
