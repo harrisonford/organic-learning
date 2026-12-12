@@ -7618,3 +7618,28 @@ minutes; out/tmp/diag_125.jsonl). *Stated before the run:*
 If the check fails the build is mended or not run. **The full run** (stated when the check is read, run when 123's
 lives have ended and memory allows): ten adults, four hours, decoys and honest prey, `rest` beside 121's `over`
 and 118's standard.
+
+### 125's build check read (21:35): one statement holds, one fails; the full run is not started
+
+Three adults, 20 minutes among decoys, `rest` (out/tmp/diag_125.jsonl) beside 124's `over` lives.
+1. **Holds, three of three**: the sound's worth at 20 minutes is 0.019, 0.016, 0.025 against 0.046, 0.028, 0.030.
+2. **Fails on both parts.** The sound rested 11.6, 10.1 and 8.1 of the 20 minutes (under 4 was stated): half the
+   time no call by sound waits, because half the prey are silent and a buzzing prey buzzes only while it moves. I
+   had said "its calls wait nearly all the time" without looking; in 124's own lives a call by sound waits 0.71,
+   0.38 and 0.30 of the time, which was there to be read. And sight's worth is within 0.03 of 124's in one adult
+   of three (0.075, 0.082, 0.059 against 0.070, 0.040, 0.097): the lives part ways within minutes (11 meals
+   against 4 in one adult), so that mark could not hold a build to anything.
+*Where the mended rule would settle*, from these lives' own rates as in 124: the sound at **0.36 to 0.41 of
+sight's say** (with the drift as built: 0.44 to 0.48; with no drift 0.19 to 0.31 here). The gate does what it was
+built to do and changes little, because time with no call waiting is half the life.
+**Verdict.** The check failed; the full run (twenty four-hour lives) is not started, and `TRUST=rest` stays in the
+code as an option that is off. What 124 and this say together: the half say of a lying sound is where two given
+numbers balance, the lesson's rate (0.003 a call, a worth follows its last three hundred calls) against the
+drift's time (twenty minutes, chosen in section 43 so that a sense set aside is tried again within an hour's
+life). Neither number came from an animal. Gating the drift by calls does not change that balance enough, and
+moving either number to get a result is not allowed. So the next step is to the literature, not to a run: what
+the time course of recovery after extinction is in animals (minutes, hours, days; within a session or only after
+rest), how many unrewarded trials extinction takes, and whether a cue that comes with an already trusted cue
+gains worth (blocking) in small brains. A research agent is on it (generic queries only). The numbers are then
+set once from those sources, with the lives long enough to show them (four hours and more), and stated before a
+run.

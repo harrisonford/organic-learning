@@ -6104,3 +6104,13 @@ Still Kris's own:
   120-minute exams are coming in. 125's build check: the first adult done, the second running (not read until all
   three). Written and parsed, not started: the full run's scripts (out/tmp/hunt38.sh: `rest` among decoys on
   121's rooms and among honest prey on 118's rooms; out/tmp/hunt38_go.sh at 3.8 GB free; out/tmp/guard39.sh).
+- 2026-12-11 21:35 **125's build check read: one statement holds, one fails; the full run is not started.** The
+  sound's worth is lower with `rest` in three of three, but the sound rests half the time (silent prey, pauses), not
+  under a fifth as I had stated without looking, and from the lives' own rates the mended rule would leave the
+  sound at 0.36 to 0.41 of sight's say (as built: 0.44 to 0.48). `TRUST=rest` stays in the code, off. The half say
+  is where two numbers of mine balance (the lesson's rate, the drift's twenty minutes), neither from an animal:
+  **a research agent is reading** the time course of recovery after extinction, how fast extinction is, blocking
+  in small brains, and trace windows; the numbers are then set once from sources and stated before a run. The
+  full run's scripts (out/tmp/hunt38*.sh, guard39.sh) stay unused. **Next**: the agent's report into
+  docs/RESEARCH_LADDER_PREY.md; read 123 when its lives end (about midnight); then the real rooms s4..s9 again
+  and the bodies into the paper.
