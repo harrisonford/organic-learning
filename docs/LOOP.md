@@ -6177,3 +6177,16 @@ Still Kris's own:
   diag_130_off.jsonl). The one-minute smoke run: good reads where the place is on the prey; where it is not, a weak
   winner reads anything (a floor is foreseen in 130's text). **Beside it**: 127's lives, the real rooms.
   **Next**: read 130's check; set the floor once if statement 2 fails; then the fleeing world with two eyes (131).
+- 2026-12-12 00:33 **130's build check read; the floor set once; 131's check running. The real rooms: killed at their
+  own cap.** *130*: inside the head two eyes read a prey between 0.3 and 0.8 m within a factor of 1.066 (holds);
+  far prey read near in 12 bouts of 100 (fails; under 3 stated). The pictures of four strong cases: the map's place
+  is 6 to 8 degrees off the prey and beside dark chequered furniture, whose squares the cells join. The floor
+  under the winner's answer, foreseen in 130's text, set once at 3 (experiments/orient_hunt.py `HUNT_BINOC`); the
+  furniture's matches remain (4 in 100) and are counted. In the standard world two eyes caught 40 prey in 76
+  strikes against 32 in 49 without. *131* (stated first): the fleeing world, three kept adults, four rooms of four
+  minutes, two eyes then one (`organic-diag131`, out/tmp/diag_131.py; a waiter is armed). *Paper*: the real-room
+  unit was **killed by its own 3 GB cap** at 23:37, in life s4 at the control's examination, the same place where
+  the first run of s4 stood when the guard stopped the unit at 21:10 (so that stop was this too): s4 needs more
+  than 3 GB there (s3 did not). s4's dark score is in its log (0.446) but not its control. **To do when 127's
+  lives have ended** (about 03:00): s4..s9 again under a cap of 4.5 GB, with nothing else heavy beside.
+  **Running**: 127's twenty lives (5.4 GB available; the guard has stopped nothing).

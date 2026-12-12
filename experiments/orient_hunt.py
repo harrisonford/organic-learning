@@ -115,7 +115,7 @@ if kind != "floor":
         if os.environ.get("HUNT_SIZE_NOSTRIDE") == "1":  # (section 119) the fixed stride beside the graded one: size read for the strike only
             h.trunk["size"]["no_stride"] = True
     if os.environ.get("HUNT_BINOC") == "1":  # (section 130) two eyes at the head's sides; 22 cells join them, each at one disparity (prey from 2 m to 0.25 m)
-        h.trunk["binoc"] = {"half": 0.09, "alpha": 2.6 * 1.1 ** np.arange(22), "share": 0.105}
+        h.trunk["binoc"] = {"half": 0.09, "alpha": 2.6 * 1.1 ** np.arange(22), "share": 0.105, "floor": 3.0}  # the floor: set once from 130's check (a prey's answer is 7 and more at its 10th centile; an answer with no prey at the place is under 3)
     if os.environ.get("HUNT_STRIKE") == "1":  # (section 117) a strike of the hunter's own: aim within 10 degrees, reach the body's largest advance plus contact
         h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.25}  # (section 118) the largest advance plus the room's stand-off, where contact now is
         if os.environ.get("HUNT_STRIKE_LEARN") == "1":  # (section 122) which sizes call a strike is learned from the strikes' ends

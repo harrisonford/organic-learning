@@ -7848,3 +7848,40 @@ the hunter with `binoc` and the given call). *Stated before the run:*
 3. Read, not stated: strikes made and the share that catch, beside the hunter without two eyes in the same rooms.
 If 2 fails, a floor under the winner's answer is set once from this check's own numbers (between what a far prey
 and a near one give) before any life. Then the fleeing world (section 131), with its own statements.
+
+### 130's build check read (00:33): one statement holds, one fails; the pictures say why; the floor set once
+
+Three kept adults with two eyes, the rooms of 129, 841 bouts toward a place (595 with a prey within 10 degrees of
+it; out/tmp/diag_130.jsonl), then the same adults and rooms without two eyes (diag_130_off.jsonl). No traceback.
+1. **Holds**: inside the head the cells read a prey between 0.3 and 0.8 m within a factor of 1.066 (209 bouts; the
+   size cells 1.19). 0.8 to 1.5 m: 1.044. Beyond 1.5 m: 1.26.
+2. **Fails**: of 370 bouts with the prey beyond 0.8 m, 44 read it within 0.57 m (12 in 100; under 3 was stated).
+   Twenty-eight of the 44 are weak winners (an answer under 2, where a prey gives 7 and more at its 10th centile
+   and 30 to 90 when near). Sixteen are strong (4 to 24).
+*The pictures* (out/tmp/pics_130.py, four of the strong ones drawn; out/tmp/pics130/). In each the place the map
+gives is 6 to 8 degrees to one side of the prey (the map's sites are coarse), so the prey's own match lies
+outside the cells' zone, and beside the place stands furniture with a dark chequered face: the cells join a dark
+square in one eye to another dark thing in the other. The size cells are fooled at the same bouts (they read the
+cabinet's squares). So: the cells are right when the place is on the prey; a place off the prey beside dark
+furniture gives a false near thing.
+3. *Read*: with two eyes 40 prey caught in 76 strikes (0.53) over the three adults' sixteen minutes each; without,
+   32 in 49 (0.65). By adult: 7, 15, 18 against 13, 12, 7.
+**The floor**, as stated beforehand: the winner must answer above **3** (set once from this check: no prey at the
+place gives under 3 in 28 of 44 false reads and 72 of 88 with no prey there; a prey gives 7 and more at its 10th
+centile). With it: 113 of 124 near prey still read; far prey read near in 16 of 370 (4 in 100, still over the 3
+stated: the furniture's matches). Those are left as they are and counted (a strike at furniture costs a bout); the
+mend for them, if they turn out to matter, is to join the two eyes' prey cells and not their raw darkness.
+
+## 131. The prey that flees, with two eyes: the build check (2026-12-12 00:33; before any run)
+
+119 and 120: in the fleeing world (`PREY_FLEE=1`) the hunter with one camera caught 0 or 1 prey in ten minutes. By
+the flight rule a stride of a tenth of the distance stays under the prey's alarm down to some 0.46 m, and a strike
+catches from 0.57 m; the window between is a tenth of a metre wide and the size cells could not find it.
+**The check** (out/tmp/diag_131.py, started by out/tmp/diag131_go.sh as `organic-diag131`): the three kept adults,
+learning off, four rooms of four minutes each in the fleeing world, the given call; with two eyes (floor 3), then
+without. *Stated before the run:*
+1. With two eyes the hunter catches at least 3 prey in its sixteen minutes in at least two adults of three, and
+   more than without two eyes in at least two of three.
+2. Read: strikes, the share that catch, flights, beside the standard world (130: 7, 15, 18 prey in the same time).
+If 1 holds: ten adults, four hours and more, the given call and the learned, stated then. If it fails: where the
+prey takes flight (before the strike, or after one that ended short) is read from the rows first.
