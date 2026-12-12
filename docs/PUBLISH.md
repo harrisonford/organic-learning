@@ -1514,3 +1514,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   built to act at every step and not only while a sense rests (the rule replayed over the recorded calls gives
   the lives' worths to 0.002). **Not to be said**: that the mend (section 125) works; it is not read yet. Section
   121's result (the rule frees the hunter, ten of ten) was obtained with the drift as built and stands as that.
+- **2026-12-11 21:35 (prey record 125).** *Stage 2a, the drift gated by a sense's waiting calls.* **Not to be said**:
+  that it mends the lying sound's half say. Its build check failed one statement of two (the sound has no call
+  waiting half the time), the rule would leave the sound at 0.36 to 0.41 of sight's say, and no long lives were
+  run. **May be said**: the half say is the balance of two numbers set by hand (the lesson's rate and the drift's
+  time), which are now being set from what is known of extinction and recovery in animals.
