@@ -8373,3 +8373,27 @@ asks, and the call's chance was the lesser part of the loss. The others had no d
 than ten degrees off the body's midline, where the hunter turns *and advances* (3 to 5 cm, enough to send the
 prey off). In the larva the orienting turn near the prey hardly moves it forward (the J-turn). Not built on this
 day's evidence alone; it is the next thing to look at in this line.
+
+### 133 read (12:57): where nothing flees, two eyes eat exactly as much; the hunter lives there by every mark
+
+Twenty four-hour lives, none lost, no traceback (out/bench/orient_hunt41.jsonl; out/tmp/read_133.py; the first
+ten started by `organic-hunt41-go`, the last ten by `organic-hunt42-go`).
+1. **Holds** (the median is the same): `two_learned` ate 192 to 221 prey in the four hours (median 205.5) and
+   `one_learned` 192 to 224 (median 205.5); more in five adults, fewer in five (p = 0.91). I had expected a
+   little more with two eyes (six or more of ten): not so.
+2. **Holds** (eight of ten), by little: 0.34 to 0.44 of the two-eyed hunter's strikes catch (median 0.43) against
+   0.32 to 0.45 (0.42).
+3. **Holds on both marks**: the 0.57 m cell ends above 0.3 in eight of ten (0.27 to 0.64); every cell for 0.63 m
+   and beyond ends under 0.2 in eight of ten (the largest 0.14 to 0.21). The nearer cells end at 0.72 to 0.88
+   (where the prey flees: 0.4 to 0.78): here a near read is more often a prey. With one eye the call sits on the
+   8 and 11.3 degree cells (0.76, 0.62), as in 122.
+4. *Read.* Prey an hour, medians (hour 1, hour 2, hours 3 and 4): 56, 50.5, 49 with two eyes; 57.5, 51.5, 47.2
+   with one. Strikes 450 to 563 against 464 to 622. **No adult of either kind is empty for more than five
+   minutes** (as expected); the store at four hours is above 0.3 in nine and in ten adults (one two-eyed adult
+   ends at 0.11). Travel 612 m against 643, bumps 606 against 676. Section 83's marks hold in both kinds (the
+   neck-alone reflex 0.8 or more in ten and in nine; the eye's model 0.88 to 0.96; no hold on nothing above
+   4.4 s).
+
+**What it says.** Two eyes change nothing where the prey holds still for the approach (the size cells already
+say when it is within reach), and they are worth half again the prey where it flees (132). The standard set
+with two eyes (decided at 132) stands on both worlds now.

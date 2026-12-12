@@ -6401,3 +6401,10 @@ Still Kris's own:
   diagnostic: s3 did not recover (0.149, 0.181, 0.157); s2 at 0.184 after twenty more; s4 to come. 133's last
   ten lives end near 13:10. **Next**: read 133; the lives-on read into the paper; then the lying buzz again with
   the drift the literature gives (an hour), stated first.
+- 2026-12-12 12:57 **133 read: two eyes eat exactly as much where nothing flees.** Twenty four-hour lives, none
+  lost; all three statements hold (205.5 prey against 205.5; the share of strikes that catch larger with two
+  eyes in eight of ten, by 0.01; the learned call on 0.57 m and nearer in eight of ten); none empty over five
+  minutes; 83's marks hold in both kinds. My guess of "a little more" was wrong. The standard (two eyes, decided
+  at 132) stands. Recorded: RESEARCH_LADDER_PREY.md ("133 read"), PUBLISH.md, memoize. `organic-guard44` ended by
+  itself (no lives left). Running: the lives-on diagnostic (s2, then s4). 
+  **Next**: the lives-on read into the paper; the lying buzz again with the drift the literature gives.

@@ -1581,3 +1581,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   by size cells; the size inside that row) failed before the middle eye's size read was found; a wrong name
   (two size cells for three) set right. **Not to be said**: that pair cells help the hunter; that the remaining
   loss is understood (the turn that also advances near the prey is a guess from one diagnostic).
+- **2026-12-12 12:57 (prey record 133).** *Stage 2a, two eyes in the standard world.* **May be said**: where
+  nothing flees, the hunter with two eyes eats exactly what the one-eyed hunter eats (median 205.5 prey in four
+  hours each; ten adults, five and five), with no adult empty for more than five minutes; so two eyes cost
+  nothing there and are worth half again the prey where it flees (132). **Not to be said**: that two eyes help in
+  the standard world (I expected a little, and there is none).
