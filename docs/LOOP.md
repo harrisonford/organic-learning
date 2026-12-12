@@ -6324,3 +6324,9 @@ Still Kris's own:
   `organic-diag137`, out/tmp/diag_137.jsonl, reader out/tmp/read_137.py; a waiter is armed. 133: ten lives started
   by 07:38, the rest as memory allows. The real rooms' last life ends near 08:25. 6.9 GB available; the guard has
   stopped nothing; no inbox change. **Next**: read 137; the ten real-room lives into the paper; read 133.
+- 2026-12-12 08:01 **The real rooms on ten lives: the statement holds; in the paper.** The last life ended at 07:59
+  (each took 65 to 90 minutes under the 4.5 GB cap; none killed). Camera dark above its control in ten of ten and
+  above twice it in eight (0.37, 0.37, 0.16, 0.15, 0.45, 0.43, 0.31, 0.38, 0.37, 0.31 against 0.04 to 0.14; mean
+  0.33 against 0.09). The paper's paragraph, summary row and limits line give the ten lives (draft; the Doc
+  updated and read back: no operation needed, no comment, no suggestion). Recorded: PAPER_DATA_V2.md, PUBLISH.md.
+  The weak-life diagnostic began by itself (`organic-realweak-s3`, then `-s4`; then s2 and s5).

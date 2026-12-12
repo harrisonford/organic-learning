@@ -442,3 +442,13 @@ lives' test sets (a recording that was among an adult's forty is marked and left
 If 2 holds, the paper says that the real rooms' score depends on which eight recordings a life is examined in, and
 gives the adults examined on each other's sets; if it fails toward the head, the paper says two lives of ten did not
 learn the map in forty recordings, and the next thing is to give them more recordings (stated then).
+
+**Read 08:00 (2026-12-12): the real rooms on ten lives** (orient_gaze_starss_std4b_s0..2.log and std4c_s3..9.log, all
+whole; out/tmp/read_real10.py). The statement **holds on both marks**: the dark is above its control in ten lives of
+ten and above twice its control in eight (stated: nine and seven). Camera dark / control: 0.367 / 0.094, 0.370 /
+0.107, 0.162 / 0.086, 0.149 / 0.144, 0.446 / 0.060, 0.425 / 0.056, 0.312 / 0.075, 0.380 / 0.080, 0.365 / 0.120,
+0.307 / 0.040 (mean 0.328 against 0.086; with both senses 0.336). Two lives are weak (s2 and s3); s3 is barely above
+its control (0.149 against 0.144), and its sound map's correlation with the speaker's side, read in three of its
+test recordings, never rose above -0.04 (the other nine end at 0.26 to 0.70). The paper's paragraph, its summary row
+and its limits line now give the ten lives (draft and Doc). What a weak life is: the diagnostic above
+(`organic-realweak-s3` and `-s4` began at 07:5x when the last life ended; then `-s2` and `-s5`).

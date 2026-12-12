@@ -1556,3 +1556,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   strikes (0.29 catch against 0.50). **Not to be said**: that two eyes help in the standard world over hours
   (section 133 is running); that the hunter has learned to approach slowly (the stride near the prey is a given
   share of the distance read).
+- **2026-12-12 08:00 (docs/PAPER_DATA_V2.md, the real rooms on ten lives).** **May be said**: raised in recordings
+  of real rooms, the head orients to a voice with the camera dark above its control in ten lives of ten and above
+  twice its control in eight (0.15 to 0.45, mean 0.33, against 0.04 to 0.14; the statement made before the seven
+  new lives holds). **With its limits**: two lives of ten are weak (0.16 and 0.15), one of them barely above its
+  control; why is being looked at (the head or the eight recordings it is examined in: a diagnostic is running);
+  recordings, not a robot. **Not to be said**: that the weak lives are explained.

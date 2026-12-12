@@ -366,9 +366,11 @@ adults and the same in the third.
 **Another renderer, and real rooms.** In the same room rendered by Isaac Sim, the scores in the dark are 0.37 against
 0.10, 0.40 against 0.11 and 0.47 against 0.09, in all three lives. In recordings of real rooms (40 lived in, 8 never
 met and kept for the examinations), the share of talk time with the gaze on the talking target's bearing, with the
-camera dark, is **0.37 against 0.09 for the control, 0.37 against 0.11 and 0.16 against 0.09**, in all three lives.
-The third life is weak. In that life the head with both senses (0.16) scores below the same life raised by sight alone
-(0.21), although its map of sound did form. Its eight test recordings are the hard ones of the set.
+camera dark, is above the control in all ten lives and above twice the control in eight: **0.37, 0.37, 0.16, 0.15,
+0.45, 0.43, 0.31, 0.38, 0.37 and 0.31, against controls of 0.04 to 0.14** (mean 0.33 against 0.09). Two lives are weak
+(0.16 against 0.09 and 0.15 against 0.14). In the first of them the head with both senses (0.16) scores below the same
+life raised by sight alone (0.21), although its map of sound did form. Its eight test recordings are the hard ones of
+the set.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical axis.
 When the gaze points up or down, a turn of the neck therefore shifts the image by less: by the cosine of the gaze's
@@ -479,7 +481,7 @@ We test the result against the three conditions of section 1:
 | a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all ten lives of each) |
 | the body changed | ten bodies never met | nine of ten, ten lives each; one plugged ear is absorbed only with timing cells (three of three lives; with level differences alone none of three is fully back in two hours) |
 | another renderer | Isaac Sim | in all three lives (0.37, 0.40, 0.47 against 0.09-0.11) |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all three lives are above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third only weakly; the robot is next |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all ten lives are above their control and eight are above twice it (0.15 to 0.45, mean 0.33, against 0.04-0.14); two lives are weak; the robot is next |
 
 What this result is not. The strategy of orienting (a map, competition, saccades, sight teaching sound) is designed,
 modelled on the superior colliculus. The posture reflexes and the shift of the sound map with eye position are
@@ -665,7 +667,7 @@ gifts, not as findings.
 
 ## 8. Limits
 
-- We used one simulated room of one shape. Three lives were examined in recordings of real rooms, and one of them is weak. The real robot is not yet part of the claims.
+- We used one simulated room of one shape. Ten lives were examined in recordings of real rooms, and two of them are weak. The real robot is not yet part of the claims.
 - The measure is of bearing. In height, the gaze is 9 to 13 degrees from the talking target in the dark: a reflex brings the head near level, and the head does not aim in height at a voice.
 - The shift of the sound map with eye position, the posture reflexes and the way out of the trapping state are given.
 - A plugged ear is not absorbed with level differences alone. It is absorbed with timing cells, and those are not part of the standard head.
