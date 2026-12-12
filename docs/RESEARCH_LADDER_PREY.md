@@ -8053,3 +8053,43 @@ whether the prey takes flight or is caught before the next bout), and one for ev
 What it is for: if the flights sit at the last approach bout, the next thing is the stride near the prey, learned
 from each bout's own end (the prey nearer, or gone), as the strike's call is learned from each strike's end; its
 source in the animal is looked up before it is built (section 135).
+
+## 135. Literature: how the animal comes up on its prey, and whether that is learned (2026-12-12 07:29; an agent's search, generic queries; "opened" = the text was read, "not opened" = from snippets)
+
+Asked before building anything on 134: is the stride near the prey learned in the animal?
+- **The approach scales with the distance, and that is what the hunter already has.** Bolton et al. 2019 (eLife;
+  opened): "Bout Distance = 0.105 * Prey Dist", within 4 mm; the prey's distance is "scaled by 0.84 at every
+  iteration", the angle halves each bout; hunts begin at 3.4 +- 1.6 mm and the strike zone is 0.87 mm. Trivedi &
+  Bollmann 2013 (opened): 4.4 +- 0.28 bouts before the capture swim, from 3.8 mm to 0.89 mm, the larger advances
+  early. Patterson et al. 2013 (opened): the strike within 0.5 mm (0.27 to 1.09); bouts of 189 ms; the bout's
+  duration stays the same and the *interval* between bouts shortens near the prey; at the shortest distances the
+  larva backs up. Mearns et al. 2020 (opened): the attack swim within 0.4 mm, the S-strike at 0.6 mm. Johnson et
+  al. 2020 (opened): as a hunt goes on, "pursuits become finer". Marques et al. 2018: not opened.
+- **Prey that flee are come up on slowly.** Tuttle et al. 2019 (opened; larval clownfish on copepods): escapes at
+  a fluid deformation of 0.04 to 1.78 a second (median about 0.2); the larva's approach 2.7 mm/s in its first
+  days and 6.4 mm/s late; the copepod reacts at 1.6 mm. Holzman & Wainwright 2009 (opened; bluegill, not larvae):
+  the bow wave's strain is 5 to 20 a second at 1 to 2 mm and under 0.5 beyond 5 mm; "ambush strikes are expected
+  to include slow ram speed or braking before striking"; the disturbance was over 0.2 a second before suction in
+  some 39% of strikes. Gemmell et al. 2013, 2014 (abstract or snippets): suction cancels the bow wave; a
+  seahorse strikes from 1 mm with some 90% success. Sommerfeld & Holzman 2019 (snippet): 70% of the copepods
+  caught never tried to escape.
+- **What experience changes is the strike, not the approach.** Lagogiannis, Diana & Meyer 2020 (opened): two days
+  of live prey give 32% captures against 21% (unfed) and 18% (dry food), capture swims from 0.35 mm against 0.23,
+  at 28 mm/s against 17.5, and a first turn that undershoots (0.73 of the angle against 0.87); "experience is
+  necessary for tuning the vigour of the capture swim as a function of prey distance"; the mechanism is not known
+  ("timescales of reward signaling are not yet known") and mere exposure is not ruled out. Oldfield et al. 2020
+  (opened): experience raises how often a hunt begins, "not motor performance of the capture". Marques et al.
+  2020 and Cong et al. 2017 (not opened; cited by Lagogiannis): hypothalamic dopamine cells active with a capture.
+- **When the prey is lost.** Mearns 2020: a virtual prey that vanishes shortens the hunt (0.82 s against 1.38).
+  Henriques et al. 2019 (opened): 0.60 of hunts are abandoned (0.80 without the nucleus isthmi), the bouts
+  themselves unchanged. Johnson 2020: 19.6% of 7,230 hunts end in a strike.
+- **Not established** (said so by the search): any circuit by which the *end of an approach* (prey kept or lost)
+  changes the approach's vigour; a "prey lost" signal; learning (as apart from growing older) of a stealthy
+  approach in larval fish.
+
+**What it means here.** The hunter's stride (0.105 of the distance read) is Bolton's number, already. A stride
+near the prey *learned from each bout's end* has no source in the animal that I can show: it would be my design,
+and is not built on this reading. What has a source and the hunter lacks: (a) the strike's vigour tuned to the
+distance by experience (the hunter's learned strike always advances the body's whole 0.3 m); (b) the interval
+between bouts shortening near the prey (the hunter's rest is always 0.2 s); (c) a first turn that undershoots.
+Which of these matters is for 134's read to say.
