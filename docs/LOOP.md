@@ -6521,3 +6521,17 @@ Still Kris's own:
   the launcher is starting the remaining lives (seventeen run). **Next**: record the third search (section 4);
   restate the two probes with their local rules and a measure of smoothness (section 5), before anything is
   built; read 146 when its thirty lives are in.
+- 2026-12-12 18:05 **Neurogenesis: the rules recorded, the first probe restated, a smoothness exam running.**
+  docs/RESEARCH_NEUROGENESIS.md sections 4 to 6: the local rules from the sources (afferent activity turns a
+  progenitor into a neuron; a committing cell holds its neighbours back; grown cells brake their progenitors; a
+  young neuron lives if driven within a window; a newborn wires to what it touches and fires with; **no source
+  for birth on demand**; the motor order is a fixed programme, so the motors wait); the first probe restated on
+  those rules alone (the eye's map born as a middle patch, growing at its rim; nothing built: the map's code
+  uses the median over all sites in some ten places, which a sheet with unborn sites would change, so the build
+  starts with a helper that takes the median over living sites and leaves the head born whole untouched);
+  **section 6, stated before it is read**: how fine the kept adults of 64 to 756 units are (first landing,
+  saccades and time to come within 5 degrees, wander at rest), experiments/orient_gaze_smooth.py,
+  `organic-smooth` (out/tmp/smooth_go.sh; rows out/bench/orient_gaze_smooth.jsonl; a waiter is armed). 146:
+  twenty lives run, the launcher starts the rest as they end. 5.4 GB available; all healthy; no inbox change.
+  **Next**: read section 6; build the living-sites helper with the default path checked; state the growth
+  probe; read 146 when whole.
