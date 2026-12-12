@@ -170,3 +170,84 @@ species we follow, and that is fine.* So:
   if not, the departure is reported as one.
 - A and B stand as the two places to try it (the motors' pools, the eye's map); what each is born with and what
   rule adds to it is restated in section 5 after section 4.
+
+## 4. The local rules: what a progenitor or a young neuron has where it is (search of 2026-12-12 17:44; an agent, generic queries; [A] abstract read, [F] full text opened, [N] not opened)
+
+Asked after Kris's correction: not the animal's timetable, the rules.
+1. **Afferents present: the germinal zone keeps producing. Afferent activity high: the progenitor stops dividing and
+   becomes a neuron.** Frog tadpole's tectum: two days of dark raised the dividing progenitors, light raised
+   their turning into neurons: "increased brain activity in developing circuits decreases cell proliferation and
+   increases neuronal differentiation" (Sharma & Cline 2010 [A]); with more to see, growth in cell number fell
+   from 20.9% to 1.8% a day and neurons were 78.8% of the labelled cells against 62.6% (Bestman et al. 2012
+   [F]). Goldfish: without the eye the tectum's births fall and stay low; when the nerve grows back they rise
+   above the other side's (Raymond et al. 1983 [A]). The signal itself is not identified. (Zebrafish: dim rearing
+   left births unchanged, Hall & Tropepe 2018 [F].) *Evidence: moderate.*
+2. **A cell that commits to become a neuron holds its touching neighbours back as progenitors** (Notch and Delta).
+   The committing daughter "is the source of Notch ligand" that keeps its sister a progenitor (Dong et al. 2012
+   [A], zebrafish); in the adult zebrafish's pallium a stem cell is 2 to 4 times less likely to start within one
+   cell's width of a committed one, and blocking Notch for a day ends that (Dray et al. 2021 [F]); the genes
+   oscillate until one cell commits (Shimojo et al. 2008 [A], mouse). *Strong.*
+3. **The cells produced put a brake on the progenitors that make them.** Olfactory epithelium: a factor from the
+   neurons stops their progenitors; without it there are "more progenitors and neurons" (Wu et al. 2003 [A]).
+   "GABA released from neuroblasts provides a feedback mechanism" on the stem cells (Liu et al. 2005 [A]). In the
+   adult dentate, driving the local interneurons cut stem-cell activation by 53% and silencing them raised it by
+   95%: "keeping NSCs in quiescence when activity levels are high" (Song et al. 2012 [F]). *Strong.*
+4. **A young neuron lives if it gets enough of its target's limited supply, and a quiet target offers more.**
+   Chick: at least 40% of motor neurons die; an extra leg keeps 11 to 27.5% more, by survival and not by more
+   births (Hollyday & Hamburger 1976 [A]); with the muscles paralysed some 21,000 of 22,500 stay where 13,500
+   would, and the excess dies when movement returns: "its action is somehow related to muscle activity" (Pittman
+   & Oppenheim 1979 [A]). *Strong.*
+5. **A young neuron that is driven through its own receptors within a window lives.** Mouse dentate: survival is
+   "competitively regulated by their own NMDA-type glutamate receptor during a short, critical period" (Tashiro et
+   al. 2006 [A]); olfactory bulb: only the days 14 to 28 count, and half die between days 15 and 45 with births
+   unchanged (Yamaguchi & Mori 2005 [A]; Petreanu & Alvarez-Buylla 2002 [A]); zebrafish tectum: the first five
+   days (Hall & Tropepe 2018 [F]). *Strong.*
+6. **Birth where a circuit is overloaded or failing: not found.** Births answer death nearby (the songbird replaces
+   only the kind that is replaceable: Scharff et al. 2000 [A]), injury and inflammation (Kyritsis et al. 2012
+   [A]), running (van Praag et al. 1999 [A]); learning selects among cells already born. High local activity
+   keeps stem cells quiet (rule 3). *Weak, and against a "demand" signal.*
+7. **A newborn neuron is excited by the activity around it, and wires to what it touches and fires with.** In the
+   young neuron GABA excites; made to inhibit, there are "marked defects in their synapse formation and dendritic
+   development" (Ge et al. 2006 [A]); the tectal newborn ends with "spontaneous correlated activity with
+   neighboring functionally mature neurons", and poorly without the eye (Boulanger-Weill et al. 2017 [A]); in the
+   worm "the larger the physical contact, the greater the probability of a new connection" (Witvliet et al. 2021
+   [F]). *Moderate.*
+8. **The motor order (fast first, slow later) looks like a fixed programme**; activity shapes the dendrites
+   afterwards ("genetic reduction of activity inverts this map", Kishore & Fetcho 2013 [A]); whether activity
+   changes the order has not been tested. *Weak, untested.*
+**Fixed in the animals, so far as known**: where the germinal zones sit, the order of the cell types, a class's
+identity. **Decided where the cell is**: when a progenitor leaves the cycle (1 to 3), whether the neuron lives (4,
+5), its synapses and tuning (7). **Not shown anywhere**: a neuron born because a circuit needs one.
+
+## 5. The first probe, restated on local rules alone (2026-12-12; a design, nothing built; statements come when the code it touches has been read)
+
+*Where*: the eye's map, where the rules are best supported (1, 2, 3, 5, 7 are all from tecta and the like). The
+motors' pools wait: there the order is the animal's fixed programme (8), and Kris's direction is not to copy a
+programme.
+*Given* (as the animals' are fixed): that a sheet has a germinal zone at its rim; the kinds of cell; the rules
+below and their numbers, set once. *Not given*: which sites are born, when, how many, which live.
+- **The sheet at birth**: a patch of living sites at the middle of the eye's window (how many is the species'
+  baseline: mine to set once, stated with the build). Every place beside a living site holds a progenitor.
+- **Rule 1 and 3 together, at a progenitor**: it is excited by the afferent activity at its own place (what the
+  camera's points there see change) and held back by the activity of the grown sites it touches (their brake).
+  Where things happen and no grown site yet answers them, it commits; where the grown sites already answer, it
+  stays a progenitor.
+- **Rule 2**: when it commits, the progenitors touching it are held back for a while.
+- **Rule 7, the newborn site**: it has none of its input points yet. The activity of its neighbours excites it
+  (as GABA does the young neuron); whenever it is so excited while one of the camera's points in its reach is
+  active, that point becomes its own. Its answer to sight grows with the points it holds: silent, then weak, then
+  whole, and only if the eye feeds it. Its synapses onto the eye's command begin as its neighbours' (a contact
+  makes a connection) and are then taught as any site's.
+- **Rule 5**: a young site that is not driven through its own points within its window dies, and its place holds
+  a progenitor again.
+- Rule 4 (the target's limited supply) is left for the motors; rule 6 has no source and is not used.
+*What it can show, each of which can fail*: the sheet grows from the middle toward where things happen and stops
+where nothing does; fewer sites than the full window, placed by the life it led; the ability to look at a voice
+in the dark no worse than the head born whole; and, at sizes where the head born whole does not learn in a life
+(the paper's 2,740 and 6,004 units), whether a sheet that grows keeps what the small one learned. Where the
+grown sheet departs from the fish's (rings at the margin whatever the fish sees), that is reported as it is.
+*A measure of smoothness, written before any of this is built* (Kris's question): (a) the landing error of the
+first saccade to a voice, in degrees, and the number of saccades until the gaze is within 5 degrees; (b) the
+gaze's wander while it rests on the talking target (the spread of its error over the rest, in degrees); for the
+hunter (c) the spread of the advance made against the advance asked, by size of the advance, and (d) flights for
+each prey. These are read on the heads as they stand first, so that there is something to be smoother than.
