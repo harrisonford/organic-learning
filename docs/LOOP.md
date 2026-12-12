@@ -6270,3 +6270,13 @@ Still Kris's own:
   Its statement goes into docs/PAPER_DATA_V2.md with the read of the ten, before it runs. Health: all healthy;
   7.0 GB available; the guard has stopped nothing. No inbox change.
   **Next**: read 132; the real rooms into the paper, with what makes a life weak.
+- 2026-12-12 07:00 **The weak real-room lives: a diagnostic stated and readied.** 132: five lives left (s14, s15),
+  ending near 08:15; 25 whole, no traceback. The real rooms: s7 whole (dark 0.38, control 0.08; eight lives whole:
+  above control in eight, above twice it in six; not judged), s8 runs, s9 ends near 08:25; the unit's own memory
+  peaks at 2.15 GB. *Stated before it runs* (docs/PAPER_DATA_V2.md, "Real rooms: what a weak life is"): the lives
+  of s2, s3 (weak) and s4, s5 (strong) lived again, the adults kept, each examined in the dark recording by
+  recording in the four test sets; the check is each life's own dark score to the third digit; I hold "the
+  recordings more than the head" at two to one. out/tmp/diag_real_weak.py (a smoke mode added and run:
+  `organic-realweak-smoke`), out/tmp/realweak_go.sh (waits for the real rooms and 132's lives, then two replicas
+  at a time, cap 4.5 GB each). Health: all healthy; 8.0 GB available; the guard has stopped nothing. No inbox change.
+  **Next**: read 132; the ten real-room lives into the paper; the weak-life diagnostic.

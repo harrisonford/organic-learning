@@ -423,3 +423,22 @@ of the plug changes in one place: no life of ten is back within 0.05 at 60 minut
 three", against the dark's 0.46), and with levels alone at 120 minutes one life of three is most of the way back
 (0.41 from 0.49), none fully. The paper says so now. One life of the ten (s33) is weak from birth (0.23 with both
 senses, 0.19 in the dark) and is kept.
+
+**Real rooms: what a weak life is (stated 06:59, 2026-12-12, before it runs; eight of the ten lives seen).** Of the
+eight lives whole so far, two are weak in the dark (s2 0.16, s3 0.15) and six are at 0.31 to 0.45. The two are not
+alike in the course of the sound's map (s3: its correlation with the speaker's side stays near -0.1 over the forty
+recordings while the side itself is right 0.77 to 0.85 of the time; s2: 0.5), and each life is examined in its own
+eight recordings of the 156. So a weak life may be a weak head or eight hard recordings. *The diagnostic*
+(out/tmp/diag_real_weak.py, rows in out/tmp/diag_real_weak.jsonl): the lives of s2, s3 (weak) and s4, s5 (strong)
+lived again and the adults kept; each adult examined with the camera dark, recording by recording, in the four
+lives' test sets (a recording that was among an adult's forty is marked and left out of its sums).
+*Stated:*
+1. The check of the build: each adult's pooled score in its own eight recordings is its life's own dark score to the
+   third digit (0.162, 0.149, 0.446, 0.425). If not, the replica is not the life and nothing else is read.
+2. It is the recordings more than the head (I hold this at two to one): the strong adults score under 0.25 in each
+   weak life's test set, and the weak adults score above 0.30 in each strong life's test set.
+3. Read, no direction stated: the score recording by recording (how far apart the 32 recordings are, and whether the
+   hard ones share a room).
+If 2 holds, the paper says that the real rooms' score depends on which eight recordings a life is examined in, and
+gives the adults examined on each other's sets; if it fails toward the head, the paper says two lives of ten did not
+learn the map in forty recordings, and the next thing is to give them more recordings (stated then).
