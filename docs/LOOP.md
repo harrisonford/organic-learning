@@ -6308,3 +6308,19 @@ Still Kris's own:
   copepod's escape threshold, whether the approach is tuned by experience (for section 135, before anything is
   built). 133: two lives started by 07:22, the rest follow two minutes apart as memory allows. Waiters: the real
   rooms' end (then read the ten), 133's end, 134's end.
+- 2026-12-12 07:51 **134 and 136 read; 135 (literature) recorded; 137 built as a record and running.** *134* (three
+  adults, sixteen minutes each): 168 flights of 183 at an approach bout (holds); only 0.42 of them begin at 0.5 to
+  0.7 m (fails): **0.38 begin with the prey already within reach**, where the strike is released one time in two
+  and the 3 to 5 cm approach bout made otherwise loses the prey seven times in ten. The release is low because
+  **half of the two eyes' near reads are false** (55 of 104; the prey a median 1.9 m away), which holds the near
+  cells' synapses near a half. My reckoning that a tenth's stride is safe down to 0.55 m was wrong. *135*
+  (literature): the stride of a tenth is Bolton's number already; what experience changes in the larva is the
+  strike, not the approach; a stride learned from each bout's end has no source and is not built. *136* (the
+  one-hill test on the binocular row): **all three statements fail**; a false near read is one hill too, only a
+  low one (10.5 against 38.5). *137* (stated before it runs): binocular cells fed by each eye's size cells instead
+  of its darkness (Gebhardt 2019; Preuss 2014), built as a record only (`binoc["prey_row"]`,
+  `_binoc_prey_row` in organic/gaze_head.py; the default path's check passes to the last digit and the two-eyed
+  hunter's first room of 134 is unchanged; the file before the build: out/tmp/gaze_head.before137.py);
+  `organic-diag137`, out/tmp/diag_137.jsonl, reader out/tmp/read_137.py; a waiter is armed. 133: ten lives started
+  by 07:38, the rest as memory allows. The real rooms' last life ends near 08:25. 6.9 GB available; the guard has
+  stopped nothing; no inbox change. **Next**: read 137; the ten real-room lives into the paper; read 133.

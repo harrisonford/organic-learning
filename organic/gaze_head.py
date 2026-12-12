@@ -600,9 +600,10 @@ class GazeHead:
         az_, el_, zone_ = bn_["grid"]
         pw_ = self.prev_win
         th_, ph_ = pw_[0] + float(loc[0]), pw_[1] + float(loc[1])
-        D_ = []
+        D_, I_ = [], []
         for side_ in (1.0, -1.0):
             img_ = room.look_from(side_, bn_["half"])
+            I_.append(img_)
             v_, in_ = room.sample(img_, (az_ + th_).ravel(), (el_ + ph_).ravel(), smooth=True, mask=True)
             v_, in_ = v_.reshape(az_.shape).astype(np.float64), in_.reshape(az_.shape)
             D_.append(np.where(in_, np.maximum(0.0, float(np.median(img_)) - v_), 0.0))
@@ -611,6 +612,8 @@ class GazeHead:
             s_ = int(round(float(a_) / 0.25))
             # the left eye sees the place shifted to the right by the half-disparity, the right eye to the left
             ans_.append(float((np.roll(D_[0], s_, axis=1)[:, zone_] * np.roll(D_[1], -s_, axis=1)[:, zone_]).sum()))
+        if bn_.get("prey_row"):  # (section 137) a record for reading; nothing uses it
+            bn_["ans2"] = self._binoc_prey_row(room, th_, ph_, I_)
         k_ = int(np.argmax(ans_))
         bn_["ans"] = ans_  # a record for reading; nothing uses it
         bn_["asked"] = bn_.get("asked", 0) + 1
@@ -618,6 +621,51 @@ class GazeHead:
             return
         bn_["read"] = bn_.get("read", 0) + 1
         bn_["k"], bn_["last"] = k_, float(bn_["half"] / np.tan(np.radians(float(bn_["alpha"][k_]))))
+
+    def _binoc_prey_row(self, room, th_, ph_, I_):
+        """(2026-12-12; docs/RESEARCH_LADDER_PREY.md sections 134, 136, 137) The binocular cells' row when what they join
+        is each eye's size cells and not its darkness. The cells that join the larva's two tecta are driven by what the
+        tectum's prey cells are driven by (a small spot: Gebhardt et al. 2019; Bianco et al. 2011; Preuss et al. 2014),
+        and two eyes' darkness also meets where no small thing is (wide dark furniture to both sides of a light place:
+        half of the near reads were false, section 134). Each eye's picture goes through the sheet of off-centre
+        centre-surround cells of `_size_stride` (the same eight sizes; the frame read at half a degree), each answer
+        kept where it is above nothing; a binocular cell at one disparity is the left eye's cell at the place shifted one
+        way times the right eye's cell *of the same size* at the place shifted the other way, summed over the sizes and
+        over the zone of 4.5 degrees around the place. Given: all of it. Returns the 22 answers."""
+        from scipy.signal import fftconvolve
+        bn_ = self.trunk["binoc"]
+        if bn_.get("pgrid") is None:
+            r_ = (self.trunk.get("size") or {}).get("r")
+            r_ = 1.0 * np.sqrt(2.0) ** np.arange(8) if r_ is None else np.asarray(r_, float)
+            ax_, ay_ = np.arange(-36.0, 36.0 + 1e-9, 0.5), np.arange(-27.0, 27.0 + 1e-9, 0.5)
+            px_, py_ = np.meshgrid(ax_, ay_)
+            kr_ = np.arange(-2 * r_[-1], 2 * r_[-1] + 1e-9, 0.5)
+            kx_, ky_ = np.meshgrid(kr_, kr_)
+            kd_ = np.hypot(kx_, ky_)
+            bn_["pgrid"] = (px_, py_, [(kd_ <= r).astype(np.float64) for r in r_], [((kd_ > r) & (kd_ <= 2.0 * r)).astype(np.float64) for r in r_],
+                            np.abs(ay_) <= 4.5, np.abs(ax_) <= 4.5)
+        px_, py_, KD_, KR_, rows_, zone_ = bn_["pgrid"]
+        S_ = []
+        for img_ in I_:
+            v_, in_ = room.sample(img_, (px_ + th_).ravel(), (py_ + ph_).ravel(), smooth=True, mask=True)
+            v_, m_ = v_.reshape(px_.shape).astype(np.float64), in_.reshape(px_.shape).astype(np.float64)
+            s_ = []
+            for q in range(len(KD_)):
+                dn_, dc_ = fftconvolve(v_ * m_, KD_[q], mode="same"), fftconvolve(m_, KD_[q], mode="same")
+                rn_, rc_ = fftconvolve(v_ * m_, KR_[q], mode="same"), fftconvolve(m_, KR_[q], mode="same")
+                a_ = np.where((dc_ > 0.5) & (rc_ > 0.5), rn_ / np.maximum(rc_, 1e-9) - dn_ / np.maximum(dc_, 1e-9), 0.0)
+                s_.append(np.maximum(0.0, a_)[rows_])
+            S_.append(s_)
+        ans_ = []
+        for a_ in bn_["alpha"]:
+            n_ = int(np.floor(float(a_) / 0.5)); f_ = float(a_) / 0.5 - n_  # the shift falls between two samples: the two blended
+            tot_ = 0.0
+            for q in range(len(KD_)):
+                l_ = (1.0 - f_) * np.roll(S_[0][q], n_, axis=1)[:, zone_] + f_ * np.roll(S_[0][q], n_ + 1, axis=1)[:, zone_]
+                r2_ = (1.0 - f_) * np.roll(S_[1][q], -n_, axis=1)[:, zone_] + f_ * np.roll(S_[1][q], -n_ - 1, axis=1)[:, zone_]
+                tot_ += float((l_ * r2_).sum())
+            ans_.append(tot_)
+        return ans_
 
     def _near_read(self):
         """(section 107) The near cells read as the map is: the strongest stands out above four times their median and a

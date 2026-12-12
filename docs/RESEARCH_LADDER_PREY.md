@@ -8148,3 +8148,50 @@ fresh rooms, out/tmp/diag_136.jsonl). *Stated:*
 If 1 to 3 hold, the test is built as an option and checked on other adults before any life (stated then). If 2
 fails, the rows are looked at for what does tell a false read (and the pictures again), and nothing is built on
 this.
+
+### 136 read (07:50): all three fail; a false near read is one hill too, only a low one
+
+Three adults, sixteen minutes each (out/tmp/diag_136.jsonl, out/tmp/read_136.py): 1,241 place-called bouts with a
+row, 848 read; 52 true near reads, 47 false near reads (again half), 384 true reads of the approach.
+1. **Fails**: in true near reads the winner is above four times the row's median in 34 of 52 (0.65; stated 0.9).
+2. **Fails**: in false near reads, in 27 of 47 (0.57; stated under 0.3).
+3. **Fails**: in true reads of the approach, 209 of 384 (0.54; stated 0.8).
+**My thought was wrong.** A false near read is not a row that is high all along: it is one hill at the nearest
+cells (the row as a share of its peak, medians far to near: 0.03 to 0.05 over the far twelve cells, then 0.27,
+0.29, 0.51, 0.58, 0.63, 0.68, 0.74, 0.59), and a true near read's hill is as wide (five or six cells above half
+the peak in both). So the darkness of the two eyes meets some 15 to 19 degrees to either side of a light place:
+dark things on both sides of it, not one wide dark thing at it. What does differ is the height: the winner's
+answer is 25 to 87 (median 38.5) in true near reads and 4 to 25 (median 10.5) in false ones (10th to 90th
+centiles); true reads of the approach 14 to 47, true far reads 5 to 21. A true near thing is large in both eyes.
+The one-hill test is not built. A floor that rises with nearness would be a number fitted to these rows; what the
+animal has instead is that the cells joining the two eyes are fed by prey cells, which answer to a small dark
+thing on a lighter ground and not to darkness (section 137).
+
+## 137. Binocular cells fed by each eye's size cells: the row read beside the present one (2026-12-12 07:50; a diagnostic, before it runs)
+
+*From its source*: the cells that join the larva's two tecta answer to prey in the strike zone (Gebhardt et al.
+2019), and the tectum's input there is sorted by size (Preuss et al. 2014; Bianco et al. 2011). The hunter's
+binocular cells (130) join the two eyes' *darkness*, which was the simplest thing that could be drawn, and 134
+and 136 show its cost. *The candidate*: each eye's picture goes first through the sheet of off-centre
+centre-surround cells the hunter already has (the eight sizes of 108 and 111); a binocular cell is the left eye's
+cell at the place shifted one way times the right eye's cell of the same size shifted the other way, summed over
+sizes and over the 4.5 degree zone (`_binoc_prey_row` in organic/gaze_head.py; given, nothing learned). Dark
+things to both sides of a light place answer little in such cells unless each is itself a spot of one size on a
+lighter ground.
+*Built as a record only* (`binoc["prey_row"]`: the row is kept beside the present one and nothing uses it). The
+default path's check passes after the build (out/tmp/same107.py, to the last digit) and the two-eyed hunter's
+first room of 134 is the same to the last number.
+*The diagnostic* (out/tmp/diag_137.py: 136's with both rows kept; adults s6, s7, s8; fresh rooms;
+out/tmp/diag_137.jsonl). The new row's winner is read with no floor here. *Stated:*
+1. Where the present cells read falsely near (read under 0.5 m, the prey at 0.6 m or beyond), the new row's
+   winner means a distance under 0.5 m in fewer than three of ten.
+2. Where the present cells read truly near (read under 0.5 m, the prey under 0.6 m), the new row's winner is
+   within a factor 1.25 of the true distance in at least nine of ten.
+3. Where the prey is at 0.6 to 1.5 m and the present cells are within a factor 1.25, the new row's winner is too
+   in at least eight of ten.
+4. Read: of all bouts where the new row's winner means under 0.5 m, the share with the prey truly under 0.6 m
+   (now a half); the new row's height in true and false reads (whether a floor is needed, and where the true
+   reads' own heights would put it); the spread of true distance at a reading.
+If 1 to 3 hold, the new cells become an option (`cells: "prey"`), with a floor set once at a tenth of the median
+height of the true reads here, and are checked on other adults (s9 to s11) before any life. If they fail, the
+pictures at false reads are drawn before anything else.
