@@ -8028,3 +8028,28 @@ set (`HUNT_ROOM_SHIFT=9400`); two kinds (out/tmp/hunt41.sh, out/bench/orient_hun
    for more than five minutes), travel and bumps, section 83's marks.
 Nothing here decides whether two eyes stay (they do: 132). If 1 fails, it is said beside the standard, and why is
 looked for (the floor of 3 leaves some bouts unread, where the size cells give the stride).
+
+## 134. Where the prey still gets away from the hunter with two eyes and the learned call (2026-12-12 07:23; a diagnostic, before it runs)
+
+132: with two eyes and the learned call the prey takes flight five times for each time it is eaten, and the chase
+costs the store. 131's diagnostic (two eyes, the given call) had 126 flights of 145 at the hunter's own approach
+bout, begun at a median 0.59 m with a tenth of the distance as the stride. *The reckoning now, written before the
+run*: the prey goes when what closes in 0.3 s is more than 0.49 x (distance after)^3 metres: 0.123 m at 0.63 m,
+0.091 at 0.57, 0.069 at 0.52, 0.051 at 0.47. A stride of 0.105 of the distance read stays under that down to
+about 0.55 m, where it is at the line (a tenth more from the body's own noise or the prey's own movement, and it
+goes); and a bout the two eyes do not read takes the size cells' stride.
+*The diagnostic* (out/tmp/diag_134.py, rows in out/tmp/diag_134.jsonl): the kept adults s6, s7, s8 with the
+strike synapses their own four-hour lives in the fleeing world ended with (132, `two_learned`), nothing learning,
+four fresh rooms of four minutes each; a row for every bout of the body (the prey's distance when it begins, the
+advance asked, whether a place called it, whether the two eyes read a distance, whether it is a strike, and
+whether the prey takes flight or is caught before the next bout), and one for every flight with the body at rest.
+*Stated:*
+1. At least two flights in three come at an approach bout of the hunter's own (not a strike, not at rest).
+2. Of those, at least half begin with the prey between 0.5 and 0.7 m.
+3. Between 0.5 and 0.9 m, a bout the two eyes did not read ends in a flight more often than a bout they read.
+   (I do not know how many bouts go unread; if under one in ten, this is not read.)
+4. Read: the chance of a flight by the distance at the bout's start and by the advance asked (a table), the
+   strikes (from where, and the share that catch), travel and bumps a minute beside 132's.
+What it is for: if the flights sit at the last approach bout, the next thing is the stride near the prey, learned
+from each bout's own end (the prey nearer, or gone), as the strike's call is learned from each strike's end; its
+source in the animal is looked up before it is built (section 135).

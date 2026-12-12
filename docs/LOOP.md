@@ -6300,3 +6300,11 @@ Still Kris's own:
   **Running**: 133's lives, the real rooms (s9), the launchers and the guard. **Next**: the ten real-room lives
   into the paper; the weak-life diagnostic; read 133; then where the prey still gets away with the learned call
   (a diagnostic) and what the chase to the floor's edge costs.
+- 2026-12-12 07:24 **134 stated and started; a literature search out.** *134* (a diagnostic, stated before it runs:
+  RESEARCH_LADDER_PREY.md): where the prey still takes flight from the hunter with two eyes and the learned call;
+  the kept adults s6..s8 with their own lives' strike synapses, every bout a row (`organic-diag134`,
+  out/tmp/diag_134.py, out/tmp/diag_134.jsonl, reader out/tmp/read_134.py; a waiter is armed). *Literature* (an
+  agent, generic queries, no memory writes): how bout-swimming larvae set their approach near the prey, the
+  copepod's escape threshold, whether the approach is tuned by experience (for section 135, before anything is
+  built). 133: two lives started by 07:22, the rest follow two minutes apart as memory allows. Waiters: the real
+  rooms' end (then read the ten), 133's end, 134's end.
