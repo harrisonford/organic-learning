@@ -6387,3 +6387,6 @@ Still Kris's own:
   `organic-realmore-go` (out/tmp/realmore_go.sh) waits for the lives' launcher to have started everything and for
   5 GB available, then runs `organic-realmore-s3`, `-s2`, `-s4` one after another (cap 3 GB); a waiter is armed.
   Running: 140's ten lives, 133's last ten (three started by 10:30), `organic-guard44`. 7.1 GB available.
+- 2026-12-12 10:50 Waiting. All of 140's and 133's lives are started (the last at 10:44; twenty run); no traceback;
+  no guard has stopped anything; 5.9 GB available (it falls as the young lives grow; the lives-on diagnostic
+  starts only with 5 GB available; 140's first lives end near 11:30). All healthy; no inbox change.
