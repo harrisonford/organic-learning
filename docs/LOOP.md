@@ -6137,3 +6137,16 @@ Still Kris's own:
   ran with both senses under a text that said "in the dark"; the rest are as labelled. The silenced-cells probe
   (experiments/orient_plug_silenced.py) is in the dark, and the paper now says so beside its numbers (draft and
   Doc; one guarded insert; to be confirmed "ops needed 0" at the next read).
+- 2026-12-11 22:25 **123 read; 127 stated and running; the real rooms started again.** *123* (twenty four-hour lives,
+  none lost): **both statements hold**. The learned call sits one size cell lower with the smaller prey (the 5.7
+  degree cell 0.58 to 0.88 in ten of ten; the 4 degree cell above 0.2 in nine; the 11.3 degree cell down to 0.13 to
+  0.39), there by the first hour; over four hours it eats a little more than the given call (median 201 against
+  194.5; more in seven adults of ten, the number asked; p = 0.016) with half again the strikes. The given call
+  did not starve as I had reasoned (it waits for 0.37 m, not 0.3, and the strides bring the hunter there).
+  *127* (statements first): the larger prey (`PREY_SIZE=1.5`), the same adults and rooms, `given` beside
+  `learned`, four hours (`organic-hunt39-<given|learned>-s6..15` started by `organic-hunt39-go` at 3.8 GB free,
+  two minutes apart, log out/tmp/hunt39_go.log; `organic-guard40` stops the last-started under 2.3 GB, log
+  out/tmp/guard40.log; a waiter is armed). *Paper*: the real rooms s4..s9 run again from their start
+  (`organic-real-std4c-b`, out/tmp/real7b.sh, 3 GB cap; the stopped half-life's log kept as
+  orient_gaze_starss_std4c_s4.stopped.log). **Next**: read 127, then decide the standard strike call; the real
+  rooms into the paper as they end; then the prey that flees with the learned call.

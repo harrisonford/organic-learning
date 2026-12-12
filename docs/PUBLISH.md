@@ -1519,3 +1519,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   waiting half the time), the rule would leave the sound at 0.36 to 0.41 of sight's say, and no long lives were
   run. **May be said**: the half say is the balance of two numbers set by hand (the lesson's rate and the drift's
   time), which are now being set from what is known of extinction and recovery in animals.
+- **2026-12-11 22:25 (prey record 123).** *Stage 2a, a prey of another size.* **May be said**: told nothing of reach,
+  the hunter finds which sizes catch in the world it lives in; with a prey two thirds the size its strike call
+  sits one size cell lower than with the standard prey, within the hour, in ten adults of ten, and over four hours
+  it eats a little more than the hunter with the given call (median 201 prey against 194.5; more in seven of ten,
+  the same in two; p = 0.016). **With its cost**: half again as many strikes (0.44 catch against 0.68). **Not to be
+  said**: that the given call fails with a smaller prey (it loses little: 48 prey an hour against 56 in the
+  standard world), or that the learned call is the hunter's standard (decided after the larger prey, section 127).

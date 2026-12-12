@@ -7693,3 +7693,56 @@ al. 2019, Cell 178:60-75, in part). No source opened tested whether a new event 
 costs strikes and walking, not prey. Open, in this order if taken up again: the drift's hour from the bee (with
 125's gate, both stated before a run, both worlds, four hours and more); a worth that tells "when" from "where".
 The loop goes back to the hunter's larger failures: 123's read, the prey of other sizes, the prey that flees.
+
+### 123 read (22:24): the learned call follows the prey's size and eats a little more; the given call did not starve
+
+Ten adults, four hours, a prey two thirds the size, `given` beside `learned` (out/bench/orient_hunt37.jsonl; twenty
+lives, none lost, no traceback, the guard stopped none of them).
+1. **Holds, seven of ten** (seven were asked): over the four hours `learned` ate 191 to 218 prey (median 201) and
+   `given` 185 to 208 (median 194.5); more in seven adults, the same in two, three fewer in one (p = 0.016,
+   two-sided, signed rank). The gain is small: some 3%.
+2. **Holds**: in `learned` the 5.7 degree cell's synapse ends at 0.58 to 0.88, above 0.5 in ten of ten (the
+   standard world: 0.16 to 0.50); the 4 degree cell's at 0.12 to 0.65, above 0.2 in nine of ten (the standard
+   world: 0.05 to 0.14). The 11.3 degree cell's fell to 0.13 to 0.39 (the standard world: 0.44 to 0.73): **the
+   call moved one cell toward the small sizes, as the smaller prey asks.** Medians by cell at four hours (1 to 11.3
+   degrees): 0.05, 0.05, 0.05, 0.05, 0.51, 0.68, 0.66, 0.26; they are there by the first hour (0.47, 0.72, 0.62,
+   0.43 for the four largest).
+3. *Read.*
+   - *Hour by hour* (median prey an hour): `given` 53.5, 43, then 46.5 an hour over the last two; `learned` 53.5,
+     50, 49.5. The standard world: 56 to 57.
+   - *Strikes*: `given` 266 to 309, of which 0.66 to 0.74 catch; `learned` 434 to 500, of which 0.42 to 0.46
+     catch. By cell in `learned`, pooled (made; caught; share): 354, 285, 283, 316, 1,081, 1,126, 789, 338; 18, 4,
+     3, 4, 570, 783, 549, 109; 0.05, 0.01, 0.01, 0.01, **0.53, 0.70, 0.70**, 0.32.
+   - *The store* at four hours: `given` 0.48 to 0.89 (median 0.79), `learned` 0.53 to 0.97 (median 0.81); none
+     empty a minute. Bumps a median 939 against 746, travel 726 m against 655.
+   - Kept in both: the neck-alone reflex 0.85 to 0.96, the eye's model 0.91 to 0.96, no hold on nothing above 1.7 s.
+**Where my reasoning was wrong.** I had written that the given call "waits for a prey within some 0.3 m, where the
+room's moving prey barely comes". It waits for a prey within some 0.37 m (the innate meaning reads the small prey
+half again as far as it is), and the hunter's own strides bring it there: the given call lost little (48 prey an
+hour against 56 in the standard world, a store that holds). So statement 1 held by the margin it was set at, and
+not for the reason I gave.
+**What it says.** Told nothing of reach, the hunter finds which sizes catch in the world it lives in: with the
+standard prey the 8 degree cell, with the smaller prey one cell down, within the hour and in every adult. It eats
+as much as the hunter that was told (122) or a little more (here), and pays in strikes (half again as many to
+twice). The given call is right for one prey size by construction and near enough for this one. The larger prey
+(section 127) is the other side.
+
+## 127. A larger prey: the given call beside the learned (2026-12-11 22:24; before any run)
+
+The other side of 123: `PREY_SIZE=1.5` (a radius of 0.09 m). Each distance now shows a size some one cell larger.
+A strike catches from 0.57 m or nearer (its advance of 0.3 m and contact at 0.27 m). The given call reads this prey
+at two thirds of its distance, so it strikes from up to some 0.8 m, and a strike from 0.57 to 0.8 m ends short.
+Its strides are shorter too (the stride follows the distance read). The learned call is born knowing nothing.
+The same ten adults, rooms and exams as 123 (`HUNT_ROOM_SHIFT=8600`, four hours, both senses;
+out/tmp/hunt37.sh with 1.5, started by out/tmp/hunt39_go.sh as `organic-hunt39-<given|learned>-s6..15`;
+out/bench/orient_hunt37.jsonl, kinds `given_x1.5` and `learned_x1.5`).
+*Stated before any run:*
+1. Over the four hours `learned` eats more than `given` in at least seven adults of ten. I hold this at about
+   even: a strike that ends short leaves the hunter nearer, and the next one may catch (123 taught me that the
+   given call loses less than I reckon).
+2. In `given` under 0.6 of the strikes catch in at least eight of ten (the standard world: 0.69; the smaller
+   prey: 0.66 to 0.74).
+3. In `learned` the 11.3 degree cell's synapse ends above 0.5 in at least eight of ten; the 8 degree cell's ends
+   under 0.5 in at least seven (the standard world: 0.65 to 0.87); the 5.7 degree cell's under 0.2 in at least eight.
+4. Read: prey eaten hour by hour, strikes by cell, the store, section 83's statements.
+After this read: whether the learned call becomes the hunter's standard (122, 123 and this together).
