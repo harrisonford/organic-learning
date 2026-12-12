@@ -6561,3 +6561,8 @@ Still Kris's own:
   for the letter's size, the glow and the point's size, and a legend of the sixteen parts that highlights the
   one touched. The design chosen there goes back into experiments/orient_hunt_film_brain.py afterwards. The
   page's script was checked to parse; it was not looked at rendered (no preview in this session).
+- 2026-12-12 19:38 **Neurogenesis 6 read**: on thirty kept adults of 64 to 756 units, born whole, more sites do not
+  make the gaze finer (error at rest 6 to 7 degrees, wander 4 to 6, four saccades to come within 5 degrees, at
+  every size from 84 up); the 64-unit head does not reach the talker (holds); my "first landing" measure could
+  not tell (the talker usually begins outside the eye's orbit) and is dropped. Recorded in
+  docs/RESEARCH_NEUROGENESIS.md. This is the line a grown head has to be smoother than.

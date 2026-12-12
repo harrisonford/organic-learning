@@ -281,3 +281,34 @@ one minute each with learning on, end in the same state to the last digit as bef
 (out/tmp/same_stage1.py: neck, eye, the sums of the eye's map, the sound's map and the reflex, the saccades made);
 the hunter's default path the same (out/tmp/same107.py). The files before: out/tmp/orient.before_alive.py,
 out/tmp/gaze_head.before_alive.py.
+
+### 6 read (19:38): born whole, a head with more sites is not finer; one of my measures could not tell
+
+Thirty adults (five a size), two rooms of two minutes, no traceback (out/bench/orient_gaze_smooth.jsonl). Medians
+of five adults, camera dark (both senses in brackets):
+
+| units | sites | gaze on the talker | comes within 15 deg (share of episodes) | within 5 deg | seconds to 5 deg | saccades to 5 deg | wander at rest, deg | error at rest, deg |
+|---|---|---|---|---|---|---|---|---|
+| 64 | 8 | 0.08 (0.09) | 0.11 (0.09) | 0.04 (0.07) | 1.85 | 0.5 | 2.6 (4.6) | 7.5 (8.2) |
+| 84 | 24 | 0.29 (0.24) | 0.47 (0.41) | 0.38 (0.35) | 1.70 | 4 | 3.4 (2.6) | 7.1 (7.9) |
+| 108 | 40 | 0.39 (0.41) | 0.51 (0.53) | 0.50 (0.47) | 1.50 | 4 | 6.2 (5.0) | 5.6 (5.3) |
+| 172 | 96 | 0.35 (0.35) | 0.53 (0.51) | 0.42 (0.49) | 1.90 | 5 | 4.4 (3.7) | 7.4 (6.2) |
+| 244 | 160 | 0.36 (0.39) | 0.51 (0.58) | 0.42 (0.49) | 1.70 | 4 | 5.9 (5.7) | 6.7 (5.5) |
+| 756 | 640 | 0.38 (0.43) | 0.60 (0.62) | 0.49 (0.53) | 1.43 | 4 | 4.4 (4.0) | 6.9 (6.1) |
+
+1. **In substance as expected; as worded it fails on one number.** From 172 to 756 units the error at rest is 7.4,
+   6.7, 6.9 degrees (within a degree) and the wander 4.4, 5.9, 4.4 (not within a degree of each other, and with no
+   direction). Nothing gets finer with more sites. The largest head comes within 5 degrees a little sooner (1.4 s
+   against 1.7 to 1.9) and a little more often (0.49 against 0.42): a hint, on five adults.
+2. **Holds**: at 64 units the gaze comes within 15 degrees in 0.11 of the episodes.
+3. *Read.* With both senses the same picture. It takes four saccades and a second and a half to two seconds to come
+   within 5 degrees at every size that has the ability.
+**A measure of mine that could not tell**: "where the first saccade lands" came out at 63 to 84 degrees at every
+size. The eye's orbit is 26 degrees and most talkers begin further off than that, so the first saccade's landing
+says where the talker was, not how fine the head is. It is dropped; a landing measure has to be taken only where
+the talker begins inside the orbit (not enough such episodes here).
+**The line to be smoother than** (the standard head, 244 units): at rest on a talker the gaze is 6 to 7 degrees
+off and wanders by 4 to 6; four saccades to come within 5 degrees. The sites are 3.75 degrees apart, the motors
+carry a tenth of noise, and no size of map changes either. So for *this* head the answer to "more neurons, more
+fluid?" is: not by more sites on the map. Where the animals get fineness is in the motor pools (section 2) and in
+how a sheet is grown (sections 4 and 5), and that is where the probes go.
