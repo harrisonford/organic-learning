@@ -1586,3 +1586,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   hours each; ten adults, five and five), with no adult empty for more than five minutes; so two eyes cost
   nothing there and are worth half again the prey where it flees (132). **Not to be said**: that two eyes help in
   the standard world (I expected a little, and there is none).
+- **2026-12-12 13:09 (docs/PAPER_DATA_V2.md, a weak head that lives on).** **May be said**: forty more recordings
+  did not mend the two weak real-room heads (0.149 to 0.157 and 0.162 to 0.204; a strong head 0.446 to 0.473).
+  **With its limits**: one of them rises a little at each examination (0.16, 0.18, 0.20) and was not followed
+  further. **Not to be said**: that a weak real-room life recovers with time, as the simulated room's did.

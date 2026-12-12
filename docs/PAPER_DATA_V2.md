@@ -499,3 +499,12 @@ memory; each life's control is known: 0.144, 0.086, 0.060).
 4. Read: the sound map's correlation with the speaker's side at each examination.
 If a weak head recovers, the paper says so with the number; if neither does, the paper says that forty more
 recordings did not mend them.
+
+**Read 13:09 (2026-12-12): a weak head that lives on** (out/tmp/diag_real_more.jsonl; no traceback).
+1. **The check passes**: as kept, the three adults score 0.149, 0.162 and 0.446.
+2. **Fails** (I had held it at about even): after forty more recordings neither weak head is at 0.25. s3: 0.149,
+   0.181 after twenty, 0.157 after forty (its sound map's correlation with the speaker's side -0.13, -0.07,
+   -0.03: it still has not formed). s2: 0.162, 0.184, 0.204 (its map 0.50, 0.49, 0.71): it rises a little at each
+   examination and is not mended. My guess that s3 would be the one to recover was wrong.
+3. **Holds**: the strong head stays (0.446, 0.489, 0.473).
+The paper says that forty more recordings did not mend the two weak heads (draft and Doc).

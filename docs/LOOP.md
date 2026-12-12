@@ -6420,3 +6420,9 @@ Still Kris's own:
   writes): the larva's J-turn, its forward movement, the bearing at which it turns instead of advancing (for
   section 143, before anything is built). The lives-on diagnostic: s3 0.149 to 0.157, s2 0.162 to 0.204 (neither
   at 0.25), s4 0.446 to 0.489 at twenty more; its last examination to come. 9.7 GB available; all healthy.
+- 2026-12-12 13:10 **A weak real-room head is not mended by forty more recordings; in the paper.** The lives-on
+  diagnostic: the check passes; s3 0.149 to 0.157 and s2 0.162 to 0.204 after forty more (neither at 0.25: my
+  statement, held at about even, fails; s2 rises a little each time); the strong head stays (0.446 to 0.473). One
+  sentence added to the paper's real-rooms paragraph (draft; the Doc updated and read back: no operation needed,
+  no comment, no suggestion). Recorded: PAPER_DATA_V2.md, PUBLISH.md. Running: 141's lives (the launcher starts
+  them two minutes apart), `organic-guard45`; the literature agent for 143.

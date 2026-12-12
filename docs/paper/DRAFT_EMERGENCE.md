@@ -372,9 +372,11 @@ camera dark, is above the control in all ten lives and above twice the control i
 we ran the two weak lives and two strong lives again. Each rerun reproduced its life's score to the third digit. We
 then examined every adult in the test recordings of all four lives, leaving out any recording that the adult had lived
 in. The fault is in the heads. The two weak heads stay low in every set (0.07 to 0.23). The two strong heads score
-0.34 and 0.42 in the first weak life's recordings and 0.21 in the second's, so the second set is also a harder one. We
-do not know why these two lives learned poorly. The recordings come from two sites. Each weak life lived in 16
-recordings of 40 from the second site, and the other eight lives in 12 to 21, so the mix of sites does not explain it.
+0.34 and 0.42 in the first weak life's recordings and 0.21 in the second's, so the second set is also a harder one.
+Living longer did not mend them: after forty more recordings the two weak heads score 0.16 and 0.20, and a strong head
+that also lived forty more stays at 0.47. We do not know why these two lives learned poorly. The recordings come from
+two sites. Each weak life lived in 16 recordings of 40 from the second site, and the other eight lives in 12 to 21, so
+the mix of sites does not explain it.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical axis.
 When the gaze points up or down, a turn of the neck therefore shifts the image by less: by the cosine of the gaze's
