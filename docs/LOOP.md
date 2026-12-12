@@ -6359,3 +6359,7 @@ Still Kris's own:
   `organic-guard43` (stopped by name). Readers written: out/tmp/read_140.py, out/tmp/read_133.py. Waiters: 140's
   end; all lives' end; the weak-life replicas. 6.9 GB available; nothing stopped by a guard; no inbox change.
   **Next**: read 140 (near 13:00); read 133 when its twenty are whole; the weak-life diagnostic into the paper.
+- 2026-12-12 09:25 Waiting. The weak-life diagnostic's first pair is whole and **its build check passes**: the
+  replicas' own dark scores are the lives' to the third digit (s3 0.149, s4 0.446, the same speech steps); s2 and
+  s5 run (near 10:35). 140: five lives started (s6..s10); 133: its first ten end near 09:50 to 10:05. 7.1 GB
+  available; no guard has stopped anything; all healthy; no inbox change.
