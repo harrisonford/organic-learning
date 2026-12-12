@@ -452,3 +452,34 @@ its control (0.149 against 0.144), and its sound map's correlation with the spea
 test recordings, never rose above -0.04 (the other nine end at 0.26 to 0.70). The paper's paragraph, its summary row
 and its limits line now give the ten lives (draft and Doc). What a weak life is: the diagnostic above
 (`organic-realweak-s3` and `-s4` began at 07:5x when the last life ended; then `-s2` and `-s5`).
+
+**Read 10:25 (2026-12-12): what a weak real-room life is** (out/tmp/diag_real_weak.jsonl, 124 rows: four adults in
+31 recordings; logs out/tmp/diag_real_weak_s2..5.log; no traceback; the adults kept in out/heads/real_s2..5.pkl).
+1. **The check passes**: each replica's pooled dark score in its own eight recordings is its life's own (0.162,
+   0.149, 0.446, 0.425, the same speech steps).
+2. **Fails; it is the head** (I had held "the recordings" at two to one). Pooled dark score of each adult in each
+   life's test set, recordings among the adult's own forty left out:
+
+   | adult | set of s2 | set of s3 | set of s4 | set of s5 |
+   |---|---|---|---|---|
+   | s2 (weak) | 0.162 | 0.233 | 0.194 | 0.111 |
+   | s3 (weak) | 0.074 | 0.149 | 0.144 | 0.106 |
+   | s4 (strong) | 0.344 | 0.210 | 0.446 | 0.303 |
+   | s5 (strong) | 0.422 | 0.212 | 0.431 | 0.425 |
+
+   The weak adults are low in every set (0.07 to 0.23), 0.11 to 0.19 in the strong lives' sets (stated: above
+   0.30). The strong adults score 0.34 and 0.42 in s2's set (stated: under 0.25) and 0.21 in s3's. So s2's eight
+   recordings are not hard ones (**the paper said they were: wrong, and corrected**); s3's are harder (a strong
+   head scores half its usual there), and its head is weak besides.
+3. *Read.* Recording by recording (28 with 1,000 speech steps or more) the two strong adults agree (rank
+   correlation +0.91: 0.00 to 0.69 by recording); the weak adults follow neither (-0.08 to +0.08) and each other
+   a little (+0.52). By room the strong adults are best in rooms 2, 6, 7, 9, 13 (0.44 to 0.63) and poorest in
+   rooms 21 and 24 (0.18 to 0.25); s2 is best in rooms 21, 22 and 24 (0.35 to 0.55), where the strong ones are
+   poor. Rooms 21 to 24 are the dataset's second recording site (58 recordings of the 156). The share of a life's
+   forty that comes from that site does not tell a weak life (16 of 40 in both weak lives; 12 to 21 in the eight
+   others; rank correlation with the dark score +0.31).
+**What is known and what is not.** A weak life is a weak head: it carries its low score to recordings other heads
+do well in. Why these two heads learned poorly is not known: s3's sound map never formed (its correlation with
+the speaker's side stays near -0.1), s2's did form (0.5) and suits other recordings than the strong heads' maps
+do. Not the site mix of the forty. *Next, stated before it runs (below)*: whether a weak head recovers by living
+longer, as the simulated room's one poor life did.

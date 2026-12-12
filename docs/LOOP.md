@@ -6370,3 +6370,14 @@ Still Kris's own:
   Waiting: 133's first ten lives whole at 09:47 (not read until the twenty are in); 140: nine lives started, the
   tenth and 133's last ten wait for the weak-life replicas to end (s2 and s5, near 10:40). 6.9 GB available; no
   guard has stopped anything; all healthy; no inbox change.
+- 2026-12-12 10:26 **The weak real-room lives are weak heads: the paper said otherwise and is corrected.** The
+  diagnostic (four replicas, each its life's own dark score to the third digit): the weak adults stay at 0.07 to
+  0.23 in every life's test set; the strong adults score 0.34 and 0.42 in s2's set and 0.21 in s3's. **My
+  statement fails** (I had held "the recordings" at two to one). The paper had said the third life's eight
+  recordings "are the hard ones of the set": wrong; the paragraph, the summary row and the limits line now say
+  what the diagnostic shows (draft; the Doc updated and read back: no operation needed, no comment, no
+  suggestion). Why the two heads learned poorly is not known (not the mix of recording sites in their forty; s3's
+  sound map never formed, s2's formed and suits other recordings than the strong heads'). Recorded:
+  PAPER_DATA_V2.md, PUBLISH.md. The adults are kept (out/heads/real_s2..5.pkl). 140: all ten lives started
+  (the tenth at 10:24); 133's last ten follow. **Next**: whether a weak head recovers by living longer (to be
+  stated; when memory allows); read 140 (near 13:00) and 133.

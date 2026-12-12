@@ -1562,3 +1562,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   new lives holds). **With its limits**: two lives of ten are weak (0.16 and 0.15), one of them barely above its
   control; why is being looked at (the head or the eight recordings it is examined in: a diagnostic is running);
   recordings, not a robot. **Not to be said**: that the weak lives are explained.
+- **2026-12-12 10:25 (docs/PAPER_DATA_V2.md, what a weak real-room life is).** **May be said**: the two weak lives
+  of ten are weak heads, not hard examinations: lived again (to the third digit) and examined in other lives'
+  test recordings they stay at 0.07 to 0.23, while two strong heads score 0.34 and 0.42 in one weak life's
+  recordings and 0.21 in the other's. **Corrected in the paper**: it had said the third life's eight recordings
+  were the hard ones of the set; they are not. **With its limits**: why the two heads learned poorly is not known
+  (not the mix of recording sites in their forty); one of the two test sets is also harder; four adults.
+  **Not to be said**: that a weak life recovers by living longer (not run).
