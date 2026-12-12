@@ -6408,3 +6408,15 @@ Still Kris's own:
   at 132) stands. Recorded: RESEARCH_LADDER_PREY.md ("133 read"), PUBLISH.md, memoize. `organic-guard44` ended by
   itself (no lives left). Running: the lives-on diagnostic (s2, then s4). 
   **Next**: the lives-on read into the paper; the lying buzz again with the drift the literature gives.
+- 2026-12-12 13:06 **141 stated and started; 142 (a reading); a literature search out.** *141* (stated before any
+  run): the standard hunter (two eyes, the learned call) among prey whose buzz lies, four hours, `plain2` and
+  `over2` on the adults and rooms of 121, beside 121's `plain` and `over` (out/tmp/hunt43.sh,
+  out/bench/orient_hunt43.jsonl; `organic-hunt43-go` = out/tmp/hunt43_go.sh, `organic-guard45` =
+  out/tmp/guard45.sh; smoke run clean; reader out/tmp/read_141.py; a waiter is armed). *142* (the rows of 134 and
+  136 to 139 pooled; no new run): half of all flights (318 of 633) begin with the prey within reach; the largest
+  loss there is the body turning toward a prey over 10 degrees off its midline while it steps toward it (232
+  bouts, 151 lose the prey; with an advance under 1 cm 6 of 54, with 3 cm or more 140 of 172). A slip in 134's
+  read set right (the turn asked is half the bearing). *Literature* (an agent, generic queries, no memory
+  writes): the larva's J-turn, its forward movement, the bearing at which it turns instead of advancing (for
+  section 143, before anything is built). The lives-on diagnostic: s3 0.149 to 0.157, s2 0.162 to 0.204 (neither
+  at 0.25), s4 0.446 to 0.489 at twenty more; its last examination to come. 9.7 GB available; all healthy.
