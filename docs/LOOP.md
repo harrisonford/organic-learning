@@ -6494,3 +6494,17 @@ Still Kris's own:
   activity, and the count: 436 with one eye, 458 with two). Sent to Kris; a 6.7 MB copy is in the team's Drive
   folder and the earlier upload is renamed as the earlier version (ids in the local memory note). 141: fifteen
   lives still run. 4.5 GB available; the guard has stopped nothing more.
+- 2026-12-12 17:22 **Kris's direction: the birth and death of neurons are to be part of the model.** On hearing that
+  the hunter's 214 cells beyond the stage-1 head's 244 were added by hand and that no cell is born or dies within
+  a life, he asked: with how many neurons a species is born, how they are made and die (a larval zebrafish, some
+  100,000?), whether more neurons would make the stage-2 or stage-1 robot more fluid, to dare larger structures
+  "if the species is so", and whether C. elegans, fully mapped, serves as a reference. **This goes to the front
+  of the queue** (it is the project's founding idea, and its absence was my departure). Two literature searches
+  out (agents, generic queries, no memory writes): (a) neurons at birth, added and dying, and the rules of adding
+  and surviving, in C. elegans, the larval zebrafish and the fruit fly; (b) whether more neurons make movement
+  smoother or finer, and by what (recruitment by birth order, population codes), with the counter-evidence. The
+  earlier survey (docs/RESEARCH_STRUCTURE.md, 2026-11-28) covers mammals, songbirds and the fly's mushroom body,
+  not these. What this head's own records say on size is told to him as it is (stage 1: the same ability from
+  172 to 756 units, and worse at 2,740 and 6,004 in a life of the same length; smoothness itself was never
+  measured). **Next after the searches**: an organic check and a first probe in which a part is born as a
+  reserve and recruited by use, stated before it runs. The running lives (141, 146) are read as they end.
