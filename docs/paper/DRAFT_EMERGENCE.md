@@ -351,7 +351,7 @@ and most of the recovery happens within ten minutes. Without them, one life of t
 two hours (0.41 from 0.49) and two do not. Over those
 two hours, the share of the map's weight that rests on the level cells falls from 0.63-0.65 to 0.21-0.22. The map
 moves onto the cue that the plug left intact. Silencing one set of cells in copies of the same adult heads shows why
-the immediate loss is the same. Before the plug, the head orients with either set alone (timing cells silenced: 0.35,
+the immediate loss is the same (these examinations are in the dark). Before the plug, the head orients with either set alone (timing cells silenced: 0.35,
 0.39, 0.46; level cells silenced: 0.25, 0.28, 0.37; whole head: 0.37, 0.39, 0.48). Immediately after the plug, the
 head with its level cells silenced is where it was before the plug (0.26, 0.28, 0.35), while the whole head is at its
 control's level (0.10, 0.09, 0.07). The timing cells still point in the correct direction. Our reading is that the

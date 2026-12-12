@@ -6132,3 +6132,8 @@ Still Kris's own:
   fully back in two hours; the summary table's rows). The Doc read with comments first: no comments or suggestions;
   one guarded batch of 48 edits, all after section 1; Doc and draft agree again (ops needed 0). **Next**: 123's
   read; the real rooms s4..s9 again when memory allows.
+- 2026-12-11 21:51 **Paper: the other examinations checked against the code.** Every examination call of
+  experiments/orient_gaze.py read against its label: only the changed bodies (and the plug, which is one of them)
+  ran with both senses under a text that said "in the dark"; the rest are as labelled. The silenced-cells probe
+  (experiments/orient_plug_silenced.py) is in the dark, and the paper now says so beside its numbers (draft and
+  Doc; one guarded insert; to be confirmed "ops needed 0" at the next read).
