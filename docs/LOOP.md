@@ -6489,3 +6489,8 @@ Still Kris's own:
   looked at; the three scenes render in `organic-film3` (out/tmp/film3_go.sh, cap 0.9 GB, waits for 2.9 GB;
   to out/film/stage2/cazador_etapa2_celulas.mp4 and a smaller copy for the Drive). 141: its lives are ending
   (the waiter is armed); 4.1 GB available.
+- 2026-12-12 16:52 **The stage-2 film with the architecture at work is made and delivered.**
+  out/film/stage2/cazador_etapa2_celulas.mp4 (the same three scenes; at the right every cell lit by its own
+  activity, and the count: 436 with one eye, 458 with two). Sent to Kris; a 6.7 MB copy is in the team's Drive
+  folder and the earlier upload is renamed as the earlier version (ids in the local memory note). 141: fifteen
+  lives still run. 4.5 GB available; the guard has stopped nothing more.
