@@ -6468,3 +6468,9 @@ Still Kris's own:
   141 ends**: a new launcher for 146's remaining lives (flee_hold s13..s15, flee_jturn s6..s15, std_hold
   s6..s15) that also holds the number of lives at once to twelve (16 cores, two threads a life) and keeps 0.6 GB
   for a render; read 141.
+- 2026-12-12 15:56 **The stage-2 film is made and delivered.** out/film/stage2/cazador_etapa2.mp4 (three scenes of 95
+  seconds in the same room and start, played at one and a half times the speed: one eye 2 prey and 14 flights; two
+  eyes with the learned call 2 and 6; the J-turn and the hold 2 and 5; the room said as chosen, and that prey
+  caught does not tell the hunters apart in so short a stretch). Sent to Kris; a 5 MB copy is in the team's Drive
+  folder (ids in the local memory note). The render peaked at 0.58 GB. 3.0 GB available; the guard has stopped
+  nothing more.
