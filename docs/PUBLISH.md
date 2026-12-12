@@ -1569,3 +1569,15 @@ organic learner behaves and what each part does, measured honestly, not a score.
   were the hard ones of the set; they are not. **With its limits**: why the two heads learned poorly is not known
   (not the mix of recording sites in their forty); one of the two test sets is also harder; four adults.
   **Not to be said**: that a weak life recovers by living longer (not run).
+- **2026-12-12 12:52 (prey records 134 to 140).** *Stage 2a, why the prey still gets away, and a mechanism that
+  learned well and brought nothing.* **May be said**: with the strike's call learned over cells for a size and a
+  disparity together (9 x 22 synapses, nothing given about the prey's size or the reach), the hunter ends, in ten
+  adults of ten, striking where a spot is near by its two eyes and as large as a prey is there, and those strikes
+  catch nine times in ten (5.7 degrees at 0.52 m: 505 of 551). **And it eats no more** (median 179.5 prey in four
+  hours against 181.5; more in the last two hours in five adults of ten): the statement failed and the option is
+  off. **Also may be said**: where the prey flees, a third of the flights begin with the prey already within
+  reach; half of the two eyes' near reads are false (the gaze at the foot of dark chequered furniture, not on
+  the prey). **Mine, wrong and recorded**: three statements about what tells a false near read (one hill; cells fed
+  by size cells; the size inside that row) failed before the middle eye's size read was found; a wrong name
+  (two size cells for three) set right. **Not to be said**: that pair cells help the hunter; that the remaining
+  loss is understood (the turn that also advances near the prey is a guess from one diagnostic).

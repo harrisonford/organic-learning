@@ -6390,3 +6390,14 @@ Still Kris's own:
 - 2026-12-12 10:50 Waiting. All of 140's and 133's lives are started (the last at 10:44; twenty run); no traceback;
   no guard has stopped anything; 5.9 GB available (it falls as the young lives grow; the lives-on diagnostic
   starts only with 5 GB available; 140's first lives end near 11:30). All healthy; no inbox change.
+- 2026-12-12 12:52 **140 read: the pair cells learn a clean table and the hunter eats the same; the option stays
+  off.** Ten four-hour lives, none lost. Statement 1 fails (last two hours: more than 132's `two_learned` in five
+  adults of ten; 179.5 prey in four hours against 181.5); 2 holds for the large sizes (0.73 to 0.78 in ten of
+  ten) and cannot be read for the small ones (too seldom met); 3 fails (six of ten). The table is what was
+  thought (within reach, size and disparity agreeing: synapses 0.77 to 0.94, nine strikes in ten catch), at the
+  cost of a fifth more strikes. **By the rule stated before the run, `HUNT_STRIKE_PAIR` stays off; the standard
+  is unchanged.** My reading of 134 was too narrow (only 38 of the 84 approach bouts within reach lacked nothing
+  but the call's release). Recorded: RESEARCH_LADDER_PREY.md ("140 read"), PUBLISH.md, memoize. The lives-on
+  diagnostic: s3 did not recover (0.149, 0.181, 0.157); s2 at 0.184 after twenty more; s4 to come. 133's last
+  ten lives end near 13:10. **Next**: read 133; the lives-on read into the paper; then the lying buzz again with
+  the drift the literature gives (an hour), stated first.

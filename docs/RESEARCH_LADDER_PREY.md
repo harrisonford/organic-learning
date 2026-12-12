@@ -8336,3 +8336,40 @@ a dark chequer of furniture the hunter stands close to: a thing that truly is ne
 what differs to my eye is the contrast (the prey is black on a lighter ground, a chequer is dark grey among
 other chequers) and, in (a), that the place is not where the dark thing is. Not acted on: 140 first says what the
 pair cells bring as they are.
+
+### 140 read (12:52): the pair cells learn a clean table and the hunter eats the same; the option stays off
+
+Ten four-hour lives, none lost, no traceback, the guard stopped nothing (out/bench/orient_hunt42.jsonl beside
+132's `two_learned`; out/tmp/read_140.py).
+1. **Fails**: in the last two hours `pair` ate 77 to 101 prey (median 96) and `two_learned` 87 to 102 (median 93):
+   more in five adults, fewer in five (p = 0.94). Over the four hours 161 to 189 (median 179.5) against 161 to 184
+   (181.5), more in four of ten. The first hour was not worse (more in six of ten; I had expected it worse).
+2. **Half holds, half cannot be read**: among the cells for 0.26 to 0.52 m with five strikes or more, the median
+   synapse of the large sizes (8 and 11.3 degrees) is 0.73 to 0.78 in every adult (above 0.6 in ten of ten). Cells
+   with a small size or none and five strikes exist in only four adults (0.24 to 0.30; under 0.25 in one): a small
+   spot at a near disparity is met too seldom to teach its cell in four hours.
+3. **Fails** (six of ten; stated seven): flights for each prey eaten 4.0 to 7.0 (median 5.15) against 4.6 to 8.0
+   (5.5).
+4. *Read.* **The table the hunter ends with** (medians of ten adults; pooled strikes made and caught): along the
+   line where size and disparity agree for a far prey the synapses are at the floor (0.05 to 0.16: thousands of
+   strikes, a handful caught); within reach, where they agree for a near one, they are high and the strikes
+   catch nine times in ten: 5.7 degrees at 0.52 and 0.47 m 0.94 and 0.85 (505 of 551 and 125 of 135 caught); 8
+   degrees at 0.47 to 0.39 m 0.82, 0.84, 0.76 (97 of 101, 143 of 152, 79 of 82); 11.3 degrees at 0.32 to 0.26 m
+   0.77, 0.77, 0.65 (86 of 92, 94 of 104, 75 of 100). The 5.7 degree cell at 0.57 m ends at 0.49 (295 of 580).
+   100 to 152 of the 198 cells were ever tried. *The cost*: 726 to 909 strikes a life (median 766) against 579
+   to 677 (634), the share that catch 0.23 against 0.29: every size has its own row of far cells to quieten.
+   *The rest*: minutes empty a median 5.2 against 9.3, the store above 0.3 at four hours in five adults against
+   four, travel 1,388 m against 1,549, bumps 2,532 against 2,796; nothing unlearned (the neck-alone reflex 0.85
+   to 0.95, the eye's model 0.94 to 0.98); no hold on nothing above 2.9 s.
+
+**What it says.** The cells sort as thought and better than I stated: with nothing given about the prey's size or
+the reach, the hunter comes to strike where a spot is near by its two eyes and as large as a prey is there, and
+those strikes catch nine times in ten (with the 22 cells alone: five to eight in ten). And it brings no more
+prey: the release within reach rose from some 0.5 to 0.8 at the nearest cells only, while nine rows of far cells
+cost a fifth more strikes. By the rule stated before the run **the option stays off** (`HUNT_STRIKE_PAIR`), and
+the standard is unchanged. What 134 found is still true (a third of the flights begin within reach); what was
+wrong was my reading of it: of the 84 approach bouts begun within reach there, only 38 had everything a strike
+asks, and the call's chance was the lesser part of the loss. The others had no distance read, or the prey more
+than ten degrees off the body's midline, where the hunter turns *and advances* (3 to 5 cm, enough to send the
+prey off). In the larva the orienting turn near the prey hardly moves it forward (the J-turn). Not built on this
+day's evidence alone; it is the next thing to look at in this line.
