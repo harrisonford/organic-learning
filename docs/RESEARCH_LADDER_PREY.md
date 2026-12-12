@@ -8445,3 +8445,54 @@ stepping toward it*. The body's rule (section 47, and 107 for the stride): towar
 (`face`) it turns by half the bearing and advances a tenth of the distance read. *Before anything is built*:
 what the larva does with a prey off its midline at close range is looked up (section 143: the J-turn's forward
 movement, and at what bearing it turns instead of advancing).
+
+## 143. Literature: the larva's turn toward a prey off its midline (2026-12-12 13:11; an agent's search, generic queries; "opened" = the text was read, some through a summariser)
+
+Asked after 142: does the animal step forward while it turns toward a prey to its side?
+- **The J-turn orients and hardly advances.** Bianco, Kampff & Engert 2011 (opened): J-turns orient "with minimal
+  forward displacement", each changing the heading "by 10-25 degrees". McElligott & O'Malley 2005 (abstract
+  opened): J-bends "appear to minimize forward hydrodynamic disturbance". Zhu & Goodhill 2023 (review; opened):
+  after the first J-turn "the distance remains largely unchanged". Rubinstein et al. 2024 (preprint; abstract):
+  fish "rotate around an identified rotation point and then move forward or backward along straight lines".
+  **No source opened gives the J-turn's forward movement in millimetres.**
+- **When it is a J-turn.** Johnson et al. 2020 (opened): a J-turn for an object "~15-60 degrees relative to
+  heading". Mearns et al. 2020 (opened): J-turns begin with the prey in the lateral field (some 45 degrees) and
+  centre it (some 1 degree), which "correlated with the onset of approach swims". Patterson et al. 2013 (opened):
+  the first turn follows the prey's azimuth (R = 0.93) and falls short of it; a prey straight ahead gives
+  symmetrical forward swims. Trivedi & Bollmann 2013 (opened): the error after the turn 8 degrees; 64% fall
+  short; "large-angle turns preferentially occurred at early stages".
+- **Against "first align, then approach" as a strict order.** Bolton et al. 2019 (opened): the azimuth is halved
+  (0.53) and the distance falls by a sixth (0.84) on every bout, "consistent from the beginning to the end"; no
+  regression of the bout's distance on the azimuth is given.
+- **The strike wants the prey on the midline.** Bolton 2019: 0.9 degrees of azimuth at the strike (SD 7.2).
+  Westphal & O'Malley 2013 (opened): the capture swim "only when the larva is within a 3-7 degree heading".
+  Lagogiannis 2020: over three quarters of strikes within 25 degrees.
+- **Before the strike the larva holds still.** Hunter 1972 (anchovy; opened): after the approach the larva coils
+  into an S and holds it 1.11 +- 0.16 s with a forward movement of 0.00 +- 0.34 mm/s, the prey at 0.41 mm, then
+  strikes in 8 to 16 ms. Mearns 2020: the fins hold the prey centred before the S-strike. Larval clownfish on
+  copepods come up stealthily to about 1 mm and capture in under 8 ms (Robinson et al. 2019, snippet; Tuttle et
+  al. 2019, opened); no hold time found for them.
+**What it gives.** (a) A turn toward a prey some 15 degrees or more to the side is a J-turn, which hardly moves
+the larva forward; the hunter steps forward for any place within 30 degrees (`face`: my number, section 47).
+**Fifteen degrees is the number from a source.** (b) Within the strike's zone the animal does not keep
+approaching: it holds, aims and strikes; the hunter, when its call is not released, makes another approach
+bout. (a) is taken first (section 144); (b) after it, stated then. Not established: how far a J-turn moves the
+larva, so the hunter's "none" beyond the angle is the simplest reading and not a measured one.
+
+## 144. A J-turn beyond fifteen degrees: the check on the kept adults (2026-12-12 13:11; before it runs)
+
+*The change*: `face` from 30 to 15 degrees (the body advances toward a place only when it is within 15 degrees of
+its midline; beyond, it turns and does not advance). A given changed for its source's number; nothing learned;
+off unless asked for (`HUNT_FACE=15`). It acts wherever the body goes toward a place, far or near.
+*The check* (out/tmp/diag_144.py: 134's diagnostic, the same three adults with their own strike synapses, **the
+same twelve rooms**, sixteen minutes each, nothing learning; out/tmp/diag_144.jsonl beside out/tmp/diag_134.jsonl).
+The check of the build: with `face` 30 the first room is 134's to the last number.
+*Stated:*
+1. Fewer flights in all: under 150 (134: 183).
+2. More prey: at least 26 caught (134: 20).
+3. Among bouts begun with the prey within 0.57 m and a place over 10 degrees off the midline, fewer than four in
+   ten lose the prey (pooled over five diagnostics: 0.65).
+4. Read: travel and bumps; the bouts and the time between a first approach and a strike (whether turning in
+   place costs time); strikes and the share that catch.
+If 1 and 2 hold, four-hour lives in both worlds are stated (the fleeing world beside 132's `two_learned`, the
+standard world beside 133's). If they fail, the rows say whether the turn-only bout itself sends the prey off.
