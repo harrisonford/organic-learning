@@ -251,3 +251,23 @@ first saccade to a voice, in degrees, and the number of saccades until the gaze 
 gaze's wander while it rests on the talking target (the spread of its error over the rest, in degrees); for the
 hunter (c) the spread of the advance made against the advance asked, by size of the advance, and (d) flights for
 each prey. These are read on the heads as they stand first, so that there is something to be smoother than.
+
+## 6. How smooth and how fine the heads are as they stand, by size (2026-12-12 18:05; stated before it is read)
+
+Kris's question can be put to adults that are already kept: the paper's heads of 64, 84, 108, 172, 244 and 756
+units (out/heads/gaze_psz<units>_s<seed>_adult.pkl; ten lives a size, every cell present from birth). *The exam*
+(experiments/orient_gaze_smooth.py, rows in out/bench/orient_gaze_smooth.jsonl): five adults a size (s6 to s10),
+two rooms never lived in, two minutes each, with the camera dark and with both senses, nothing learning. For each
+time a person begins to talk more than 20 degrees from the gaze: where the first saccade lands (degrees from the
+talker), how many saccades and how long until the gaze is within 5 degrees, and the gaze's wander once it rests
+within 15 degrees (the spread of its error, degrees).
+*Stated before it is read:*
+1. From 172 to 756 units the first landing is no nearer and the wander no smaller (medians within a degree of each
+   other), as the paper's score was the same over these sizes. If more cells made this head finer, this is where
+   it would show, and I expect it does not: every one of these heads has the same two motor units an eye and a
+   neck and the same noise in them, whatever the number of sites.
+2. At 64 units the head does not reach the talker (the paper: no ability at this size): under a third of the
+   episodes come within 15 degrees in the dark.
+3. Read, no direction stated: both senses beside the dark; saccades to come within 5 degrees.
+What it is for: the line that a grown or larger head would have to be smoother than. It is not a test of
+growth: none of these heads grew.
