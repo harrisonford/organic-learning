@@ -8326,3 +8326,13 @@ adults 31 of 46 and 10 of 44). The right wording: the middle eye reads one of it
 wording (the pair cells are given no line between large and small; each size has its own synapses). 140's
 second statement was written with the same wrong picture ("a large size (8 or 11.3 degrees)"): it stands as
 worded, and the 5.7 degree cells are read beside it (a prey at 0.5 m is 6.8 degrees in radius, between the two).
+
+**What the false "near and large" reads are (pictures, 10:09; out/tmp/pics_139.py, out/tmp/pics139/; adult s10,
+six bouts).** Two kinds. (a) The place is beside the prey, some 8 to 20 degrees off it, between dark furniture:
+the prey in one eye meets dark furniture in the other at a large disparity, and the middle eye's largest cell
+answers to the furniture and the ball together (four of the six; the prey 0.6 to 1.4 m away). (b) The place is on
+a dark chequer of furniture the hunter stands close to: a thing that truly is near and large and is not a prey
+(two of the six; the prey 2.2 m away, elsewhere in the picture). Neither is told from a prey by size and disparity;
+what differs to my eye is the contrast (the prey is black on a lighter ground, a chequer is dark grey among
+other chequers) and, in (a), that the place is not where the dark thing is. Not acted on: 140 first says what the
+pair cells bring as they are.
