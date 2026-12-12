@@ -279,6 +279,16 @@ class SimRoom:
             img = img.reshape(self.H, k, self.W, k).mean(axis=(1, 3))
         return img
 
+    def look_from(self, side, half):
+        """(2026-12-12; docs/RESEARCH_LADDER_PREY.md section 130) The camera's picture from the head's side: `half`
+        metres to the left (`side` +1) or to the right (-1) of the head's middle, looking the same way. Two eyes at
+        the sides of one head. It moves nothing in the room."""
+        y = np.radians(self.yaw + self.mount_yaw)
+        self.d.mocap_pos[self.n] = self.head + float(side) * float(half) * np.array([-np.sin(y), np.cos(y), 0.0])
+        img = self.look()
+        self.d.mocap_pos[self.n] = self.head
+        return img
+
     def sample(self, frame, dx, dy, smooth=False, mask=False):
         """The frame's light at angles (dx left, dy up, degrees) from the gaze; 0 outside the eye's field. `smooth`:
         read between the pixels (each point a blend of its four neighbours, as overlapping receptive fields are);

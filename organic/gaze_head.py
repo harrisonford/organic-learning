@@ -475,7 +475,13 @@ class GazeHead:
                 turn = b["share"] * bearing
                 if b.get("size") is not None:
                     b["size"]["k"] = None  # the cell that reads a size at this step, if one does (section 122)
-                go = self._size_stride(self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0), room, loc)
+                go0_ = self._near_stride(b["stride"] if abs(bearing) < b["face"] else 0.0)
+                go = self._size_stride(go0_, room, loc)
+                bn_ = b.get("binoc")
+                if bn_ is not None:  # (section 130) two eyes: the distance from the cells that join them, where they read one
+                    self._binoc(room, loc)
+                    if bn_["last"] is not None and go0_:
+                        go = min(go0_, bn_["share"] * bn_["last"])
                 sk_ = b.get("strike")
                 if sk_ is not None and sk_.get("w") is not None:
                     # (2026-12-11; docs/RESEARCH_LADDER_PREY.md section 122) `learned`: which sizes call a strike is found,
@@ -483,7 +489,7 @@ class GazeHead:
                     # released when that cell reads the place the gaze rests on, straight ahead (the aim, given). The
                     # synapse is taught by the strike's own end (a prey eaten or none; where the room's hunt is read).
                     # Given: the cells, the aim, the strike's movement, the rule's numbers. Learned: the synapses.
-                    k_ = (b.get("size") or {}).get("k")
+                    k_ = (b.get("size") or {}).get("k") if bn_ is None else bn_["k"]  # (section 130) with two eyes: the binocular cell
                     if k_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"] \
                             and float(self.rng.random()) < float(sk_["w"][k_]):
                         turn, go, strike_, try_ = bearing, float(sk_["go"]), True, int(k_)
@@ -492,7 +498,7 @@ class GazeHead:
                     # ahead (within 10 degrees of the body's midline: Gebhardt et al. 2019) and the size cells read it within
                     # the body's strike (its largest advance plus contact): the whole bearing and the distance read, in a
                     # strike (half a bout's time). Innate, as the larva's. Given: the aim, the reach; nothing learned.
-                    d_ = (b.get("size") or {}).get("last")
+                    d_ = (b.get("size") or {}).get("last") if bn_ is None else bn_["last"]  # (section 130) with two eyes: their distance
                     if d_ is not None and d_ <= sk_["zone"]:
                         turn, go, strike_ = bearing, float(d_), True
                 b["calls"]["wait"] += 1  # steps on which the body waited for the eye
@@ -570,6 +576,48 @@ class GazeHead:
                 b.setdefault("go_log", []).append((float(go), float(bearing), None if sz_ is None else sz_.get("last") is not None))  # (sections 107, 109, for reading) the stride asked; was a size read
             if (loc is not None or kind_ == "after") and "calls" in b:
                 b["calls"][kind_] = b["calls"].get(kind_, 0) + 1
+
+    def _binoc(self, room, loc):
+        """(2026-12-12; docs/RESEARCH_LADDER_PREY.md sections 128-130) `binoc`: two eyes. The larva does not read a prey's
+        distance from its size: with its eyes converged it strikes when the prey lies on a zone of both retinae at once,
+        and cells that join the two tecta are needed for it (Bianco et al. 2011; Gebhardt et al. 2019; with one lens it
+        strikes from too far: Mearns et al. 2020). Here the room's camera is drawn from the head's two sides (`half`
+        metres either way, where the ears are) when a bout toward a place is to be chosen, and a row of cells joins
+        the two pictures, each at one disparity: a cell's answer is the darkness the left eye sees at the place
+        shifted one way times the darkness the right eye sees there shifted the other way, summed over a zone of 4.5
+        degrees around the place (darkness: how far a point's light is under the picture's median). The cell that
+        answers most is read; its disparity means a distance by the head's own width (innate). Given: all of it; the
+        cells' synapses onto the strike may be learned (section 122's rule). Sets `k` (the cell) and `last` (metres),
+        None when nothing is read."""
+        bn_ = self.trunk["binoc"]
+        bn_["k"], bn_["last"] = None, None
+        if loc is None or getattr(self, "prev", None) is None or not hasattr(room, "look_from") or (hasattr(room, "ready") and not room.ready()):
+            return
+        if bn_.get("grid") is None:
+            az_, el_ = np.arange(-25.0, 25.0 + 1e-9, 0.25), np.arange(-4.5, 4.5 + 1e-9, 0.25)
+            g_ = np.meshgrid(az_, el_)
+            bn_["grid"] = (g_[0], g_[1], np.abs(az_) <= 4.5)
+        az_, el_, zone_ = bn_["grid"]
+        pw_ = self.prev_win
+        th_, ph_ = pw_[0] + float(loc[0]), pw_[1] + float(loc[1])
+        D_ = []
+        for side_ in (1.0, -1.0):
+            img_ = room.look_from(side_, bn_["half"])
+            v_, in_ = room.sample(img_, (az_ + th_).ravel(), (el_ + ph_).ravel(), smooth=True, mask=True)
+            v_, in_ = v_.reshape(az_.shape).astype(np.float64), in_.reshape(az_.shape)
+            D_.append(np.where(in_, np.maximum(0.0, float(np.median(img_)) - v_), 0.0))
+        ans_ = []
+        for a_ in bn_["alpha"]:
+            s_ = int(round(float(a_) / 0.25))
+            # the left eye sees the place shifted to the right by the half-disparity, the right eye to the left
+            ans_.append(float((np.roll(D_[0], s_, axis=1)[:, zone_] * np.roll(D_[1], -s_, axis=1)[:, zone_]).sum()))
+        k_ = int(np.argmax(ans_))
+        bn_["ans"] = ans_  # a record for reading; nothing uses it
+        bn_["asked"] = bn_.get("asked", 0) + 1
+        if ans_[k_] <= bn_.get("floor", 0.0):
+            return
+        bn_["read"] = bn_.get("read", 0) + 1
+        bn_["k"], bn_["last"] = k_, float(bn_["half"] / np.tan(np.radians(float(bn_["alpha"][k_]))))
 
     def _near_read(self):
         """(section 107) The near cells read as the map is: the strongest stands out above four times their median and a

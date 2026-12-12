@@ -6167,3 +6167,13 @@ Still Kris's own:
   out/tmp/diag_129.py, three kept adults, the rooms of 120's check; reader out/tmp/read_129.py; a waiter is
   armed). The one-minute smoke run reads 0.80 as 0.76, 0.45 as 0.47, 0.26 as 0.26 m. **Running beside it**: 127's
   twenty lives, the real rooms. **Next**: read 129; if it holds, the binocular strike cells as an option, stated first.
+- 2026-12-12 23:52 **129 read: two eyes read a prey's distance to a factor of 1.055 (the size cells 1.22 at the same
+  bouts); 130 built and its check running.** Both of 129's statements hold (205 bouts between 0.3 and 0.8 m, read at
+  every one). *130* (stated first): `HUNT_BINOC=1`, the room's camera drawn from the head's two sides when a bout
+  toward a place is chosen (`look_from` in organic/sim_room.py; it moves nothing), 22 cells that join the two
+  pictures (`_binoc` in organic/gaze_head.py), their distance in the stride and in the strike (given or learned);
+  the default path checked unchanged (same107 ends as it must). Build check running (`organic-diag130`,
+  out/tmp/diag_130.py: three kept adults with two eyes, then the same without; out/tmp/diag_130.jsonl and
+  diag_130_off.jsonl). The one-minute smoke run: good reads where the place is on the prey; where it is not, a weak
+  winner reads anything (a floor is foreseen in 130's text). **Beside it**: 127's lives, the real rooms.
+  **Next**: read 130's check; set the floor once if statement 2 fails; then the fleeing world with two eyes (131).

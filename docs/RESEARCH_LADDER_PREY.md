@@ -7809,3 +7809,42 @@ a distance, beside the truth (for reading only) and the size cells' reading at t
 2. It reads something at nine bouts in ten of those where a prey is there.
 If 1 holds, the binocular cells are built into the hunter as an option with their own statements (the strike zone
 of both eyes, given or learned). If it fails, the reason is looked for in the pictures before anything else.
+
+### 129 read (23:50): two eyes read a prey's distance to a factor of 1.055; both statements hold
+
+Three kept adults, four rooms of four minutes each, 487 bouts toward a place with a prey there
+(out/tmp/diag_129.jsonl, read by out/tmp/read_129.py; no traceback).
+1. **Holds**: for prey between 0.3 and 0.8 m (205 bouts) the winner of the 22 binocular cells reads the distance
+   within a factor of **1.055** (median ratio 1.015); the size cells at the same bouts within 1.223 (median ratio
+   1.114). By distance: 0.25 to 0.45 m 1.074; 0.45 to 0.6 m 1.056; 0.6 to 0.8 m 1.046; 0.8 to 1.5 m 1.067; beyond
+   1.5 m 1.275 (the size cells: 1.20, 1.23, 1.21, 1.19, 1.21).
+2. **Holds**: it reads something at 205 bouts of 205.
+*Read beside them, for the design.* Of 266 bouts with the prey beyond 0.8 m, 18 read it within the strike's reach
+(0.57 m): the winner there is weak (an answer under 2 in 14 of the 18, against 10 to 50 for a prey that is near)
+and comes from other dark things in the column of the picture that the cells summed over (all heights) and from
+points outside the camera's field, which my diagnostic read as dark. Three prey of 139 within reach were read
+beyond it.
+
+## 130. Two eyes in the hunter: the build and its check (2026-12-12 23:50; before any run)
+
+**What is built** (`HUNT_BINOC=1`; `binoc` in the trunk; organic/gaze_head.py `_binoc`, organic/sim_room.py
+`look_from`; off unless asked for; the default path checked unchanged). When a bout toward a place is to be chosen
+and the body can begin one, the room's camera is drawn from the head's two sides (9 cm either way) and 22 cells
+join the two pictures, each at one disparity (half-disparities 2.6 to 20 degrees, a tenth apart). A cell's answer
+is the darkness the left eye sees at the place shifted one way times the darkness the right eye sees there shifted
+the other way, summed over a zone of 4.5 degrees around the place **in both directions** (129's diagnostic summed
+over all heights) and only inside the camera's field. The winner's disparity means a distance by the head's own
+width. With two eyes on, that distance takes the size cells' place in the stride (a tenth of it) and in the strike
+(the given call: within 0.55 m; the learned call: the binocular cells' synapses, section 122's rule). The size
+cells stay and are read as before; where the two eyes read nothing the stride is the size cells'.
+*Given*: the eyes' places, the cells and their disparities, the zone, what a disparity means. *Learned*: nothing
+new (with the learned call, the 22 synapses). What it is not: the eyes do not turn inward; a cell of one disparity
+stands for the larva's converged zone of both retinae.
+**Build check** (out/tmp/diag_130.py; the same three adults and rooms as 129, learning off, the standard world,
+the hunter with `binoc` and the given call). *Stated before the run:*
+1. Inside the head the cells read a prey between 0.3 and 0.8 m within a factor of 1.1 (129: 1.055).
+2. Of the bouts with the prey beyond 0.8 m, under 3 in 100 read it within 0.57 m (129, summing over all heights:
+   7 in 100).
+3. Read, not stated: strikes made and the share that catch, beside the hunter without two eyes in the same rooms.
+If 2 fails, a floor under the winner's answer is set once from this check's own numbers (between what a far prey
+and a near one give) before any life. Then the fleeing world (section 131), with its own statements.
