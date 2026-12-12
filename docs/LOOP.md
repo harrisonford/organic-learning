@@ -6576,3 +6576,17 @@ Still Kris's own:
   set). They run at Nice=19 beside everything; the 6,004-unit lives took thirty hours each the first time, the
   larger ones will take days. The smoothness exam is run on each kept age as it appears. 146: twenty lives run.
   4.0 GB available (watch: the guard stops 146's newest life under 2.3 GB).
+- 2026-12-12 20:00 **The growing sheet is built as an option; Kris on the map's look.** *Built*
+  (organic/gaze_head.py `EyeInOrbit.grow_sheet` and `sheet_step`; `SHEET=<columns>,<rows>` in
+  experiments/orient_gaze.py; the sheet's state joins the head's own description): the eye's map born as a
+  middle patch, progenitors at the rim excited by the afferents at their own place and braked by the grown sites
+  they touch, a committing cell holding its neighbours back, a newborn taking its input points one at a time
+  while its neighbours excite it and something changes at its place, a young site dying if not used within its
+  window; the numbers set once and said in the code. Off unless asked for; **both default paths the same to the
+  last digit** (out/tmp/same_stage1.py, out/tmp/same107.py; the file before: out/tmp/gaze_head.before_sheet.py).
+  **Not yet run**: its smoke run was interrupted by Kris's message; its statements (section 8) are still to be
+  written, before any life. *Kris on the brain-map page*: he set the letter and the glow to their least and the
+  point to a fifth: fine crisp points, hardly any glow, small text; the page's defaults follow and its sliders
+  go lower. *The film in Drive looked ugly*: my squeezed copy and Drive's player; the three scenes are now there
+  each at the film's own quality (ids in the local memory note). Running: 146 (twenty lives), the six long lives
+  of large heads (section 7). All healthy.

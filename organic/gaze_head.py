@@ -77,6 +77,107 @@ class EyeInOrbit(CollicularHead):
         snd[gy // 2 - 1: gy // 2 + 1] = row  # no height heard: at the eye's own level (organic/orient.py sound_horizon)
         return sal, snd.ravel(), s
 
+    def grow_sheet(self, patch=(6, 4), day=300.0):
+        """(2026-12-12; docs/RESEARCH_NEUROGENESIS.md sections 4, 5 and 8; Kris: the birth of neurons is part of the
+        model, by local rules and no timetable) `sheet`: the eye's map is born as a patch of sites at the middle of
+        its window and grows at its rim. Call before the head has lived. Every place beside a living site holds a
+        progenitor; which become sites, when, how many and which live is left to the rules in `sheet_step`.
+        Given: the patch at birth (the species' baseline), that the rim is where cells are made (as in the fish's
+        tectum: Raymond & Easter 1983), the rules and their numbers (set once, below). `day`: seconds of this head's
+        life that stand for a day of the larva's (mine: the larva's hunting ripens over some eleven days, this
+        head's orienting over an hour). Times from the sources: a newborn is tuned in four days (Boulanger-Weill et
+        al. 2017), it must be used within its first five (Hall & Tropepe 2018). Mine: how much unbraked drive commits
+        a progenitor (10 s), how long its neighbours are held back (a day), how long a coincidence takes to make a
+        point the cell's own (5 s), how much use keeps it (5 s), what counts as active (a quarter of the map's usual
+        standing-out level)."""
+        gx, gy = self.grid
+        alive = np.zeros((gy, gx), bool)
+        x0, y0 = (gx - patch[0]) // 2, (gy - patch[1]) // 2
+        alive[y0: y0 + patch[1], x0: x0 + patch[0]] = True
+        nb = []  # each place's touching places (eight, fewer at the window's edge)
+        for j in range(gy):
+            for i in range(gx):
+                nb.append(np.array([jj * gx + ii for jj in range(max(0, j - 1), min(gy, j + 2)) for ii in range(max(0, i - 1), min(gx, i + 2)) if (ii, jj) != (i, j)], int))
+        n = self.n
+        self.alive = alive.ravel().copy()
+        self.sheet = {"nb": nb, "pts": np.where(self.alive, 9.0, 0.0), "age": np.where(self.alive, np.inf, 0.0), "use": np.zeros(n), "x": np.zeros(n), "hold": np.zeros(n),
+                      "commit": 10.0, "leak": 60.0, "hold_s": day, "syn": 5.0, "window": 5.0 * day, "use_min": 5.0, "theta": 0.25, "points": 9.0,
+                      "born": 0, "died": 0, "log": [], "t": 0.0}
+
+    def sheet_step(self, raw, sal, snd, learn=True):
+        """(the same sections) One step of the growing sheet; returns what the living sites carry of `sal` and `snd`.
+        `raw`: what is seen to change at every place of the window, living or not (the afferents are there before the
+        cells: the camera sees its whole window from birth).
+        - A progenitor (a place with no site, touching a living one) is excited by the afferent activity at its own
+          place, by sight or called up by sound (activity in a developing tectum turns progenitors into neurons:
+          Sharma & Cline 2010; Bestman et al. 2012), and held back by the activity of the grown sites it touches (the
+          cells made put a brake on their progenitors: Wu et al. 2003; Song et al. 2012). What is left adds up, and
+          leaks; when it is enough the progenitor commits: a site is born there.
+        - A cell that commits holds the progenitors touching it back for a while (Notch and Delta: Dong et al. 2012;
+          Dray et al. 2021).
+        - A newborn site holds none of its input points. The grown sites it touches excite it (GABA excites the young
+          neuron: Ge et al. 2006); while it is so excited and something changes at its own place, a point becomes its
+          own, one at a time (it wires to what it touches and fires with; without the eye it joins poorly:
+          Boulanger-Weill et al. 2017). Its answer to sight is the share of its points it holds; what sound calls up
+          there likewise. Its synapses onto the eye's command begin at its grown neighbours' gain (a contact makes a
+          connection: Witvliet et al. 2021) and are taught as any site's.
+        - A young site that is not driven through its own points for long enough within its window dies; the place
+          holds a progenitor again (Tashiro et al. 2006; Hall & Tropepe 2018). Sites present at birth do not die.
+        Nothing here says which places grow: only where something happens that no grown site answers."""
+        sh, al = self.sheet, self.alive
+        gain = sh["pts"] / sh["points"]
+        out_sal, out_snd = sal * gain, snd * gain
+        if not (learn and self.learning):
+            return out_sal.astype(np.float32), out_snd.astype(np.float32)
+        dt, ref = self.dt, max(float(getattr(self, "sal_usual", None) or 0.2), 1e-3)
+        sh["t"] += dt
+        aff = np.clip((np.asarray(raw, float).ravel() + np.asarray(snd, float).ravel()) / ref, 0.0, 1.0)  # the afferents' activity at every place
+        act_ = np.clip((out_sal + out_snd) / ref, 0.0, 1.0)  # what the living sites carry
+        grown = al & (sh["pts"] >= sh["points"])
+        nb = sh["nb"]
+        sh["hold"] = np.maximum(0.0, sh["hold"] - dt)
+        rim = [k for k in np.flatnonzero(~al) if al[nb[k]].any()]
+        born = []
+        for k in rim:
+            if sh["hold"][k] > 0:
+                continue
+            g_ = nb[k][grown[nb[k]]]
+            brake = float(act_[g_].mean()) if len(g_) else 0.0
+            sh["x"][k] += dt * (aff[k] * (1.0 - brake) / sh["commit"] - sh["x"][k] / sh["leak"])
+            if sh["x"][k] >= 1.0:
+                born.append(k)
+        for k in born:
+            if sh["hold"][k] > 0:  # a neighbour committed on this same step
+                continue
+            g_ = nb[k][grown[nb[k]]]
+            topo = np.stack([self.cell_dx.ravel(), self.cell_dy.ravel()], 1) / (60.0 * self.T_REF)
+            if len(g_):
+                den = (topo[g_] ** 2).sum(1)
+                gn = float(np.median((self.M[g_] * topo[g_]).sum(1)[den > 1e-9] / den[den > 1e-9])) if (den > 1e-9).any() else 0.33
+                self.M[k] = (topo[k] * gn).astype(np.float32)
+            al[k], sh["pts"][k], sh["age"][k], sh["use"][k], sh["x"][k] = True, 0.0, 0.0, 0.0, 0.0
+            sh["born"] += 1
+            sh["log"].append((round(sh["t"], 1), int(k), "born"))
+            for q in nb[k]:
+                if not al[q]:
+                    sh["hold"][q], sh["x"][q] = sh["hold_s"], 0.0
+        young = np.flatnonzero(al & np.isfinite(sh["age"]))
+        for k in young:
+            sh["age"][k] += dt
+            g_ = nb[k][grown[nb[k]]]
+            amb = float(act_[g_].mean()) if len(g_) else 0.0
+            if sh["pts"][k] < sh["points"] and amb > sh["theta"] and aff[k] > sh["theta"]:
+                sh["pts"][k] = min(sh["points"], sh["pts"][k] + dt / sh["syn"])
+            if (sh["pts"][k] / sh["points"]) * aff[k] > sh["theta"]:
+                sh["use"][k] += dt
+            if sh["age"][k] >= sh["window"]:
+                if sh["use"][k] < sh["use_min"]:
+                    al[k], sh["pts"][k], sh["x"][k] = False, 0.0, 0.0
+                    sh["died"] += 1
+                    sh["log"].append((round(sh["t"], 1), int(k), "died"))
+                sh["age"][k] = np.inf  # past its window: a grown site, or gone
+        return out_sal.astype(np.float32), out_snd.astype(np.float32)
+
     def bind_sound(self, sal, s, level=None):
         if self.head_cols is None:
             return super().bind_sound(sal, s, level)
@@ -1024,6 +1125,8 @@ class GazeHead:
                 ild = None
         e.yaw_seen = win[0]
         sal, snd, sc = e.salience(cm if not neck_busy else np.zeros_like(cm), ild)
+        if getattr(e, "sheet", None) is not None:  # (docs/RESEARCH_NEUROGENESIS.md section 8) a map that grows: the living sites carry it
+            sal, snd = e.sheet_step(cm if not neck_busy else np.zeros_like(cm), sal, snd, learn)
         y_before, p_before = float(e.yaw), float(e.pitch)
         cmd_e = e.act(sal, snd)
         own = np.array([e.yaw - y_before, e.pitch - p_before])  # the eye's own movement this step
@@ -1287,4 +1390,7 @@ class GazeHead:
                 "orbit_after_neck_move": round(float(R[:, 1].mean() / R[:, 0].mean()), 2) if R is not None else None,
                 **({"eye_only_range": round(float(self.EYE_ONLY), 1)} if getattr(self, "body", None) is not None else {}),
                 **({"saccade_lead_steps": round(float(e.lead), 2), "lead_lessons": int(getattr(e, "lead_lessons", 0))} if getattr(e, "lead", None) is not None else {}),
-                **({"store": round(self.store["E"], 3), "eaten_in_life": int(self.store["eaten"])} if getattr(self, "store", None) is not None else {})}
+                **({"store": round(self.store["E"], 3), "eaten_in_life": int(self.store["eaten"])} if getattr(self, "store", None) is not None else {}),
+                **({"sheet (living, grown, born, died)": [int(e.alive.sum()), int((e.sheet["pts"] >= e.sheet["points"]).sum()), int(e.sheet["born"]), int(e.sheet["died"])],
+                    "sheet_living_by_row": e.alive.reshape(e.grid[1], e.grid[0]).sum(1).astype(int).tolist(),
+                    "sheet_living_by_column": e.alive.reshape(e.grid[1], e.grid[0]).sum(0).astype(int).tolist()} if getattr(e, "sheet", None) is not None else {})}
