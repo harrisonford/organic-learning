@@ -8315,3 +8315,14 @@ senses at 60, 120 and 240 minutes), kind `pair` (out/tmp/hunt42.sh, out/bench/or
    bumps, how many of the 198 cells were ever tried, section 83's marks.
 If 1 fails with 2 holding, the cells sort but the teaching costs more than it brings in four hours: said so, and
 the option stays off. If 1 and 2 hold, it joins the standard set.
+
+**A wrong name of mine in 138 and 139, found 10:07 and set right.** The readers counted as "a large spot" a size
+read meaning under 0.65 m, which is the **three** largest size cells (5.7, 8 and 11.3 degrees: 0.61, 0.43 and
+0.30 m by size; the prey's radius is 0.06 m), not "8 or 11.3 degrees" as I wrote in both places. The thing found
+in 138 and the thing checked in 139 are the same count, so the check is of what was found; but **as worded**
+139's first statement fails (with the two largest cells alone: 4 of 11 true near reads, 8 of 58 false; on 138's
+adults 31 of 46 and 10 of 44). The right wording: the middle eye reads one of its three largest sizes at 42 of
+46 and 11 of 11 true near reads, and at 13 of 44 and 18 of 58 false ones. Nothing in the build rests on the
+wording (the pair cells are given no line between large and small; each size has its own synapses). 140's
+second statement was written with the same wrong picture ("a large size (8 or 11.3 degrees)"): it stands as
+worded, and the 5.7 degree cells are read beside it (a prey at 0.5 m is 6.8 degrees in radius, between the two).

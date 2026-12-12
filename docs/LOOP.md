@@ -6363,3 +6363,10 @@ Still Kris's own:
   replicas' own dark scores are the lives' to the third digit (s3 0.149, s4 0.446, the same speech steps); s2 and
   s5 run (near 10:35). 140: five lives started (s6..s10); 133: its first ten end near 09:50 to 10:05. 7.1 GB
   available; no guard has stopped anything; all healthy; no inbox change.
+- 2026-12-12 10:07 **A wrong name of mine set right** (RESEARCH_LADDER_PREY.md, after "139 read"): "a large spot"
+  in 138's finding and 139's check is the three largest size cells (5.7, 8, 11.3 degrees), not two as I wrote; as
+  worded 139's first statement fails (4 of 11), as counted (the same count as the finding) it holds (11 of 11).
+  The build rests on neither; 140's second statement stands as worded and the 5.7 degree cells are read beside it.
+  Waiting: 133's first ten lives whole at 09:47 (not read until the twenty are in); 140: nine lives started, the
+  tenth and 133's last ten wait for the weak-life replicas to end (s2 and s5, near 10:40). 6.9 GB available; no
+  guard has stopped anything; all healthy; no inbox change.
