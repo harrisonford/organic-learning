@@ -37,5 +37,7 @@ for a in AGES:
     G.live(h, G.Room(seed + 700 + int(a)), a - age)
     age = a
     exam(f"after {a:g} min more")
+    if os.environ.get("KEEP_ON") == "1":  # (2026-12-12) the head kept at each age (out/heads/, local), to examine how fine it is
+        pickle.dump(h, open(f"out/heads/gaze_{name}_on{int(a)}_adult.pkl", "wb"))
 exam(f"after {age:g} min more, ears in another room", wrong_ears=True)
 print("DONE", flush=True)

@@ -6566,3 +6566,13 @@ Still Kris's own:
   every size from 84 up); the 64-unit head does not reach the talker (holds); my "first landing" measure could
   not tell (the talker usually begins outside the eye's orbit) and is dropped. Recorded in
   docs/RESEARCH_NEUROGENESIS.md. This is the line a grown head has to be smoother than.
+- 2026-12-12 19:47 **Kris: go to ten thousand units ("one order of magnitude is very little").** Stated before any
+  run (docs/RESEARCH_NEUROGENESIS.md section 7) and started, all born whole: the three 6,004-unit adults living on
+  again as the first time with the head kept at each age (`organic-big-on96-s30..32`; the check is the first
+  time's scores), and three lives of **10,548 units** (128 x 80 sites, 256 direction cells:
+  `organic-big-128-s30..32`), the standard hour and then 960 minutes more, kept at each age; out/tmp/big.sh;
+  rows out/bench/orient_big_on.jsonl; logs out/bench/orient_big_on96_s*.log, orient_gaze_size4_128x80_d256_s*.log,
+  orient_big_on128_s*.log. experiments/orient_live_on.py got `KEEP_ON=1` (keeps the head at each age; off unless
+  set). They run at Nice=19 beside everything; the 6,004-unit lives took thirty hours each the first time, the
+  larger ones will take days. The smoothness exam is run on each kept age as it appears. 146: twenty lives run.
+  4.0 GB available (watch: the guard stops 146's newest life under 2.3 GB).

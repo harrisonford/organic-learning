@@ -312,3 +312,35 @@ off and wanders by 4 to 6; four saccades to come within 5 degrees. The sites are
 carry a tenth of noise, and no size of map changes either. So for *this* head the answer to "more neurons, more
 fluid?" is: not by more sites on the map. Where the animals get fineness is in the motor pools (section 2) and in
 how a sheet is grown (sections 4 and 5), and that is where the probes go.
+
+## 7. To ten thousand units, born whole (2026-12-12 19:46; Kris: "one order of magnitude is very little"; stated before any run)
+
+Section 6 went from 64 to 756 units. Kris: go to ten thousand. What the record already has above 756 (the paper,
+three lives each): a head of 2,740 units needs some three hours of life and one of 6,004 some five to orient as
+the standard head does after one ("with the same childhood, the larger head is the worse head"); their grown
+adults were not kept, so how fine they are was never read. *The runs*, all born whole as every head so far:
+- **6,004 units again** (96 x 60 sites, 192 direction cells; the three kept one-hour adults
+  size4_96x60_d192_s30..32): they live on as the first time (examined at 60, 120 and 240 minutes more, in the
+  same rooms), the head kept at each age (`KEEP_ON=1` in experiments/orient_live_on.py;
+  `organic-big-on96-s30..32`). The check that this is the same life: the dark scores of the first time (0.36,
+  0.44, 0.47 at 240 minutes more).
+- **10,548 units** (128 x 80 sites, 256 direction cells, 32 ear channels, 20 motor and model units; three lives
+  s30..32): the standard hour (`organic-big-128-s<seed>`, experiments/orient_gaze.py with `GRID=128,80
+  N_DIR=256`, kept), then living on to 960 minutes more, kept at each age (60, 120, 240, 480, 960).
+  The 6,004-unit lives took thirty hours of the machine each; these will take several days. They run at the
+  machine's lowest priority beside everything else.
+- At each kept age the smoothness exam of section 6 (experiments/orient_gaze_smooth.py).
+*Stated before any run:*
+1. The 10,548-unit head, born whole, is at its control after its first hour (dark score under 0.15 in three lives
+   of three), as the 2,740 and 6,004-unit heads were.
+2. It learns with a long enough life: at 960 minutes more at least two lives of three are at 0.30 or above in the
+   dark. (I hold this at two to one; the 6,004-unit head took 240.)
+3. Grown up, the larger heads are finer than the standard head *only a little or not at all*: the error at rest
+   on a talker stays above 4 degrees and the saccades to come within 5 degrees stay at 3 or more, at 6,004 and at
+   10,548 units (the standard head: 6 to 7 degrees, 4 saccades). My reason: the sites get finer (0.6 and 0.5
+   degrees apart against 3.75) but the motors and their noise are the same. If this fails, more cells on the map
+   do make the head finer, and Kris's guess is right for this head.
+4. Read: the eye's map (its slope) and the sound's map at each age; how long the machine takes.
+What it is for: Kris's question at two orders of magnitude, on heads born whole; and the line that a head *grown*
+to this size by local rules (section 5) will be set against, both for what it learns in a life and for how fine
+it is.
