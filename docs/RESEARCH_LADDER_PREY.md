@@ -8397,3 +8397,51 @@ ten started by `organic-hunt41-go`, the last ten by `organic-hunt42-go`).
 **What it says.** Two eyes change nothing where the prey holds still for the approach (the size cells already
 say when it is within reach), and they are worth half again the prey where it flees (132). The standard set
 with two eyes (decided at 132) stands on both worlds now.
+
+## 141. The hunter's standard among prey whose buzz lies, four hours (2026-12-12 12:59; before any run)
+
+The lying buzz (121, 124 to 126) was read with the hunter of that day: one eye, the strike's call given. The
+standard has since taken the learned call (127) and two eyes (132), and has its numbers where nothing flees (133)
+and where the prey flees (132), not among decoys. Ten adults (prey3f_s6..15), the decoy world of 121 (one slow
+prey, the strike rule, the buzz heard from another place drawn anew at each buzz), the rooms and exams of 121
+(`HUNT_ROOM_SHIFT=8200`; both senses and ears off at 60, 120 and 240 minutes), two kinds (out/tmp/hunt43.sh,
+out/bench/orient_hunt43.jsonl, `organic-hunt43-<kind>-s<seed>`): `plain2` (the standard hunter) and `over2` (the
+same with the rule for a sense's worth, `TRUST=over`, its numbers unchanged). Beside them 121's `plain` and
+`over` (the same adults and rooms; out/bench/orient_hunt35.jsonl).
+*Stated before any run:*
+1. The rule still frees the hunter: over the four hours `over2` eats more than `plain2` in at least eight adults
+   of ten (121: ten of ten, 181 against 122).
+2. The standard of today eats no less among decoys than the hunter of 121: `over2` at least 0.95 of `over`'s
+   median (181). I expect about the same (two eyes bring nothing where the prey does not flee, and the learned
+   call was even in the standard world).
+3. A wrong call costs the body less: a larger share of `over2`'s strikes catch than of `over`'s (0.29) in at
+   least seven adults of ten (the learned call does not strike at whatever reads large at the floor's edge).
+4. Read: prey hour by hour, the store and the minutes it is empty, strikes, bumps and travel, the exams with ears
+   off beside both senses (what the lying sound still costs at four hours), the worths at the end (sight above
+   sound in ten of ten is expected), the strike's synapses, section 83's marks.
+What it is for: the standard's number in the fourth world, and whether the two parts added since 121 change what
+a lying sound costs. The drift's hour (126) is not in this run.
+
+## 142. Why a prey within reach is not struck: the five diagnostics pooled (2026-12-12 13:00; a reading of rows already there, no new run)
+
+After 140 (the call's release was the lesser part), the rows of 134, 136, 137, 138 and 139 read together (six
+adults, the fleeing world, the learned call, nothing learning; 7,991 bouts, 633 flights, 103 prey caught). **A
+slip of mine first**: in 134's read I took "a turn asked of 10 degrees or less" for "within the strike's aim";
+the turn asked is half the bearing, so that was 20 degrees. Here the aim is the bearing within 10 degrees (a
+turn asked of 5 or less), as the strike has it.
+- **Half of all flights (318 of 633) begin with the prey within 0.57 m**, the strike's reach.
+- Bouts begun with the prey within reach (0.25 to 0.57 m): 561. Strikes: 109, of which 94 catch. Other bouts:
+  452, of which 291 lose the prey. By what the bout was:
+  | the bout | bouts | lose the prey |
+  |---|---|---|
+  | a place called it, the bearing over 10 degrees (the body turns and advances) | 232 | 151 (0.65) |
+  | a place, within 10 degrees, a distance read, the call not released | 127 | 97 (0.76) |
+  | no place called it (the body's own bout) | 74 | 29 (0.39) |
+  | a place, within 10 degrees, no distance read | 19 | 14 |
+- **Within the first kind, what loses the prey is the advance, not the turn**: where the advance asked is under
+  1 cm (54 bouts) 6 lose the prey; where it is 3 cm or more (172 bouts) 140 do.
+So the largest single loss within reach is the hunter turning toward a prey that is off its midline *while
+stepping toward it*. The body's rule (section 47, and 107 for the stride): toward a place within 30 degrees
+(`face`) it turns by half the bearing and advances a tenth of the distance read. *Before anything is built*:
+what the larva does with a prey off its midline at close range is looked up (section 143: the J-turn's forward
+movement, and at what bearing it turns instead of advancing).
