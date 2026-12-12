@@ -6450,3 +6450,12 @@ Still Kris's own:
   `docs/loops/<loop>/INBOX.md`, and this loop commits whatever it finds changed there at each iteration** (look at
   `git status docs/loops` after the pull). (3) Stage 2 as it stands, told to him. Twenty-four lives run (141 and
   146); 4.6 GB available; no guard has stopped anything.
+- 2026-12-12 15:44 **Kris asked for films of stage 2 (there were none).** Written: experiments/orient_hunt_film.py (the
+  hunter's camera beside the room from above; a scene a hunter, the same room and start; kinds `one`, `two`,
+  `hold`; `EVENTS=1` lists catches and flights without filming). The room chosen, said as chosen: adult s7, room 1
+  of 134's diagnostic rooms, the first 95 seconds, where the three hunters each catch two prey with 14, 6 and 5
+  flights (room 0: one prey and no flight for the one-eyed hunter, two prey with 7 and 3 flights for the others).
+  Rendering one scene at a time in `organic-film2` (out/tmp/film2_go.sh, cap 0.9 GB, waits for 2.7 GB available),
+  to out/film/stage2/cazador_etapa2.mp4. Memory is tight: 28 lives run (141's twenty have not ended; with 56
+  threads on 16 cores the lives go slower than 2.4 hours: the launchers gate on memory only, which is my
+  oversight); 2.8 GB available; the guard has stopped nothing.
