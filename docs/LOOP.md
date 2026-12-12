@@ -6098,3 +6098,9 @@ Still Kris's own:
   (`organic-diag125`, out/tmp/diag_125.py, the same three adults and rooms; out/tmp/diag_125.jsonl). References
   for the drift opened (Rescorla 2004; Bouton 2004: titles, places, abstracts). **Next**: read the build check;
   state the full run (ten adults, four hours, decoys and honest prey) and start it when 123's lives end; read 123.
+- 2026-12-11 21:12 **The guard acted: the real-room unit stopped at 21:10** (1,981 MB available; out/tmp/guard37.log).
+  Its life s4 was half-way and is lost; **s4..s9 are to be run again from their start** when 123's lives have ended
+  (a new script, not real7.sh). 4.7 GB available after it. Bodies: s33..35 done, s36..39 near their end. 123: the
+  120-minute exams are coming in. 125's build check: the first adult done, the second running (not read until all
+  three). Written and parsed, not started: the full run's scripts (out/tmp/hunt38.sh: `rest` among decoys on
+  121's rooms and among honest prey on 118's rooms; out/tmp/hunt38_go.sh at 3.8 GB free; out/tmp/guard39.sh).
