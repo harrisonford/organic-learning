@@ -8276,3 +8276,42 @@ out/tmp/diag_139.jsonl). *Stated:*
    four of ten.
 If both hold it is built (`HUNT_STRIKE_PAIR=1`), the default path and the present two-eyed path checked to the
 last digit, and four-hour lives in the fleeing world stated (section 140). If either fails it is not built.
+
+### 139 read (08:54): both hold on the other adults; it is built
+
+Adults s9, s10, s11, sixteen minutes each, no traceback (out/tmp/diag_139.jsonl, out/tmp/read_139.py): 712 read
+bouts; the present binocular cells read under 0.5 m in 69.
+1. **Holds** (on few): with the prey truly under 0.6 m (11 bouts) the middle eye reads a large spot in 11.
+2. **Holds**: with the prey at 0.6 m or beyond (58 bouts) it reads a large spot in 18 (0.31; stated at most 0.4).
+*Read.* These three adults come near the prey less often and read falsely near more often than s6..s8: the
+binocular cell alone is right 11 times in 69 (0.16), "near and large" 11 in 29 (0.38), "near and small" 0 in 40.
+So the pair cells will not make a near read sure: they more than double the share that is true, and they take the
+strikes on "near and small" away. What remains false ("near and large": 18 here, 13 on s6..s8) is likely a thing
+that *is* near and large and is not a prey (a dark tile or chequer at the hunter's feet): not looked at yet.
+At 0.5 to 0.6 m the present cells are right 35 times in 40 as they are.
+
+## 140. The strike called by cells for a size and a disparity together, four hours where the prey flees (2026-12-12 08:57; before any run)
+
+*Built* (`HUNT_STRIKE_PAIR=1`; organic/gaze_head.py, the place branch of the body's bout; experiments/
+orient_hunt.py): with two eyes and the learned call, the cell that calls the strike stands for the size the middle
+eye's size cells read at the place (one of eight, or none) and the binocular cell that answers most: 9 x 22
+synapses, each the chance of release, taught by the strike's own end (122's rule and numbers, unchanged). Given:
+the cells, the rule. Learned: which pairs catch. Off unless asked for. *Checks of the build*: the default path
+(out/tmp/same107.py) to the last digit; the two-eyed hunter without the option, the first room of 134 to the last
+number; a smoke run of four minutes (out/tmp/hunt42_smoke.*).
+*The lives*: the ten adults, rooms and exams of 132 (`HUNT_ROOM_SHIFT=9000`, the fleeing world, four hours, both
+senses at 60, 120 and 240 minutes), kind `pair` (out/tmp/hunt42.sh, out/bench/orient_hunt42.jsonl,
+`organic-hunt42-pair-s6..15`); the comparison is 132's `two_learned` (the same adults and rooms, 22 synapses).
+*Stated before any run:*
+1. In the last two hours `pair` eats more than `two_learned` in at least seven adults of ten. (Over the whole four
+   hours I do not know: nine times the synapses have to be taught, and an untaught one releases a strike one time
+   in two. I expect the first hour to be worse.)
+2. The pairs sort as thought. Among the cells for 0.26 to 0.52 m with at least five strikes made: the median
+   synapse of those with a large size (8 or 11.3 degrees) is above 0.6 in at least seven adults of ten, and the
+   median of those with a small size (4 degrees or under, or none) is under 0.25 in at least eight.
+3. The prey gets away less: fewer flights for each prey eaten than `two_learned` over the four hours in at least
+   seven of ten.
+4. Read: prey hour by hour, strikes and the share that catch, the store and the minutes it is empty, travel and
+   bumps, how many of the 198 cells were ever tried, section 83's marks.
+If 1 fails with 2 holding, the cells sort but the teaching costs more than it brings in four hours: said so, and
+the option stays off. If 1 and 2 hold, it joins the standard set.

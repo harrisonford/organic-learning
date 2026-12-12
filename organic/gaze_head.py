@@ -490,6 +490,15 @@ class GazeHead:
                     # synapse is taught by the strike's own end (a prey eaten or none; where the room's hunt is read).
                     # Given: the cells, the aim, the strike's movement, the rule's numbers. Learned: the synapses.
                     k_ = (b.get("size") or {}).get("k") if bn_ is None else bn_["k"]  # (section 130) with two eyes: the binocular cell
+                    if k_ is not None and bn_ is not None and sk_.get("pair"):
+                        # (2026-12-12; docs/RESEARCH_LADDER_PREY.md sections 134-139) `pair`: the cells that call the strike
+                        # stand for a size and a disparity together: the size the middle eye's size cells read at the place
+                        # (one of the eight, or none) and the binocular cell that answers most. The cells that join the two
+                        # tecta are prey cells, and prey cells are sorted by size (Gebhardt et al. 2019; Preuss et al. 2014).
+                        # A thing near by the two eyes and small in the middle eye is not a prey within reach (half of the
+                        # near reads were of that kind); which pairs catch is learned by the same rule. Given: the cells.
+                        q_ = (b.get("size") or {}).get("k")
+                        k_ = (int(sk_["pair"]) - 1 if q_ is None else int(q_)) * len(bn_["alpha"]) + int(k_)
                     if k_ is not None and abs(loc[0]) <= e.fovea and abs(loc[1]) <= e.fovea and abs(bearing) <= sk_["aim"] \
                             and float(self.rng.random()) < float(sk_["w"][k_]):
                         turn, go, strike_, try_ = bearing, float(sk_["go"]), True, int(k_)

@@ -120,6 +120,10 @@ if kind != "floor":
         h.trunk["strike"] = {"aim": 10.0, "zone": 0.3 + 0.25}  # (section 118) the largest advance plus the room's stand-off, where contact now is
         if os.environ.get("HUNT_STRIKE_LEARN") == "1":  # (section 122) which sizes call a strike is learned from the strikes' ends
             n_ = len(h.trunk["binoc"]["alpha"]) if h.trunk.get("binoc") is not None else len(h.trunk["size"]["r"])  # (section 130) with two eyes the binocular cells call it
+            if os.environ.get("HUNT_STRIKE_PAIR") == "1" and h.trunk.get("binoc") is not None and h.trunk.get("size") is not None:
+                # (section 139) cells for a size (the middle eye's eight, or none) and a disparity together: 9 x 22 synapses
+                h.trunk["strike"]["pair"] = len(h.trunk["size"]["r"]) + 1
+                n_ = n_ * h.trunk["strike"]["pair"]
             h.trunk["strike"].update({"w": np.full(n_, 0.5), "rate": 0.1, "floor": 0.05, "go": 0.3, "n": np.zeros(n_, int), "hit": np.zeros(n_), "try": None})
     if os.environ.get("HUNT_OWN") == "1":  # (section 82) the body's own bouts from the larva's circuit
         h.trunk["gen"] = {"v": 0.0, "pair": [0.6, 0.0, 0.0, 0.0], "side": 1.0}
