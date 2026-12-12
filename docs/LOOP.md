@@ -6156,3 +6156,14 @@ Still Kris's own:
   first, a four-hour life only when that unit is not running. The Doc read again: ops needed 0 (the insert of
   21:5x is in), no comments or suggestions. A research agent reads how small predators judge the strike's distance
   and approach prey that flee (for the section after 127; generic queries only). No inbox change.
+- 2026-12-11 23:24 **The literature for the prey that flees (128); two eyes, a check before any design (129).** The
+  research agent's report is in: the larva does not read distance from size; with its eyes converged it strikes
+  when the prey is on a zone of both retinae (Bianco et al. 2011; Gebhardt et al. 2019), and with one lens it
+  strikes half as often and from too far (Mearns et al. 2020); experienced larvae strike from further (Lagogiannis
+  et al. 2020), which is one source for the learned call; first-feeding larvae succeed under one time in five. So
+  the near sense 120 found missing is two eyes. *129* (stated first; nothing in the repository's code changes): the
+  room's camera drawn from the head's two sides (9 cm either way) at each bout toward a place, read by 22 cells
+  that join the two eyes at one disparity each, beside the truth and the size cells (`organic-diag129`,
+  out/tmp/diag_129.py, three kept adults, the rooms of 120's check; reader out/tmp/read_129.py; a waiter is
+  armed). The one-minute smoke run reads 0.80 as 0.76, 0.45 as 0.47, 0.26 as 0.26 m. **Running beside it**: 127's
+  twenty lives, the real rooms. **Next**: read 129; if it holds, the binocular strike cells as an option, stated first.

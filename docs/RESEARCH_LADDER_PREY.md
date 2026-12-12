@@ -7746,3 +7746,66 @@ out/bench/orient_hunt37.jsonl, kinds `given_x1.5` and `learned_x1.5`).
    under 0.5 in at least seven (the standard world: 0.65 to 0.87); the 5.7 degree cell's under 0.2 in at least eight.
 4. Read: prey eaten hour by hour, strikes by cell, the store, section 83's statements.
 After this read: whether the learned call becomes the hunter's standard (122, 123 and this together).
+
+## 128. How small hunters know when to strike, and how they come up on prey that flee: the literature (2026-12-11 23:19)
+
+For the prey that flees (119, 120: one camera reads a prey's distance from its size to a factor of 1.35, and that is
+not enough). A research agent read the sources (generic queries; what was opened is marked).
+**The larva does not read distance from size. It strikes when the prey falls on a zone of both retinae at once.**
+- At a hunt's start the eyes converge (36 degrees at rest, 67 at the hunt's start, 76 before the capture swim) and
+  the near point of the field seen by both eyes comes in from 1.37 mm to 0.4 mm (Bianco, Kampff & Engert 2011,
+  Front Syst Neurosci 5:101; full text). The authors propose trigger zones on the retinae that need no distance
+  computed (a hypothesis there).
+- The strike zone is 0.5 mm or nearer, within 10 degrees of the midline; cells that join the two tecta are needed
+  for it: without them the larva fails to strike at a prey in the zone 36.5% of the time against 14.3%, and eats
+  fewer; the hunt's start is unchanged (Gebhardt et al. 2019, Nat Commun 10:5471; full text).
+- With one lens removed a hunt ends in a strike half as often, and the strikes are launched from too far (0.5 mm
+  for 0.4) and skewed toward the blind side (Mearns et al. 2020, Curr Biol 30:54-69; full text). Capture starts at
+  0.53 +- 0.19 mm, and the strike is graded with distance (Patterson et al. 2013, J Exp Biol 216:3071-3083; full text).
+- Size and speed "could serve as distance cues" (Trivedi & Bollmann 2013; the authors' inference, untested). A fish
+  that hunts with one eye exists: the medaka larva glides, keeps the prey to its side and strikes with a
+  side-swing; parallax is supposed, not measured (Mearns et al. 2025, eLife 13:RP98347; opened in part).
+**Coming up on prey that flee.** Slowly, so that the water's deformation at the prey stays under its threshold,
+then a strike from close faster than the prey's latency: larval clownfish approach at 2.7 to 6.4 mm/s and the
+copepod still escapes before the strike in 18% of approaches, and in a further 25 to 50% after its onset (Tuttle
+et al. 2019, J R Soc Interface 16:20180776; full text); copepods answer within 2 to 4 ms at deformation rates of
+0.2 to 6 a second (Gemmell, Adhikari & Longmire 2014; Holzman & Wainwright 2009; full texts; adult fish). First-
+feeding larvae succeed under 20% of the time (China & Holzman 2014, PNAS 111:8083-8088; rotifers, not copepods).
+**Experience moves the strike.** Larvae raised on live prey capture 32% against 21% for naive ones, strike from
+further (0.35 mm against 0.23) and faster (28 against 17.5 mm/s) (Lagogiannis, Diana & Meyer 2020, eLife
+9:e55119; full text). Another group finds more pursuits and captures but the same chance that an attempt succeeds
+(Oldfield et al. 2020, eLife 9:e56619). So that the strike's distance is learned (122, 123) has one source for it.
+**Other small eyes**: the mantis strikes by the disparity between its eyes (Nityananda et al. 2016, Sci Rep
+6:18718; opened); the cuttlefish with one eye covered takes longer and succeeds 56% against 91% (Feord et al.
+2020; opened); the jumping spider reads defocus (Nagata et al. 2012; abstract).
+
+**What follows for the hunter.**
+1. The near sense that 120 found missing is, in the animal this hunter is drawn from, **two eyes converged and a
+   cell that fires when the prey is on the strike zone of both**. One eye strikes from too far in the larva as
+   one camera does here. That is the mechanism to build, as an option, stated first (section 129).
+2. A hunter that loses many prey to flight is what first-feeding larvae are (under 20%, and a copepod in five gets
+   away before the strike even from a practised larva). The mark for the fleeing world is to live, not to catch
+   every prey.
+3. The strike's distance learned from its outcomes (122, 123) agrees with live-fed larvae striking from further.
+
+## 129. Two eyes: a check before any design (2026-12-11 23:20; before any run)
+
+*The question*: at this camera's grain (132 points over 113 degrees), does the difference between what two eyes
+see tell a prey's distance finely enough for the fleeing world? 120 asked for a factor of 1.15 and one camera's
+size cells gave 1.35 (the winner) and 1.26 (the whole hill).
+*The diagnostic* (out/tmp/diag_129.py; nothing in the repository's code changes). The room's own camera is drawn
+from two places, 9 cm to the left and to the right of the head's middle (the head's sides, where the ears are:
+the larva's eyes sit at the sides of its head), looking the same way. As in 120's check: three kept adults, the
+hunter as it stands, learning off, four fresh rooms of four minutes each (the rooms of 120's check), the standard
+prey; at every bout asked toward a place where a size is read, the two pictures are taken and read by a row of
+cells, each joining the two eyes at one disparity (22 cells, their half-disparities from 2.6 to 20 degrees, a tenth
+apart: prey from 2 m to 0.25 m). A cell's answer is the darkness the left eye sees at the place shifted one way
+times the darkness the right eye sees at the place shifted the other way, summed over a zone of 4.5 degrees
+either side of the place (the join of two retinal zones: Gebhardt et al. 2019). The winner's disparity is read as
+a distance, beside the truth (for reading only) and the size cells' reading at the same bout.
+*Stated before the run:*
+1. For prey between 0.3 and 0.8 m the winner reads the distance within a factor of 1.15 (the 68th centile of the
+   ratio either way), against the size cells' factor at the same bouts.
+2. It reads something at nine bouts in ten of those where a prey is there.
+If 1 holds, the binocular cells are built into the hunter as an option with their own statements (the strike zone
+of both eyes, given or learned). If it fails, the reason is looked for in the pictures before anything else.
