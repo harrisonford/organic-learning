@@ -6474,3 +6474,8 @@ Still Kris's own:
   caught does not tell the hunters apart in so short a stretch). Sent to Kris; a 5 MB copy is in the team's Drive
   folder (ids in the local memory note). The render peaked at 0.58 GB. 3.0 GB available; the guard has stopped
   nothing more.
+- 2026-12-12 16:12 **146's remaining lives have a new launcher.** `organic-hunt44-go` = out/tmp/hunt44b_go.sh
+  (flee_hold s13..s15, flee_jturn s6..s15, std_hold s6..s15): a life starts when fewer than twenty lives of 141
+  and 146 run and 3.4 GB would still be free; `organic-guard46` covers them (the same started-list). 141: one
+  life ended, nineteen run; 146: `flee_hold` s6..s12 run. 3.1 GB available; no traceback; all healthy; no inbox
+  change.
