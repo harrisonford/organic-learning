@@ -6150,3 +6150,9 @@ Still Kris's own:
   (`organic-real-std4c-b`, out/tmp/real7b.sh, 3 GB cap; the stopped half-life's log kept as
   orient_gaze_starss_std4c_s4.stopped.log). **Next**: read 127, then decide the standard strike call; the real
   rooms into the paper as they end; then the prey that flees with the learned call.
+- 2026-12-11 23:12 **Waiting on 127; the guard changed; the Doc confirmed.** All twenty lives of 127 started by 23:04
+  (5.0 GB available; the real-room unit holds 2.7 GB). `organic-guard40` stopped by name and replaced by
+  `organic-guard41` (out/tmp/guard41.sh, log out/tmp/guard40.log): under 2.3 GB the paper's real-room unit yields
+  first, a four-hour life only when that unit is not running. The Doc read again: ops needed 0 (the insert of
+  21:5x is in), no comments or suggestions. A research agent reads how small predators judge the strike's distance
+  and approach prey that flee (for the section after 127; generic queries only). No inbox change.
