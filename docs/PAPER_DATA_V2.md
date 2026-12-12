@@ -401,3 +401,25 @@ one after another under a 3 GB cap: `organic-real-std4c`, out/tmp/real7.sh, logs
 some 70 minutes a life on a free machine). *Stated*: on the ten lives, the dark is above its control in at least
 nine, and above twice its control in at least seven. If either fails, the paper's sentence is changed to what ten
 lives say (the third life's weak score is already said there).
+
+**Read 21:48 (2026-12-11): the bodies, on ten lives** (bodies4_s30..39; out/tmp/read_bodies.py; no traceback).
+**An error of mine found while reading, and mended in the paper.** The bodies and the plugged ear are examined
+*with both senses*, not in the dark as this file (above) and the paper said: experiments/orient_gaze.py calls its
+examination for a changed body with the camera on, and the heavier neck's first examination is the both-senses
+examination of the adult to the last digit in ten lives of ten. The "before" set beside them was the dark's (0.35,
+0.42, 0.46); the right one is the both-senses score: 0.375, 0.401, 0.469, 0.225, 0.396, 0.400, 0.369, 0.329, 0.408,
+0.388 (mean 0.376; the dark 0.374; ears off 0.16; the control 0.085). The two means are 0.002 apart, so no
+conclusion moves, but the description and the "before" numbers were wrong and are corrected (the bodies' paragraph
+and table; the plug's table: before 0.40, 0.40, 0.49 with levels alone and 0.38, 0.39, 0.48 with timing).
+Mean of ten at once / 10 / 30 / 60 minutes (lives within 0.05 of their own score before, or above):
+eye half as strong 0.29 / 0.37 / 0.39 / 0.39 (2, 9, 10, 10); eye half again as strong 0.37 / 0.37 / 0.40 / 0.39;
+neck half as strong 0.29 / 0.37 / 0.38 / 0.40 (1, 10, 10, 10); neck half again as strong 0.40 / 0.38 / 0.40 / 0.40;
+sluggish neck 0.36 / 0.37 / 0.39 / 0.39; neck three times heavier 0.38 / 0.38 / 0.38 / 0.39; narrower orbit 0.34 /
+0.34 / 0.35 / 0.36 (9, 9, 6, 8); ears half again as far apart 0.38 / 0.38 / 0.38 / 0.40; a magnifying lens 0.37 /
+0.36 / 0.37 / 0.38; one ear plugged 0.09 / 0.14 / 0.17 / 0.19 (0, 0, 0, 0; the best life 0.41 from 0.47).
+**Statement 4 holds**: by 60 minutes each of the nine bodies other than the plug is within 0.03 of the score before
+(0.36 to 0.40 against 0.376); the plugged ear is not (0.19). With the right "before", what the three lives had said
+of the plug changes in one place: no life of ten is back within 0.05 at 60 minutes (the three lives had "one of
+three", against the dark's 0.46), and with levels alone at 120 minutes one life of three is most of the way back
+(0.41 from 0.49), none fully. The paper says so now. One life of the ten (s33) is weak from birth (0.23 with both
+senses, 0.19 in the dark) and is kept.

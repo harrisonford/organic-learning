@@ -309,42 +309,46 @@ talking targets (0.49 to 0.64; 0.35 to 0.43 within two seconds). We had stated t
 controller is ahead in staying on the talking target once it is there. Steps here are 50 ms, and none of these times
 is an animal's time.
 
-**A body the head has never met** (ten bodies, three lives each). Copies of the adult head wake up in a changed body
-and live on. They are examined in the dark immediately and 10, 30 and 60 minutes later. Before the change, the three
-lives score 0.35, 0.42 and 0.46 (mean 0.41).
+**A body the head has never met** (ten bodies, ten lives each). Copies of the adult head wake up in a changed body
+and live on. They are examined with both senses immediately and 10, 30 and 60 minutes later. Before the change, the
+ten lives score 0.23 to 0.47 with both senses (mean 0.38; in the dark 0.37).
 
 | body | immediately | 10 min | 30 min | 60 min |
 |---|---|---|---|---|
-| eye half as strong | 0.32 | 0.43 | 0.42 | 0.42 |
-| eye one and a half times as strong | 0.40 | 0.40 | 0.43 | 0.42 |
-| neck half as strong | 0.34 | 0.43 | 0.44 | 0.43 |
-| neck one and a half times as strong | 0.42 | 0.44 | 0.42 | 0.41 |
-| sluggish neck | 0.40 | 0.42 | 0.41 | 0.42 |
-| neck three times heavier | 0.41 | 0.43 | 0.41 | 0.43 |
-| narrower orbit | 0.38 | 0.38 | 0.37 | 0.39 |
-| ears one and a half times as far apart | 0.43 | 0.42 | 0.41 | 0.42 |
-| a magnifying lens | 0.41 | 0.40 | 0.40 | 0.40 |
-| one ear plugged | 0.08 | 0.16 | 0.20 | 0.26 |
+| eye half as strong | 0.29 | 0.37 | 0.39 | 0.39 |
+| eye one and a half times as strong | 0.37 | 0.37 | 0.40 | 0.39 |
+| neck half as strong | 0.29 | 0.37 | 0.38 | 0.40 |
+| neck one and a half times as strong | 0.40 | 0.38 | 0.40 | 0.40 |
+| sluggish neck | 0.36 | 0.37 | 0.39 | 0.39 |
+| neck three times heavier | 0.38 | 0.38 | 0.38 | 0.39 |
+| narrower orbit | 0.34 | 0.34 | 0.35 | 0.36 |
+| ears one and a half times as far apart | 0.38 | 0.38 | 0.38 | 0.40 |
+| a magnifying lens | 0.37 | 0.36 | 0.37 | 0.38 |
+| one ear plugged | 0.09 | 0.14 | 0.17 | 0.19 |
 
-(Mean of three lives.) The head absorbs nine of the ten changes. Only the weaker eye and the weaker neck lower the
-score immediately, and both are back by ten minutes in all three lives. The narrower orbit stays 0.02 to 0.04 lower.
-The plugged ear is the one change that this head does not absorb in an hour. The plug takes the head to its control's
-level, and one life of three is back by 60 minutes.
+(Mean of ten lives.) The head absorbs nine of the ten changes: by 60 minutes each is within 0.03 of the score before
+the change. Only the weaker eye and the weaker neck lower the score immediately. By ten minutes nine of ten lives
+with the weaker eye, and all ten with the weaker neck, are back within 0.05 of their own score before. The narrower
+orbit stays 0.02 to 0.04 lower. The plugged ear is the one change that this head does not absorb in an hour. The plug
+takes the head to 0.09, which is below its score with the ears switched off (0.16): a sound that points the wrong
+way is worse than no sound. After 60 minutes the mean is 0.19, and no life of ten is back within 0.05 of its score
+before (the best reaches 0.41 from 0.47).
 
 **One ear plugged, and what a second cue is for.** A plug that lowers the level in one ear by 10 decibels does not
 change the time difference between the ears. A head whose ears also give timing therefore keeps one cue intact. We ran
 the same lives with ears that also give timing, in the code that mammals use (32 coincidence cells, the timing cells,
 in addition to the 32 level cells). Each life ran to 120 minutes with the plug, with three lives for each kind of
-ears.
+ears, examined with both senses.
 
 | ears | before | immediately | 10 min | 30 min | 60 min | 120 min |
 |---|---|---|---|---|---|---|
-| level alone | 0.38, 0.42, 0.46 | 0.10, 0.08, 0.07 | 0.14, 0.10, 0.18 | 0.11, 0.12, 0.13 | 0.12, 0.17, 0.38 | 0.18, 0.28, 0.41 |
-| level and timing | 0.37, 0.39, 0.48 | 0.13, 0.10, 0.07 | 0.23, 0.36, 0.40 | 0.32, 0.34, 0.41 | 0.34, 0.38, 0.44 | 0.37, 0.39, 0.45 |
+| level alone | 0.40, 0.40, 0.49 | 0.10, 0.08, 0.07 | 0.14, 0.10, 0.18 | 0.11, 0.12, 0.13 | 0.12, 0.17, 0.38 | 0.18, 0.28, 0.41 |
+| level and timing | 0.38, 0.39, 0.48 | 0.13, 0.10, 0.07 | 0.23, 0.36, 0.40 | 0.32, 0.34, 0.41 | 0.34, 0.38, 0.44 | 0.37, 0.39, 0.45 |
 
 We had stated that timing cells would soften the immediate loss. They do not: immediately after the plug, both kinds
 of head are at their control's level. What the timing cells give is the recovery. With them, all three lives recover,
-and most of the recovery happens within ten minutes. Without them, one life of three recovers in two hours. Over those
+and most of the recovery happens within ten minutes. Without them, one life of three comes most of the way back in
+two hours (0.41 from 0.49) and two do not. Over those
 two hours, the share of the map's weight that rests on the level cells falls from 0.63-0.65 to 0.21-0.22. The map
 moves onto the cue that the plug left intact. Silencing one set of cells in copies of the same adult heads shows why
 the immediate loss is the same. Before the plug, the head orients with either set alone (timing cells silenced: 0.35,
@@ -472,8 +476,8 @@ We test the result against the three conditions of section 1:
 | rooms, targets and voices never met | every examination takes place in rooms the head has never lived in | yes |
 | a sense removed | camera dark: as good as with both senses | yes |
 | a sense changed | ears swapped: recovered by the 120-minute examination, in ten of ten lives | yes |
-| a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all three lives of each) |
-| the body changed | ten bodies never met | nine of ten, three lives each; one plugged ear is absorbed only with timing cells (three of three lives, against one of three with level differences alone) |
+| a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all ten lives of each) |
+| the body changed | ten bodies never met | nine of ten, ten lives each; one plugged ear is absorbed only with timing cells (three of three lives; with level differences alone none of three is fully back in two hours) |
 | another renderer | Isaac Sim | in all three lives (0.37, 0.40, 0.47 against 0.09-0.11) |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all three lives are above their control (0.37, 0.37, 0.16 against 0.09-0.11), the third only weakly; the robot is next |
 

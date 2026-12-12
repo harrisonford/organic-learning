@@ -6123,3 +6123,12 @@ Still Kris's own:
   run. What is left is a limit of the rule's form (the buzz does foretell a meal; only its place lies). The worth
   rule is not in the standard hunter. **Next**: 123's read (its lives end about midnight); the bodies (six of
   seven done) and the real rooms s4..s9 into the paper; then the prey of other sizes and the prey that flees.
+- 2026-12-11 21:49 **Paper: the bodies on ten lives, and an error of mine mended.** bodies4_s33..39 ended; **statement
+  4 holds** (by 60 minutes each of the nine bodies other than the plug is within 0.03 of the score before, 0.36 to
+  0.40 against 0.376; the plugged ear 0.19). Found while reading: **the bodies and the plugged ear are examined with
+  both senses, not in the dark** as the paper and docs/PAPER_DATA_V2.md said, and the "before" numbers beside them
+  were the dark's. The two means are 0.002 apart and no conclusion moves; corrected in the draft and the Doc (the
+  bodies' paragraph and table on ten lives; the plug's table and two sentences: with levels alone none of three is
+  fully back in two hours; the summary table's rows). The Doc read with comments first: no comments or suggestions;
+  one guarded batch of 48 edits, all after section 1; Doc and draft agree again (ops needed 0). **Next**: 123's
+  read; the real rooms s4..s9 again when memory allows.
