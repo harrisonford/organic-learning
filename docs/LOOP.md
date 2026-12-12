@@ -6261,3 +6261,12 @@ Still Kris's own:
   examination is still weak), so the read should say what a weak life is (the map, or the eight test recordings).
   Health: all healthy; 6.3 GB available; the guard has stopped nothing. No inbox change.
   **Next**: read 132; the real rooms into the paper, with what makes a life weak.
+- 2026-12-12 06:00 **Waiting; all of 132's lives are started.** 132: seven adults whole in the three kinds (s6..s12),
+  no traceback; s13 ends near 06:35, s14 and s15 (started 05:45 to 05:55) near 08:15. The real rooms: s6 whole
+  (dark 0.31, control 0.08; seven lives whole: above control in seven, above twice it in five; not judged), s7
+  runs, s9 ends near 08:50. Written for the read of the ten, not run: out/tmp/diag_real_weak.py (lives a seed's
+  life again, keeps the adult, examines it in the dark recording by recording in the test sets of other seeds: is
+  a weak life the head or its eight recordings; its own check is the life's own dark score to the third digit).
+  Its statement goes into docs/PAPER_DATA_V2.md with the read of the ten, before it runs. Health: all healthy;
+  7.0 GB available; the guard has stopped nothing. No inbox change.
+  **Next**: read 132; the real rooms into the paper, with what makes a life weak.
