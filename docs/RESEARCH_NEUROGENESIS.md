@@ -81,3 +81,75 @@ worm's late-born neurons pick their partners.
 | a newborn neuron is silent to the senses, then weak and variable, then tuned beside its neighbours (four days) | every cell answers from its first step |
 | survival decided by use within a window; half die in many populations | no cell dies (one optional route prunes synapses) |
 | synapses multiply sixfold on a scaffold present at birth, rarely removed | synapses change strength; the count is fixed |
+
+## 2. Do more neurons make movement smoother or finer, and by what (search of 2026-12-12 17:29; an agent, generic queries)
+
+**Asked by Kris**: would more neurons make the stage-2 or stage-1 robot more fluid?
+- **The fast, coarse circuits are born first; slower, finer ones are added later, beside them** (larval zebrafish).
+  McLean & Fetcho 2009 (J Neurosci [O]): "the neurons driving the fastest, most powerful swimming in larvae develop
+  first"; "increasingly slower ones are layered on ventrally during development" (fast about 60 Hz, slow under 40
+  Hz; the slow circuit's cells appear only by day 3). Fetcho & McLean 2010 [O]: "the fast networks differentiate
+  first, and the slow ones last." Pujala & Koyama 2019 (eLife [O]): early-born hindbrain cells are "recruited
+  during the crude forms of locomotion (escapes and struggles)", late-born ones during "refined locomotion that
+  appears later"; taking out the early-born cut the escape's bend, taking out the late-born cut the slow
+  spontaneous swims and not the escape (ten fish a group); new axons are "continually layered laterally to
+  existing neuropil." McLean et al. 2007 (Nature, abstract [O]): the ventral (later) cells are the ones active at
+  the lowest swimming frequencies, and removing them "perturb[s] slow movements."
+- **How many**: 3 to 4 primary motor neurons a half-segment in the embryo ([S]); "39.7 +- 0.5" at 4 to 5 days
+  (Menelaou & McLean 2012 [O]); about 40 in the adult ([S], not confirmed). In the adult the slow motor neurons
+  alone work under 4 Hz, the fast above 12 to 15 Hz, the primaries only in escapes (Ampatzis et al. 2013 [O]).
+- **Small units first** (the size principle: Henneman 1957; Henneman, Somjen & Carpenter 1965; [M], not opened):
+  the smallest motor units are recruited first, so force is graded finely where it is small.
+- **Noise falls with the number of units**: force variability "decreases systematically as the maximum voluntary
+  torque increases" and in simulation "depended primarily on the number of motor units" (Hamilton, Jones &
+  Wolpert 2004, abstract [O]).
+- **Many coarse cells code one movement** in the colliculus: "a large population of coarsely tuned collicular
+  neurons is active before each saccade" (Lee, Rohrer & Sparks 1988 [S]); some 28% of the deep layers' cells
+  burst for each saccade (Gandhi & Katnani 2011 [O]). **No paper found gives a saccade's accuracy against the
+  number of collicular or tectal cells.** In the larva's tectum, of 1,759 cells "41.1% responded to a small dot"
+  (Förster et al. 2020 [O]); hunting "improves from 4 to 15 days post-fertilization, becoming faster and more
+  accurate", by a finer code, with no count of cells as its cause (Avitan et al. 2020, abstract [O]).
+- **Few graded neurons can be smooth**: the worm's wave is "driven along the body by a chain of reflexes" with 7 VB
+  and 11 DB neurons (Wen et al. 2012 [O]); its release of transmitter "is graded in response to membrane
+  potential" (Liu et al. 2009 [O]); three components carry 65% of the whole brain's activity (Kato et al. 2015
+  [O]). No source says outright that graded signalling is why few suffice.
+- **Against "more is better"**: bigger brains have "greater replication of neuronal circuits, adding precision to
+  sensory processes", more detail and not new abilities (Chittka & Niven 2009 [S]); a web's precision is no
+  worse over five orders of body weight (Eberhard 2007 [S]); "energy consumption increases much more steeply
+  than performance" (Niven et al. 2007 [S]).
+
+**Established**: birth order maps onto function in the fish's motor system (coarse and fast first, fine and slow
+added later and recruited first), and removing either set removes its own movements; force noise falls with the
+number of motor units. **Plausible, not shown**: that orienting is more accurate with more tectal cells.
+**This project's own record on size** (the stage-1 paper): the ability to look at a voice is the same from 172 to
+756 units and worse at 2,740 and 6,004 in a life of the same length. That measured whether the map is learned,
+with every cell present from birth; *how smooth the movement is* was never measured here, and no head here has
+grown.
+
+## 3. What follows for the model (mine; 2026-12-12)
+
+Two things the animals do that this head can take, each with its source, each a mechanism in cells and not a
+schedule of scores:
+- **A. Motor units born in order, small ones recruited first.** Today each motor (eye, neck, body) is two units
+  with a fixed share of noise (a tenth of the command), so a small command is as noisy, in proportion, as a
+  large one, and a bout is one size of thing scaled. In the fish the first motor neurons are few, large and
+  fast (escapes), and the later-born are many, small and slow, recruited first; force is then fine where it is
+  small, and its noise falls with the number of units. *As a mechanism*: a pool of motor units for each motor,
+  each unit with its threshold and its own twitch and noise, driven by one command and recruited in the order of
+  their size; born with the few large ones, the small ones added later in the order the fish adds them. What it
+  would show, and can fail to show: fine movements (the short strides near a prey, the J-turn, the eye's small
+  corrections) become possible and less noisy only as the late-born units arrive; the coarse ones (the strike,
+  the large turn) are there from birth. This is the direct answer to "more neurons, more fluid?", and it meets
+  what 142 to 145 found (the prey is lost to steps too large near it).
+- **B. A map born small that grows at its rim.** The fish's retina adds rings and its tectum crescents; a new
+  tectal cell is silent to sight for a day, weak and variable for two, tuned beside its neighbours by the fourth,
+  and survives only if the eye feeds it in its first days. *As a mechanism*: the eye's map born as its middle
+  sites, new sites born at the rim on the animal's own clock, each new site's answer growing with its age and
+  taking its first tuning from the grown sites beside it, and dying if nothing excites it within its window.
+  What it would show, and can fail to show: a head that grows to a size learns what a head born at that size
+  does not in the same life (the paper's 2,740 and 6,004 unit heads), because what the small map learned is
+  kept as the sheet grows.
+**Order**: A first (it bears on the hunter of today and on Kris's question), with a measure of smoothness written
+before anything is built; B after. For each: the organic check, then statements, then a check on kept adults
+before any life. Given in both: the timetable of births (as the worm's lineage is given) and the cells' rules;
+learned: which synapses grow, and in B which cells survive.
