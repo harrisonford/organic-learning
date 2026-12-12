@@ -8542,3 +8542,54 @@ the same twelve rooms; out/tmp/diag_145.jsonl beside 144's and 134's). *Stated:*
    strikes; whether it stands in front of things that are not prey (bouts with a near read and no prey there).
 If 1 to 3 hold: four-hour lives with both changes, in the fleeing world beside 132's `two_learned` and in the
 standard world beside 133's, stated then. If 1 fails again, the rows are read for where the prey goes.
+
+### 145's check read (13:36): the flights fall to a third and the share of approaches that end in a catch more than doubles; the prey caught in 48 minutes is the same, and the check cannot tell a gain of the size foreseen
+
+Three adults, the twelve rooms of 134, no traceback (out/tmp/diag_145.jsonl; out/tmp/read_145.py).
+1. **Fails**: 21 prey caught (134 and 144: 20; stated at least 26).
+2. **Holds**: 63 flights (144: 84; 134: 183).
+3. **Holds**: with the prey within 0.57 m, a place within 10 degrees and no strike, 5 bouts of 16 lose the prey
+   (144: 22 of 27).
+4. *Read.* Strikes 53, of which 21 catch (0.40; 144: 0.34; 134: 0.26); travel 112 m (127; 179); bumps 195 (106;
+   190: not looked into). *Read by episode, as stated for a failure* (each time the prey comes within 0.6 m, and
+   how that ends):
+   | | times within reach | caught | the prey flees | it goes out of reach | share caught |
+   |---|---|---|---|---|---|
+   | as it stands (134) | 131 | 20 | 100 | 10 | 0.15 |
+   | the J-turn (144) | 76 | 20 | 46 | 10 | 0.26 |
+   | the J-turn and the hold (145) | 57 | 21 | 28 | 7 | 0.37 |
+   The hunter comes within reach fewer times because it loses the prey fewer times and has to come back less;
+   the prey it ends with is the same. Bouts with the prey beyond 2 m (finding it and going to it) are the same
+   in all three (550 to 560 of some 1,700): that is where most of the time goes, and neither change touches it.
+**My mark was beyond what this check can see.** The flights saved (120 of 183, each some seconds of chase) are
+worth three or four prey in 48 minutes by my reckoning, and twenty prey vary by four or five from run to run. I
+should have reckoned that before stating "at least 26". What the check does show is on the marks that it can
+see (2 and 3, and the walking). The measure with the resolution is the four-hour life on ten adults (132 told
+174 from 181.5); so, against the letter of 144's rule and for this reason, the lives are stated (146).
+
+## 146. The J-turn and the hold, four hours, both worlds (2026-12-12 13:36; before any run)
+
+Ten adults (prey3f_s6..15), four hours, exams at 60, 120 and 240 minutes with both senses
+(out/tmp/hunt44.sh, out/bench/orient_hunt44.jsonl, `organic-hunt44-<kind>-s<seed>`):
+- `flee_hold`: the fleeing world, the rooms of 132 (`HUNT_ROOM_SHIFT=9000`), the standard hunter with `HUNT_FACE=15`
+  and `HUNT_STRIKE_HOLD=1`; beside 132's `two_learned` (the same adults and rooms).
+- `flee_jturn`: the same with `HUNT_FACE=15` alone.
+- `std_hold`: the standard world, the rooms of 133 (`HUNT_ROOM_SHIFT=9400`), both changes; beside 133's
+  `two_learned`.
+*Stated before any run:*
+1. Where the prey flees, the chase falls: flights for each prey eaten in `flee_hold` are under half of
+   `two_learned`'s in at least eight adults of ten (132: a median 5.5), and travel is at least a quarter less in
+   at least eight.
+2. The store: in `flee_hold` it is above 0.3 at four hours in at least seven adults of ten (132: four), and the
+   median of the minutes empty is under 132's 9.3.
+3. Prey: `flee_hold` eats more than `two_learned` in at least seven of ten over the last two hours. I expect a
+   tenth more (some 100 against 93); over the first hour I expect less (every synapse is born at 0.5, so the
+   young hunter approaches at half its stride until its far cells are taught).
+4. `flee_jturn` lies between: fewer flights a prey than `two_learned` in at least eight of ten, more than
+   `flee_hold` in at least seven.
+5. Where nothing flees, the two changes cost little: `std_hold` eats at least 0.9 of 133's `two_learned` (205.5)
+   over the four hours. (They slow the approach from afar: more turn-only bouts.)
+6. Read: prey hour by hour, strikes and the share that catch, bumps, the strike's synapses (whether the hold
+   changes what the call learns), section 83's marks.
+If 1 to 3 and 5 hold, both join the standard set. If 3 fails with 1 and 2 holding, it is said as it is (the same
+prey for less walking) and decided then. If 5 fails, they stay options for a world that flees.
