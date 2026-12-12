@@ -151,5 +151,22 @@ schedule of scores:
   kept as the sheet grows.
 **Order**: A first (it bears on the hunter of today and on Kris's question), with a measure of smoothness written
 before anything is built; B after. For each: the organic check, then statements, then a check on kept adults
-before any life. Given in both: the timetable of births (as the worm's lineage is given) and the cells' rules;
-learned: which synapses grow, and in B which cells survive.
+before any life.
+
+**Corrected by Kris the same day (17:35), and it changes both.** I had written "given in both: the timetable of
+births (as the worm's lineage is given)". His direction: *the sprouting is not to be directed as the research
+scripts it; what matters is the local rule that makes a neuron sprout where it does, and that rule is to be
+trusted. If what grows does not follow the animal's pattern, that may be because the robot is not exactly the
+species we follow, and that is fine.* So:
+- **No timetable is given.** Not "the large motor units first, the small ones on day 3", not "a ring of sites
+  every so many minutes". A cell is born, matures and dies by signals it or its progenitor could have where it
+  is.
+- **What is looked for in the sources is the rule, not the order**: what makes a progenitor at a sheet's margin
+  divide (the afferents that arrive? a neighbour's inhibition?), what makes a newborn cell take a tuning (its
+  neighbours' activity?), what lets it live (use, a target's limited supply). Section 4 asks the literature for
+  these.
+- **The animal's order becomes an observation to compare with, not a plan**: if under a local rule the coarse
+  units do come first and the fine ones later, or the map does grow from its middle outward, that is a finding;
+  if not, the departure is reported as one.
+- A and B stand as the two places to try it (the motors' pools, the eye's map); what each is born with and what
+  rule adds to it is restated in section 5 after section 4.
