@@ -6232,3 +6232,10 @@ Still Kris's own:
   (fifteen lives), the real rooms (life s4 again, at its tenth recording), `organic-guard42`. 5.7 GB available.
   The real-room unit's peak so far is 4.3 GB against its cap of 4.5 GB (file cache counts in it and is given up
   before anything is killed). No inbox change.
+- 2026-12-12 02:57 **Waiting; the real rooms' life s4 is whole.** The real-room unit finished s4 at 02:50 under the
+  4.5 GB cap (no kill; dark 0.446, control 0.06) and runs s5; s3 (yesterday) reads 0.149 against 0.144. Not set
+  against the statement until s5..s9 are in. Its own memory is now logged each minute (`organic-real-anon`,
+  out/tmp/real_anon.log) to learn its true peak, since the launcher keeps the whole cap for it and so starts no
+  more of 132's lives while fifteen run (s6..s10 in three kinds; their 60-minute exams are in: 41 rows). 6.0 GB
+  available; the guard has stopped nothing. docs/START_HERE.md: the hunter's standard command brought up to date
+  (the strike world, the learned call) with the options that are off. No inbox change.

@@ -67,12 +67,19 @@ systemd-run --user --unit=organic-<your-handle>-<what> -p MemoryMax=2G -p OOMSco
   /bin/bash -c "$PWD/.venv/bin/python $PWD/<your_script.py> > $PWD/out/tmp/<what>.log 2>&1"
 ```
 
-An hour's life of the hunter as it stands (about an hour and a half of wall time when the machine is busy):
+An hour's life of the hunter as it stands (since 2026-12-12: the strike world, with the strike's call learned;
+about an hour and a half of wall time when the machine is busy; some 270 MB):
 
 ```
-HUNT_STORE=1 HUNT_EYE_LEAD=1 HUNT_SPOT=1 HUNT_HABIT=1 HUNT_LABEL=<your-label> HUNT_OUT=out/bench/<yours>.jsonl \
+HUNT_STORE=1 HUNT_EYE_LEAD=1 HUNT_NEED_BODY=1 HUNT_MEM=1 HUNT_FLOOR=1 HUNT_FAR=1 HUNT_OWN=1 HUNT_STATE3=1 \
+  HUNT_TOUCH=1 HUNT_SIZE=1 HUNT_SIZE_TILE=1 HUNT_STRIKE=1 HUNT_STRIKE_LEARN=1 PREY_RULE=strike PREY_N=1 \
+  PREY_SPEED=0.3 HUNT_LABEL=<your-label> HUNT_OUT=out/bench/<yours>.jsonl \
   .venv/bin/python experiments/orient_hunt.py prey3f_s6 6 state2
 ```
+
+Options that are off unless asked for, each with its section in RESEARCH_LADDER_PREY.md: `HUNT_BINOC=1` (two eyes,
+130), `PREY_FLEE=1` (a prey that flees, 119), `PREY_SIZE=<x>` (123, 127), `PREY_DECOY=1` with `TRUST=over` (a
+buzz that lies and the worth of a sense, 121).
 
 Before you run anything that is meant to show something: write down what you expect, where others can read it
 (your loop's notes, see 6). That is the project's first rule.
