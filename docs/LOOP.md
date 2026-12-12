@@ -6344,3 +6344,18 @@ Still Kris's own:
   options of 137/138 are in organic/gaze_head.py (off; default path and the two-eyed path checked to the last
   digit after each edit). Running: 133 (ten lives; ten more when memory allows), the weak-life replicas (s3, s4),
   139. 7.3 GB available; the guard has stopped nothing; no inbox change.
+- 2026-12-12 09:06 **139 read (holds); the pair cells built; 140 stated and started.** *139* (the thought of 138
+  checked on s9..s11): the middle eye reads a large spot at 11 of 11 true near reads of the binocular cells and at
+  18 of 58 false ones: both statements hold; "near and large" is right 11 times in 29 there (the binocular cell
+  alone 11 in 69). *Built* (`HUNT_STRIKE_PAIR=1`; organic/gaze_head.py and experiments/orient_hunt.py; off unless
+  asked): the strike's call learned over cells for a size and a disparity together, 9 x 22 synapses, 122's rule.
+  The default path and the two-eyed path without the option are the same to the last digit; a smoke run of four
+  minutes ran clean (23 strikes on 12 cells along the size-distance diagonal). The files before the build:
+  out/tmp/gaze_head.before139.py, out/tmp/orient_hunt.before139.py. *140* (stated before any run): the ten adults
+  and rooms of 132 with the option, beside 132's `two_learned` (out/tmp/hunt42.sh,
+  out/bench/orient_hunt42.jsonl). **Launchers**: `organic-hunt41-go` stopped by name at 09:0x before it began s11;
+  `organic-hunt42-go` (out/tmp/hunt42_go.sh, log out/tmp/hunt42_go.log) starts 140's ten lives and then 133's
+  s11..s15 as memory allows; `organic-guard44` (out/tmp/guard44.sh, log out/tmp/guard44.log) replaced
+  `organic-guard43` (stopped by name). Readers written: out/tmp/read_140.py, out/tmp/read_133.py. Waiters: 140's
+  end; all lives' end; the weak-life replicas. 6.9 GB available; nothing stopped by a guard; no inbox change.
+  **Next**: read 140 (near 13:00); read 133 when its twenty are whole; the weak-life diagnostic into the paper.
