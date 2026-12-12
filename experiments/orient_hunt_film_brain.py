@@ -185,13 +185,17 @@ def frame_of(room, h, title, st, t, cap, lv):
         for k, (x, y) in enumerate(P["binoc"]):
             if w_[k] > 0.3:
                 d.line([(x, y), P["strike"][0]], fill=A.mix(BG, (70, 76, 88), float(w_[k])), width=1)
+    # (2026-12-12, Kris: the halo was far too large and the map read as noise) a cell is a small crisp point that
+    # brightens; its halo is thin and close (HALO: 0 none, 1 as here; POINT: the points' size)
+    halo, ps = float(E("HALO", 1.0)), float(E("POINT", 0.8))
     for x, y, r, a, col in pts:
+        r = r * ps
         d.ellipse([x - r, y - r, x + r, y + r], fill=A.mix(REST, col, a))
-        if a > 0.08:
-            rr = r * (1.6 + 2.2 * a)
-            g.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(int(c * a) for c in col))
-    im = ImageChops.add(im, glow.filter(ImageFilter.GaussianBlur(8)))  # a halo round each active cell, and a nearer one
-    im = ImageChops.add(im, glow.filter(ImageFilter.GaussianBlur(2)).point(lambda v: int(v * 0.6)))
+        if a > 0.15 and halo > 0:
+            rr = r * (1.15 + 0.35 * a)
+            g.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(int(c * a * 0.45 * halo) for c in col))
+    if halo > 0:
+        im = ImageChops.add(im, glow.filter(ImageFilter.GaussianBlur(1.6)))
     d = ImageDraw.Draw(im)
 
     def label(x, y, text, anchor="la"):

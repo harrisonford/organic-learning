@@ -344,3 +344,28 @@ adults were not kept, so how fine they are was never read. *The runs*, all born 
 What it is for: Kris's question at two orders of magnitude, on heads born whole; and the line that a head *grown*
 to this size by local rules (section 5) will be set against, both for what it learns in a life and for how fine
 it is.
+
+## 8. The growing sheet: the build and its first check (2026-12-12 20:42; no life read, nothing stated yet)
+
+*Built* (organic/gaze_head.py `grow_sheet`, `sheet_step`; `SHEET=<columns>,<rows>` in experiments/orient_gaze.py):
+the rules of section 5 as code, off unless asked for; both default paths the same to the last digit.
+*The check of the build* (out/tmp/sheet_diag.py: a head born as the middle 6 x 4 patch of the standard 16 x 10
+window lives four minutes; what reaches every place is recorded; nothing tuned): **no cell is born**, and the
+record says why.
+- *Sight hardly drives a place.* I had scaled what is seen to change at a place by the map's usual standing-out
+  level (0.2); the change the camera gives at a place is far under it. A place away from the horizon is over my
+  "active" level 0.1 to 0.9 % of the time. The scale is wrong for what it measures: my error.
+- *Sound drives a band.* What the ears call up falls on the two rows at the eye's level, 35 to 40 % of the time
+  at the middle columns, falling to 3 % at the window's sides. Mean drive there 0.30 to 0.37; everywhere else
+  0.01.
+- *The numbers I set* (10 s of unbraked drive to commit, leaking in 60 s) ask a place to be driven a sixth of
+  the time: only the sound's band comes near (the largest progenitor reached 0.59 of its commitment in four
+  minutes).
+*What follows, before any life:* (a) what counts as "something happens at this place" must be the map's own
+test of standing out (a change above four times the map's middle value and a floor: organic/orient.py), not a
+scale of mine; (b) the progenitor's memory of its drive should last as long as the source says activity acts on
+progenitors (hours to a day of the animal: Sharma & Cline 2010; Bestman et al. 2012), not a minute; the amount
+that commits is then set once from this check's measured drive, and said to be so; (c) as the rules stand the
+sheet would grow first along the horizon, where sound calls: this is what "cells are born where something
+happens that no grown cell answers" gives in this world, and it is to be stated as such before the lives, with
+the born-whole head of the same seeds beside it.

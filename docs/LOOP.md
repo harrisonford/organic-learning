@@ -6590,3 +6590,16 @@ Still Kris's own:
   go lower. *The film in Drive looked ugly*: my squeezed copy and Drive's player; the three scenes are now there
   each at the film's own quality (ids in the local memory note). Running: 146 (twenty lives), the six long lives
   of large heads (section 7). All healthy.
+- 2026-12-12 20:42 **The film's halo made small (Kris: "the halo has to be smaller… in the films it is still very
+  large"); the growing sheet's first check.** *My slip*: after his slider settings I had changed only the
+  artifact, not the film's code. Now a cell in experiments/orient_hunt_film_brain.py is a small crisp point with
+  a thin close halo (`HALO`, `POINT`); a frame looked at before the render; the three scenes rendered again
+  (out/film/stage2/brain2_scene1..3.mp4, cazador_etapa2_cerebro2.mp4) and put in the team folder each at the
+  film's own quality; the earlier ones renamed "(versión anterior, halo grande)". The artifact got a Halo slider
+  (default 30 %). *The growing sheet* (docs/RESEARCH_NEUROGENESIS.md section 8): runs; in a four-minute check no
+  cell is born, because my scale for "something happens at a place" is wrong for sight (a place is over it under
+  1 % of the time) and only the sound's band at the eye's level drives progenitors; what follows is written
+  there (the map's own test of standing out; a progenitor's memory of a day; the commitment set once from the
+  measured drive); **no life is run until that is mended and its statements written**. Running: 146 (seven lives
+  left, 108 rows), the six long lives of large heads (the 10,548-unit heads are in their first hour's exams).
+  All healthy; 7.6 GB available.
