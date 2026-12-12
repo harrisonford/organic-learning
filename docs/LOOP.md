@@ -6114,3 +6114,12 @@ Still Kris's own:
   full run's scripts (out/tmp/hunt38*.sh, guard39.sh) stay unused. **Next**: the agent's report into
   docs/RESEARCH_LADDER_PREY.md; read 123 when its lives end (about midnight); then the real rooms s4..s9 again
   and the bodies into the paper.
+- 2026-12-11 21:42 **The literature for the worth rule's numbers is in (section 126); the decoy line rests.** Recovery
+  after extinction: the fastest animal measured (the honeybee after massed trials) is back to two thirds at an
+  hour, others take a day or do not come back, all measured over rest; blocking is not established in small
+  brains (so no shared error is built, and "the later call takes the credit" has no source); the four-second
+  window is inside what synapses do. The drift's twenty minutes is faster than any animal: an hour would be the
+  sourced number, foretold to move the lying sound's say from 0.46 to 0.37 (0.3 with 125's gate): stated, not
+  run. What is left is a limit of the rule's form (the buzz does foretell a meal; only its place lies). The worth
+  rule is not in the standard hunter. **Next**: 123's read (its lives end about midnight); the bodies (six of
+  seven done) and the real rooms s4..s9 into the paper; then the prey of other sizes and the prey that flees.

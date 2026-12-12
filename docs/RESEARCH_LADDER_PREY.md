@@ -7643,3 +7643,53 @@ rest), how many unrewarded trials extinction takes, and whether a cue that comes
 gains worth (blocking) in small brains. A research agent is on it (generic queries only). The numbers are then
 set once from those sources, with the lives long enough to show them (four hours and more), and stated before a
 run.
+
+## 126. What animals give for the worth rule's numbers: the literature, and where this line rests (2026-12-11 21:42)
+
+A research agent read the sources (generic queries; what was opened is marked; nothing here is from memory alone).
+**Recovery after extinction.**
+- Honeybee, proboscis extension, massed extinction trials a minute apart: the response is back to 8% a minute
+  after the last trial, 38% at 15 minutes, 67% at an hour, 33% at a day; not total, absent with spaced trials, and
+  only after the first extinction (Sandoz & Pham-Delegue 2004, Learning & Memory 11:586-597; full text opened).
+- Honeybee, a day-old memory: five unrewarded trials ten minutes apart take the response from 68% to 14%; it then
+  rises from 19% at an hour to 48% at a day (Stollhoff, Menzel & Eisenhardt 2005, J Neurosci 25:4485-4492; full
+  text).
+- Fruit fly, reward memory: one to three unrewarded two-minute exposures abolish it; no clear recovery, the memory
+  stays down for a day at least (Felsenberg et al. 2017, Nature 544:240-244; full text). Rat, fear: recovery over
+  days, whole by day ten, with savings when extinguished again (Quirk 2002, Learning & Memory 9:402-407; full text).
+- Every study opened measured recovery over a rest with no cue; none separates rest from time as such. Rescorla's
+  review calls the literature "relatively sparse and quite mixed" (2004, Learning & Memory 11:501-509; abstract).
+**Extinction as a second memory.** In the fly, extinction of a reward memory needs the punishing dopamine cells
+and of a punishment memory the rewarding ones; the first memory's trace survives (Felsenberg et al. 2017; 2018,
+Cell 175:709-722, which is the punishment memory, not the reward memory as I had it).
+**Does a cue that comes with a trusted cue gain worth (blocking)?** In monkeys no, and dopamine cells show it
+(Waelti, Dickinson & Schultz 2001, Nature 412:43-48; full text). In small brains it is not established: in
+honeybees blocking in 4 of 24 odour pairs and none in 18 (Guerrieri et al. 2005, Learning & Memory 12:86-95; full
+text); none in the fly's flight simulator (Brembs & Heisenberg 2001; not opened); the larva's dopamine cells each
+take their own feedback and "have not yet been directly shown to represent prediction errors" (Eschbach et al.
+2020, Nat Neurosci 23:544-555; opened in part).
+**How long a trace waits for its outcome.** Striatum 0.3 to 2 s; cortex 5 s for strengthening, 2.5 s for
+weakening; the fly's mushroom body little at 6 s (Gerstner et al. 2018, arXiv 1801.05219, full text; Handler et
+al. 2019, Cell 178:60-75, in part). No source opened tested whether a new event cuts an earlier trace short.
+
+**What this gives and what it does not.**
+1. *The window* (four seconds) is inside what synapses do. It stays.
+2. *Each sense foretelling for itself* (section 41) is what a small brain is known to do; a shared error that
+   would deny the sound sight's meals has no support at this size. **Not built.** Nor is "the later call takes the
+   credit": no source.
+3. *The drift's time.* Twenty minutes is faster than any animal measured: the fastest (the bee after massed
+   trials) is back to two thirds at an hour, the others take a day or do not come back. **An hour would be the
+   number from a source**; from 124's rates it would move the lying sound's say from some 0.46 to some 0.37, and
+   with the gate of 125 to some 0.3. Stated here and not run: the gain foretold is small and costs twenty
+   four-hour lives.
+4. *The lesson's rate.* Animals extinguish in a handful of unrewarded trials; here a true call is followed by a
+   meal only 3 to 12 times in 100, so a rate that fast would leave no worth standing between meals. No number to
+   take.
+5. *What is left is not a fault.* Among these decoys the buzz does foretell a meal (it sounds while the prey
+   moves, and sight then finds the prey); only its place lies. One worth for a sense cannot say "soon, but not
+   there". That is a limit of the rule's form and goes to the list of limits.
+**Where the line rests.** The worth rule is not part of the standard hunter (it is an option, sections 115 and
+121). 121 stands as read: the rule frees the hunter among decoys in ten of ten; at four hours the lying sound
+costs strikes and walking, not prey. Open, in this order if taken up again: the drift's hour from the bee (with
+125's gate, both stated before a run, both worlds, four hours and more); a worth that tells "when" from "where".
+The loop goes back to the hunter's larger failures: 123's read, the prey of other sizes, the prey that flees.
