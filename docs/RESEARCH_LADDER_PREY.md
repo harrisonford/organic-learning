@@ -8195,3 +8195,47 @@ out/tmp/diag_137.jsonl). The new row's winner is read with no floor here. *State
 If 1 to 3 hold, the new cells become an option (`cells: "prey"`), with a floor set once at a tenth of the median
 height of the true reads here, and are checked on other adults (s9 to s11) before any life. If they fail, the
 pictures at false reads are drawn before anything else.
+
+### 137 read (08:13): the new row is far better apart in height, but statement 1 fails; the pictures say why
+
+Three adults, sixteen minutes each, no traceback (out/tmp/diag_137.jsonl, out/tmp/read_137.py; two rows with a
+distance of zero left out): 1,250 place-called bouts with both rows.
+1. **Fails**: where the present cells read falsely near (36 bouts), the new row's winner still means under 0.5 m
+   in 25 (0.69; stated under 0.3).
+2. **Holds**: where the present cells read truly near (47), the new winner is within a factor 1.25 in 43 (0.91).
+3. **Holds**: in true reads of the approach (433), in 429 (0.99).
+4. *Read.* The new row's height: true reads with the prey under 0.6 m 2.0 to 17.7 (median 9.2; 10th to 90th
+   centiles); at 0.6 to 1.5 m 1.6 to 11.8 (6.4); beyond 1.5 m 0.4 to 3.4 (1.75); **false near reads 0.02 to 0.92
+   (median 0.10)**. So true and false near reads are a factor 90 apart in the new row (a factor 3.7 in the
+   present one). But with the floor as stated (a tenth of the true reads' median height: 0.48) 86 bouts still
+   read under 0.5 m and 49 of them are true (0.57): no better than the present cells (47 of 83). A higher floor
+   would do it and would cost the far reads (their own height is the same as the false near reads' top): a number
+   fitted to these rows, not built.
+*The pictures, as stated for a failure* (out/tmp/pics_137.py, out/tmp/pics137/; adult s7, six false near reads):
+in all six **the place is not on the prey** (the prey is 7 to 22 degrees above it, 1.9 to 3.5 m away, a small ball
+against the wall); the place is at the foot of dark chequered furniture, on a chequered floor, the head pitched
+down 4 to 25 degrees. Dark tiles and dark chequers stand to both sides of the place, some 17 to 19 degrees out,
+and the nearest cells join them. At the same bouts the *size cells* of the middle eye read a small spot there (a
+distance of 0.9 to 3.4 m by size). **So what tells a false near read is in the head already: a thing that is near
+by the two eyes and small by its size is not a prey within reach.** The present cells drop size (they join
+darkness); my new row keeps it and then sums over the sizes, which throws it away again.
+
+## 138. Which size wins at a near disparity, true and false (2026-12-12 08:13; a diagnostic, before it runs)
+
+*The thought*: the cells that join the two eyes keep the size they were fed by: a cell for one size and one
+disparity (8 x 22; Gebhardt's binocular cells are prey cells, and prey cells are sorted by size). A prey within
+reach is a large spot at a large disparity; a false near read is a small spot at a large disparity. If so, the
+strike's call learned over these cells (122's rule, a synapse a cell, born 0.5) would by itself come to release
+the strike on "large and near" and not on "small and near", with nothing given about the prey's size or the
+reach; and a near cell's synapse would no longer be held at a half by reads that are not prey.
+*The diagnostic* (out/tmp/diag_138.py: 137's, with the new row kept size by size; adults s6, s7, s8; fresh rooms;
+out/tmp/diag_138.jsonl). The winner is the cell (size, disparity) that answers most. *Stated:*
+1. Where the winner's disparity means under 0.5 m and the prey is truly under 0.6 m, the winner's size is one of
+   the three largest (5.7, 8 or 11.3 degrees) in at least nine of ten.
+2. Where the winner's disparity means under 0.5 m and the prey is at 0.6 m or beyond, the winner's size is one of
+   the three largest in fewer than two of ten.
+3. Read: the table of winners (size by disparity band) for true and false reads; how many cells the true reads
+   fall on (how many synapses a life would have to teach).
+If 1 and 2 hold, the conjunction cells are built as an option with the learned call over them, the default path
+checked, and a short check on other adults stated before any life. If 2 fails, size does not tell them apart
+either, and the place itself (why the gaze rests at the furniture's foot) is the thing to look at.

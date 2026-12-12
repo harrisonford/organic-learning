@@ -656,15 +656,16 @@ class GazeHead:
                 a_ = np.where((dc_ > 0.5) & (rc_ > 0.5), rn_ / np.maximum(rc_, 1e-9) - dn_ / np.maximum(dc_, 1e-9), 0.0)
                 s_.append(np.maximum(0.0, a_)[rows_])
             S_.append(s_)
-        ans_ = []
+        ans_, by_ = [], []
         for a_ in bn_["alpha"]:
             n_ = int(np.floor(float(a_) / 0.5)); f_ = float(a_) / 0.5 - n_  # the shift falls between two samples: the two blended
-            tot_ = 0.0
+            tot_ = []
             for q in range(len(KD_)):
                 l_ = (1.0 - f_) * np.roll(S_[0][q], n_, axis=1)[:, zone_] + f_ * np.roll(S_[0][q], n_ + 1, axis=1)[:, zone_]
                 r2_ = (1.0 - f_) * np.roll(S_[1][q], -n_, axis=1)[:, zone_] + f_ * np.roll(S_[1][q], -n_ - 1, axis=1)[:, zone_]
-                tot_ += float((l_ * r2_).sum())
-            ans_.append(tot_)
+                tot_.append(float((l_ * r2_).sum()))
+            ans_.append(float(sum(tot_))); by_.append(tot_)
+        bn_["ans2q"] = np.array(by_).T  # (section 138) the same answers size by size (8 x 22); a record for reading
         return ans_
 
     def _near_read(self):
