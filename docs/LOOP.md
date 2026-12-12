@@ -6239,3 +6239,13 @@ Still Kris's own:
   more of 132's lives while fifteen run (s6..s10 in three kinds; their 60-minute exams are in: 41 rows). 6.0 GB
   available; the guard has stopped nothing. docs/START_HERE.md: the hunter's standard command brought up to date
   (the strike world, the learned call) with the options that are off. No inbox change.
+- 2026-12-12 03:58 **Waiting; six of 132's thirty lives are whole.** 132: s6 and s7 ended in all three kinds (no
+  traceback, about 2 h 22 min each); s8..s10 end near 04:15; the launcher began s11 again at 03:53 and starts the
+  rest as the ended lives give memory back. The reader is written and tried on the two whole adults
+  (out/tmp/read_132.py: the later row where one repeats; the three statements, the rank test, hour by hour,
+  strikes by cell, flights, the store, section 83's marks). **Not set against the statements until the ten adults
+  are in.** The real rooms: a life takes an hour and a half (not three, as I had it), so s5 ends near 04:20 and s9
+  near 10:20; the unit's own memory in s5 has reached 1.7 GB so far (out/tmp/real_anon.log; the control
+  examination, where it died twice, is still to come). The paper's Doc and the draft agree (no operation needed),
+  no comment and no suggestion in the Doc. Health: all healthy; 6.5 GB available; the guard has stopped nothing.
+  No inbox change. **Next**: read 132; the real rooms into the paper.
