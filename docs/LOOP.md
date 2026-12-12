@@ -6199,3 +6199,17 @@ Still Kris's own:
   that, where the flights happen is logged (`organic-diag132`, out/tmp/diag_132.py: every flight and catch with
   the prey's distance and what the body was doing; out/tmp/diag_132.jsonl; a waiter is armed). **Running**: 127's
   lives (64 rows of 80 in), 6.1 GB available, the guard has stopped nothing. No inbox change.
+- 2026-12-12 01:23 **131's check read; 132 stated and started; the real rooms started under a larger cap.** *131*:
+  with two eyes 6, 7, 6 prey in sixteen minutes of the fleeing world against 5, 3, 6 without (holds, by a little);
+  half of the strikes catch against a quarter. *Where the prey flees* (out/tmp/diag_132.jsonl): 126 flights of 145
+  at the hunter's own approach bout, begun at a median 0.59 m with a tenth's stride; the given call does not
+  strike until 0.55 m is read. My reckoning of the alarm (0.46 m) was wrong (the rule uses the distance after the
+  bout: 0.545 m). So the strike must begin one bout earlier, which the learned call can find (Lagogiannis et al.
+  2020). *132* (statements first): ten adults, four hours, the fleeing world, `one`, `two`, `two_learned`
+  (out/tmp/hunt40.sh, out/bench/orient_hunt40.jsonl; `organic-hunt40-<kind>-s<seed>` started by
+  `organic-hunt40-go` = out/tmp/hunt40b_go.sh, which keeps memory for the real rooms' cap and for young lives;
+  log out/tmp/hunt40_go.log; a waiter is armed). `organic-guard41` stopped by name; `organic-guard42`
+  (out/tmp/guard42.sh, log out/tmp/guard42.log) stops 132's newest life first, then 127's, the real rooms last.
+  *Paper*: the real rooms s4..s9 again (`organic-real-std4c-b`, out/tmp/real7c.sh, cap 4.5 GB; the killed life's
+  log kept as orient_gaze_starss_std4c_s4.oom.log). **Running**: 127's last lives, 132, the real rooms.
+  **Next**: read 127 (the standard strike call decided with 122 and 123); read 132; the real rooms into the paper.

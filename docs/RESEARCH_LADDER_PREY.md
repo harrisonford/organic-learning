@@ -7885,3 +7885,44 @@ without. *Stated before the run:*
 2. Read: strikes, the share that catch, flights, beside the standard world (130: 7, 15, 18 prey in the same time).
 If 1 holds: ten adults, four hours and more, the given call and the learned, stated then. If it fails: where the
 prey takes flight (before the strike, or after one that ended short) is read from the rows first.
+
+### 131's check read (01:21): the statement holds by a little; the prey still gets away nine times in ten; where
+
+Three kept adults, sixteen minutes each in the fleeing world (out/tmp/diag_131.jsonl, diag_131_off.jsonl; the
+flights: out/tmp/diag_132.jsonl). No traceback.
+1. **Holds**: with two eyes 6, 7 and 6 prey (at least 3 in three adults of three); without, 5, 3 and 6 (more with
+   two eyes in two adults of three, the same in the third). In all: 19 prey in 39 strikes (0.49) and 145 flights
+   with two eyes; 14 in 57 (0.25) and 163 flights without. The same adults in the standard world caught 40 in
+   the same time (130).
+2. *Where the prey takes flight* (two eyes; every flight and catch logged): **126 flights of 145 come at one of
+   the hunter's own approach bouts**, begun with the prey at a median 0.59 m (0.46 to 0.78), a stride of 0.067 m
+   asked (a tenth of the distance read), the prey at a median 0.54 m when it goes; the body's own advance is 0.88
+   of what closes. Eighteen come with the body at rest (the prey's own movement, at a median 0.45 m). One comes
+   after a strike. The 19 catches are strikes begun between 0.25 and 0.54 m, eleven of them between 0.50 and 0.54.
+So two eyes make the strikes that are made count (half catch against a quarter), and the prey is lost one bout
+earlier: the larva's stride of a tenth of the distance is itself the alarm between 0.6 and 0.5 m (by the flight
+rule, with the distance after the bout: under some 0.545 m), and the given call does not strike until 0.55 m is
+read. My reckoning in 131 (alarm under 0.46 m) used the distance before the bout and was wrong.
+**What follows.** The strike has to begin one bout earlier, from 0.55 to 0.6 m, where it can still catch (its
+advance of 0.3 m and contact at 0.27 m reach 0.57 m). That is what the learned call can find and the given call
+cannot: live-fed larvae strike from further than naive ones (Lagogiannis et al. 2020). The cell for 0.57 m is
+among the 22. Nothing new is built.
+
+## 132. The prey that flees, four hours: one eye, two eyes, two eyes and the learned call (2026-12-12 01:21; before any run)
+
+Ten adults (prey3f_s6..15), the fleeing world (`PREY_FLEE=1`, one slow prey, the strike rule), four hours,
+examined at 60, 120 and 240 minutes with both senses, a fresh room set (`HUNT_ROOM_SHIFT=9000`); three kinds
+(out/tmp/hunt40.sh, out/bench/orient_hunt40.jsonl): `one` (the hunter as it stands: size cells, the given call),
+`two` (two eyes, floor 3, the given call), `two_learned` (two eyes, the call learned by 122's rule over the 22
+binocular cells, born at 0.5 each). The smoke run of `two_learned` (five minutes) ran clean.
+*Stated before any run:*
+1. Over the four hours `two_learned` eats more than `two` in at least seven adults of ten.
+2. `two` eats more than `one` in at least seven of ten.
+3. In `two_learned` the synapse of the cell for 0.57 m (the 14th) ends above 0.3 in at least seven of ten, and
+   every cell for 0.63 m and beyond ends under 0.2 in at least eight of ten (a strike from there ends short).
+4. Read: prey eaten hour by hour, strikes and the share that catch, flights, the store and the minutes it is
+   empty, section 83's statements. I expect `one` and `two` to be empty for more than an hour of the four (at some
+   20 prey an hour against the 56 of the standard world) and do not know for `two_learned`.
+The mark for this world is that the hunter lives (128: first-feeding larvae succeed under one time in five). If
+`two_learned` still starves, the approach's stride near the prey is the next thing (fish come up on copepods
+slowly), stated then.

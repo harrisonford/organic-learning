@@ -1526,3 +1526,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the same in two; p = 0.016). **With its cost**: half again as many strikes (0.44 catch against 0.68). **Not to be
   said**: that the given call fails with a smaller prey (it loses little: 48 prey an hour against 56 in the
   standard world), or that the learned call is the hunter's standard (decided after the larger prey, section 127).
+- **2026-12-12 01:23 (prey records 128 to 131).** *Stage 2a, two eyes.* **May be said**: at this camera's grain the
+  difference between two views 18 cm apart tells a prey's distance between 0.3 and 0.8 m within a factor of 1.06
+  (the size of its image: 1.2), measured in a diagnostic and again inside the hunter (three adults, some 200 bouts
+  each time); the mechanism is the larva's (it strikes when the prey is on a zone of both retinae; with one lens it
+  strikes from too far: Bianco et al. 2011, Gebhardt et al. 2019, Mearns et al. 2020). In the fleeing world, in a
+  short check, half of the strikes then catch against a quarter (19 prey in 39 strikes against 14 in 57; three
+  adults, sixteen minutes each). **With its limits**: when the map's place is off the prey and beside dark
+  furniture the cells read a false near thing (4 bouts in 100 after a floor set once); the eyes do not turn
+  inward; the prey still gets away at nine approaches in ten, at the hunter's last approach bout (126 flights of
+  145). **Not to be said**: that the hunter lives among prey that flee (four-hour lives are running, section 132).
