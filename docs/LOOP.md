@@ -6190,3 +6190,12 @@ Still Kris's own:
   than 3 GB there (s3 did not). s4's dark score is in its log (0.446) but not its control. **To do when 127's
   lives have ended** (about 03:00): s4..s9 again under a cap of 4.5 GB, with nothing else heavy beside.
   **Running**: 127's twenty lives (5.4 GB available; the guard has stopped nothing).
+- 2026-12-12 01:06 **131's check: two eyes done, one eye running; where the prey takes flight is being logged.** With
+  two eyes in the fleeing world the three adults caught 6, 7 and 6 prey in sixteen minutes (11, 19 and 9 strikes;
+  34, 55 and 56 flights); the same without two eyes is still running (so far 5 for the first adult, 0 in two
+  rooms of the second): not read until it ends. By the flight rule a stride of a tenth of the distance already
+  alarms the prey at some 0.545 m once the distance after the bout is used (I had reckoned 0.46 m with the
+  distance before it), and the given call strikes from 0.55 m: the window is about nothing. Before designing on
+  that, where the flights happen is logged (`organic-diag132`, out/tmp/diag_132.py: every flight and catch with
+  the prey's distance and what the body was doing; out/tmp/diag_132.jsonl; a waiter is armed). **Running**: 127's
+  lives (64 rows of 80 in), 6.1 GB available, the guard has stopped nothing. No inbox change.
