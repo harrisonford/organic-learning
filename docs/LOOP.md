@@ -6249,3 +6249,15 @@ Still Kris's own:
   examination, where it died twice, is still to come). The paper's Doc and the draft agree (no operation needed),
   no comment and no suggestion in the Doc. Health: all healthy; 6.5 GB available; the guard has stopped nothing.
   No inbox change. **Next**: read 132; the real rooms into the paper.
+- 2026-12-12 04:59 **Waiting; fifteen of 132's lives and six real-room lives are whole.** 132: s6..s10 whole in the
+  three kinds, no traceback; s11..s13 and `two` of s14 run; the launcher waits for memory for the last five lives
+  (it keeps the real rooms' cap; they begin when s11's lives end, near 06:20, and end near 08:50). Not set against
+  the statements. The real rooms: s5 ended at 04:17 (its own memory peaked at 2.1 GB in the control examination,
+  4.1 GB with the file cache), s6 runs. A reader is written (out/tmp/read_real10.py: the ten lives against the
+  statement in docs/PAPER_DATA_V2.md); on the six whole lives the dark is above its control in six and above twice
+  it in four (0.37, 0.37, 0.16, 0.15, 0.45, 0.43 against 0.06 to 0.14). **Not judged until the ten are in.** Seen
+  while trying the reader, for the read: the two weak lives are not alike (in s3 the sound map never forms, its
+  correlation with the true side stays near -0.1 through the forty recordings; in s2 it forms, 0.5, and the
+  examination is still weak), so the read should say what a weak life is (the map, or the eight test recordings).
+  Health: all healthy; 6.3 GB available; the guard has stopped nothing. No inbox change.
+  **Next**: read 132; the real rooms into the paper, with what makes a life weak.
