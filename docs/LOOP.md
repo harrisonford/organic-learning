@@ -6221,3 +6221,14 @@ Still Kris's own:
   worlds. **Decided: `HUNT_STRIKE_LEARN=1` joins the standard set** (the given call stays as the comparison).
   **Running**: 132 (eight lives started by 01:36, the rest as memory allows), the real rooms (cap 4.5 GB);
   8.8 GB available; the guard has stopped nothing. **Next**: read 132; the real rooms into the paper.
+- 2026-12-12 02:05 **The launcher's memory reckoning mended.** 132: seventeen lives had started by 01:54. The launcher
+  kept memory for the real rooms as their cap less the unit's whole memory, but 2.2 GB of that unit is file cache
+  the system already counts as available, while its own memory (1.4 GB at the tenth recording of forty) still grows
+  toward 3 GB and more: so far too little was kept. Before it could cost hours: the launcher stopped by name; **the
+  two newest lives stopped by name after ten minutes (`two` and `two_learned` of s11; they start again, and their
+  "at once" rows in out/bench/orient_hunt40.jsonl will be there twice: read the later one)**; a new launcher
+  (`organic-hunt40-go` = out/tmp/hunt40c_go.sh) starts s11..s15 when, after the real rooms' own memory has grown
+  to the cap and each young life by 120 MB, 2.8 GB would still be free. Running: s6..s10 in all three kinds
+  (fifteen lives), the real rooms (life s4 again, at its tenth recording), `organic-guard42`. 5.7 GB available.
+  The real-room unit's peak so far is 4.3 GB against its cap of 4.5 GB (file cache counts in it and is given up
+  before anything is killed). No inbox change.
