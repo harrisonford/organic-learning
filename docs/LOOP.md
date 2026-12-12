@@ -6479,3 +6479,13 @@ Still Kris's own:
   and 146 run and 3.4 GB would still be free; `organic-guard46` covers them (the same started-list). 141: one
   life ended, nineteen run; 146: `flee_hold` s6..s12 run. 3.1 GB available; no traceback; all healthy; no inbox
   change.
+- 2026-12-12 16:40 **Kris: the stage-2 film should show the whole architecture at work and the number of cells
+  (as the fruit fly's films do); the stage-1 film stays as it is.** Written: experiments/orient_hunt_film_arch.py
+  (the camera and the room at the left; at the right every cell a dot in its part, as bright as it is active at
+  that step, read from the head's own state: the eye's map, the memory cells, the ears' channels and direction
+  cells, size and binocular cells with their learned synapses onto the strike, the reflex and the eye's model,
+  the three motors, hunger, the state cell, the own-bout circuit, touch, the far cells; the count as the paper
+  counts the stage-1 head: 244 there, **458 for the two-eyed hunter**, 436 with one eye). Two 30-second tests
+  looked at; the three scenes render in `organic-film3` (out/tmp/film3_go.sh, cap 0.9 GB, waits for 2.9 GB;
+  to out/film/stage2/cazador_etapa2_celulas.mp4 and a smaller copy for the Drive). 141: its lives are ending
+  (the waiter is armed); 4.1 GB available.
