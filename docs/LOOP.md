@@ -6280,3 +6280,7 @@ Still Kris's own:
   `organic-realweak-smoke`), out/tmp/realweak_go.sh (waits for the real rooms and 132's lives, then two replicas
   at a time, cap 4.5 GB each). Health: all healthy; 8.0 GB available; the guard has stopped nothing. No inbox change.
   **Next**: read 132; the ten real-room lives into the paper; the weak-life diagnostic.
+- 2026-12-12 07:01 The diagnostic's smoke run ran clean (78 s, 0.9 GB peak; one recording lived in, two examined, no
+  row written; its pickle deleted). `organic-realweak-go` (out/tmp/realweak_go.sh) is started: it waits for the real
+  rooms' unit and 132's lives to end, then runs `organic-realweak-s3` and `-s4`, then `-s2` and `-s5` (logs
+  out/tmp/diag_real_weak_s<seed>.log; about an hour and a half a pair; "ALL DONE" in out/tmp/realweak_go.log).
