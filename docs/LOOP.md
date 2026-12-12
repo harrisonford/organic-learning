@@ -6535,3 +6535,15 @@ Still Kris's own:
   twenty lives run, the launcher starts the rest as they end. 5.4 GB available; all healthy; no inbox change.
   **Next**: read section 6; build the living-sites helper with the default path checked; state the growth
   probe; read 146 when whole.
+- 2026-12-12 19:09 **Kris: show the cells on a map of a brain, as the fruit fly's films do; made and delivered.** He
+  pointed to three references (read through a fetch agent: a company's digital fruit fly brain driving a virtual
+  body, 139,255 neurons, wiring taken from the animal; a video of it; a decoder of perception from human fMRI:
+  none of their pictures could be seen, only the pages' text). Written: experiments/orient_hunt_film_brain.py
+  (the same three scenes, capture and count as the architecture film; at the right a brain seen from above laid
+  out as the larval zebrafish's, every cell a point where its part lies in the fish, glowing as it is active: the
+  tectum's lobes with the eye's map and the memory cells, the pretectum with size and binocular cells, the ears
+  and their direction cells, the cerebellum with the eye's model, the hindbrain with the reflex, the state cell,
+  the own-bout circuit and the strike, hunger, the motor cells down to the cord; the placing is a sketch and is
+  said to be). out/film/stage2/cazador_etapa2_cerebro.mp4, sent to Kris; a 4.9 MB copy in the team's Drive
+  folder (a 7.6 MB copy was refused for its size; ids in the local memory note). The smoothness exam and 146's
+  lives go on; 4.8 GB available.
