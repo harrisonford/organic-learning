@@ -6442,3 +6442,11 @@ Still Kris's own:
   and 141's lives, `organic-guard45` stopped by name; smoke run clean; reader out/tmp/read_146.py; a waiter is
   armed). 141: its twenty lives all started by 13:43, ending 15:30 to 16:10. 5.6 GB available; all healthy.
   **Next**: read 141 (near 16:10); read 146 (its lives start as 141's end: late evening).
+- 2026-12-12 14:24 **Kris asked three things; answered.** (1) GitHub is current (`main` at the last commit, nothing
+  unpushed). (2) A README for the two colleagues in Google Docs (in the team's Drive folder; in Spanish; how to
+  get in over SSH, the workspace's tabs and keys, how to direct an agent, the inboxes, the shared machine's
+  rules); its id and what is still missing for them to get in are in the private access note, not here. They
+  work in their tabs with agents and do not clone; **their agents write only into
+  `docs/loops/<loop>/INBOX.md`, and this loop commits whatever it finds changed there at each iteration** (look at
+  `git status docs/loops` after the pull). (3) Stage 2 as it stands, told to him. Twenty-four lives run (141 and
+  146); 4.6 GB available; no guard has stopped anything.
