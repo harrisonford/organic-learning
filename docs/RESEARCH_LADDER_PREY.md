@@ -8093,3 +8093,58 @@ and is not built on this reading. What has a source and the hunter lacks: (a) th
 distance by experience (the hunter's learned strike always advances the body's whole 0.3 m); (b) the interval
 between bouts shortening near the prey (the hunter's rest is always 0.2 s); (c) a first turn that undershoots.
 Which of these matters is for 134's read to say.
+
+### 134 read (07:34): a third of the flights come with the prey already within reach and no strike called; half of the near reads are false, and they hold the near cells' synapses at a half
+
+Three adults, sixteen minutes each, no traceback (out/tmp/diag_134.jsonl, out/tmp/read_134.py): 1,833 bouts, 76
+strikes, 20 prey caught, 183 flights.
+1. **Holds**: 168 flights of 183 (0.92) come at an approach bout; none after a strike; 15 with the body at rest.
+2. **Fails**: 67 of the 159 with a distance (0.42) begin between 0.5 and 0.7 m. The median is 0.57 m as before,
+   but **60 (0.38) begin with the prey nearer than 0.5 m, inside the strike's reach**, and 32 beyond 0.7 m.
+3. **Holds, weakly**: between 0.5 and 0.9 m a place-called bout the two eyes did not read ends in a flight 18
+   times in 54 (0.33), one they read 74 in 316 (0.23); 15 bouts in 100 are unread.
+4. *Read.* The chance that an approach bout ends in a flight, by the prey's distance at its start: 0.72 at 0.25
+   to 0.4 m (61 bouts, a median 0.03 m asked), 0.70 at 0.4 to 0.5, 0.48 at 0.5 to 0.55, 0.33 at 0.55 to 0.6,
+   0.25 and 0.31 at 0.6 to 0.7, 0.18 at 0.7 to 0.8, 0.12 at 0.8 to 0.9, 0.02 at 0.9 to 1.1, none beyond. **My
+   reckoning was wrong**: a tenth of the distance is not safe down to 0.55 m (a quarter to a third of such bouts
+   at 0.6 to 0.7 m lose the prey); the prey's own movement adds to what closes (it flees by itself, with the body
+   at rest, 15 times). Strikes: 20 begun within 0.57 m (the 10 within 0.5 m all catch), 16 at 0.57 to 0.7 m (none
+   catch), 40 beyond 0.7 m (none): 38 of the 76 are the far cells' floor (a chance of 0.05 at every read bout),
+   11 follow a false near read, 27 a true one. No flight follows a strike.
+   - **Within reach and not struck.** Of the 84 approach bouts begun under 0.5 m, 38 had everything a strike asks
+     (a place, a distance read, the aim within 10 degrees) and the call was not released: the read cell's synapse
+     is a median 0.28 (under 0.4 m) and 0.59 (0.4 to 0.5 m). 34 of those 38 bouts lost the prey.
+   - **Why the near cells' synapses are low.** Of the 104 bouts with a distance read under 0.5 m, in **55 the
+     prey was at 0.6 m or beyond** (a median 1.88 m): a false near read, 5.4% of all read bouts (130 had left 4%).
+     A strike on a false read catches nothing, so a near cell's synapse settles near the share of its reads that
+     are true (132: the cells for 0.26 to 0.43 m end at 0.32 to 0.6, though a strike from there on a true read
+     always catches).
+
+**What it says.** The loss is not mostly the approach's stride. It is that the hunter, with the prey inside its
+reach, releases the strike about one time in two, and the approach bout it makes otherwise (3 to 5 cm) is enough
+to send the prey off seven times in ten. The release is low because the two eyes' near reads are false half the
+time. So the next thing is the false near read itself (section 136), not a learned stride (135: no source) and not
+the floor of 3.
+
+## 136. The false near read: what the binocular cells answer when it happens (2026-12-12 07:34; a diagnostic, before it runs)
+
+134: half of the reads under 0.5 m are false (the prey a median 1.9 m away), and they keep the hunter from
+striking a prey within reach. 130 had seen where they come from (the map's place beside dark chequered furniture)
+and set an absolute floor of 3 on the winning cell's answer. What I have not looked at is the *row* of 22 cells
+when a read is false. *The thought, before looking*: a prey is one small dark thing on a light ground, so the two
+eyes' darkness meets at one disparity and the row has one hill; dark furniture is wide (and chequered: it repeats),
+so the two eyes' darkness meets at many disparities and the row is high all along. The head already has a test
+for "one hill" and uses it twice (the map, and the near cells of 107): the strongest stands out above four times
+the row's median and a little. If the thought is right, that test on the binocular row (in place of, or with,
+the floor) drops the false near reads and keeps the true ones.
+*The diagnostic* (out/tmp/diag_136.py: 134's, with the row kept at every place-called bout; adults s6, s7, s8,
+fresh rooms, out/tmp/diag_136.jsonl). *Stated:*
+1. In true near reads (read under 0.5 m, prey under 0.6 m) the winner is above four times the row's median in at
+   least nine of ten.
+2. In false near reads (read under 0.5 m, prey at 0.6 m or beyond) it is above four times the median in fewer
+   than three of ten.
+3. In true reads of the approach (prey at 0.6 to 1.5 m, read within a factor 1.25 of it) the winner is above four
+   times the median in at least eight of ten (the test must not cost the approach its stride).
+If 1 to 3 hold, the test is built as an option and checked on other adults before any life (stated then). If 2
+fails, the rows are looked at for what does tell a false read (and the pictures again), and nothing is built on
+this.
