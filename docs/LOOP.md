@@ -6508,3 +6508,16 @@ Still Kris's own:
   172 to 756 units, and worse at 2,740 and 6,004 in a life of the same length; smoothness itself was never
   measured). **Next after the searches**: an organic check and a first probe in which a part is born as a
   reserve and recruited by use, stated before it runs. The running lives (141, 146) are read as they end.
+- 2026-12-12 17:37 **141 read; Kris's correction on neurogenesis; a third search out.** *141* (twenty four-hour
+  lives among decoys, none lost): all three statements hold: `over2` 183 prey against `plain2` 124 (ten of ten);
+  the same as 121's `over` (180.5); a slightly larger share of strikes catching (seven of ten). The standard's
+  number in the fourth world is recorded (RESEARCH_LADDER_PREY.md "141 read", PUBLISH.md). *Neurogenesis*
+  (docs/RESEARCH_NEUROGENESIS.md): two searches recorded (sections 1 and 2: counts at birth, added and dying;
+  birth order mapping onto function in the fish's motor system; noise falling with the number of motor units).
+  **Kris corrected my plan at 17:35**: no timetable of births copied from the species; what matters is the
+  local rule that makes a cell sprout where it does, trusted even where what grows departs from the animal
+  (memory note updated; section 3 rewritten). A third search is out for the rules themselves (afferent-driven
+  birth, lateral inhibition, feedback from grown cells, trophic competition, use within a window, demand). 146:
+  the launcher is starting the remaining lives (seventeen run). **Next**: record the third search (section 4);
+  restate the two probes with their local rules and a measure of smoothness (section 5), before anything is
+  built; read 146 when its thirty lives are in.

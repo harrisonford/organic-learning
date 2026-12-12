@@ -8593,3 +8593,34 @@ Ten adults (prey3f_s6..15), four hours, exams at 60, 120 and 240 minutes with bo
    changes what the call learns), section 83's marks.
 If 1 to 3 and 5 hold, both join the standard set. If 3 fails with 1 and 2 holding, it is said as it is (the same
 prey for less walking) and decided then. If 5 fails, they stay options for a world that flees.
+
+### 141 read (17:37): among prey whose buzz lies, the standard of today eats what the hunter of 121 ate; the rule for a sense's worth still frees it, ten of ten
+
+Twenty four-hour lives, none lost, no traceback, no guard stopped any of them (out/bench/orient_hunt43.jsonl beside
+121's out/bench/orient_hunt35.jsonl; out/tmp/read_141.py).
+1. **Holds, ten of ten** (p = 0.002): `over2` ate 157 to 192 prey in the four hours (median 183), `plain2` 54 to 167
+   (median 124).
+2. **Holds** (the medians' ratio 1.01; more in five adults, fewer in five): `over2` 183 against 121's `over` 180.5,
+   as expected. Without the rule the standard of today is, if anything, a little behind 121's (`plain2` 124
+   against `plain` 126; fewer in seven of ten, p = 0.11).
+3. **Holds, at the mark and by very little** (seven of ten): 0.24 to 0.36 of `over2`'s strikes catch (median 0.32)
+   against 0.15 to 0.36 (0.31).
+4. *Read.*
+   - Prey an hour, medians (hour 1, hour 2, hours 3 and 4): `over2` 39, 48.5, 48.8; `plain2` 15, 24, 42.5 (as in
+     121, time alone mends the hunter with no rule by the third hour).
+   - The store: `over2` empty a median 4.4 minutes of the 240 (1 to 36) and at 0.32 at four hours (above 0.3 in five
+     adults); 121's `over` 11.8 minutes and 0.37. `plain2` empty 79 minutes (32 to 163), its store at 0.05.
+   - The body: `over2` travels 1,318 m (121: 1,468) with 3,099 bumps (2,850); 502 to 650 strikes (517 to 1,095).
+   - What the lying sound still costs at four hours (the exam, prey a minute, mean of ten): `over2` 0.64 with both
+     senses against 0.70 with the ears off; `plain2` 0.64 against 0.79. At once: 0.12 against 0.26. So at four
+     hours the lie costs the hunter with the rule a tenth, and the hunter without it a fifth.
+   - The worths at the end (`over2`): sight above sound in ten of ten; the sound keeps a share of 0.37 (121: 0.36;
+     the balance of the rule's two numbers, section 124).
+   - The learned call under a lying buzz: the cells for 0.52 m and nearer end at 0.52 to 0.80 (`over2`), 0.52 to
+     0.60 (`plain2`); the far cells at the floor.
+   - Kept: the neck-alone reflex 0.85 to 0.97, the eye's model 0.93 to 0.97, no hold on nothing above 4.5 s.
+**What it says.** The standard set has its number in the fourth world: with the rule for a sense's worth, 183 prey
+in four hours among decoys (205.5 where the buzz is honest, 181.5 where the prey flees). The two parts added
+since 121 (two eyes, the learned call) change little here: the same prey, a little less walking, fewer wild
+strikes. The lying buzz is still what 126 left it: the rule frees the hunter in the first hour, and the sound
+keeps a third of the say.

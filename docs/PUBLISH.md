@@ -1590,3 +1590,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   did not mend the two weak real-room heads (0.149 to 0.157 and 0.162 to 0.204; a strong head 0.446 to 0.473).
   **With its limits**: one of them rises a little at each examination (0.16, 0.18, 0.20) and was not followed
   further. **Not to be said**: that a weak real-room life recovers with time, as the simulated room's did.
+- **2026-12-12 17:37 (prey record 141).** *Stage 2a, the standard hunter among prey whose buzz lies.* **May be
+  said**: with the rule for a sense's worth the standard hunter (two eyes, the learned call) eats 183 prey in
+  four hours among decoys against 124 without it (ten adults of ten, p = 0.002), as the hunter of 121 did (180.5
+  against 126); its store is empty a median four minutes of the 240. The standard's numbers in its four worlds:
+  205.5 where the buzz is honest and nothing flees, 181.5 where the prey flees, 183 among decoys with the rule.
+  **With its limits**: the rule is an option, not in the standard set; at four hours the lying sound still costs
+  a tenth of the catch (0.64 a minute against 0.70 with ears off) and keeps a third of the say; the hunter with no
+  rule mends only by the third hour. **Not to be said**: that two eyes or the learned call help against a lying
+  buzz (they do not change the prey).
