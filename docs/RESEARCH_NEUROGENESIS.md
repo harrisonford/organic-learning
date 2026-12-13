@@ -498,3 +498,23 @@ ears off not above its twin*: **holds** (under it in three of three); *under it 
 **fails** (0.02, 0.02, 0.05): what the band lacks off the horizon costs little in this exam, where sight alone
 scores low for both heads. **So after five hours the head that grew its map is level with its twin with the
 camera too.**
+
+## 9. The growing sheet on a larger map (stated 05:34, before any life; Kris: "dare larger structures")
+
+Section 8's map was the standard 16 x 10. Born whole, a map of 64 x 40 sites (2,740 units) needs some three
+hours of life where the standard needs one (the paper; three lives, dark 0.12 to 0.16 after the hour, 0.47,
+0.37, 0.44 after three). *The question:* does a large map that is born as a patch and grows only where the
+rules make cells reach the level sooner, later, or as its twin born whole?
+- Three lives growing: `GRID=64,40 N_DIR=128 SHEET=24,16` (the same patch in degrees as section 8's 6 x 4: 384
+  of 2,560 sites at birth) and three born whole, the same seeds 120 to 122 (never used), the standard of today
+  (`JOINT=1 RANGE=1`), the hour and then living on to 240 minutes more, kept at each age
+  (`organic-sheet64-<grow|whole>-s<seed>`, started by `organic-sheet64-go` when the machine has room;
+  out/tmp/sheet64.sh; logs out/bench/orient_gaze_sheet64_*.log, out/bench/orient_sheet64_on_*.log, rows
+  out/bench/orient_sheet64_on.jsonl).
+*Stated:* (1) the band grows again and is whole from side to side (two rows of 64) by 240 minutes more in at
+least two lives of three, and the grown sites off the patch and the band stay under a tenth of the places
+there; (2) the growing head is *not* sooner than its twin: what holds the large head back is its sound map of
+119 columns (the paper), which growing the eye's map does not shorten; at each age the growing head's dark
+score is at or under its twin's in at least two of three (if it is sooner, the eye's map and not the sound's
+was the brake, and the paper's reading is wrong); (3) by 240 minutes more both are at 0.30 or more in the
+dark in at least two of three.

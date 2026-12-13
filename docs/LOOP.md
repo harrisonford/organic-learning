@@ -6777,3 +6777,10 @@ Still Kris's own:
   48 minutes, 23 of 25 near strikes catch, strikes at nothing 5 of 32 (under the fault's mark; the "under a
   tenth beyond 0.7 m" mark still fails at 0.19); its twenty four-hour lives are queued behind the worm's
   repeat (`organic-hunt45-go`). (3) std5: ten lives running, none whole yet.
+- 2026-12-13 05:40 **The growing sheet on a larger map stated and queued** (docs/RESEARCH_NEUROGENESIS.md section 9:
+  64 x 40 sites born as the middle 24 x 16 against born whole, seeds 120 to 122, the pain-on standard, the hour
+  and 240 minutes more; `organic-sheet64-go` starts them after the worm's repeat; smoke run whole). Hunger's
+  tuning (147's second path) noted as waiting for a world with things to avoid. **std5: four of ten whole**
+  (out/tmp/read_std5.py; so far dark 0.36 to 0.45, back from the swap by 120 minutes in four of four; to be
+  read when all ten are whole). Worm's repeat: seven lives running. Queue behind them: convergence's twenty
+  four-hour lives. All healthy; 5.8 GB available.

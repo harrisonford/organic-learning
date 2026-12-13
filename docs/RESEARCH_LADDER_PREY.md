@@ -8771,3 +8771,10 @@ still fails; said, and the lives are run as stated above (section 148's statemen
 hours, both worlds, `flee_verge` and `std_verge` beside 146's `flee_hold` (187 prey) and `std_hold` (202.5)
 (out/tmp/hunt45.sh, `organic-hunt45-<kind>-s<seed>`, out/bench/orient_hunt45.jsonl; started by
 `organic-hunt45-go` after the worm's repeat, as the machine has room).
+
+*On 147's second path (hunger's tuning), 05:34: it waits for a world that needs it.* The larva's hunger does not
+turn one gain: it recruits the tectum's cells for small things and, fed, takes their small-size answers away,
+so that a fed fish treats as a thing to avoid what a hungry one hunts. Our worlds hold prey of one size and
+furniture; nothing in them is to be avoided, so a hunger that shifts cells between small and large would have
+nothing to choose between and would act as the present gain does. It is built when a world has large things
+to keep away from (a later rung), and is said here so that it is not forgotten.
