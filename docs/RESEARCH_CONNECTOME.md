@@ -705,3 +705,16 @@ read stays as a stage-1 note on what the worm's map carries and what it does not
 section 8's: the hunter's diagram of parts beside the larva's region wiring from the open Fish1 volume, and
 the four differences it showed, taken one at a time through the organic check (the first, the eyes'
 convergence, is in docs/RESEARCH_LADDER_PREY.md section 148, its lives ending tonight).
+
+*Fish Fire&Wire, the way in (19:18, 2026-12-13; the project's page https://www.janelia.org/node/70289 read through a
+fetch; Kris: "we can register in good time").* Nothing of it is held here. One form serves both asking for the
+data and joining (linked from that page); every user signs up apart, even in one lab. It asks: the project to
+be worked on, whether it is close to a listed ongoing project (listed: oculomotor circuits, the cerebellum and
+inferior olive loops, heading direction), an e-mail, the lab head and affiliation, agreement to the policies,
+a name. Conditions as written: no paper or preprint using the data submitted before 2027-12-01; no passing the
+data on; the snapshot's version named in any paper; authorship and acknowledgment discussed with the team
+before submission. About 140,000 neurons of a 6-day larva with their synapses, and the same fish's recorded
+activity; proofreading not finished (half of the synapse pairs joined to a cell body, the form says, in 2026).
+Not found: the formats, how the data is handed over. **The sign-up is Kris's to make** (his name and
+affiliation; no account is made by the loop). What it would bind: anything built from it stays out of the
+public repository, and a paper that uses it waits for that date.
