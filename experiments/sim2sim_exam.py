@@ -8,7 +8,8 @@ off, camera dark, and the dark control with the ears in another room.
 
 What differs between the two rooms is the picture (the renderer, its light and materials); the sound at the ears and
 the head's own movement are the same code in both (organic/sim_room.py), so the dark rows are a check of the
-examination, not a transfer. Rows go to out/bench/orient_sim2sim.jsonl.
+examination, not a transfer. Rows go to out/bench/orient_sim2sim.jsonl (or to the file `S2S_OUT` names: a repeat of
+the same examination, kept apart from the rows that are read).
 """
 import json, os, pickle, sys
 
@@ -27,7 +28,7 @@ for label, kw in (("both senses", {}), ("ears off", {"hearing": False}), ("camer
     r = res["x"]
     out = {"head": name, "seed": seed, "examined_in": engine, "exam": label, **{k: r.get(k) for k in ("gaze_on_talker", "head_on_talker", "driven_saccades_per_s", "neck_moves_per_min", "height_error_deg", "eye_map_slope_yaw", "reflex_slope", "time_fatigued")}}
     print(json.dumps(out), flush=True)
-    open("out/bench/orient_sim2sim.jsonl", "a").write(json.dumps(out) + "\n")
+    open(os.environ.get("S2S_OUT", "out/bench/orient_sim2sim.jsonl"), "a").write(json.dumps(out) + "\n")
 if engine == "isaac":
     import organic.isaac_room as IR
     print(json.dumps({"room": {"pictures": IR._SC["looks"], "gpu_hottest_C": IR._SC["hot"], "waited_for_the_gpu_s": IR._SC["waited"]}}), flush=True)

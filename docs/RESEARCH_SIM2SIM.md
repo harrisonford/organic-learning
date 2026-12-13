@@ -36,3 +36,29 @@ off, the standard examination in their own examination rooms as each engine draw
 5. Read: the eye's map slope and the reflex's slope as measured in Isaac's pictures, the height error.
 The reverse (adults raised in Isaac, examined in MuJoCo) needs Isaac lives kept, three hours each, one at a
 time: stated after this read.
+
+### The check in MuJoCo, read (18:03; ten adults, 40 rows; out/tmp/read_s2s_mj.py)
+
+- *Camera dark and its control*: the life's own number in **20 rows of 20**, to the third decimal.
+- *With the camera on* (both senses, ears off): the life's own number in 15 rows of 20; the other five differ by
+  0.001 (adult 119, both senses), 0.002 (112, both senses), 0.005 (115, ears off), 0.009 (118, ears off) and
+  **0.015 (111, both senses: 0.381 against the life's 0.396)**.
+- So statement 1 (every row to 0.01) **fails in one row of 40**, and by its own words nothing after is read until
+  this is settled. What the rows say about the cause: the examination copies the kept adult afresh for each
+  room and the dark rows repeat exactly, so the head, the sound and the room's plan are the same; what differs
+  is in the picture. Either MuJoCo's renderer does not draw the same picture bit for bit from one process to
+  another (the lives drew theirs beside eighteen others, the check beside others again), or the life's process
+  carried something into its pictures that a fresh process does not.
+
+*The repeat, stated before it is run* (`organic-s2s-rep`, out/tmp/s2s_rep.sh: the same script on adult 111 twice
+more, each a fresh process; rows to out/bench/orient_sim2sim_repeat.jsonl, apart from the rows that are read):
+- If the two repeats differ from each other or from the first check's 0.381 in the rows with the camera on, the
+  picture is not repeatable run to run, the dark rows are what a check can hold to the third decimal, and
+  statement 1 is re-read as: dark rows equal, lit rows within the spread the repeats show (I expect this, and
+  a spread of 0.02 or less).
+- If both give 0.381 again, a fresh process is repeatable and it is the life's process that differed: then the
+  cause is looked for in what a life's process carries to its examination (the renderer's state after an hour
+  of pictures), before Isaac's rows are read.
+- Either way the dark rows must come out as before (0.374, 0.050); if they do not, the examination itself is
+  not repeatable and that is found first.
+The Isaac side may run meanwhile (it waits for memory); its rows are not read before this is settled.

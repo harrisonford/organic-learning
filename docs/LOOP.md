@@ -6956,3 +6956,16 @@ Still Kris's own:
   the README carry the same films (WebP and MP4). Frames of all four looked at. Nothing of the films' work
   is running. Next: the reads as lives end (hunt45's standing world about 18:30; sheet64; sim-to-sim's last
   adult), the Isaac side when 9.5 GB are available.
+- 2026-12-13 18:06 **Sim-to-sim's check in MuJoCo is whole and fails its statement in one row of 40**
+  (docs/RESEARCH_SIM2SIM.md; out/tmp/read_s2s_mj.py): the dark rows and their controls give each life's own
+  number in 20 of 20; with the camera on 15 of 20, the others off by 0.001 to 0.009 and one by 0.015 (adult 111,
+  both senses). The difference is in the picture. Stated there and started: `organic-s2s-rep`
+  (out/tmp/s2s_rep.sh) runs adult 111's examination twice more in fresh processes, rows apart in
+  out/bench/orient_sim2sim_repeat.jsonl (experiments/sim2sim_exam.py takes `S2S_OUT`); Isaac's rows are not
+  read before this is settled. Convergence: the standing world's six reached 120 minutes at 15:54 to 16:18 and
+  should end 19:00 to 19:20; read then (out/tmp/read_148.py). Sizes on the pain-on head: the three lives at
+  64 units are whole (dark 0.088, 0.103, 0.076 against controls 0.123, 0.114, 0.056: statement 1 holds; read
+  with the rest when the study is whole). The worm's stage-2 design: a literature check is out (an agent,
+  generic queries: the worm's circuit from a sensed fall to a turn, whether its own turns gate what it senses,
+  what its salt learning changes, the larva's climbing by bouts); the design is written when it is back.
+  The Isaac side still waits for 9.5 GB (5.7 available).
