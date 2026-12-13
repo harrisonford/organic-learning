@@ -15,10 +15,10 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from experiments.orient_film_style import W, H, BG, FG, MUTED, BLUE, ORANGE, font, layer, down, scrim, rounded, ease  # noqa: E402
 
-RAW, OUT, FPS = "out/film/raw", "out/film/assets", 20
-TITLE = ["Capacidad emergente de seguimiento", "mediante voz y audio"]
-CLIPS = {1: {"name": "Ojos y oídos", "inset": True, "title": True}, 2: {"name": "Solo oídos"}, 3: {"name": "Oídos invertidos"},
-         4: {"name": "Oídos invertidos · 120 min después"}, 5: {"name": "Controlador clásico · oídos invertidos"}, 6: {"name": "Controlador clásico · solo oídos"}}
+RAW, OUT, FPS = "out/film/raw", os.environ.get("FILM_ASSETS", "out/film/assets"), 20  # FILM_ASSETS: another folder for the pieces (2026-12-13: the English words went to out/film/assets_en)
+TITLE = ["An emergent ability to track", "by voice and sound"]  # (2026-12-13, Kris: the films' words in English; was "Capacidad emergente de seguimiento / mediante voz y audio")
+CLIPS = {1: {"name": "Eyes and ears", "inset": True, "title": True}, 2: {"name": "Ears only"}, 3: {"name": "Ears swapped"},
+         4: {"name": "Ears swapped · 120 min later"}, 5: {"name": "Classical controller · ears swapped"}, 6: {"name": "Classical controller · ears only"}}
 f_name, f_label, f_num, f_title = font(30, "SemiBold"), font(21, "Medium"), font(84, "SemiBold"), font(58, "SemiBold")
 SCRIM = scrim()
 

@@ -6843,4 +6843,12 @@ Still Kris's own:
   nearer): to design after convergence's lives are read. Nothing else finished this turn: hunt45 (14 lives
   running, 6 to start), sheet64 (3 of 6 started), size5 and the Isaac side of sim-to-sim waiting, the MuJoCo
   side of sim-to-sim in its first adult. 4.5 GB available.
+- 2026-12-13 10:12 **Kris: the films' words in English.** The web films already were. The team's films were in Spanish:
+  the on-screen words of experiments/orient_hunt_film.py, orient_hunt_film_arch.py, orient_hunt_film_brain.py
+  (stage 2) and of orient_film_compose.py, orient_film_charts.py, orient_film_architecture.py (stage 1) are
+  now English (the earlier files kept in out/tmp/*.before_en.py); the films are drawn again from the same
+  scenes, takes, kept heads and logs (`organic-film6`: the three stage-2 films, out/film/stage2/hunter_stage2_
+  {brain,arch,plain}_en.mp4; `organic-film7`: the stage-1 film, pieces in out/film/assets_en, `FILM_CURVES`
+  holds the learning chart to the lives of 2026-12-05). To do when they end: look at frames, upload to the
+  team folder beside the Spanish ones (nothing trashed), tell Kris.
 

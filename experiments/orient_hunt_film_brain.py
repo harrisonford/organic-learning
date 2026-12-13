@@ -134,8 +134,8 @@ def frame_of(room, h, title, st, t, cap, lv):
         if room.gone[i] <= 0:
             x, y = mp(room.pos[i][0], room.pos[i][1])
             d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=PREYC)
-    d.text((30, 610), f"atrapadas: {st['caught']}", font=f_text, fill=FG)
-    d.text((210, 610), f"huidas: {st['flights']}", font=f_text, fill=FG)
+    d.text((30, 610), f"caught: {st['caught']}", font=f_text, fill=FG)
+    d.text((210, 610), f"escapes: {st['flights']}", font=f_text, fill=FG)
     d.text((398, 610), f"{int(t) // 60}:{int(t) % 60:02d}", font=f_text, fill=MUTED)
     d.rectangle([30, 676, 30 + int(418 * t / A.SECONDS), 680], fill=MUTED)
 
@@ -201,18 +201,18 @@ def frame_of(room, h, title, st, t, cap, lv):
     def label(x, y, text, anchor="la"):
         d.text((x, y), text, font=f_lab, fill=MUTED, anchor=anchor)
 
-    label(CX + 232, 150, "ojos", "la")
-    label(CX + 176, 286, "tectum", "la"); label(CX + 176, 304, "mapa del ojo y memoria", "la")
-    label(CX + 90, 160, "pretectum", "la"); label(CX + 90, 178, "tamaño y binoculares", "la")
-    label(CX - 232, 100, "hambre", "ra"); d.line([(CX - 226, 108), (CX - 12, 118)], fill=OUTL, width=1)
-    label(CX - 176, 384, "oído: dirección", "ra"); d.line([(CX - 170, 392), (CX - 66, 400)], fill=OUTL, width=1)
-    label(CX + 256, 462, "oídos", "la")
-    label(CX + 100, 428, "cerebelo: modelo del ojo", "la")
-    label(CX + 130, 492, "reflejo, estado,", "la"); label(CX + 130, 510, "avance propio, tacto", "la")
-    label(CX + 50, 540, "golpe", "la")
-    label(CX + 40, 624, "médula: cuerpo", "la")
+    label(CX + 232, 150, "eyes", "la")
+    label(CX + 176, 286, "tectum", "la"); label(CX + 176, 304, "eye map and memory", "la")
+    label(CX + 90, 160, "pretectum", "la"); label(CX + 90, 178, "size and binocular", "la")
+    label(CX - 232, 100, "hunger", "ra"); d.line([(CX - 226, 108), (CX - 12, 118)], fill=OUTL, width=1)
+    label(CX - 176, 384, "hearing: direction", "ra"); d.line([(CX - 170, 392), (CX - 66, 400)], fill=OUTL, width=1)
+    label(CX + 256, 462, "ears", "la")
+    label(CX + 100, 428, "cerebellum: eye model", "la")
+    label(CX + 130, 492, "reflex, state,", "la"); label(CX + 130, 510, "own advance, touch", "la")
+    label(CX + 50, 540, "strike", "la")
+    label(CX + 40, 624, "spinal cord: body", "la")
     d.text((1262, 76), str(st["cells"]), font=f_num, fill=FG, anchor="ra")
-    label(1262, 126, "células", "ra")
+    label(1262, 126, "cells", "ra")
     return im
 
 

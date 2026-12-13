@@ -105,8 +105,8 @@ def frame_of(room, h, title, st, t, cap, lv):
         if room.gone[i] <= 0:
             x, y = mp(room.pos[i][0], room.pos[i][1])
             d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=PREYC)
-    d.text((30, 610), f"atrapadas: {st['caught']}", font=f_text, fill=FG)
-    d.text((210, 610), f"huidas: {st['flights']}", font=f_text, fill=FG)
+    d.text((30, 610), f"caught: {st['caught']}", font=f_text, fill=FG)
+    d.text((210, 610), f"escapes: {st['flights']}", font=f_text, fill=FG)
     d.text((398, 610), f"{int(t) // 60}:{int(t) % 60:02d}", font=f_text, fill=MUTED)
     d.rectangle([30, 676, 30 + int(418 * t / SECONDS), 680], fill=MUTED)
 
@@ -145,14 +145,14 @@ def frame_of(room, h, title, st, t, cap, lv):
         k = int(np.argmin((e.cell_dx.ravel() - loc[0]) ** 2 + (e.cell_dy.ravel() - loc[1]) ** 2))
         x, y = site(k % gx, k // gx)
         d.ellipse([x - 10, y - 10, x + 10, y + 10], outline=FG, width=2)
-    label(ax - 6, ay - 32, f"mapa del ojo (tectum) · {gx * gy}")
+    label(ax - 6, ay - 32, f"eye map (tectum) · {gx * gy}")
     mem = getattr(e, "mem", None)
     if mem is not None:
         m_ = lv["mem"](mem.get("m"))
         for j in range(gy):
             for i in range(gx):
                 dot(d, ax + i * sp, my2 + j * 8, 2.6, m_[j * gx + i], (165, 200, 255))
-        label(ax - 6, my2 - 26, f"memoria · {gx * gy}")
+        label(ax - 6, my2 - 26, f"memory · {gx * gy}")
     # the ears: the two ears' channels, and the direction cells
     ch = lv["ild"](cap.get("ears"))
     for k in range(len(ch)):
@@ -160,13 +160,13 @@ def frame_of(room, h, title, st, t, cap, lv):
     s_ = lv["dir"](cap.get("dir"))
     for k in range(len(s_)):
         dot(d, ear_x + 50 + 13 * (k // 16), ear_y + 12 * (k % 16), 3.6, s_[k], PREYC)
-    label(ear_x - 8, ear_y - 34, "oídos · 32 + 32")
+    label(ear_x - 8, ear_y - 34, "ears · 32 + 32")
     # the size cells, the binocular cells, the strike
     sz, bn, sk = b.get("size") or {}, b.get("binoc"), b.get("strike") or {}
     a_ = lv["size"](sz.get("ans") if st["fresh_size"] else None)
     for k in range(8):
         dot(d, size_x, cell_y + 30 + 17 * k, 5, a_[k])
-    label(size_x, cell_y - 16, "tamaño · 8", "ma")
+    label(size_x, cell_y - 16, "size · 8", "ma")
     hot = t - (st["strike_t"] if st["strike_t"] is not None else -9) < 0.45
     if bn is not None:
         a_ = lv["binoc"](bn.get("ans") if st["fresh_binoc"] else None)
@@ -176,11 +176,11 @@ def frame_of(room, h, title, st, t, cap, lv):
             if w_ is not None and w_[k] > 0.12:
                 d.line([(bin_x + 6, y), (strike[0] - 14, strike[1])], fill=mix(BG, (120, 126, 138), float(w_[k])), width=1 + int(2 * float(w_[k])))
             dot(d, bin_x, y, 4.5, a_[k])
-        label(bin_x, cell_y - 16, "binoculares · 22", "ma")
+        label(bin_x, cell_y - 16, "binocular · 22", "ma")
     else:
         d.line([(size_x + 8, cell_y + 90), (strike[0] - 14, strike[1])], fill=FAINT, width=1)
     d.ellipse([strike[0] - 14, strike[1] - 14, strike[0] + 14, strike[1] + 14], fill=FG if hot else DIM)
-    label(strike[0], strike[1] + 22, "golpe", "ma")
+    label(strike[0], strike[1] + 22, "strike", "ma")
     # the motors: eye, neck, body
     felt = getattr(room, "felt", (0.0, 0.0))
     for name, vec, on in (("ojo", (-float(e.v[0]) / 400.0, float(e.v[1]) / 400.0), float(np.hypot(*e.v)) / 200.0),
@@ -190,43 +190,43 @@ def frame_of(room, h, title, st, t, cap, lv):
         d.ellipse([x - 20, y - 20, x + 20, y + 20], outline=mix(DIM, FG, on), width=3)
         vx, vy = float(np.clip(vec[0], -1, 1)), float(np.clip(vec[1], -1, 1))
         d.line([x, y, x + 17 * vx, y - 17 * vy], fill=mix(DIM, FG, on), width=3)
-        label(x, y + 24, name, "ma")
+        label(x, y + 24, {"ojo": "eye", "cuello": "neck", "cuerpo": "body"}[name], "ma")  # (2026-12-13, Kris: the films' words in English)
     # the cells below: the reflex, the eye's model, hunger, the state cell, the body's own bouts, touch, the far cells
     by = 424
     d.line([(480, by - 20), (1250, by - 20)], fill=FAINT, width=1)
     u = lv["vor"](np.abs(h.re_n.u))
     for k in range(len(u)):
         dot(d, 506 + 18 * k, by + 38, 6, u[k])
-    label(498, by, "reflejo vestíbulo-ocular · 8")
+    label(498, by, "vestibulo-ocular reflex · 8")
     um = lv["model"](np.abs(e.reaff.u))
     for k in range(len(um)):
         dot(d, 506 + 18 * k, by + 118, 6, um[k])
-    label(498, by + 80, "modelo del ojo · 8")
+    label(498, by + 80, "eye model · 8")
     hunger = float(np.clip(getattr(e, "hunger", 0.0), 0.0, 1.0))
     dot(d, 790, by + 38, 13, hunger, PREYC)
-    label(790, by, "hambre · 1", "ma")
+    label(790, by, "hunger · 1", "ma")
     xst = float(np.clip((b.get("state") or {}).get("x", 0.0), 0.0, 1.0))
     dot(d, 900, by + 38, 13, xst)
-    label(900, by, "estado (rafe) · 1", "ma")
+    label(900, by, "state (raphe) · 1", "ma")
     gen = b.get("gen") or {}
     pair = lv["gen"](np.abs(np.asarray(gen.get("pair", [0, 0, 0, 0]), float)))
     for k in range(4):
         dot(d, 1010 + 20 * k, by + 38, 7, pair[k])
     dot(d, 1040, by + 62, 5, float(np.clip(gen.get("v", 0.0), 0.0, 1.0)))
-    label(1040, by, "avance propio · 5", "ma")
+    label(1040, by, "own advance · 5", "ma")
     tc = lv["touch"](getattr(room, "touch", (0.0, 0.0)))
     for k in range(2):
         dot(d, 1180 + 26 * k, by + 38, 8, tc[k])
-    label(1193, by, "tacto · 2", "ma")
+    label(1193, by, "touch · 2", "ma")
     fr = getattr(h, "far", None)
     if fr is not None:
         r_ = lv["far"](fr.get("resp"))
         for k in range(len(r_)):
             dot(d, 760 + 18 * k, by + 118, 6, r_[k], (165, 200, 255))
-        label(752, by + 80, f"células lejanas · {len(r_)}")
+        label(752, by + 80, f"far cells · {len(r_)}")
     d.text((1250, by + 150), str(st["cells"]), font=f_num, fill=FG, anchor="rs")
-    label(1250, by + 156, "células", "ra")
-    label(498, by + 172, "cada punto es una célula; brilla cuando se activa")
+    label(1250, by + 156, "cells", "ra")
+    label(498, by + 172, "each point is a cell; it glows when active")
     return im
 
 

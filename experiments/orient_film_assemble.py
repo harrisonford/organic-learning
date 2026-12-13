@@ -5,7 +5,7 @@ seconds of the first clip, cross-dissolves, no closing card, a fade out).
 """
 import os, subprocess, sys
 
-A, W, H, FPS, X = "out/film/assets", 1280, 720, 30, 0.5  # X: seconds of each cross-dissolve
+A, W, H, FPS, X = os.environ.get("FILM_ASSETS", "out/film/assets"), 1280, 720, 30, 0.5  # X: seconds of each cross-dissolve
 PARTS = [("clip_1.mp4", 15), ("conexiones.mp4", None), ("actividad_2.mp4", 16), ("grafico_tamano.mp4", None), ("grafico_aprendizaje.mp4", None),
          ("clip_3.mp4", 8), ("grafico_adaptacion.mp4", None), ("clip_4.mp4", 14)]
 

@@ -23,7 +23,7 @@ from experiments.orient_film_style import BG, FG, MUTED, FAINT, BLUE, ORANGE, he
 plt = mpl()
 from matplotlib.animation import FFMpegWriter  # noqa: E402
 
-OUT, FPS = "out/film/assets", 30
+OUT, FPS = os.environ.get("FILM_ASSETS", "out/film/assets"), 30
 os.makedirs(OUT, exist_ok=True)
 C = {k: hexc(v) for k, v in {"bg": BG, "fg": FG, "muted": MUTED, "faint": FAINT, "blue": BLUE, "orange": ORANGE}.items()}
 PCT = [0, 0.1, 0.2, 0.3, 0.4, 0.5]
@@ -55,7 +55,7 @@ def legend(ax, items):
 
 def chance(ax, x):
     ax.axhspan(0.06, 0.13, color=C["faint"], alpha=0.75, zorder=0, lw=0)
-    ax.text(x, 0.095, "azar", color=C["muted"], fontsize=15, va="center", ha="right", transform=ax.get_yaxis_transform())
+    ax.text(x, 0.095, "chance", color=C["muted"], fontsize=15, va="center", ha="right", transform=ax.get_yaxis_transform())
 
 
 def rows(f):
@@ -81,7 +81,7 @@ def size():
         r = rows(f)
         if "size" in r and "camera dark" in r:
             S.setdefault(r["size"]["units"], []).append(r["camera dark"]["gaze_on_talker"])
-    A = [("gusano", 302), ("larva de pez · mosca", 1.1e5), ("lechuza · gato", 9e8), ("humano", 8.6e10)]
+    A = [("worm", 302), ("fish larva · fly", 1.1e5), ("owl · cat", 9e8), ("human", 8.6e10)]
     pts = sorted([(u, v, True) for u, v in S.items()] + [(u, v, False) for u, v in B.items()])
     hi = max(1200, 1.6 * max(S))
     fig, ax = fig_ax()
@@ -123,7 +123,8 @@ def size():
 
 def learning():
     lives = []
-    for f in sorted(glob.glob("out/bench/orient_gaze_curve*_s*.log")):
+    # FILM_CURVES: which lives' logs (globs, spaces between); the film of 2026-12-05 was drawn from the lives that had ended by then
+    for f in sorted(sum((glob.glob(g) for g in os.environ.get("FILM_CURVES", "out/bench/orient_gaze_curve*_s*.log").split()), [])):
         r = rows(f)
         v = sorted((float(re.search(r"at ([\d.]+) min", k).group(1)), d["gaze_on_talker"]) for k, d in r.items() if k.startswith("ears' life: dark at"))
         if len(v) >= 7 and ("DONE" in open(f, errors="replace").read() or "curveL" not in f):
@@ -138,7 +139,7 @@ def learning():
             ax.clear()
             x1 = xmax * ease(f / FPS / DRAW)
             ax.set_xlim(0, xmax * 1.03)
-            dress(ax, "Focus time vs minutos de vida", "minutos de vida con oídos", top=0.55)
+            dress(ax, "Focus time vs minutes of life", "minutes of life with ears", top=0.55)
             chance(ax, 0.995)
             ax.axhspan(0.38, 0.49, color=C["orange"], alpha=0.13, zorder=0, lw=0)
             ax.plot([0, xmax * 1.03], [0.42, 0.42], color=C["orange"], lw=3, zorder=1)
@@ -148,7 +149,7 @@ def learning():
                 ax.plot(xs, np.interp(xs, ages, ys), color=C["blue"], lw=3, zorder=3, alpha=0.9)
                 seen = [(a, y) for a, y in v if a <= x1]
                 ax.scatter([p[0] for p in seen], [p[1] for p in seen], s=110, color=C["blue"], zorder=4, lw=0)
-            legend(ax, [("organic", C["blue"]), ("controlador clásico", C["orange"])])
+            legend(ax, [("organic", C["blue"]), ("classical controller", C["orange"])])
             ax.set_xticks([0, 5, 10, 15, 20, 30] if xmax <= 30 else [0, 10, 30, 45, 60, 90, 120] if xmax <= 120 else [0, 30, 60, 120, 180, 240])
             w.grab_frame()
     plt.close(fig)
@@ -168,17 +169,17 @@ def swap():
             ax.clear()
             x1 = -12 + 132 * ease(f / FPS / DRAW)
             ax.set_xlim(-14, 124)
-            dress(ax, "Adaptación a cambios sensoriales", "minutos con los oídos invertidos", top=0.55)
+            dress(ax, "Adapting to a sensory change", "minutes with the ears swapped", top=0.55)
             chance(ax, 0.995)
             ax.axvline(0, color=C["muted"], lw=1.5, ls=(0, (4, 4)))
-            ax.text(1.8, 0.515, "oídos invertidos", color=C["muted"], fontsize=17)
+            ax.text(1.8, 0.515, "ears swapped", color=C["muted"], fontsize=17)
             xs = np.unique(np.concatenate([np.linspace(-12, x1, 300), [a for a in ages if a <= x1]]))
             ax.plot(xs, np.interp(xs, ages, ctrl), color=C["orange"], lw=3, zorder=2)
             for v in S:
                 ax.plot(xs, np.interp(xs, ages, v), color=C["blue"], lw=3, zorder=3, alpha=0.9)
                 seen = [(a, y) for a, y in zip(ages, v) if a <= x1 and a >= 0]
                 ax.scatter([p[0] for p in seen], [p[1] for p in seen], s=110, color=C["blue"], zorder=4, lw=0)
-            legend(ax, [("organic", C["blue"]), ("controlador clásico", C["orange"])])
+            legend(ax, [("organic", C["blue"]), ("classical controller", C["orange"])])
             ax.set_xticks([0, 10, 30, 60, 120])
             w.grab_frame()
     plt.close(fig)

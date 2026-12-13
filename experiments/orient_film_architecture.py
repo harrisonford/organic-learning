@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from experiments.orient_film_style import W, H, BG, FG, MUTED, BLUE, ORANGE, font, layer, down, rounded, mix  # noqa: E402
 
-OUT, RAW = "out/film/assets", "out/film/raw"
+OUT, RAW = os.environ.get("FILM_ASSETS", "out/film/assets"), "out/film/raw"
 E = os.environ.get
 f_title, f_name, f_lab, f_label, f_num = font(40, "SemiBold"), font(30, "SemiBold"), font(19, "Medium"), font(21, "Medium"), font(84, "SemiBold")
 
@@ -56,9 +56,9 @@ class Net:
         return Image.alpha_composite(glow, down(im, glow=0.55, radius=8))
 
     def labels(self, d):
-        d.text((self.dir_xy[0][0] - d.textlength("oído", font=f_lab) / 2, self.dir_xy[0][1] - 44), "oído", font=f_lab, fill=MUTED)
+        d.text((self.dir_xy[0][0] - d.textlength("ear", font=f_lab) / 2, self.dir_xy[0][1] - 44), "ear", font=f_lab, fill=MUTED)
         x0, y0 = self.map_xy[-16]
-        d.text((x0 - 0.27 * self.step, y0 - 0.27 * self.step - 34), "mapa", font=f_lab, fill=MUTED)
+        d.text((x0 - 0.27 * self.step, y0 - 0.27 * self.step - 34), "map", font=f_lab, fill=MUTED)
 
 
 def encoder(path, fps):
@@ -89,16 +89,16 @@ def growth():
         im = Image.new("RGBA", (W, H), BG + (255,))
         im = Image.alpha_composite(im, net.draw(lines, A, np.clip(A.sum(1) / 14.0, 0, 1) * 0.7, np.clip(A.sum(0) / 5.0, 0, 1) * 0.7))
         d = ImageDraw.Draw(im)
-        d.text((48, 40), "Conexiones aprendidas", font=f_name, fill=FG)
+        d.text((48, 40), "Learned connections", font=f_name, fill=FG)
         net.labels(d)
-        d.text((50, H - 168), "minutos de vida", font=f_label, fill=MUTED)
+        d.text((50, H - 168), "minutes of life", font=f_label, fill=MUTED)
         d.text((46, H - 142), f"{age:.0f}", font=f_num, fill=FG)
         ff.stdin.write(im.convert("RGB").tobytes())
     ff.stdin.close(); ff.wait()
     print("written conexiones.mp4:", life, "ages", ages)
 
 
-def activity(i=2, name="Solo oídos"):
+def activity(i=2, name="Ears only"):
     from experiments.orient_film_compose import frames, marks
     act = pickle.load(open(f"{RAW}/actividad_{i}.pkl", "rb"))
     meta = pickle.load(open(f"{RAW}/toma_{i}.pkl", "rb"))
