@@ -77,6 +77,15 @@ HUNT_STORE=1 HUNT_EYE_LEAD=1 HUNT_NEED_BODY=1 HUNT_MEM=1 HUNT_FLOOR=1 HUNT_FAR=1
   .venv/bin/python experiments/orient_hunt.py prey3f_s6 6 state2
 ```
 
+An hour's life of the stage-1 head as it stands (since 2026-12-13, Kris: the pain circuit stays on: the head feels
+its neck's joint, `JOINT=1`, and learns from it how far the eye goes alone, `RANGE=1`; about an hour and a quarter
+of wall time; some 300 MB):
+
+```
+SEED=<a seed never used> HEAD_CENTRED=1 JOINT=1 RANGE=1 KEEP=1 KEEP_NAME=<your-label>_s<seed> \
+  .venv/bin/python experiments/orient_gaze.py > out/bench/orient_gaze_<your-label>_s<seed>.log 2>&1
+```
+
 Two eyes (`HUNT_BINOC=1`, sections 130 and 132) joined the standard on 2026-12-12. Options that are off unless
 asked for, each with its section in RESEARCH_LADDER_PREY.md: `PREY_FLEE=1` (a prey that flees, 119, 132),
 `PREY_SIZE=<x>` (123, 127), `PREY_DECOY=1` with `TRUST=over` (a buzz that lies and the worth of a sense, 121).

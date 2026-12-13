@@ -508,3 +508,24 @@ recordings did not mend them.
    examination and is not mended. My guess that s3 would be the one to recover was wrong.
 3. **Holds**: the strong head stays (0.446, 0.489, 0.473).
 The paper says that forty more recordings did not mend the two weak heads (draft and Doc).
+
+## The standard head with the pain circuit on (2026-12-13 01:18; Kris: "en la etapa 1 no apagues el dolor, si es necesario rehacer los resultados está bien")
+
+Until now the paper's standard life felt the joint (`JOINT=1`) and kept the range where the neck begins to
+follow fixed at 15 degrees; the range learned from the joint's fatigue and ache (`RANGE=1`) was one of the
+knobs (three lives, then the ten `pain4_learned` lives). **From now the standard stage-1 life is `JOINT=1
+RANGE=1`.** What exists on it and what is run again, in this order:
+1. *The headline's ten lives*: exist (`pain4_learned_s70..79`, read 2026-12-13): camera dark 0.34 to 0.44
+   (median 0.38) against controls 0.07 to 0.12; the range ends at 20 to 24 degrees; the neck fatigued 0.00 to
+   0.11 of the time. The fixed-range lives (`std4_s10..19`, `pain4_fixed_s70..79`) stay as the comparison row.
+2. *The swap to 120 minutes*: ten new lives, seeds 110 to 119 (never used), `std5_s<seed>`: the standard life
+   with `RANGE=1` and `SWAP_AGES=10,30,60,120`, kept (`organic-std5-s<seed>`, started by `organic-std5-go` as
+   the machine has room; out/tmp/std5.sh; logs out/bench/orient_gaze_std5_s*.log).
+   *Stated before any is read:* (a) camera dark at the hour 0.30 or more in at least eight of ten (the ten
+   `pain4_learned` lives: ten of ten); (b) the neck fatigued under 0.05 of the time in at least six of ten
+   (`pain4_learned`: six of ten); (c) with the ears swapped, at once under 0.10 in ten of ten, and back at 0.30
+   or more by 120 minutes in at least seven of ten (the fixed-range head: four of four, then the paper's ten);
+   (d) read: the range, the eye map's slope, the sound map after the swap.
+3. *Then, as the machine allows*: the sizes on three lives each (the 13 sizes), the real rooms and the second
+   renderer; each stated when its turn comes. The paper's text changes when (2) is read: the standard head is
+   said to feel its joint and learn its range, and the fixed range becomes the knob.

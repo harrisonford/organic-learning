@@ -6689,3 +6689,13 @@ Still Kris's own:
   running, four still to start (the launcher waits for room); none whole yet. Sheet adults living on and the
   large heads running. All healthy. **Next:** read the worm lives when whole; the stage-1 standard with the
   pain circuit on (ten lives exist; plan what else is re-run); the open zebrafish sources checked one by one.
+- 2026-12-13 01:18 **The pain-on standard for stage 1 is set and its swap lives queued**: docs/START_HERE.md has the
+  stage-1 standard command (`JOINT=1 RANGE=1`); docs/PAPER_DATA_V2.md, "The standard head with the pain circuit
+  on", says what exists (the ten `pain4_learned` lives: dark 0.34 to 0.44 against 0.07 to 0.12) and states the
+  ten swap lives `std5_s110..119` (`organic-std5-go` starts them after the worm lives' launcher ends, under the
+  same limits; out/tmp/std5.sh, std5_go.sh; log out/tmp/std5_go.log). **Sheet adults living on, not whole yet**
+  (240 minutes to come; nothing concluded): at 120 minutes more the growing heads' dark scores are 0.47, 0.33,
+  0.37 beside their twins' 0.47, 0.38, 0.40; the two rows at the eye's level are whole (16 of 16) in all three,
+  the grown sites stay at 44 (the patch and the band), and off the band cells are born and die (180 to 205 born,
+  118 to 139 dead). **Worm lives**: seeds 26 and 27 in their exams, seed 28's four to start. A research agent
+  is verifying the open zebrafish sources one by one (generic queries, read-only). All healthy.
