@@ -8806,3 +8806,39 @@ striking less than half as often and catching with two strikes in three instead 
 does not eat more, and it does not start faster. The call that the standard learns in its first hour is
 given here; what is lost is said in the design (no reading of a far prey's distance by the two eyes).
 Whether it becomes the standard is decided when the standing world's ten are whole.
+
+### 148's lives, the standing world read (19:29, 2026-12-13): the same again; the verdict and the standard
+
+out/tmp/read_148.py; kind std_verge (ten adults, four hours, whole) beside 146's std_hold on the same adults.
+1. *Within a tenth of the standard's prey*: **holds here too.** 195.5 prey against 202.5 (medians; by adult
+   207, 201, 191, 195, 196, 182, 191, 202, 197, 187 against 177, 212, 197, 199, 212, 206, 197, 209, 206, 195):
+   a ratio of 0.97. But it is **fewer in nine adults of ten** (p = 0.08), by 7 prey in 200: within the tenth
+   stated, and a small steady cost all the same. So statement 1 holds in both worlds (0.99 where the prey
+   flees, 0.97 where it stands).
+2. *A head start*: **fails in both worlds.** The first hour here: 55 against 55 (medians). Where the prey
+   flees it was 42 against 44.5. Not having to learn the strike's call does not give more prey in the first
+   hour: the standard's first hour is spent striking often and missing (5.5 strikes a minute at its first
+   exam, 0.07 of them catching), and that costs it little in a world where a strike is cheap.
+3. *Strikes from beyond reach under a tenth from the first exam*: **not shown** (the rows hold no strike
+   distances). The stand-in: over the life 254 strikes against 525, **0.77 of them catching against 0.39**
+   (every adult 0.71 to 0.86 against 0.35 to 0.40); at the first exam 1.8 strikes a minute against 5.5, 0.28
+   catching against 0.07. Where the prey flees: 283 against 631, 0.65 against 0.29.
+4. *Strikes at nothing over a fifth*: not read in the lives' rows; over the life at most 0.23 of strikes fail
+   to catch here at all (0.35 where the prey flees, flights included), so strikes at nothing are under the
+   mark in the standing world and not told apart from flights in the other.
+Travel 532 m against 571; bumps 520 against 652; no adult's store ran empty in either row.
+
+**Verdict.** The larva's code (the eyes converge when a small thing is at the gaze; three cells at that
+vergence; nothing learned in the call) **hunts as well as the learned call over twenty-two disparity cells,
+to within three in a hundred, with half the strikes and twice the share that catch, from the first minute**.
+It gives no head start in prey, and it eats a little less where the prey stands (nine adults of ten).
+**The standard, chosen by the project's rule and not by the score** (a mechanism the animal has stays on even
+with no gain; the row of twenty-two vergence states read at once is something no animal has): **from now the
+stage-2 hunter converges its eyes (`HUNT_VERGE=1`)**; the learned row stays as the comparison row.
+*What this costs and must be said:* with it the strike's call is no longer learned, so "what four hours
+taught its strike" (the stage-2 film and the README's line: strikes a minute 6.6 then 1.8, catching 4% then
+43%) describes the comparison row, not the standard. What the standard still learns in the hunt: the stride
+and the body's gains, the worth of each sense, the eye's lead. *Open, literature first:* what experience
+changes in the larva's strike (capture success rises with experience of live prey: to be read at the source
+before anything is built), which is where a learned part would return under convergence. Stage 2 is a second
+paper (Kris, 2026-12-13): this is not for paper 1, and its lives come after paper 1's runs.

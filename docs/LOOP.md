@@ -7001,3 +7001,18 @@ Still Kris's own:
   on as section 8 set it: the larva's region wiring (Fish1) beside the hunter's parts; next of its four
   differences after convergence is read: the pretectum onto the inferior olive, the cerebellum's return to the
   tectum, the hypothalamus onto the pretectum, each literature first.
+- 2026-12-13 19:29 **Convergence read whole; the stage-2 standard is the hunter with converged eyes** (RESEARCH_LADDER_PREY,
+  end of section 148): the same prey to within three in a hundred in both worlds, half the strikes, twice the
+  share that catch, no head start, a little less in nine of ten where the prey stands; standard by the rule
+  (the animal's mechanism stays), the learned row is the comparison. Said in PUBLISH: the stage-2 film and
+  README line are of the comparison row. **Kris: Fish1 is enough (no sign-up to Fish Fire&Wire); update paper
+  1 with the present direction.** Done in the source (docs/paper/DRAFT_EMERGENCE.md, draft 3, his part
+  untouched): the standard head learns its range (ten lives' table, their swap, the rule's row, the knob
+  re-said), sim-to-sim stated with what is done and what is not, the worm's wiring as a knob of section 6
+  with its table and both reads, stage 2 to a second paper with the zebrafish contrast, two limits, six
+  references (checked: REFERENCES_CHECKED.md). An agent is bringing the Doc to it with out/tmp/docv2/gen3.py
+  after checking the Doc still equals draft 2 (no colleague's edit lost), and reads the Doc's comments.
+  Sim-to-sim's repeat: adult 111's second fresh pass gives 0.381, 0.141, 0.374 again (fresh processes repeat
+  each other); `organic-s2s-thrice` runs after it. 7.3 GB available with the hunters ended.
+  **Next:** the agent's report (then tell Kris; no PDF until the colleagues' round); out/tmp/s2s_thrice.log;
+  size5's launcher still waits behind Isaac: with Isaac days away, start the sizes now (paper 1 first).

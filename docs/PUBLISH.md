@@ -1750,3 +1750,14 @@ organic learner behaves and what each part does, measured honestly, not a score.
   dark (20 rows of 20) and in 15 of 20 rows with the camera on (the rest within 0.015); the cause of those
   five is being found; Isaac's side has not run. The earlier line stands alone for now: three lives *lived*
   in the room Isaac draws scored as lives in MuJoCo's (2026-12-07).
+- 2026-12-13 19:29 **Stage 2, converged eyes (section 148 of docs/RESEARCH_LADDER_PREY.md): read whole, both worlds, ten
+  adults each, four hours.** Can be said: a hunter whose eyes converge on a small thing at its gaze and that
+  strikes on one coincidence (three cells; nothing learned in the call) eats within three in a hundred of the
+  hunter that learned the call over twenty-two disparity cells (184.5 against 187 where the prey flees, 195.5
+  against 202.5 where it stands), with under half the strikes (283 against 631; 254 against 525) and about
+  twice the share of them catching (0.65 against 0.29; 0.77 against 0.39). **Not to be said**: that it hunts
+  better (it eats a little less in nine adults of ten where the prey stands); that it starts faster (first
+  hour 42 against 44.5 and 55 against 55); anything about strike distances (not in the rows). It is now the
+  stage-2 standard by the rule that the animal's mechanism stays on. **The stage-2 film and the README line
+  "what four hours taught its strike" are of the comparison row (the learned call)**: to be said so wherever
+  they are shown, until a film of the standard exists. For the second paper, not paper 1.
