@@ -78,7 +78,7 @@ birth, and the head tunes it through its own movements. Nothing is learned from 
 | the map: 160 sites covering the eye's window; the sites compete and the winner moves the eye | a rough layout. Each site samples its patch of the view at nine points and keeps the largest value. A saccade is triggered when the activity accumulated at a site over a few steps crosses a threshold. Each site's motor command starts at one third of the correct size | each site's motor command, from the effect of its own saccades on the view |
 | the eye | it moves in jumps (saccades), makes spontaneous saccades, and is attracted to whatever changes | a model of how its own movement shifts the image, from the image motion its command fails to predict |
 | the reflex from neck to eye | present, at one third of the correct strength | its strength, from the image motion that remains while the neck turns |
-| the neck | it follows the eye when the eye rests far from the centre; it senses how far it has turned | its gain, by comparing the turn it senses with the command it sent |
+| the neck | it follows the eye when the eye rests far from the centre; it senses how far it has turned, and how its two motors fare (effort, fatigue, ache, heat) | its gain, by comparing the turn it senses with the command it sent; and how far the eye goes alone before the neck follows, from the fatigue and ache of its own joint |
 | posture | two reflexes: the neck's tilt returns to level, and a saccade with no reason to move vertically goes to mid-height in the orbit | nothing |
 | the ears | 32 direction cells, each a random mixture of the level differences in 16 frequency bands, tuned to nothing; an empty map of 30 bearings around the head; the shift between that map and the eye's map according to the eye's position in its orbit | which cells stand for which bearing, from what the eye sees changing while a sound is heard |
 
@@ -90,7 +90,7 @@ a night of work; see section 7.
 
 **Its size.** The head has 160 sites, 32 direction cells, 32 ear channels and 20 motor and model units: 244 units in
 total, with 1,316 learned connections (320 from the map's sites to the eye's command, 960 from the direction cells to
-the sound map, and 36 in the reflex, the eye's model and the neck). A unit here is a rate unit, not a neuron; it
+the sound map, 36 in the reflex, the eye's model and the neck, and the one number of the range). A unit here is a rate unit, not a neuron; it
 stands for many neurons. Counted this way, the head sits below *C. elegans* in Figure 1.
 
 ### The units and their dynamics
@@ -148,8 +148,9 @@ sites at the fovea have been more active over the last second than the map as a 
 a first-order plant: at each step its speed moves 80% of the way to the commanded speed, up to 400 degrees a second,
 within its orbit. Commands carry noise proportional to their size (one tenth).
 
-**The neck and the reflex.** When the eye rests more than 15 degrees from the centre of its orbit, the neck turns
-toward where the eye is looking. Its command is the eye's position times the neck's learned gain, updated at every
+**The neck and the reflex.** When the eye rests farther from the centre of its orbit than a set range, the neck turns
+toward where the eye is looking. The range is 15 degrees at birth, and the head learns it from what its neck feels
+(the rules below; section 6, pain). Its command is the eye's position times the neck's learned gain, updated at every
 step. The neck is slow (at each step it moves 30% of the way to the commanded speed, at most 60 degrees a second). The
 movement ends when the eye is back within 5 degrees of the centre, or when the neck senses that it has turned as far
 as the eye was off-centre. Throughout the movement, the reflex turns the eye back by the amount that the neck's
@@ -167,6 +168,7 @@ Each rule uses only signals available at the connection it changes. No rule send
 | the eye's motor map `M` (160 commands) | the predicted shifts summed over the last 0.5 and 1.5 s tell which site's position the view moved by; that site's command moves one twentieth of the way toward the mean command sent over that time | its own movements, through the forward model |
 | the reflex `Fn` (2 x 8 weights) | same as the forward model, using copies of the neck's command (50 to 400 ms) and a rate of 0.01; taught only while the eye itself is at rest | the slip that remains while the neck turns |
 | the neck's gain `Wn` (2 x 2) | at the end of a movement, `Wn <- Wn + 0.1 x (C - Wn D) D' / (D.D)`, where `C` is the command sent and `D` the turn sensed | the turn the neck senses |
+| the range `r` the eye covers alone (one number) | at every step, `r <- r + 3 degrees a minute x (n - e)`, kept between 5 degrees and 2 degrees short of the orbit's end; `n` counts the pan motor's afferents over their thresholds (fatigue over a half; any ache), `e` is 1 while the eye is held within 2 degrees of the orbit's end | the neck's own fatigue and ache, against the eye's strain at the end of its orbit |
 | the sound map `A` (32 x 30) | while the eye is at rest, one location in view stands out, and a sound is heard: `A <- A + 0.02 x s v' - 0.0005 x A`, where `s` is the direction cells' activity and `v` the bearing of the sharpened locus, written into the head's columns according to where the eye was when it saw it | what the eye sees changing while a sound is heard |
 
 The first and third rows put old ideas to work. One is the copy of a motor command that predicts what the movement
@@ -174,7 +176,7 @@ will do to the senses (von Holst & Mittelstaedt 1950). The other is a gaze-stabi
 its own command leaves (Miles & Lisberger 1981), written as a rule that removes whatever the command still has in
 common with the slip (Dean, Porrill & Stone 2002).
 
-Two things follow from the last row. First, the ears are taught only when a sound coincides with something seen, so a
+Two things follow from the sound map's row. First, the ears are taught only when a sound coincides with something seen, so a
 head that never sees has no teacher for its ears (section 3, raised blind). Second, when the ears are swapped, the
 same rule keeps writing, now with the new ears' cells, while the old weights decay. The map is rewritten simply by
 living; nothing tells the head that anything changed.
@@ -203,8 +205,11 @@ off.
 
 ## 3. What emerges
 
-All numbers in this section come from the standard head of 2026-12-06 (section 2; section 7 describes how we arrived
-at it). The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
+The standard head feels its neck's joint and learns from it how far the eye goes alone (section 2). The first table
+below, and the ten further lives of the ear swap, come from that head. The other numbers of this section, and those of
+sections 5 and 6, were measured on the same head with the range held at 15 degrees (the standard head until
+2026-12-12; section 7 describes how we arrived at it). Where both heads lived the same lives they score alike (section
+6, pain), and the sizes, the real rooms and the second renderer are being run again on the head that learns its range. The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
 degrees of the talking target's bearing. This measure covers bearing only. We report separately how far the gaze is
 from the talking target in height.
 
@@ -219,6 +224,27 @@ at birth). The neck's gain settles at 1.02 to 1.03. This holds in all seven live
 
 | life | both senses | ears off | camera dark | control (dark, another room's sound) |
 |---|---|---|---|---|
+| 1 | 0.39 | 0.15 | 0.36 | 0.06 |
+| 2 | 0.40 | 0.14 | 0.37 | 0.05 |
+| 3 | 0.46 | 0.17 | 0.45 | 0.06 |
+| 4 | 0.47 | 0.15 | 0.43 | 0.08 |
+| 5 | 0.41 | 0.18 | 0.37 | 0.10 |
+| 6 | 0.42 | 0.19 | 0.39 | 0.09 |
+| 7 | 0.42 | 0.18 | 0.42 | 0.09 |
+| 8 | 0.39 | 0.16 | 0.37 | 0.07 |
+| 9 | 0.29 | 0.13 | 0.32 | 0.07 |
+| 10 | 0.41 | 0.19 | 0.40 | 0.09 |
+
+Ten lives of the standard head. At birth these heads score 0.09 to 0.17 with both senses. After the hour, with the
+camera dark, each is on the talking target's bearing about four to seven times as often as its control (0.39 on
+average against 0.08). The range the eye covers alone ends at 24 degrees in every life, which is as far as the rule
+lets it go: in this room the neck's cost outweighs the eye's. The neck is fatigued 0.11 of the time or less in
+every life, and under 0.05 in five.
+
+The same head with its range held at 15 degrees, seven lives:
+
+| life | both senses | ears off | camera dark | control (dark, another room's sound) |
+|---|---|---|---|---|
 | 1 | 0.41 | 0.14 | 0.41 | 0.10 |
 | 2 | 0.32 | 0.11 | 0.33 | 0.07 |
 | 3 | 0.45 | 0.16 | 0.38 | 0.06 |
@@ -227,8 +253,8 @@ at birth). The neck's gain settles at 1.02 to 1.03. This holds in all seven live
 | 6 | 0.43 | 0.15 | 0.40 | 0.07 |
 | 7 | 0.38 | 0.16 | 0.38 | 0.10 |
 
-A newborn head scores 0.07 to 0.14. With the camera dark, the adult head is on the talking target's bearing about four
-to seven times as often as its control, in all seven lives (0.38 on average against 0.08). We then ran sixteen more
+A newborn head scores 0.07 to 0.14 here. With the camera dark, the adult head is on the talking target's bearing about
+four to seven times as often as its control, in all seven lives (0.38 on average against 0.08). We then ran sixteen more
 lives with nothing changed, so that the result does not rest on seven lives. Six of them go on to the swap described
 below (camera dark / control: 0.38 / 0.06, 0.40 / 0.11, 0.39 / 0.07, 0.40 / 0.11, 0.39 / 0.06, 0.39 / 0.08). The other
 ten are the lives of the size study of section 5 (0.37 / 0.10, 0.38 / 0.08, 0.45 / 0.08, 0.14 / 0.09, 0.38 / 0.09,
@@ -295,6 +321,14 @@ twelve runs are back at 120 minutes (0.34 to 0.43), whatever the rooms. Between 
 head is found readapted differs from run to run, even for the same adult in the same rooms. When the wires are then
 put back, every one of the twelve runs immediately looks away from the talking target again (0.01 to 0.04), and it
 still does so 30 minutes later. The old map is not kept beside the new one; it is overwritten.
+
+The ten lives of the standard head (the first table of this section) went through the same swap. Immediately after it
+they score 0.02 to 0.05, and they are still there at 10 and at 30 minutes. At 60 minutes six lives are back (0.26 to
+0.39) and four are still at 0.03. At 120 minutes all ten are back, at 0.37 to 0.45 (0.41 on average, where the same ten
+lives stood at 0.39 before the swap). The learned range does not move through the swap. Read directly, the sound map's
+agreement with the eye goes from 0.60 to 0.81 before the swap to -0.40 to -0.67 immediately after it and 0.57 to 0.80
+at 120 minutes. So the swap has now been lived through by twenty lives, on two settings of the head, and all twenty
+are back by the 120-minute examination.
 
 **How fast the head reacts.** The measure above is a share of time. This measure is a time. In an examination, a
 target begins to talk about 190 times. For each of these moments we read two times, in four adult heads. The first is
@@ -377,6 +411,18 @@ Living longer did not mend them: after forty more recordings the two weak heads 
 that also lived forty more stays at 0.47. We do not know why these two lives learned poorly. The recordings come from
 two sites. Each weak life lived in 16 recordings of 40 from the second site, and the other eight lives in 12 to 21, so
 the mix of sites does not explain it.
+
+**From one simulator to the other (being run).** In the three lives above, a head *lived* in the room that Isaac Sim
+draws. The harder test carries a head across: the ten adults of the standard head, raised in the room MuJoCo draws,
+are examined with learning switched off in the same rooms as Isaac Sim draws them, and later the other way round.
+Between the two rooms only the picture differs (the light, the materials, how the targets are drawn). The sound at
+the ears and the head's own movement are the same code in both, so this is a transfer of sight between two renderers.
+It is not yet a transfer of the body between two physics engines, because neither engine moves the neck here. We
+stated beforehand what would count: with both senses, 0.30 or more in at least eight adults of ten and within 0.08 of
+the adult's own score in MuJoCo in at least seven; with the ears off, within 0.05 of its score in MuJoCo in at least
+seven. Examined in MuJoCo by the same script, the ten adults give their lives' own numbers in the dark in twenty rows
+of twenty and with the camera on in fifteen of twenty (the other five are within 0.015). The side in Isaac Sim has not
+run yet, and this paragraph will carry its numbers.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical axis.
 When the gaze points up or down, a turn of the neck therefore shifts the image by less: by the cosine of the gaze's
@@ -483,10 +529,10 @@ We test the result against the three conditions of section 1:
 | grows with no signal that names it | maps and gaze from birth to adult; no label, no reward | yes |
 | rooms, targets and voices never met | every examination takes place in rooms the head has never lived in | yes |
 | a sense removed | camera dark: as good as with both senses | yes |
-| a sense changed | ears swapped: recovered by the 120-minute examination, in ten of ten lives | yes |
+| a sense changed | ears swapped: recovered by the 120-minute examination, in ten of ten lives, and in ten of ten lives of the head that learns its range | yes |
 | a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all ten lives of each) |
 | the body changed | ten bodies never met | nine of ten, ten lives each; one plugged ear is absorbed only with timing cells (three of three lives; with level differences alone none of three is fully back in two hours) |
-| another renderer | Isaac Sim | in all three lives (0.37, 0.40, 0.47 against 0.09-0.11) |
+| another renderer | Isaac Sim | lived in: in all three lives (0.37, 0.40, 0.47 against 0.09-0.11); raised in one renderer and examined in the other: being run |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all ten lives are above their control and eight are above twice it (0.15 to 0.45, mean 0.33, against 0.04-0.14); two lives are weak (the heads, not their test recordings); the robot is next |
 
 What this result is not. The strategy of orienting (a map, competition, saccades, sight teaching sound) is designed,
@@ -598,11 +644,15 @@ core and housing like a servo motor, and motor units that tire (Xia & Frey Law 2
 four separate channels, just as the body's own afferents are kept apart (Craig 2002): effort, fatigue, an ache from
 the metabolites, and heat. The ache and the heat are aversive from birth. In these lives the head senses the body's
 state, but that state does not yet act on the motors (the shutdown of a hot motor and the weakening of a tired motor
-are built but switched off). (*Figure 7*.) By default, the neck begins to follow the eye when the eye rests 15 degrees
-from the centre. If this range is instead learned from the joint's fatigue, it widens to 20 to 24 degrees (the eye
-does more of the work). The neck is then fatigued 0.043 of the time against 0.167, about a quarter as much, and the
+are built but switched off). (*Figure 7*.) The standard head learns from the joint's fatigue and ache how far the eye goes alone before the neck
+follows (section 2). The knob's other setting holds that range at 15 degrees. Learned, the range widens to 20 to 24
+degrees (the eye does more of the work). The neck is then fatigued 0.043 of the time against 0.167, about a quarter as much, and the
 gaze is on the talking target as often (0.38 against 0.37 in the dark; ten lives each, side by side). A sensed cost
-changes how the head uses its body, at no cost to the ability. We have not yet shown that the head learns what fatigue
+changes how the head uses its body, at no cost to the ability. Ten further lives of the head that learns its range
+give the same (section 3: 0.39 in the dark, the neck fatigued 0.00 to 0.11 of the time), and they come back from the
+ear swap as the lives with the range held do. Two limits belong here. The range ends at the far end the rule allows
+in every one of those ten lives, so in this room the rule finds a stop and not a balance between the two costs. And
+the pain acts on one number: it does not yet teach a movement. We have not yet shown that the head learns what fatigue
 means. On an earlier head, a critic and an actor taught by these channels kept the neck fatigued less often than an
 innate brake alone did. But controls did equally well when they were fed the same afferents replayed, or afferents
 yoked to the learner's. The brake and the time course of the motors' vigour explain the result.
@@ -635,6 +685,55 @@ second mechanism protects what was already learned. An hour of dusk wears down t
 (from 0.93 to 0.69, 0.75 and 0.80), because a noisy image teaches less while forgetting continues as before. When both
 the learning and the forgetting are gated by the quality of the image, the model is kept (0.92, 0.91, 0.92), and
 nothing is lost among targets (0.40 against 0.37 in the dark, three lives each).
+
+**The wiring: a worm's mapped nervous system in place of the map.** The map of section 2 is laid out by us. We asked
+what the same head does with a wiring taken from an animal. In place of the map and the direction cells we put the 280
+neurons of the adult *C. elegans* hermaphrodite outside the pharynx, wired as mapped (Cook et al. 2019). A chemical
+connection's strength is its count of synapses times one number, and its sign is the one predicted from the
+transmitter and the receptors (Fenyves et al. 2020). A gap junction pulls the two cells' activities together. The
+three numbers this needs were set once from the born network's own activity and not from a score. What the camera
+sees to stand out is gathered into six sectors around the gaze and drives the nose's neurons of each sector (IL1,
+IL2, OLQ, CEP, URY). Which ear is louder drives the left or the right amphid neurons (ASE, AWC, AWA). The eye's
+command is read from the 82 neurons that reach a muscle of the head, right quadrants against left and dorsal against
+ventral. One rule learns, on those synapses onto the muscles: what a movement leaves undone teaches the synapses that
+were active when it was launched (the reflex's rule). Everything else in the head is unchanged. Beside the worm's
+wiring we ran the same cells rewired so that each keeps its number of connections, a random graph of the same size,
+and the cells with no connection between them, three lives each in the same three childhoods.
+
+| after the hour (three lives) | worm's wiring | rewired | random | no connections | our map |
+|---|---|---|---|---|---|
+| both senses | 0.11, 0.09, 0.08 | 0.24, 0.16, 0.11 | 0.18, 0.07, 0.13 | 0.11, 0.14, 0.11 | 0.41, 0.42, 0.41 |
+| camera dark | 0.09, 0.09, 0.09 | 0.19, 0.16, 0.08 | 0.16, 0.07, 0.13 | 0.08, 0.09, 0.08 | 0.41, 0.41, 0.42 |
+| control | 0.09, 0.09, 0.09 | 0.11, 0.12, 0.08 | 0.07, 0.08, 0.08 | 0.08, 0.09, 0.10 | 0.07, 0.07, 0.08 |
+
+Read from the wiring alone, before any life, the worm's network turns the eye toward the side of the nose that is
+driven (left sector: 10 degrees to the left; right sector: 7 to the right), and its two ear sides give the same small
+command. After the hour the head with the worm's wiring is at its control, in the dark and with the camera, and far
+under the head with our map. The reason can be read on the wiring itself. The two ear sides arrive at the 82 neurons
+that reach a muscle as one pattern (the two patterns are alike to 0.98), where the left and the right sectors of the
+nose arrive apart (0.31). A rule cannot give two ears opposite turns when they arrive as one. Some rewired and random
+graphs break that pooling by chance, and those are the lives that score in the dark (0.19 against a control of 0.11,
+0.16 against 0.12, 0.16 against 0.07, 0.13 against 0.08). In nine lives of nine, a head scores in the dark exactly when its two ears
+ended the hour with opposite turns. This agrees with the animal. The worm's two amphids are a few micrometres apart,
+and it does not steer by comparing them. It steers by how a signal changes in time as it moves, and turns more when
+things get worse (Pierce-Shimomura et al. 1999; Iino & Yoshida 2009). Asking this wiring which ear is louder was the
+wrong question, and the fault is ours.
+
+We then asked whether the map carries the worm's own way. One of its salt neurons answers a rise and lengthens runs
+(ASEL), the other answers a fall and calls turns (ASER; Suzuki et al. 2008). Read from the map with one sign for each
+connection, the two reach the same partners with the same signs: driving one or the other gives the same balance
+between the neurons that command backward and forward movement (0.003 apart). What tells them apart in the animal is
+not in a wiring diagram of this kind. It is in the neurons' activity at rest and in two receptors of opposite sign at
+one synapse, which is also where the worm's learning of a salt level acts (Kunitomo et al. 2013; Hiroki et al. 2022).
+
+Three things we take from this. A mapped wiring was not a short cut at this stage: with these rules the hand-laid map
+is ahead by a wide margin. The wiring does carry something, where a touch at the nose turns the head, and it does not
+carry our task, for a reason that belongs to the animal. And a model built from who connects to whom, with one sign
+for each connection, misses the part of the worm's steering that lives in receptors. The limits: three lives for each
+wiring; only the synapses onto the muscles learn; rate cells that are silent at rest; six sectors where our map has
+160 sites. In a first run the rule could change the command's synapse from any of the 280 cells, not only from the 82
+that reach a muscle. Each of the three wirings then scored 0.15 to 0.30 in the dark. That is a learned read-out and not the worm's
+way out to its muscles, and we report it as that.
 
 **The units.** A unit here is one number every 50 ms that stands for the activity of a small population. It has no
 spikes, no dendrites and no chemistry of its own. There are six kinds of unit, and the units of one kind are all
@@ -682,12 +781,16 @@ gifts, not as findings.
 - The fixation zone compares two sums that fall together when nothing is seen, so it can keep holding the gaze on nothing. In this room something always moves, so the problem does not show. Among prey, the zone held the gaze on nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends this and changes none of the numbers here: in the dark, 0.39 on ten lives with the floor against 0.38 on five lives run beside them without it, and the control, the reflex and the eye's map are alike. The lives of this paper were run without the floor. The ear swap was not run with it.
 - Readaptation times are the ages at the examinations, not rates, and they are not an animal's times.
 - The orienting strategy is designed. The claim is about what calibrates and generalises inside it.
+- The sizes, the real rooms, the second renderer, the changed bodies and the comparison with controllers were measured with the neck's range held at 15 degrees. The standard head now learns that range. In the lives where both settings were run they score alike, and the sizes, the real rooms and the second renderer are being run again.
+- The two simulators share our own code for the sound and for the head's movement. A head carried from one to the other meets another picture, not another body.
 - Lives last an hour or two of simulated time. Nothing here says what a month would do.
 
 ## 9. Next
 
 The next stage is a body that advances and hunts: first a body that moves in bouts, as a fish larva does when it lines
 itself up with its prey using small turns and short slow swims (Budick & O'Malley 2000), and then a body that walks.
+That stage is under way and will be reported in a second paper, where the hunter's parts are set beside the wiring of
+the larval zebrafish's brain as this paper sets the head beside the worm's.
 The processing stages between the map and its movement will be laid out as a larva's are, with learning at their last
 synapses. On the way to it we will need a childhood long enough for the large heads; a head that weighs its senses; a
 teacher that a noisy image does not fool; and the real neck (two servos, a camera, two microphones), where we do not
@@ -714,20 +817,20 @@ experiments/orient_gaze.py and its companions). The voices and the real-room rec
 
 ## References
 
-Each was checked against its source on 2026-12-09; the record, with links, is docs/paper/REFERENCES_CHECKED.md.
+Each was checked against its source on 2026-12-09 (those of the worm's wiring on 2026-12-12 and 2026-12-13); the record, with links, is docs/paper/REFERENCES_CHECKED.md.
 
 Aoyama & Kuriki 2017, Biomed Eng Lett 7:205 (ears swapped for four weeks). Azevedo et al. 2009, J Comp Neurol 513:532 (human neuron
 count). Bermejo et al. 2020, Sci Rep 10:4562 (reversed hearing relearned with active movement). Brainard & Knudsen 1998, J Neurosci 18:3929 (the owl's
 tectum shifts a microsecond a day). Budick & O'Malley 2000, J Exp Biol 203:2565 (the larval zebrafish's swimming, turning and prey capture). Burr, Morrone & Ross 1994, Nature 371:511 (saccadic suppression). Caron, Ruta, Abbott & Axel 2013, Nature 497:113 (random convergence of inputs in the fly's mushroom body).
  Cook et al. 2019, Nature 571:63 (the connectomes of both sexes of *C. elegans*). Craig 2002, Nat Rev Neurosci 3:655 (the body's own afferents, kept apart by kind). DCASE 2023 Task 3 results (dcase.community/challenge2023); Shimada et al. 2023, NeurIPS Datasets and Benchmarks, arXiv:2306.09126 (STARSS23). Dean, Porrill & Stone
 2002, Proc R Soc B 269:1895 (decorrelation control). Dorkenwald et al. 2024, Nature 634:124 (the wiring diagram of an adult fly's brain). Evers et al. 2020,
-IEEE/ACM TASLP 28:1620 (the LOCATA challenge). Gonshor & Melvill Jones 1976a, b, J Physiol 256:361, 381 (the reflex under
-reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956, Z Naturforsch B 11:513 (the correlation detector). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950,
-Naturwissenschaften 37:464 (reafference). Hörnstein, Lopes, Santos-Victor & Lacerda 2006, IROS, 1170-1176 (an audio-motor map learned with labels, then updated by vision). Jardim-Messeder et al. 2017, Front Neuroanat 11:118 (neuron counts in carnivores; one cat, olfactory bulb excluded). Jay &
+IEEE/ACM TASLP 28:1620 (the LOCATA challenge). Fenyves et al. 2020, PLoS Comput Biol 16:e1007974 (the sign of each chemical synapse of *C. elegans*, predicted from gene expression). Gonshor & Melvill Jones 1976a, b, J Physiol 256:361, 381 (the reflex under
+reversed vision). Goodman, Hall, Avery & Lockery 1998, Neuron 20:763 (graded signals in the neurons of *C. elegans*). Hassenstein & Reichardt 1956, Z Naturforsch B 11:513 (the correlation detector). Hiroki et al. 2022, Nat Commun 13:2928 (how a salt neuron's release sets the sign of its partner's answer in *C. elegans*). Hige, Aso, Modi, Rubin & Turner 2015, Neuron 88:985 (plasticity gated by dopamine at the Kenyon cells' output synapses). von Holst & Mittelstaedt 1950,
+Naturwissenschaften 37:464 (reafference). Hörnstein, Lopes, Santos-Victor & Lacerda 2006, IROS, 1170-1176 (an audio-motor map learned with labels, then updated by vision). Iino & Yoshida 2009, J Neurosci 29:5370 (two mechanisms of the worm's chemotaxis: turns, and a gradual curving). Jardim-Messeder et al. 2017, Front Neuroanat 11:118 (neuron counts in carnivores; one cat, olfactory bulb excluded). Jay &
 Sparks 1984, Nature 309:345 (auditory fields move with the eyes). Knapp & Carter 1976, IEEE Trans Acoust Speech Signal Process 24:320 (generalised cross-correlation). Knudsen &
-Knudsen 1989, J Neurosci 9:3306; 1990, J Neurosci 10:222 (sound localisation recalibrated by sight in young owls). Knudsen & Konishi 1978, Science 200:795 (the owl's neural map of auditory space); 1979, J Comp Physiol 133:13 (the cues of sound localisation). Lathuilière
+Knudsen 1989, J Neurosci 9:3306; 1990, J Neurosci 10:222 (sound localisation recalibrated by sight in young owls). Knudsen & Konishi 1978, Science 200:795 (the owl's neural map of auditory space); 1979, J Comp Physiol 133:13 (the cues of sound localisation). Kunitomo et al. 2013, Nat Commun 4:2210 (the worm goes to the salt level it was fed at; the change is at one neuron's output). Lathuilière
 et al. 2019, Pattern Recognit Lett 118:61 (gaze control by reinforcement). Lee, Rohrer & Sparks 1988, Nature 332:357 (the saccade as the average of the colliculus's active population). Liu, Kidd, Dobosiewicz & Bargmann 2018, Cell 175:57 (calcium action potentials in a neuron of *C. elegans*). Ma, May & Brown 2017, IEEE/ACM TASLP
 25:2444. Miles & Lisberger 1981, Annu Rev Neurosci 4:273 (plasticity of the vestibulo-ocular reflex). Munoz & Wurtz 1995, J Neurophysiol 73:2313 (the colliculus's burst and build-up cells). Oldfield et al. 2020, eLife 9:e56619 (experience and prey capture in the larval zebrafish). Olkowicz et al. 2016, PNAS 113:7255 (bird neuron
-counts). Payne 1971, J Exp Biol 54:535 (the barn owl locates prey by sound in the dark). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
-(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1944, J Neurophysiol 7:57 (the frog's rotated eye). Stein & Meredith 1993, MIT Press (the merging of the senses). White et al. 1986, Phil Trans R Soc Lond B 314:1 (*C. elegans*). Willey, Inglis & Pearce 1937, J Exp Psychol 20:114 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
+counts). Payne 1971, J Exp Biol 54:535 (the barn owl locates prey by sound in the dark). Pierce-Shimomura, Morse & Lockery 1999, J Neurosci 19:9557 (the worm's turns follow how the concentration changes in time). Randi, Sharma, Dvali & Leifer 2023, Nature 623:406 (how signals travel between the neurons of *C. elegans*). Rucci, Tononi & Edelman 1997, J Neurosci 17:334; Rucci, Edelman & Wray 1999, IEEE Trans Robot Autom 15:96
+(the owl's map aligned by value-dependent learning, in simulation and on a robot). Sasakura & Mori 2013, Curr Opin Neurobiol 23:92 (learning and memory in *C. elegans*). Schlegel et al. 2024, Nature 634:139 (the cell types of the fly's brain). Sperry 1944, J Neurophysiol 7:57 (the frog's rotated eye). Stein & Meredith 1993, MIT Press (the merging of the senses). Suzuki et al. 2008, Nature 454:114 (the worm's two salt neurons: one answers a rise, the other a fall). White et al. 1986, Phil Trans R Soc Lond B 314:1 (*C. elegans*). Willey, Inglis & Pearce 1937, J Exp Psychol 20:114 (hearing with the ears reversed). Witvliet et al. 2021, Nature 596:257 (the
 worm's brain wired across development, eight animals). Xia & Frey Law 2008, J Biomech 41:3046 (a three-compartment model of muscle fatigue). Young 1928, J Exp Psychol 11:399 (hearing with the ears reversed). The chart's sources are in docs/RESEARCH_SCALE_CAPABILITIES.md.

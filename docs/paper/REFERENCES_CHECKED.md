@@ -82,3 +82,13 @@ doi:10.1038/nrn894; Xia T & Frey Law LA (2008), A theoretical approach for model
 recovery, *J Biomech* 41:3046–3052, doi:10.1016/j.jbiomech.2008.07.013. Both checked against their abstracts on
 2026-12-03 (docs/RESEARCH_BODY_SIGNALS.md, its reference list), and cited here for what those abstracts say: the
 afferents of the body's condition as a dedicated system, and a three-compartment model of motor-unit fatigue.
+
+**Added 2026-12-13 (the wiring paragraph of section 6, draft 3):** Fenyves BG et al. (2020), Synaptic polarity and
+sign-balance prediction using gene expression data in the *Caenorhabditis elegans* chemical synapse neuronal
+connectome network, *PLoS Comput Biol* 16:e1007974 doi:10.1371/journal.pcbi.1007974 (its per-connection table is what the sign of each synapse here
+is read from: docs/RESEARCH_CONNECTOME.md section 5; volume, article number and DOI confirmed on 2026-12-13 against
+the journal's record). Read in full text by a search agent on 2026-12-13
+(docs/RESEARCH_CONNECTOME.md sections 9 and 10): Pierce-Shimomura, Morse & Lockery (1999), *J Neurosci* 19:9557;
+Iino & Yoshida (2009), *J Neurosci* 29:5370; Suzuki et al. (2008), *Nature* 454:114; Kunitomo et al. (2013),
+*Nat Commun* 4:2210; Hiroki et al. (2022), *Nat Commun* 13:2928. Each is cited for what the agent's report says it
+measured, as recorded in those sections.
