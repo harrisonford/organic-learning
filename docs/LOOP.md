@@ -7023,3 +7023,9 @@ Still Kris's own:
   machine has room. **To do when the sizes are whole:** the real rooms on the pain-on head are still chained
   behind Isaac in out/tmp/s2s_go.sh; stop `organic-s2s-go` by its name and start two new launchers (the real
   rooms alone; Isaac alone at 9.5 GB) so that neither waits for the other nor runs twice.
+- 2026-12-13 19:35 **The paper's Doc holds draft 3** (the agent's sync with out/tmp/docv2/gen3.py: the Doc equalled draft 2
+  before, so nobody's edit was overwritten; six batches; one insert between two tables refused by the API and
+  made by hand; the tool then finds nothing left to change). Figure 3 now stands after the standard head's ten
+  lives, in the Doc and in the draft. No comment thread in the Doc. Not done: the file's title still says
+  "borrador 2"; the PDF in the folder is draft 2's (no new PDF until the colleagues' round); the rendered
+  layout of the two new tables was not looked at.
