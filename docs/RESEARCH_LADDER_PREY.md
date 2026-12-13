@@ -8727,3 +8727,11 @@ to under a tenth of all strikes from the first exam (the standard at once: nearl
 the coincidence at one disparity answers also to wide dark furniture at that distance (the false reads of
 section 134), with no learned synapse to discount it; if strikes at nothing exceed a fifth of strikes, the
 coincidence needs the size cells on both eyes (section 137's row), and that is said.
+
+*A note for the build, from reading the present code (02:47).* One coincidence cell alone would answer over a
+range of distances (two dark spots of the prey's width still overlap when a little out of register: at the
+converged angle for 0.57 m a prey at 0.8 m still gives a product). The row of 22 sidesteps this by reading the
+cell that answers most. With converged eyes the same is done by three cells, as disparity cells are found in
+three kinds (tuned to zero, near and far: Poggio & Fischer 1977, in the monkey; not known in the larva, and
+said so): the strike is called when the cell at zero disparity answers more than its near and far
+neighbours. The option is built so: the converged eyes, three cells, the zero cell's win calls the strike.

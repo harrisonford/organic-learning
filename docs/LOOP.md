@@ -6730,3 +6730,9 @@ Still Kris's own:
   cerebellum-to-tectum paths have no mechanism to copy yet. Numbers there are from summaries: to be checked at
   their sources before any paper. Running as before; the worm's third seed and the sheet's 240 minutes are the
   next reads.
+- 2026-12-13 02:47 **Convergence designed and stated** (docs/RESEARCH_LADDER_PREY.md section 148): `HUNT_VERGE=1` to
+  be built as a command cell fed by the size cells, the eyes held converged at the body's reach, and three
+  disparity cells (zero, near, far) of which the zero cell's win calls the strike; nothing learned in it; the
+  learned call over 22 cells stays as the comparison. Not built yet. The worm's third seed is in its last
+  exams (a waiter is armed); std5: four lives running, the rest start as room allows; the sheet's adults at
+  240 minutes: one whole, five to come.
