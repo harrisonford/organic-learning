@@ -55,14 +55,11 @@ def ease(u):
 # ---------------------------------------------------------------- the cut: which stretch of which run, and the words
 CUTS = {
     "stage1": {"runs": {"a": "s1_born.npz", "b": "s1_adult.npz"}, "segments": [
-        {"run": "a", "src": 0.0, "len": 7.0, "text": "Born: it does not know\nwho is speaking"},
-        {"run": None, "len": 3.0, "text": "One hour of life later", "learn": True},
-        {"run": "b", "src": 0.0, "len": 14.0, "text": "It turns to look at\nwhoever speaks"},
+        # (Kris, 2026-12-13 15:50: one stretch that shows it working; no newborn first, no "after x time")
+        {"run": "b", "src": 0.0, "len": 15.0, "text": "It turns to look at\nwhoever speaks"},
     ]},
     "stage2": {"runs": {"a": "s2_young.npz", "b": "s2_learned.npz"}, "segments": [
-        {"run": "a", "src": 0.0, "len": 8.0, "text": "First hunt: it strikes\nfrom too far"},
-        {"run": None, "len": 3.0, "text": "Four hours of hunting later", "learn": True},
-        {"run": "b", "src": 0.0, "len": 15.0, "text": "It turns, waits,\nand strikes in reach"},
+        {"run": "b", "src": 0.0, "len": 15.0, "text": "It waits until the prey\nis in reach, then strikes"},
     ]},
 }
 if os.path.exists(f"{WORK}/cuts.json"):  # the stretches chosen after looking at the runs
@@ -254,7 +251,7 @@ class Film:
         self.T = T
         self.setup1() if stage == "stage1" else self.setup2()
         self.caps = {}
-        for sg in self.segs:  # the words of each stretch, kept as the box they fill (to blend only there)
+        for sg in (self.segs if WORDS else []):  # the words of each stretch, kept as the box they fill (to blend only there)
             rgb, al = text_layer(W, H, [(self.cap_xy[0], self.cap_xy[1], sg["text"], self.cap_px, 500, (237, 230, 214), "ld")])
             ys, xs = np.nonzero(al[..., 0] > 0)
             y0, y1, x0, x1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
@@ -443,13 +440,15 @@ class Film:
         buf = self.base.copy()
         env, run, f = 0.0, None, 0.0
         learn = 0.0  # how much of what was learned is drawn: 0 as born, 1 as after the life
-        first_learn = next(s for s in self.segs if s.get("learn"))
-        if t >= first_learn["t0"] + first_learn["len"]:
-            learn = 1.0
-        elif t >= first_learn["t0"]:
-            learn = ease((t - first_learn["t0"] - 0.4) / (first_learn["len"] - 0.8))
-        end_fade = ease((self.T_END - t) / 1.0)  # the film goes back to the head as born, so that it loops
-        learn *= end_fade
+        first_learn = next((s for s in self.segs if s.get("learn")), None)
+        if first_learn is None:
+            learn = 1.0  # one stretch, the head after its life: what it learned is drawn throughout
+        else:
+            if t >= first_learn["t0"] + first_learn["len"]:
+                learn = 1.0
+            elif t >= first_learn["t0"]:
+                learn = ease((t - first_learn["t0"] - 0.4) / (first_learn["len"] - 0.8))
+            learn *= ease((self.T_END - t) / 1.0)  # the film goes back to the head as born, so that it loops
         if seg is not None:
             u = t - seg["t0"]
             env = min(ease(u / FADE), ease((seg["len"] - u) / FADE))

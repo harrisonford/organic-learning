@@ -6938,3 +6938,15 @@ Still Kris's own:
   On access: this machine sees no device of the colleague's on the private network yet and
   ~/.ssh/authorized_keys holds one key (Kris's); told Kris what is missing (the colleague's own device signed
   in, his public key, the `arch` alias on his computer). Nothing was changed on the machine.
+- 2026-12-13 16:25 **Kris: the films show only the trained model at work** (no newborn first, no "after x time"), and
+  he asked how sim-to-sim goes. (1) The four web films are cut to one stretch each, the adult's and the
+  learned hunter's fifteen seconds, without sentences (experiments/web_render.py; out/web_videos/work2/
+  cuts.json); `organic-web3-render` was stopped by its name half way and `organic-web4-render-s1`, `-s2`
+  draw them into out/web_videos/v3/ (16.2 s each). To do when they end: as in the entry above, and the
+  README's text and alt lines (the film no longer shows birth). (2) Sim-to-sim: the MuJoCo check has nine
+  adults of ten, 33 rows, 30 equal to the life's own number and three off by 0.002, 0.005 and 0.015; the
+  Isaac side has not started: it needs 9.5 GB available and the lives have held the machine at 4 to 6 GB
+  all day. So that freed memory goes to it first, the sizes' launcher `organic-size5-go` was stopped by its
+  name (four of its lives were started and run on) and `organic-size5-go2` (out/tmp/size5_go2.sh) starts
+  the other fourteen once the Isaac exam has started and ended. By the units' memory, 9.5 GB need
+  convergence's six (ending about 18:30), the sheet's six and the six big lives to end or nearly.
