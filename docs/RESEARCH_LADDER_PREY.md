@@ -8696,3 +8696,34 @@ abort, and the strike fired when the prey's image falls on matching places of th
 distance from two eyes that stay parallel, over 22 distance cells; with converged eyes the larva's code is one
 coincidence. (2) says our hunger cell's single gain on the map's level is the wrong shape: hunger should
 recruit the small-size cells. (3) and (4) wait: no mechanism to copy.
+
+## 148. Convergence as a state: the design, before any build (2026-12-13 02:46)
+
+*What the hunter has now.* Its two eyes are two pictures taken from the head's two sides, always parallel; a row
+of 22 cells joins them, each at one fixed disparity (a distance by the head's width), and the strike's call is
+learned over that row (section 127 on). *What the larva does* (section 147): at a hunt's onset its eyes
+converge by a set amount and stay so; the prey is in reach when its image falls on matching places of the two
+retinae; one coincidence, not a row. In our geometry a cell at half-disparity alpha is what a coincidence cell
+would see with each eye turned inward by alpha: the row of 22 is twenty-two vergence states read at once,
+which no animal has.
+*The option to build* (`HUNT_VERGE=1`; off unless asked for; default paths the same):
+- **A command cell** driven by the size cells' answer to a small thing at the gaze (the cells that already
+  serve the stride): when it fires the two eyes turn inward together by the vergence amplitude, within a
+  step; the state is held while the small thing is still answered at the gaze; released after a strike, or
+  0.35 s after the small thing is lost (the larva's times: Bianco et al. 2011; Henriques et al. 2019).
+- **One coincidence cell**: the two eyes' pictures, as converged, multiplied at the same place over the zone
+  round the gaze (the present cells' own product, at zero disparity). Its answer above its floor calls the
+  strike; below it the body approaches as now (the turn without advance and the hold stay as they are).
+- **The vergence amplitude** is given, as the animal's is: the angle at which matching places meet at the
+  body's own reach (0.57 m with a head 0.18 m wide: 9 degrees an eye). Nothing in this option is learned;
+  what it replaces is the learned call over 22 cells, which stays as the comparison.
+- Given: all of it. Lost and said: the hunter no longer reads how far a far prey is with its two eyes (the
+  far cells and the size cells still serve the approach).
+*Stated before building:* (1) the hunter with converged eyes eats within a tenth of the standard's prey in
+both worlds over four hours (the information is the same; the code is the larva's); (2) from the first minute:
+no hour of learning the call, so over the first hour it eats more than the standard does in its first hour
+where the prey flees (the standard: 44.5), in at least seven adults of ten; (3) strikes from beyond reach fall
+to under a tenth of all strikes from the first exam (the standard at once: nearly all); (4) what may fail:
+the coincidence at one disparity answers also to wide dark furniture at that distance (the false reads of
+section 134), with no learned synapse to discount it; if strikes at nothing exceed a fifth of strikes, the
+coincidence needs the size cells on both eyes (section 137's row), and that is said.
