@@ -93,8 +93,45 @@ lives.
 (out/data/connectome/celegans_cook2019_herm_sign.npz). The rule, given and said: where the receptors of the
 receiving cell give one sign, that sign; where they give none or both, the sign usual for the sending cell's
 transmitter (acetylcholine and glutamate excite, GABA inhibits: their transmitter-only rule); a sending cell
-with none of the three listed excites, and is counted. First count, among the 280 neurons: **3,065 exciting
-and 500 inhibiting connections**; 1,163 signs from receptors, 2,121 from the transmitter. *Not yet right:* 92
-of the 280 neurons come out with no transmitter; some truly have none of the three (the dopamine cells CEP,
-ADE, PDE), but the cord's motor neurons (DA, DB, VA, VB, DD) are there only because the two sources write
-their names differently; to be mended before the build.
+with none of the three listed excites, and is counted. First count, among the 280 neurons: 3,065 exciting
+and 500 inhibiting connections. *Mended 22:17:* the two sources spell the cord's motor neurons differently
+(DA01, DA1); with one spelling 3,237 of the table's 3,242 rows meet the wiring, and the count is **3,016
+exciting and 549 inhibiting**; the 28 neurons left with none of the three transmitters are the dopamine cells
+(CEP, ADE, PDE) and a few others (ASI, AWA, RIP, RIC, RMG, RID, AVH, AVK, BDU, PVT, PVW).
+
+## 6. The worm-wired head: the design proposed (2026-12-12 22:17; nothing built, nothing run)
+
+*What takes whose place.* In the stage-1 head the eye's command comes from a map (160 sites, each with a
+learned command) that sight and sound excite. In the worm-wired head the worm's 280 neurons stand where the map
+and its direction cells stand: senses in, the eye's command out. Everything else stays as it is and is shared
+by the heads compared (the camera and the ears, the eye in its orbit, the neck that follows the eye, the
+reflex, the model of the eye's own movement), so that the contrast is the wiring and nothing else.
+*Cells.* Rate cells with a time constant, as the head's own cells; a chemical connection's strength is the
+map's count times one number, its sign from section 5; a gap junction pulls two cells' activities together by
+its count times a second number. Two numbers, set once from the born network's own activity (it must neither
+die out nor saturate), not from any score.
+*Senses in (given).* What the camera sees to change, gathered into the six sectors round the gaze (dorsal
+left, dorsal right, left, right, ventral left, ventral right), drives the nose's neurons of each sector (the
+six-fold IL1 and IL2, the four-fold OLQ, CEP and URY take the nearest sectors). What the ears give drives the
+left or the right amphid neurons that the worm follows toward a source (ASE, AWC, AWA), by which ear is
+louder. *Why these:* they are the worm's only senses laid out by direction round the head, and the paired
+ones it steers by. *What is lost and said:* six sectors against 160 sites; the worm has nothing like an ear's
+map.
+*Command out (given).* The neurons that reach the head's muscles drive the eye's command by quadrant: right
+quadrants against left for the turn, dorsal against ventral for the tilt, each synapse onto a muscle of a
+quadrant counted with its sign.
+*What learns, by which rule.* The map's rule (a site learns the command that moves the view by the site's own
+offset) needs sites with places; a network has none. The nearest rule the head already uses is the reflex's:
+what the movement left undone teaches the synapses that were active. So: (a) the synapses onto the read-out
+are taught by what is left between the gaze and the thing looked for after each eye movement, each by its own
+cell's activity before the movement; (b) in a second version the synapses between neurons change too, by
+activity on both sides weighed by the same outcome. **This is not literally "the same rule" as the map's, and
+the paper must say so**; it is the same family (local; the outcome of the head's own movement teaches).
+*Heads beside each other, the same seeds and rooms:* our baseline; the worm's wiring; the wiring rewired
+keeping every cell's number of connections; a random graph of the same size; each with learning on and off.
+*What I expect before building (to be made exact as statements before the lives):* the worm's wiring is worse
+than the baseline at orienting, by a wide margin: it was never laid out to point at a place, and six sectors
+are few. Whether it beats its own rewired and random versions is the open question, and the one worth the
+work.
+*Open for the neuroscience guide of the team:* the choice of sensory neurons; whether the eye's command or
+the neck's should be read from the head's motor neurons.

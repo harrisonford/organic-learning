@@ -3,18 +3,26 @@ wiring) joined to the extracted wiring. Where the receptors give a sign (+ or -)
 or both ("no pred", "complex"), the sign usual for the source's transmitter (their transmitter-only rule:
 acetylcholine and glutamate +, GABA -); a source with no listed transmitter: +, and counted."""
 import sys, json, collections, openpyxl
+import re
 import numpy as np
+
+
+def canon(n):
+    """One spelling for a cell's name: the table writes the cord's motor neurons DA01, the wiring DA1."""
+    m = re.fullmatch(r"([A-Z]+)0(\d)", str(n))
+    return m.group(1) + m.group(2) if m else str(n)
+
 xl, base = sys.argv[1], sys.argv[2]
 wb = openpyxl.load_workbook(xl, read_only=True, data_only=True)
 rows = [r for r in wb["5. Sign prediction (Cook)"].iter_rows(values_only=True)][2:]
-nt = {str(r[0]): str(r[1]) for r in wb["1. NT expr"].iter_rows(values_only=True) if r[0] and r[0] != "Class member"}
+nt = {canon(r[0]): str(r[1]) for r in wb["1. NT expr"].iter_rows(values_only=True) if r[0] and r[0] != "Class member"}
 d = json.load(open(base + ".json")); z = np.load(base + ".npz")
 ix = {n: i for i, n in enumerate(d["nodes"])}
 cs = z["chem"]; S = np.zeros_like(cs); how = collections.Counter(); seen = set()
 pred = {}
 for r in rows:
     if r[0] and r[3] and str(r[5]) == "chemical":
-        pred[(str(r[0]), str(r[3]))] = str(r[16])
+        pred[(canon(r[0]), canon(r[3]))] = str(r[16])
 neur = [i for i, k in enumerate(d["kind"]) if k in ("sensory", "inter", "motor")]
 for i in neur:
     for j in range(len(d["nodes"])):
