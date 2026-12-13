@@ -7029,3 +7029,13 @@ Still Kris's own:
   lives, in the Doc and in the draft. No comment thread in the Doc. Not done: the file's title still says
   "borrador 2"; the PDF in the folder is draft 2's (no new PDF until the colleagues' round); the rendered
   layout of the two new tables was not looked at.
+- 2026-12-13 20:03 **The real rooms on the pain-on head are running** (`organic-real5`, ten lives one after another, about
+  three hours each; a life peaked at 2.1 GB before). `organic-s2s-go` was stopped by its name (it chained the
+  real rooms behind Isaac) and `organic-s2s-go2` (out/tmp/s2s_go2.sh) starts the Isaac exam alone at 9.5 GB.
+  Sizes: eight lives running, the six largest start as lives end (`organic-size5-go3`). Sim-to-sim's check:
+  fresh processes repeat each other to the third decimal and so does one process examined twice; the life's
+  0.396 against 0.381 is left open under its bound (docs/RESEARCH_SIM2SIM.md). 5.8 GB available before the
+  real rooms started. **Next:** read the sizes when the eighteen are whole (statements in PAPER_DATA_V2 "The
+  sizes on the pain-on head") and the real rooms as they end; then those two go into the paper in place of
+  the fixed-range rows. Stage 2 (second paper): the literature on what experience changes in the larva's
+  strike, before any build.

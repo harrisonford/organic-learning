@@ -92,3 +92,15 @@ itself to the third decimal in fresh processes, so those comparisons stand on ro
 against the lives says the script examines as the life does to 0.015 at worst (0.000 in 35 rows of 40), which
 is far inside the 0.05 and 0.08 of statements 3 and 4. So the Isaac rows will be read when they come, against
 the script's MuJoCo rows, and statement 1 is recorded as failed in one row of 40 with its cause open.
+
+*The repeat whole and the in-process look (20:03).* Adult 111's two fresh passes give the first check's four numbers
+again, row for row (0.381, 0.141, 0.374, 0.050): **a fresh process repeats itself to the third decimal.** In one
+process, examined with both senses, with other rooms drawn and memory taken in between: 0.381 and 0.381 (the
+third pass is ending as this is written). So nothing I could vary moves the script's number, and the life's
+0.396 is its own: **the cause is not found.** One thing on record that fits and that today's looks did not
+reproduce: the paper's section 7, item 3 (2026-12-05) found the GPU's renderer drawing the same state
+differently on 0.7 % of steps, a few pixels at a small moving shape; today five processes drew the same
+pictures bit for bit, so if it is that, it comes and goes with something I have not found (what else the GPU
+is doing at that moment is the first suspect; a life's examination follows an hour of its own rendering beside
+nineteen other lives). Left open, with its bound: the script against the lives, 35 rows of 40 equal, the rest
+within 0.015; the script against itself, equal. Isaac's rows are read against the script's MuJoCo rows.
