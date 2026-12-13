@@ -6648,3 +6648,14 @@ Still Kris's own:
   worm-wired head proposed (docs/RESEARCH_CONNECTOME.md sections 5 and 6). 146: three lives left. All healthy.
   **Next:** read 146; build the worm-wired head (cells, senses in, read-out, the two scale numbers from its own
   activity) and its controls, statements before lives; the sim-to-sim exam when memory allows.
+- 2026-12-12 23:26 **The worm-wired head is built and its twelve lives are starting** (docs/RESEARCH_CONNECTOME.md
+  section 7): `organic/worm_net.py`, `NET=worm|rewired|random`; default paths the same to the last digit; the
+  six-minute smoke run whole (out/tmp/net_smoke.log; lessons counted, the sectors' commands move). From the
+  wiring alone, before any life: the worm's wiring turns the head toward the side of the nose driven (four
+  sectors of six clearly), the rewired graph too (the direct nose-to-muscle path is in both), the random graph
+  not; its two "ears" give no side. Statements written, then `organic-net1-go` (out/tmp/net1_go.sh) starts
+  worm, rewired, random and baseline for seeds 26 to 28, one at a time while fewer than 20 lives run and 3.4 GB
+  are available (log out/tmp/net1_go.log; lives `organic-net1-<wiring>-s<seed>`, logs
+  out/bench/orient_gaze_net1_*.log). Also running: the sheet's six adults living on, the six large heads, 146's
+  last three. **Next:** read 146; read the twelve lives (a reader to write: out/tmp/read_net1.py); the
+  sim-to-sim exam when memory allows.
