@@ -1704,3 +1704,20 @@ organic learner behaves and what each part does, measured honestly, not a score.
   it; over a bout's 0.3 m in 13 of 13), two distinct cases. **To be said with it**: a turn of 60 degrees
   changes loudness more than a bout's advance and makes it loudest with the prey at the side; a prey is heard
   24% of the time. **Not to be said**: anything of the worm's wiring in stage 2; no design is written yet.
+- 2026-12-13 13:10 **The web films, second version** (Kris watched the first and asked for them again: the robot's
+  camera as the main picture, the brain beside it with cells that light and learned connections as lines and
+  nothing travelling along them, the room from above below with one line of words, no count of cells;
+  experiments/web_capture.py, web_render.py; out/web_videos/v2/README.txt says second by second what is
+  seen). *Stage 1 is now filmed with eyes and ears* (with the camera dark its picture would be black): the
+  born and the adult head of the standard life 110 (pain on) in room 9002, the same seconds of the same
+  room. **What backs its two lines** ("Born: it does not know who is speaking"; "It turns to look at
+  whoever speaks"): the ten std5 lives examined with both senses, gaze on the sounding voice 0.09 to 0.17
+  at birth (median 0.13) and 0.29 to 0.47 after the hour (median 0.41) (out/bench/orient_gaze_std5_s11*.log,
+  rows "born" and "lived with eyes and ears, tested with both"); the direction cells have no synapse onto
+  the map at birth. **To be said with it** (it is in the README.txt): the stretch is chosen (adult 0.86 in
+  the fifteen seconds shown, 0.48 over the minute recorded; the newborn 0.00 there because the voice is
+  behind it, 0.13 over ten lives by the movement it sees); the camera's picture is drawn four times finer
+  than the eye gets it; the outlines are not the animals' wiring. Stage 2's lines and their backing are as
+  on 2026-12-13 00:20; its runs were recorded again with the camera and repeat the earlier ones (the room's
+  record equal, cells within 0.001). **Not to be said**: that the newborn never looks at a talker; that the
+  film shows the dark exam.

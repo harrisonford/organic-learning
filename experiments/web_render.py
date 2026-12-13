@@ -1,8 +1,12 @@
 """Draws the web films from real recorded runs (experiments/web_capture.py; out/web_videos/): every point is one unit
 of the head, lit by its recorded activity; nothing is animated that did not happen. What is drawing and not
 measurement is said in each film's .txt: activity is shown against each part's own largest in the run and smoothed
-between the room's steps; a flash along a pathway is drawn when cells at both its ends are active at that step, its
-travel time is the drawing's; the sound rings round the voice are a sign that it is sounding.
+between the room's steps; the camera's picture is the eye's own view drawn four times finer than the eye gets it;
+the rings on it (the gaze, the target) and the sound rings round the voice are signs.
+
+Layout (Kris, 2026-12-13): what the robot's camera sees is the main picture; the brain beside it (cells light up,
+the learned connections are drawn as lines; nothing travels along them); the room from above below the camera, with
+the one line of words. No count of cells on the picture.
 
     .venv/bin/python experiments/web_render.py stage1 wide|square out/web_videos/<name>.mp4 [poster_second]
     .venv/bin/python experiments/web_render.py stage2 wide|square out/web_videos/<name>.mp4 [poster_second]
@@ -16,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = f"{ROOT}/out/web_videos/work"
+WORK = os.environ.get("WEB_WORK", f"{ROOT}/out/web_videos/work2")
 CREAM, RED = np.array([237, 230, 214], np.float32) / 255, np.array([235, 45, 35], np.float32) / 255
 COL = {"sense": np.array([120, 190, 240], np.float32) / 255, "map": np.array([245, 200, 95], np.float32) / 255, "mem": np.array([185, 160, 255], np.float32) / 255,
        "motor": np.array([120, 225, 165], np.float32) / 255, "aside": np.array([200, 196, 188], np.float32) / 255, "strike": RED}
@@ -50,9 +54,9 @@ def ease(u):
 # ---------------------------------------------------------------- the cut: which stretch of which run, and the words
 CUTS = {
     "stage1": {"runs": {"a": "s1_born.npz", "b": "s1_adult.npz"}, "segments": [
-        {"run": "a", "src": 0.0, "len": 7.0, "text": "Born: it cannot tell\nwhere a voice comes from"},
+        {"run": "a", "src": 0.0, "len": 7.0, "text": "Born: it does not know\nwho is speaking"},
         {"run": None, "len": 3.0, "text": "One hour of life later", "learn": True},
-        {"run": "b", "src": 0.0, "len": 14.0, "text": "In the dark, it finds\nthe voice by ear"},
+        {"run": "b", "src": 0.0, "len": 14.0, "text": "It turns to look at\nwhoever speaks"},
     ]},
     "stage2": {"runs": {"a": "s2_young.npz", "b": "s2_learned.npz"}, "segments": [
         {"run": "a", "src": 0.0, "len": 8.0, "text": "First hunt: it strikes\nfrom too far"},
@@ -216,6 +220,10 @@ class Film:
         self.cv = Canvas(self.W, self.H)
         cut = CUTS[stage]
         self.runs = {k: np.load(f"{WORK}/{v}", allow_pickle=False) for k, v in cut["runs"].items()}
+        self.cams = {}
+        for k, v in cut["runs"].items():  # the camera's pictures of the chosen stretch (web_capture.py, CAM=from,to)
+            c = np.load(f"{WORK}/{v.replace('.npz', '_cam.npz')}")
+            self.cams[k] = (c["cam"], int(c["i0"]))
         self.meta = {k: json.loads(str(r["meta"])) for k, r in self.runs.items()}
         self.segs = []
         t = 0.6  # the film begins and ends on the resting head
@@ -224,14 +232,16 @@ class Film:
             t += sg["len"]
         self.T_END = t + 0.6
         W, H = self.W, self.H
-        if shape == "wide":
-            self.brain = (20, -110, 1.45) if stage == "stage1" else (-70, 14, 1.40)
-            self.panel = (1370, 230, 480)
-            self.cap_xy, self.cap_px = (96, 1000), 60
-        else:
-            self.brain = (0, -110, 1.18) if stage == "stage1" else (-110, 16, 1.03)
-            self.panel = (730, 720, 300)
-            self.cap_xy, self.cap_px = (60, 1020), 50
+        if shape == "wide":  # the camera at the left, the room from above and the words below it, the brain at the right
+            self.cam_box = (60, 60, 1056, 576)
+            self.brain = (1121, 196, 0.86) if stage == "stage1" else (768, 104, 1.12)
+            self.panel = (60, 700, 370)
+            self.cap_xy, self.cap_px = (510, 905), 50
+        else:  # square: the camera on top, the brain below it at the left, the room and the words at the right
+            self.cam_box = (40, 40, 1000, 545)
+            self.brain = (16, 500, 0.6) if stage == "stage1" else (-142, 592, 0.62)
+            self.panel = (770, 640, 270)
+            self.cap_xy, self.cap_px = (490, 1052), 38
         bx, by, bk = self.brain
 
         def T(x, y, s=1):
@@ -246,23 +256,25 @@ class Film:
             y0, y1, x0, x1 = int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
             self.caps[sg["text"]] = (rgb[y0:y1, x0:x1].copy(), al[y0:y1, x0:x1].copy(), (y0, y1, x0, x1))
         self.base = self.base + self.labels[0]  # the parts' names never lie over a cell: they are part of the still picture
-        self.pulses = []
-        self.rng = np.random.default_rng(3)
+        x0, y0, cw, ch = self.cam_box
+        frame_ = Image.new("RGB", (W, H), (0, 0, 0))
+        ImageDraw.Draw(frame_).rectangle([x0 - 2, y0 - 2, x0 + cw + 1, y0 + ch + 1], outline=(70, 68, 63), width=2)
+        self.base = self.base + np.asarray(frame_, np.float32) / 255.0
 
     # ---- stage 1
     def setup1(self):
         T, W, H = self.T, self.W, self.H
-        ax = 700 if self.shape == "wide" else 90
+        ax = 600
         P = worm_layout(ax)
         k = self.T.k
         self.parts = [("ears", "sense", 3.6 * k), ("dir", "sense", 3.6 * k), ("site", "map", 3.0 * k), ("m_eye", "motor", 5.2 * k), ("m_neck", "motor", 5.2 * k), ("model", "aside", 3.6 * k), ("vor", "aside", 3.6 * k)]
         self.pos = {k: [T(x, y) for x, y in v] for k, v in P.items()}
         a, b = self.runs["a"], self.runs["b"]
         top = lambda key: max(float(np.percentile(np.concatenate([a[key].ravel(), b[key].ravel()]), 99.7)), 1e-6)
-        self.norm = {"ears": top("ears"), "dir": top("dir"), "site": top("snd"), "model": top("model"), "vor": top("vor")}
+        self.norm = {"ears": top("ears"), "dir": top("dir"), "site": top("snd"), "sal": top("sal"), "model": top("model"), "vor": top("vor")}
         self.held = {}
         for rk, r in self.runs.items():  # what is drawn: the activity, kept for a moment so that the eye can see it (0.75 of the last step's)
-            for key in ("ears", "dir", "snd", "model", "vor"):
+            for key in ("ears", "dir", "snd", "sal", "model", "vor"):
                 x = np.array(r[key], np.float32)
                 for i in range(1, len(x)):
                     x[i] = np.maximum(x[i], 0.75 * x[i - 1])
@@ -280,11 +292,9 @@ class Film:
                 d.line([T(*worm_layout()["dir"][i], s), T(*worm_layout()["site"][k], s)], fill=(int(v * 0.95), int(v * 0.78), int(v * 0.37)), width=1 * s)
         self.learned = lines_layer(W, H, learned)
         self.born_A = float(np.abs(np.asarray(a["A"], float)).max())
+        self.cam_f = {k: float(self.runs[k]["f"]) for k in self.runs}
         lab = [(T(300, 236), "ears", "ls"), (T(600, 236), "sound direction", "ls"), (T(452, 236), "map", "ls"), (T(742, 600), "motors", "ls"), (T(ax, 712), "not in the worm", "ls")]
-        px = 34 if self.shape == "wide" else 32
-        items = [(x, y, s, px, 400, (150, 145, 135), an) for (x, y), s, an in lab]
-        units = self.meta["b"]["units"]
-        items.append((T(52, 150 if self.shape == "wide" else 196)[0], T(52, 150 if self.shape == "wide" else 196)[1], f"{units} cells", int(px * 1.5), 500, (237, 230, 214), "ls"))
+        items = [(x, y, s, 32, 400, (150, 145, 135), an) for (x, y), s, an in lab] if self.shape == "wide" else []  # the square has no room for names of 32 px
         self.labels = text_layer(W, H, items)
 
     def cells1(self, run, f):
@@ -295,7 +305,7 @@ class Film:
         hp = lambda key: (1 - u) * self.held[(run, key)][i0] + u * self.held[(run, key)][i1]
         g = lambda key, nk: np.clip(hp(key) / self.norm[nk], 0, 1) ** 0.6
         ev, nv = lp("eye_v"), lp("neck_v")
-        return {"ears": g("ears", "ears"), "dir": g("dir", "dir"), "site": g("snd", "site"), "model": g("model", "model"), "vor": g("vor", "vor"),
+        return {"ears": g("ears", "ears"), "dir": g("dir", "dir"), "site": g("sal", "sal"), "snd": g("snd", "site"), "model": g("model", "model"), "vor": g("vor", "vor"),
                 "m_eye": np.clip(np.array([max(0.0, ev[0]), max(0.0, -ev[0])]) / 200.0, 0, 1) ** 0.6,
                 "m_neck": np.clip(np.array([max(0.0, nv[0]), max(0.0, -nv[0])]) / 40.0, 0, 1) ** 0.6}
 
@@ -357,10 +367,9 @@ class Film:
                     d.line([T(*P["binoc"][kk], s), T(*P["strike"][0], s)], fill=(v, int(v * 0.28), int(v * 0.24)), width=1 * s)
             return lines_layer(W, H, draw)
         self.syn = {"a": syn(self.w["a"]), "b": syn(self.w["b"])}
-        px = 34 if self.shape == "wide" else 32
-        lab = [(T(668, 122), "hunger", "ls"), (T(836, 176), "distance cells", "ls"), (T(770, 300), "map and memory", "ls"), (T(254, 392), "hearing", "ls"), (T(640, 558), "strike", "ls"), (T(640, 650), "body", "ls")]
-        items = [(x, y, s, px, 400, (150, 145, 135), an) for (x, y), s, an in lab]
-        items.append((T(250, 96)[0], T(250, 96)[1], f"{self.meta['b']['units']} cells", int(px * 1.5), 500, (237, 230, 214), "ls"))
+        self.cam_f = {k: float(self.meta[k]["cam_f"]) for k in self.runs}
+        lab = [(T(600, 64), "hunger", "ms"), (T(836, 176), "distance cells", "ls"), (T(770, 300), "map and memory", "ls"), (T(858, 474), "hearing", "ls"), (T(640, 558), "strike", "ls"), (T(640, 650), "body", "ls")]
+        items = [(x, y, s, 32, 400, (150, 145, 135), an) for (x, y), s, an in lab] if self.shape == "wide" else []
         self.labels = text_layer(W, H, items)
 
     def cells2(self, run, f):
@@ -409,36 +418,19 @@ class Film:
                     d.ellipse([hx - rr, hy - rr, hx + rr, hy + rr], outline=c(tuple(int(v * (1 - w)) for v in (235, 45, 35))), width=wid * s)
         d.ellipse([hx - 9 * s, hy - 9 * s, hx + 9 * s, hy + 9 * s], fill=c((237, 230, 214)))
 
-    # ---- flashes along the pathways
-    def emit(self, cells, env):
-        if env < 0.5:
-            return
+    def eye_at(self, run, f):
+        """(eye's turn in its orbit, its pitch, the target's place in the camera's picture: azimuth, elevation), degrees."""
         if self.stage == "stage1":
-            ways = [("ears", "dir", "sense", 4, 0.45), ("dir", "site", "map", 6, 0.45), ("site", "m_eye", "motor", 3, 0.5)]
-        else:
-            ways = [("ear", "dir", "sense", 3, 0.5), ("dir", "sal", "map", 4, 0.5), ("binoc", "strike", "strike", 5, 0.25), ("sal", "m_eye", "motor", 2, 0.6), ("sal", "m_body", "motor", 2, 0.6)]
-        for src, dst, col, n, th in ways:
-            a, b = np.asarray(cells[src]), np.asarray(cells["site" if (dst == "site") else dst])
-            if dst == "sal" and self.stage == "stage2":
-                b = np.maximum(np.asarray(cells["sal"]), 0)
-            if a.max() < th or b.max() < th:
-                continue
-            ia = np.argsort(a)[-n:]
-            ib = np.argsort(b)[-max(1, min(n, len(b))):]
-            for q in range(n):
-                i, j = int(ia[q]), int(ib[q % len(ib)])
-                if a[i] < th or b[j] < th * 0.8:
-                    continue
-                if src == "binoc":
-                    amp = float(a[i]) * float(self.cur_w[i]) * 2.0  # what the cell sends is its activity times its synapse
-                    if amp < 0.12:
-                        continue
-                else:
-                    amp = float(a[i] * b[j])
-                self.pulses.append({"p0": self.pos[src][i], "p1": self.pos[dst if dst != "site" else "site"][j], "t": 0.0, "dur": 0.22 + 0.1 * self.rng.random(), "rgb": COL[col], "amp": min(1.0, amp)})
+            r = self.runs[run]
+            i = int(np.clip(round(f), 0, len(r["gaze"]) - 1))
+            ey = (float(r["gaze"][i]) - float(r["neck"][i]) + 180) % 360 - 180
+            return ey, float(r["pitch"][i]), float(r["taz"][i]), float(r["tel"][i])
+        r = self.runs[run]["room"]
+        i = int(np.clip(round(f), 0, len(r) - 1))
+        return float(r[i, 10]), float(r[i, 11]), float(r[i, 12]), float(r[i, 13])
 
     # ---- one frame
-    def frame(self, t, step_emit):
+    def frame(self, t, step_emit=False):
         W, H = self.W, self.H
         seg = None
         for sg in self.segs:
@@ -471,34 +463,45 @@ class Film:
             col = COL[kind]
             pts = self.pos[key if key in self.pos else "sal"]
             act = None if cells is None else np.asarray(cells["site" if key == "site" else key]) * env
-            snd = None if (cells is None or key != "sal" or self.stage != "stage2") else np.asarray(cells["snd"]) * env
+            snd = None if (cells is None or key not in ("sal", "site")) else np.asarray(cells["snd"]) * env  # the map's sites: lit by sight, or by sound in the senses' colour
             for i, (x, y) in enumerate(pts):
                 a = 0.0 if act is None else float(act[i])
                 c = col
                 if snd is not None and snd[i] > a:
                     a, c = float(snd[i]), COL["sense"]
                 self.cv.stamp(buf, x, y, r * (1.0 + 0.25 * a), c * (0.30 + 0.70 * a) + (0.40 * a * a), glow=1.0 * a)
-        # the flashes
-        if cells is not None and step_emit:
-            self.emit(cells, env)
-        keep = []
-        for p in self.pulses:
-            p["t"] += 1.0 / FPS
-            u = p["t"] / p["dur"]
-            if u < 1.0:
-                keep.append(p)
-                for back, amp in ((0.0, 1.0), (0.09, 0.5), (0.18, 0.22)):
-                    v = ease(max(0.0, u - back))
-                    x = p["p0"][0] + (p["p1"][0] - p["p0"][0]) * v
-                    y = p["p0"][1] + (p["p1"][1] - p["p0"][1]) * v
-                    self.cv.stamp(buf, x, y, 2.3, (p["rgb"] * 0.7 + 0.3) * p["amp"] * amp * env, glow=0.8)
-        self.pulses = keep
         img = np.clip(buf, 0.0, 1.0, out=buf)
         # the words of this stretch
         if seg is not None:
             rgb, al, (y0, y1, x0, x1) = self.caps[seg["text"]]
             img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - al * env) + rgb * env
+        # what the robot's camera sees: the main picture
+        x0, y0, cw, ch = self.cam_box
+        if run is not None:
+            cam, c0 = self.cams[run]
+            g = float(np.clip(f - c0, 0, len(cam) - 1))
+            k0 = int(np.floor(g)); k1 = min(k0 + 1, len(cam) - 1); u = g - k0
+            pic = ((1 - u) * cam[k0].astype(np.float32) + u * cam[k1].astype(np.float32)) / 255.0
+            if (cw, ch) != (pic.shape[1], pic.shape[0]):
+                pic = np.asarray(Image.fromarray((pic * 255).astype(np.uint8)).resize((cw, ch), Image.LANCZOS), np.float32) / 255.0
+            img[y0: y0 + ch, x0: x0 + cw] = (pic * env)[..., None] * CREAM
         out = Image.fromarray((img * 255).astype(np.uint8))
+        if run is not None:  # on the camera's picture: where the gaze is (cream) and the target (red, thin)
+            fk, (ey, ep, taz, tel) = self.cam_f[run] * cw / 1056.0, self.eye_at(run, f)
+            ov = Image.new("RGB", (cw * SS, ch * SS), (0, 0, 0))
+            od = ImageDraw.Draw(ov)
+            spot = lambda az, el: ((cw / 2 - fk * np.tan(np.radians(az))) * SS, (ch / 2 - fk * np.tan(np.radians(el)) / max(np.cos(np.radians(az)), 1e-3)) * SS)
+            ce = lambda v: tuple(int(x * env) for x in v)
+            if not np.isnan(taz) and abs(taz) < 75:
+                x, y = spot(taz, tel)
+                od.ellipse([x - 30 * SS, y - 30 * SS, x + 30 * SS, y + 30 * SS], outline=ce((235, 45, 35)), width=2 * SS)
+            if abs(ey) < 75:
+                x, y = spot(ey, ep)
+                od.ellipse([x - 17 * SS, y - 17 * SS, x + 17 * SS, y + 17 * SS], outline=ce((237, 230, 214)), width=3 * SS)
+            ov = ov.resize((cw, ch), Image.LANCZOS)
+            a = np.asarray(ov, np.float32).max(axis=2, keepdims=True) / 255.0
+            reg = np.asarray(out.crop((x0, y0, x0 + cw, y0 + ch)), np.float32)
+            out.paste(Image.fromarray(np.clip(reg * (1 - a) + np.asarray(ov, np.float32), 0, 255).astype(np.uint8)), (x0, y0))
         # the room from above
         px, py, size = self.panel
         pim = Image.new("RGB", (size * SS + 80 * SS, size * SS + 80 * SS), (0, 0, 0))
@@ -526,9 +529,7 @@ def render(stage, shape, dst, poster_s=None):
     first = None
     for i in range(n):
         t = i / FPS if i < n - 1 else 0.0  # the last frame is the first
-        if i == n - 1:
-            film.pulses = []
-        im = film.frame(t, step_emit=(i % 3 == 0))
+        im = film.frame(t)
         if first is None:
             first = im
         if poster_s is not None and i == int(round(poster_s * FPS)):
@@ -543,8 +544,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "still":  # one frame, to look at: still <stage> <shape> <second> <png>
         f = Film(sys.argv[2], sys.argv[3])
         t = float(sys.argv[4])
-        for i in range(int(max(0.0, t - 0.5) * FPS), int(t * FPS) + 1):  # the half second before, so that the flashes are there
-            im = f.frame(i / FPS, step_emit=(i % 3 == 0))
-        im.save(sys.argv[5])
+        f.frame(t).save(sys.argv[5])
     else:
         render(sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else None)

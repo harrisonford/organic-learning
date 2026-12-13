@@ -22,6 +22,29 @@ sys.path.insert(0, ROOT)
 os.environ.setdefault("MUJOCO_GL", "egl")
 os.environ.setdefault("SIM_HEADLIGHT", "0")
 DT = 0.05
+CAM_W, CAM_H = 1056, 576  # the robot's camera as the film shows it: the eye's own picture (264 x 144) drawn four times finer
+
+
+def display(room):
+    """A second renderer on the room's own camera ("eye"), for the film's main picture: the same view the eye gets,
+    drawn finer (the eye's picture is 264 x 144 points; this one 1056 x 576), grey as the eye's is."""
+    g = room.m.vis.global_
+    g.offwidth, g.offheight = max(int(g.offwidth), CAM_W), max(int(g.offheight), CAM_H)
+    r = room.mj.Renderer(room.m, CAM_H, CAM_W)
+
+    def shot():
+        room.mj.mj_forward(room.m, room.d)
+        r.update_scene(room.d, camera="eye")
+        return r.render().astype(np.float32).mean(axis=2).astype(np.uint8)
+    return shot
+
+
+def cam_window():
+    """CAM="from,to" (seconds of the run): the stretch whose camera pictures are kept (beside the run, <name>_cam.npz)."""
+    if not os.environ.get("CAM"):
+        return None
+    a, b = [float(x) for x in os.environ["CAM"].split(",")]
+    return int(round(a / DT)), int(round(b / DT))
 
 
 def stage1(name, cond, room_seed, seconds, dst):
@@ -57,7 +80,10 @@ def stage1(name, cond, room_seed, seconds, dst):
 
     e.salience, e.dir_cells = sal1, dir1
     n = int(seconds / DT)
-    R = {k: [] for k in ("sal", "snd", "dir", "ears", "model", "vor", "eye_v", "neck_v", "gaze", "neck", "pitch", "talk", "sac", "pos", "err")}
+    R = {k: [] for k in ("sal", "snd", "dir", "ears", "model", "vor", "eye_v", "neck_v", "gaze", "neck", "pitch", "talk", "sac", "pos", "err", "taz", "tel")}
+    win, shot, cam = cam_window(), None, []
+    if win:
+        shot = display(room)
     z = lambda x, m: np.zeros(m) if x is None else np.asarray(x, float).ravel()[:m]
     for i in range(n):
         cap["dir"], cap["ears"] = None, None
@@ -72,12 +98,23 @@ def stage1(name, cond, room_seed, seconds, dst):
         R["pos"].append([[float(p[0]), float(p[1])] for p in room.pos])
         tk = [p for p in room.people_from_head() if p[2]]  # the exam's own measure: the sounding voice's bearing from where the eye's mount points, against the eye's turn
         R["err"].append(float(tk[0][0] - e.yaw) if tk else np.nan)
+        R["taz"].append(float(tk[0][0]) if tk else np.nan); R["tel"].append(float(tk[0][1]) if tk else np.nan)  # where the sounding voice is in the camera's picture
+        if win and win[0] <= i < win[1]:
+            cam.append(shot())
     err = np.array(R["err"])
     on = (np.abs(err[~np.isnan(err)]) <= 15.0).tolist()
     np.savez_compressed(dst, **{k: np.array(v, np.float32) for k, v in R.items()}, head=np.array(HEAD[:2], float), room=np.array(ROOM[:2], float),
                         A=np.asarray(e.A, np.float32), M=np.asarray(e.M, np.float32), grid=np.array(e.grid), cell_dx=np.asarray(e.cell_dx, np.float32), cell_dy=np.asarray(e.cell_dy, np.float32),
+                        f=np.array(float(room.f) * CAM_W / room.W),
                         meta=json.dumps({"stage": 1, "head": name, "cond": cond, "room_seed": room_seed, "seconds": seconds, "gaze_on_voice": round(float(np.mean(on)), 3) if on else None, "talk_steps": len(on),
                                          "units": int(e.n + 32 + 32 + len(e.reaff.u) + len(h.re_n.u) + 4)}))
+    if win:
+        np.savez_compressed(dst.replace(".npz", "_cam.npz"), cam=np.array(cam, np.uint8), i0=np.array(win[0]))
+    w = int(15 / DT)  # the best and the worst 15 seconds, to choose a stretch by
+    hit = np.where(np.isnan(err), np.nan, (np.abs(err) <= 15.0).astype(float))
+    sc = [(float(np.nanmean(hit[k: k + w])), k * DT) for k in range(0, max(1, len(hit) - w), 10) if np.sum(~np.isnan(hit[k: k + w])) > w * 0.6]
+    if sc:
+        print("  15 s stretches by focus: best", [(round(a, 2), b) for a, b in sorted(sc)[-3:]], "worst", [(round(a, 2), b) for a, b in sorted(sc)[:3]])
     print("stage1", name, cond, "gaze on the voice", round(float(np.mean(on)), 3) if on else None, "of", len(on), "talk steps; saccades", int(np.sum(R["sac"])))
 
 
@@ -102,8 +139,9 @@ def stage2(state, seed, j, seconds, dst):
     F.hunter = hunter
     ORDER = [("sal", 160), ("snd", 160), ("mem", 160), ("far", 12), ("size", 8), ("binoc", 22), ("dir", 32), ("ear", 32), ("model", 8), ("vor", 8), ("state", 1), ("gen", 4), ("genv", 1),
              ("strike", 1), ("touch", 2), ("hunger", 1), ("m_eye", 2), ("m_neck", 2), ("m_body", 2)]
-    REC = {"cells": [], "room": []}
+    REC = {"cells": [], "room": [], "cam": []}
     META = {}
+    win, SHOT = cam_window(), {}
 
     def frame_of(room, h, title, st, t, cap, lv):
         e, b = h.eye, h.trunk
@@ -138,6 +176,14 @@ def stage2(state, seed, j, seconds, dst):
         px, py = (float(room.pos[live[0]][0]), float(room.pos[live[0]][1])) if live else (np.nan, np.nan)
         REC["room"].append([float(room.head[0]), float(room.head[1]), float(room.heading), float(room.heading + h.neck_yaw + float(e.yaw)), px, py, int(st["caught"]), int(st["flights"]),
                             int(getattr(room, "strikes", 0)), float(np.hypot(px - room.head[0], py - room.head[1])) if live else np.nan])
+        pf = room.people_from_head()
+        REC["room"][-1] += [float(e.yaw), float(e.pitch), float(pf[live[0]][0]) if live else np.nan, float(pf[live[0]][1]) if live else np.nan]  # the eye in its orbit; the prey in the camera's picture
+        if win:
+            if "f" not in SHOT:
+                SHOT["f"], META["cam_f"] = display(room), float(room.f) * CAM_W / room.W
+            k = len(REC["room"]) - 1
+            if win[0] <= k < win[1]:
+                REC["cam"].append(SHOT["f"]())
         return np.zeros((1, 1, 3), np.uint8)
 
     class Sink:
@@ -150,6 +196,8 @@ def stage2(state, seed, j, seconds, dst):
     c, f = A.scene("hold", "", seed, j, Sink)
     room = np.array(REC["room"], np.float32)
     np.savez_compressed(dst, cells=np.array(REC["cells"], np.float32), room=room, meta=json.dumps(META))
+    if win:
+        np.savez_compressed(dst.replace(".npz", "_cam.npz"), cam=np.array(REC["cam"], np.uint8), i0=np.array(win[0]))
     strikes = np.flatnonzero(np.diff(room[:, 8]) > 0) + 1
     catches = np.flatnonzero(np.diff(room[:, 6]) > 0) + 1
     flights = np.flatnonzero(np.diff(room[:, 7]) > 0) + 1
