@@ -558,3 +558,142 @@ What this leaves for the design (not written yet; it waits for convergence's liv
 - A loudness that does not depend on the turn (the two ears' pressures added before the energy is taken) was
   considered and is not proposed: the two ears first meet in the brainstem, as firing, after each cochlea has
   taken its own sound; no cell adds the two pressures.
+
+## 10. The worm's way in the hunter's world: the design (2026-12-13 18:32; nothing built; the lives wait for convergence's read)
+
+### What the sources add (an agent with generic queries, 18:32; [FT] full text read, [A] abstract only, [2nd] second-hand)
+
+- **From a sensed fall to a turn.** Suzuki et al. 2008 [FT]: ASEL answers a rise and raises the chance of going
+  forward, ASER a fall and the opposite. Chalasani et al. 2007 [A]: AWC, active when an odour is taken away,
+  excites AIB and inhibits AIY. Gray, Hill & Bargmann 2005, PNAS 102:3184 [FT, its tables not seen]: killing AWC
+  or AIB gives fewer reversals and omega turns, killing AIY leaves them going (AIY holds them down), killing RIM
+  gives more short reversals, killing AVA leaves no long reversals; of the turn itself SMD sets the size and
+  RIV the ventral side. Larsch et al. 2015, Cell Rep 12:1748 [FT]: AIA answers small rises and holds turns
+  down. *Two things I had wrong, corrected by the check:* Gray et al. did not kill AIA, and the backward set
+  "AVA, AVD, AVE" comes second-hand (the introduction of Piggott et al. 2011, Cell 147:922 [FT]), whose own
+  result is that only AVA's loss lowers reversals and that a second path (AIB inhibits RIM, RIM holds
+  reversals down) runs beside it. Forward: AVB and PVC (Chalfie et al. 1985 [A]).
+- **The worm's own movement gates what is sensed, at the first interneuron.** Ji et al. 2021, eLife 10:e68848
+  [FT]: AFD (the sensor) is the same whatever the worm does; AIY carries the temperature only during runs and
+  is low in reversals; the motor signal reaches it through RIM, and without RIM a cooling ends runs more
+  often. Gordus et al. 2015, Cell 161:215 [FT]: AWC answers every time, AIB's answer depends on the state of
+  AIB, RIM and AVA. No paper read shows the sensor itself silenced.
+- **What food teaches.** Kunitomo et al. 2013, Nat Commun 4:2210 [FT]: a fed worm goes to the salt level it was
+  fed at, within a few hours; the bias of its turns reverses with the sign of (level fed at minus level now);
+  ASER answers falls always, AIB only when the level fed at is above the present one; the change is in ASER's
+  output, not its calcium; six hours of starving reverses it (insulin path). Hiroki et al. 2022, Nat Commun
+  13:2928 [FT]: ASER's basal release is set by PKC-1, and AIB's two receptors of opposite sign and different
+  sensitivity turn that into a sign. Luo et al. 2014 [FT] is *not* a paper of sign change (my earlier belief).
+- **The larva does it too.** Karpenko et al. 2020, eLife 9:e52882 [FT]: under even light, **a fall of relative
+  intensity from one bout to the next raises the share of turn bouts and their size; a rise does not lower
+  them**; no bias of side. Its numbers for the bouts are the ones the hunter's own bouts already carry (0.41
+  turns; widths 0.6 and 0.1 radians; the side kept with a chance of 0.19 a bout of changing). Chen & Engert
+  2014 [FT]: the first turn after the light goes off is large (113 degrees). Lunsford et al. 2019, Odstrcil et
+  al. 2022, Pichler & Lagnado 2020 [FT]: the lateral line's afferents are silenced during a bout and for
+  about 0.15 s after it by the motor command's copy; none looks at turn bouts apart.
+
+### The design
+
+*The question.* A buzzing prey the hunter cannot see. Its own way is the two ears compared: a direction, a
+saccade, the body after the eye. The worm's way, and by Karpenko the larva's too, needs no direction: go on
+while it gets louder, turn when it gets fainter. Does the worm's wiring, given that cue and that way out,
+bring the body nearer the prey where the same cells rewired or unconnected do not, and how far is it from the
+hunter's own way.
+*What takes whose place.* When nothing calls the hunter's body it makes bouts of its own: a drive cell begins
+one about every 1.1 s, and a coin says turn (0.41; 34 degrees, to the side the pair holds) or forward. **The
+worm's cells take the coin's place, nothing else**: the eye, the strike, the need, the body, the pace and the
+side of the turns stay as they are.
+*Sense in (given).* How loud it is at the two ears together (each ear's own energy, added; decibels), taken
+in the rest after each bout, less the same in the rest before it (the larva's comparison from bout to bout;
+its senses are held down during the bout itself). A rise drives the worm's cells of rise (ASEL, ADF), a fall
+its cells of fall (ASER, AWC, ASH), in proportion, a full drive at 1 dB (a bout's rise within a metre of the
+prey with it at the side). *Lost and said:* the worm's own filter (peak 0.9 s, half gone in 1.5 s) is longer
+than a bout and its rest (0.5 s); the cells here keep the network's own time constant.
+*The body's own turn (given, and the design's first question answered from Ji et al.).* A turn changes the
+loudness more than an advance does and with the wrong meaning (section 9's read). The worm's answer is not at
+the sensor: its backward state, through RIM, holds AIY down while it reverses. So here: during and after a
+bout whose felt turn is a turn bout's (10 degrees or more), **the worm's backward cells (AVA, RIM) are driven
+by the felt turn**, and the change across that bout drives the sensors as any other. Whether the mapped
+wiring then keeps that change from the read-out is the wiring's to show (read at birth, below); a second
+row gives the gate outright (the change across a turn bout is not passed), so that a wiring without the gate
+is not taken for a wiring without the way.
+*Command out (given).* The share of turns of the next own bout: 0.41 times (1 + x), kept between 0 and 1,
+where x is the backward command cells' activity (AVA, AVD, AVE) less the forward ones' (AVB, PVC), scaled once
+so that a fall of 1 dB alone gives x = 1 in each wiring compared (as stage 1 scaled the born commands).
+*What learns.* (a) Nothing: the sign the wiring is born with. (b) What food teaches, in the family of
+Kunitomo's finding and of the hunter's own strike lesson: at each prey eaten, the synapses onto the read-out
+of the cells active over the bouts before it move so that what those cells did then (run on) is done more.
+Stated in full, with its rate, before any life of (b); (a) first.
+*Rows beside each other, the same adults and rooms, camera dark, one buzzing prey:* the coin alone with the
+two-ear path cut (the floor: what wandering finds); the worm's cells with the two-ear path cut; the same
+rewired, and unconnected; each with the gate by the wiring and with the gate given; and the hunter as it is
+(two ears compared). Measure: the mean distance to the buzzing prey while it buzzes (the rows' `buzzing_prey_m`)
+and the share of time within reach. **Before any of it, the measure's check:** the floor row and the hunter's
+own row must differ in the dark; if they do not, the dark examination cannot show a way of approaching and
+the trial is set in the light with the prey out of the camera's field instead.
+*What I expect, to be made exact before the lives:* the hunter's own way far ahead; the worm's cells ahead of
+the floor only with the gate given; little between the worm's wiring and its rewired twin once the read-out
+is scaled the same, unless the born read below shows the wiring carries the sign.
+
+### What the wiring gives at birth, for turn or run: stated before the read (nothing lived)
+
+out/tmp/worm_turn_read.py: the network settled with the cells of fall driven (ASER, AWCL, AWCR, ASHL, ASHR),
+with the cells of rise driven (ASEL, ADFL, ADFR), with both, and each again with the backward state driven
+(AVAL, AVAR, RIML, RIMR); read: x as above before its scaling (backward set less forward set), and AIB, AIY,
+AIZ, AIA, RIM. The worm's wiring; ten rewired and ten random graphs (seeds 0 to 9); unconnected.
+1. *The sign.* In the worm's wiring a fall gives a larger x than a rise does, and a positive one. In the
+   rewired graphs the sign of (x at a fall less x at a rise) goes either way: positive in three to seven of
+   ten. Unconnected: both zero.
+2. *The path.* In the worm's wiring AIB is more active at a fall than at a rise and AIY more at a rise than at
+   a fall (Chalasani; Suzuki).
+3. *A rise holds a fall's turn down*: x with both driven is under x with the fall alone, in the worm's wiring.
+4. *The gate.* AIY's activity at a rise is lower with the backward state driven than without. I do not know
+   whether the signs we have give this (RIM's transmitter onto AIY is tyramine; the predicted sign may not
+   carry it): read, no expectation.
+What decides: (1) holding for the worm and not for most rewired graphs says the mapped wiring carries the
+sign of run-and-turn at birth, which is a result before any life and makes row (a) worth its lives. (1)
+failing says our reading of the wiring (rate cells, predicted signs, cells silent at rest so that nothing can
+be held down from rest) does not carry it, and the trial rests on (b). The cells are silent at rest in this
+model, so a holding-down shows only against something driven: statements 3 and 4 are made that way.
+
+### Read (18:35): the map as we read it does not tell a rise from a fall
+
+out/tmp/worm_turn_read.log, .json; and a second read with the drive made equal, written when the first showed
+its fault (out/tmp/worm_turn_read2.py, .log).
+- *The first read's fault, mine:* five cells of fall against three of rise, so the fall drove everything
+  more. AIB "more active at a fall" (0.59 against 0.26) is that and nothing else: it holds in ten of ten
+  rewired graphs too. The second read drives one cell against one (ASER, ASEL) and the sets at the same total.
+1. *The sign*: **fails.** x at ASER alone -0.053, at ASEL alone -0.056 (difference 0.003); the sets at the same
+   total differ by 0.000 and -0.008. Both are negative: the forward cells get a little more than the backward
+   set whichever sensor is driven (AVA and AVB rise together: 0.35 and 0.24 for ASER, 0.33 and 0.23 for ASEL).
+   The rewired graphs give a positive difference in seven to nine of ten (not the three to seven I said), by
+   0.01 to 0.1: an effect of which cells the rewiring happens to give the larger sets, not a sign of anything.
+2. *The path*: AIB answers ASER and ASEL alike (0.27, 0.26). **AIY is silent in every case**: both ASE cells,
+   both AWC and AFD reach it with a negative sign (ASEL -0.41 and -0.27, ASER -0.12 and -0.48 on its two
+   sides) and it has no activity at rest to be taken away. Fails for AIY; for AIB nothing is shown.
+3. *A rise holds a fall's turn down*: x with both driven -0.077 against -0.065 with the fall alone. In the
+   direction said, by 0.012, on numbers that carry no sign: not a result.
+4. *The gate*: cannot be read, AIY being silent with and without the backward state.
+**What it says.** In the map with one sign for each connection, the cell of rise and the cell of fall are the
+same cell twice: ASEL and ASER reach the same partners with the same signs. What makes one lengthen runs and
+the other call turns in the animal is not in the wiring diagram: it is in the sensors' own answers (given
+here by which cell we drive), in AIY being active at rest (Ji et al.: high in runs), and in AIB's two
+receptors of opposite sign and different sensitivity, where the level of ASER's release decides the sign
+(Hiroki et al. 2022), the very place Kunitomo's learning acts. A rate cell that is silent at rest and a
+synapse with one sign hold none of the three. So **row (a), the sign the wiring is born with, is not worth
+lives**: as we can read the map it is born with none, and the rewired graphs would do as well or better by
+chance of their sets.
+*What is left of the trial:* (b), where food sets the sign at the read-out. My expectation, from stage 1's
+repeat (the lesson on the read-out worked for every wiring, the unconnected one too): the lesson would carry
+it and the wiring would not matter, which says something about the lesson and nothing about the worm. I do
+not think that is worth twelve four-hour lives now; it is left stated and not queued, unless Kris or the
+neuroscience guide sees it otherwise. *Two things the read does leave:* (i) for the contrast Kris asked for,
+a second plain result beside stage 1's: the worm's mapped wiring carries where a touch at the nose turns the
+head (section 7) and does not carry the worm's way of climbing a gradient, because that way is written in
+receptors and resting activity, not in who connects to whom; a model from the map alone (Shiu et al.'s kind)
+gets the first and not the second, unless the signs are made per receptor. (ii) the way itself (turn more
+when it gets fainter) is the larva's too, for light (Karpenko et al. 2020), with the very bout numbers the
+hunter's own bouts carry: as a mechanism of the hunter's animal it could stand in the hunter without any
+worm, as a rise in the share of turns at a fall of loudness between bouts. Not shown for sound in the larva
+(nothing found), so it goes through the organic check before anything is built: noted in the queue, not
+started.

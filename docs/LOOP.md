@@ -6969,3 +6969,19 @@ Still Kris's own:
   generic queries: the worm's circuit from a sensed fall to a turn, whether its own turns gate what it senses,
   what its salt learning changes, the larva's climbing by bouts); the design is written when it is back.
   The Isaac side still waits for 9.5 GB (5.7 available).
+- 2026-12-13 18:36 **Kris: the first paper takes the stage-1 results now being gathered (sim-to-sim, the pain circuit);
+  stage 2 goes to a second paper.** From now the runs paper 1 needs go first on the machine (the Isaac side of
+  sim-to-sim, the sizes, the real rooms, the second renderer on the pain-on head); stage-2 runs take what
+  memory is left. The paper's text changes in one piece when those are read, as planned. Proposed to him and
+  not yet answered: the stage-1 contrast with the worm's wiring as a short section of paper 1.
+  **The worm's way in the hunter's world** (docs/RESEARCH_CONNECTOME.md section 10): the sources checked (an
+  agent; two beliefs of mine corrected there), the design written, and its first read done from the wiring
+  alone: as we read the map (one sign a connection, cells silent at rest) the cell of rise and the cell of
+  fall reach the same partners with the same signs, so the wiring is born with no sign for turn-or-run
+  (0.003 between ASER and ASEL). Row (a) is not worth lives; (b) (food sets the sign at the read-out) is left
+  stated and not queued. Queue, not started, to pass the organic check first: the larva's own turn-more-when-
+  it-gets-fainter (Karpenko et al. 2020, shown for light) as a mechanism of the hunter's own bouts.
+  **Sim-to-sim's check:** adult 111's first repeat gives 0.381, 0.141, 0.374 again, so a fresh process repeats
+  itself and it is the life's own process that gave 0.396; the room's pictures are the same bit for bit across
+  processes and whatever rooms were drawn before (out/tmp/render_repeat.py, render_repeat2.py). Running:
+  `organic-pvl` (out/tmp/pickle_vs_live.py: a living head's copy and its kept copy stepped side by side).
