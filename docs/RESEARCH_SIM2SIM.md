@@ -62,3 +62,12 @@ more, each a fresh process; rows to out/bench/orient_sim2sim_repeat.jsonl, apart
 - Either way the dark rows must come out as before (0.374, 0.050); if they do not, the examination itself is
   not repeatable and that is found first.
 The Isaac side may run meanwhile (it waits for memory); its rows are not read before this is settled.
+
+*A direct look at the first cause (18:07; out/tmp/render_repeat.py):* three fresh processes drew the same 200 steps
+of a fixed head path in adult 111's first examination room; the pictures the room hands to the eye are **the
+same bit for bit in all three**. So the room's renderer repeats from process to process and the first cause as
+I wrote it is out. What is left for a difference only with the camera on: arithmetic on the picture that is
+not bit-repeatable from process to process (sums over large arrays whose order depends on where the array
+lies in memory), a last-digit difference that on rare steps tips a choice (a saccade begun or not) after which
+the two examinations part; or something the life's process carried. The repeat separates the two as stated:
+repeats that differ among themselves say the first, repeats equal to each other say the second.
