@@ -723,6 +723,24 @@ class GazeHead:
         bn_["k"], bn_["last"] = None, None
         if loc is None or getattr(self, "prev", None) is None or not hasattr(room, "look_from") or (hasattr(room, "ready") and not room.ready()):
             return
+        if bn_.get("verge") is not None:
+            # (2026-12-13; docs/RESEARCH_LADDER_PREY.md sections 147-148) `verge`: the eyes converge as a state. The
+            # larva's eyes turn inward together at a hunt's onset, commanded by pretectal cells that answer a small
+            # thing, and stay so through the hunt; the prey is in reach when its image lies on matching places of
+            # the two retinae (Bianco et al. 2011; Antinucci et al. 2019; Dowell et al. 2025; Mearns et al. 2020).
+            # Here the command is the size cells' answer at the place (a small thing is read there): only then are
+            # the two eyes read, as turned inward by the vergence that makes matching places meet at the body's
+            # reach, by three cells: at zero disparity, a step nearer and a step further (cells tuned to zero, near
+            # and far: Poggio & Fischer 1977, in the monkey; not known in the larva). A cell at a half-disparity in
+            # parallel eyes is the cell at zero in eyes turned inward by that much, so the three are read as the
+            # row's cells were. The state lasts from one bout's choice to the next where the small thing is
+            # answered again (the larva's is released 0.35 s after the prey is lost, less than a bout here).
+            # Given: all of it. Learned: nothing; the cell that answers most calls the strike (zero or near) or
+            # leaves the approach as it is (far).
+            bn_["converged"] = (self.trunk.get("size") or {}).get("k") is not None
+            bn_["hunts"] = bn_.get("hunts", 0) + int(bn_["converged"])
+            if not bn_["converged"]:
+                return
         if bn_.get("grid") is None:
             az_, el_ = np.arange(-25.0, 25.0 + 1e-9, 0.25), np.arange(-4.5, 4.5 + 1e-9, 0.25)
             g_ = np.meshgrid(az_, el_)

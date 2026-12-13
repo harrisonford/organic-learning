@@ -8735,3 +8735,15 @@ cell that answers most. With converged eyes the same is done by three cells, as 
 three kinds (tuned to zero, near and far: Poggio & Fischer 1977, in the monkey; not known in the larva, and
 said so): the strike is called when the cell at zero disparity answers more than its near and far
 neighbours. The option is built so: the converged eyes, three cells, the zero cell's win calls the strike.
+
+*Built (03:44).* `HUNT_VERGE=1` (experiments/orient_hunt.py; the command's gate in organic/gaze_head.py `_binoc`):
+with it the two eyes are read only when the size cells answer a small thing at the place, by three cells at
+the vergence for the strike's zone (9.3 degrees an eye for 0.55 m; a step nearer and a step further by the
+row's own factor 1.1); the zero or the near cell's win calls the strike, the far cell's leaves the approach;
+no synapse learns. Off unless asked for; both of the hunter's default paths the same to the last digit. *The
+check before any life* (as 144's and 145's: three adults, four rooms each, four minutes a room, the fleeing
+world, the turn without advance and the hold on; out/tmp/diag_148.py, `organic-diag148-s6..8`,
+out/tmp/diag_148.jsonl), against the standard's same check (section 145: 21 prey in the 48 minutes; strikes
+that catch 0.37). *Stated for the check:* at least 15 prey in the 48 minutes; strikes from beyond 0.7 m under a
+tenth of the strikes; if strikes with no prey within a metre exceed a fifth of the strikes, the fault of
+section 134 is back and the size cells must join the coincidence before any life.

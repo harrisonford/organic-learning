@@ -6758,3 +6758,6 @@ Still Kris's own:
   std5 (ten lives), the worm's `none` control (three), the large heads (the 10,548-unit lives are still in
   their first half hour after eight hours: some ten days to their end at this pace). **Next:** read the camera
   exam; build convergence (section 148); the worm's version (b).
+- 2026-12-13 03:44 **Convergence built as an option and its check started** (`HUNT_VERGE=1`; section 148; default
+  paths unchanged; check `organic-diag148-s6..8`, about half an hour). Also running: the sheet heads' exam with
+  the camera (six), std5 (ten), the worm's `none` control (three), the large heads (six). 5 GB available.
