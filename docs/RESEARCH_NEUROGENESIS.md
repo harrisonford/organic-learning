@@ -484,3 +484,17 @@ out/bench/orient_sheet1_exam.jsonl). *Stated:* (a) with both senses the growing 
 twin in at least two of three (in the dark it has caught up, and what it sees is near the horizon too); (b)
 with the ears off it is not above its twin in any life, and under it by 0.03 or more in at least two: off the
 band it has no grown site to answer what it sees.
+
+### The camera at 240 minutes more, read (04:19; out/bench/orient_sheet1_exam.jsonl; six exams whole)
+
+| life | both senses: growing / whole | ears off: growing / whole | camera dark (again): growing / whole |
+|---|---|---|---|
+| 23 | 0.46 / 0.46 | 0.10 / 0.12 | 0.45 / 0.47 |
+| 24 | 0.36 / 0.42 | 0.12 / 0.14 | 0.35 / 0.37 |
+| 25 | 0.41 / 0.40 | 0.11 / 0.16 | 0.40 / 0.41 |
+
+(a) *With both senses within 0.10 of its twin*: **holds**, three of three (0.00, 0.06, 0.01 apart). (b) *With the
+ears off not above its twin*: **holds** (under it in three of three); *under it by 0.03 or more in two*:
+**fails** (0.02, 0.02, 0.05): what the band lacks off the horizon costs little in this exam, where sight alone
+scores low for both heads. **So after five hours the head that grew its map is level with its twin with the
+camera too.**

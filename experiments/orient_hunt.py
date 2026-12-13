@@ -132,7 +132,7 @@ if kind != "floor":
         # matching places of the two eyes meet at the strike's zone; the zero or the near cell's win calls the strike;
         # nothing is learned (the learned call over 22 cells is the comparison)
         v_ = float(np.degrees(np.arctan(h.trunk["binoc"]["half"] / h.trunk["strike"]["zone"])))
-        h.trunk["binoc"].update({"verge": v_, "alpha": np.array([v_, v_ * 1.1, v_ / 1.1])})
+        h.trunk["binoc"].update({"verge": v_, "alpha": np.array([v_, v_ * 1.1, v_ / 1.1]), "verge_sizes": [5, 6, 7], "verge_floor": 0.48})  # the three largest size cells: a prey at 0.61 m and nearer
         h.trunk["strike"].update({"w": np.array([1.0, 1.0, 0.0]), "rate": 0.0, "floor": 0.0, "go": 0.3, "n": np.zeros(3, int), "hit": np.zeros(3), "try": None})
         h.trunk["strike"].pop("pair", None)
     if os.environ.get("HUNT_FACE"):  # (section 144) the body advances toward a place only within this many degrees of its midline (15: the J-turn's angle)

@@ -762,10 +762,20 @@ class GazeHead:
             ans_.append(float((np.roll(D_[0], s_, axis=1)[:, zone_] * np.roll(D_[1], -s_, axis=1)[:, zone_]).sum()))
         if bn_.get("prey_row"):  # (section 137) a record for reading; nothing uses it
             bn_["ans2"] = self._binoc_prey_row(room, th_, ph_, I_)
+        floor_ = bn_.get("floor", 0.0)
+        if bn_.get("verge") is not None and bn_.get("verge_sizes") is not None:
+            # (2026-12-13; section 148, mended after its check) with converged eyes the three cells join each eye's size
+            # cells of the sizes a prey has at and inside the body's reach (section 137's row, kept size by size), not
+            # the two eyes' darkness: darkness also meets at the foot of dark furniture (38 strikes in 100 at nothing in
+            # the check), and the cells that join the larva's two tecta are prey cells, sorted by size (Gebhardt et al.
+            # 2019). Given: which sizes (the world's prey at the reach), the floor of section 137.
+            self._binoc_prey_row(room, th_, ph_, I_)
+            ans_ = [float(x) for x in np.asarray(bn_["ans2q"])[list(bn_["verge_sizes"])].sum(0)]
+            floor_ = bn_.get("verge_floor", 0.0)
         k_ = int(np.argmax(ans_))
         bn_["ans"] = ans_  # a record for reading; nothing uses it
         bn_["asked"] = bn_.get("asked", 0) + 1
-        if ans_[k_] <= bn_.get("floor", 0.0):
+        if ans_[k_] <= floor_:
             return
         bn_["read"] = bn_.get("read", 0) + 1
         bn_["k"], bn_["last"] = k_, float(bn_["half"] / np.tan(np.radians(float(bn_["alpha"][k_]))))

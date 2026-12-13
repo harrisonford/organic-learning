@@ -8747,3 +8747,15 @@ out/tmp/diag_148.jsonl), against the standard's same check (section 145: 21 prey
 that catch 0.37). *Stated for the check:* at least 15 prey in the 48 minutes; strikes from beyond 0.7 m under a
 tenth of the strikes; if strikes with no prey within a metre exceed a fifth of the strikes, the fault of
 section 134 is back and the size cells must join the coincidence before any life.
+
+### 148's check read (04:16): more prey and surer strikes, and the stated fault: two strikes in five are at nothing; mended before any life
+
+Three adults, four rooms each, four minutes a room, no error (out/tmp/diag_148.jsonl): **24 prey in the 48
+minutes** (the standard's check: 21; stated at least 15: holds); 52 strikes, of which 28 from within 0.6 m and
+**24 of those catch** (0.86); flights for each prey 2.3 (the standard's check: about 3). **But 24 of the 52
+strikes are from beyond 0.7 m and 20 from beyond a metre, with no prey near** (0.38; stated under a tenth and,
+for the fault, under a fifth: both fail): the two eyes' darkness meeting at the foot of dark furniture, as in
+section 134, and here no learned synapse discounts it. As stated, the coincidence is mended before any life:
+the three cells join each eye's *size cells* of the sizes a prey has at the reach and inside it (the three
+largest: 5.7, 8 and 11.3 degrees; section 137's row kept size by size; its floor as 137 stated it, 0.48), not
+darkness. Given: which sizes. The check is run again on the same adults and rooms.

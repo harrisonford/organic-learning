@@ -6761,3 +6761,10 @@ Still Kris's own:
 - 2026-12-13 03:44 **Convergence built as an option and its check started** (`HUNT_VERGE=1`; section 148; default
   paths unchanged; check `organic-diag148-s6..8`, about half an hour). Also running: the sheet heads' exam with
   the camera (six), std5 (ten), the worm's `none` control (three), the large heads (six). 5 GB available.
+- 2026-12-13 04:19 **Two reads.** *The sheet heads with the camera at 240 minutes more* (RESEARCH_NEUROGENESIS
+  section 8): both senses 0.46, 0.36, 0.41 beside the twins' 0.46, 0.42, 0.40; ears off a little under the
+  twins in three of three (by 0.02 to 0.05): the grown map is level with the map born whole. *Convergence's
+  check* (RESEARCH_LADDER_PREY section 148): 24 prey in the 48 minutes (the standard's check 21), 24 of 28
+  near strikes catch, but 20 of 52 strikes are at nothing (the two eyes' darkness meeting at dark furniture),
+  the fault stated beforehand; mended as stated (the three cells join the size cells of the reach's sizes on
+  both eyes), default paths the same, and the check runs again (`organic-diag148b-s6..8`).
