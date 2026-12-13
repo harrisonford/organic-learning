@@ -6902,3 +6902,8 @@ Still Kris's own:
   films' folder and trash the eleven files of the first version there, make the README's GIFs from them and
   correct its text (the stage-1 film is no longer the dark exam), tell Kris. Lives: nothing whole (hunt45:
   three of ten flee_verge at 240 minutes; sim-to-sim's MuJoCo check at 18 rows).
+- 2026-12-13 13:43 The first of the four new web films is whole (stage 1, wide): frames looked at, encoded to 5.0 MB
+  and put in the web films' folder with its poster. A GIF of it loses the colours (the camera's texture takes
+  the palette); the README will carry an animated WebP instead (docs/media/stage1_voice_tracking.webp, made,
+  not yet referenced). The other three films are rendering one after another. Lives: hunt45 has nine of ten
+  flee_verge whole at 240 minutes, std_verge behind; nothing to read yet. 4.5 GB available.
