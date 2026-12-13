@@ -6857,4 +6857,10 @@ Still Kris's own:
   agent to follow). README.md's new "Results" section; docs/media/ holds the two web films as GIF and MP4,
   the two charts and the script that draws them (fig_readme.py). docs/PUBLISH.md has the entry. The English
   re-renders of the team's films are still running (`organic-film6`, `organic-film7`).
+- 2026-12-13 10:44 **The team's films with English words are made and in the team's folder** (a new subfolder for
+  them; the Spanish ones stay; ids in the local memory note): the stage-1 film (the film of 2026-12-05 with
+  its words in English: the head and numbers of that day), and the three stage-2 films scene by scene (brain
+  map, cells view, camera and room). Frames looked at before uploading. Lives: nothing new whole (hunt45: 14
+  running, 6 to start; sheet64: 3 of 6 started; sim-to-sim's MuJoCo side in its second adult; size5 and the
+  Isaac side wait for memory). 3.7 GB available while the films rendered.
 
