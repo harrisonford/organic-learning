@@ -6864,7 +6864,7 @@ Still Kris's own:
   running, 6 to start; sheet64: 3 of 6 started; sim-to-sim's MuJoCo side in its second adult; size5 and the
   Isaac side wait for memory). 3.7 GB available while the films rendered.
 
-- 2026-12-13 11:48 **The worm's cue in the hunter's world checked first** (docs/RESEARCH_CONNECTOME.md, stated 11:5x
+- 2026-12-13 11:48 **The worm's cue in the hunter's world checked first** (docs/RESEARCH_CONNECTOME.md, stated 11:45
   before the run and read after; out/tmp/worm_cue_check2.py, `organic-wormcue2`, ended): the scalar exists
   (loudness rises as the head nears a buzzing prey: 7 dB from 2 m to 0.5 m with the prey at the side, 4 dB
   facing it, said 6; a bout's advance rises in 13 of 13), a turn moves it more than an advance and points
