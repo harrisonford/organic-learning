@@ -346,7 +346,7 @@ learned read-out than to the worm's own way out to its muscles. Their numbers st
 now named so ("read-out from every cell"). **Mended**: `readout="reach"` (the default from now; `NET_READOUT=all`
 is the first twelve lives' way): the lesson changes only synapses that are in the map.
 
-### The baseline at the worm head's coarseness: it is already in the lives run (07:40; nothing new run)
+### The baseline at the worm head's coarseness: it is already in the lives run (07:35; nothing new run)
 
 Section 7's "next" asked for a baseline given the same six sectors, to tell coarseness from wiring. Two sets of
 lives already answer it, and are set side by side here instead of running a third:

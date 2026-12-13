@@ -6801,3 +6801,9 @@ Still Kris's own:
   seed 28 (four; seeds 26 and 27 whole, not read until all three are), sheet64 seed 120 (two), the large
   lives (six). 5 to 6 GB available. **Next:** read net2 when seed 28 is whole; hunt45 and sheet64 as they end;
   then the real rooms and the second renderer on the pain-on head (to state), the worm's version (b).
+- 2026-12-13 07:36 *The worm line's baseline at equal coarseness* is set down from lives already run
+  (docs/RESEARCH_CONNECTOME.md, before "The four wirings again"): the sensed cells straight onto the read-out
+  (the first `none` control) and our own 64-unit head are both at their controls; so the wired heads' 0.16 to
+  0.28 with a free read-out came from a network's mixing, of any wiring. No new lives for it. Later worm lives
+  (version b) run with `RANGE=1` like the rest of stage 1 (the lives so far have `JOINT=1` only: said).
+
