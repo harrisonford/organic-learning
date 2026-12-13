@@ -6824,4 +6824,10 @@ Still Kris's own:
   check of the worm's steering (klinotaxis; an agent with generic queries, no writes) is out; its report goes
   into docs/RESEARCH_CONNECTOME.md before the worm's own cue is designed. The second renderer (Isaac, 6.8 GB)
   waits for the real rooms to end. **Next:** hunt45 and sheet64 reads as they end; size5; the worm cue's design.
+- 2026-12-13 09:01 **How the worm steers, at its sources, and the worm's own cue designed** (docs/RESEARCH_CONNECTOME.md
+  section 9; nothing built): temporal comparison within the head's swing, cells of rise and of fall, the
+  change read against the swing's phase; the two sides pooled at the midline. The design: a swing of the
+  ears' mount, one sense of loudness through rise and fall cells, the lesson as it is. **First step, before
+  any build:** check on the simulated room that loudness at the two ears together changes with the mount's
+  angle to a voice; if not, the design stops there.
 

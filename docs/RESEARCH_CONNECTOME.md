@@ -426,3 +426,55 @@ cells), and the lesson as it is; the question becomes whether the worm's wiring 
 a turn, where a rewired one does not. Version (b) (synapses between the cells learning) waits behind that.
 Later worm lives run with `RANGE=1` like the rest of stage 1.
 
+## 9. How the worm steers, checked at the sources (2026-12-13 09:00; an agent with generic queries; [FT] full text read, [A] abstract only, [2nd] second-hand)
+
+- **In time, not by side.** Pierce-Shimomura, Morse & Lockery 1999, J Neurosci 19:9557 [FT]: turns ("pirouettes")
+  begin by how the concentration changes in time, not by its level; comparing the two amphids is called
+  unlikely, the amphids being 8 micrometres apart (Ward et al. 1975 [2nd]). Iino & Yoshida 2009, J Neurosci
+  29:5370 [FT]: beside that, a gradual curving toward the side where there is more ("weathervane"); the worm
+  needs only one ASE for it; how the sideways gradient is sensed is left open, most likely the change of
+  concentration within each swing of the head. No source reports a comparison of left against right.
+- **Cells of rise and cells of fall.** Suzuki et al. 2008, Nature 454:114 [FT]: ASEL answers a rise of salt, ASER
+  a fall, both briefly; ASEL lengthens runs, ASER calls turns. Chalasani et al. 2007, Nature 450:63 [A]: AWC
+  answers the removal of an odour, exciting AIB and inhibiting AIY. Kato et al. 2014, Neuron 81:616 [FT]: AWC's
+  filter peaks at 0.9 s and is half gone 1.5 s later; it follows a flicker of 0.5 Hz. Thiele et al. 2009,
+  J Neurosci 29:11904 [A]: ADF a further cell of rise, ASH of fall. (The decay of ASE in seconds: not found.)
+- **The change is read against where the head is in its swing.** Kocabas et al. 2012, Nature 490:273 [FT]:
+  exciting AIY only while the head is bent to one side turns the worm to that side (so too AWC, AIZ, SMB, RME).
+  Hendricks et al. 2012, Nature 487:99 [FT]: RIA's two axon compartments carry the head's ventral and dorsal
+  bends (from SMD), added to what is sensed. Liu et al. 2018, Neuron 97:390 [A, part FT]: in RIA the sensed
+  signal (by AIY) suppresses the motor one, and the imbalance steers. Matsumoto et al. 2024, PNAS
+  121:e2310735121 [FT]: a fall of salt during a ventral bend excites SMBD, which works against that bend; RIA
+  is not needed for salt. Models: Izquierdo & Lockery 2010, J Neurosci 30:12908 [FT] (cells of rise and fall and
+  two neck motor neurons suffice; the bias is a sinusoid of the swing's phase at which the change comes);
+  Izquierdo & Beer 2013, PLoS Comput Biol 9:e1002890 [FT] (from the map: ASE, AIY, AIZ, SMB; a model).
+- **The swing.** One cycle of crawling 4.2 s on agar (Izquierdo & Lockery [FT]); the head near 0.5 Hz while
+  steering (Liu 2018 [FT]); 0.36 Hz (Karbowski et al. 2006, J Theor Biol 242:652; read through an extraction,
+  to check). No measurement of the nose's excursion found.
+- **The two sides pooled.** AIY, AIZ and AIA each meet their partner of the other side at the midline by a gap
+  junction (White et al. 1986, by WormAtlas's pages; the paper not opened); no physiology of how strong. It
+  fits what section 7's repeat found on the map (the two sides arrive as one), and is not a test of it.
+
+### The worm's own cue: a design, nothing built (09:00)
+
+What the repeat says is that we asked the worm's wiring a question its animal answers another way. The way
+the animal answers it, in our head's terms:
+- *A swing* (given, as the worm's is by its motor circuit): the mount that carries the ears goes left and right
+  with a period of the animal's (2 to 4 s), a small arc. The head-motor cells of the side the mount is bent to
+  are driven by the bend (the worm's SMD and their report in RIA).
+- *One sense of loudness, not two sides* (given): how loud it is at the ears together, as the swing moves
+  them; its rise drives the worm's cells of rise (ASEL, ADF), its fall the cells of fall (ASER, AWC, ASH), each
+  through the measured filter (peak 0.9 s, half gone in 1.5 s).
+- *Command out and lesson*: as they are (the 82 cells; what a movement left undone teaches the active
+  synapses).
+- *The question*: whether the worm's wiring turns "it got louder while I was bent left" into a turn left, at
+  birth or after the lesson, where a rewired graph and the cells with no connections do not; read in the dark
+  against the control, and by the born commands with the swing's two halves driven apart.
+- *What must be settled before building*: (1) whether loudness at our two ears together changes enough with
+  the mount's angle to be a cue at all (our ears were made to differ by side; a check on the simulated room
+  before anything: loudness against the mount's angle to a voice); (2) the swing fights the head's own neck
+  movements and its steadying reflex: where it enters (my proposal: on the neck's command, the reflex left as
+  it is, so the eye stays on its place while the ears sweep, as the worm's nose sweeps while its body goes
+  on); (3) the swing is new for every wiring and for the baseline too: the baseline with the swing is the
+  fair row. Stated when built; if (1) shows no cue, the design stops there and that is said.
+
