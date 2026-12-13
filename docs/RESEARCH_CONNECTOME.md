@@ -426,7 +426,7 @@ cells), and the lesson as it is; the question becomes whether the worm's wiring 
 a turn, where a rewired one does not. Version (b) (synapses between the cells learning) waits behind that.
 Later worm lives run with `RANGE=1` like the rest of stage 1.
 
-## 9. How the worm steers, checked at the sources (2026-12-13 09:00; an agent with generic queries; [FT] full text read, [A] abstract only, [2nd] second-hand)
+## 9. How the worm steers, checked at the sources (2026-12-13 08:48; an agent with generic queries; [FT] full text read, [A] abstract only, [2nd] second-hand)
 
 - **In time, not by side.** Pierce-Shimomura, Morse & Lockery 1999, J Neurosci 19:9557 [FT]: turns ("pirouettes")
   begin by how the concentration changes in time, not by its level; comparing the two amphids is called
@@ -455,7 +455,7 @@ Later worm lives run with `RANGE=1` like the rest of stage 1.
   junction (White et al. 1986, by WormAtlas's pages; the paper not opened); no physiology of how strong. It
   fits what section 7's repeat found on the map (the two sides arrive as one), and is not a test of it.
 
-### The worm's own cue: a design, nothing built (09:00)
+### The worm's own cue: a design, nothing built (08:48)
 
 What the repeat says is that we asked the worm's wiring a question its animal answers another way. The way
 the animal answers it, in our head's terms:
