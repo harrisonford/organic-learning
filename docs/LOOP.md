@@ -6950,3 +6950,9 @@ Still Kris's own:
   name (four of its lives were started and run on) and `organic-size5-go2` (out/tmp/size5_go2.sh) starts
   the other fourteen once the Isaac exam has started and ended. By the units' memory, 9.5 GB need
   convergence's six (ending about 18:30), the sheet's six and the six big lives to end or nearly.
+- 2026-12-13 17:01 **The web films as Kris asked this afternoon are done and delivered**: one stretch each of the trained
+  model (16.2 s), no sentences, the units aside named "eye model and reflex"; four films, four posters and
+  one README.txt in the web films' folder, the earlier version there trashed at his word; docs/media/ and
+  the README carry the same films (WebP and MP4). Frames of all four looked at. Nothing of the films' work
+  is running. Next: the reads as lives end (hunt45's standing world about 18:30; sheet64; sim-to-sim's last
+  adult), the Isaac side when 9.5 GB are available.

@@ -13,14 +13,15 @@ claimed, entry by entry: [docs/PUBLISH.md](docs/PUBLISH.md). The numbers: [docs/
 
 ### Stage 1 · A head that learns to find a voice
 
-<p align="center"><img src="docs/media/stage1_voice_tracking.webp" width="800" alt="What the robot's camera sees, its cells beside it and the room from above: at birth it does not turn to the voice that speaks; after one hour of life its gaze goes to whoever speaks"></p>
+<p align="center"><img src="docs/media/stage1_voice_tracking.webp" width="800" alt="What the robot's camera sees, its cells beside it and the room from above: after one hour of life its gaze goes to whoever speaks"></p>
 
 244 cells, 1,316 learned connections, no labels, no reward, no backpropagation. At birth the head cannot tell where
 a voice comes from. After one hour of living with its eyes and ears, **in the dark it looks at the voice that is
 speaking 38% of the time** (median of ten lives, 32 to 45%), against 7% when its ears hear another room. What it
-sees taught its ears where sounds are. The film shows it with eyes and ears (ten lives: on the speaker 13% of the
-time at birth, 41% after the hour): the main picture is what its camera sees, with its gaze as the cream ring and
-the speaker in red; every point beside it is one cell with its recorded activity; the stretch shown is a good one
+sees taught its ears where sounds are. The film shows the head after its hour, with eyes and ears (ten lives: on
+the speaker 13% of the time at birth, 41% after the hour): the main picture is what its camera sees, with its gaze
+as the cream ring and the speaker in red; every point beside it is one cell with its recorded activity, the lines
+are the connections it learned; the stretch shown is a good one
 ([film](docs/media/stage1_voice_tracking.mp4), [how it was made](docs/PUBLISH.md)).
 
 ### Sensory adaptability
@@ -51,13 +52,13 @@ ten has a poor childhood and stays low (the small dots).
 
 ### Stage 2 · A hunter that learns when to strike
 
-<p align="center"><img src="docs/media/stage2_hunt_behaviour.webp" width="800" alt="What the hunter's camera sees, its cells beside it and the room from above: at first it strikes from too far; four hours of hunting later it waits until the prey is in reach, then strikes"></p>
+<p align="center"><img src="docs/media/stage2_hunt_behaviour.webp" width="800" alt="What the hunter's camera sees, its cells beside it and the room from above: after four hours of hunting it waits until the prey is in reach, then strikes"></p>
 
 The same head on a body that advances in bouts, with two eyes, hunger and a strike. 458 cells. In its first hunt it
 strikes from metres away and catches nothing. Over four hours of hunting, the synapses from its distance cells onto
 its strike cell change: **strikes a minute fall from 6.6 to 1.8, the share of strikes that catch rises from 4% to
-43%, prey caught a minute from 0.25 to 0.75** (ten hunters, medians, prey that flees). In progress, one mechanism
-at a time ([film](docs/media/stage2_hunt_behaviour.mp4), [record](docs/RESEARCH_LADDER_PREY.md)).
+43%, prey caught a minute from 0.25 to 0.75** (ten hunters, medians, prey that flees). The film shows the hunter
+with what those four hours taught its strike. In progress, one mechanism at a time ([film](docs/media/stage2_hunt_behaviour.mp4), [record](docs/RESEARCH_LADDER_PREY.md)).
 
 ### Also read, including what did not work
 

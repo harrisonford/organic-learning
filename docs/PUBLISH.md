@@ -1726,3 +1726,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   reflex"). The films carry no statement any more, only the parts' names; what was a line on the picture is
   now only in out/web_videos/v3/README.txt, for whoever writes the page's text, with the same backing as the
   entry above. `WEB_WORDS=1` draws the lines again.
+- 2026-12-13 17:01 **The web films, fourth version: one stretch each, the trained model at work** (Kris: no need to
+  show how badly it does unborn and then how well after x time; one film that shows it working is enough).
+  16.2 s each: stage 1 is the adult of life 110 with eyes and ears in room 9002 (on the speaker 0.86 of the
+  fifteen seconds shown, 0.48 of the minute recorded); stage 2 is the hunter with the strike's synapses of
+  its four-hour life, closing from 1.6 m to 0.53 m and catching with its one strike (one of its three
+  catches in four minutes recorded). No sentence on the picture. **To be said beside them** (it is in
+  out/web_videos/v3/README.txt and in the repo's README): the stretches are chosen; the numbers of the ten
+  lives; the camera's picture is drawn finer than the eye gets it; the outlines are not the animals' wiring.
+  **Not to be said**: that the films show learning; they show its result.
