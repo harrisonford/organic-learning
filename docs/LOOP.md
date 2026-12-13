@@ -6667,3 +6667,18 @@ Still Kris's own:
   met); docs/START_HERE.md's command and docs/PUBLISH.md updated. Worm lives: started as room allows
   (out/tmp/net1_go.log). **Next:** the reader for the worm lives; the sim-to-sim exam when memory allows; later
   the decoy world run again on the new standard.
+- 2026-12-13 00:31 **Web films** (Kris passed the web agent's brief): two pieces, each wide and square, with poster
+  and a .txt of what backs each statement, in out/web_videos/ (not in git) and the team Drive's new folder
+  "Videos para la web". Stage 1 on the worm's outline with the pain-on head (pain4_learned_s74, born and adult,
+  exam room 9743, camera dark); stage 2 on the larva's outline (hunter prey3f_s7, the strike's synapses at the
+  start and after its four hours, room 9871). New: experiments/web_capture.py (records real runs),
+  experiments/web_render.py (draws them; the cut in out/web_videos/work/cuts.json). **A slip found and mended
+  before any film**: my first stage-1 captures kept only where the walking voices stood at the end of a run, so
+  the adult seemed to score at its control; with the exam's own measure it scores as in its life (0.29 to 0.44
+  across rooms). docs/PUBLISH.md has the entry the films' statements rest on. **Kris, 2026-12-12 23:45**: the
+  pain circuit stays ON in stage 1 (`RANGE=1` standard from now; re-running stage-1 results is fine) and the
+  open zebrafish sources are to be used where they are open (hindbrain wiring, mapzebrain, the 2025 CLEM
+  volume; the gated whole-brain draft is his call). **Queue, front:** read the twelve worm-head lives
+  (out/tmp/read_net1.py); stage-1 standard with RANGE=1: plan the re-runs (ten pain-on lives exist: use them as
+  the standard's rows, then the sizes and the rest); verify the open zebrafish sources directly and say what
+  can be built from each; the sheet's adults living on; the large heads; sim-to-sim.

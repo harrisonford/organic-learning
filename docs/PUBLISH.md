@@ -1612,3 +1612,23 @@ organic learner behaves and what each part does, measured honestly, not a score.
   checks' 0.37 is not to be quoted. **Decided**: both join the standard set as real mechanisms from their
   source, by the standing rule and not by the statements. The standard's numbers: 202.5 (honest buzz, nothing
   flees), 187 (the prey flees); 183 among decoys was measured on the standard of before.
+
+- **2026-12-13 00:31: the web films (out/web_videos/; experiments/web_capture.py, web_render.py) and the numbers
+  they rest on.** *Stage 1, the pain circuit on* (ten lives of the standard head with its joint felt and its
+  range learned, `RANGE=1`, logs out/bench/orient_gaze_pain4_learned_s70..79.log, read today): camera dark,
+  gaze within 15 degrees of the sounding voice **0.34 to 0.44 of the time it sounds (median 0.38) against 0.07
+  to 0.12** with the ears of another room; the range the eye covers alone ends at 20 to 24 degrees; the neck
+  fatigued 0.00 to 0.11 of the time. At birth the direction cells' synapses onto the map are all zero (the
+  code), and in the film's run the newborn makes no eye movement called by sound. **May be said**: a head born
+  unable to tell where a voice comes from finds it in the dark after one hour of life. **With its limits**: it
+  is on the voice a third to nearly a half of the time, not always; the film shows its best fifteen seconds in
+  one room (0.98) of two minutes in which it scored 0.30, and says so in its .txt. *Stage 2, what four hours
+  teach the strike* (section 146's lives, kind flee_hold, ten adults, the two-minute exams at the start and
+  after 240 minutes, medians): **strikes a minute 6.6 then 1.8; strikes that catch 0.04 then 0.43; prey a
+  minute 0.25 then 0.75**; the strike's synapses from 0.5 on all 22 distance cells to the floor (0.05) on the
+  far cells and 0.4 to 0.8 on the cells for 0.57 m and nearer. **May be said**: at the start of its four hours
+  the hunter strikes from too far; after them it strikes when the prey is in reach. **With its limits**: the
+  film's second hunter is the hour-old kept hunter carrying only the strike's synapses of its four-hour life;
+  the exams are two minutes each. **Not to be said**: that either head is the animal's wiring (the outlines of
+  the worm and of the larva place our units by function); that the hunter always catches (in the 240 seconds
+  recorded the learned hunter caught three prey, the young one one).
