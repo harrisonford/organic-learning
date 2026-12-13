@@ -36,3 +36,52 @@ do not have and we do: a body in a room, and learning by local rules on top of t
    which is the larger piece of work. One Isaac instance at a time, the GPU's temperature watched.
 4. *The zebrafish:* only if a neuron-by-neuron map is openly available (the survey says); otherwise skipped
    and said so.
+
+## 3. What can be had openly (survey of 2026-12-12, an agent with generic queries; unverified items said so)
+
+- **The worm: yes.** `cect` (OpenWorm's ConnectomeToolbox, MIT, on PyPI, no registration) carries Cook et al.
+  2019 (both sexes, with the muscles), Witvliet et al. 2021 (eight brains from birth to adult; the brain only:
+  161 neurons at birth, 180 adult), White 1986, Varshney 2011, the transmitter atlas (Wang et al. 2024, CC BY)
+  and the measured signal propagation (Randi et al. 2023). A synapse's *sign* exists only as a prediction
+  (transmitter and receptors: Fenyves et al. 2020, CC BY, 73 % of synapses predicted) or as measured propagation
+  (Randi). No whole-animal wiring at birth was found. The data files' own licences are mostly unstated.
+- **The zebrafish larva: no.** The first whole-brain neuron-by-neuron draft (about 140,000 neurons) is behind a
+  sign-up form, may not be passed on, and is embargoed until 1 December 2027; another whole brain is open only
+  to look at (no graph to download); what is open are a few regional circuits (some 3,000 brainstem neurons)
+  and region-to-region atlases. By our rule (no sign-up, no gated data) **the zebrafish is skipped**, as Kris
+  said, and the paper says why.
+- **Has anyone taught a connectome by local rules on a control task?** The survey found none: every study with
+  learning on top of a mapped wiring used backpropagation, reinforcement learning or evolutionary search. On
+  whether the wiring itself helps the evidence is mixed: a whole-fly-brain policy on a simulated fly did better
+  with the true graph than with a degree-preserving rewiring or a random graph (Jin et al. 2026, a preprint);
+  a worm model's locomotion degraded when synapses were shuffled (Zhao et al. 2024); another preprint argues a
+  random recurrent network would do as well. *The controls to copy:* the same graph rewired keeping every
+  cell's number of connections, and a random graph of the same size.
+- **Simulator to simulator** (for section 2, step 3): the usual measures are success and tracking error in the
+  second simulator with learning off (He et al. 2025: 100 % kept in one simulator, 94 and 83 % in another);
+  what differs between engines: contact and friction, reflected inertia and damping, the actuator's model,
+  substeps, joint order (Isaac Lab's own guide; Erez, Tassa & Todorov 2015).
+
+## 4. The worm's wiring in hand (2026-12-12 21:15)
+
+`experiments/connectome_extract_worm.py` (the toolbox in its own environment, out/venvs/cect, so nothing the
+lives import is touched) writes the adult hermaphrodite of Cook et al. 2019 as plain arrays
+(out/data/connectome/celegans_cook2019_herm.npz and .json; not in git). Read from it:
+- 473 cells: 302 neurons (280 outside the pharynx: **83 sensory, 81 interneurons, 116 motor**), muscles and
+  others. Among the 280: **3,565 chemical connections** (20,267 by the map's weight) and **1,059 pairs joined by
+  gap junctions**.
+- **The head's muscles come in four quadrants** (dorsal left, dorsal right, ventral left, ventral right), and
+  the neurons that drive them keep to their quadrants: SMB (58, 58, 53 on one quadrant each), SMD, RMD, RME,
+  URA, RIV, SIA, SIB, and the IL1 sensory neurons, which reach the muscles directly. Four quadrants are two
+  axes: dorsal against ventral, left against right. *That is a neck*: tilt and pan.
+- The worm has neither eyes nor ears. Its nose carries sensory neurons in the same four- and six-fold
+  arrangement round the head (IL1, IL2, OLQ, CEP, URY and others), and paired left and right ones (the
+  amphids).
+*The one thing to give, and to decide with care before anything runs:* which of our senses go onto which
+sensory neurons. A first proposal, not yet settled: what the camera sees to change in each sector round the
+gaze (up-left, up-right, left, right, down-left, down-right) onto the nose neurons of that sector; what the
+ears give, left against right, onto the left and right amphid pairs; the pan motor from the right quadrants
+against the left, the tilt from the dorsal against the ventral; the eye's motors the same way from a second
+copy of the read-out, or the eye left as it is (to be decided). Signs from the transmitter prediction,
+strengths from the map's counts times one number. This goes to the neuroscience guide of the team before the
+lives.

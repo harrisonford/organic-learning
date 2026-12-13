@@ -6617,3 +6617,13 @@ Still Kris's own:
   read the six sheet lives; the survey into RESEARCH_CONNECTOME.md and the mapping of senses and motors onto
   the worm's neurons; the sim-to-sim exam of kept adults (MuJoCo adults examined in Isaac); read 146; the long
   lives of large heads as they reach their ages.
+- 2026-12-12 21:15 **The survey of open connectome data is in; the worm's wiring is in hand.** docs/RESEARCH_CONNECTOME.md
+  sections 3 and 4: the worm is open (`cect`, MIT; installed in its own environment out/venvs/cect so the
+  project's is untouched; `experiments/connectome_extract_worm.py` writes Cook et al. 2019's adult hermaphrodite
+  to out/data/connectome/): 280 neurons outside the pharynx (83 sensory, 81 inter, 116 motor), 3,565 chemical
+  connections, 1,059 gap-junction pairs; the head's muscles in four quadrants driven by SMB, SMD, RMD, RME, URA,
+  RIV, SIA, SIB: two axes, a neck. **The zebrafish is skipped** (the whole-brain map needs a sign-up and is
+  embargoed to December 2027). No study was found that teaches a connectome by local rules on a control task.
+  Next: settle which senses go onto which sensory neurons (a proposal is written; for the neuroscience guide),
+  signs from the transmitter prediction, then the build with its controls (rewired keeping degrees; random).
+  Sheet lives: six running, no cell born yet in the first minutes' reports. 146: six lives left.
