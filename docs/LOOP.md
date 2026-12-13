@@ -6830,4 +6830,10 @@ Still Kris's own:
   ears' mount, one sense of loudness through rise and fall cells, the lesson as it is. **First step, before
   any build:** check on the simulated room that loudness at the two ears together changes with the mount's
   angle to a voice; if not, the design stops there.
+- 2026-12-13 09:29 **Sim-to-sim stated and its MuJoCo side started** (Kris asked for its state; docs/RESEARCH_SIM2SIM.md;
+  experiments/sim2sim_exam.py): the ten pain-on adults raised in MuJoCo examined in the room Isaac draws,
+  learning off; what differs is the picture only (sound and the head's movement are our code in both; no
+  engine's physics moves the head yet: said). `organic-s2s-mujoco` (the check) runs now; `organic-s2s-go`
+  starts `organic-s2s-isaac` when 9.5 GB are available (cap 7.5 GB, one instance) and then the real-room lives
+  (`organic-real5`); the waiting launcher `organic-real5-go` was stopped by its name, nothing lost.
 

@@ -602,7 +602,9 @@ a smoke life of one recording ran whole, the range moving from 15.0). Ten lives,
 seed here names which forty recordings are lived in and which eight examine, and the earlier read showed a
 life's score goes with its seed: so each life is set beside its own earlier twin), one after another under
 4.5 GB (`organic-real5`, out/tmp/real5.sh, logs out/bench/orient_gaze_starss_std5_s0..9.log; started by
-`organic-real5-go` when the other launchers have ended and 7 GB are available; some three hours a life).
+`organic-real5-go` when the other launchers have ended and 7 GB are available; some three hours a life;
+*09:28: that launcher was stopped before it started anything and `organic-s2s-go` starts these lives instead,
+after the sim-to-sim examination in Isaac, which takes the first room in memory: docs/RESEARCH_SIM2SIM.md*).
 *Stated:* (1) camera dark above its control in at least nine of ten and above twice its control in at least
 seven (the lives without the joint: ten and eight; mean 0.33 against 0.09); (2) the mean in the dark within
 0.05 of 0.33, and a life within 0.10 of its twin of the same seed in at least seven of ten; (3) the two weak
