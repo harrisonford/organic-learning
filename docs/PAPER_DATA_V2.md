@@ -543,7 +543,7 @@ RANGE=1`.** What exists on it and what is run again, in this order:
 | after 10 min | 0.02 | 0.03 | 0.04 | 0.02 | 0.02 | 0.02 | 0.02 | 0.03 | 0.05 | 0.02 | 0.02 |
 | after 30 min | 0.02 | 0.02 | 0.03 | 0.03 | 0.02 | 0.02 | 0.02 | 0.02 | 0.04 | 0.02 | 0.02 |
 | after 60 min | 0.26 | 0.30 | 0.03 | 0.38 | 0.03 | 0.03 | 0.03 | 0.39 | 0.28 | 0.37 | 0.27 |
-| after 120 min | 0.39 | 0.38 | 0.44 | 0.43 | 0.39 | 0.39 | 0.43 | 0.40 | 0.37 | 0.45 | 0.40 |
+| after 120 min | 0.39 | 0.38 | 0.44 | 0.43 | 0.39 | 0.39 | 0.43 | 0.40 | 0.37 | 0.45 | 0.39 |
 | range learned (degrees) | 24.0 | 23.7 | 23.8 | 23.8 | 24.0 | 24.0 | 24.0 | 24.0 | 23.8 | 24.0 | 24.0 |
 | neck fatigued (share of the time) | 0.106 | 0.015 | 0.018 | 0.090 | 0.092 | 0.105 | 0.052 | 0.002 | 0.043 | 0.047 | 0.050 |
 
@@ -554,7 +554,7 @@ Against the statements:
   twenty: what may be said is "fatigued a tenth of the time or less in every life, under a twentieth in half",
   not "almost never fatigued". Aching: 0.00 to 0.02 of the time.
 - (c) **holds**: at once under 0.10 in ten of ten (0.02 to 0.05); back at 0.30 or more by 120 minutes in ten of
-  ten (0.37 to 0.45, median 0.40, where the same lives were at 0.38 before the swap). At 60 minutes six of ten
+  ten (0.37 to 0.45, median 0.39, where the same lives were at 0.38 before the swap). At 60 minutes six of ten
   are back at 0.26 or more and four are still at 0.03: as on the fixed-range head (0.02 to 0.36 at 60 minutes),
   a life is either still wrong or already back, and the hour is where the ten lives divide.
 - (d) *read*: the range ends at 23.7 to 24.0 degrees in every life (the end of the orbit's free travel, as in
@@ -565,7 +565,7 @@ Against the statements:
   life (positive in the six that are back, -0.47 to -0.62 in the four that are not).
 
 **What this changes.** The paper's headline numbers stand on the pain-on head: dark 0.38 (median of ten; the
-fixed-range ten 0.38 too), the swap back in ten of ten by 120 minutes at 0.40. So the standard head of the
+fixed-range ten 0.38 too), the swap back in ten of ten by 120 minutes at 0.39. So the standard head of the
 paper can be the one that feels its joint and learns its range, with no change of the abstract's numbers; the
 fixed range becomes the knob's other setting. Still to run on the pain-on head before the text says "all
 results": the 13 sizes, the real rooms, the second renderer (item 3).

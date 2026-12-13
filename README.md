@@ -6,7 +6,70 @@ which abilities appear, at what size, and whether they hold outside the conditio
 
 **New here, or an agent working for someone who is? Read [docs/START_HERE.md](docs/START_HERE.md) first.**
 
-## Where it stands (2026-12-08)
+## Results
+
+Everything below is simulation, read from lives that were stated before they were run. What may and may not be
+claimed, entry by entry: [docs/PUBLISH.md](docs/PUBLISH.md). The numbers: [docs/PAPER_DATA_V2.md](docs/PAPER_DATA_V2.md).
+
+### Stage 1 · A head that learns to find a voice
+
+<p align="center"><img src="docs/media/stage1_head.gif" width="800" alt="The head's 244 cells lighting up: at birth it cannot tell where a voice comes from; after one hour of life, in the dark, its gaze goes to the voice"></p>
+
+244 cells, 1,316 learned connections, no labels, no reward, no backpropagation. At birth the head cannot tell where
+a voice comes from. After one hour of living with its eyes and ears, **in the dark it looks at the voice that is
+speaking 38% of the time** (median of ten lives, 32 to 45%), against 7% when its ears hear another room. What it
+sees taught its ears where sounds are. Every point in the film is one cell with its recorded activity; the stretch
+shown is a good one ([film](docs/media/stage1_head.mp4), [how it was made](docs/PUBLISH.md)).
+
+### Sensory adaptability
+
+<p align="center"><img src="docs/media/fig_adaptability.png" width="800" alt="Time looking at the voice before and after the left and right ears are swapped: this head falls to 3% and is back at 39% two hours later; the classical controller stays at 3%"></p>
+
+**The hearing swap.** After its hour of life, the head's left and right ears are exchanged: every sound now seems
+to come from the opposite side. At once it looks at the voice 3% of the time, less than with no cue at all,
+because it turns the wrong way. Nothing is reset and nothing is told to it. It goes on living, its eyes keep
+showing it where the voices really are, and its sound map is rewritten: half an hour later it is still wrong,
+after an hour six lives of ten are back, and **after two hours all ten are back at 39%**, where they were before
+the swap (38%). The classical controller (the direction of a sound computed from the cross-correlation of the two
+ears) is a little better before the swap (45%) and stays at 3% after it for good: nothing in it learns.
+Ten lives of the standard head; the controller's numbers were measured in the rooms of ten earlier lives.
+
+### Convergence of behaviour with scale
+
+<p align="center"><img src="docs/media/fig_scale.png" width="800" alt="Time looking at the voice in the dark against the number of units, from 64 to 6,004: the ability appears between 64 and 84 units and settles near 37 to 42%, under the classical controller's 46%"></p>
+
+**The same rules at nine sizes, from 64 to 6,004 units.** With 64 units the head does not orient by ear (10%, the
+level of no cue). With 84 it does (29%). From 108 units up the behaviour settles at one level, 33 to 37%, and
+more units do not change it: a head seventy times larger converges on the same behaviour. The two largest
+heads need a longer childhood to get there: after the same one hour they are at 14 and 15%; after 4.5 and 5 hours
+of life they are at 43 and 42%. **The reference is the classical controller**, engineered for exactly this problem
+and learning nothing: 46% in the same rooms. The head, given none of that engineering, reaches four fifths of
+it or more, and unlike it can relearn (above). Ten lives a size, three for the two largest; at most sizes one life in
+ten has a poor childhood and stays low (the small dots).
+
+### Stage 2 · A hunter that learns when to strike
+
+<p align="center"><img src="docs/media/stage2_hunter.gif" width="800" alt="The hunter's 458 cells on the outline of a larval zebrafish's brain: at first it strikes from too far; four hours of hunting later it waits until the prey is in reach, then strikes"></p>
+
+The same head on a body that advances in bouts, with two eyes, hunger and a strike. 458 cells. In its first hunt it
+strikes from metres away and catches nothing. Over four hours of hunting, the synapses from its distance cells onto
+its strike cell change: **strikes a minute fall from 6.6 to 1.8, the share of strikes that catch rises from 4% to
+43%, prey caught a minute from 0.25 to 0.75** (ten hunters, medians, prey that flees). In progress, one mechanism
+at a time ([film](docs/media/stage2_hunter.mp4), [record](docs/RESEARCH_LADDER_PREY.md)).
+
+### Also read, including what did not work
+
+- **A map that grows.** A head born with 24 of its map's 160 sites, growing the rest by local rules of birth and
+  death, is slower at first and two to four hours later orients by ear as its twin born whole does, with a
+  quarter of the map (three lives; [record](docs/RESEARCH_NEUROGENESIS.md)).
+- **The worm's wiring as a contrast.** The same head wired as the 280 mapped neurons of *C. elegans* orients by
+  sight as any other wiring does, and does not learn to turn to a sound by which ear is louder: its wiring pools
+  the two sides before they reach the head's muscles, as the animal, which steers by change in time, would have it
+  ([record](docs/RESEARCH_CONNECTOME.md)).
+- The outlines in the films (the worm, the larval zebrafish) place our cells by function; they are not those
+  animals' wiring.
+
+## Where it stands (2026-12-13)
 
 | stage | what it is | state |
 |---|---|---|

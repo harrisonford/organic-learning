@@ -6790,7 +6790,7 @@ Still Kris's own:
   healthy, 5.7 GB available.
 - 2026-12-13 07:36 **std5 read: the pain-on standard head on ten lives with the swap** (docs/PAPER_DATA_V2.md "Read
   2026-12-13 07:33"; docs/PUBLISH.md): dark 0.32 to 0.45 (median 0.38, controls 0.05 to 0.10), the swap at once
-  0.02 to 0.05 and back in ten of ten by 120 minutes (median 0.40; six of ten by 60); statements (a) and (c)
+  0.02 to 0.05 and back in ten of ten by 120 minutes (median 0.39; six of ten by 60); statements (a) and (c)
   hold, **(b) fails by one life** (fatigued under 0.05 in five of ten, the mark six: "almost never fatigued" is
   not to be said), (d) read (range 23.7 to 24.0 in every life; the eye map's slope rises to 1.09 to 1.13 after
   two hours more: to watch). The paper's text is **not** changed yet: it changes in one piece when the sizes,
@@ -6851,4 +6851,10 @@ Still Kris's own:
   {brain,arch,plain}_en.mp4; `organic-film7`: the stage-1 film, pieces in out/film/assets_en, `FILM_CURVES`
   holds the learning chart to the lives of 2026-12-05). To do when they end: look at frames, upload to the
   team folder beside the Spanish ones (nothing trashed), tell Kris.
+- 2026-12-13 10:37 **README with results** (Kris: great results up front, the films with English words, charts as on
+  the web page but with direct titles: "Sensory adaptability" with the hearing swap explained under it,
+  "Convergence of behaviour with scale" with the classical controller as its reference; he tells the web
+  agent to follow). README.md's new "Results" section; docs/media/ holds the two web films as GIF and MP4,
+  the two charts and the script that draws them (fig_readme.py). docs/PUBLISH.md has the entry. The English
+  re-renders of the team's films are still running (`organic-film6`, `organic-film7`).
 

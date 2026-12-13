@@ -1661,7 +1661,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   head that feels its joint and learns the range where its neck follows orients by ear as the fixed-range head
   does: camera dark 0.32 to 0.45 in ten lives of ten (median 0.38; controls 0.05 to 0.10); with the ears
   swapped it is at 0.02 to 0.05 at once, still there at 30 minutes, back in six of ten at 60 minutes and in ten
-  of ten at 120 (0.37 to 0.45, median 0.40); the sound map's agreement with the eye turns from 0.60 to 0.81 to
+  of ten at 120 (0.37 to 0.45, median 0.39); the sound map's agreement with the eye turns from 0.60 to 0.81 to
   -0.40 to -0.67 and back to 0.57 to 0.80. **With its limits**: the range ends at the end of the orbit's free
   travel (23.7 to 24.0 degrees) in every life, a drift to a stop and not a balance; the neck is fatigued up to a
   tenth of the time (under a twentieth in five of ten; stated six, failed by one life): "almost never
@@ -1682,4 +1682,19 @@ organic learner behaves and what each part does, measured honestly, not a score.
   a random one in general (it was asked a question its animal does not answer that way), nor the first twelve
   lives' "learns to orient in the dark at half the baseline" as a property of the worm's wiring (that was the
   free read-out).
+
+- **2026-12-13 10:37: the README's results (Kris: the films with English words and the charts, direct titles; the
+  web pages follow it).** README.md now opens with: the stage-1 film and "in the dark it looks at the voice 38%
+  of the time (median of ten lives, 32 to 45%) against 7%" (the ten `std5` lives); **"Sensory adaptability"**
+  (docs/media/fig_adaptability.png: the hearing swap on those ten lives, 38%, 3% at once, six of ten back at an
+  hour, ten of ten at two hours at 39%; the classical controller 45% then 3%, measured in the rooms of the ten
+  earlier standard lives and said so); **"Convergence of behaviour with scale"** (docs/media/fig_scale.png: ten
+  lives a size from 64 to 756 units on the fixed-range head, means 10, 29, 33, 35, 36, 37, 37%; the two largest
+  on three lives, 14 and 15% after the same hour and 43 and 42% after 4.5 and 5 hours; the classical controller
+  46% in the same rooms as the reference); the stage-2 film with the exams' medians (6.6 to 1.8 strikes a
+  minute, 4% to 43% that catch, 0.25 to 0.75 prey a minute); the growing map and the worm contrast in a line
+  each, the worm's as what did not work. Charts drawn by docs/media/fig_readme.py from numbers written in it
+  with their entries. **Limits kept in the README's text**: simulation; chosen stretches; three lives where
+  three; the outlines are not the animals' wiring. **A correction made with it**: the swap's median at 120
+  minutes is 0.39 (0.3945), written 0.40 this morning.
 
