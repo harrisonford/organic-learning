@@ -6985,3 +6985,13 @@ Still Kris's own:
   itself and it is the life's own process that gave 0.396; the room's pictures are the same bit for bit across
   processes and whatever rooms were drawn before (out/tmp/render_repeat.py, render_repeat2.py). Running:
   `organic-pvl` (out/tmp/pickle_vs_live.py: a living head's copy and its kept copy stepped side by side).
+- 2026-12-13 18:44 **Kris, asked whether to stop lives so the Isaac exam could start tonight: wait, patience.** Nothing
+  is stopped; `organic-s2s-go` starts Isaac when 9.5 GB are available (with the 128x80 lives running that may
+  be days: said to him). Sim-to-sim's check: a living head's copy and its kept copy go the same way to the last
+  digit (out/tmp/pickle_vs_live.log), so neither the keeping nor the pictures explain the life's 0.396 against
+  the script's 0.381; one more look is queued (`organic-s2s-thrice`: adult 111 three times in one process,
+  after `organic-s2s-rep` ends; statement in docs/RESEARCH_SIM2SIM.md). Re-read there before any Isaac row:
+  Isaac's rows are set beside the script's own MuJoCo rows, which repeat to the third decimal.
+  **Next:** read convergence's standing world when its ten are whole (about 19:20;
+  `.venv/bin/python out/tmp/read_148.py`), then the verdict of section 148 and the choice of standard;
+  out/tmp/s2s_thrice.log; the paper's doc for comments (not looked at since 11:50).

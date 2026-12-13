@@ -71,3 +71,24 @@ not bit-repeatable from process to process (sums over large arrays whose order d
 lies in memory), a last-digit difference that on rare steps tips a choice (a saccade begun or not) after which
 the two examinations part; or something the life's process carried. The repeat separates the two as stated:
 repeats that differ among themselves say the first, repeats equal to each other say the second.
+
+*The repeat's first pass and two more looks (18:44).* Adult 111 in a second fresh process: 0.381, 0.141, 0.374,
+the first check's numbers again (the second pass is running). So **a fresh process repeats itself and the
+life's own process gave the other number** (0.396): the second branch of the statement. Looked for since:
+(i) the room's pictures after the process has made and drawn four other rooms: the same bit for bit
+(out/tmp/render_repeat2.py); (ii) a living head's copy against its kept copy (a head built as the standard
+life builds it, three minutes lived; out/tmp/pickle_vs_live.py): no difference found in what they hold, and
+stepped side by side in two rooms of one seed they go the same way to the last digit for a whole
+two-minute examination, lit and dark. So the kept head is the living head, and the pictures are the pictures.
+*Not found yet.* What is left is something that makes a lit examination depend, rarely (5 rows of 20, each
+row eight runs of two minutes), on what its process did before. One more look, stated: `organic-s2s-thrice`
+(out/tmp/s2s_thrice.py, after the repeat ends) examines adult 111 with both senses three times in one
+process, with other rooms drawn and memory taken in between. Three equal numbers (0.381): the life's
+difference is not found by me and is left open under its bound. Numbers that differ: a lit examination
+depends on its process's history, by arithmetic or by something kept, and the next step is to find which.
+*What the check is for, re-read before any Isaac row exists:* statements 2 to 4 set an adult's score in Isaac
+beside **this script's own MuJoCo row** for the same adult, not beside the life's log; the script repeats
+itself to the third decimal in fresh processes, so those comparisons stand on rows that repeat. The check
+against the lives says the script examines as the life does to 0.015 at worst (0.000 in 35 rows of 40), which
+is far inside the 0.05 and 0.08 of statements 3 and 4. So the Isaac rows will be read when they come, against
+the script's MuJoCo rows, and statement 1 is recorded as failed in one row of 40 with its cause open.
