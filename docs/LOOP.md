@@ -6788,3 +6788,16 @@ Still Kris's own:
   all three are; out/tmp/read_net2.py is ready), its launcher has ended, and the launchers of the larger
   growing map and of convergence's lives have begun (`grow s120` started). std5: four whole, six running. All
   healthy, 5.7 GB available.
+- 2026-12-13 07:36 **std5 read: the pain-on standard head on ten lives with the swap** (docs/PAPER_DATA_V2.md "Read
+  2026-12-13 07:33"; docs/PUBLISH.md): dark 0.32 to 0.45 (median 0.38, controls 0.05 to 0.10), the swap at once
+  0.02 to 0.05 and back in ten of ten by 120 minutes (median 0.40; six of ten by 60); statements (a) and (c)
+  hold, **(b) fails by one life** (fatigued under 0.05 in five of ten, the mark six: "almost never fatigued" is
+  not to be said), (d) read (range 23.7 to 24.0 in every life; the eye map's slope rises to 1.09 to 1.13 after
+  two hours more: to watch). The paper's text is **not** changed yet: it changes in one piece when the sizes,
+  the real rooms and the second renderer are read on this head. **The sizes on it stated and queued** (six
+  sizes, three lives each, seeds 130 to 132; `organic-size5-go` starts them after the launchers of hunt45 and
+  sheet64 end; out/tmp/size5.sh). Reader for convergence's lives written (out/tmp/read_148.py; statement 3 by
+  its stand-in, said in the reader). Running: hunt45 `flee_verge` ten (the ten `std_verge` to start), net2
+  seed 28 (four; seeds 26 and 27 whole, not read until all three are), sheet64 seed 120 (two), the large
+  lives (six). 5 to 6 GB available. **Next:** read net2 when seed 28 is whole; hunt45 and sheet64 as they end;
+  then the real rooms and the second renderer on the pain-on head (to state), the worm's version (b).

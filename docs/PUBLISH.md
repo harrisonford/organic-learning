@@ -1655,3 +1655,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   lives; the long life's exams are in the dark (the exam with the camera is running); the rules' numbers and
   the day's length (300 s) are ours; one world. **Not to be said**: that growing is better than being born
   whole (it is slower to the same level), nor anything about the camera at these ages yet.
+
+- **2026-12-13 07:33: the standard stage-1 head with the pain circuit on, ten lives with the swap
+  (docs/PAPER_DATA_V2.md, "Read 2026-12-13 07:33"; `std5_s110..119`, `JOINT=1 RANGE=1`).** **To be said**: the
+  head that feels its joint and learns the range where its neck follows orients by ear as the fixed-range head
+  does: camera dark 0.32 to 0.45 in ten lives of ten (median 0.38; controls 0.05 to 0.10); with the ears
+  swapped it is at 0.02 to 0.05 at once, still there at 30 minutes, back in six of ten at 60 minutes and in ten
+  of ten at 120 (0.37 to 0.45, median 0.40); the sound map's agreement with the eye turns from 0.60 to 0.81 to
+  -0.40 to -0.67 and back to 0.57 to 0.80. **With its limits**: the range ends at the end of the orbit's free
+  travel (23.7 to 24.0 degrees) in every life, a drift to a stop and not a balance; the neck is fatigued up to a
+  tenth of the time (under a twentieth in five of ten; stated six, failed by one life): "almost never
+  fatigued" is **not to be said** on ten lives (it was said on three). The sizes on this head are stated and
+  queued (three lives a size); the real rooms and the second renderer are still on the fixed-range head, so
+  the paper's text keeps the fixed-range head as its standard until those are run.

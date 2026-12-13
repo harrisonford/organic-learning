@@ -529,3 +529,65 @@ RANGE=1`.** What exists on it and what is run again, in this order:
 3. *Then, as the machine allows*: the sizes on three lives each (the 13 sizes), the real rooms and the second
    renderer; each stated when its turn comes. The paper's text changes when (2) is read: the standard head is
    said to feel its joint and learn its range, and the fixed range becomes the knob.
+
+
+### Read 2026-12-13 07:33: the ten `std5` lives whole (readers out/tmp/read_std5.py, out/tmp/read_std5d.py)
+
+| life (seed) | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | median |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| eyes and ears, tested with both | 0.39 | 0.40 | 0.46 | 0.47 | 0.41 | 0.42 | 0.42 | 0.39 | 0.29 | 0.41 | 0.41 |
+| camera dark | 0.36 | 0.37 | 0.45 | 0.43 | 0.37 | 0.39 | 0.42 | 0.37 | 0.32 | 0.40 | 0.38 |
+| control (ears in another room) | 0.06 | 0.05 | 0.06 | 0.08 | 0.10 | 0.09 | 0.09 | 0.07 | 0.07 | 0.09 | 0.07 |
+| the adult, ears off | 0.15 | 0.14 | 0.17 | 0.15 | 0.18 | 0.19 | 0.18 | 0.16 | 0.13 | 0.19 | 0.16 |
+| ears swapped, at once | 0.03 | 0.04 | 0.03 | 0.02 | 0.03 | 0.02 | 0.02 | 0.04 | 0.05 | 0.02 | 0.03 |
+| after 10 min | 0.02 | 0.03 | 0.04 | 0.02 | 0.02 | 0.02 | 0.02 | 0.03 | 0.05 | 0.02 | 0.02 |
+| after 30 min | 0.02 | 0.02 | 0.03 | 0.03 | 0.02 | 0.02 | 0.02 | 0.02 | 0.04 | 0.02 | 0.02 |
+| after 60 min | 0.26 | 0.30 | 0.03 | 0.38 | 0.03 | 0.03 | 0.03 | 0.39 | 0.28 | 0.37 | 0.27 |
+| after 120 min | 0.39 | 0.38 | 0.44 | 0.43 | 0.39 | 0.39 | 0.43 | 0.40 | 0.37 | 0.45 | 0.40 |
+| range learned (degrees) | 24.0 | 23.7 | 23.8 | 23.8 | 24.0 | 24.0 | 24.0 | 24.0 | 23.8 | 24.0 | 24.0 |
+| neck fatigued (share of the time) | 0.106 | 0.015 | 0.018 | 0.090 | 0.092 | 0.105 | 0.052 | 0.002 | 0.043 | 0.047 | 0.050 |
+
+Against the statements:
+- (a) **holds**: camera dark 0.30 or more in ten of ten (0.32 to 0.45, median 0.38; controls 0.05 to 0.10).
+- (b) **fails by one life**: the neck is fatigued under 0.05 of the time in five of ten (the mark was six; one
+  life is at 0.052, four are at 0.09 to 0.11). With the `pain4_learned` lives (six of ten) that is eleven of
+  twenty: what may be said is "fatigued a tenth of the time or less in every life, under a twentieth in half",
+  not "almost never fatigued". Aching: 0.00 to 0.02 of the time.
+- (c) **holds**: at once under 0.10 in ten of ten (0.02 to 0.05); back at 0.30 or more by 120 minutes in ten of
+  ten (0.37 to 0.45, median 0.40, where the same lives were at 0.38 before the swap). At 60 minutes six of ten
+  are back at 0.26 or more and four are still at 0.03: as on the fixed-range head (0.02 to 0.36 at 60 minutes),
+  a life is either still wrong or already back, and the hour is where the ten lives divide.
+- (d) *read*: the range ends at 23.7 to 24.0 degrees in every life (the end of the orbit's free travel, as in
+  `pain4_learned`: a drift to a stop, not a balance) and stays there through the swap; the eye map's slope is
+  0.97 to 1.05 at the hour and 1.09 to 1.13 after the two hours more (a slow rise, to watch on longer lives);
+  the sound map's agreement with the eye (r) is 0.60 to 0.81 before the swap, -0.40 to -0.67 at once, and 0.57
+  to 0.80 at 120 minutes: the map is rewritten, and at 60 minutes it has the sign of the gaze score life by
+  life (positive in the six that are back, -0.47 to -0.62 in the four that are not).
+
+**What this changes.** The paper's headline numbers stand on the pain-on head: dark 0.38 (median of ten; the
+fixed-range ten 0.38 too), the swap back in ten of ten by 120 minutes at 0.40. So the standard head of the
+paper can be the one that feels its joint and learns its range, with no change of the abstract's numbers; the
+fixed range becomes the knob's other setting. Still to run on the pain-on head before the text says "all
+results": the 13 sizes, the real rooms, the second renderer (item 3).
+*The paper's text is not changed yet* (a correction to item 3's "changes when (2) is read"): a paper whose
+headline is on one head and whose sizes, rooms and renderer are on another would mislead; the text changes in
+one piece when those three are read on the pain-on head. Until then the Doc keeps the fixed-range head as its
+standard, with the learned range as the knob.
+
+### The sizes on the pain-on head: stated 2026-12-13 07:34, before any is run
+
+Six sizes, three lives each, seeds 130 to 132 (never used), the standard life with `RANGE=1` and nothing kept
+(`size5_<grid>_d<cells>_s<seed>`; out/tmp/size5.sh; started by `organic-size5-go` after the launchers of
+convergence's lives and of the larger growing map have ended, as the machine has room; logs
+out/bench/orient_gaze_size5_*.log): 4 x 2 sites with 4 direction cells (64 units), 6 x 4 with 8 (84), 8 x 5
+with 16 (108), 12 x 8 with 24 (172), 24 x 15 with 48 (460), 32 x 20 with 64 (756). The standard size (244) has
+its ten `std5` lives; 2,740 units and above wait for the large lives now running to end.
+*Stated* (beside the fixed-range head's ten lives a size, the table above: means 0.10, 0.29, 0.33, 0.35, 0.37,
+0.37, with one life in ten far under its fellows at most sizes): (1) at 64 units the dark is at its control's
+level (under 0.15) in three of three; (2) at 84 units above twice its control in at least two of three (fixed
+range: nine of ten); (3) at 108, 172, 460 and 756 units above twice its control in at least two of three at
+each size and in at least eleven of the twelve lives, and each size's mean of three within 0.10 of the
+fixed-range mean at that size; (4) the range learned ends at 23 degrees or more at every size from 84 units
+up; at 64 units, where the head hardly turns to a sound, I do not know where it ends: read. If (1) to (3)
+hold, the paper's size curve can be said of the pain-on head; if one fails, the pain-on curve is shown beside
+the fixed one and the difference said. Three lives a size cannot show a difference smaller than about 0.10.
