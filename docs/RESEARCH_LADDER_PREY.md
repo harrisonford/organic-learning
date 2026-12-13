@@ -8778,3 +8778,31 @@ so that a fed fish treats as a thing to avoid what a hungry one hunts. Our world
 furniture; nothing in them is to be avoided, so a hunger that shifts cells between small and large would have
 nothing to choose between and would act as the present gain does. It is built when a world has large things
 to keep away from (a later rung), and is said here so that it is not forgotten.
+
+### 148's lives, the fleeing world read (15:25, 2026-12-13): the same prey with under half the strikes; no head start
+
+out/tmp/read_148.py; out/bench/orient_hunt45.jsonl, kind flee_verge (ten adults, four hours, whole) beside 146's
+flee_hold on the same adults. The standing world's ten (std_verge) are four whole and six running: its
+verdict waits for them and nothing is said of it here.
+1. *Within a tenth of the standard's prey*: **holds where the prey flees.** 184.5 prey against 187 (medians;
+   by adult 181, 190, 180, 149, 190, 189, 184, 178, 189, 185 against 182, 188, 180, 166, 182, 187, 189, 188,
+   189, 187): more in three adults, fewer in five, p = 0.47.
+2. *More in the first hour, in at least seven of ten*: **fails.** First hour 42 against 44.5 (medians); above
+   the standard's 44.5 in one adult of ten; against the same adult's standard life, more in three and fewer
+   in seven (p = 0.15). The standard's first hour was not held back by learning the call as much as I said.
+3. *Strikes from beyond reach under a tenth, from the first exam*: **not shown, and by what the rows carry it
+   fails.** The rows have no distance of each strike. The stand-in: over the life 0.65 of strikes catch (0.54
+   to 0.69) against the standard's 0.29, with 283 strikes against 631; so a third of strikes still miss, for
+   whatever reason. At the first exam of two minutes it strikes little (0 to 2.2 a minute against 6 to 8.5)
+   and catches with none of them in six adults of nine that struck: too few strikes there to read a share.
+   The check before the lives had 0.19 of strikes from beyond 0.7 m.
+4. *Strikes at nothing*: not in the rows; the check's 0.19 stands as what is known.
+Beside the statements: flights a prey 3.0 against 3.1, travel 1,142 m against 1,135, bumps the same; the
+store above 0.3 in five adults against eight, 1.8 minutes empty against 1.0, the longest hold on nothing 4.5 s
+against 2.4.
+
+What it says so far: with its eyes converged the hunter eats what the standard eats where the prey flees,
+striking less than half as often and catching with two strikes in three instead of under one in three. It
+does not eat more, and it does not start faster. The call that the standard learns in its first hour is
+given here; what is lost is said in the design (no reading of a far prey's distance by the two eyes).
+Whether it becomes the standard is decided when the standing world's ten are whole.

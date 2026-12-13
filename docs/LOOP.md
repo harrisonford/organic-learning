@@ -6920,3 +6920,11 @@ Still Kris's own:
   poster each, one README.txt: nine files; frames of the last one looked at too). The first version there is
   all in the trash, at Kris's word. Nothing of the films' work is left running. Next: the reads as the lives
   end (hunt45 when its twenty are whole; sheet64; sim-to-sim), then the worm's stage-2 design.
+- 2026-12-13 15:25 **Convergence's lives, the fleeing world read** (docs/RESEARCH_LADDER_PREY.md, end of section 148;
+  ten adults whole): statement 1 holds there (184.5 prey against the standard's 187), statement 2 fails (the
+  first hour 42 against 44.5, above it in one adult of ten, said seven), statement 3 is not shown (no strike
+  distances in the rows; 0.65 of strikes catch against 0.29, with 283 strikes against 631). The standing
+  world's ten are four whole, six running (started 13:04 to 13:23): its verdict and the choice of standard
+  wait. Sim-to-sim's MuJoCo check so far: eight adults, 29 rows, 28 within 0.01 of the life's own number and
+  one at 0.015 (adult 111, both senses: 0.381 against 0.396); statement 1 said 0.01, read when the ten are
+  whole. size5 has started (`organic-size5-4x2-s130`, s131). 5.7 GB available.
