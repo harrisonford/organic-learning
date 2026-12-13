@@ -25,6 +25,7 @@ CREAM, RED = np.array([237, 230, 214], np.float32) / 255, np.array([235, 45, 35]
 COL = {"sense": np.array([120, 190, 240], np.float32) / 255, "map": np.array([245, 200, 95], np.float32) / 255, "mem": np.array([185, 160, 255], np.float32) / 255,
        "motor": np.array([120, 225, 165], np.float32) / 255, "aside": np.array([200, 196, 188], np.float32) / 255, "strike": RED}
 FPS, DT = 60, 0.05
+WORDS = os.environ.get("WEB_WORDS") == "1"  # (Kris, 2026-12-13 15:27: no sentences on the web films either) WEB_WORDS=1 draws each stretch's line
 SS = 2  # the static line work is drawn at twice the size and brought down
 
 
@@ -219,7 +220,10 @@ class Film:
         self.W, self.H = (1920, 1080) if shape == "wide" else (1080, 1080)
         self.cv = Canvas(self.W, self.H)
         cut = CUTS[stage]
-        self.runs = {k: np.load(f"{WORK}/{v}", allow_pickle=False) for k, v in cut["runs"].items()}
+        self.runs = {}
+        for k, v in cut["runs"].items():  # read once into memory (an .npz opened lazily is unpacked again at every use)
+            with np.load(f"{WORK}/{v}", allow_pickle=False) as z:
+                self.runs[k] = {n: z[n] for n in z.files}
         self.cams = {}
         for k, v in cut["runs"].items():  # the camera's pictures of the chosen stretch (web_capture.py, CAM=from,to)
             c = np.load(f"{WORK}/{v.replace('.npz', '_cam.npz')}")
@@ -235,7 +239,7 @@ class Film:
         if shape == "wide":  # the camera at the left, the room from above and the words below it, the brain at the right
             self.cam_box = (60, 60, 1056, 576)
             self.brain = (1121, 196, 0.86) if stage == "stage1" else (768, 104, 1.12)
-            self.panel = (60, 700, 370)
+            self.panel = (60, 700, 370) if WORDS else (403, 700, 370)  # without words the room stands under the camera's middle
             self.cap_xy, self.cap_px = (510, 905), 50
         else:  # square: the camera on top, the brain below it at the left, the room and the words at the right
             self.cam_box = (40, 40, 1000, 545)
@@ -293,7 +297,7 @@ class Film:
         self.learned = lines_layer(W, H, learned)
         self.born_A = float(np.abs(np.asarray(a["A"], float)).max())
         self.cam_f = {k: float(self.runs[k]["f"]) for k in self.runs}
-        lab = [(T(300, 236), "ears", "ls"), (T(600, 236), "sound direction", "ls"), (T(452, 236), "map", "ls"), (T(742, 600), "motors", "ls"), (T(ax, 712), "not in the worm", "ls")]
+        lab = [(T(300, 236), "ears", "ls"), (T(600, 236), "sound direction", "ls"), (T(452, 236), "map", "ls"), (T(742, 600), "motors", "ls"), (T(ax - 40, 712), "eye model and reflex", "ls")]
         items = [(x, y, s, 32, 400, (150, 145, 135), an) for (x, y), s, an in lab] if self.shape == "wide" else []  # the square has no room for names of 32 px
         self.labels = text_layer(W, H, items)
 
@@ -472,7 +476,7 @@ class Film:
                 self.cv.stamp(buf, x, y, r * (1.0 + 0.25 * a), c * (0.30 + 0.70 * a) + (0.40 * a * a), glow=1.0 * a)
         img = np.clip(buf, 0.0, 1.0, out=buf)
         # the words of this stretch
-        if seg is not None:
+        if seg is not None and WORDS:
             rgb, al, (y0, y1, x0, x1) = self.caps[seg["text"]]
             img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - al * env) + rgb * env
         # what the robot's camera sees: the main picture

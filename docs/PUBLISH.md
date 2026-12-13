@@ -1721,3 +1721,8 @@ organic learner behaves and what each part does, measured honestly, not a score.
   on 2026-12-13 00:20; its runs were recorded again with the camera and repeat the earlier ones (the room's
   record equal, cells within 0.001). **Not to be said**: that the newborn never looks at a talker; that the
   film shows the dark exam.
+- 2026-12-13 15:30 **The web films, third version: no sentences** (Kris: take the phrases off the web films too; the
+  sixteen units beside the worm's outline are not to be called "not in the worm": now "eye model and
+  reflex"). The films carry no statement any more, only the parts' names; what was a line on the picture is
+  now only in out/web_videos/v3/README.txt, for whoever writes the page's text, with the same backing as the
+  entry above. `WEB_WORDS=1` draws the lines again.
