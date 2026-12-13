@@ -451,3 +451,36 @@ stretch, examined in the dark at 60, 120 and 240 minutes more, the head kept at 
    within 0.10 of its twin (which also lives on) in at least two of three. (Held at about even: the band is
    where talkers are heard, but the map must also be taught.)
 4. Read: births and deaths over time, the eye map's slope, where the dead were.
+
+### Living on, read (03:39; six lives whole to 240 minutes more, no errors)
+
+| life | dark, growing: as kept, +60, +120, +240 (control) | dark, born whole: the same ages (control) | living / grown at +240 | the band's two rows | off band and patch: places with a site (grown) | born / died in the five hours |
+|---|---|---|---|---|---|---|
+| 23 | 0.13, 0.47, 0.48, **0.45** (0.13) | 0.40, 0.47, 0.47, **0.47** (0.14) | 79 / 44 | 16, 16 of 16 | 35 of 116 (0) | 342 / 287 |
+| 24 | 0.24, 0.25, 0.33, **0.35** (0.07) | 0.30, 0.34, 0.38, **0.37** (0.07) | 81 / 44 | 16, 16 | 37 of 116 (0) | 349 / 292 |
+| 25 | 0.11, 0.31, 0.37, **0.40** (0.11) | 0.36, 0.40, 0.40, **0.41** (0.12) | 85 / 44 | 16, 16 | 41 of 116 (0) | 364 / 303 |
+
+1. *The sheet keeps growing, at least 70 living*: **holds** (79, 81, 85).
+2. *As a band*: **holds**, three of three: the two rows at the eye's level are whole from side to side, and off
+   them a third of the places hold a site (35, 37, 41 of 116), none of them grown.
+3. *In the dark at 0.25 or more and within 0.10 of its twin*: **holds**, three of three: 0.45, 0.35, 0.40 against
+   0.47, 0.37, 0.41: within 0.03.
+*Read.* **The grown map is the same in every life: 44 sites, the patch it was born with and the band where
+sound calls, 27 % of the map its twin was born with.** Everything else turns over: after the first hour some
+80 to 90 cells are born and as many die in each hour, in balance; an off-band cell is born where the moving eye
+brings change, never takes its points (no grown neighbour is active with it) and dies when its window
+closes. The eye's map is at 0.79 to 0.89 (twins 1.06 to 1.08). **Two to four hours after its first, a head
+born with 15 % of its map and left to grow by local rules orients by ear as its twin born whole does, with a
+quarter of the map.** *Its limits:* three lives; the exams of the long life are in the dark only (the exam
+with the camera at these ages is run next, stated below); the day's length and the rules' numbers are mine
+(section 8's list); the band is this world's (voices at the horizon): another world would grow another map,
+which is the point and is untested.
+
+### The camera at 240 minutes more (stated 03:39, before any is read)
+
+The six kept heads at 240 minutes more (`gaze_sheet1_<grow|whole>_s<seed>_on240_adult`) take the standard
+exam with both senses and with the ears off (out/tmp/exam_sheet.py, `organic-sheetexam-*`, rows
+out/bench/orient_sheet1_exam.jsonl). *Stated:* (a) with both senses the growing head is within 0.10 of its
+twin in at least two of three (in the dark it has caught up, and what it sees is near the horizon too); (b)
+with the ears off it is not above its twin in any life, and under it by 0.03 or more in at least two: off the
+band it has no grown site to answer what it sees.

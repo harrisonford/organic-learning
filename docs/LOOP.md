@@ -6750,3 +6750,11 @@ Still Kris's own:
   its packages changed between (the kept head's file is of 2026-12-10). Cause unknown; my guess is the
   renderer under the load of starting lives giving one different frame. If it happens again: keep both runs'
   frames and compare. Nothing was changed for it.
+- 2026-12-13 03:40 **The sheet's long lives read** (docs/RESEARCH_NEUROGENESIS.md section 8; docs/PUBLISH.md): all
+  three statements hold in three lives of three. The growing head's map settles at 44 grown sites (the patch
+  and the band), a quarter of its twin's, with cells born and dying in balance elsewhere; in the dark at 240
+  minutes more it scores 0.45, 0.35, 0.40 beside its twins' 0.47, 0.37, 0.41. The exam with the camera on the
+  six kept heads is stated and running (`organic-sheetexam-*`, out/bench/orient_sheet1_exam.jsonl). Running:
+  std5 (ten lives), the worm's `none` control (three), the large heads (the 10,548-unit lives are still in
+  their first half hour after eight hours: some ten days to their end at this pace). **Next:** read the camera
+  exam; build convergence (section 148); the worm's version (b).

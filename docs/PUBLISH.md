@@ -1642,3 +1642,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   only the read-out learns; six sectors of sight and two sides of hearing against the baseline's 160 sites and
   32 direction cells; no head sweeps. **Not to be said**: that the worm's wiring helps (it does not show here),
   nor that it hinders (it is not below its controls).
+
+- **2026-12-13 03:40: a map that grows by local rules (docs/RESEARCH_NEUROGENESIS.md section 8; three lives and
+  their three twins born whole).** **To be said**: a head born with the middle 24 of its map's 160 sites, with
+  progenitors at the map's rim that commit where something happens that no grown site answers, newborn cells
+  that take their inputs only together with active grown neighbours, and death of cells not used within a
+  window, grows the same map in every life: the patch and the band at the eye's level where sound calls, 44
+  grown sites; elsewhere cells are born and die in balance (some 85 an hour). After its first hour it orients
+  far worse than its twin (dark 0.11 to 0.24 against 0.30 to 0.40); two to four hours later it orients by ear
+  as its twin does (0.45, 0.35, 0.40 against 0.47, 0.37, 0.41), with a quarter of the map. No cell is born
+  with eyes alone in the first half hour: births begin when sound moves the eye. **With its limits**: three
+  lives; the long life's exams are in the dark (the exam with the camera is running); the rules' numbers and
+  the day's length (300 s) are ours; one world. **Not to be said**: that growing is better than being born
+  whole (it is slower to the same level), nor anything about the camera at these ages yet.
