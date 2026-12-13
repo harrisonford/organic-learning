@@ -7016,3 +7016,10 @@ Still Kris's own:
   each other); `organic-s2s-thrice` runs after it. 7.3 GB available with the hunters ended.
   **Next:** the agent's report (then tell Kris; no PDF until the colleagues' round); out/tmp/s2s_thrice.log;
   size5's launcher still waits behind Isaac: with Isaac days away, start the sizes now (paper 1 first).
+- 2026-12-13 19:30 **The sizes on the pain-on head are started now, not behind Isaac** (paper 1 first; Isaac needs 9.5 GB and
+  is days away while the 128x80 lives run; Kris: wait for it with patience). `organic-size5-go2` was stopped by
+  its name (it had started nothing) and `organic-size5-go3` (out/tmp/size5_go3.sh: the same fourteen lives and
+  gates, no wait for Isaac; its lines 3 and 4 are the old header's and no longer true) starts them as the
+  machine has room. **To do when the sizes are whole:** the real rooms on the pain-on head are still chained
+  behind Isaac in out/tmp/s2s_go.sh; stop `organic-s2s-go` by its name and start two new launchers (the real
+  rooms alone; Isaac alone at 9.5 GB) so that neither waits for the other nor runs twice.
