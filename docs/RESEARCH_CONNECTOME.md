@@ -375,7 +375,7 @@ Twelve lives, seeds 26 to 28: worm, rewired, random, none (`organic-net2-<wiring
 3. The control with no connections is at its control in the dark in three of three and, with both senses, not
    above the worm's wiring.
 
-### The four wirings again, read (08:40; twelve lives whole, no errors; out/tmp/read_net2.py)
+### The four wirings again, read (08:36; twelve lives whole, no errors; out/tmp/read_net2.py)
 
 | gaze on the voice (seeds 26, 27, 28) | worm | rewired | random | no connections |
 |---|---|---|---|---|

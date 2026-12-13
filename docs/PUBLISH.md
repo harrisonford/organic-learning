@@ -1669,7 +1669,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   queued (three lives a size); the real rooms and the second renderer are still on the fixed-range head, so
   the paper's text keeps the fixed-range head as its standard until those are run.
 
-- **2026-12-13 08:40: the worm-wired head with the lesson only on the worm's own synapses onto its head muscles
+- **2026-12-13 08:36: the worm-wired head with the lesson only on the worm's own synapses onto its head muscles
   (docs/RESEARCH_CONNECTOME.md, "The four wirings again, read"; twelve lives; corrects the entry of 03:02,
   whose lives had a read-out free to take from any cell).** **To be said**: wired as the worm and with its
   command leaving only by the 82 cells that reach a head muscle, the head orients by its nose's sectors with

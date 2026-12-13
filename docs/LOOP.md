@@ -6806,7 +6806,7 @@ Still Kris's own:
   (the first `none` control) and our own 64-unit head are both at their controls; so the wired heads' 0.16 to
   0.28 with a free read-out came from a network's mixing, of any wiring. No new lives for it. Later worm lives
   (version b) run with `RANGE=1` like the rest of stage 1 (the lives so far have `JOINT=1` only: said).
-- 2026-12-13 08:42 **The worm's repeat read** (docs/RESEARCH_CONNECTOME.md "The four wirings again, read";
+- 2026-12-13 08:36 **The worm's repeat read** (docs/RESEARCH_CONNECTOME.md "The four wirings again, read";
   docs/PUBLISH.md): with the lesson only on the 82 cells' own synapses the worm's wiring is at its control in
   the dark in three of three and with both senses; statements 2 and 3 fail the other way round (rewired and
   random graphs score by ear in four lives of six). **Found why, on the wirings themselves**: the worm's wiring
