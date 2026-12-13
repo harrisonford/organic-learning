@@ -6659,3 +6659,11 @@ Still Kris's own:
   out/bench/orient_gaze_net1_*.log). Also running: the sheet's six adults living on, the six large heads, 146's
   last three. **Next:** read 146; read the twelve lives (a reader to write: out/tmp/read_net1.py); the
   sim-to-sim exam when memory allows.
+- 2026-12-12 23:36 **146 read** (docs/RESEARCH_LADDER_PREY.md): thirty lives whole. Fleeing world: 187 prey against
+  181.5, flights a prey 3.1 against 5.5 (ten of ten lower; under half in three, so statement 1 fails at its
+  mark), travel 1,135 m against 1,549, store above 0.3 in eight against four; statement 3 fails by one adult;
+  2, 4, 5 hold (standard world 202.5 against 205.5). **`HUNT_FACE=15` and `HUNT_STRIKE_HOLD=1` join the
+  standard set** by the standing rule for real mechanisms (said so, since the statements' own rule was not
+  met); docs/START_HERE.md's command and docs/PUBLISH.md updated. Worm lives: started as room allows
+  (out/tmp/net1_go.log). **Next:** the reader for the worm lives; the sim-to-sim exam when memory allows; later
+  the decoy world run again on the new standard.

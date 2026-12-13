@@ -68,12 +68,12 @@ systemd-run --user --unit=organic-<your-handle>-<what> -p MemoryMax=2G -p OOMSco
 ```
 
 An hour's life of the hunter as it stands (since 2026-12-12: the strike world, two eyes, the strike's call
-learned; about an hour and a half of wall time when the machine is busy; some 300 MB):
+learned, and since section 146 the turn without advance beyond 15 degrees and the hold before the strike; about an hour and a half of wall time when the machine is busy; some 300 MB):
 
 ```
 HUNT_STORE=1 HUNT_EYE_LEAD=1 HUNT_NEED_BODY=1 HUNT_MEM=1 HUNT_FLOOR=1 HUNT_FAR=1 HUNT_OWN=1 HUNT_STATE3=1 \
   HUNT_TOUCH=1 HUNT_SIZE=1 HUNT_SIZE_TILE=1 HUNT_BINOC=1 HUNT_STRIKE=1 HUNT_STRIKE_LEARN=1 PREY_RULE=strike \
-  PREY_N=1 PREY_SPEED=0.3 HUNT_LABEL=<your-label> HUNT_OUT=out/bench/<yours>.jsonl \
+  HUNT_FACE=15 HUNT_STRIKE_HOLD=1 PREY_N=1 PREY_SPEED=0.3 HUNT_LABEL=<your-label> HUNT_OUT=out/bench/<yours>.jsonl \
   .venv/bin/python experiments/orient_hunt.py prey3f_s6 6 state2
 ```
 

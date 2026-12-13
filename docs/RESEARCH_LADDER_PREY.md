@@ -8624,3 +8624,39 @@ in four hours among decoys (205.5 where the buzz is honest, 181.5 where the prey
 since 121 (two eyes, the learned call) change little here: the same prey, a little less walking, fewer wild
 strikes. The lying buzz is still what 126 left it: the rule frees the hunter in the first hour, and the sound
 keeps a third of the say.
+
+### 146 read (23:36): where the prey flees, turning without advancing and holding before the strike give the same prey for a third less chase and a fuller store; my marks for "half" failed; both join the standard by the standing rule for real mechanisms
+
+Thirty four-hour lives, none lost at the end (one, `flee_hold` s13, was stopped by the memory guard at 25
+minutes and run again from its start; its later row is the one read), no traceback
+(out/bench/orient_hunt44.jsonl beside 132's and 133's out/bench/orient_hunt40.jsonl and orient_hunt41.jsonl;
+out/tmp/read_146.py).
+1. **Fails at the marks I set, in the direction stated.** Flights for each prey eaten: `flee_hold` a median 3.1
+   (2.1 to 5.2) against `two_learned`'s 5.5 (4.6 to 8.0): lower in ten adults of ten, but under *half* in only
+   three (stated eight). Travel 1,135 m against 1,549: at least a quarter less in four of ten (stated eight).
+   The chase falls by some 44 % in flights and 27 % in metres, not by half.
+2. **Holds.** The store is above 0.3 at four hours in eight adults of ten (132: four); empty a median 1.0
+   minute of the 240 against 9.3.
+3. **Fails by one adult.** Over the last two hours `flee_hold` eats more than `two_learned` in six of ten
+   (stated seven; medians 98 against 93, p = 0.13); over the four hours more in seven of ten (187 against
+   181.5, p = 0.09). The first hour is not less, as I had expected, but level (44.5 against 42).
+4. **Holds.** `flee_jturn` lies between: fewer flights a prey than `two_learned` in eight of ten (4.4), more
+   than `flee_hold` in ten of ten; 182 prey.
+5. **Holds.** Where nothing flees `std_hold` eats 202.5 against 205.5 (0.985; more in four adults, fewer in
+   four), walking a little less (571 m against 612).
+6. *Read.* Prey an hour, medians (hour 1, hour 2, hours 3 and 4): `flee_hold` 44.5, 43, 49; `two_learned` 42,
+   42, 46.5. Bumps 2,028 against 2,796. Strikes 631 against 634, the share that catch 0.29 in both: the hold
+   does not make the strike surer over four hours (in the 48-minute checks it did, 0.37 against 0.26; said
+   here so that the check's number is not quoted). The strike's synapses end the same (the cells for 0.52 m
+   and nearer at 0.46 to 0.82). Where nothing flees the share that catch is a little lower with the hold (0.39
+   against 0.43). Kept: the reflex 0.87 to 0.96, the eye's model 0.93 to 0.96, no hold on nothing above 4.0 s.
+**The decision.** By 146's own rule ("if 1 to 3 and 5 hold, both join") they would not join: 1 and 3 fail at
+their marks. The marks were mine and too sharp ("half", "seven of ten"); what the lives show is the same prey
+or a little more, a third less chase, a fuller store, fewer bumps, and no cost where nothing flees. Both are
+real mechanisms from their source (the larva turns toward a prey off its midline without advancing, and holds
+before its strike: section 143), and the standing rule is that such a mechanism stays on even with no gain.
+**So `HUNT_FACE=15` and `HUNT_STRIKE_HOLD=1` join the standard set from now**, and it is written here that
+they join by that rule and not by the statements, two of which failed. The standard's numbers become: 202.5
+where the buzz is honest and nothing flees (was 205.5), 187 where the prey flees (was 181.5); among decoys
+(183 with the rule for a sense's worth) it was measured on the standard of before and is said so until run
+again.

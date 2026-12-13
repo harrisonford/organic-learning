@@ -1599,3 +1599,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   a tenth of the catch (0.64 a minute against 0.70 with ears off) and keeps a third of the say; the hunter with no
   rule mends only by the third hour. **Not to be said**: that two eyes or the learned call help against a lying
   buzz (they do not change the prey).
+
+- **2026-12-12 23:36: section 146 read (the turn without advance and the hold before the strike, four hours, ten
+  adults, both worlds).** **To be said**: where the prey flees, a hunter that turns toward a prey off its
+  midline without advancing and holds before its strike eats the same or a little more (187 prey in four
+  hours against 181.5; more in seven adults of ten, p = 0.09) with 44 % fewer flights for each prey eaten (3.1
+  against 5.5, lower in ten of ten), 27 % less travel, fewer bumps, and a store above 0.3 at four hours in
+  eight adults of ten against four (empty one minute against nine). Where nothing flees it costs nothing
+  (202.5 against 205.5). The turn alone lies between. **With its limits**: two of my statements failed at their
+  marks (flights under *half* in three adults of ten, stated eight; more prey over the last two hours in six
+  of ten, stated seven); the share of strikes that catch is unchanged over four hours (0.29), so the 48-minute
+  checks' 0.37 is not to be quoted. **Decided**: both join the standard set as real mechanisms from their
+  source, by the standing rule and not by the statements. The standard's numbers: 202.5 (honest buzz, nothing
+  flees), 187 (the prey flees); 183 among decoys was measured on the standard of before.
