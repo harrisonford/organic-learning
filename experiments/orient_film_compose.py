@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from experiments.orient_film_style import W, H, BG, FG, MUTED, BLUE, ORANGE, font, layer, down, scrim, rounded, ease  # noqa: E402
 
 RAW, OUT, FPS = "out/film/raw", os.environ.get("FILM_ASSETS", "out/film/assets"), 20  # FILM_ASSETS: another folder for the pieces (2026-12-13: the English words went to out/film/assets_en)
-TITLE = ["An emergent ability to track", "by voice and sound"]  # (2026-12-13, Kris: the films' words in English; was "Capacidad emergente de seguimiento / mediante voz y audio")
+TITLE = ["An emergent ability to track", "by voice and sound"] if os.environ.get("FILM_TITLE") == "1" else []  # (2026-12-13, Kris: no title inside the film, the file's name is the title; FILM_TITLE=1 draws it)
 CLIPS = {1: {"name": "Eyes and ears", "inset": True, "title": True}, 2: {"name": "Ears only"}, 3: {"name": "Ears swapped"},
          4: {"name": "Ears swapped · 120 min later"}, 5: {"name": "Classical controller · ears swapped"}, 6: {"name": "Classical controller · ears only"}}
 f_name, f_label, f_num, f_title = font(30, "SemiBold"), font(21, "Medium"), font(84, "SemiBold"), font(58, "SemiBold")
@@ -98,7 +98,7 @@ def compose(i):
         if c.get("inset"):
             pic, at = inset(m)
             ui.alpha_composite(pic, at)
-        if c.get("title"):  # the film's title over the first seconds, then the clip's own marks come in
+        if c.get("title") and TITLE:  # the film's title over the first seconds, then the clip's own marks come in
             u = ease((t - 3.2) / 0.7)
             ui.putalpha(ui.getchannel("A").point(lambda v: int(v * u)))
             if u < 1:

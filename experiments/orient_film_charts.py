@@ -95,7 +95,7 @@ def size():
             z = ease((t - len(pts) * T1 - HOLD) / T2)  # 0: among its own sizes; 1: among the animals
             ax.set_xscale("log")
             ax.set_xlim(40, 10 ** (np.log10(hi) + z * (np.log10(4e11) - np.log10(hi))))
-            dress(ax, "Focus time vs neurons", "neurons")
+            dress(ax, "Convergence of behaviour with scale", "neurons")
             chance(ax, 0.995)
             line = []
             for i, (u, v, main) in enumerate(pts):
@@ -169,7 +169,7 @@ def swap():
             ax.clear()
             x1 = -12 + 132 * ease(f / FPS / DRAW)
             ax.set_xlim(-14, 124)
-            dress(ax, "Adapting to a sensory change", "minutes with the ears swapped", top=0.55)
+            dress(ax, "Sensory adaptability", "minutes with the ears swapped", top=0.55)
             chance(ax, 0.995)
             ax.axvline(0, color=C["muted"], lw=1.5, ls=(0, (4, 4)))
             ax.text(1.8, 0.515, "ears swapped", color=C["muted"], fontsize=17)

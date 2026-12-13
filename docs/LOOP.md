@@ -6874,3 +6874,16 @@ Still Kris's own:
   of 240 minutes, four std_verge at 120, six to start; sheet64: three of six started; sim-to-sim's MuJoCo
   check has adults 110, 111 and 112, each equal to its own life's numbers so far; size5, the Isaac side and
   the real rooms wait). 4.4 GB available. **Next:** the reads as they end (read_148.py; sheet64; sim-to-sim).
+- 2026-12-13 12:32 **Kris on the team's films: one clear film a stage, no title in the picture, English the main set.**
+  His points: films of one eye and of two eyes side by side confuse; films are for the viewer, rigour is the
+  paper's; the file's name is the title, concise ("Stage 2 hunt behaviour fully trained"), not abstract. Done:
+  experiments/orient_film_compose.py draws no title unless `FILM_TITLE=1`; experiments/orient_film_charts.py
+  names its charts as the README does ("Sensory adaptability", "Convergence of behaviour with scale"); two films
+  made by out/tmp/film8_go.sh into out/film/main/ and put at the top of the team's folder: "Stage 1 - Voice
+  tracking - trained" (the film of 2026-12-05, its head and numbers, without the title) and "Stage 2 - Hunt
+  behaviour - trained" (the standard hunter alone on the brain map: adult 7, room 1, the scene called "hold"
+  before; the hour-old head with the strike's synapses as its four-hour life left them, which is what "trained"
+  names). The README's two charts are beside them. Everything earlier in that folder (Spanish films, this
+  morning's three-scene cuts, the film's pieces) was moved to an archive subfolder, nothing trashed; two Docs
+  made by an upload mistake of mine (a PNG converted) sit there named as such. The paper's figures folder was
+  not touched. Frames of both films looked at before uploading.
