@@ -135,3 +135,52 @@ are few. Whether it beats its own rewired and random versions is the open questi
 work.
 *Open for the neuroscience guide of the team:* the choice of sensory neurons; whether the eye's command or
 the neck's should be read from the head's motor neurons.
+
+## 7. The worm-wired head built; what the wiring gives at birth (2026-12-12 23:19; no life read yet)
+
+*Built:* `organic/worm_net.py` (`WormNet`: the 280 cells, the three wirings, senses in, read-out, the lesson),
+three hooks (organic/orient.py `act`: the network's command where the map's would be, and at a saccade's
+launch; organic/gaze_head.py: the ears' signal passed to it), `NET=worm|rewired|random` in
+experiments/orient_gaze.py. Off unless asked for; both default paths the same to the last digit. As built:
+24 nose cells take sight, 6 amphid cells take the ears, **82 cells reach the head's muscles** and make the
+read-out; 3,528 chemical connections and 1,053 gap-junction pairs among the 280.
+*Read before any life, from the wiring alone* (one sector driven, the network settled, the command in degrees
+of turn and tilt; a turn to the right and a tilt up are positive):
+
+| driven | the worm's wiring | rewired (seed 0; 1) | random (seed 0; 1) |
+|---|---|---|---|
+| left | -10.1, -9.6 | -8.3, 2.9; -10.1, 4.7 | -11.8, -7.9; -6.9, -11.3 |
+| right | 7.3, -1.9 | 10.0, 2.2; 6.1, 12.6 | -3.4, -3.2; 1.4, -9.7 |
+| up-left | -3.0, 3.0 | -5.3, 7.1; -2.6, 6.8 | -7.9, -1.8; -3.2, -6.3 |
+| up-right | -0.8, 1.7 | 10.2, 6.0; 2.7, 9.8 | -3.2, -0.5; -0.7, -5.0 |
+| down-left | -12.6, -12.5 | -5.6, -8.3; -8.9, 5.1 | -10.7, -8.6; -1.1, -11.3 |
+| down-right | 11.6, -7.7 | 5.8, -7.7; 3.2, 5.6 | -3.6, -15.0; 3.3, -12.5 |
+| left ear louder | -2.6, 1.6 | -0.9, -1.5; -0.2, 0.2 | 0.2, -5.3; -1.4, -13.0 |
+| right ear louder | -3.2, 2.1 | 6.1, -1.1; -5.9, -1.3 | -1.8, -1.4; -1.0, -15.6 |
+
+**The worm's wiring, as mapped, turns the head toward the side of the nose that is touched**: left and
+down-left to the left and down, right and down-right to the right and down; weakly for the two dorsal
+sectors. Part of this is direct (the IL1 nose cells reach the muscles of their own quadrant) and stays in the
+rewired control, which also turns toward the side; the random graph does not (it turns left or down whatever is
+driven). **Its ears give no direction**: the two amphid sides drive nearly the same small command (the worm
+steers by these cells in time, sweeping its head, not by comparing sides). So at birth the worm-wired head
+should look toward what it sees on four sectors of six, and be lost in the dark; whether the lesson gives the
+ears a side is what the lives ask.
+
+### The lives (stated 23:19, before any is read)
+
+Twelve lives, the standard hour and exam, seeds 26, 27, 28 (never used): the worm's wiring, rewired, random
+(`NET=`), and our baseline (`organic-net1-<wiring>-s<seed>`; out/tmp/net1.sh; logs
+out/bench/orient_gaze_net1_*.log; kept).
+1. *With the camera* (the exam with both senses), the worm's wiring is above its own control in three of three
+   but under the baseline of the same seed in three of three.
+2. *In the dark* the worm's wiring is at its control (under twice it) in at least two of three: its ears give
+   no side at birth, and the lesson reaches only the read-out, where both ears' cells drive the same cells.
+   The baseline is at its usual level (0.30 or more in at least two of three).
+3. *The wiring against its controls, with the camera:* the worm's wiring is above the random graph in three of
+   three; against the rewired graph I expect no clear difference (within 0.05 in at least two of three), since
+   the direct path from nose to muscle is in both.
+4. *The lesson works:* what is left after an eye movement (degrees, the last hundred lessons) is smaller at the
+   end of the hour than in its first hundred, for the worm's wiring, in three of three.
+5. Read: lessons and launches, the commands of the six sectors and the two ears after the hour, saccades a
+   second.

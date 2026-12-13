@@ -153,6 +153,9 @@ if __name__ == "__main__":
     if E("N_DIR"):
         size["n_dir"] = int(E("N_DIR"))
     h = GazeHead(seed=SEED, eye_pos_cells=int(E("EYE_POS", 0)), head_centred=E("HEAD_CENTRED", "1") == "1", born_reflex=float(E("BORN_REFLEX")) if E("BORN_REFLEX") else None, **size)
+    if E("NET"):  # (2026-12-12; docs/RESEARCH_CONNECTOME.md section 6) a wired network where the eye's map stands: worm | rewired | random
+        from organic.worm_net import WormNet
+        h.eye.net = WormNet(E("NET_DATA", "out/data/connectome/celegans_cook2019_herm"), seed=SEED, wiring=E("NET"), dt=h.eye.dt, t_ref=h.eye.T_REF, rate=float(E("NET_RATE", 0.05)))
     if E("SHEET"):  # (2026-12-12; docs/RESEARCH_NEUROGENESIS.md section 8) the eye's map born as a middle patch (columns,rows) that grows at its rim
         h.eye.grow_sheet(patch=tuple(int(x) for x in E("SHEET").split(",")))
     # (2026-12-06 06:02) the map's activity gathered at the sites over a saccade's latency (organic/orient.py `sac_sum`).

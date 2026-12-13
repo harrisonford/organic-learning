@@ -46,6 +46,8 @@ class EyeInOrbit(CollicularHead):
         the eye's place of 09:15, which were to learn it, learned a bias instead). Without it the sight that teaches a
         sound was written where the eye happened to be looking: in real rooms the map formed in three lives of nine,
         and read along three lives it never formed and was at times inverted."""
+        if getattr(self, "net", None) is not None:
+            self.net.ild = ild  # (docs/RESEARCH_CONNECTOME.md section 6) what the ears give now, for the wired network
         if self.head_cols is None:
             return super().salience(change_map, ild)
         sal = change_map.ravel().astype(np.float32).copy() if self.vision else np.zeros(self.n, np.float32)
@@ -1402,4 +1404,5 @@ class GazeHead:
                 **({"store": round(self.store["E"], 3), "eaten_in_life": int(self.store["eaten"])} if getattr(self, "store", None) is not None else {}),
                 **({"sheet (living, grown, born, died)": [int(e.alive.sum()), int((e.sheet["pts"] >= e.sheet["points"]).sum()), int(e.sheet["born"]), int(e.sheet["died"])],
                     "sheet_living_by_row": e.alive.reshape(e.grid[1], e.grid[0]).sum(1).astype(int).tolist(),
-                    "sheet_living_by_column": e.alive.reshape(e.grid[1], e.grid[0]).sum(0).astype(int).tolist()} if getattr(e, "sheet", None) is not None else {})}
+                    "sheet_living_by_column": e.alive.reshape(e.grid[1], e.grid[0]).sum(0).astype(int).tolist()} if getattr(e, "sheet", None) is not None else {}),
+                **(e.net.knowledge() if getattr(e, "net", None) is not None else {})}

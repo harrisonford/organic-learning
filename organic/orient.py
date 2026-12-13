@@ -597,7 +597,13 @@ class CollicularHead:
         kh = 1.0 if hg is None else 1.0 + nw["level"] * (float(hg) - 0.5)
         kh_hold = 1.0 if hg is None else 1.0 + nw["hold"] * (float(hg) - 0.5)
         cv_now = None
-        if bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * self._med(e) + 0.05) * kh):
+        # (2026-12-12; docs/RESEARCH_CONNECTOME.md section 6) `net`: a wired network stands where the map stands
+        # (organic/worm_net.py): the senses drive its cells, and the command is its read-out; absent: the map, as ever
+        net = getattr(self, "net", None)
+        net_w = net.sense(self, sal) if net is not None else None
+        if net_w is not None:
+            w, driven, cmd = net_w, True, net.command()
+        elif net is None and (bump is not None or (not getattr(self, "ei_map", False) and e.max() > (4 * self._med(e) + 0.05) * kh)):
             w = bump if bump is not None else (e / e.max()) ** 8
             driven = True
             cmd = (w[:, None] * self.M).sum(0) / w.sum()
@@ -740,7 +746,10 @@ class CollicularHead:
                     self.sac_w = w.copy() if getattr(self, "sac_w", None) is None else ssum * self.sac_w + w
                 if self.sac_build >= 1.0 - 1e-9:
                     wsp_ = self.sac_w.copy() if (ssum and getattr(self, "sac_w", None) is not None) else w  # the saccade's own sites (for `mem["spend"]`)
-                    if ssum:
+                    if net is not None:
+                        cmd = net.launch(cmd)
+                        self.sac_w = None
+                    elif ssum:
                         cs = (self.sac_w[:, None] * self.M).sum(0) / self.sac_w.sum()
                         cmd = np.array([cs[0], cmd[1] if getattr(self, "sound_yaw_only", False) else cs[1]], np.float32)
                         self.lead_d = None
