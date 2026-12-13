@@ -346,6 +346,23 @@ learned read-out than to the worm's own way out to its muscles. Their numbers st
 now named so ("read-out from every cell"). **Mended**: `readout="reach"` (the default from now; `NET_READOUT=all`
 is the first twelve lives' way): the lesson changes only synapses that are in the map.
 
+### The baseline at the worm head's coarseness: it is already in the lives run (07:40; nothing new run)
+
+Section 7's "next" asked for a baseline given the same six sectors, to tell coarseness from wiring. Two sets of
+lives already answer it, and are set side by side here instead of running a third:
+- *The sensed cells straight onto the read-out, the same lesson*: that is the control with no connections as
+  it first ran (read-out from every cell: with no connection only the sensed cells are active, so only their
+  synapses onto the command learn). Both senses 0.16, 0.11, 0.08; dark 0.13, 0.09, 0.08; controls 0.08.
+- *Our hand-laid head at nearly that coarseness*: 4 x 2 sites and 4 direction cells (64 units; ten lives,
+  docs/PAPER_DATA_V2.md): dark 0.07 to 0.13, at its control. Not the same inputs (eight sites and four
+  direction cells against six sectors and two sides), and said so.
+So **coarseness alone puts a head with no network between senses and command at its control**, by our lesson
+or by the hand-laid map; what the wired heads scored with a free read-out (0.16 to 0.28 in the dark) came from
+the network's mixing of the eight inputs, of whatever wiring. "Half the baseline" was a comparison across
+coarseness; at equal coarseness the networks with a free read-out are *above* the heads without one. The
+repeat with the read-out on the map's own synapses (below) says whether any of that survives when the
+command can only leave by the worm's own way out.
+
 ### The four wirings again, the lesson only on the map's own synapses (stated 04:51, before any life)
 
 Twelve lives, seeds 26 to 28: worm, rewired, random, none (`organic-net2-<wiring>-s<seed>`, started by
