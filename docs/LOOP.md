@@ -6907,3 +6907,12 @@ Still Kris's own:
   the palette); the README will carry an animated WebP instead (docs/media/stage1_voice_tracking.webp, made,
   not yet referenced). The other three films are rendering one after another. Lives: hunt45 has nine of ten
   flee_verge whole at 240 minutes, std_verge behind; nothing to read yet. 4.5 GB available.
+- 2026-12-13 14:16 **Three of the four new web films are in the web films' folder** (stage 1 wide and square, stage 2
+  wide; frames of each looked at; encoded under 6.3 MB for the upload; posters; one README.txt in place of
+  the three text files), and the first version's files there were trashed at Kris's word except stage 2's
+  square film and its poster, which go when the new square one is up (`organic-web2-render-s2b` is drawing
+  it). The repo's README now carries the new films as animated WebP (a GIF lost the colours) with their MP4
+  beside them in docs/media/, the earlier GIFs and MP4 removed; its stage-1 text says the film is with eyes
+  and ears and gives the ten lives' numbers for that (13% at birth, 41% after the hour). Stage 2's poster is
+  second 24.6 (the hunter in reach of its prey; at 25.4 the prey is already gone from the picture). Lives:
+  hunt45 has its ten flee_verge whole and three of ten std_verge; read when all twenty are whole.
