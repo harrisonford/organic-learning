@@ -6887,3 +6887,18 @@ Still Kris's own:
   morning's three-scene cuts, the film's pieces) was moved to an archive subfolder, nothing trashed; two Docs
   made by an upload mistake of mine (a PNG converted) sit there named as such. The paper's figures folder was
   not touched. Frames of both films looked at before uploading.
+- 2026-12-13 13:11 **Kris on the web films and on Drive: redo them, and clean.** The flashes between cells go
+  ("cringe"); cells light and the learned connections are lines; the robot's camera is the main picture, the
+  brain beside it, the room from above below with one line of words; no count of cells; Drive is full of old
+  films and pictures and is to hold only what is used. Done so far: experiments/web_capture.py keeps the
+  camera's pictures (`CAM=from,to`), experiments/web_render.py has the layout (test frames of both stages
+  and both shapes looked at); stage 1 filmed with eyes and ears (life 110, room 9002), stage 2's runs
+  recorded again and equal to the earlier ones; docs/PUBLISH.md has the backing; in Drive the archive of
+  earlier films and the superseded figures were trashed at his word (the paper's Doc, PDF, current seven
+  figures, the two charts and the two team films stay). **Running:** `organic-web2-render-s1` then
+  `organic-web2-render-s2b` (one at a time: two at once took available memory to 2.05 GB, the second was
+  stopped by its name and queued) → out/web_videos/v2/. **To do when they end:** look at frames, name the
+  files ("Stage N - ... (WxH).mp4"), upload them with posters and out/web_videos/v2/README.txt to the web
+  films' folder and trash the eleven files of the first version there, make the README's GIFs from them and
+  correct its text (the stage-1 film is no longer the dark exam), tell Kris. Lives: nothing whole (hunt45:
+  three of ten flee_verge at 240 minutes; sim-to-sim's MuJoCo check at 18 rows).
