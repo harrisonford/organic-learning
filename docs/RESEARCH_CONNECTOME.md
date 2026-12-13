@@ -317,3 +317,12 @@ sectors and two sides where our head has 160 sites and 32 direction cells, so "h
 and coarseness; the worm steers by sweeping its head and comparing in time, which this head does not do.
 *Next:* (b) the synapses between the cells learn too (the same lesson weighing a Hebbian change), on the three
 wirings; and a baseline given the same six sectors, so that coarseness and wiring are told apart.
+
+### A fourth control: the cells with no connection between them (stated 03:02, before any life)
+
+`NET=none`: the same 280 cells, senses and read-out, and no chemical or gap connection among them. Only the six
+IL1 nose cells, which themselves reach the head's muscles, carry anything to the read-out; the ears' cells
+reach nothing. Three lives, seeds 26 to 28 (the same childhoods), `organic-net1-none-s<seed>`.
+*Stated:* (1) with both senses it scores as the wired networks do (0.16 to 0.25), within 0.05 of the worm's
+wiring in at least two of three: sight's path to the eye is the direct one; (2) in the dark it is at its
+control in three of three: what a network adds, whatever its wiring, is a way for the ears to the read-out.

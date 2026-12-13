@@ -25,7 +25,8 @@ close it, is added to each read-out synapse in proportion to its cell's activity
 rule of the head's reflex: what the movement left undone teaches the synapses that were active). The rate is the
 map's (0.05). This is not the map's own rule, which needs sites with places.
 
-Controls (`wiring`): "rewired" (chemical and gap connections swapped in pairs so that every cell keeps its numbers
+Controls (`wiring`): "none" (the cells with no connection between them: only the nose cells that themselves reach a
+muscle carry anything to the read-out), "rewired" (chemical and gap connections swapped in pairs so that every cell keeps its numbers
 of connections in and out; strengths and signs travel with the sending cell's connection), "random" (the same
 numbers of connections, strengths and signs between cells drawn at random). Senses and read-out stay on the same
 named cells.
@@ -60,13 +61,16 @@ class WormNet:
             chem, gap = self._rewire(chem, rng), self._rewire_sym(gap, rng)
         elif wiring == "random":
             chem, gap = self._random(chem, rng), self._random_sym(gap, rng)
+        elif wiring == "none":  # (2026-12-13) no connection between the cells: only what a sensed cell itself sends to the read-out
+            chem, gap = np.zeros_like(chem), np.zeros_like(gap)
         elif wiring != "worm":
             raise ValueError(wiring)
-        rad = float(np.max(np.abs(np.linalg.eigvals(chem))))
+        rad = float(np.max(np.abs(np.linalg.eigvals(chem)))) if wiring != "none" else 1.0
+        gmax = float(gap.sum(1).max()) if wiring != "none" else 1.0
         self.W = (0.9 / rad * chem).astype(np.float32)
-        self.G = (0.5 / float(gap.sum(1).max()) * gap).astype(np.float32)
+        self.G = (0.5 / gmax * gap).astype(np.float32)
         self.Gd = self.G.sum(1)
-        self.scales = {"chem": 0.9 / rad, "gap": 0.5 / float(gap.sum(1).max())}
+        self.scales = {"chem": 0.9 / rad, "gap": 0.5 / gmax}
         # senses in
         self.sense_in = np.zeros((6, self.n), np.float32)
         side = {"DL": "L", "DR": "R", "VL": "L", "VR": "R"}
