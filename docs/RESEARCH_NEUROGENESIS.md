@@ -404,3 +404,50 @@ out/bench/orient_gaze_sheet1_*.log; heads out/heads/gaze_sheet1_*). The exam is 
 What would change my mind about the rule: if no cell lives beyond the patch's first ring, the maturation rule
 (points taken only with grown neighbours active) is too strict for a place the eye keeps empty; that would be
 looked at in the log before anything is altered.
+
+### The first lives, read (22:38; six lives whole, no errors; out/tmp/read_sheet1.py)
+
+| life | born | dead | living at the hour | new sites alive: in the horizon's two rows | first birth | dark: growing / born whole (controls) | both senses: growing / whole | eye map's slope: growing / whole |
+|---|---|---|---|---|---|---|---|---|
+| 23 | 16 | 3 | 37 | 8 of 13 | 1,883 s | 0.13 / 0.40 (0.07, 0.13) | 0.13 / 0.42 | 0.51 / 0.96 |
+| 24 | 20 | 1 | 43 | 8 of 19 | 1,840 s | 0.24 / 0.30 (0.07, 0.06) | 0.22 / 0.30 | 0.56 / 0.94 |
+| 25 | 13 | 0 | 37 | 8 of 13 | 2,029 s | 0.11 / 0.36 (0.08, 0.12) | 0.12 / 0.39 | 0.51 / 0.96 |
+
+1. *It grows* (at least 10 born, three of three): **holds** (16, 20, 13).
+2. *Along the horizon first* (half or more of the new living sites in the two rows): **holds in two lives, fails
+   in one** (8 of 13, 8 of 19, 8 of 13). In every life the same eight places of the band were taken (two
+   columns each side of the patch, two rows), all eight grown or nearly; a third column is young in two lives.
+3. *Off the horizon the newborn die* (a third or more of those whose window has closed): **holds on very
+   few**: 4 such cells in all (3, 1, 0), all 4 dead. Too few to lean on; the off-band cells born later are
+   still inside their windows.
+4. *Orienting.* In the dark under its twin in three of three (stated two), and at twice its control in one
+   (stated at most one): **holds**. With both senses "not below its twin by more than 0.10 in two of three":
+   **fails** (below by 0.29, 0.09, 0.27). My reason was wrong: what is seen is not brought to the middle by a
+   head whose map is half calibrated (slope 0.51 to 0.56 against 0.94 to 0.96).
+*Read, not stated.* **No cell is born in the half hour with eyes alone**, in three of three; the first comes
+30 to 230 s after the ears begin. With eyes alone the growing head hardly moves its eye (0.04 to 0.09
+sound-or-sight-driven saccades a second against 0.31 to 0.54 for its twin), so little changes at the patch's
+rim; when sound begins to move the eye (1.4 to 1.7 a second), places off the horizon are born too (below the
+patch above all, where the floor's pattern passes). Births by ten minutes after the ears begin: 3 to 6, 3 to
+8, 6 to 7: not slowing. The eye's map of the growing head is at 0.34 after the eyes' half hour (twin: 0.71
+to 0.76): the rule that calibrates it teaches the site at the place the view moved by, and beyond the patch
+there is no site to teach.
+*What it says, plainly.* The rules make cells where something happens and no grown cell answers; in this world
+that is first the band where sound calls. A head born with 15 % of its map is, after the same hour, a much
+worse head than its twin born whole (the same lesson as the large heads: what is not there at birth must be
+grown *and* taught within the life). One hour is twelve of this head's days; the map has gone from 24 to 37
+to 43 sites of 160. Whether it catches its twin with a longer life is what the next step asks.
+
+### Living on (stated 22:38, before any is read)
+
+The six kept adults live on as large heads did (experiments/orient_live_on.py, both senses, a new room each
+stretch, examined in the dark at 60, 120 and 240 minutes more, the head kept at each age;
+`organic-sheet1on-grow|whole-s23..25`; rows out/bench/orient_sheet1_on.jsonl).
+1. The sheet keeps growing: at 240 minutes more at least 70 sites live, in three of three.
+2. It grows as a band: at 240 minutes more the two rows at the eye's level are whole from side to side (16
+   of 16 places living in each row) in at least two of three, and off those rows fewer than half of the places
+   outside the patch hold a site.
+3. In the dark the growing head reaches 0.25 or more by 240 minutes more in at least two of three, and is
+   within 0.10 of its twin (which also lives on) in at least two of three. (Held at about even: the band is
+   where talkers are heard, but the map must also be taught.)
+4. Read: births and deaths over time, the eye map's slope, where the dead were.

@@ -6636,3 +6636,15 @@ Still Kris's own:
   6.5 GB available. **Next:** read the sheet lives and 146 when whole; the worm head's build (names mended,
   senses onto sensory neurons, read-out from the head's motor neurons by quadrant) with its statements; the
   sim-to-sim exam when memory allows an Isaac instance (6.8 GB).
+- 2026-12-12 22:39 **The growing sheet's first lives read** (docs/RESEARCH_NEUROGENESIS.md section 8): cells are
+  born in every life (16, 20, 13; living 37, 43, 37 of 160), **none in the half hour with eyes alone**, the
+  first within minutes of the ears beginning; the band at the eye's level takes the same eight places in every
+  life; the four off-band cells whose window closed all died. The growing head is a much worse head after the
+  same hour: dark 0.13, 0.24, 0.11 against its twins' 0.40, 0.30, 0.36; with both senses 0.13, 0.22, 0.12
+  against 0.42, 0.30, 0.39 (my statement that sight would not suffer failed: the map is half calibrated, 0.51
+  to 0.56 against 0.95). Statements 1, 3, 4-dark hold, 2 holds in two lives of three, 4-sight fails. **The six
+  adults live on** (stated first: `organic-sheet1on-grow|whole-s23..25`, to 240 minutes more, kept at each
+  age; out/tmp/sheet1on.sh; rows out/bench/orient_sheet1_on.jsonl). Worm: names mended, design of the
+  worm-wired head proposed (docs/RESEARCH_CONNECTOME.md sections 5 and 6). 146: three lives left. All healthy.
+  **Next:** read 146; build the worm-wired head (cells, senses in, read-out, the two scale numbers from its own
+  activity) and its controls, statements before lives; the sim-to-sim exam when memory allows.
