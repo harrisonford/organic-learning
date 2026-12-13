@@ -190,3 +190,61 @@ last 400 lessons' residues, so "the first hundred" of a life with more lessons a
 be read as the residue at the half hour (the report after the eyes' half) against the residue at the hour's
 end, and the first against the last hundred of the kept 400; the record of the first hundred is added to the
 code once the twelve lives have all started (a recording change only), for later lives.
+
+## 8. The zebrafish larva again: what is open, checked source by source (2026-12-13 01:34; corrects section 3)
+
+Kris (2026-12-12): "why can't you use it, this is open research", with a list of sources. Section 3 said "the
+zebrafish larva: no" after a first survey; that was too quick. A second survey opened each source's own pages,
+and I then opened the main one myself. **What is open today:**
+- **The 2025 correlated light and electron microscopy volume ("Fish1", Petkova et al. 2025; a 7-day larva,
+  whole brain and front of the cord): open tables, no registration, since 2026-12-02**
+  (https://storage.googleapis.com/fish1-public/tables/agg241003/; I read its README and manifest): 29,474,316
+  automatically found synapses, each with the two objects it joins, its place, the atlas region at each end
+  (31 and 70 regions, among them pretectum, the tectum's two layers, cerebellum, the oculomotor nuclei, the
+  vestibular nuclei, the Mauthner cell, the ear's and the lateral line's ganglia) and a call of exciting or
+  inhibiting from its fine structure; 187,052 cell bodies with their regions. Its terms: free to publish, no
+  co-authorship asked, cite the resource paper; no licence is named. *Its limit:* the tables are the automatic
+  segmentation, not proofread; most synapses lie on fragments with no cell body.
+- **The hindbrain's wiring diagram** (Vishwanathan et al. 2024): about 2,900 cells with the 540-cell recurrent
+  centre and its oculomotor module (abducens, integrator and vestibular cells named), as MATLAB files in two
+  public repositories **with no licence** (to ask the authors before passing anything on); signs assumed.
+- **A motion-integrating circuit of the front hindbrain** (Boulanger-Weill et al. 2025): 1,246 cells with
+  function and transmitter, CC BY 4.0 on Zenodo, code MIT. Openly licensed, but not the eye's circuit.
+- **mapzebrain**: 4,426 traced neurons and 112 region masks in one space, downloadable with no account; a
+  region-to-region projection matrix can be computed from them (projections, no synapses, no sign). No licence
+  text found.
+- **Zebromes**: a project page that points to the 2017 image volumes; no graph.
+- **Fish Fire&Wire** (the whole-brain draft of about 140,000 neurons): not open. A sign-up form, each user
+  apart, no passing on, and "papers or preprints using this data will not be submitted before December 1,
+  2027"; the oculomotor circuits, the cerebellum's loops and the lateral line are listed there as already
+  taken by its collaborations. **Kris's call**; nothing of it is used.
+**What is being built first** (`experiments/connectome_fish1_regions.py`, `organic-fish1-regions`; the
+toolbox's own environment; the tables fetched shard by shard into out/data/untrusted/fish1 and removed): from
+Fish1's tables, two readings of which regions talk to which, exciting and inhibiting apart: (a) synapses
+between two objects that each carry exactly one cell body, by the bodies' regions; (b) synapses sent by an
+object with one cell body, by the body's region and the region where the synapse lies. In the first fifteen
+shards (a) keeps 0.7 % of the synapses and (b) 1.6 %: the rest lie on fragments. *What it is for:* to set the
+hunter's hand-laid diagram of parts (eyes to pretectum and tectum, ears to the tectum, tectum to the eye's and
+the body's motors, cerebellum, the strike in the hindbrain) beside the larva's own region-to-region wiring,
+and say where they agree and where ours has a path the larva lacks or lacks one it has. *Stated before the
+matrix is read:* our diagram's main paths exist in the larva (pretectum and tectum send to the hindbrain's
+reticulospinal regions and to the oculomotor nuclei; the ear's ganglion reaches the hindbrain and, through it,
+the tectum's neighbour the torus semicircularis); what I expect to find missing in ours: the tectum's and
+pretectum's returns from the cerebellum and the thalamus, and the inhibition between the two tecta.
+
+### The lives so far: two seeds of three whole (01:35; the third is running; nothing concluded yet)
+
+| gaze on the voice | worm's wiring | rewired | random | our baseline |
+|---|---|---|---|---|
+| at birth, both senses | 0.12, 0.08 | 0.12, 0.10 | 0.09, 0.10 | 0.11, 0.18 |
+| after the hour, both senses | 0.22, 0.23 | 0.23, 0.19 | 0.16, 0.25 | 0.41, 0.42 |
+| after the hour, camera dark | 0.28, 0.17 | 0.30, 0.19 | 0.17, 0.20 | 0.41, 0.41 |
+| control (ears of another room) | 0.08, 0.06 | 0.09, 0.06 | 0.12, 0.07 | 0.07, 0.07 |
+
+As it stands on two seeds: every wired network learns to orient, in the dark too (my statement 2, "at its
+control in the dark", is failing: the worm's wiring is at two to three times its control); the read-out's
+lesson gives the two ears opposite turns, which the wiring did not have at birth (left ear louder +10 and +2
+degrees, right -10 and -14, where both gave -3 at birth). The worm's wiring is under the baseline in both
+seeds (as stated) and **not apart from the rewired or the random graph** (the random graph is not below it, so
+statement 3's "above the random graph" is failing too). What is left after a movement does not fall over the
+hour as the measure can see it (11.5 then 14.6 degrees, 9.0 then 14.6). To be read whole with the third seed.

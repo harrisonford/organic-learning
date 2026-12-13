@@ -6699,3 +6699,16 @@ Still Kris's own:
   the grown sites stay at 44 (the patch and the band), and off the band cells are born and die (180 to 205 born,
   118 to 139 dead). **Worm lives**: seeds 26 and 27 in their exams, seed 28's four to start. A research agent
   is verifying the open zebrafish sources one by one (generic queries, read-only). All healthy.
+- 2026-12-13 01:35 **Zebrafish sources checked one by one; the larva's region wiring being built; worm lives two
+  seeds of three.** *Zebrafish* (docs/RESEARCH_CONNECTOME.md section 8, which corrects section 3): the 2025
+  light-and-electron volume ("Fish1") has open tables since 2026-12-02 (29.5 million automatic synapses with
+  regions and an exciting/inhibiting call; 187,052 cell bodies; no registration; I read its README);
+  `experiments/connectome_fish1_regions.py` builds two region-to-region readings from it
+  (`organic-fish1-regions`, log out/tmp/fish1_regions.log, result out/data/connectome/zebrafish_fish1_regions.*);
+  the automatic segmentation leaves 0.7 % of synapses between two bodied cells. The hindbrain diagram is public
+  but unlicensed; the whole-brain draft is gated and embargoed (Kris's call). *Worm lives* (section 7, interim):
+  after the hour the worm's wiring scores 0.22, 0.23 with both senses and 0.28, 0.17 in the dark (controls
+  0.08, 0.06), the baseline 0.41 to 0.42; rewired and random graphs score as the worm's; two of my statements
+  are failing (dark at control; above random). Third seed running. `organic-std5-go` begins the pain-on swap
+  lives now that the worm launcher has ended. **Next:** read the larva's region matrix against the hunter's
+  diagram of parts (statements written); read the worm lives whole; the sheet at 240 minutes.
