@@ -6712,3 +6712,14 @@ Still Kris's own:
   are failing (dark at control; above random). Third seed running. `organic-std5-go` begins the pain-on swap
   lives now that the worm launcher has ended. **Next:** read the larva's region matrix against the hunter's
   diagram of parts (statements written); read the worm lives whole; the sheet at 240 minutes.
+- 2026-12-13 02:07 **The larva's region wiring read** (docs/RESEARCH_CONNECTOME.md section 8): from the open Fish1
+  tables, 213,078 synapses between bodied cells (0.7 % of 29.5 million; automatic, near paths over-counted).
+  Our hunter's main paths are there (tectum to the front hindbrain, pretectum to the eye's motor nucleus,
+  torus semicircularis to the tectum, vestibular nuclei to the eye's motors); four things the larva has and
+  ours has not, as candidates for organic checks: the pretectum driving the eyes (convergence at the start of
+  a hunt), the pretectum exciting the inferior olive, the cerebellum's return to the tectum, the hypothalamus
+  reaching the pretectum. The ear's ganglion, the retina and the two tecta apart cannot be read from this
+  table. Running: worm seed 28 (four lives), std5 (four started), the sheet's adults (240 minutes to come), the
+  large heads. All healthy. **Next:** literature on the four candidates (convergence first: Bianco et al.
+  2011; Trivedi & Bollmann 2013), read the worm lives whole and the sheet at 240, then version (b) of the worm
+  head (synapses inside learn) if (a)'s read stands.

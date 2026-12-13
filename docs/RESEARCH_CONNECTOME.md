@@ -248,3 +248,40 @@ degrees, right -10 and -14, where both gave -3 at birth). The worm's wiring is u
 seeds (as stated) and **not apart from the rewired or the random graph** (the random graph is not below it, so
 statement 3's "above the random graph" is failing too). What is left after a movement does not fall over the
 hour as the measure can see it (11.5 then 14.6 degrees, 9.0 then 14.6). To be read whole with the third seed.
+
+### The larva's region wiring, read (02:07; out/tmp/read_fish1.py; out/data/connectome/zebrafish_fish1_regions.*)
+
+All 96 shards: 29,474,316 synapses; **213,078 (0.7 %) join two objects with one cell body each**, 471,649 (1.6 %)
+are sent by such an object; 179,786 objects carry exactly one body. *What this table can and cannot say:* it is
+the automatic segmentation, and a long axon is the first thing it breaks, so near connections are over-counted
+and far ones under-counted; a path seen here exists, a path not seen is not thereby absent. The atlas does not
+tell left from right. Counts below are synapses between bodied cells by the bodies' regions; in brackets the
+share the volume's classifier calls inhibiting.
+- **Pretectum** (our size and distance cells): to the oculomotor nucleus nIII 173 (0.47), **the largest input
+  that nucleus has here**; to the tectum's cell layer 224 (0.74); to the thalamus 217 and from it 388; to the
+  **inferior olive 95 (0.19, exciting)**, the largest input the olive has here; from the hypothalamus 93 + 28.
+- **Tectum** (our map and memory): 27,388 of its 29,783 synapses stay in the tectum, three quarters called
+  inhibiting; out of it: diencephalon 1,047, **torus semicircularis 690**, tegmentum 203, **rhombomere 2 148
+  (0.14) and rhombomere 1 93**, caudal hindbrain 50; to the oculomotor nucleus 18.
+- **Torus semicircularis** (where the ear's and the lateral line's signals arrive in the midbrain): **to the
+  tectum 1,227 (0.72)**, the tectum's largest input from outside itself; from rhombomeres 1 and 4.
+- **Cerebellum**: 7,601 within; **to the tectum's cell layer 144** and 8 % of the synapses its cells send lie
+  there; from the tectum 133.
+- **Vestibular nuclei**: to the oculomotor nucleus (the tangential nucleus sends 11 % of its synapses there),
+  to the Mauthner cell (40 + 9, exciting).
+- *Not readable:* the ear's ganglion (no bodied cell of it carries a synapse in the table), the retina, and
+  anything between the two tecta.
+*Against the statements.* Our main paths exist: the tectum does send to the hindbrain's front rhombomeres,
+mostly exciting (**holds**, on small counts); the pretectum to the eye's motor nucleus (**holds**, strongly);
+the tectum to the eye's motor nucleus only weakly here (18): our map's direct synapse onto the eye's motors
+is a short cut of a path the larva runs through the tegmentum and hindbrain. The ear to the torus cannot be
+read; the torus to the tectum is there, as our direction cells onto the map. *What ours lacks, as expected:*
+the thalamus's input to the pretectum and the cerebellum's return to the tectum (**both seen**); between the
+tecta: not readable. *Not expected, and worth the next organic checks* (literature first, each as an option):
+1. **the pretectum drives the eye's motor nucleus**: in the larva the eyes converge on the prey at the start
+   of a hunt; our hunter has distance cells that read the two eyes but its eyes do not converge;
+2. **the pretectum excites the inferior olive**: what is seen ahead may be the cerebellum's teacher, where ours
+   is taught by the eye's own slip;
+3. **the cerebellum returns to the tectum**: our model of the eye's movement does not reach the map;
+4. **the hypothalamus reaches the pretectum**: our hunger cell acts on the map's level; the larva's wiring
+   offers a second place, the cells that read size and distance.
