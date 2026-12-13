@@ -501,3 +501,60 @@ That is a design for the hunter's world, to be written with its statements befor
 convergence's lives are read). Stage 1's contrast with the worm stands as read: by sight as any wiring, by
 which ear is louder not at all, for a reason that is the animal's.
 
+
+### The worm's cue in the hunter's world: the first check, stated (11:45, 2026-12-13) before it is run
+
+The design for stage 2 waits for convergence's lives (they may change the hunter that is the baseline). What
+does not wait is the check that stopped the stage-1 design: *is there a scalar here that grows toward the
+source*. out/tmp/worm_cue_check2.py: the hunting room's own echoes (organic/hunt_room.py `_rir`: the head's
+place to a tenth of a metre), a prey at three places on the open floor, the head brought toward each along a
+straight line from 3 m (or as far as the open floor lets it) to 0.3 m in steps of 0.1 m, with the head facing
+the prey and with it turned 90 degrees away; loudness is the energy at the two ears together. Also read: how
+much a prey's own buzz moves in loudness (its flutter, over windows of 50 ms and of one second), and what
+share of the time a buzzing prey sounds at all (it buzzes only while it moves).
+
+Said before reading:
+1. Loudness at the two ears together **rises as the head nears the prey** at every place and for both ways of
+   facing: from 2 m to 0.5 m by 6 dB or more (the direct sound alone would give 12 dB; the room's echoes fill
+   the far end).
+2. It is **not smooth step by step**: the echoes will make single steps of 0.1 m go the wrong way; over 0.3 m
+   (a bout's largest advance) the rise holds in three bouts of four or more between 2 m and 0.5 m.
+3. **Far from the prey there is little to climb**: beyond 2 m a bout's advance changes loudness by under 1 dB.
+4. **Turning is a rival cue**: a turn of 60 degrees changes loudness as much as a bout's advance does at 1.5 m
+   or beyond (from the stage-1 check: 1.5 to 2.8 dB over the circle, least when facing).
+What decides: if (1) holds, the scalar exists and the design is written; (2) to (4) say what the design must
+deal with (averaging over bouts, the far field, the turn's own effect, a source that is silent while the prey
+rests). If (1) fails, the worm contrast has no fair trial in our rooms as they are and that is said.
+
+### Read (11:47): the scalar is there, weaker than said when facing, and a turn moves it more than an advance
+
+out/tmp/worm_cue_check2.log, .json. The first two places are mirror images of each other in a room that is
+symmetric, and gave the same numbers: **two distinct cases, not three** (a corner of the open floor, its centre).
+1. *Rises as the head nears*: yes at every case and both ways of facing. From 2 m to 0.5 m: **6.9 and 7.0 dB
+   with the prey at the side (as said), 4.1 and 4.3 dB when facing it (under the 6 dB said)**. Our ears point
+   sideways: facing the prey is where each hears its direct sound least, so the echoes fill more of what is
+   heard. The statement holds in direction, and in size only with the prey at the side.
+2. *Step by step*: 1 to 5 steps of 0.1 m in 20 to 27 go the wrong way; over a bout's 0.3 m the rise holds in
+   **13 of 13** between 2 m and 0.5 m in every case (said: three in four), by a median 0.6 to 0.7 dB facing and
+   1.1 to 1.2 dB with the prey at the side.
+3. *Far field*: beyond 2 m a bout changes loudness by a median 0.2 to 0.7 dB (said: under 1 dB). Holds.
+4. *The turn*: turning 60 degrees away from the prey makes it **louder by 0.85 to 2.1 dB; a bout's advance
+   toward it by 0.4 to 1.2 dB** at the same distances (1 to 2 m). At every distance read the turn's effect is
+   the larger, 1.3 to 3 times. Holds, and it is worse than a rival: what the turn says is "louder with the
+   prey at my side", so a body that climbs loudness by its turns ends with the prey abeam, not ahead.
+Beside these: the buzz's own loudness moves by 0.76 dB (sd, windows of 50 ms; 0.45 to 1.08 over ten prey) and
+by 0.15 dB over half a second, so a bout's rise within 2 m is above the buzz's own flutter once averaged over
+the bout; and **a prey is heard 24% of the time** (one prey of three buzzes, and only while it moves).
+
+What this leaves for the design (not written yet; it waits for convergence's lives):
+- The scalar exists within about 2 m of a buzzing prey while it buzzes. The worm's wiring can be asked to use
+  it, so the contrast has a fair trial here. It is a narrow one: by sound alone, near, a quarter of the time.
+- Of the worm's two ways of steering, the one read against the swing (turn toward the side where it got
+  louder) points the wrong way with our ears, for a reason that is the ears' and not the wiring's. The other
+  (go on while it gets louder, turn when it gets fainter: Pierce-Shimomura et al. 1999) reads loudness only
+  over the advance, where the sign is right in 13 of 13. The design has to keep the two apart: loudness read
+  across a bout that advances without turning, or the turn's own effect taken out by what the body feels of
+  its turn. Which, and whether that is given or learned, is the design's first question.
+- A loudness that does not depend on the turn (the two ears' pressures added before the energy is taken) was
+  considered and is not proposed: the two ears first meet in the brainstem, as firing, after each cochlea has
+  taken its own sound; no cell adds the two pressures.

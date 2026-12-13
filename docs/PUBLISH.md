@@ -1698,3 +1698,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   three; the outlines are not the animals' wiring. **A correction made with it**: the swap's median at 120
   minutes is 0.39 (0.3945), written 0.40 this morning.
 
+- 2026-12-13 11:48 **The worm contrast's fair trial, first check** (docs/RESEARCH_CONNECTOME.md, "The worm's cue in
+  the hunter's world"; nothing built, no life run): in the hunting room's echoes loudness at the two ears
+  together rises as the head nears a buzzing prey (2 m to 0.5 m: 7 dB with the prey at the side, 4 dB facing
+  it; over a bout's 0.3 m in 13 of 13), two distinct cases. **To be said with it**: a turn of 60 degrees
+  changes loudness more than a bout's advance and makes it loudest with the prey at the side; a prey is heard
+  24% of the time. **Not to be said**: anything of the worm's wiring in stage 2; no design is written yet.
