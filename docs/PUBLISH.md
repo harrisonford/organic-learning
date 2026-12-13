@@ -1632,3 +1632,13 @@ organic learner behaves and what each part does, measured honestly, not a score.
   the exams are two minutes each. **Not to be said**: that either head is the animal's wiring (the outlines of
   the worm and of the larva place our units by function); that the hunter always catches (in the 240 seconds
   recorded the learned hunter caught three prey, the young one one).
+
+- **2026-12-13 03:02: the worm-wired head, version (a), twelve lives read** (docs/RESEARCH_CONNECTOME.md section 7;
+  the adult hermaphrodite's 280 neurons as mapped by Cook et al. 2019, signs after Fenyves et al. 2020, where
+  the eye's map stands; only the read-out learns). **To be said**: a head wired as the worm learns to orient to
+  a voice in the dark by a local lesson on its read-out (0.16 to 0.28 against controls 0.06 to 0.10), at about
+  half the level of the hand-laid head (0.41 to 0.42); the same cells rewired keeping their numbers of
+  connections, and a random graph of the same size, learn as much. **With its limits**: three lives a wiring;
+  only the read-out learns; six sectors of sight and two sides of hearing against the baseline's 160 sites and
+  32 direction cells; no head sweeps. **Not to be said**: that the worm's wiring helps (it does not show here),
+  nor that it hinders (it is not below its controls).

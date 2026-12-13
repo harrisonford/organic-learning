@@ -285,3 +285,35 @@ tecta: not readable. *Not expected, and worth the next organic checks* (literatu
 3. **the cerebellum returns to the tectum**: our model of the eye's movement does not reach the map;
 4. **the hypothalamus reaches the pretectum**: our hunger cell acts on the map's level; the larva's wiring
    offers a second place, the cells that read size and distance.
+
+### The twelve lives read whole (03:02; no errors; out/tmp/read_net1.py)
+
+| gaze on the voice (seeds 26, 27, 28) | worm's wiring | rewired | random | our baseline |
+|---|---|---|---|---|
+| at birth, both senses | 0.12, 0.08, 0.08 | 0.12, 0.10, 0.09 | 0.09, 0.10, 0.08 | 0.11, 0.18, 0.08 |
+| after the hour, both senses | 0.22, 0.23, 0.20 | 0.23, 0.19, 0.16 | 0.16, 0.25, 0.16 | 0.41, 0.42, 0.41 |
+| after the hour, camera dark | 0.28, 0.17, 0.16 | 0.30, 0.19, 0.19 | 0.17, 0.20, 0.15 | 0.41, 0.41, 0.42 |
+| control (ears of another room) | 0.08, 0.06, 0.10 | 0.09, 0.06, 0.05 | 0.12, 0.07, 0.05 | 0.07, 0.07, 0.08 |
+
+1. *With the camera, above its control and under the baseline*: **holds**, three of three each way.
+2. *In the dark at its control*: **fails**: the worm's wiring is above twice its control in two lives of three
+   (0.28 against 0.08, 0.17 against 0.06; the third 0.16 against 0.10). The lesson on the read-out gave the two
+   ears opposite turns in two lives of three (left ear louder +10, right -10; +2, -14; the third +11, +1),
+   where the wiring at birth gave both the same. The baseline is at its usual level (0.41 to 0.42).
+3. *Above the random graph with the camera*: **fails** as stated (above in two of three, by 0.04 to 0.06; under
+   in one). *Not apart from the rewired graph*: **holds** (within 0.05 in three of three).
+4. *What is left after a movement falls over the hour*: **fails as the measure can see it** (8 to 10 degrees at
+   the half hour, 15 to 16 at the hour, in every wiring). The two readings are not of the same thing (the first
+   half hour has no hearing; saccades called by sound leave more undone), so this says little; the first
+   hundred lessons were not kept (the limit said beforehand).
+*What it says.* A network of the worm's 280 cells, wired as mapped, with our senses on its nose cells and the
+eye's command read from the cells that reach its head muscles, **learns to turn the eye toward a voice by the
+read-out's lesson alone, in the dark too, at about half the level of our hand-laid head** (means over the three
+lives: 0.22 with both senses and 0.20 in the dark, against 0.41 and 0.41). **The wiring itself is not what
+does it**: the same cells rewired, or a random graph of the same size, learn as much (0.20 and 0.22; 0.19 and
+0.17). At birth no wiring orients (all at the controls' level), though the worm's turns the command toward
+the side driven. *Its limits:* three lives; only the read-out learns (version a); the senses enter through six
+sectors and two sides where our head has 160 sites and 32 direction cells, so "half the baseline" mixes wiring
+and coarseness; the worm steers by sweeping its head and comparing in time, which this head does not do.
+*Next:* (b) the synapses between the cells learn too (the same lesson weighing a Hebbian change), on the three
+wirings; and a baseline given the same six sectors, so that coarseness and wiring are told apart.

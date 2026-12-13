@@ -6736,3 +6736,9 @@ Still Kris's own:
   learned call over 22 cells stays as the comparison. Not built yet. The worm's third seed is in its last
   exams (a waiter is armed); std5: four lives running, the rest start as room allows; the sheet's adults at
   240 minutes: one whole, five to come.
+- 2026-12-13 03:02 **Worm-wired head, version (a): twelve lives read** (docs/RESEARCH_CONNECTOME.md section 7;
+  docs/PUBLISH.md): the worm's wiring learns to orient (both senses 0.22, 0.23, 0.20; dark 0.28, 0.17, 0.16;
+  controls 0.06 to 0.10), half the baseline (0.41 to 0.42), and no better than the rewired (0.23, 0.19, 0.16;
+  0.30, 0.19, 0.19) or the random graph (0.16, 0.25, 0.16; 0.17, 0.20, 0.15). Statements: 1 holds, 2 fails (it
+  does orient in the dark), 3 fails for random and holds for rewired, 4 fails as measurable. **Next for this
+  line:** version (b) (synapses inside learn) and a baseline with six sectors; then convergence (section 148).
