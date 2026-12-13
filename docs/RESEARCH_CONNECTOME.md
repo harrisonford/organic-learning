@@ -85,3 +85,16 @@ against the left, the tilt from the dorsal against the ventral; the eye's motors
 copy of the read-out, or the eye left as it is (to be decided). Signs from the transmitter prediction,
 strengths from the map's counts times one number. This goes to the neuroscience guide of the team before the
 lives.
+
+## 5. The sign of each synapse (2026-12-12 21:44)
+
+`experiments/connectome_sign_worm.py` joins Fenyves et al. 2020's per-connection prediction for Cook's wiring
+(their S5 Data, CC BY; the file is kept apart in out/data/untrusted/ and only read) to the extracted arrays
+(out/data/connectome/celegans_cook2019_herm_sign.npz). The rule, given and said: where the receptors of the
+receiving cell give one sign, that sign; where they give none or both, the sign usual for the sending cell's
+transmitter (acetylcholine and glutamate excite, GABA inhibits: their transmitter-only rule); a sending cell
+with none of the three listed excites, and is counted. First count, among the 280 neurons: **3,065 exciting
+and 500 inhibiting connections**; 1,163 signs from receptors, 2,121 from the transmitter. *Not yet right:* 92
+of the 280 neurons come out with no transmitter; some truly have none of the three (the dopamine cells CEP,
+ADE, PDE), but the cord's motor neurons (DA, DB, VA, VB, DD) are there only because the two sources write
+their names differently; to be mended before the build.

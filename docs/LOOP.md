@@ -6627,3 +6627,12 @@ Still Kris's own:
   Next: settle which senses go onto which sensory neurons (a proposal is written; for the neuroscience guide),
   signs from the transmitter prediction, then the build with its controls (rewired keeping degrees; random).
   Sheet lives: six running, no cell born yet in the first minutes' reports. 146: six lives left.
+- 2026-12-12 21:44 **The worm's synapse signs joined** (docs/RESEARCH_CONNECTOME.md section 5;
+  experiments/connectome_sign_worm.py): 3,065 exciting and 500 inhibiting connections among the 280 neurons;
+  a naming mismatch for the cord's motor neurons is to be mended. **Sheet lives at their half hour** (lived
+  with eyes only): **no cell born in any of the three** (24 living, 0 born); in the check the first birth came
+  from the sound's band, and the ears' half hour is still to come; nothing is touched until the lives are whole
+  and read against the statements. 146: five lives left. The large heads: six lives running. All healthy,
+  6.5 GB available. **Next:** read the sheet lives and 146 when whole; the worm head's build (names mended,
+  senses onto sensory neurons, read-out from the head's motor neurons by quadrant) with its statements; the
+  sim-to-sim exam when memory allows an Isaac instance (6.8 GB).
