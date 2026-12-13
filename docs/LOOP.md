@@ -6742,3 +6742,11 @@ Still Kris's own:
   0.30, 0.19, 0.19) or the random graph (0.16, 0.25, 0.16; 0.17, 0.20, 0.15). Statements: 1 holds, 2 fails (it
   does orient in the dark), 3 fails for random and holds for rewired, 4 fails as measurable. **Next for this
   line:** version (b) (synapses inside learn) and a baseline with six sectors; then convergence (section 148).
+- 2026-12-13 03:07 **A fourth control for the worm head started** (`NET=none`: the 280 cells with no connection
+  among them; stated in docs/RESEARCH_CONNECTOME.md; `organic-net1-none-s26..28`). **An unexplained one-off, to
+  watch:** the stage-1 default-path check (out/tmp/same_stage1.py), run in the same command that started those
+  three lives, printed a different adult line once (neck -175.155 against -173.424; the newborn's line the
+  same); run again at once it matched the reference to the last digit, and no file of the head's code or of
+  its packages changed between (the kept head's file is of 2026-12-10). Cause unknown; my guess is the
+  renderer under the load of starting lives giving one different frame. If it happens again: keep both runs'
+  frames and compare. Nothing was changed for it.
