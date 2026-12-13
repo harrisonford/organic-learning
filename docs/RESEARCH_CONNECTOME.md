@@ -184,3 +184,9 @@ out/bench/orient_gaze_net1_*.log; kept).
    end of the hour than in its first hundred, for the worm's wiring, in three of three.
 5. Read: lessons and launches, the commands of the six sectors and the two ears after the hour, saccades a
    second.
+
+*A limit of the measure for statement 4, found 23:36 before any life is read:* the network keeps only its
+last 400 lessons' residues, so "the first hundred" of a life with more lessons are not there to read. It will
+be read as the residue at the half hour (the report after the eyes' half) against the residue at the hour's
+end, and the first against the last hundred of the kept 400; the record of the first hundred is added to the
+code once the twelve lives have all started (a recording change only), for later lives.
