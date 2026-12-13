@@ -6928,3 +6928,13 @@ Still Kris's own:
   wait. Sim-to-sim's MuJoCo check so far: eight adults, 29 rows, 28 within 0.01 of the life's own number and
   one at 0.015 (adult 111, both senses: 0.381 against 0.396); statement 1 said 0.01, read when the ten are
   whole. size5 has started (`organic-size5-4x2-s130`, s131). 5.7 GB available.
+- 2026-12-13 15:30 **Kris: no sentences on the web films either; the units aside are not "not in the worm"; and what
+  a colleague still needs to get in over SSH.** experiments/web_render.py draws no line of words unless
+  `WEB_WORDS=1`, names the sixteen units "eye model and reflex", puts the room under the camera's middle
+  in the wide films, and reads each run into memory once. `organic-web3-render` draws the four films one
+  after another into out/web_videos/v3/ (README.txt for this version is there). **To do when it ends:** look
+  at frames, encode under 6.3 MB, upload the four films and posters and the README.txt to the web films'
+  folder, trash the second version's nine files there, replace docs/media's two WebP and two MP4, tell Kris.
+  On access: this machine sees no device of the colleague's on the private network yet and
+  ~/.ssh/authorized_keys holds one key (Kris's); told Kris what is missing (the colleague's own device signed
+  in, his public key, the `arch` alias on his computer). Nothing was changed on the machine.
