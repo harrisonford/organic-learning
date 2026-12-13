@@ -6836,4 +6836,11 @@ Still Kris's own:
   engine's physics moves the head yet: said). `organic-s2s-mujoco` (the check) runs now; `organic-s2s-go`
   starts `organic-s2s-isaac` when 9.5 GB are available (cap 7.5 GB, one instance) and then the real-room lives
   (`organic-real5`); the waiting launcher `organic-real5-go` was stopped by its name, nothing lost.
+- 2026-12-13 09:39 **The worm's own cue checked first, as stated, and stopped** (docs/RESEARCH_CONNECTOME.md, end of
+  section 9; out/tmp/worm_cue_check.py): loudness at our two ears together is least when the head faces the
+  voice and changes by 0.1 to 0.4 dB near facing; a head turning in place has no scalar that grows toward the
+  source. The worm contrast's fair trial is stage 2 (a body advancing toward a buzzing prey, louder when
+  nearer): to design after convergence's lives are read. Nothing else finished this turn: hunt45 (14 lives
+  running, 6 to start), sheet64 (3 of 6 started), size5 and the Isaac side of sim-to-sim waiting, the MuJoCo
+  side of sim-to-sim in its first adult. 4.5 GB available.
 

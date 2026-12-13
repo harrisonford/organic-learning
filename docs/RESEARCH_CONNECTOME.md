@@ -478,3 +478,26 @@ the animal answers it, in our head's terms:
   on); (3) the swing is new for every wiring and for the baseline too: the baseline with the swing is the
   fair row. Stated when built; if (1) shows no cue, the design stops there and that is said.
 
+### The first check of the worm's own cue (09:39): no cue in a head that turns in place; the design stops as stated
+
+out/tmp/worm_cue_check.py: the room's own echoes, a voice at 1.2, 1.7 and 2.7 m, the mount turned through the
+circle (out/tmp/worm_cue_check.json).
+- *Loudness at the two ears together* changes by 1.5 to 2.8 dB over the whole circle, is **loudest with the
+  voice at the side and least when the head faces it** (or has its back to it), and within 20 degrees of facing
+  changes by 0.1 to 0.4 dB. Our ears are two sensors pointing sideways: together they are nearly blind to the
+  turn, and what little they tell does not point at the voice.
+- *One ear alone* changes by 5 to 8 dB over the circle, loudest with the voice at that ear's side: 0.05 to 0.08
+  dB a degree at facing. A swing of 15 degrees would move it by about 1 dB, under a voice whose own loudness
+  moves far more than that within a second (not measured here); and climbing one ear's loudness ends with
+  the voice at that ear, not ahead.
+So, as stated beforehand, **the design stops here**: a head that turns in place in a room has no scalar that
+grows as it turns toward the source, which is what the worm's nose has as it moves through a gradient. *What
+this says about the contrast Kris asked for*: the worm's wiring is a wiring for **moving through a gradient**,
+and stage 1 (a head turning in place, two ears compared) is not its problem; its fair trial is **stage 2**,
+where the body advances and a buzzing prey is louder the nearer it is: there loudness is the worm's scalar,
+the body's own turns are its swing, and the question "does the worm's wiring steer a body up a gradient of
+loudness by the same lesson, where a rewired one does not" can be asked without giving the head a new sense.
+That is a design for the hunter's world, to be written with its statements before any build (after
+convergence's lives are read). Stage 1's contrast with the worm stands as read: by sight as any wiring, by
+which ear is louder not at all, for a reason that is the animal's.
+
