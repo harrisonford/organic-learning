@@ -1735,3 +1735,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
   out/web_videos/v3/README.txt and in the repo's README): the stretches are chosen; the numbers of the ten
   lives; the camera's picture is drawn finer than the eye gets it; the outlines are not the animals' wiring.
   **Not to be said**: that the films show learning; they show its result.
+- 2026-12-13 18:36 **Scope, from Kris: paper 1 is stage 1 with its sim-to-sim and the pain circuit; stage 2 is a second
+  paper.** Nothing of stage 2 goes into paper 1 beyond a line of future work.
+- 2026-12-13 18:36 **The worm's wiring and climbing a gradient: what may be said** (docs/RESEARCH_CONNECTOME.md section
+  10; nothing lived). Read from the map alone, with one predicted sign for each connection and rate cells
+  silent at rest: the worm's cell of rise (ASEL) and its cell of fall (ASER) reach the same partners with the
+  same signs; driving one or the other gives the same balance of backward and forward command cells (0.003
+  apart). **Can be said**: our reading of the map does not carry the worm's run-and-turn; the sources place
+  that in the sensors' own answers, in resting activity and in receptors of opposite sign at one synapse
+  (Suzuki et al. 2008; Ji et al. 2021; Kunitomo et al. 2013; Hiroki et al. 2022). **Not to be said**: that the
+  worm's wiring cannot climb a gradient (the animal does), or that the connectome is useless for it; the
+  limit is of a model with one sign a connection. No trial in the hunter's world was run.
+- 2026-12-13 18:36 **Sim-to-sim: nothing to be said yet.** The check in MuJoCo gives each life's own numbers in the
+  dark (20 rows of 20) and in 15 of 20 rows with the camera on (the rest within 0.015); the cause of those
+  five is being found; Isaac's side has not run. The earlier line stands alone for now: three lives *lived*
+  in the room Isaac draws scored as lives in MuJoCo's (2026-12-07).
