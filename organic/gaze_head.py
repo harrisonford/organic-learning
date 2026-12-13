@@ -86,10 +86,12 @@ class EyeInOrbit(CollicularHead):
         tectum: Raymond & Easter 1983), the rules and their numbers (set once, below). `day`: seconds of this head's
         life that stand for a day of the larva's (mine: the larva's hunting ripens over some eleven days, this
         head's orienting over an hour). Times from the sources: a newborn is tuned in four days (Boulanger-Weill et
-        al. 2017), it must be used within its first five (Hall & Tropepe 2018). Mine: how much unbraked drive commits
-        a progenitor (10 s), how long its neighbours are held back (a day), how long a coincidence takes to make a
-        point the cell's own (5 s), how much use keeps it (5 s), what counts as active (a quarter of the map's usual
-        standing-out level)."""
+        al. 2017), it must be used within its first five (Hall & Tropepe 2018); a progenitor keeps what drove it
+        for a day (activity acts on the tectum's progenitors over hours to a day: Sharma & Cline 2010; Bestman et
+        al. 2012; first set to a minute, which was mine and wrong). Mine: how much unbraked drive commits a
+        progenitor (10 s), how long its neighbours are held back (a day), how long a coincidence takes to make a
+        point the cell's own (5 s), how much use keeps it (5 s), what counts as active (a quarter of standing
+        out)."""
         gx, gy = self.grid
         alive = np.zeros((gy, gx), bool)
         x0, y0 = (gx - patch[0]) // 2, (gy - patch[1]) // 2
@@ -101,7 +103,7 @@ class EyeInOrbit(CollicularHead):
         n = self.n
         self.alive = alive.ravel().copy()
         self.sheet = {"nb": nb, "pts": np.where(self.alive, 9.0, 0.0), "age": np.where(self.alive, np.inf, 0.0), "use": np.zeros(n), "x": np.zeros(n), "hold": np.zeros(n),
-                      "commit": 10.0, "leak": 60.0, "hold_s": day, "syn": 5.0, "window": 5.0 * day, "use_min": 5.0, "theta": 0.25, "points": 9.0,
+                      "commit": 10.0, "leak": day, "hold_s": day, "syn": 5.0, "window": 5.0 * day, "use_min": 5.0, "theta": 0.25, "points": 9.0,
                       "born": 0, "died": 0, "log": [], "t": 0.0}
 
     def sheet_step(self, raw, sal, snd, learn=True):
@@ -129,10 +131,17 @@ class EyeInOrbit(CollicularHead):
         out_sal, out_snd = sal * gain, snd * gain
         if not (learn and self.learning):
             return out_sal.astype(np.float32), out_snd.astype(np.float32)
-        dt, ref = self.dt, max(float(getattr(self, "sal_usual", None) or 0.2), 1e-3)
+        dt = self.dt
         sh["t"] += dt
-        aff = np.clip((np.asarray(raw, float).ravel() + np.asarray(snd, float).ravel()) / ref, 0.0, 1.0)  # the afferents' activity at every place
-        act_ = np.clip((out_sal + out_snd) / ref, 0.0, 1.0)  # what the living sites carry
+        # (2026-12-12 21:00, mended after the build's first check: section 8) "something happens at this place" is the
+        # map's own test of standing out (a change over four times the window's middle value and a floor:
+        # organic/orient.py), and what sound calls up counts as the map counts it, against its strongest place; my
+        # first scale (the map's usual level, 0.2) was far above what the camera's change gives at a place
+        raw_, snd_ = np.asarray(raw, float).ravel(), np.asarray(snd, float).ravel()
+        smax = float(snd_.max())
+        aff = np.clip(raw_ / (4.0 * float(np.median(raw_)) + 0.05) + (snd_ / smax if smax > 0 else 0.0), 0.0, 1.0)  # the afferents' activity at every place
+        act_ = aff * gain  # what the living sites carry of it
+        sh["aff"] = aff
         grown = al & (sh["pts"] >= sh["points"])
         nb = sh["nb"]
         sh["hold"] = np.maximum(0.0, sh["hold"] - dt)

@@ -6603,3 +6603,17 @@ Still Kris's own:
   measured drive); **no life is run until that is mended and its statements written**. Running: 146 (seven lives
   left, 108 rows), the six long lives of large heads (the 10,548-unit heads are in their first hour's exams).
   All healthy; 7.6 GB available.
+- 2026-12-12 21:02 **The growing map sprouts; Kris's new direction.** *The sheet mended* (the map's own test of
+  standing out; the progenitor keeps its drive a day; the 10 s commitment untouched) and checked again: the
+  first cell is born at 119.8 s at the right end of the sound's band; both default paths the same. Statements
+  written (docs/RESEARCH_NEUROGENESIS.md section 8, "The first lives") and **six lives started**: three growing
+  from the middle 6 x 4 patch and three born whole, seeds 23 to 25 (`organic-sheet1-grow|whole-s23..25`;
+  out/tmp/sheet1.sh; logs out/bench/orient_gaze_sheet1_*.log). *Kris (20:50)*: tell him when it sprouts (told);
+  stage 1 born from the C. elegans wiring with the same rules against our baseline; MuJoCo and Isaac Sim as
+  simulator-to-simulator validation; the zebrafish only if mapped; he sent Shiu et al. 2024 (read; notes and
+  the plan in **docs/RESEARCH_CONNECTOME.md**). A survey of open connectome data is running (an agent, generic
+  queries). He also asked how hunger and pain are built (answered from the code: given circuits from the
+  sources, a need cell with given modulatory synapses, the neck's body with its afferents). **Queue, front:**
+  read the six sheet lives; the survey into RESEARCH_CONNECTOME.md and the mapping of senses and motors onto
+  the worm's neurons; the sim-to-sim exam of kept adults (MuJoCo adults examined in Isaac); read 146; the long
+  lives of large heads as they reach their ages.

@@ -369,3 +369,38 @@ that commits is then set once from this check's measured drive, and said to be s
 sheet would grow first along the horizon, where sound calls: this is what "cells are born where something
 happens that no grown cell answers" gives in this world, and it is to be stated as such before the lives, with
 the born-whole head of the same seeds beside it.
+
+**Mended and checked again (21:00).** (a) and (b) done in `sheet_step` (the map's own test of standing out; the
+progenitor keeps its drive for a day, 300 s of this head's life); the commitment left at the 10 s set the first
+time, so (c)'s "set from the measured drive" was not needed and nothing was fitted. Both default paths the same
+to the last digit. The same four-minute check: **the first cell is born at 119.8 s**, at the right end of the
+sound's band (row 5, column 11, beside the patch). A place off the horizon is now over the "active" level 1.5 to
+5 % of the time, the band's middle 35 to 43 %. After four minutes the progenitors round the patch hold 0.32 to
+0.77 of their commitment: highest at the band's left end and under the patch (where the floor's pattern moves
+as the head turns), lowest above it.
+
+### The first lives (stated 21:00, before any is read)
+
+Three lives growing (`SHEET=6,4`: born with the 24 middle sites of the standard 16 x 10 window, 108 units at
+birth against 244) and three born whole, the same seeds 23, 24, 25 (never used), the standard hour, kept
+(`organic-sheet1-grow-s<seed>`, `organic-sheet1-whole-s<seed>`; out/tmp/sheet1.sh; logs
+out/bench/orient_gaze_sheet1_*.log; heads out/heads/gaze_sheet1_*). The exam is the standard one.
+1. *It grows.* At least 10 cells are born in the hour, in three lives of three.
+2. *Along the horizon first.* Of the new sites alive at the hour's end, at least half are in the two rows at the
+   eye's level (they are 2 rows of 10; chance for a place beside the patch is far less). This is what the rule
+   gives here: sound calls the horizon, and the eye brings what it sees to the middle, where sites already
+   answer.
+3. *Off the horizon many newborn die or stay unfinished.* A newborn takes its points only while its grown
+   neighbours are active and something changes at its own place together; off the band that is rare. Of the
+   cells born off the two rows whose window (five days, 1,500 s) has closed by the hour's end, at least a third
+   are dead.
+4. *Orienting.* In the dark the growing head is under its born-whole twin in at least two lives of three, and
+   at or above twice its own control in at most one: with sites only near the middle, a sound far to the side
+   calls no living site. (A guess, held at two to one; I do not know how the head-centred columns bring a far
+   sound into the window.) With the camera, the growing head is not below its twin by more than 0.10 in at
+   least two of three: what is seen is brought to the middle, where it has its sites.
+5. *Read, not stated:* when and where each cell is born and dies (the sheet's log), the eye map's slope, the
+   sound map, saccades a second.
+What would change my mind about the rule: if no cell lives beyond the patch's first ring, the maturation rule
+(points taken only with grown neighbours active) is too strict for a place the eye keeps empty; that would be
+looked at in the log before anything is altered.
