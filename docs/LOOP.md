@@ -6995,3 +6995,9 @@ Still Kris's own:
   **Next:** read convergence's standing world when its ten are whole (about 19:20;
   `.venv/bin/python out/tmp/read_148.py`), then the verdict of section 148 and the choice of standard;
   out/tmp/s2s_thrice.log; the paper's doc for comments (not looked at since 11:50).
+- 2026-12-13 19:04 **Kris: the worm is compared in stage 1 only; stage 2's contrast is the zebrafish's map.** The
+  worm's trial in the hunter's world (RESEARCH_CONNECTOME section 10) was my extension and is closed: nothing
+  queued from it, the larva's turn-more-when-fainter idea stays only as a note there. Stage 2's contrast goes
+  on as section 8 set it: the larva's region wiring (Fish1) beside the hunter's parts; next of its four
+  differences after convergence is read: the pretectum onto the inferior olive, the cerebellum's return to the
+  tectum, the hypothalamus onto the pretectum, each literature first.

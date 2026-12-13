@@ -697,3 +697,11 @@ hunter's own bouts carry: as a mechanism of the hunter's animal it could stand i
 worm, as a rise in the share of turns at a fall of loudness between bouts. Not shown for sound in the larva
 (nothing found), so it goes through the organic check before anything is built: noted in the queue, not
 started.
+
+*Kris, 2026-12-13 19:04: the worm is compared in stage 1 only; stage 2 is compared with the zebrafish's map.*
+Section 10 was my own extension (the worm's hearing cue had no fair trial in a head that turns in place, so I
+took it to the body that advances); it was not asked for and goes no further: no lives, (b) not queued. Its
+read stays as a stage-1 note on what the worm's map carries and what it does not. Stage 2's contrast is
+section 8's: the hunter's diagram of parts beside the larva's region wiring from the open Fish1 volume, and
+the four differences it showed, taken one at a time through the organic check (the first, the eyes'
+convergence, is in docs/RESEARCH_LADDER_PREY.md section 148, its lives ending tonight).
