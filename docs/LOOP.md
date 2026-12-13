@@ -6723,3 +6723,10 @@ Still Kris's own:
   large heads. All healthy. **Next:** literature on the four candidates (convergence first: Bianco et al.
   2011; Trivedi & Bollmann 2013), read the worm lives whole and the sheet at 240, then version (b) of the worm
   head (synapses inside learn) if (a)'s read stands.
+- 2026-12-13 02:19 **Literature on the larva's four paths recorded** (docs/RESEARCH_LADDER_PREY.md section 147):
+  convergence of the eyes at a hunt's onset is a state with known command cells, a dedicated motoneuron pool
+  and known timing (the candidate to build next, as an option: design and statements first); hunger recruits
+  small-size cells in the tectum rather than setting one gain (second candidate); the olive's and the
+  cerebellum-to-tectum paths have no mechanism to copy yet. Numbers there are from summaries: to be checked at
+  their sources before any paper. Running as before; the worm's third seed and the sheet's 240 minutes are the
+  next reads.

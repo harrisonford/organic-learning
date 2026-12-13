@@ -8660,3 +8660,39 @@ they join by that rule and not by the statements, two of which failed. The stand
 where the buzz is honest and nothing flees (was 205.5), 187 where the prey flees (was 181.5); among decoys
 (183 with the rule for a sense's worth) it was measured on the standard of before and is said so until run
 again.
+
+## 147. Four paths the larva has and the hunter lacks: what is known (literature, 2026-12-13 02:19)
+
+From the larva's region wiring (docs/RESEARCH_CONNECTOME.md section 8). A research agent read the primary papers
+with generic queries; most through summaries of the pages, so every number is to be checked at its source
+before it enters a paper. By how well the mechanism is established:
+1. **The eyes converge at the start of a hunt, as a state.** Vergence goes from 36 to 67 degrees within 62 ms
+   of a hunt's onset and to 76 just before the strike; held through the hunt; back within 125 ms after the
+   strike and 0.35 s after an abort (Bianco, Kampff & Engert 2011; Henriques et al. 2019). The binocular field
+   widens from 19 to 47 degrees and its near edge comes from over 1.4 mm to 0.4 mm ahead; strikes fire with the
+   prey 0.4 to 0.5 mm ahead; one-eyed larvae converge but strike a third as often, from further and askew
+   (Mearns et al. 2020). The command: pretectal cells fed by the retina's small-object channel (AF7) fire at
+   the convergent saccade; one cell stimulated evokes a hunt-like routine; ablated, fewer and shorter hunts
+   (Semmelhack et al. 2014; Antinucci, Folgueira & Bianco 2019). The motor stage: a dedicated pool of medial
+   rectus motoneurons fires only for convergent saccades and receives the pretectal command directly (Dowell,
+   Hawkins & Bianco 2025). A cholinergic nucleus (isthmi) sustains the hunt: ablated, aborts rise from 0.60 to
+   0.80 (Henriques et al. 2019). The distribution of vergence is bimodal: a state, not graded with distance.
+   *Unknown:* what holds the converged position; whether distance is read from vergence or from the prey's
+   image falling on matching places of the two retinae (the best-supported idea).
+2. **Hunger acts on the tectum's tuning, not as one gain.** Hungry: the raphe's serotonin raises answers to
+   small things and recruits more prey-tuned cells; fed: dopamine at D2 receptors removes the small-size answers
+   of doubly tuned cells (Filosa et al. 2016; Zaupa et al. 2024). The other way: the sight of prey reaches the
+   hypothalamus's inferior lobe through the pretectum just before convergence (Muto et al. 2017); the caudal
+   and lateral hypothalamus switch with feeding within 15 minutes (Wee et al. 2019). *Unknown:* a hunger path
+   from hypothalamus to pretectum is not shown.
+3. **The olive carries visual motion and luminance change to the cerebellum; needed for adaptation** (Ahrens et
+   al. 2012; Knogler, Kist & Portugues 2019; Markov et al. 2021; Félix et al. 2024). *Not shown:* that the
+   pretectum is its source in the fish, that prey signals reach it, or any plasticity window.
+4. **The cerebellum's output cells project in order onto the deep tectum** (Heap et al. 2013; Matsui et al.
+   2014). Anatomy only: no study of what it does to the tectum or to hunting.
+*What follows for the build.* (1) is the one with a mechanism that can be built as cells and a state: a
+command cell fed by the cells that answer a small thing, a held vergence, release after the strike or an
+abort, and the strike fired when the prey's image falls on matching places of the two eyes. Our hunter reads
+distance from two eyes that stay parallel, over 22 distance cells; with converged eyes the larva's code is one
+coincidence. (2) says our hunger cell's single gain on the map's level is the wrong shape: hunger should
+recruit the small-size cells. (3) and (4) wait: no mechanism to copy.
