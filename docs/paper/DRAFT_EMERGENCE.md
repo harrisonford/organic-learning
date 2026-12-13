@@ -220,8 +220,6 @@ at birth). The neck's gain settles at 1.02 to 1.03. This holds in all seven live
 
 **Sight teaches the ears, and the head orients by sound alone** (*Figure 3*).
 
-<!-- figure goes here: `emergence/fig_dark.png` -->
-
 | life | both senses | ears off | camera dark | control (dark, another room's sound) |
 |---|---|---|---|---|
 | 1 | 0.39 | 0.15 | 0.36 | 0.06 |
@@ -240,6 +238,8 @@ camera dark, each is on the talking target's bearing about four to seven times a
 average against 0.08). The range the eye covers alone ends at 24 degrees in every life, which is as far as the rule
 lets it go: in this room the neck's cost outweighs the eye's. The neck is fatigued 0.11 of the time or less in
 every life, and under 0.05 in five.
+
+<!-- figure goes here: `emergence/fig_dark.png` -->
 
 The same head with its range held at 15 degrees, seven lives:
 
