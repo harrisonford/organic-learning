@@ -6916,3 +6916,7 @@ Still Kris's own:
   and ears and gives the ten lives' numbers for that (13% at birth, 41% after the hour). Stage 2's poster is
   second 24.6 (the hunter in reach of its prey; at 25.4 the prey is already gone from the picture). Lives:
   hunt45 has its ten flee_verge whole and three of ten std_verge; read when all twenty are whole.
+- 2026-12-13 14:33 **The four new web films are done and in the web films' folder** (two stages, wide and square, a
+  poster each, one README.txt: nine files; frames of the last one looked at too). The first version there is
+  all in the trash, at Kris's word. Nothing of the films' work is left running. Next: the reads as the lives
+  end (hunt45 when its twenty are whole; sheet64; sim-to-sim), then the worm's stage-2 design.
