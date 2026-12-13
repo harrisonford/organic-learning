@@ -591,3 +591,23 @@ fixed-range mean at that size; (4) the range learned ends at 23 degrees or more 
 up; at 64 units, where the head hardly turns to a sound, I do not know where it ends: read. If (1) to (3)
 hold, the paper's size curve can be said of the pain-on head; if one fails, the pain-on curve is shown beside
 the fixed one and the difference said. Three lives a size cannot show a difference smaller than about 0.10.
+
+### The real rooms on the pain-on head: stated 2026-12-13 08:47, before any is run
+
+The ten real-room lives read on 2026-12-12 ran without the neck's body (experiments/orient_gaze_starss.py had
+neither `JOINT` nor `RANGE`: seen today while preparing this). With the range fixed nothing acts on the joint's
+afferents, so those lives behaved as the fixed-range head does and the paper's row stands as it is; what they
+lack is only the joint's readings. The script now takes `JOINT=1` and `RANGE=1` as the simulated life does (off unless asked for;
+a smoke life of one recording ran whole, the range moving from 15.0). Ten lives, **the same seeds 0 to 9** (a
+seed here names which forty recordings are lived in and which eight examine, and the earlier read showed a
+life's score goes with its seed: so each life is set beside its own earlier twin), one after another under
+4.5 GB (`organic-real5`, out/tmp/real5.sh, logs out/bench/orient_gaze_starss_std5_s0..9.log; started by
+`organic-real5-go` when the other launchers have ended and 7 GB are available; some three hours a life).
+*Stated:* (1) camera dark above its control in at least nine of ten and above twice its control in at least
+seven (the lives without the joint: ten and eight; mean 0.33 against 0.09); (2) the mean in the dark within
+0.05 of 0.33, and a life within 0.10 of its twin of the same seed in at least seven of ten; (3) the two weak
+seeds (2 and 3: 0.16 and 0.15) stay under 0.25 (held at two to one: that read said the weakness is the head's,
+and the head is not the same head now); (4) the range: in real rooms I do not know where it ends (the
+recordings' speakers are spread less evenly than the simulated room's voices): read. The fatigue's meter is
+not in this script's examination: the range is what is read of the joint here, and said so.
+

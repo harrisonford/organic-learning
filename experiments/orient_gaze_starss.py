@@ -111,6 +111,15 @@ if __name__ == "__main__":
     h = GazeHead(seed=SEED, head_centred=E("HEAD_CENTRED", "1") == "1")
     res["head_centred"] = E("HEAD_CENTRED", "1") == "1"
     h.follow = E("FOLLOW", "smooth")
+    if E("RANGE") or E("JOINT"):
+        # (2026-12-13; docs/PAPER_DATA_V2.md, "The standard head with the pain circuit on") as experiments/orient_gaze.py:
+        # JOINT=1: the head carries the neck's body as afferents (nothing acts on them); RANGE=1: and learns from them
+        # how far the eye goes alone. Off unless asked for: the ten lives read 2026-12-12 ran without either.
+        import types
+        from organic.body import NeckBody
+        h.body, h._bf = NeckBody(seed=SEED, learn=False, consequences=False, brake=False), types.SimpleNamespace(v=np.zeros(2), pitch=0.0)
+        h.learn_range = E("RANGE") == "1"
+        res["joint"] = {"felt": True, "range learned": h.learn_range}
 
     def test(name, head, wrong_ears=False, **kw):
         c = {"talk": 0, "gaze": 0, "head": 0, "gaze2": 0, "pred": []}

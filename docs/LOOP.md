@@ -6817,4 +6817,11 @@ Still Kris's own:
   designed with its literature first; version (b) behind it. Running: hunt45 (ten `flee_verge`, four
   `std_verge`, six to start), sheet64 (three lives of six started), the large lives (six); size5 waits for
   those launchers. 4.9 GB available.
+- 2026-12-13 08:48 **The real rooms on the pain-on head stated and queued** (docs/PAPER_DATA_V2.md; ten lives, the
+  same seeds 0 to 9 beside their earlier twins; `experiments/orient_gaze_starss.py` now takes `JOINT`/`RANGE`,
+  off unless asked for, smoke life whole; `organic-real5-go` starts `organic-real5` (cap 4.5 GB, one life after
+  another, some thirty hours in all) when the other launchers have ended and 7 GB are available). A literature
+  check of the worm's steering (klinotaxis; an agent with generic queries, no writes) is out; its report goes
+  into docs/RESEARCH_CONNECTOME.md before the worm's own cue is designed. The second renderer (Isaac, 6.8 GB)
+  waits for the real rooms to end. **Next:** hunt45 and sheet64 reads as they end; size5; the worm cue's design.
 
