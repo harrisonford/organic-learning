@@ -374,3 +374,55 @@ Twelve lives, seeds 26 to 28: worm, rewired, random, none (`organic-net2-<wiring
    little better than even.)
 3. The control with no connections is at its control in the dark in three of three and, with both senses, not
    above the worm's wiring.
+
+### The four wirings again, read (08:40; twelve lives whole, no errors; out/tmp/read_net2.py)
+
+| gaze on the voice (seeds 26, 27, 28) | worm | rewired | random | no connections |
+|---|---|---|---|---|
+| half an hour with eyes alone | 0.16, 0.20, 0.12 | 0.18, 0.16, 0.13 | 0.14, 0.15, 0.13 | 0.15, 0.18, 0.10 |
+| after the hour, both senses | 0.11, 0.09, 0.08 | 0.24, 0.16, 0.11 | 0.18, 0.07, 0.13 | 0.11, 0.14, 0.11 |
+| after the hour, camera dark | 0.09, 0.09, 0.09 | 0.19, 0.16, 0.08 | 0.16, 0.07, 0.13 | 0.08, 0.09, 0.08 |
+| control | 0.09, 0.09, 0.09 | 0.11, 0.12, 0.08 | 0.07, 0.08, 0.08 | 0.08, 0.09, 0.10 |
+| the two ears' learned turns (degrees; left louder, right louder) | +9, +5; +18, +19; -128, -126 | +10, -5; +5, -4; +6, +8 | +4, -26; -19, -19; +1, -1 | none (they reach nothing) |
+
+1. *Every wiring lower than with the read-out from every cell*: **holds for the worm's wiring** (three of
+   three: 0.09 against 0.22 on average), for the rewired and the random graph on average (0.17 against 0.19;
+   0.13 against 0.19; one life of each a little higher), **fails for no connections** (0.12 against 0.12).
+   *The worm's wiring above its control with both senses in two of three*: **holds by the letter and means
+   nothing** (above by 0.02, 0.00, under by 0.01): it is at its control.
+2. *The worm's wiring in the dark above twice its control in at least one life; the random graph in none*:
+   **fails, and the other way round**. The worm's wiring is at its control in three of three; the random graph
+   is above twice its control in one (0.16 against 0.07) and above it in another (0.13 against 0.08); the
+   rewired above its control in two (0.19 against 0.11, 0.16 against 0.12).
+3. *No connections at its control in the dark*: **holds** (three of three). *Not above the worm's wiring with
+   both senses*: **fails** (above it in three of three, by 0.01 to 0.05).
+The measure of what is left after a movement does not fall in any wiring (10 to 17 degrees in the first
+hundred of the last four hundred lessons, 10 to 20 in the last hundred).
+
+**Why, checked on the wirings themselves (no life needed; the cells settled with one ear driven, then the
+other).** The lesson can give the two ears different turns only if they arrive differently at the 82 cells
+that reach a head muscle. In the worm's wiring they arrive as one: the two patterns over those cells are alike
+to 0.98 (cosine; over all 280 cells 0.72), where its left and right nose sectors arrive well apart (0.31).
+Rewired: 0.83, 0.91, 0.93; random: 0.84, 0.89, 0.91. In nine lives of nine the head scores in the dark exactly
+when its two ears ended with opposite turns (rewired 26 and 27, random 26 and 28), and is at its control when
+they ended with the same turn (the worm's three, rewired 28, random 27). With both ears turning the eye one
+way, every sound throws the gaze to that side: which is why the worm's wiring with both senses (0.09) is
+under its own half hour with eyes alone (0.16) and under the cells with no connections.
+
+**What it says.** With the command leaving only by the worm's own way out, **the worm's wiring cannot learn to
+turn toward a sound by which side is louder: its wiring pools the two sides of its amphid senses before they
+reach the head's muscles.** That agrees with the animal: the worm's two amphids are a few micrometres apart and
+it does not steer by comparing them; it steers by how the signal changes in time as its head sweeps
+(klinotaxis) and by turning more when things get worse (Pierce-Shimomura et al. 1999; Iino & Yoshida 2009;
+to be checked at their sources before any paper). Its nose's sectors, which do tell sides, stay apart on the
+way to the muscles, and by them it orients with the camera as well as any other wiring. The graphs that
+scored by ear did so by breaking that pooling by chance. The first twelve lives' 0.16 to 0.28 in the dark came
+from the read-out taking from the ear cells themselves, a way out the worm does not have.
+*Its limits:* three lives a wiring; only the read-out learns; "sound on the amphid cells by side" is our
+mapping, and this result says it is the wrong question to ask of this wiring.
+*Next for this line (to design with its literature before any build):* give the worm-wired head the worm's
+own cue: the amphid cells driven by the *change* of loudness in time as the gaze moves (the worm's on and off
+cells), and the lesson as it is; the question becomes whether the worm's wiring turns a change in time into
+a turn, where a rewired one does not. Version (b) (synapses between the cells learning) waits behind that.
+Later worm lives run with `RANGE=1` like the rest of stage 1.
+

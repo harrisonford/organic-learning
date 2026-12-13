@@ -1668,3 +1668,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
   fatigued" is **not to be said** on ten lives (it was said on three). The sizes on this head are stated and
   queued (three lives a size); the real rooms and the second renderer are still on the fixed-range head, so
   the paper's text keeps the fixed-range head as its standard until those are run.
+
+- **2026-12-13 08:40: the worm-wired head with the lesson only on the worm's own synapses onto its head muscles
+  (docs/RESEARCH_CONNECTOME.md, "The four wirings again, read"; twelve lives; corrects the entry of 03:02,
+  whose lives had a read-out free to take from any cell).** **To be said**: wired as the worm and with its
+  command leaving only by the 82 cells that reach a head muscle, the head orients by its nose's sectors with
+  the camera as any other wiring does, and **does not learn to turn toward a sound by which ear is louder**
+  (dark 0.09, 0.09, 0.09 at controls of 0.09): in the worm's wiring the two sides of the amphid senses reach
+  those cells as one pattern (alike to 0.98; rewired and random graphs 0.83 to 0.93, and those score by ear
+  in the lives where the two ears end with opposite turns). The worm itself does not steer by comparing its
+  two sides but by change in time. **With its limits**: three lives a wiring; only the read-out learns; the
+  mapping of sound onto amphid cells by side is ours. **Not to be said**: that the worm's wiring is worse than
+  a random one in general (it was asked a question its animal does not answer that way), nor the first twelve
+  lives' "learns to orient in the dark at half the baseline" as a property of the worm's wiring (that was the
+  free read-out).
+
