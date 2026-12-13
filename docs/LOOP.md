@@ -6682,3 +6682,10 @@ Still Kris's own:
   (out/tmp/read_net1.py); stage-1 standard with RANGE=1: plan the re-runs (ten pain-on lives exist: use them as
   the standard's rows, then the sizes and the rest); verify the open zebrafish sources directly and say what
   can be built from each; the sheet's adults living on; the large heads; sim-to-sim.
+- 2026-12-13 00:45 **Web films done and delivered**: four films (stage 1 and stage 2, each 1920x1080 and 1080x1080;
+  26.2 and 27.2 s, 60 frames a second, H.264, no sound, first and last frame the same), four posters, two .txt
+  and a README, in out/web_videos/ and in the Drive folder "Videos para la web" (ids in the local memory note
+  organic-web-videos.md). Checked with ffprobe and by comparing first and last frames. Worm-head lives: eight
+  running, four still to start (the launcher waits for room); none whole yet. Sheet adults living on and the
+  large heads running. All healthy. **Next:** read the worm lives when whole; the stage-1 standard with the
+  pain circuit on (ten lives exist; plan what else is re-run); the open zebrafish sources checked one by one.
