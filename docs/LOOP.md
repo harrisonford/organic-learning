@@ -6768,3 +6768,12 @@ Still Kris's own:
   near strikes catch, but 20 of 52 strikes are at nothing (the two eyes' darkness meeting at dark furniture),
   the fault stated beforehand; mended as stated (the three cells join the size cells of the reach's sizes on
   both eyes), default paths the same, and the check runs again (`organic-diag148b-s6..8`).
+- 2026-12-13 04:52 **Three things.** (1) *The worm head's control with no connections* read: with both senses 0.16,
+  0.11, 0.08 (the worm's wiring 0.22, 0.23, 0.20), dark at its control: a network of any wiring between senses
+  and read-out is what scores. **It showed a slip of mine**: the lesson changed the read-out's synapse from
+  every active cell, not only from the 82 cells that reach a head muscle; the twelve lives read are now named
+  "read-out from every cell"; mended (`readout="reach"` is the default) and the four wirings are run again
+  (`organic-net2-go`, stated in docs/RESEARCH_CONNECTOME.md). (2) *Convergence's second check*: 23 prey in the
+  48 minutes, 23 of 25 near strikes catch, strikes at nothing 5 of 32 (under the fault's mark; the "under a
+  tenth beyond 0.7 m" mark still fails at 0.19); its twenty four-hour lives are queued behind the worm's
+  repeat (`organic-hunt45-go`). (3) std5: ten lives running, none whole yet.

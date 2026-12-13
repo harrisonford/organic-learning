@@ -326,3 +326,34 @@ reach nothing. Three lives, seeds 26 to 28 (the same childhoods), `organic-net1-
 *Stated:* (1) with both senses it scores as the wired networks do (0.16 to 0.25), within 0.05 of the worm's
 wiring in at least two of three: sight's path to the eye is the direct one; (2) in the dark it is at its
 control in three of three: what a network adds, whatever its wiring, is a way for the ears to the read-out.
+
+### The control with no connections, read; and a slip of mine it showed (04:51)
+
+| gaze on the voice (seeds 26, 27, 28) | no connections | worm's wiring |
+|---|---|---|
+| after the hour, both senses | 0.16, 0.11, 0.08 | 0.22, 0.23, 0.20 |
+| after the hour, camera dark | 0.13, 0.09, 0.08 | 0.28, 0.17, 0.16 |
+| control | 0.08, 0.08, 0.08 | 0.08, 0.06, 0.10 |
+
+(1) *With both senses as the wired networks*: **fails** (0.06, 0.13 and 0.11 under the worm's wiring): the nose
+cells' own path to the muscles is not enough; a network between senses and read-out, of any wiring, is what
+the wired heads score with. (2) *In the dark at its control*: **holds**, three of three.
+**The slip.** This control's ear cells ended the hour with a learned command, though they reach no muscle. In
+the code the lesson changed the read-out's synapse from *every* active cell, not only from the 82 cells that
+reach a head muscle in the map, which is what section 7 says ("the synapses onto the read-out"). So the twelve
+lives read above had a read-out free to take from any of the 280 cells: nearer to a network with a full
+learned read-out than to the worm's own way out to its muscles. Their numbers stand as what they are and are
+now named so ("read-out from every cell"). **Mended**: `readout="reach"` (the default from now; `NET_READOUT=all`
+is the first twelve lives' way): the lesson changes only synapses that are in the map.
+
+### The four wirings again, the lesson only on the map's own synapses (stated 04:51, before any life)
+
+Twelve lives, seeds 26 to 28: worm, rewired, random, none (`organic-net2-<wiring>-s<seed>`, started by
+`organic-net2-go` as the machine has room; out/tmp/net2.sh; logs out/bench/orient_gaze_net2_*.log).
+1. Every wiring scores lower than with the read-out from every cell; the worm's wiring is still above its
+   control with both senses in at least two of three.
+2. *Now the wiring can matter*: what is heard must reach the 82 cells through the network. The worm's wiring
+   in the dark is above twice its control in at least one life of three; the random graph in none. (Held at
+   little better than even.)
+3. The control with no connections is at its control in the dark in three of three and, with both senses, not
+   above the worm's wiring.

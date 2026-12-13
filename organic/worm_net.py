@@ -42,7 +42,7 @@ AMPHID = ("ASE", "AWC", "AWA")
 
 
 class WormNet:
-    def __init__(self, base, seed=0, wiring="worm", dt=0.05, tau=0.1, born_cmd=0.33 * 30.0, t_ref=0.3, rate=0.05, learn_inside=False):
+    def __init__(self, base, seed=0, wiring="worm", dt=0.05, tau=0.1, born_cmd=0.33 * 30.0, t_ref=0.3, rate=0.05, learn_inside=False, readout="reach"):
         d = json.load(open(base + ".json"))
         z, s = np.load(base + ".npz"), np.load(base + "_sign.npz")
         nodes, kind = d["nodes"], d["kind"]
@@ -98,6 +98,12 @@ class WormNet:
         onto = {q: (z["chem"] * s["sign"])[np.ix_(neur, v)].sum(1) for q, v in mus.items()}
         R = np.stack([onto["DR"] + onto["VR"] - onto["DL"] - onto["VL"], onto["DL"] + onto["DR"] - onto["VL"] - onto["VR"]]).astype(np.float64)
         self.R_cells = int((np.abs(R).sum(0) > 0).sum())
+        # (2026-12-13) which cells' synapses onto the read-out the lesson may change. "reach": only the cells that
+        # reach a muscle of the head in the map (a lesson changes a synapse that is there; it does not make one).
+        # "all": every cell, as the first twelve lives ran without my saying so (found when the control with no
+        # connections showed its ear cells with a learned command): a read-out free to take from any cell.
+        self.readout = readout
+        self.out_mask = (np.abs(R).sum(0) > 0) if readout == "reach" else np.ones(self.n, bool)
         self.out = R.astype(np.float32)
         self.r = np.zeros(self.n, np.float32)
         self.ild, self.ild_usual, self.pending, self.lessons, self.launches = None, None, None, 0, 0
@@ -213,7 +219,7 @@ class WormNet:
                 self.pending = None
             elif at_rest and self.pending["age"] >= 2 and locus is not None:
                 if eye.learning:
-                    r0 = self.pending["r"]
+                    r0 = self.pending["r"] * self.out_mask
                     left = locus / (60.0 * self.t_ref)
                     self.out += (self.rate * np.outer(left, r0) / (float(r0 @ r0) + 1e-6)).astype(np.float32)
                     self.lessons += 1
@@ -234,7 +240,7 @@ class WormNet:
         return cmd
 
     def knowledge(self):
-        return {"net": self.wiring, "net_lessons": int(self.lessons), "net_launches": int(self.launches),
+        return {"net": self.wiring, "net_readout": getattr(self, "readout", "all"), "net_lessons": int(self.lessons), "net_launches": int(self.launches),
                 "net_left_deg_last": (round(float(np.mean(self.left_deg[-100:])), 1) if getattr(self, "left_deg", None) else None),
                 "net_cmd_deg": {SECTORS[q]: [round(float(x) * 60.0 * self.t_ref, 1) for x in self.out @ self._settle(self.sense_in[q])] for q in range(6)},
                 "net_cmd_deg_ears": [[round(float(x) * 60.0 * self.t_ref, 1) for x in self.out @ self._settle(self.ear_in[k])] for k in range(2)]}

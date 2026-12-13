@@ -8759,3 +8759,15 @@ section 134, and here no learned synapse discounts it. As stated, the coincidenc
 the three cells join each eye's *size cells* of the sizes a prey has at the reach and inside it (the three
 largest: 5.7, 8 and 11.3 degrees; section 137's row kept size by size; its floor as 137 stated it, 0.48), not
 darkness. Given: which sizes. The check is run again on the same adults and rooms.
+
+### 148's check again (04:52): the fault is under its mark; the lives are run
+
+The same three adults and rooms with the coincidence on the size cells (out/tmp/diag_148.jsonl; the first
+check's rows kept as diag_148_first.jsonl): **23 prey in the 48 minutes** (first check 24; the standard's 21);
+32 strikes (first 52), **25 from within 0.6 m, of which 23 catch** (0.92); 6 from beyond 0.7 m (0.19; stated
+under a tenth: **fails**, down from 0.46) and 5 with no prey within a metre (0.16; the fault's mark, a fifth:
+**under it**). Flights for each prey 2.8. So the fault is mended to under its mark and one mark of the check
+still fails; said, and the lives are run as stated above (section 148's statements 1 to 4): ten adults, four
+hours, both worlds, `flee_verge` and `std_verge` beside 146's `flee_hold` (187 prey) and `std_hold` (202.5)
+(out/tmp/hunt45.sh, `organic-hunt45-<kind>-s<seed>`, out/bench/orient_hunt45.jsonl; started by
+`organic-hunt45-go` after the worm's repeat, as the machine has room).
