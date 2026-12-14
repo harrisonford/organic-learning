@@ -7157,3 +7157,8 @@ Still Kris's own:
   memory:** the lives on rules 2 (the neurogenesis study), seven twins of std6, the Isaac exam (9.5 GB). What
   frees it: the six lives of the large growing map (since yesterday morning) and the six large lives (since
   the 12th) as they end; std6's thirteen in some five hours.
+- 2026-12-14 03:56 Tick: healthy, 4.0 GB available. The real-room life ended at 03:25 (peak 2.7 GB just before its end;
+  0.9 at the next life's start): both launchers started one life each at 03:26 (`std7_s110`, the first on
+  rules 2; the twin s113). Real rooms: two of ten whole (dark 0.451, 0.449 against controls 0.10, 0.08; their
+  twins 0.367, 0.370; ranges 23.7, 22.2). Neurogenesis G written (the model beside the animal, one table: no
+  run). **Next:** the lives as memory lets them in; std6's read at 240 minutes more (some three hours).

@@ -830,3 +830,25 @@ under the twin in ten; median 0.239 against 0.380; seven of ten over twice their
 to 15.0 in all ten. At 60 minutes more, in the dark, the ten growing heads: 0.365, 0.346, 0.426, 0.458,
 0.356, 0.416, 0.362, 0.372, 0.328, 0.395 (their twins after their first hour: 0.364, 0.374, 0.447, 0.427,
 0.374, 0.385, 0.424, 0.373, 0.323, 0.399; the three twins that have lived on 60 minutes: 0.400, 0.374, 0.382).
+
+### 11.G The model beside the animal (03:56, 2026-12-14; no run; the model's numbers are section 8's three lives under rules 1 and will be set again from the lives on rules 2)
+
+| | the animal (source) | the model | the same? |
+|---|---|---|---|
+| born with | a part of its neurons: the larval fish some 78,000 of an adult's millions (Hill et al. 2003); one tectum 5,800 at a week | the eye's map with 24 of its 160 sites (15 %); every other part whole (108 of the head's 244 units at birth) | in kind, for one sheet only |
+| where cells are added | at the sheet's rim, by anatomy: the tectum's caudal margin (Raymond & Easter 1983) | at any place touching a living site | the rim, yes; the model's rim is all round |
+| what makes a cell | cells are made whatever the light (larval zebrafish: Hall & Tropepe 2018); in the tadpole sight turns progenitors into neurons (Sharma & Cline 2010) | a progenitor commits by the activity at its place | the tadpole's way, not shown in the fish |
+| a newborn's first days | answers to sight by day 2, tuned and tied to its neighbours by day 3, mature by day 4 (Boulanger-Weill et al. 2017) | takes its nine points one by one, each when its neighbours are active with its own place; a "day" is 300 s | the order of sight before neighbours is not the model's (it asks for both at once) |
+| what decides survival | activity in its first five days (NMDA receptors, BDNF); death comes days later (Hall & Tropepe 2018) | use through its own points within five days; death at the window's end | the window, yes; the delay of death, no |
+| after survival | inputs go on forming and being pruned for weeks (Zhao et al. 2006; Sailor et al. 2016) | rules 1: frozen. Rules 2: goes on taking points | rules 2 only |
+| young cells on others | they drive their targets and hold progenitors back (Temprana et al. 2015; Liu et al. 2005) | rules 1: nothing until whole. Rules 2: by the points they hold | rules 2 only |
+| the share of the born that die | about half in many vertebrate populations and among adult-born neurons (Oppenheim 1991 and others, not opened); the larval fish's share is not known | 0.83 to 0.84 over five hours (three lives, rules 1) | higher than any figure found |
+| where the dead were | where the sense did not reach them (dim light: the medial tectum) | off the band and the patch, where nothing kept them: 272 to 287 of some 300 born there | in kind |
+| with the sense missing | reared dim: fewer survive; without the eye a newborn joins poorly, the map's cell types still form (Sherman et al. 2023) | with eyes alone, no site born in half an hour (three lives); raised deaf: question E | the model makes nothing without the sense; the animal makes the cells and loses some |
+| what builds the map with little to see | an inner programme and retinal waves at 2.5 to 3.5 days (Zhang et al. 2016) | nothing | **lacking** |
+
+*Read of the table.* The model has the fish's window for survival, its rim, and (under rules 2) inputs that go
+on forming and young cells that act. It departs in three ways that a reader should be told: cells are made by
+activity (the tadpole's finding, not the fish's); far more of the born die than any animal figure found; and
+nothing builds the map where the senses are quiet. The first and third lean the same way: this model's map
+is more a child of experience than the animal's is.
