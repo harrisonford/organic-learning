@@ -7148,3 +7148,12 @@ Still Kris's own:
   draft before: out/tmp/DRAFT_EMERGENCE.before_sizes5.md); **the Google Doc is behind the draft by this
   paragraph** (to be brought with the next results, in one pass with gen3.py). 4.0 GB available; the
   launchers (std6-go2, ng2-go) wait for 4.5; the Isaac launcher for 9.5. Real rooms: one of ten.
+- 2026-12-14 03:00 Tick: healthy, 3.5 GB available. **std6 (growing, rules 1, range learned): the hour whole on ten** (behind
+  their twins in ten of ten, median 0.24 against 0.38, as stated) **and at 60 minutes more the ten are at 0.33
+  to 0.46 in the dark** (not the read; noted in RESEARCH_NEUROGENESIS). The launchers (std6-go2, ng2-go) have
+  started nothing: 4.5 GB has not been reached with 32 units running. The real-room unit's memory peak is
+  3.9 GB (its usual 1.4 to 2.2): the gate stays at 4.5 and `organic-memwatch` (out/tmp/mem_watch.log, a line a
+  minute) records when in a life it peaks. Real rooms: one of ten, the second near its end. **Waiting on
+  memory:** the lives on rules 2 (the neurogenesis study), seven twins of std6, the Isaac exam (9.5 GB). What
+  frees it: the six lives of the large growing map (since yesterday morning) and the six large lives (since
+  the 12th) as they end; std6's thirteen in some five hours.

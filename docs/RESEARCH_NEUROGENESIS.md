@@ -823,3 +823,10 @@ control: more than section 8's three lives showed (one of three). *Statement 4, 
 moved from 15 degrees in any life** (14.6 to 15.0; the twins born whole end at 23.7 to 24.0): in its first
 hour the growing head neither tires its neck nor brings its eye to the orbit's end, so nothing teaches the
 range. Where it stands at 240 minutes more is the statement's second half. Life 113's hour is not whole yet.
+
+*Section 10's lives as they go (03:00; not the read: that is at 240 minutes more).* The tenth hour is whole (life
+113: dark 0.25 against its twin's 0.427): statements 1's first half and 2 hold on ten of ten (born 21 to 37;
+under the twin in ten; median 0.239 against 0.380; seven of ten over twice their control); the range at 14.6
+to 15.0 in all ten. At 60 minutes more, in the dark, the ten growing heads: 0.365, 0.346, 0.426, 0.458,
+0.356, 0.416, 0.362, 0.372, 0.328, 0.395 (their twins after their first hour: 0.364, 0.374, 0.447, 0.427,
+0.374, 0.385, 0.424, 0.373, 0.323, 0.399; the three twins that have lived on 60 minutes: 0.400, 0.374, 0.382).
