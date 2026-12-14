@@ -652,3 +652,7 @@ lives are still living).
 senses 0.436, 0.452, 0.361; the range learned 23.7, 22.2, 21.2. Seed 2 was one of the two weak lives of the
 earlier ten: on this head it is not weak (statement 3 held it would stay under 0.25: not so for seed 2; seed 3
 is living now).
+
+*Real rooms on the pain-on head, as they end (10:42, 2026-12-14; four of ten).* Seed 3, the other weak life of the
+earlier ten (0.149): dark 0.231 against its control 0.129 (above it, not twice it); both senses 0.225; range
+23.8. Statement 3 (the two weak seeds stay under 0.25): seed 3 holds, seed 2 does not (0.368).

@@ -907,3 +907,22 @@ out/bench/orient_std6_exam.jsonl; the three twins that exist now, the other seve
 0.05): (a) with both senses within 0.10 of its twin in at least eight of ten; (b) with the ears off under its
 twin in at least seven of ten, and by 0.05 or more in fewer than half (sight alone scores low for both
 heads: the examination hardly sees what the band lacks, as said in section 11).
+
+### Two things read on the way (10:42, 2026-12-14)
+
+*E, statement 1 read (the hour is whole for the three raised deaf):* "growing and deaf, fewer than five sites
+born in the hour in at least two of three" **fails**: 31, 17 and 13 born (10, 6 and 9 dead), none of them
+whole by the hour's end (24 or 25 sites whole: the patch). Under rules 2 and with the range learned, an hour
+of sight alone does make cells be born; it does not make them whole. Section 8's "none in the half hour with
+eyes alone" was rules 1 with the range held; here, in the same half hour, 2 to 5 are born under rules 1 and 2
+to 12 under rules 2. E's other two statements are read at 240 minutes more (they live on with ears now).
+
+*Two lives that should be one.* `std7_s110` and `ng2_deafgrow_s110` have the same seed, the same code and the
+same settings for their first half hour (eyes only, the same room). Their examinations at birth are equal to
+the last digit; **after the half hour they are not the same life**: 5 sites born against 12, the reflex's
+slope 0.80 against 0.45, saccades 0.05 against 0.08 a second (the score with eyes is 0.074 in both). This is
+the run-to-run difference of the fine values (docs/RESEARCH_SIM2SIM.md; this morning's checks 4 and 5)
+carried forward by learning and, in a growing head, amplified by births. **What it means for every paired
+comparison in this project:** on this machine as it is, a twin of the same seed is a fresh draw from the same
+rules, not a replay. The paired reads ("within 0.10 of its twin") are therefore reads of two draws, and the
+ten-life medians are what carries the claims. Said in the limits when this is written up.

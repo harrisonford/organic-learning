@@ -7234,3 +7234,10 @@ Still Kris's own:
   (each run some 0.7 GB with torch: weigh it so).
 - 2026-12-14 09:59 Tick: healthy, 3.5 GB available, 35 units. Nothing started (the launcher and the Gymnasium check wait for
   the real-room life in course to end) and nothing whole to read.
+- 2026-12-14 10:42 Tick: healthy, 3.8 GB available. Kris switched the session to Opus 5.5 ("sigue con opus por mientras
+  todas las tareas"); commits carry its trailer from now. Real rooms: four of ten (seed 3: 0.23 against 0.13).
+  Neurogenesis: E's first statement fails (raised deaf, 13 to 31 cells born in the hour of sight alone under
+  rules 2; none whole); and two lives of the same seed and settings (std7 s110, deafgrow s110) are not the same
+  life after half an hour (births 5 against 12, reflex 0.80 against 0.45): the run-to-run difference carried by
+  learning; recorded as a limit of every paired read. std7 at 120 minutes more: s110 0.402. The launcher's
+  bound (3.4 GB of room) is not met while a real-room life grows; nothing started; nothing stopped.
