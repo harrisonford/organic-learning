@@ -7206,3 +7206,16 @@ Still Kris's own:
   day150 x3, day600 x3, shuffle x3, nodeath x3, std7 s113..s119. Running on rules 2 now: std7 s110..112,
   deafgrow x3, deafwhole x3. **Lesson for launchers: weigh a new life at its grown size (0.45 GB), wait ten
   minutes between starts, and keep 0.7 GB over the floor.**
+- 2026-12-14 09:00 **Kris asked what Gymnasium and RoboDojo are and whether they serve us** (web search, generic queries; not
+  read in full). *Gymnasium* (Farama Foundation; v1.3.0, April 2026): not a simulator but the standard
+  interface for a learning agent's world (`reset`, `step` returning observation, reward, terminated,
+  truncated; declared observation and action spaces; wrappers), with reference worlds (among them MuJoCo's
+  locomotion bodies, v5). *RoboDojo* (arXiv 2607.04434, July 2026): a benchmark for generalist manipulation
+  policies, 42 tasks in Isaac Sim and 18 on real robots over three arms, five capabilities (generalisation,
+  memory, precision, long tasks, open instructions), a remote real-robot evaluation, a leaderboard; licence
+  for non-commercial research. **Put to Kris:** (1) wrap our room as a Gymnasium world (small; anyone's agent
+  can then live in it) and run a standard reinforcement-learning agent in it with the same hour of experience
+  and with ten times it, as the comparison with the current paradigm the paper lacks: recommended, his word
+  awaited for the paper's scope, nothing started (the machine is full); (2) RoboDojo: not for stages 1 or 2
+  (arms and instructions, large pretrained policies); to keep in mind as the design of a paired simulated and
+  real examination, and for the stage where the ladder has hands; its licence is non-commercial.
