@@ -37,6 +37,19 @@ control's level (under 0.15; the head's controls are 0.05 to 0.10); the oracle o
 it takes to turn). If the oracle is under 0.6 the body or the measure is wrong and nothing is run before it is
 mended. The steps a second are read from it, for the runs' length.
 
+### The check's first run (read 13:35): Gymnasium's check failed on my reset, mended
+
+The check stopped at its first step: Gymnasium's `check_env` resets the world twice with the same seed, takes the
+same action and asks for the same observation, and mine differed. The cause is in the design of section 1: a
+reset only cut the bookkeeping and the life went on, so the second reset found the head where the first had
+left it. Gymnasium's rule is that a reset given a seed fixes all that follows. *The mend* (organic/gym_room.py):
+a reset given a seed begins the life afresh (the first room, the head at its start, nothing seen before); a
+reset without one, as after an episode is cut, carries the life on as before. The agent's life does not change
+(its first reset is the only one with a seed). Nothing after the check was run, so no number is read. The check
+again: `organic-gym-smoke2` (out/tmp/gym_smoke2.sh, log out/tmp/gym_smoke2.log), started by
+`organic-gym-smoke2-go` when 2.7 GB are free beyond what the real-room life has still to grow. Section 2's
+statements stand as written.
+
 ## 3. The runs (stated 09:23, before any)
 
 *First, the same hour* (72,000 steps; rooms seed and seed + 1, as the head's two half hours): PPO and SAC,

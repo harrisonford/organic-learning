@@ -7250,3 +7250,9 @@ Still Kris's own:
   (std7_s110): 79 sites whole at +240 against 44 on rules 1, eleven of them beyond the patch and band; dark
   0.381 against 0.389**. Memoized. Nothing started: the launcher (3.4 GB) and the Gymnasium check (2.7 GB) wait
   while the real-room life (s4) grows (2.2 of 2.8 GB).
+- 2026-12-14 13:28 Healthy, 2.5 GB available, 31 units. **The Gymnasium check failed** on Gymnasium's own check_env: two resets
+  with one seed gave different first steps, because my reset carried the life on. Mended (a seeded reset begins
+  the life afresh, an unseeded one carries on; the agent's life is unchanged), recorded in RESEARCH_GYM section 2,
+  the check again waits for room (`organic-gym-smoke2-go`). Read on the way: section 9's first large growing
+  life whole (the band 64 + 64 whole, nothing off patch and band; dark 0.40 at +240; above its twin at the
+  hour, under it at +60 and +120). The launcher still waits (the real-room life at 2.9 GB, its peak).

@@ -947,3 +947,11 @@ life at 79; **whole sites stand further than one place from the patch and the ba
 sites), which section 11.B found no life on rules 1 could make. The mend spreads the map in a life. *Statement
 2* (within 0.10 of the rules-1 life in the dark at +240): 0.008 apart on this one. Of the born, 0.78 die (rules 1
 on this seed: 0.83). Lives 111 and 112 are at 120 minutes more (0.346, 0.438); 113 to 119 are queued.
+
+*Section 9's first large growing life whole* (13:28; `sheet64_grow_s120`, rules 1, the 64 x 40 map born as its 24 x 16
+patch). Dark: the hour 0.250, +60 0.330, +120 0.386, +240 **0.402**; its twin born whole: 0.189, 0.409, 0.417
+(+240 to come). Its map at +240: 481 living, 464 whole; **the band's two rows whole from side to side (64 and
+64)** and not one whole site off the patch and the band; 107 born and 10 dead in five hours (the 16 x 10 map:
+430 to 490 born, eight in ten dead). On one life of three: statement 1 holds here; statement 3 holds for the
+growing head; statement 2 (at or under its twin at each age) **does not hold at the hour** (0.250 against
+0.189) and holds at +60 and +120. Read when the three pairs are whole.

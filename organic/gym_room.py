@@ -41,7 +41,7 @@ class OrientRoomEnv(gym.Env):
     """One life in the orienting room. Actions (3, each in [-1, 1]): the eye's velocity left and up (x 400 degrees a
     second) and the neck's pan velocity (x 60). The life goes through `rooms` (seeds), `minutes_per_room` in each, and
     does not start again at an episode's end: `reset` only cuts the bookkeeping (episodes are truncated, never
-    terminated), as an animal's life has no episodes.
+    terminated), as an animal's life has no episodes. A reset given a seed begins the life afresh.
     reward: "measure" (1 on every step the gaze is within 15 degrees of the target that is talking, else 0) or
     "distance" (that, less the gaze's angular error over 180 while a target talks)."""
     metadata = {"render_modes": []}
@@ -54,8 +54,13 @@ class OrientRoomEnv(gym.Env):
         self.ears_from = ears_from  # a second room whose ears are heard in place of this room's (the control)
         self.observation_space = spaces.Box(-np.inf, np.inf, (N_OBS,), np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, (3,), np.float32)
+        self.start_yaw = float(start_yaw)
+        self._begin()
+
+    def _begin(self):
+        """The life from its start: the first room, the head facing its start, nothing seen or done before."""
         self.t, self.k, self.room = 0, -1, None
-        self.neck, self.eye = float(start_yaw), np.zeros(2)
+        self.neck, self.eye = self.start_yaw, np.zeros(2)
         self.prev_light, self.prev_action = np.zeros(160, np.float32), np.zeros(3, np.float32)
         self.count = {"talk": 0, "on": 0}
 
@@ -80,7 +85,11 @@ class OrientRoomEnv(gym.Env):
         return obs
 
     def reset(self, *, seed=None, options=None):
+        # Gymnasium's rule: a reset given a seed fixes all that follows, so it begins the life afresh (the agent's
+        # first reset is one). A reset without one (after an episode is cut) carries the life on where it was.
         super().reset(seed=seed)
+        if seed is not None:
+            self._begin()
         r = self._room_now()
         r.set_head(self.neck, 0.0)
         _, after = r.step()
