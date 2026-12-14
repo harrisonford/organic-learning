@@ -638,3 +638,39 @@ its twin" is said of orienting to voices and of nothing else.
   lives a control; the day's length is mine.
 The lives: out/tmp/ng.sh (`ng_<kind>_s<seed>`), started by `organic-ng-go` after section 10's twenty, as the
 machine has room; rows out/bench/orient_ng_on.jsonl.
+
+### 11.B read (22:48): sight makes no grown site because of two things I set, not because the room is quiet
+
+*The diagnostic* (out/tmp/sheet_diag2_s23.log: the grown head of life 23, five hours old, ten more minutes
+with both senses; 21 born, 10 died in them). For the 48 young sites seen, all off the band and the patch:
+their own place is active 3.4 % of the time, all of it by sight; their **grown neighbours excite them 0.15 %
+of the time**; both at once 0.04 %: 0.6 s in a window, against the 45 s nine points need.
+*Stated* "own place under 5 %, both under 1 %, under 15 s in a window": **holds, and far more than I said**
+(a seventy-fifth of what is needed, not a third). *My reason was wrong:* it is not that two neighbouring
+places seldom change together; it is that a young site off the band almost never has a grown neighbour that
+is active, since most of its neighbours are young sites like itself.
+
+*The record of every birth and death the three grown heads carry* (out/tmp/sheet_log_read.py; five hours each):
+
+| life | born / died (share dying) | band and patch (44 places): born, died | beside them (36 places): born, died, kept with part of their points | further off (80 places): born, died, grown |
+|---|---|---|---|---|
+| 23 | 342 / 287 (0.84) | 20, 0 | 22, 15, 6 (3.7 to 4.5 points of 9) | 300, 272, 0 |
+| 24 | 349 / 292 (0.84) | 20, 0 | 17, 10, 7 (3.1 to 6.1) | 312, 282, 0 |
+| 25 | 364 / 303 (0.83) | 20, 0 | 22, 16, 6 (3.8 to 5.0) | 322, 287, 0 |
+
+Every site born in the band lives and is whole (20 of 20, three lives). Beside the band and the patch a third
+of the born are kept by use, **with four or five of their nine points, for good**. Further off some 300 are
+born and die in five hours, four to a place, none kept. Every death is at the window's end (1,500 s).
+*What stops the map there, read in the code:* (i) a site takes points only while it is young: at the end of
+its window a kept site's points are frozen; (ii) only a site with all nine points counts as grown, and only
+grown sites excite a young neighbour or brake a progenitor. So the sites beside the patch, which sight did
+drive (half their points in one window), can never pass anything on to the row beyond them. Both (i) and
+(ii) are my reading, not a source's sentence, and they decide the result: the map cannot spread by sight
+however long the head lives.
+*What is not done on this reading alone:* nothing is changed. An agent is reading the sources on the order of
+events for a newborn neuron (is survival decided before its synapses are complete, and do they go on forming
+after; do young or half-joined neurons act on their neighbours; what drives the tectum where little is seen;
+whether the place of new cells is set by activity at all). **The eighteen lives of C, D and E are held until
+that is read**: if (i) or (ii) is against the sources it is mended first (stated, checked, and then the
+standard), and the controls are run on the mended rules, not on rules about to change. Section 10's twenty
+lives go on: they are the standard as section 8 left it, on ten lives, and stay as the row before the mend.

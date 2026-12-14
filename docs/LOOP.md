@@ -7085,3 +7085,10 @@ Still Kris's own:
   first a smoke of each switch and a check that the default growing path is unchanged to the last digit;
   then `organic-ng-go` (it waits for section 10's launcher). Memory is at 2.9 GB available: nothing new is
   started under 3.4.
+- 2026-12-13 22:48 **Neurogenesis, question B read** (RESEARCH_NEUROGENESIS 11.B): sight makes no grown site because a kept
+  site's points freeze at its window's end and only sites with all nine points act on neighbours: both are my
+  reading and they decide the result. Three lives' whole record: band 20 born 0 dead; beside it a third kept
+  with half their points; further off some 300 born and dead, none kept; 0.84 of the born die. An agent reads
+  the sources on a newborn neuron's order of events. **Held until its report:** the eighteen lives of C, D, E
+  (`organic-ng-go` is NOT started; scripts out/tmp/ng.sh, ng_go.sh; the switches still need their smoke and
+  the default path's check). Section 10's twenty lives go on (fourteen started; the launcher waits for 3.4 GB).
