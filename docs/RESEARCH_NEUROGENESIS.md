@@ -797,3 +797,29 @@ section 10's ten on rules 1 and the ten born whole (the same seeds):*
 *Check 4 whole (00:52).* new, old, new, old: one birth at the same moment and place in all four; the fine values
 different in all four (the drives' sum 9.692671, 9.683257, 9.694153, 8.903098), the two news apart and the
 two olds apart. **It is the run, not the file.** Check 5 (the hash seed fixed) follows.
+
+*Check 5 (01:15): the hash seed fixed, the same file twice:* the fine values differ again (the drives' sum 9.694037
+and 9.690032), the birth the same. So it is not an order of iteration that Python's hashing sets; what is
+left is the drawing on a busy GPU or the timing of threads. Left there, said in docs/RESEARCH_SIM2SIM.md.
+
+### Section 10's lives, the first hour (read 01:15; nine of ten whole; rules 1, the range learned; out/tmp/read_std6.py)
+
+| life | born, died, living in the hour | sites with all points | dark: growing / twin born whole (control) | both senses: growing / twin | range learned |
+|---|---|---|---|---|---|
+| 110 | 35, 6, 53 | 31 | 0.148 / 0.364 (0.089) | 0.183 / 0.392 | 14.9 |
+| 111 | 37, 2, 59 | 33 | 0.239 / 0.374 (0.048) | 0.257 / 0.396 | 15.0 |
+| 112 | 35, 5, 54 | 37 | 0.375 / 0.447 (0.058) | 0.394 / 0.458 | 14.6 |
+| 114 | 21, 0, 45 | 31 | 0.310 / 0.374 (0.109) | 0.299 / 0.406 | 15.0 |
+| 115 | 33, 4, 53 | 30 | 0.241 / 0.385 (0.084) | 0.242 / 0.422 | 15.0 |
+| 116 | 24, 6, 42 | 32 | 0.107 / 0.424 (0.093) | 0.102 / 0.417 | 14.8 |
+| 117 | 21, 0, 45 | 34 | 0.240 / 0.373 (0.126) | 0.241 / 0.391 | 15.0 |
+| 118 | 21, 0, 45 | 31 | 0.196 / 0.323 (0.083) | 0.198 / 0.293 | 15.0 |
+| 119 | 30, 3, 51 | 32 | 0.219 / 0.399 (0.061) | 0.219 / 0.410 | 15.0 |
+
+*Statement 1, its first half* (ten or more born in the hour in nine of ten): **holds** on the nine (21 to 37).
+*Statement 2* (behind after the hour: under its twin in eight of ten, the median under 0.25): **holds** on
+the nine (under in nine; median 0.239 against the twins' 0.374). Six of nine are already over twice their
+control: more than section 8's three lives showed (one of three). *Statement 4, read:* **the range has not
+moved from 15 degrees in any life** (14.6 to 15.0; the twins born whole end at 23.7 to 24.0): in its first
+hour the growing head neither tires its neck nor brings its eye to the orbit's end, so nothing teaches the
+range. Where it stands at 240 minutes more is the statement's second half. Life 113's hour is not whole yet.

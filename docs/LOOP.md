@@ -7136,3 +7136,9 @@ Still Kris's own:
   still to write: rows by adult and stage, the last row of a stage, the kept heads' sheets with
   out/tmp/sheet_log_read.py); the two analyses from Shiu et al. (computed experiments on a kept adult; the
   learned wiring shuffled), each stated first.
+- 2026-12-14 01:15 Tick: healthy, 3.8 GB available (the launchers wait for 4.5). **std6's first hour read on nine of ten**
+  (RESEARCH_NEUROGENESIS, "Section 10's lives, the first hour"): 21 to 37 born, dark 0.11 to 0.38 (median
+  0.24) against the twins' 0.32 to 0.45, behind in nine of nine as stated; the range learned has not moved
+  from 15 degrees in any. Check 5: the hash seed fixed does not make two runs equal. Sizes: fifteen of
+  eighteen whole. Real rooms: one of ten. out/tmp/read_std6.py reads std6 or std7 with their twins.
+  **Next:** as before (lives on rules 2 as memory allows; reads as they end).
