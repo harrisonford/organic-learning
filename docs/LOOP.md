@@ -7284,3 +7284,9 @@ Still Kris's own:
   0.384; mean dark 0.386 against the twins' 0.330); `sheet64_grow_s121` whole at +240 (0.373; the band whole
   side to side again, nothing off patch and band); the camera examination has the growing heads 110 to 116
   (twins after 117 to 119). Next Gymnasium run (SAC, measure) waits for 4.2 GB.
+- 2026-12-14 18:16 Healthy, 3.5 GB available, 36 units. The neurogenesis launcher has started all its lives (std7 s113 to 119 and
+  the four controls); the Gymnasium launcher waited for 4.2 GB behind them, so it was replaced while waiting
+  (nothing of it running) by `organic-gym-go2`: PPO's four runs first (75 minutes each), then SAC's six (5 to 6 h
+  each), so PPO's six are whole in hours. Camera examination: growing heads 117 and 118 whole (dark 0.377, 0.332).
+  Paper: the growing map written into DRAFT_EMERGENCE section 6 ("Birth and death of cells") plainly, from
+  section 10 whole, sheet64's two lives and rules 2's first three; to be brought up to date when rules 2's ten are whole.

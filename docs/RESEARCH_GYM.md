@@ -154,3 +154,5 @@ half as much for a like score, and with nothing heard it hardly moves it; the ag
 hear or not. Nothing in either is rewarded or punished for moving (the head feels its neck's effort through
 the pain circuit; the agents feel nothing of it). When the twelve are whole the same three rows are set out for
 all ten twins and all twelve agents.
+
+*Order changed (18:15).* PPO's four remaining runs go first and SAC's six after (`organic-gym-go2`, out/tmp/gym_go2.sh), so that PPO's six are whole in hours and not after a day of SAC; the runs are unchanged.

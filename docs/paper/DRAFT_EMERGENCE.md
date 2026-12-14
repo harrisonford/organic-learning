@@ -679,6 +679,26 @@ yoked to the learner's. The brake and the time course of the motors' vigour expl
 
 <!-- figure goes here: `emergence/fig_pain.png` -->
 
+**Birth and death of cells.** In section 2 the eye's map is laid out whole at birth, and the heads of sections 3 to 5
+are born that way. The standard head is not: it is born with 24 of the map's 160 sites (a patch of 6 by 4 at the
+centre, 15 %) and grows the rest by local rules taken from the sources on the fish's tectum and the tadpole's. A
+progenitor beside the living sites commits to a new site when its place is active; the newborn site takes its inputs
+one at a time, each when its place and a living neighbour are active together; a site that has not taken all its
+inputs within its window dies. Ten lives of this head and ten twins born whole, the same seeds, lived the standard
+hour and then four hours more. After the hour the growing head is under its twin (in the dark, median 0.24 against
+0.38). After four hours more it is level (median 0.401 against 0.406; every pair within 0.035; all ten at 0.33 or
+more). It reaches its twin's level about an hour later than the twin. In five hours 431 to 494 sites are born and
+about eight in ten of them die. What grows whole is the patch and the band of two rows at the eye's level, where what the
+ears call up falls (a place we set when we laid out the sound map); nothing off them is completed, because in this room sight alone rarely makes two neighbouring places active together.
+On a map sixteen times larger (64 by 40, born as a patch of 24 by 16) the band grows whole from side to side in both
+lives that have finished, and nothing off it. Three limits. Here activity makes the cells, as in the tadpole; this
+is not shown in the fish. Far more die than in any animal figure we found. And the animal builds most of its map
+before it has much to see (an inner programme and waves of spontaneous activity), which this head lacks. These ten
+lives ran on the first version of the rules. Two of those rules went against the sources (a kept site stopped taking
+inputs; only a complete neighbour counted). The mended rules are now the standard: in their first three lives 79 to
+125 sites are whole after four hours more (44 to 50 under the first rules), with the same orienting (in the dark
+within 0.04). Their ten lives are not yet complete.
+
 **Reward and need.** We put the same head in a room of prey that move in bouts; half of the prey buzz. The head
 catches a prey by holding it in the fovea for a second. It catches 1.4 to 2.6 prey a minute with both senses, 1.1 to
 1.6 with the ears off and 0.8 to 0.9 with the camera dark; the control catches 0.25 to 0.31 (three lives). We then add
