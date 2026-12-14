@@ -7290,3 +7290,9 @@ Still Kris's own:
   each), so PPO's six are whole in hours. Camera examination: growing heads 117 and 118 whole (dark 0.377, 0.332).
   Paper: the growing map written into DRAFT_EMERGENCE section 6 ("Birth and death of cells") plainly, from
   section 10 whole, sheet64's two lives and rules 2's first three; to be brought up to date when rules 2's ten are whole.
+- 2026-12-14 19:13 Healthy, 2.9 GB available, 36 units; the next PPO run waits for 4.2 GB. Read on the way (RESEARCH_NEUROGENESIS):
+  D's day at half has two of three heads going quiet by +120 (dark 0.10, 0.08; driven saccades 0.30 and 0.01 a
+  second; the eye's range shrinking to 9 and 11 degrees) though their band is whole; the day at double is at
+  0.38 in all three at +60; read at +240 as stated, with what to look at if it fails written down. std7_s113 is
+  at 0.055 after its hour with its sound map reversed (r = -0.41). Camera examination: the ten growing heads
+  whole, the twins begun.

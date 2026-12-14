@@ -1020,3 +1020,24 @@ pair and the twins' +240 are to come.
 *Section 10's camera examination, the growing heads 110 to 116 whole* (the twins' rows come after 117 to 119
 in the same unit, so nothing is read against statements (a) and (b) yet). Both senses 0.359 to 0.455; ears
 off 0.081 to 0.223 (median 0.129); camera dark 0.387 to 0.455.
+
+### Read on the way (19:13, 2026-12-14; nothing here is a statement's read)
+
+*D, the day at half (`ng2_day150_s110..112`, rules 2), at 120 minutes more.* Two of three heads are going
+quiet, not growing: in the dark 0.22, 0.10, 0.105 (s110: the hour, +60, +120) and 0.188, 0.216, 0.084 (s112),
+while s111 rises 0.147, 0.292, 0.351. Their maps are not what differs: the band's two rows are whole by +120
+in s110 and s111 (16 and 16; 44 sites living, none dead) and nearly in s112 (13 and 13). What differs is the
+head's use of them: driven saccades fall to 0.30 and **0.01 a second** (s111: 0.76; the standard: 1.5 to 1.7),
+the eye's range learned from the joint shrinks to 8.8 and 11.2 degrees (s111: 20.1; it shrinks when the eye
+sits at the orbit's edge more than the neck aches or tires), and the sound map's fit to the eye's falls (0.30,
+0.36 against 0.71). The day at half changes only the sheet's three times (a progenitor's memory, the hold on
+its neighbours, a newborn's window: organic/gaze_head.py `grow_sheet`), so whatever quiets these heads goes
+through the sites that are born and kept twice as fast. The day at double (`day600`) is at 0.376 to 0.379 at
++60 in all three. D is read at +240 as stated; if it fails there, what is looked at next is where the eye sits
+in its orbit through an examination and the motor commands of the sites born, against s111 and the standard.
+
+*Rules 2's ten, at the hour.* std7_s113 is at 0.055 in the dark with its sound map reversed against the eye's
+(r = -0.41), the case of a map learned the wrong way round; s114 0.324, s115 0.186. Read at 240 minutes more.
+
+*The camera examination:* the ten growing heads are whole (ears off 0.080 to 0.223, median 0.128; both senses
+0.332 to 0.455); the twins born whole have begun (110: both 0.374, ears off 0.129). Read when the ten twins are in.
