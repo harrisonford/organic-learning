@@ -561,3 +561,80 @@ for them.
 *After these:* the examination with the camera at 240 minutes more; the swap of the ears on the grown head;
 then the paper's other rows (sizes, real rooms, the second renderer) on the growing head, in that order, each
 stated first. The larger growing map of section 9 goes on as it is.
+
+## 11. The study: is the growing map a strong point of paper 1, or a small one said with rigour? (2026-12-13 22:29; Kris; stated before any of it is read)
+
+Kris: do the work on neurogenesis properly; we must know whether it is a strong point or stays small but
+rigorous; the ideal is a good neurogenesis from our first models. This section sets what would decide it,
+before the runs.
+
+**What the model's neurogenesis is, said exactly** (organic/gaze_head.py `grow_sheet`, `sheet_step`).
+- *What is born and dies:* the sites of the eye's map only (160 in the standard head; 24 at birth). The
+  direction cells, the columns of the sound's place, the motors, the eye's model and the reflex are born
+  whole. A newborn site gains its nine input points one at a time (its afferent synapses) and its synapses
+  onto the eye's command are taught as any site's.
+- *The rules:* a place with no site beside a living one is excited by what happens there (sight's change, or
+  what sound calls up) and braked by its grown neighbours; enough of it, kept for a day, and a site is born;
+  the newborn holds its neighbours' progenitors back for a day; it takes a point when its grown neighbours
+  excite it while its own place is active; unused by the end of its window (five days) it dies.
+- *What is given and must not be taken for found:* sound is written on the two rows at the eye's level by the
+  model (no height is heard: organic/orient.py), so **that the grown map is a band at those rows is the
+  model's geometry, not the world's**. Section 8's "another world would grow another map" is not shown and
+  is not claimed until a world is run that could show it.
+- *Numbers that are mine* (section 8): the day (300 s), the commitment (10 s), a point's time (5 s), the use
+  that keeps a site (5 s), the active level (0.25).
+
+**What is known so far** (sections 8, 9; three lives, the range held): the map grows to the same 44 sites in
+every life (patch and band), everything else turns over (80 to 90 born and dead an hour), and two to four
+hours after the first the head orients as its twin born whole, by ear and with the camera. **No site off the
+band and patch ever becomes a grown one**: the grown head answers nothing seen in 73 % of its window. The
+examination cannot see that loss (sight alone scores at the control's level for both heads), so "level with
+its twin" is said of orienting to voices and of nothing else.
+
+**The questions, and what is run for each.**
+- **A. Does it hold on ten lives of the standard head?** Section 10 (running): ten pairs.
+- **B. Why does sight not make a grown site?** (out/tmp/sheet_diag2.py on a kept grown head, ten minutes; no
+  life changed.) For the young sites by row: how long their own place is active, by sight and by sound; how
+  long their grown neighbours excite them; how long both hold at once, against the 45 s nine points need
+  within a window of 1,500 s. *Stated:* off the band the own place is active under 5 % of the time (section
+  8's check) and both at once under 1 %, which gives under 15 s in a window: a third of what is needed. If so
+  the limit is how seldom two neighbouring places change together in this room (three walking figures; the
+  eye's own movement is not counted), and the choice is between saying it as a limit and looking in the
+  literature for what drives the animal's tectum before its eyes have much to see (nothing is changed on this
+  reading alone).
+- **C. Which rules does the result need?** Two controls, three lives each, twins of `std6_s110..112`:
+  - *No death* (`SHEET_NO_DEATH=1`: an unused young site is kept). *Stated:* at 240 minutes more over 120
+    sites live (against 70 to 95); in the dark within 0.10 of its standard twin in at least two of three:
+    death is not what makes the head orient, it is what keeps the map small. How many sites are grown: I do
+    not know (a kept site has the whole life to take its points): read.
+  - *Births not where something happens* (`SHEET_SHUFFLE=1`: what excites the free progenitors is dealt out
+    among them at random at each step; as much is born). *Stated:* the band is whole later: at the hour fewer
+    new living sites in the band's rows than its standard twin in at least two of three, and in the dark at
+    60 minutes more under its twin by 0.05 or more in at least two of three (held at about even: a site born
+    anywhere in the band still matures).
+- **D. Does it hold if my numbers are other?** The day at half and at double (`SHEET_DAY=150`, `600`; the
+  progenitor's memory, the hold on neighbours and the window go with it), three lives each, the same seeds.
+  *Stated:* at both, the band's two rows whole at 240 minutes more and the dark within 0.10 of the standard
+  twin, in at least two of three each. With the longer day, whether a site off the band grows: read.
+- **E. A sense that comes late.** Raised deaf for the hour (`RAISED=deaf`), then living on with both senses:
+  three growing, three born whole, the same seeds. *Stated:* (1) growing and deaf: fewer than five sites born
+  in the hour in at least two of three (section 8: none in the half hour with eyes alone); (2) with the ears
+  the band grows: whole at 240 minutes more in at least two of three; (3) in the dark at 240 minutes more
+  0.30 or more and within 0.10 of its twin born whole and raised deaf, in at least two of three. This is the
+  model's parallel of survival that needs the sense (Hall & Tropepe 2018), and of a map that is built when a
+  sense arrives in a grown animal.
+- **F. Scale:** section 9 (running): the map of 64 x 40.
+- **G. Beside the animal** (no run): the share of the born that die, where cells are born, what they need to
+  live, the window, the model's numbers set beside the sources of sections 1 and 4, in one table.
+
+**What will decide it** (set now):
+- *A strong point* if A holds (level in at least eight of ten by 240 minutes more), D holds (the result does
+  not hang on my day), E holds (the map is built when the sense comes), and C shows that where cells are
+  born matters (the shuffle is slower). Then the paper can say: a map that builds itself where its senses
+  call, by local rules taken from the fish's tectum, reaches the same orienting with a quarter of the sites.
+- *Small, with rigour* if A holds and D or E fails, or the shuffle does as well as the rule: then it is one
+  knob of section 6, said with its numbers, its controls and what failed.
+- *Either way the limits are said:* sight alone grows nothing here (B); the band's place is given; three
+  lives a control; the day's length is mine.
+The lives: out/tmp/ng.sh (`ng_<kind>_s<seed>`), started by `organic-ng-go` after section 10's twenty, as the
+machine has room; rows out/bench/orient_ng_on.jsonl.

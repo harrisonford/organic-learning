@@ -7073,3 +7073,15 @@ Still Kris's own:
   README.txt; the fourth version's five files they replace are in the trash; stage 2's files unchanged). The
   repo README's WebP is remade from the new film. Frames looked at (seconds 8, 10 and 14). `organic-std6-go`
   has started the first growing lives.
+- 2026-12-13 22:30 **Kris: do neurogenesis properly; strong point or small with rigour.** The study is stated in
+  docs/RESEARCH_NEUROGENESIS.md section 11 before any read: what the model's neurogenesis is exactly (only the
+  eye's map's sites are born and die; the band's place is the model's geometry, not the world's: section 8's
+  "another world would grow another map" is withdrawn until shown); a diagnostic of why sight never makes a
+  grown site (running, `organic-sheetdiag2`); two controls (no death; births not where something happens),
+  the day at half and double, a sense that comes late (raised deaf, then ears), three lives each as twins of
+  std6_s110..112; and the rule that will decide strong or small. Switches added, off by default
+  (`SHEET_DAY`, `SHEET_NO_DEATH`, `SHEET_SHUFFLE`; organic/gaze_head.py before them:
+  out/tmp/gaze_head.before_sheet3.py). **Not started yet:** the eighteen lives (out/tmp/ng.sh, ng_go.sh):
+  first a smoke of each switch and a check that the default growing path is unchanged to the last digit;
+  then `organic-ng-go` (it waits for section 10's launcher). Memory is at 2.9 GB available: nothing new is
+  started under 3.4.

@@ -149,12 +149,22 @@ class EyeInOrbit(CollicularHead):
         sh["hold"] = np.maximum(0.0, sh["hold"] - dt)
         rim = [k for k in np.flatnonzero(~al) if al[nb[k]].any()]
         born = []
+        drive = {}
         for k in rim:
             if sh["hold"][k] > 0:
                 continue
             g_ = nb[k][grown[nb[k]]]
             brake = float(act_[g_].mean()) if len(g_) else 0.0
-            sh["x"][k] += dt * (aff[k] * (1.0 - brake) / sh["commit"] - sh["x"][k] / sh["leak"])
+            drive[k] = aff[k] * (1.0 - brake)
+        if sh.get("shuffle") and len(drive) > 1:
+            # (2026-12-13; docs/RESEARCH_NEUROGENESIS.md section 11, a control, off unless asked for) the drives of this
+            # step dealt out among the free progenitors at random: as much is born, and not where something happens
+            ks = list(drive)
+            vals = [drive[k] for k in ks]
+            for k, j in zip(ks, sh["rng"].permutation(len(ks))):
+                drive[k] = vals[j]
+        for k, dr in drive.items():
+            sh["x"][k] += dt * (dr / sh["commit"] - sh["x"][k] / sh["leak"])
             if sh["x"][k] >= 1.0:
                 born.append(k)
         for k in born:
@@ -182,7 +192,7 @@ class EyeInOrbit(CollicularHead):
             if (sh["pts"][k] / sh["points"]) * aff[k] > sh["theta"]:
                 sh["use"][k] += dt
             if sh["age"][k] >= sh["window"]:
-                if sh["use"][k] < sh["use_min"]:
+                if sh["use"][k] < sh["use_min"] and not sh.get("no_death"):  # `no_death`: section 11's control, off unless asked for
                     al[k], sh["pts"][k], sh["x"][k] = False, 0.0, 0.0
                     sh["died"] += 1
                     sh["log"].append((round(sh["t"], 1), int(k), "died"))
