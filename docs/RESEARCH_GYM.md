@@ -109,18 +109,19 @@ its own capped unit, started by a launcher at its bound.
 
 ### The first run whole (16:11; `ppo_measure_s110_h1`; out/bench/gym_rl.jsonl, its log beside)
 
-| examination (life 110's rooms) | PPO, the measure as reward, one hour | the head's life 110, unrewarded, one hour |
+| examination (life 110's rooms) | PPO, the measure as reward, one hour | the head born whole, unrewarded, after its hour (`std5_s110`) |
 |---|---|---|
 | both senses | 0.409 | 0.392 |
-| ears off (sight alone) | 0.084 | 0.088 (adult std5) |
+| ears off (sight alone) | 0.084 | 0.151 |
 | camera dark | **0.431** | 0.364 |
-| control: dark, another room's ears | 0.090 | 0.05 to 0.10 (the head's controls) |
+| control: dark, another room's ears | 0.090 | 0.063 |
 | the neck's travel in the dark, degrees a minute | 1,727 (the random agent: 1,790) | not measured this way yet |
 
 During its life it was on the talker on 0.198 of the talking steps; it lived 73,759 steps in 30 minutes of wall
 time. **Statement 1 (PPO with the same hour under 0.15 in the dark in five of six) is going against me on its
 first run**: the agent orients by ear (0.431 against its control's 0.090; without ears 0.084), above the head's
-0.364 on the same seed. Read at six runs, as stated. *What is already visible and must be read with it:* the
+0.364 on the same seed (the growing head, now the standard, is at 0.312 after its hour and 0.381
+at 240 minutes more on rules 2). Read at six runs, as stated. *What is already visible and must be read with it:* the
 agent keeps its neck moving nearly as much as one that acts at random (1,727 degrees a minute, about half its
 top speed all the time); its reward has nothing about movement, and the head's examination does not score it.
 To set the two side by side the head's neck travel is measured the same way on its kept adults (the
