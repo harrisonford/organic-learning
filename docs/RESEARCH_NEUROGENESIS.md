@@ -989,3 +989,20 @@ this says, held until ten:** with the two rules that the sources contradicted me
 at the patch and the band; orienting by ear, which needs only the band, is the same. Whether the larger grown
 map does anything the examination can see is a question for sight (the camera examination at +240, stated in
 section 10, to be run on these heads too).
+
+### E read whole (15:54, 2026-12-14): a sense that comes late (rules 2; three raised deaf growing, three born whole)
+
+| life | growing, dark: +60, +120, **+240** (control at +240) | born whole and raised deaf, dark at +240 | growing less whole | growing map at +240: living / whole / kept part; born / died | whole sites by row, first to tenth |
+|---|---|---|---|---|---|
+| 110 | 0.308, 0.380, **0.385** (0.070) | 0.381 | +0.004 | 138 / 107 / 9; 388 / 274 | 10, 10, 9, 12, 16, 16, 9, 10, 7, 8 |
+| 111 | 0.312, 0.378, **0.384** (0.049) | 0.371 | +0.013 | 150 / 136 / 1; 338 / 212 | 16, 16, 16, 16, 16, 16, 14, 12, 8, 6 |
+| 112 | 0.063, 0.424, **0.429** (0.057) | 0.438 | -0.009 | 103 / 61 / 3; 374 / 295 | 0, 1, 1, 6, 16, 16, 8, 9, 4, 0 |
+
+*Statement 1* (fewer than five born in the deaf hour) failed at 10:42 (13 to 31 born). *Statement 2* (with the ears
+the band grows whole by +240 in two of three): **holds, three of three** (rows 5 and 6 whole, 16 and 16, in all).
+*Statement 3* (0.30 or more in the dark at +240 and within 0.10 of its twin raised deaf, in two of three):
+**holds, three of three** (within 0.013). Life 112 was still at its control's level 60 minutes after the ears
+came (0.063) and level with its twin 60 minutes later. *Read, not stated:* raised deaf and then hearing, two of
+the three grow more of the map whole (107 and 136 of 160) than any life that heard from birth on the same rules
+(79 to 125); one life is not a count, and the deaf hour's births (sight alone, rules 2) are the likely source,
+which a read of where they were born would show.

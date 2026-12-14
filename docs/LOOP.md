@@ -7266,3 +7266,9 @@ Still Kris's own:
 - 2026-12-14 14:58 Healthy, 4.4 GB available, 30 units. The two Gymnasium tries ended DONE (PPO ~41 steps/s, SAC ~4: SAC's
   one-hour lives take 5-6 h of wall time; said in RESEARCH_GYM); the twelve one-hour runs began at 14:55. The
   neurogenesis launcher has started day150 x3 and day600 x2. Nothing else whole.
+- 2026-12-14 15:54 Healthy, 3.5 GB available, 33 units. **E read whole** (RESEARCH_NEUROGENESIS): raised deaf for the hour,
+  then hearing, the growing head grows its band whole (3/3) and is level with its twin raised deaf at +240 (3/3,
+  within 0.013); E1 had failed. Camera exam of the std6 heads at 15 rows (110 to 114). **The first Gymnasium run
+  is nearly whole: PPO, the measure reward, seed 110, one hour: 0.431 in the dark** (statement 1 said under
+  0.15); its control row is running, so it is not read yet. The neurogenesis launcher has started day600 x3,
+  shuffle x3, nodeath x2.
