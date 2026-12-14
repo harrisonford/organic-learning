@@ -646,3 +646,9 @@ the draft (section 5, a table and a paragraph after the fixed-range table; the D
 Seed 131 is the low life at 84, 172 (lowest of three), 460 and 756: one life in three low at most sizes, as
 one in ten was on the fixed-range head. Not read here: 2,740 units and above on the pain-on head (the large
 lives are still living).
+
+*Real rooms on the pain-on head, as they end (06:55, 2026-12-14; three of ten; not the read).* Seeds 0, 1, 2: dark
+0.451, 0.449, 0.368 (controls 0.100, 0.082, 0.050; their twins without the joint 0.367, 0.370, 0.162); both
+senses 0.436, 0.452, 0.361; the range learned 23.7, 22.2, 21.2. Seed 2 was one of the two weak lives of the
+earlier ten: on this head it is not weak (statement 3 held it would stay under 0.25: not so for seed 2; seed 3
+is living now).
