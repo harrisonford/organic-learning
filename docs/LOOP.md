@@ -7272,3 +7272,7 @@ Still Kris's own:
   is nearly whole: PPO, the measure reward, seed 110, one hour: 0.431 in the dark** (statement 1 said under
   0.15); its control row is running, so it is not read yet. The neurogenesis launcher has started day600 x3,
   shuffle x3, nodeath x2.
+- 2026-12-14 16:11 Healthy, 3.9 GB available. **First Gymnasium run whole: PPO, the measure as reward, one hour, seed 110:
+  dark 0.431, control 0.090, ears off 0.084, both 0.409** (the head's life 110: dark 0.364). Statement 1 (PPO
+  under 0.15 in five of six) goes against me on its first run; read at six. The agent's neck travels 1,727
+  degrees a minute (random: 1,790): the head's to be measured the same way. Second run started 16:10.
