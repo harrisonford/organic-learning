@@ -7047,3 +7047,11 @@ Still Kris's own:
   what experience changes in the larva's strike (stage 2, second paper; generic queries, nothing written).
   **Next:** the agent's report into RESEARCH_LADDER_PREY (section 149, literature only, no build); the reads
   as lives end.
+- 2026-12-13 21:17 **What experience changes in the larva's strike, read at the sources** (RESEARCH_LADDER_PREY section 149;
+  literature only): the best-established effect is that a hunt begins more often (habenula), the strike
+  unchanged; the one study of the strike has speed graded by distance already in the naive and steeper with
+  experience, launch from further off among catches only, exposure not told from reward; no source for the
+  rule that teaches. The comparison row (a learned call) is not the animal's way as far as known. Two
+  corrections to held notes (hypothalamic dopamine at capture was second-hand). **Next for stage 2 (after
+  paper 1's reads, no new life):** read in the existing hunters' logs what stands for "a hunt begins" and
+  whether strikes from further off fall short.

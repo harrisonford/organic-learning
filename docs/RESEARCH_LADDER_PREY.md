@@ -8842,3 +8842,87 @@ and the body's gains, the worth of each sense, the eye's lead. *Open, literature
 changes in the larva's strike (capture success rises with experience of live prey: to be read at the source
 before anything is built), which is where a learned part would return under convergence. Stage 2 is a second
 paper (Kris, 2026-12-13): this is not for paper 1, and its lives come after paper 1's runs.
+
+## 149. What experience changes in the larva's strike: the sources read (literature, 2026-12-13 21:17; no build)
+
+Asked at the end of 148: with the eyes converging the strike's call is given, so where would a learned part
+return? An agent read the primary sources (generic queries; nothing written by it; [R] read in full text by
+the agent, [A] abstract only, [S] second-hand). Three of its quotes I looked up myself in the text it kept
+(Lagogiannis' "cannot rule out", Oldfield's "not motor performance", Mearns' "not required to release"): they
+stand as quoted. The rest is the agent's reading.
+
+**The numbers held in this file are right, with three things to add** (Lagogiannis, Diana & Meyer 2020 [R]):
+the launch distance (0.35 mm against 0.23) and speed (28.2 against 17.5 mm/s) are estimates per larva from
+*successful captures only* (69 unfed, 92 live-fed, 45 dry-fed; Fig 7A; dry-fed 0.24 mm and 23.3 mm/s); the
+first turn's 0.73 against 0.87 are pooled slopes (Fig 5E), per larva 0.85 against 0.94; and the unfed larvae
+had 40 minutes to 2 hours with prey before they were filmed.
+
+**What the one study of the strike itself shows** (Lagogiannis 2020 [R]):
+- The swim's speed rises with the prey's distance **in every group**, only less in the unfed (per larva: unfed
+  0.04, live-fed 0.11, dry-fed 0.14; Fig 7-S4). "Experience is necessary for tuning" says more than the data:
+  the relation is there at birth and steepens, and the dry-fed (no live prey) steepen it too.
+- Fast capture swims are 41% of the live-fed's, 28% of the unfed's, 21% of the dry-fed's; in every group most
+  catches are fast and most misses slow. Fast swims reach the prey in under 0.15 s whatever the distance: the
+  authors propose the speed is scaled so the arrival meets a fixed time of the jaw (their hypothesis).
+- The undershoot goes with fast swims in the live-fed only, by correlation; nothing was manipulated.
+- The same in all groups: how often the eyes converge with no prey, the angle at which prey is first noticed,
+  the prey within 25 degrees before the strike.
+- Exposure and reward are not told apart: a control behind a clear wall was asked for by the reviewers and not
+  done ("We cannot rule out the possibility that exposure to prey may be sufficient").
+
+**What the other study shows** (Oldfield et al. 2020 [R]; live-fed against flake-fed, no unfed group; counts by
+hand at 30 frames a second, no kinematics): more pursuits and more captures; the chance of going from pursuit
+to attempt and from attempt to catch unchanged ("experience increases initiation of prey capture, but not
+motor performance of the capture"). The tectum's and pretectum's maps of prey are unchanged; what changes is
+that a pretectal event is more often followed by convergence, with more activity of the telencephalon and the
+habenula at convergence; taking out the dorsal habenula removes the gain in the experienced and does nothing
+in the naive. The two studies disagree on the catch per attempt (different count, prey and film).
+
+**The release of the strike.** Convergence needs no experience of prey (Bianco, Kampff & Engert 2011 [R]:
+larvae fed on powder converge in every hunt, 36 to 76 degrees). The strike starts at 0.53 mm (0.27 to 1.09;
+Patterson et al. 2013 [R], larvae raised on paramecia), and a release by a binocular zone is called "most
+likely" there; with one lens removed the strikes fall to a third and are aimed 10 to 15 degrees off, yet
+"binocular cues are not required to release the capture strike" (Mearns et al. 2020 [R]); cutting the
+intertectal cells stops the capture swim with the prey in the zone and leaves the vergence alone (Gebhardt et
+al. 2019 [R]). None of these set naive beside experienced.
+
+**Corrections to what this file held.** "Hypothalamic dopamine cells active with a capture (Marques et al.
+2020; Cong et al. 2017)" was second-hand: Cong 2017 [R] is one fish, groups of cells rising from the approach's
+start and lasting a second past the last attempt, no cell types, no catch against miss; Marques 2020 was not
+reached (abstract only: the inner state changes the "accuracy of motor sequences"). Not found, 2020 to 2026:
+any study of experience setting the strike's vigour, the vergence or the kind of strike; any study of the
+cerebellum in prey capture (Markov et al. 2021 [A] has it recalibrating swim bouts in the optomotor response).
+
+**Established / suggested / not known.**
+Established: experience raises how often a hunt begins, and the habenula carries that gain; the experienced
+larva's successful strikes start further off and go faster; convergence and the 25-degree window need no
+experience; binocular input aims the strike. Suggested: speed fitted to distance for the jaw's timing;
+reinforcement by the catch; a zone set by vergence as the release. Not known: whether the release distance or
+the vigour is what is learned; exposure against reward; any part of the cerebellum or of dopamine in it.
+
+**What it means here** (nothing is built on this entry; stage 2 is the second paper and its lives come after
+paper 1's runs).
+1. *The standard's given call agrees with the animal as far as it is known:* convergence without experience,
+   a release tied to it. That the release distance is *learned* has one source (the launch distance moving,
+   among catches only, exposure not ruled out): the comparison row (the call learned over twenty-two disparity
+   cells) stays a comparison and is not said to be the animal's way.
+2. *Two learned parts have a source and the hunter lacks both.* (a) **How often a hunt begins**, rising with
+   experience through the forebrain and habenula, the strike itself unchanged: the best-established effect.
+   (b) **The strike's vigour graded by the distance**, there at birth and steeper with experience: the
+   hunter's strike advances the body's whole 0.3 m always.
+3. *What no source gives:* the rule that teaches either. A rule taken from the catch (a reward that names a
+   need, as Kris set down on 2026-12-06) would be this project's design, to be said as such; exposure alone is
+   as well supported.
+4. *Before any build, to be looked at in the hunter as it is:* what stands for "a hunt begins" in it (the
+   passage from search to hunt when a small thing is seen), whether experience already moves its rate over
+   the four hours, and whether the kept adults' strikes from further off fall short (if a strike from 0.57 m
+   and one from 0.3 m advance the same 0.3 m, a graded vigour has something to mend; if strikes already come
+   only inside the reach, it has not). Both are reads of logs that exist, with no new life.
+
+References (the agent's list; author lists with "et al." not checked in full): Lagogiannis, Diana & Meyer
+2020, eLife 9:e55119; Oldfield et al. 2020, eLife 9:e56619; Mearns et al. 2020, Curr Biol 30:54; Patterson et
+al. 2013, J Exp Biol 216:3071; Bianco, Kampff & Engert 2011, Front Syst Neurosci 5:101; Gebhardt et al. 2019,
+Nat Commun 10:5471; Khan et al. 2023, Curr Biol 33:3179 [A]; Tian et al. 2025, Curr Biol 35:3228 [A]; Avitan
+et al. 2017, Curr Biol 27:2407 [A]; Avitan et al. 2020, Curr Biol 30:3352 [A]; Carrillo & McHenry 2016, J Exp
+Biol 219:582 [A]; Markov et al. 2021, Nat Commun 12:6694 [A]; Cong et al. 2017, eLife 6:e28158; Wee et al.
+2019, eLife 8:e43775; Muto et al. 2017, Nat Commun 8:15029 [A]; Marques et al. 2020, Nature 577:239 [A].
