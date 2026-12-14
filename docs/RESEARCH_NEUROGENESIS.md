@@ -955,3 +955,37 @@ patch). Dark: the hour 0.250, +60 0.330, +120 0.386, +240 **0.402**; its twin bo
 430 to 490 born, eight in ten dead). On one life of three: statement 1 holds here; statement 3 holds for the
 growing head; statement 2 (at or under its twin at each age) **does not hold at the hour** (0.250 against
 0.189) and holds at +60 and +120. Read when the three pairs are whole.
+
+### Section 10 whole (14:26, 2026-12-14): all ten twins born whole at 240 minutes more
+
+| life | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| growing, dark at +240 | 0.389 | 0.387 | 0.416 | 0.448 | 0.401 | 0.401 | 0.455 | 0.377 | 0.332 | 0.407 |
+| twin born whole, dark at +240 | 0.378 | 0.391 | 0.420 | 0.430 | 0.379 | 0.436 | 0.459 | 0.401 | 0.360 | 0.410 |
+| growing less twin | +0.011 | -0.004 | -0.004 | +0.018 | +0.022 | -0.035 | -0.004 | -0.024 | -0.028 | -0.003 |
+
+Statement 3's paired half (within 0.10 of its twin at the same age in eight of ten): **holds, ten of ten**, and
+every pair is within 0.035. Medians: growing 0.401, born whole 0.406. The growing head is under its twin in
+seven pairs of ten by 0.003 to 0.035: if a cost is left at +240 it is about a hundredth, under what two draws of
+one seed differ by on this machine ("Two lives that should be one"). **Section 10 is read whole:** statements 1
+(but the count of living sites, 98 to 125 against 70 to 95), 2, 3 and 4 hold on ten lives.
+
+### The first three lives on rules 2 at 240 minutes more (14:26; std7_s110..112; out/tmp/read_sheet240.py)
+
+| life | dark: hour, +60, +120, **+240** | the same seed on rules 1, +240 | living / whole / kept with part | born / died | whole sites by row, first to tenth (rules 1 in brackets) |
+|---|---|---|---|---|---|
+| 110 | 0.312, 0.313, 0.402, **0.381** | 0.389 | 120 / **79** / 6 | 433 / 337 | 1, 1, 3, 8, 16, 16, 12, 13, 9, 0 (0, 0, 0, 6, 16, 16, 6, 0, 0, 0) |
+| 111 | 0.230, 0.345, 0.346, **0.351** | 0.387 | 148 / **125** / 4 | 395 / 271 | 13, 12, 16, 15, 16, 16, 12, 11, 7, 7 (1, 1, 1, 9, 16, 16, 6, 0, 0, 0) |
+| 112 | 0.342, 0.396, 0.438, **0.428** | 0.416 | 118 / **80** / 2 | 416 / 322 | 2, 1, 2, 7, 16, 16, 13, 12, 2, 9 (0, 0, 0, 6, 16, 16, 6, 0, 0, 0) |
+
+On three of ten (the statements are read at ten): *statement 3* (over 50 whole in eight of ten): three of three
+(79, 125, 80 against 44, 50, 44 on rules 1); **life 111 has grown 125 of its 160 sites whole, every row of the
+window has whole sites in all three, and in life 111 the first three rows are nearly whole.** *Statement 2*
+(within 0.10 of the rules-1 life in the dark): three of three (-0.008, -0.036, +0.012). *Section 10's
+statements again:* born ten or more in the hour, three of three (23 to 42); under the twin born whole after the
+hour, three of three; 0.30 or more at +240, three of three; the range at 14.9 to 15.0 after the hour (read at
++240 when all ten are whole). Fewer of the born die on rules 2 (0.69 to 0.78 against 0.79 to 0.85). **What
+this says, held until ten:** with the two rules that the sources contradicted mended, the map no longer stops
+at the patch and the band; orienting by ear, which needs only the band, is the same. Whether the larger grown
+map does anything the examination can see is a question for sight (the camera examination at +240, stated in
+section 10, to be run on these heads too).

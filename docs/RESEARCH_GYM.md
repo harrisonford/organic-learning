@@ -50,6 +50,27 @@ again: `organic-gym-smoke2` (out/tmp/gym_smoke2.sh, log out/tmp/gym_smoke2.log),
 `organic-gym-smoke2-go` when 2.7 GB are free beyond what the real-room life has still to grow. Section 2's
 statements stand as written.
 
+### The check, read (14:26; out/tmp/gym_smoke2.log)
+
+- Gymnasium's `check_env`: **passes** (with its two warnings that the observation's bounds are infinite, which
+  they are as declared; the values seen lie between -1.01 and 0.99).
+- The world alone takes **61 steps a second** (a life of one hour, 72,000 steps, some twenty minutes before the
+  agent's own learning; one examination, 19,200 steps, some five minutes).
+- *The random agent in the dark:* **0.068** (stated: under 0.15). **Holds.**
+- *The oracle in the dark:* **0.743** (stated: over 0.85). **Fails**, and is over the floor of 0.6 below which
+  the body or the measure would be wrong. Where it loses (read from the oracle's own rule, not measured): it
+  turns the neck only when the voice is more than 15 degrees off and at 60 degrees a second, so a voice behind
+  takes it up to three seconds, and every change of talker costs that again. The ceiling of this body under
+  this measure is about 0.74, not 0.85. The head's adults in the dark (0.33 to 0.46) stand at 45 to 62 % of it.
+So the runs go ahead as stated.
+
+*Order on the machine, changed (14:26):* section 3 put the runs after the neurogenesis lives that wait; those are
+seventeen, started ten minutes apart only as lives end, which would hold these back for many hours. The runs
+start instead whenever the room is 4.2 GB, which is beyond the 3.4 GB at which the neurogenesis launcher starts
+its lives, so they take only memory it cannot use (out/tmp/gym_go.sh, `organic-gym-go`). First two tiny lives
+(PPO and SAC, 36 s of life and the whole examination; rows out/tmp/gym_try.jsonl, not read as results), to see
+the script end to end; the twelve start only if both end. Logs out/bench/gym_rl_<algo>_<reward>_s<seed>_h<hours>.log.
+
 ## 3. The runs (stated 09:23, before any)
 
 *First, the same hour* (72,000 steps; rooms seed and seed + 1, as the head's two half hours): PPO and SAC,

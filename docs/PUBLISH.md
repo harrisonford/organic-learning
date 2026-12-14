@@ -1782,3 +1782,18 @@ organic learner behaves and what each part does, measured honestly, not a score.
   lives of fifteen ended at 14 to 20 degrees; none at 64 units); any difference between the two heads (three
   lives a size show nothing under about 0.10); anything of 2,740 units and above on this head. The README's
   size chart is still the fixed-range head's ten lives a size and says so in its source's comment.
+- 2026-12-14 14:27 **The growing head, the standard of stage 1 (docs/RESEARCH_NEUROGENESIS.md sections 10 and "Section 10
+  whole"): ten lives and their ten twins born whole, all to 240 minutes more.** Can be said: a head born with
+  24 of its eye's 160 sites (15 %), which grows the rest by local rules from the sources (a progenitor commits by
+  the activity at its place, a newborn takes its inputs one by one and dies if unused within its window),
+  orients by ear after its first hour under its twin (median 0.24 against 0.38 in the dark) and at 240 minutes
+  more level with it (median 0.401 against 0.406; every pair within 0.035; ten of ten at 0.33 or more); about
+  an hour after its first it is where its twin was after its own; 431 to 494 sites are born in five hours and
+  eight in ten die; the range of the eye is learned in the hour after (15 to 23-24 degrees). Stated before the
+  lives. **Not to be said:** that growing helps (no gain is shown; the cost at +240 is under what two draws of a
+  seed differ by on this machine); anything about sight from these lives (the camera examination is not whole);
+  that the map grows as an animal's does (section 11.G: cells are made by activity, as in the tadpole and not
+  shown in the fish; far more die than any animal figure found; nothing builds the map where the senses are
+  quiet). These are rules 1; the standard is now rules 2, whose first three lives grow 79 to 125 sites whole
+  (rules 1: 44 to 50) and orient as these do: **not to be said until ten are whole.** Twin pairs on this machine
+  are two draws, not replays (RESEARCH_NEUROGENESIS, "Two lives that should be one"): the claims stand on medians.

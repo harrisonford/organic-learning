@@ -7256,3 +7256,10 @@ Still Kris's own:
   the check again waits for room (`organic-gym-smoke2-go`). Read on the way: section 9's first large growing
   life whole (the band 64 + 64 whole, nothing off patch and band; dark 0.40 at +240; above its twin at the
   hour, under it at +60 and +120). The launcher still waits (the real-room life at 2.9 GB, its peak).
+- 2026-12-14 14:27 Healthy, 5.6 GB available (the real-room life between lives), 26 units. **Section 10 whole**: all ten twins
+  born whole at +240, every pair within 0.035 (medians 0.401 growing, 0.406 whole); PUBLISH entry for the growing
+  head written. **Rules 2, three lives at +240**: 79, 125, 80 sites whole against 44, 50, 44 on rules 1; dark
+  within 0.04 of rules 1. **The Gymnasium check read**: check_env passes, 61 steps/s, random 0.068 (holds),
+  oracle 0.743 (stated over 0.85: fails; over the 0.6 floor, so the runs go). `organic-gym-go` started: two tiny
+  tries, then the twelve one-hour runs at 4.2 GB of room (beyond the neurogenesis launcher's 3.4; the order of
+  section 3 changed and said why). The neurogenesis launcher started the second camera exams and two day150 lives.
