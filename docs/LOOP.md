@@ -7055,3 +7055,17 @@ Still Kris's own:
   corrections to held notes (hypothalamic dopamine at capture was second-hand). **Next for stage 2 (after
   paper 1's reads, no new life):** read in the existing hunters' logs what stands for "a hunt begins" and
   whether strikes from further off fall short.
+- 2026-12-13 22:20 **Kris: the growing map is part of the model; it is the standard head of stage 1 from now**
+  (`HEAD_CENTRED=1 JOINT=1 RANGE=1 SHEET=6,4`; docs/RESEARCH_NEUROGENESIS.md section 10, with why it was left
+  an option and that this was my fault). The standard life is the hour and 240 minutes more. Ten growing lives
+  `std6_s110..119` and their twins (the kept std5 adults living on) are started by `organic-std6-go` as the
+  machine has room (out/tmp/std6.sh; statements in section 10). **Kris also (21:55): main simulator MuJoCo,
+  Isaac for sim-to-sim; he reviews the paper's writing when all results are in (do not polish prose, put
+  results in plainly); stage 1's film must not borrow the worm's layout:** the brain panel is redrawn by the
+  head's own plan (experiments/web_render.py `head_layout`; films in out/web_videos/v4/; a fault of the earlier
+  versions' learned lines mended; PUBLISH). Sizes on the pain-on head: twelve of eighteen whole (64 units at
+  control; 84: 0.26; 108: 0.33; 172: 0.36; the range short of its end in three of nine small lives). Real
+  rooms: first life running. **Next:** put the new stage-1 films in the web folder in place of the old (and
+  the README's WebP); read std6 as it ends (out/bench/orient_std6_on.jsonl); the sizes and real rooms as they
+  end; then the paper's section 2 and results say the head grows its map, and which rows are of heads born
+  whole.

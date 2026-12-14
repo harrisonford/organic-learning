@@ -518,3 +518,46 @@ there; (2) the growing head is *not* sooner than its twin: what holds the large 
 score is at or under its twin's in at least two of three (if it is sooner, the eye's map and not the sound's
 was the brake, and the paper's reading is wrong); (3) by 240 minutes more both are at 0.30 or more in the
 dark in at least two of three.
+
+## 10. The growing map becomes the standard head (2026-12-13 22:18; Kris; stated before any life)
+
+**Kris, 2026-12-13 about 22:15:** the birth and death of cells should be part of our model, and it was not: the
+standard head of stage 1 was still born whole and the growing map an option (`SHEET`). **Why it was not, and
+that this was my fault:** section 8 ended with a head that grows its map and matches its twin two to four
+hours after the first; I then left it as an option because every number of the paper is of an hour-long life
+and a growing head is at its control's level after that hour. That is choosing by the score and the clock.
+The project's rule is the other way (a mechanism the animal has stays on, even at a cost; Kris on 2026-12-12:
+neurogenesis must be part of the model), and I applied it to the pain circuit and to the converging eyes and
+not here; nor did I put the choice to him.
+
+**From now the standard head of stage 1 is born as a patch and grows:** `HEAD_CENTRED=1 JOINT=1 RANGE=1
+SHEET=6,4` (the middle 6 x 4 sites of the 16 x 10 window at birth; the rules and their numbers as set once in
+section 8, none changed). *What this changes and must be said:* the standard life is no longer one hour.
+Section 8's three lives (the joint felt, the range held: `RANGE` was not yet the standard) were at their
+control after the hour and level with their twins two to four hours later, so the life is the hour and 240
+minutes more, examined at 60, 120 and 240. The paper's "after one hour" is the head born whole.
+
+**The lives.** Ten growing (`std6_s110..119`, the standard life with `SHEET=6,4`, then living on with both
+senses to 240 minutes more, the head kept at each age), and their twins born whole, which exist: the ten kept
+adults of `std5_s110..119` (the same seeds: a twin pair shares its seed, by the convention) live on in the
+same rooms to the same ages (experiments/orient_live_on.py; out/tmp/std6.sh, started by `organic-std6-go` as
+the machine has room, the growing ones first; logs out/bench/orient_gaze_std6_s*.log,
+out/bench/orient_std6_on_<grow|whole>_s*.log; rows out/bench/orient_std6_on.jsonl). Nothing running is stopped
+for them.
+*Stated* (from section 8's three lives; these ten are the first with the range learned):
+1. *It grows:* ten or more cells born in the first hour in at least nine lives of ten; at 240 minutes more
+   between 70 and 95 sites live and the two rows at the eye's level are whole from side to side in at least
+   eight.
+2. *After the hour it is behind:* in the dark under its twin in at least eight of ten (the twins: 0.32 to
+   0.45), the ten's median under 0.25.
+3. *At 240 minutes more it is level:* in the dark 0.30 or more in at least eight of ten, and within 0.10 of
+   its twin at the same age in at least eight.
+4. *The range the eye covers alone* (the pain circuit on a head that hardly turns to a sound in its first
+   hour): I do not know where it stands after the hour; at 240 minutes more it is at 23 degrees or more in at
+   least eight of ten (read from the kept heads).
+5. *If 3 fails* the standard stays the growing head (the rule does not turn on the score) and the paper says
+   what it costs; what would be looked at first is the range (4) and the eye's map (0.79 to 0.89 in section 8
+   against 1.06 to 1.08).
+*After these:* the examination with the camera at 240 minutes more; the swap of the ears on the grown head;
+then the paper's other rows (sizes, real rooms, the second renderer) on the growing head, in that order, each
+stated first. The larger growing map of section 9 goes on as it is.

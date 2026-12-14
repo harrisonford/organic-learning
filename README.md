@@ -69,8 +69,8 @@ with what those four hours taught its strike. In progress, one mechanism at a ti
   sight as any other wiring does, and does not learn to turn to a sound by which ear is louder: its wiring pools
   the two sides before they reach the head's muscles, as the animal, which steers by change in time, would have it
   ([record](docs/RESEARCH_CONNECTOME.md)).
-- The outlines in the films (the worm, the larval zebrafish) place our cells by function; they are not those
-  animals' wiring.
+- The stage-1 film draws the head by its own plan. The outline in the stage-2 film (the larval zebrafish) places
+  our cells by function; it is not that animal's wiring.
 
 ## Where it stands (2026-12-13)
 

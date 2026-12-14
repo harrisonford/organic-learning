@@ -112,48 +112,36 @@ def text_layer(W, H, items):
     return a[..., :3] * a[..., 3:], a[..., 3:]
 
 
-# ---------------------------------------------------------------- stage 1: the head, drawn as the worm's nervous system
-def worm_layout(aside_x=700):
-    """Virtual coordinates (1200 x 800, the nose at the left). Each of our units at its nearest counterpart in the worm:
-    the ears' channels as sensory cells with their processes to the nose; the sound's direction cells as the first
-    interneurons beside the ring; the map's sites round the nerve ring, where the worm joins its senses and steers its
-    head; the motors along the ventral cord. The eye's own model and the stabilising reflex have no counterpart in
-    the worm and stand aside."""
+# ---------------------------------------------------------------- stage 1: the head, drawn by its own plan
+def head_layout(cell_dx, cell_dy, gap=150.0, cx=400.0, k=7.0):
+    """(Kris, 2026-12-13 22:00: the head of stage 1 is not a worm, so its film does not borrow the worm's outline.)
+    Virtual coordinates, 800 wide, the head's own plan from top to bottom, k points to a degree: the ears' channels
+    (the bands in which the left ear is the louder at the left, the right ear's at the right); the sound's direction
+    cells; the thirty columns that hold a sound's place from the head (`strip`: where the learned connections end;
+    not drawn as cells, their activity is not recorded); the eye's map, each site at the place in the eye's window it
+    stands for, drawn as the camera's picture is (left at the left, up at the top), so that a column of the strip
+    stands over the map's column that reads it when the eye is at the middle of its orbit; the motors of the eye and
+    of the neck; the eye's own model and the stabilising reflex."""
     P = {}
-    P["ears"] = [(318 + 15 * (k % 4), (262 if s == 0 else 496) + 14 * (k // 4)) for s in (0, 1) for k in range(16)]
-    P["dir"] = [(602 + 15 * (k % 4), (262 if s == 0 else 496) + 14 * (k // 4)) for s in (0, 1) for k in range(16)]
-    site = []
-    for j in range(10):  # the map's rows: from the ring's inner edge outward
-        for i in range(16):  # its columns: round the ring
-            th = 2 * np.pi * (i + 0.5) / 16 + np.pi / 2
-            r = 66 + 7.4 * j
-            site.append((478 + 0.58 * r * np.cos(th), 400 + r * np.sin(th)))
-    P["site"] = site
-    P["m_eye"] = [(742, 543), (760, 543)]
-    P["m_neck"] = [(836, 541), (854, 541)]
-    P["model"] = [(aside_x + 17 * k, 640) for k in range(8)]
-    P["vor"] = [(aside_x + 17 * k, 660) for k in range(8)]
+    P["ears"] = [(cx + (-170 if s == 0 else 170) + 15 * (b - 7.5), 0.0) for s in (0, 1) for b in range(16)]
+    P["dir"] = [(cx + 15 * (i - 15.5), gap) for i in range(32)]
+    cols = np.arange(-56.0 + 1.875, 56.0, 3.75)  # organic/gaze_head.py: half = orbit + half the eye's field, one map column wide each
+    P["strip"] = [(cx - a * k, 2 * gap) for a in cols]
+    cy = 2 * gap + 30 + 20 * k
+    P["site"] = [(cx - float(x) * k, cy - float(y) * k) for x, y in zip(np.ravel(cell_dx), np.ravel(cell_dy))]
+    ym = cy + 20 * k + 0.8 * gap
+    P["m_eye"] = [(cx - 300, ym), (cx - 276, ym)]
+    P["m_neck"] = [(cx - 216, ym), (cx - 192, ym)]
+    P["model"] = [(cx + 60 + 17 * j, ym) for j in range(8)]
+    P["vor"] = [(cx + 60 + 17 * j, ym + 22) for j in range(8)]
+    P["map_left"], P["bottom"] = cx - 30 * k, ym
     return P
 
 
-def worm_outline(d, s, T):
-    """The worm's head from the side, faint: body wall, pharynx (two bulbs and the isthmus), the ventral cord, the
-    sensory processes to the nose. T maps virtual coordinates to the picture."""
-    c = (58, 56, 52)
-    hw = lambda x: 150.0 * (1.0 - np.exp(-(x - 40.0) / 105.0))
-    xs = np.linspace(40, 900, 160)
-    for sign in (-1, 1):
-        d.line([T(x, 400 + sign * hw(x)) for x in xs], fill=c, width=2 * s)
-    el = lambda cx, cy, rx, ry: d.ellipse([T(cx - rx, cy - ry), T(cx + rx, cy + ry)], outline=c, width=2 * s)
-    el(250, 400, 78, 40)
-    el(640, 400, 62, 50)
-    for sign in (-1, 1):
-        d.line([T(328, 400 + sign * 9), T(578, 400 + sign * 9)], fill=c, width=2 * s)
-    d.line([T(x, 400 + hw(x) - 20) for x in np.linspace(500, 900, 80)], fill=(44, 43, 40), width=2 * s)  # the ventral cord
-    for r0 in (58, 141):  # the nerve ring's inner and outer edge
-        d.ellipse([T(478 - 0.58 * r0, 400 - r0), T(478 + 0.58 * r0, 400 + r0)], outline=(40, 39, 36), width=1 * s)
-    for cy in (283, 517):  # the sensory processes to the nose
-        d.line([T(318, cy), T(180, 400 + (cy - 400) * 0.5), T(46, 400)], fill=(40, 39, 36), width=1 * s)
+def head_plan(d, s, T, P):
+    """Faint: the line the thirty columns stand on."""
+    (x0, y), (x1, _) = P["strip"][0], P["strip"][-1]
+    d.line([T(x0, y), T(x1, y)], fill=(58, 56, 52), width=2 * s)
 
 
 def larva_layout(CX=600.0):
@@ -235,12 +223,12 @@ class Film:
         W, H = self.W, self.H
         if shape == "wide":  # the camera at the left, the room from above and the words below it, the brain at the right
             self.cam_box = (60, 60, 1056, 576)
-            self.brain = (1121, 196, 0.86) if stage == "stage1" else (768, 104, 1.12)
+            self.brain = (1138, 214, 0.95) if stage == "stage1" else (768, 104, 1.12)
             self.panel = (60, 700, 370) if WORDS else (403, 700, 370)  # without words the room stands under the camera's middle
             self.cap_xy, self.cap_px = (510, 905), 50
         else:  # square: the camera on top, the brain below it at the left, the room and the words at the right
             self.cam_box = (40, 40, 1000, 545)
-            self.brain = (16, 500, 0.6) if stage == "stage1" else (-142, 592, 0.62)
+            self.brain = (75, 616, 0.8) if stage == "stage1" else (-142, 592, 0.62)
             self.panel = (770, 640, 270)
             self.cap_xy, self.cap_px = (490, 1052), 38
         bx, by, bk = self.brain
@@ -265,12 +253,12 @@ class Film:
     # ---- stage 1
     def setup1(self):
         T, W, H = self.T, self.W, self.H
-        ax = 600
-        P = worm_layout(ax)
-        k = self.T.k
-        self.parts = [("ears", "sense", 3.6 * k), ("dir", "sense", 3.6 * k), ("site", "map", 3.0 * k), ("m_eye", "motor", 5.2 * k), ("m_neck", "motor", 5.2 * k), ("model", "aside", 3.6 * k), ("vor", "aside", 3.6 * k)]
-        self.pos = {k: [T(x, y) for x, y in v] for k, v in P.items()}
         a, b = self.runs["a"], self.runs["b"]
+        wide = self.shape == "wide"
+        P = head_layout(b["cell_dx"], b["cell_dy"], gap=150.0 if wide else 78.0)
+        k = self.T.k
+        self.parts = [("ears", "sense", 4.0 * k), ("dir", "sense", 4.0 * k), ("site", "map", 4.2 * k), ("m_eye", "motor", 5.6 * k), ("m_neck", "motor", 5.6 * k), ("model", "aside", 4.0 * k), ("vor", "aside", 4.0 * k)]
+        self.pos = {k: [T(x, y) for x, y in v] for k, v in P.items() if k in ("ears", "dir", "site", "m_eye", "m_neck", "model", "vor")}
         top = lambda key: max(float(np.percentile(np.concatenate([a[key].ravel(), b[key].ravel()]), 99.7)), 1e-6)
         self.norm = {"ears": top("ears"), "dir": top("dir"), "site": top("snd"), "sal": top("sal"), "model": top("model"), "vor": top("vor")}
         self.held = {}
@@ -280,8 +268,9 @@ class Film:
                 for i in range(1, len(x)):
                     x[i] = np.maximum(x[i], 0.75 * x[i - 1])
                 self.held[(rk, key)] = x
-        self.base = lines_layer(W, H, lambda d, s: worm_outline(d, s, lambda x, y: T(x, y, s)))
-        # the learned pathway: the direction cells' synapses onto the map (the adult's; none at birth)
+        self.base = lines_layer(W, H, lambda d, s: head_plan(d, s, lambda x, y: T(x, y, s), P))
+        # the learned pathway: the direction cells' synapses onto the thirty columns of the sound's place from the head,
+        # which the map reads through the eye's place (the adult's; none at birth)
         A = np.abs(np.asarray(b["A"], float))
         idx = np.argsort(A.ravel())[-520:]
         amax = float(A.max()) + 1e-9
@@ -290,11 +279,13 @@ class Film:
             for f in idx:
                 i, k = divmod(int(f), A.shape[1])
                 v = int(20 + 70 * (A[i, k] / amax))
-                d.line([T(*worm_layout()["dir"][i], s), T(*worm_layout()["site"][k], s)], fill=(int(v * 0.95), int(v * 0.78), int(v * 0.37)), width=1 * s)
+                d.line([T(*P["dir"][i], s), T(*P["strip"][k], s)], fill=(int(v * 0.95), int(v * 0.78), int(v * 0.37)), width=1 * s)
         self.learned = lines_layer(W, H, learned)
         self.born_A = float(np.abs(np.asarray(a["A"], float)).max())
         self.cam_f = {k: float(self.runs[k]["f"]) for k in self.runs}
-        lab = [(T(300, 236), "ears", "ls"), (T(600, 236), "sound direction", "ls"), (T(452, 236), "map", "ls"), (T(742, 600), "motors", "ls"), (T(ax - 40, 712), "eye model and reflex", "ls")]
+        x0 = P["strip"][-1][0]  # the names stand at the plan's left edge, above their row
+        lab = [(T(x0, P["ears"][0][1] - 34), "ears", "ls"), (T(x0, P["dir"][0][1] - 34), "sound direction", "ls"), (T(x0, P["site"][-1][1] + 12), "map", "ls"),
+               (T(P["m_eye"][0][0] - 8, P["bottom"] - 34), "motors", "ls"), (T(P["model"][0][0] - 8, P["bottom"] - 34), "eye model and reflex", "ls")]
         items = [(x, y, s, 32, 400, (150, 145, 135), an) for (x, y), s, an in lab] if self.shape == "wide" else []  # the square has no room for names of 32 px
         self.labels = text_layer(W, H, items)
 

@@ -1761,3 +1761,16 @@ organic learner behaves and what each part does, measured honestly, not a score.
   stage-2 standard by the rule that the animal's mechanism stays on. **The stage-2 film and the README line
   "what four hours taught its strike" are of the comparison row (the learned call)**: to be said so wherever
   they are shown, until a film of the standard exists. For the second paper, not paper 1.
+- 2026-12-13 21:58 **The stage-1 web film, fifth version: the head's own plan, no worm's outline** (Kris: the stage-1
+  head is not a C. elegans and the worm's wiring is not its case, so its film does not borrow the worm's
+  layout). The same recorded stretch (adult 110, room 9002, seconds 38.5 to 53.5), the same camera and room
+  panels; only the brain panel is redrawn (experiments/web_render.py `head_layout`): ears, sound direction
+  cells, the eye's map as its own grid (each site at its place in the eye's window), motors, the eye's model
+  and the reflex. **A fault of versions two to four, mended:** their learned lines ran from the direction
+  cells to the first thirty sites as placed round the worm's ring, while those connections end on thirty
+  columns of the sound's place from the head (which the map reads through the eye's place); the lines now end
+  on a row standing for those columns, above the map. The columns' activity is not recorded and they are not
+  drawn as points (said in the films' README.txt). **Can be said** as before (the numbers did not change).
+  **Not to be said** of stage 1 any more: any parallel of its layout with the worm's nervous system. The
+  worm stays where it is a result: the wiring contrast (README, paper section 6). Stage 2's outline of the
+  larva is unchanged (a parallel by function, said so).
