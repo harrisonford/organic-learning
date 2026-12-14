@@ -7111,3 +7111,14 @@ Still Kris's own:
   1, not started (the three computed experiments on a kept adult; the learned wiring shuffled as a control).
   **Next:** read out/tmp/sheet_check4.log and out/tmp/sheet_diag2_s23_rules2.log; then lives on rules 2 or the
   file's mend.
+- 2026-12-14 00:17 **Memory at 2.16 GB available with the real-room life still to grow by 0.8: two units stopped by name
+  to keep the floor.** `organic-std6-go` (the launcher) and the two newest twins living on
+  (`organic-std6-whole-s113`, `-s114`: kept adults of std5 living on; 110 and 40 minutes of their run lost,
+  nothing of a life: they start again from the kept adult). Not to get a result sooner: my launcher's gate
+  (3.4 GB) left no room for a real-room life's growth to 2.2 GB, which was my error. `organic-std6-go2`
+  (out/tmp/std6_go2.sh) starts the seven twins left (s113..s119) at 4.5 GB each. Their "as kept" rows are
+  already in out/bench/orient_std6_on.jsonl for s113 and s114 and will be written again: the read takes the
+  last row of a stage. Seen in those rows: the twins' "as kept" dark scores equal their lives' own to the
+  third decimal (0.364, 0.374, 0.447, 0.427, 0.374). 2.6 GB available after. **Rule for launchers from now:
+  gate at 4.5 GB while `organic-real5` runs.** Still pending: out/tmp/sheet_diag2_s23_rules2.log (the diagnostic
+  under rules 2, running), then `organic-sheetcheck4`.
