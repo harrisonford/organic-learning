@@ -1041,3 +1041,9 @@ in its orbit through an examination and the motor commands of the sites born, ag
 
 *The camera examination:* the ten growing heads are whole (ears off 0.080 to 0.223, median 0.128; both senses
 0.332 to 0.455); the twins born whole have begun (110: both 0.374, ears off 0.129). Read when the ten twins are in.
+
+*On the way (20:09).* std7_s113, whose sound map was reversed after its hour (0.055), is at **0.378 at +60**: the
+map turned round in living on, as the swapped-ears lives do. Section 9's third growing life (`sheet64_grow_s122`)
+at +240: 0.341 in the dark (control 0.064), so statement 3 holds for the three growing heads; its map and the
+twins' +240 are read when the machine has room for the reader (2.0 GB available now). The camera examination's
+twins: 110 both 0.374, ears off 0.129, dark 0.378; 111 0.405, 0.219, 0.391; 112 both 0.457, ears off 0.162.

@@ -7296,3 +7296,6 @@ Still Kris's own:
   0.38 in all three at +60; read at +240 as stated, with what to look at if it fails written down. std7_s113 is
   at 0.055 after its hour with its sound map reversed (r = -0.41). Camera examination: the ten growing heads
   whole, the twins begun.
+- 2026-12-14 20:09 Healthy, **2.0 GB available** (the real-room life at its peak, 2.7 GB); nothing started, no reader run.
+  std7_s113's reversed map turned round (0.055 to 0.378 at +60); sheet64_grow_s122 at +240 0.341 (statement 3
+  holds for the three growing); the camera examination's twins 110 to 112 coming in. The next PPO run waits.
