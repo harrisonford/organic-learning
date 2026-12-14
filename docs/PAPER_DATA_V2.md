@@ -621,3 +621,28 @@ against its control 0.067, both senses 0.319, ears off 0.118, born 0.128. Fourte
 *Real rooms on the pain-on head, as they end (23:45, 2026-12-13; not a read: the read is when the ten are whole).*
 The first life (seed 0): camera dark 0.451 against its control 0.10 (its twin without the joint: 0.367), both
 senses 0.436, born 0.182; the range learned ends at 23.7 degrees. Nine run one after another.
+
+### The sizes on the pain-on head, read (02:07, 2026-12-14; eighteen lives whole, no errors; out/tmp/read_size5.py)
+
+| units | dark, seeds 130, 131, 132 (mean) | control | both senses | ears off | range learned | fatigued |
+|---|---|---|---|---|---|---|
+| 64 | 0.088, 0.103, 0.076 (0.089) | 0.123, 0.114, 0.056 | 0.113, 0.162, 0.111 | 0.094, 0.112, 0.103 | 14.8, 14.9, 14.6 | 0, 0, 0 |
+| 84 | 0.322, 0.194, 0.268 (0.261) | 0.067, 0.076, 0.075 | 0.319, 0.176, 0.315 | 0.118, 0.093, 0.109 | 23.5, 14.0, 14.8 | 0, 0.006, 0 |
+| 108 | 0.342, 0.324, 0.309 (0.325) | 0.073, 0.069, 0.060 | 0.355, 0.336, 0.315 | 0.110, 0.152, 0.121 | 24.0, 19.9, 24.0 | 0.017, 0, 0 |
+| 172 | 0.366, 0.318, 0.389 (0.358) | 0.090, 0.040, 0.062 | 0.341, 0.333, 0.386 | 0.134, 0.151, 0.163 | 23.7, 24.0, 24.0 | 0.048, 0.015, 0.009 |
+| 460 | 0.376, 0.287, 0.437 (0.367) | 0.094, 0.058, 0.086 | 0.396, 0.277, 0.419 | 0.161, 0.200, 0.150 | 24.0, 20.1, 24.0 | 0.015, 0.133, 0.007 |
+| 756 | 0.397, 0.332, 0.419 (0.383) | 0.089, 0.047, 0.078 | 0.390, 0.358, 0.442 | 0.206, 0.233, 0.213 | 24.0, 23.9, 24.0 | 0.008, 0.066, 0.041 |
+
+1. *At 64 units at its control's level (under 0.15) in three of three*: **holds**.
+2. *At 84 units above twice its control in at least two of three*: **holds** (three of three).
+3. *At 108, 172, 460, 756 above twice the control in two of three at each and in eleven of twelve; each mean
+   within 0.10 of the fixed-range mean*: **holds** (twelve of twelve; apart 0.005, 0.008, 0.003, 0.013; at 84
+   units 0.029, at 64 units 0.011).
+4. *The range ends at 23 degrees or more at every size from 84 units up*: **fails**: eleven of fifteen lives;
+   14.0 and 14.8 at 84 units (seeds 131, 132), 19.9 at 108 (seed 131), 20.1 at 460 (seed 131, which is also
+   that size's lowest life and its most fatigued, 0.133). At 64 units the range stays at 15 (read).
+**By the statement's own rule (1 to 3 hold): the paper's size curve can be said of the pain-on head.** Put in
+the draft (section 5, a table and a paragraph after the fixed-range table; the Doc is not yet brought to it).
+Seed 131 is the low life at 84, 172 (lowest of three), 460 and 756: one life in three low at most sizes, as
+one in ten was on the fixed-range head. Not read here: 2,740 units and above on the pain-on head (the large
+lives are still living).

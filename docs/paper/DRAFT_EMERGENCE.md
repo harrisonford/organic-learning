@@ -600,6 +600,26 @@ shows how little the ability itself needs here, not how small an owl could be. S
 head unless something requires the size. Size should begin to matter at the next stages of the ladder, and the purpose
 of the whole project is to say at which size each ability appears.
 
+**The same sizes on the standard head, which learns its range.** The table above is of the head whose range is held at
+15 degrees. We ran six of the sizes again on the head that feels its neck and learns its range, three new lives at
+each size:
+
+| units | camera dark, three lives (mean) | their controls | lives above twice their control | range learned, degrees |
+|---|---|---|---|---|
+| 64 | 0.09, 0.10, 0.08 (0.09) | 0.12, 0.11, 0.06 | 0 of 3 | 14.8, 14.9, 14.6 |
+| 84 | 0.32, 0.19, 0.27 (0.26) | 0.07, 0.08, 0.08 | 3 of 3 | 23.5, 14.0, 14.8 |
+| 108 | 0.34, 0.32, 0.31 (0.33) | 0.07, 0.07, 0.06 | 3 of 3 | 24.0, 19.9, 24.0 |
+| 172 | 0.37, 0.32, 0.39 (0.36) | 0.09, 0.04, 0.06 | 3 of 3 | 23.7, 24.0, 24.0 |
+| 460 | 0.38, 0.29, 0.44 (0.37) | 0.09, 0.06, 0.09 | 3 of 3 | 24.0, 20.1, 24.0 |
+| 756 | 0.40, 0.33, 0.42 (0.38) | 0.09, 0.05, 0.08 | 3 of 3 | 24.0, 23.9, 24.0 |
+
+The curve is the same. At 64 units the head stays at its control. From 84 units up it learns, and each size's mean is
+within 0.03 of the mean in the table above (0.10, 0.29, 0.33, 0.35, 0.37, 0.37). We had stated all of this before the
+lives were run. One thing we stated did not hold: that the range would end at 23 degrees or more at every size from
+84 units up. It did in 11 of 15 lives. In four (two at 84 units, one at 108 and one at 460) it ended between 14 and
+20 degrees. At 64 units, where the head does not turn to a sound, the range does not move from 15 degrees. Three
+lives a size cannot show a difference smaller than about 0.10.
+
 <!-- figure goes here: `emergence/fig_size.png` -->
 
 ## 6. What each knob does

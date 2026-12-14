@@ -7142,3 +7142,9 @@ Still Kris's own:
   from 15 degrees in any. Check 5: the hash seed fixed does not make two runs equal. Sizes: fifteen of
   eighteen whole. Real rooms: one of ten. out/tmp/read_std6.py reads std6 or std7 with their twins.
   **Next:** as before (lives on rules 2 as memory allows; reads as they end).
+- 2026-12-14 02:07 **The sizes on the pain-on head are read** (PAPER_DATA_V2; PUBLISH): statements 1 to 3 hold (the curve is
+  the fixed-range head's, each mean within 0.03), statement 4 fails (the range short of 23 degrees in four
+  lives of fifteen). In the draft's section 5 as a table and a paragraph (docs/paper/DRAFT_EMERGENCE.md; the
+  draft before: out/tmp/DRAFT_EMERGENCE.before_sizes5.md); **the Google Doc is behind the draft by this
+  paragraph** (to be brought with the next results, in one pass with gen3.py). 4.0 GB available; the
+  launchers (std6-go2, ng2-go) wait for 4.5; the Isaac launcher for 9.5. Real rooms: one of ten.

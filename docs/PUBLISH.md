@@ -1774,3 +1774,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   **Not to be said** of stage 1 any more: any parallel of its layout with the worm's nervous system. The
   worm stays where it is a result: the wiring contrast (README, paper section 6). Stage 2's outline of the
   larva is unchanged (a parallel by function, said so).
+- 2026-12-14 02:07 **The sizes on the pain-on head (docs/PAPER_DATA_V2.md, "The sizes on the pain-on head, read"): eighteen
+  lives, three a size.** Can be said: on the head that feels its neck and learns its range the size curve is
+  the fixed-range head's: at its control with 64 units, learning from 84 (three of three above twice their
+  control), means 0.26, 0.33, 0.36, 0.37, 0.38 at 84, 108, 172, 460, 756 units, each within 0.03 of the
+  fixed-range mean; stated before the runs. **Not to be said:** that the range is learned at every size (four
+  lives of fifteen ended at 14 to 20 degrees; none at 64 units); any difference between the two heads (three
+  lives a size show nothing under about 0.10); anything of 2,740 units and above on this head. The README's
+  size chart is still the fixed-range head's ten lives a size and says so in its source's comment.
