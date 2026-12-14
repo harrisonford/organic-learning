@@ -37,7 +37,7 @@ control's level (under 0.15; the head's controls are 0.05 to 0.10); the oracle o
 it takes to turn). If the oracle is under 0.6 the body or the measure is wrong and nothing is run before it is
 mended. The steps a second are read from it, for the runs' length.
 
-### The check's first run (read 13:35): Gymnasium's check failed on my reset, mended
+### The check's first run (read 13:28): Gymnasium's check failed on my reset, mended
 
 The check stopped at its first step: Gymnasium's `check_env` resets the world twice with the same seed, takes the
 same action and asks for the same observation, and mine differed. The cause is in the design of section 1: a
