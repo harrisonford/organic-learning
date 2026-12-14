@@ -104,3 +104,7 @@ pictures bit for bit, so if it is that, it comes and goes with something I have 
 is doing at that moment is the first suspect; a life's examination follows an hour of its own rendering beside
 nineteen other lives). Left open, with its bound: the script against the lives, 35 rows of 40 equal, the rest
 within 0.015; the script against itself, equal. Isaac's rows are read against the script's MuJoCo rows.
+
+*The third pass (read 21:04).* 0.381 a third time (out/tmp/s2s_thrice.log: three examinations of adult 111 with
+both senses in one process, every reading of the three the same to the last digit shown). The statement's
+first branch: three equal numbers, so the life's difference is not found by me and stays open under its bound.

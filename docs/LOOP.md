@@ -7039,3 +7039,11 @@ Still Kris's own:
   sizes on the pain-on head") and the real rooms as they end; then those two go into the paper in place of
   the fixed-range rows. Stage 2 (second paper): the literature on what experience changes in the larva's
   strike, before any build.
+- 2026-12-13 21:04 **Nothing whole to read; the third in-process pass is 0.381 again** (docs/RESEARCH_SIM2SIM.md: three equal
+  numbers, the life's 0.396 stays open under its bound). Sizes: four lives of eighteen whole (the first at 84
+  units: dark 0.32 against 0.07; noted in PAPER_DATA_V2, not a read), eight running, six to start. Real rooms:
+  the first life is in its second hour. Isaac waits for 9.5 GB (5.3 available). The reads are prepared:
+  out/tmp/read_size5.py and out/tmp/read_real5.py print each statement's count. An agent reads the sources on
+  what experience changes in the larva's strike (stage 2, second paper; generic queries, nothing written).
+  **Next:** the agent's report into RESEARCH_LADDER_PREY (section 149, literature only, no build); the reads
+  as lives end.

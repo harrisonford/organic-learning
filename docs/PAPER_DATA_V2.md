@@ -613,3 +613,7 @@ and the head is not the same head now); (4) the range: in real rooms I do not kn
 recordings' speakers are spread less evenly than the simulated room's voices): read. The fatigue's meter is
 not in this script's examination: the range is what is read of the joint here, and said so.
 
+
+*Sizes on the pain-on head, as they end (21:04, 2026-12-13; not a read: the read is when the eighteen are whole).*
+Four lives whole: the three at 64 units (read before) and the first at 84 units (seed 130): camera dark 0.322
+against its control 0.067, both senses 0.319, ears off 0.118, born 0.128. Fourteen run or wait.
