@@ -737,3 +737,18 @@ took four in their twenty-five-minute window); a young site off the band has nei
 *If (a) fails the build is mended before anything else; if (c) shows no gain the mend does not do what the
 sources say it should and is looked at again before any life.* Then: ten lives of the standard with rules 2
 (`std7_s110..119`), and C, D, E on rules 2.
+
+*The build's check, first part read (23:34; out/tmp/sheet_check3.log).* (b) holds: rules 2 and the controls'
+switches run. **(a) does not hold as stated:** the old file and today's under rules 1 give the same birth
+(119.8 s, place 91), the same points at every site and the same sound weights to the last digit, **but the
+progenitors' drive and the eye's map differ from the fifth digit** (the drives' sum 9.68089 against 9.680669).
+Today's file under rules 1 and under rules 2 give each other's numbers to the last digit (in four minutes no
+site is yet half-joined, so the rules cannot differ). Read side by side, the default path does the same
+arithmetic in the same order; and the eye's map is not touched by the lines that changed. What differs is
+what depends on the picture's fine values (the drive, the eye's map) and not what depends on where things are
+(births, points, the sound's weights): the mark of a picture drawn a little differently in one process, the
+same thing sim-to-sim's check met (docs/RESEARCH_SIM2SIM.md). *Not concluded on that reading:*
+`organic-sheetcheck4` runs new, old, new, old (out/tmp/sheet_check4.log). Both olds equal and apart from both
+news: it is the file, and it is found and mended before any life. An old equal to a new: it is the run, and
+it is one more case for the open question of the renderer, with this time a pair of four-minute runs that
+show it. No life on rules 2 before this is read.
