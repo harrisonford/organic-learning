@@ -7263,3 +7263,6 @@ Still Kris's own:
   oracle 0.743 (stated over 0.85: fails; over the 0.6 floor, so the runs go). `organic-gym-go` started: two tiny
   tries, then the twelve one-hour runs at 4.2 GB of room (beyond the neurogenesis launcher's 3.4; the order of
   section 3 changed and said why). The neurogenesis launcher started the second camera exams and two day150 lives.
+- 2026-12-14 14:58 Healthy, 4.4 GB available, 30 units. The two Gymnasium tries ended DONE (PPO ~41 steps/s, SAC ~4: SAC's
+  one-hour lives take 5-6 h of wall time; said in RESEARCH_GYM); the twelve one-hour runs began at 14:55. The
+  neurogenesis launcher has started day150 x3 and day600 x2. Nothing else whole.

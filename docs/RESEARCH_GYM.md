@@ -71,6 +71,14 @@ its lives, so they take only memory it cannot use (out/tmp/gym_go.sh, `organic-g
 (PPO and SAC, 36 s of life and the whole examination; rows out/tmp/gym_try.jsonl, not read as results), to see
 the script end to end; the twelve start only if both end. Logs out/bench/gym_rl_<algo>_<reward>_s<seed>_h<hours>.log.
 
+*The two tries, whole (14:58; out/bench/gym_rl_<ppo|sac>_measure_s97_h0.01.log; not results).* Both end with DONE,
+the row written and the agent kept: the script works end to end. Their pace on the machine as it is (thirty
+units, Nice 15, two threads): **PPO lives some 41 steps a second** (a one-hour life in about half an hour);
+**SAC some 4** (a gradient step for every step lived: a one-hour life in five to six hours, a ten-hour life
+in over two days). The examination, four ways, takes some 25 minutes for either. So the twelve one-hour runs
+are whole in about a day; whether a ten-hour SAC is run is decided by section 3's rule (the two best kinds)
+and, if it is, it is waited for (the project's rule: patience over stopping lives). The twelve began at 14:55.
+
 ## 3. The runs (stated 09:23, before any)
 
 *First, the same hour* (72,000 steps; rooms seed and seed + 1, as the head's two half hours): PPO and SAC,
