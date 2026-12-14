@@ -7245,3 +7245,8 @@ Still Kris's own:
   is at 1.4 GB of its 2.8). Kris asked for paper 1's state at 11:00: given (four real rooms, three lives on
   rules 2 past their hour, Gymnasium built and waiting, Isaac waiting; the large lives hold twelve units:
   put to him whether to give paper 1 priority over them; not stopped).
+- 2026-12-14 12:31 Healthy, 3.1 GB available, 34 units. Read (RESEARCH_NEUROGENESIS "Read on the way"): section 10's twins
+  113 and 114 at +240, five of five within 0.10 of their growing head; **the first life on rules 2 whole
+  (std7_s110): 79 sites whole at +240 against 44 on rules 1, eleven of them beyond the patch and band; dark
+  0.381 against 0.389**. Memoized. Nothing started: the launcher (3.4 GB) and the Gymnasium check (2.7 GB) wait
+  while the real-room life (s4) grows (2.2 of 2.8 GB).

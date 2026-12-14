@@ -926,3 +926,24 @@ carried forward by learning and, in a growing head, amplified by births. **What 
 comparison in this project:** on this machine as it is, a twin of the same seed is a fresh draw from the same
 rules, not a replay. The paired reads ("within 0.10 of its twin") are therefore reads of two draws, and the
 ten-life medians are what carries the claims. Said in the limits when this is written up.
+
+### Read on the way (12:30, 2026-12-14)
+
+*Section 10's twins.* Two more twins born whole have reached 240 minutes more (lives 113 and 114: 0.430 and
+0.379 in the dark, the growing heads 0.448 and 0.401). Statement 3's paired half: **five of five within 0.10**
+(0.011, 0.004, 0.004, 0.018, 0.022 apart). Five twins (115 to 119) are living on. The camera examination
+(section 10, stated 07:42) has head 110 whole and 111 begun; the rest wait in the launcher.
+
+*The first life on rules 2 whole to 240 minutes more* (`std7_s110`; out/tmp/read_sheet240.py on its kept head,
+beside section 10's life of the same seed on rules 1):
+
+| | dark: hour, +60, +120, +240 | living / whole / kept with part of their points | born / died in five hours | whole sites by row of the window, the first row to the tenth (the patch is rows 4 to 7, the band rows 5 and 6) |
+|---|---|---|---|---|
+| rules 2 (`std7_s110`) | 0.312, 0.313, 0.402, **0.381** | 120 / **79** / 6 | 433 / 337 | 1, 1, 3, 8, 16, 16, 12, 13, 9, 0 |
+| rules 1 (`std6_s110`) | 0.148, 0.365, 0.402, **0.389** | 102 / 44 / 13 | 464 / 386 | 0, 0, 0, 6, 16, 16, 6, 0, 0, 0 |
+
+On one life of ten, so nothing is held or failed yet: *statement 3* (over 50 whole in eight of ten) has its first
+life at 79; **whole sites stand further than one place from the patch and the band** (rows 1, 2 and 9: eleven
+sites), which section 11.B found no life on rules 1 could make. The mend spreads the map in a life. *Statement
+2* (within 0.10 of the rules-1 life in the dark at +240): 0.008 apart on this one. Of the born, 0.78 die (rules 1
+on this seed: 0.83). Lives 111 and 112 are at 120 minutes more (0.346, 0.438); 113 to 119 are queued.
