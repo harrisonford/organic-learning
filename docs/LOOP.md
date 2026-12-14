@@ -7162,3 +7162,12 @@ Still Kris's own:
   rules 2; the twin s113). Real rooms: two of ten whole (dark 0.451, 0.449 against controls 0.10, 0.08; their
   twins 0.367, 0.370; ranges 23.7, 22.2). Neurogenesis G written (the model beside the animal, one table: no
   run). **Next:** the lives as memory lets them in; std6's read at 240 minutes more (some three hours).
+- 2026-12-14 04:56 Tick: healthy, 3.5 GB available. std6 at 120 minutes more: 0.35 to 0.43 in the dark on ten (noted; the
+  read is at 240, some two hours off). **One launcher in place of two:** `organic-std6-go2` and
+  `organic-ng2-go` stopped by name (launchers only; each had started one life) and `organic-ng3-go`
+  (out/tmp/ng3_go.sh) started: its gate is what is available less what the real-room life has still to grow
+  (to 2.8 GB; seen 2.7), at 2.7 GB or more, instead of a flat 4.5 that only the real-room life's end ever
+  met. Order: std7 s111, s112; the six twins left (s114..s119); the deaf-raised pairs; the day; the controls;
+  std7's other seven. Its log: out/tmp/ng3_go.log. The real-room unit's 3.9 GB "peak" was not seen in a
+  whole life watched a line a minute (2.7 at the life's end, 0.9 at the next one's start): likely file cache
+  counted to the unit. Real rooms: two of ten.

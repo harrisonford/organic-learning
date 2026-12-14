@@ -852,3 +852,7 @@ on forming and young cells that act. It departs in three ways that a reader shou
 activity (the tadpole's finding, not the fish's); far more of the born die than any animal figure found; and
 nothing builds the map where the senses are quiet. The first and third lean the same way: this model's map
 is more a child of experience than the animal's is.
+
+*Section 10's lives at 120 minutes more (04:56; not the read).* The ten growing heads in the dark: 0.402, 0.361,
+0.423, 0.423, 0.392, 0.411, 0.426, 0.389, 0.348, 0.400. The three twins that have lived on to 240 minutes
+more: 0.378, 0.391, 0.420.
