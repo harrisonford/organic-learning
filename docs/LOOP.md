@@ -7187,3 +7187,11 @@ Still Kris's own:
   new script). The launcher is letting lives in again (twins s115..s119, deafgrow s110, s111 since 07:30).
   Real rooms: three of ten. **Next:** std7's three (rules 2) reach their hour soon; the twins; then PUBLISH's
   entry for the growing head when the twins' rows are whole.
+- 2026-12-14 08:38 Tick: healthy; 2.6 GB available with 38 units (the launcher has let in lives up to its bound: the twins
+  s115..s119, deaf-raised pairs, day150 s110, s111; nothing since 07:52). std7 (rules 2), the hour on its first
+  three: dark 0.312, 0.230, 0.342 (std6, the same seeds: 0.148, 0.239, 0.375; twins 0.364, 0.374, 0.447), 23 to
+  42 born, the range at 15: not a read. The camera exams of std6: one head of ten done. Real rooms: three of
+  ten. Kris asked for paper 1's state at 07:54: given as a table (done: standard, swap, worm, sizes; read
+  today: the growing head on rules 1; running: rules 2 and its controls, real rooms, the large growing map;
+  waiting: Isaac; not begun: the second renderer on the pain-on head). **Watch the floor: the next tick in
+  half an hour.**
