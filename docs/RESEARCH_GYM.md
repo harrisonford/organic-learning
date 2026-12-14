@@ -121,7 +121,8 @@ During its life it was on the talker on 0.198 of the talking steps; it lived 73,
 time. **Statement 1 (PPO with the same hour under 0.15 in the dark in five of six) is going against me on its
 first run**: the agent orients by ear (0.431 against its control's 0.090; without ears 0.084), above the head's
 0.364 on the same seed (the growing head, now the standard, is at 0.312 after its hour and 0.381
-at 240 minutes more on rules 2). Read at six runs, as stated. *What is already visible and must be read with it:* the
+at 240 minutes more on rules 2). Read at six runs, as stated. With the ears off the agent is at a random agent's level (0.084) where the head
+is at 0.151: in its hour the agent learned to orient by ear and not by sight. *What is already visible and must be read with it:* the
 agent keeps its neck moving nearly as much as one that acts at random (1,727 degrees a minute, about half its
 top speed all the time); its reward has nothing about movement, and the head's examination does not score it.
 To set the two side by side the head's neck travel is measured the same way on its kept adults (the
