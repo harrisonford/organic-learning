@@ -7069,3 +7069,7 @@ Still Kris's own:
   the README's WebP); read std6 as it ends (out/bench/orient_std6_on.jsonl); the sizes and real rooms as they
   end; then the paper's section 2 and results say the head grows its map, and which rows are of heads born
   whole.
+- 2026-12-13 22:21 **The stage-1 web films drawn by the head's own plan are in the web folder** (wide, square, two posters,
+  README.txt; the fourth version's five files they replace are in the trash; stage 2's files unchanged). The
+  repo README's WebP is remade from the new film. Frames looked at (seconds 8, 10 and 14). `organic-std6-go`
+  has started the first growing lives.
