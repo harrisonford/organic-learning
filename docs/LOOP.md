@@ -7195,3 +7195,14 @@ Still Kris's own:
   today: the growing head on rules 1; running: rules 2 and its controls, real rooms, the large growing map;
   waiting: Isaac; not begun: the second renderer on the pain-on head). **Watch the floor: the next tick in
   half an hour.**
+- 2026-12-14 08:39 **The floor again: the launcher's bound was too low; four units stopped by name.** At 08:38 2.6 GB were
+  available with the real-room life still to grow by 0.9: `organic-ng3-go` (the launcher), `organic-exam-std6`
+  (the camera exams: head 110 whole, 111's first exam in the rows) and the two newest lives
+  (`organic-ng2-day150-s111`, `-s110`, 46 and 48 minutes old; their logs removed, their born heads will be
+  written over) were stopped. My fault twice over: ng3's bound (2.7 GB of room) weighed each new life before
+  it had grown to its size, and I started the exams on top. 3.1 GB available after; the least it should now
+  reach is about 2.3. `organic-ng4-go` (out/tmp/ng4_go.sh): bound 3.4 GB of room, ten minutes between
+  starts; order: the camera exams again from head 111 (out/tmp/exam_std6b.sh; the twins that exist by then),
+  day150 x3, day600 x3, shuffle x3, nodeath x3, std7 s113..s119. Running on rules 2 now: std7 s110..112,
+  deafgrow x3, deafwhole x3. **Lesson for launchers: weigh a new life at its grown size (0.45 GB), wait ten
+  minutes between starts, and keep 0.7 GB over the floor.**
