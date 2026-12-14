@@ -793,3 +793,7 @@ section 10's ten on rules 1 and the ten born whole (the same seeds):*
    the patch is whole: I do not know: read. If the count is 44 again in most lives the mend does not spread
    the map in a life and the limit stands as B found it, with the waves as the next candidate.
 4. The examination with the camera at 240 minutes more is stated when these are whole.
+
+*Check 4 whole (00:52).* new, old, new, old: one birth at the same moment and place in all four; the fine values
+different in all four (the drives' sum 9.692671, 9.683257, 9.694153, 8.903098), the two news apart and the
+two olds apart. **It is the run, not the file.** Check 5 (the hash seed fixed) follows.
