@@ -674,3 +674,66 @@ whether the place of new cells is set by activity at all). **The eighteen lives 
 that is read**: if (i) or (ii) is against the sources it is mended first (stated, checked, and then the
 standard), and the controls are run on the mended rules, not on rules about to change. Section 10's twenty
 lives go on: they are the standard as section 8 left it, on ten lives, and stay as the row before the mend.
+
+### 11.B, the sources read (23:09): two of my rules are against them; the mend, stated before its check
+
+An agent read the primary sources on a newborn neuron's order of events (generic queries, nothing written by
+it; [R] full text read, [F] full text through an extraction tool, [A] abstract; its list of 35 references is
+in this session's record and the ones leaned on are named here).
+- *The larval zebrafish's tectum, a neuron born at 4 days* (Boulanger-Weill et al. 2017, Curr Biol 27:1707
+  [R]): day 1, 17 % answer to sight; day 2, answering but untuned; day 3, a tuned receptive field and
+  correlations with its mature neighbours at the mature level; day 4, mature dendrites and receptive field;
+  after it the field's place goes on moving and correlations are pruned to day 10; receptive fields sharpen
+  to about 18 days [second-hand]. *Survival* (Hall & Tropepe 2018, J Neurosci 38:2000 [F]): dim light in the
+  first five days after birth cuts survival, in days 5 to 11 it does not; the loss shows by day 16, so the
+  death comes after the tuning is mature. Dim light does not change how many cells are made.
+- *Inputs go on forming after survival is decided* (mouse dentate gyrus: survival's window is weeks 1 to 3,
+  Tashiro et al. 2007 [F]; spines peak at 3 to 4 weeks "but further structural modifications take place for
+  months", Zhao et al. 2006 [A]; connectivity changes to two months, Toni et al. 2007 [A]; olfactory bulb:
+  spine turnover stays high at any age, Sailor et al. 2016 [A]).
+- *Young neurons already act* (a four-week granule cell drives its targets, Temprana et al. 2015 [F];
+  neuroblasts' GABA holds progenitors back, Liu et al. 2005 [F]; the differentiating daughter gives the
+  Notch signal to its sister, Dong et al. 2012 [A]).
+- *A point taken only when neighbours are active with the afferents:* shown in the dentate gyrus through
+  GABA (Chancey et al. 2013 [A]; Ge et al. 2006 [F]); in the tectum the answer to sight (day 2) comes before
+  the coupling to neighbours (day 3), and synchrony with mature cells stabilising synapses is the authors'
+  proposal, untested. **Not established for the tectum.**
+- *Where and whether cells are made:* at the rim, by anatomy (Raymond & Easter 1983 [A]; growth at the caudal
+  margin in the zebrafish). Activity makes progenitors into neurons in Xenopus (Sharma & Cline 2010 [F];
+  Bestman et al. 2012 [F]) and does not change proliferation in the larval zebrafish (Hall & Tropepe 2018).
+- *What builds the map where little is seen:* the zebrafish has retinal waves at 2.5 to 3.5 days that reach
+  the tectum (Zhang et al. 2016 [R]); tuning and topography do not need patterned sight (Niell & Smith 2005
+  [A]); without any retinal axon all the tectum's cell types form in place (Sherman et al. 2023 [R]).
+
+**The verdict on my rules.**
+1. *"A kept site's points are frozen at its window's end"*: **against the sources.** Mine, and wrong.
+2. *"Only a site with all its points acts on its neighbours"*: **against the sources.** Mine, and wrong.
+3. *"A point is taken only with neighbours active"*: from the dentate gyrus; not established in the tectum.
+   Kept as it is and said so.
+4. *"A progenitor commits by the activity at its place"*: Xenopus's finding; not the larval zebrafish's, where
+   making cells does not turn on light. Kept as it is and said so; the shuffle control (C) asks what the
+   placing does. *My rule for deciding strong or small leaned on the shuffle being slower: withdrawn.* C is
+   reported whichever way it falls and the decision rests on A, D, E and on what the mend below gives.
+5. *Death at the window's end:* in the animal it comes days after the window. A departure, not mended now
+   (one source, read through a tool; it only lengthens an unused site's stay).
+6. *The animal builds most of its map without experience* (an inner programme, and waves of spontaneous
+   activity that sweep neighbouring afferents together). The model has neither: its map is only what
+   activity calls. **Said as a limit; the waves are the next candidate, with their source, after the mend is
+   read** (they would give exactly what B found missing: neighbouring places active together).
+
+**The mend (rules 2; organic/gaze_head.py `sheet_step`, `SHEET_RULES=2`; rules 1 are left as they were, so
+that the lives running on them are not changed under way).** (i) A site kept at its window's end goes on
+taking its points, by the same condition as before. (ii) Every living neighbour counts by the points it
+holds, on a young site and on a progenitor: the sum of what the neighbours carry, over the points they hold
+together, or over one whole site's worth if they hold less. With every neighbour whole this is rules 1's
+number. Nothing else is changed; no number is changed.
+*The check of the build, before any life* (out/tmp/sheet_check3.sh, started when 2.9 GB are available): (a) a
+growing head's four minutes under today's file with rules 1 are the same to the last digit as under the file
+before today's switches; (b) rules 2 and the three controls' switches run; (c) the grown head of life 23 with
+rules 2 switched on lives thirty minutes more (out/tmp/sheet_diag2_s23_rules2.log). *Stated for (c):* the six
+sites kept beside the patch with 3.7 to 4.5 points gain points (each by one or more in thirty minutes; they
+took four in their twenty-five-minute window); a young site off the band has neighbours exciting it over
+0.15 % of the time. Whether any site further off takes a point in thirty minutes: I do not know: read.
+*If (a) fails the build is mended before anything else; if (c) shows no gain the mend does not do what the
+sources say it should and is looked at again before any life.* Then: ten lives of the standard with rules 2
+(`std7_s110..119`), and C, D, E on rules 2.

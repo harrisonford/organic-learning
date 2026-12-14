@@ -79,7 +79,7 @@ class EyeInOrbit(CollicularHead):
         snd[gy // 2 - 1: gy // 2 + 1] = row  # no height heard: at the eye's own level (organic/orient.py sound_horizon)
         return sal, snd.ravel(), s
 
-    def grow_sheet(self, patch=(6, 4), day=300.0):
+    def grow_sheet(self, patch=(6, 4), day=300.0, rules=1):
         """(2026-12-12; docs/RESEARCH_NEUROGENESIS.md sections 4, 5 and 8; Kris: the birth of neurons is part of the
         model, by local rules and no timetable) `sheet`: the eye's map is born as a patch of sites at the middle of
         its window and grows at its rim. Call before the head has lived. Every place beside a living site holds a
@@ -106,7 +106,7 @@ class EyeInOrbit(CollicularHead):
         self.alive = alive.ravel().copy()
         self.sheet = {"nb": nb, "pts": np.where(self.alive, 9.0, 0.0), "age": np.where(self.alive, np.inf, 0.0), "use": np.zeros(n), "x": np.zeros(n), "hold": np.zeros(n),
                       "commit": 10.0, "leak": day, "hold_s": day, "syn": 5.0, "window": 5.0 * day, "use_min": 5.0, "theta": 0.25, "points": 9.0,
-                      "born": 0, "died": 0, "log": [], "t": 0.0}
+                      "born": 0, "died": 0, "log": [], "t": 0.0, "rules": rules}
 
     def sheet_step(self, raw, sal, snd, learn=True):
         """(the same sections) One step of the growing sheet; returns what the living sites carry of `sal` and `snd`.
@@ -146,6 +146,21 @@ class EyeInOrbit(CollicularHead):
         sh["aff"] = aff
         grown = al & (sh["pts"] >= sh["points"])
         nb = sh["nb"]
+        r2 = sh.get("rules", 1) == 2
+
+        def around(k):
+            """What the sites touching place k bring to it. Rules 1 (section 8): the mean of what its grown neighbours
+            carry (sites with all their points); a site with fewer counts for nothing. Rules 2 (2026-12-13; section
+            11, the mend: a young or half-joined neuron already acts on its targets and on the progenitors beside it:
+            Temprana et al. 2015; Liu et al. 2005; Dong et al. 2012): every living neighbour counts by the points it
+            holds: the sum of what they carry over the points they hold together, or over one whole site's worth if
+            they hold less (so that a neighbour with one point is not a whole neighbour). With every neighbour whole
+            the two are the same number."""
+            if r2:
+                q = nb[k][al[nb[k]]]
+                return float(act_[q].sum() / max(float(gain[q].sum()), 1.0)) if len(q) else 0.0
+            g_ = nb[k][grown[nb[k]]]
+            return float(act_[g_].mean()) if len(g_) else 0.0
         sh["hold"] = np.maximum(0.0, sh["hold"] - dt)
         rim = [k for k in np.flatnonzero(~al) if al[nb[k]].any()]
         born = []
@@ -153,9 +168,7 @@ class EyeInOrbit(CollicularHead):
         for k in rim:
             if sh["hold"][k] > 0:
                 continue
-            g_ = nb[k][grown[nb[k]]]
-            brake = float(act_[g_].mean()) if len(g_) else 0.0
-            drive[k] = aff[k] * (1.0 - brake)
+            drive[k] = aff[k] * (1.0 - around(k))
         if sh.get("shuffle") and len(drive) > 1:
             # (2026-12-13; docs/RESEARCH_NEUROGENESIS.md section 11, a control, off unless asked for) the drives of this
             # step dealt out among the free progenitors at random: as much is born, and not where something happens
@@ -185,8 +198,7 @@ class EyeInOrbit(CollicularHead):
         young = np.flatnonzero(al & np.isfinite(sh["age"]))
         for k in young:
             sh["age"][k] += dt
-            g_ = nb[k][grown[nb[k]]]
-            amb = float(act_[g_].mean()) if len(g_) else 0.0
+            amb = around(k)
             if sh["pts"][k] < sh["points"] and amb > sh["theta"] and aff[k] > sh["theta"]:
                 sh["pts"][k] = min(sh["points"], sh["pts"][k] + dt / sh["syn"])
             if (sh["pts"][k] / sh["points"]) * aff[k] > sh["theta"]:
@@ -197,6 +209,13 @@ class EyeInOrbit(CollicularHead):
                     sh["died"] += 1
                     sh["log"].append((round(sh["t"], 1), int(k), "died"))
                 sh["age"][k] = np.inf  # past its window: a grown site, or gone
+        if r2:
+            # rules 2: a site kept at its window's end goes on taking its points as before (a new neuron's inputs go
+            # on forming long after its survival is decided: Zhao et al. 2006; Toni et al. 2007; Sailor et al. 2016;
+            # the tectum's receptive fields sharpen for two weeks: Boulanger-Weill & Sumbre 2019)
+            for k in np.flatnonzero(al & ~np.isfinite(sh["age"]) & (sh["pts"] < sh["points"])):
+                if around(k) > sh["theta"] and aff[k] > sh["theta"]:
+                    sh["pts"][k] = min(sh["points"], sh["pts"][k] + dt / sh["syn"])
         return out_sal.astype(np.float32), out_snd.astype(np.float32)
 
     def bind_sound(self, sal, s, level=None):

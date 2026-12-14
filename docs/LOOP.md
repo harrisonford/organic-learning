@@ -7092,3 +7092,13 @@ Still Kris's own:
   the sources on a newborn neuron's order of events. **Held until its report:** the eighteen lives of C, D, E
   (`organic-ng-go` is NOT started; scripts out/tmp/ng.sh, ng_go.sh; the switches still need their smoke and
   the default path's check). Section 10's twenty lives go on (fourteen started; the launcher waits for 3.4 GB).
+- 2026-12-13 23:09 **Neurogenesis: the sources contradict two of my rules; the mend is built as rules 2 and waits for its
+  check** (RESEARCH_NEUROGENESIS "11.B, the sources read"): a kept site's points must not freeze, and young or
+  half-joined sites must act on their neighbours. `SHEET_RULES=2` (rules 1 untouched: running lives keep
+  them; organic/gaze_head.py before: out/tmp/gaze_head.before_rules2.py). `organic-sheetcheck3-go` starts the
+  check (default path equal to the last digit; switches run; the grown head of life 23 under rules 2 for
+  thirty minutes) when 2.9 GB are available (2.3 now: nothing is started under the floor). **Next:** read
+  out/tmp/sheet_check3.log and out/tmp/sheet_diag2_s23_rules2.log; if good, std7 (ten lives, rules 2) and C,
+  D, E on rules 2 (edit out/tmp/ng.sh into a new file with SHEET_RULES=2: do not edit ng.sh if anything runs
+  it; nothing does). Kris asked for the Nature paper s41586-024-07763-9 (the whole-brain fly model) to be
+  read and explained: an agent is fetching an open copy.

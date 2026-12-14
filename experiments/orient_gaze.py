@@ -157,7 +157,7 @@ if __name__ == "__main__":
         from organic.worm_net import WormNet
         h.eye.net = WormNet(E("NET_DATA", "out/data/connectome/celegans_cook2019_herm"), seed=SEED, wiring=E("NET"), dt=h.eye.dt, t_ref=h.eye.T_REF, rate=float(E("NET_RATE", 0.05)), readout=E("NET_READOUT", "reach"))
     if E("SHEET"):  # (2026-12-12; docs/RESEARCH_NEUROGENESIS.md section 8) the eye's map born as a middle patch (columns,rows) that grows at its rim
-        h.eye.grow_sheet(patch=tuple(int(x) for x in E("SHEET").split(",")), **({"day": float(E("SHEET_DAY"))} if E("SHEET_DAY") else {}))
+        h.eye.grow_sheet(patch=tuple(int(x) for x in E("SHEET").split(",")), **({"day": float(E("SHEET_DAY"))} if E("SHEET_DAY") else {}), **({"rules": int(E("SHEET_RULES"))} if E("SHEET_RULES") else {}))
         # (2026-12-13; docs/RESEARCH_NEUROGENESIS.md section 11) the study's controls, all off in the standard head:
         # SHEET_DAY: the seconds that stand for a day (300 in the standard); SHEET_NO_DEATH=1: an unused young site is
         # kept; SHEET_SHUFFLE=1: what excites the free progenitors is dealt out among them at random at every step
@@ -165,7 +165,7 @@ if __name__ == "__main__":
             h.eye.sheet["no_death"] = True
         if E("SHEET_SHUFFLE") == "1":
             h.eye.sheet["shuffle"], h.eye.sheet["rng"] = True, np.random.default_rng(SEED + 4242)
-        res["sheet rules"] = {k: h.eye.sheet.get(k) for k in ("commit", "leak", "hold_s", "syn", "window", "use_min", "theta", "points", "no_death", "shuffle")}
+        res["sheet rules"] = {k: h.eye.sheet.get(k) for k in ("rules", "commit", "leak", "hold_s", "syn", "window", "use_min", "theta", "points", "no_death", "shuffle")}
     # (2026-12-06 06:02) the map's activity gathered at the sites over a saccade's latency (organic/orient.py `sac_sum`).
     # (2026-12-06 06:57, Kris: "está bien empezar los datos desde cero si estos son mejores") the standard head from
     # now on; SAC_SUM=0 is the head as it was through 2026-12-05 (the paper's first draft)
