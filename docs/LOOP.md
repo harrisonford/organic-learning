@@ -7221,3 +7221,14 @@ Still Kris's own:
   real examination, and for the stage where the ladder has hands; its licence is non-commercial.
 - 2026-12-14 09:09 Tick: healthy, 3.2 GB available, 35 units; the floor held (least seen 2.5). The new launcher has started
   nothing yet (no room at its bound). Nothing whole to read.
+- 2026-12-14 09:23 **Kris: "metamos gymnasium results a nuestro análisis".** Built, nothing run: `organic/gym_room.py` (the
+  orienting room as a `gymnasium.Env`: the head's body limits, its senses' front ends, the examination's
+  measure as the reward) and `experiments/gym_rl.py` (Stable-Baselines3's PPO or SAC, the library's settings,
+  then the head's own examination). gymnasium 1.3.0 and stable-baselines3 2.9.2 installed in .venv
+  (requirements.txt). **docs/RESEARCH_GYM.md** holds the design, what the agent is given that the head is not
+  (a reward at every step that names the talking target; gradient descent; its ears from the start) and the
+  statements: the measure's check (a random agent at control, an oracle over 0.85), twelve runs with the same
+  hour, six with ten hours, then the ears swapped with the reward taken away. `organic-gym-smoke-go` starts
+  the check (out/tmp/gym_smoke.py -> out/tmp/gym_smoke.log) when there is room. **Next:** read the smoke
+  (steps a second decide the runs' length); a launcher for the twelve runs behind the neurogenesis lives
+  (each run some 0.7 GB with torch: weigh it so).

@@ -1,0 +1,66 @@
+# The orienting room as a Gymnasium world, and a standard reinforcement-learning agent in it
+
+Kris, 2026-12-14: "metamos gymnasium results a nuestro análisis". The paper of stage 1 compares the head with a
+classical controller only. This file holds the comparison with the current paradigm for a body that learns to
+act: a standard reinforcement-learning agent living in the same room with the same body and senses. Every step
+is stated before it is read.
+
+## 1. What is built (09:23, 2026-12-14; nothing run yet)
+
+- `organic/gym_room.py`: `OrientRoomEnv`, a `gymnasium.Env` (Gymnasium 1.3.0) round the same room
+  (organic/sim_room.py, the same seeds). *Actions* (three numbers from -1 to 1): the eye's velocity left and up
+  (to 400 degrees a second, inside its orbit of 26 by 20 degrees) and the neck's pan (to 60 degrees a second):
+  the head's own limits. *Observation* (344 numbers): the ears' level difference in 16 bands and the level; the
+  light at the eye's 160 sites now and one step before; where the eye is in its orbit and the neck's direction;
+  its last action. *Reward*: the examination's own measure at every step (1 while the gaze is within 15
+  degrees of the target that is talking, else 0), or that less the gaze's angular error over 180 ("distance").
+  A life has no episodes: it is cut every two minutes for the library's bookkeeping and never begun again.
+- `experiments/gym_rl.py`: Stable-Baselines3 2.9.2, PPO or SAC, the library's own settings, a multilayer
+  perceptron, on the processor. It lives, then takes **the head's own examination** (four rooms, two starts,
+  two minutes each, nothing learned): both senses, ears off, camera dark, and dark with another room's ears.
+- **What the agent is given that the head is not:** a reward at every step, made from knowing which target is
+  talking and where it is (the head is never told either); gradient descent through a network of some 70,000
+  to 100,000 weights (the head: 1,316 learned connections, local rules); its ears from its first step (the
+  head lives its first half hour without them). **What it is not given that the head has:** the neck's tilt
+  and the stabilising reflex (its body is a little simpler); the head's maps and their layout (it gets the
+  same front ends, not the wiring).
+- *Said plainly:* the settings are the library's and nothing is tuned, so a low score is a statement about a
+  standard agent at this budget and not about what reinforcement learning can do with care; a high score is
+  a statement about what the reward buys.
+
+## 2. The check that the measure can see (stated 09:23, before it is run)
+
+`out/tmp/gym_smoke.py`: Gymnasium's own check of the world; then two agents take the examination in the rooms
+of life 110: one that acts at random, and one that is **told** the talking target's bearing and turns to it
+(an oracle: the ceiling of this body under this measure). *Stated:* the random agent in the dark at the
+control's level (under 0.15; the head's controls are 0.05 to 0.10); the oracle over 0.85 (it loses the steps
+it takes to turn). If the oracle is under 0.6 the body or the measure is wrong and nothing is run before it is
+mended. The steps a second are read from it, for the runs' length.
+
+## 3. The runs (stated 09:23, before any)
+
+*First, the same hour* (72,000 steps; rooms seed and seed + 1, as the head's two half hours): PPO and SAC,
+each with the two rewards, seeds 110, 111, 112 (the exam rooms of the head's lives 110 to 112, whose scores
+in the dark are 0.364, 0.374, 0.447 and controls 0.05 to 0.10): twelve runs.
+*Then ten hours* (720,000 steps, twenty rooms): the two best of those four kinds by their mean in the dark,
+three seeds each: six runs. (Choosing the best by the examination favours the agent, and is said.)
+*Stated:*
+1. *PPO with the same hour* is at its control's level in the dark (under 0.15) in at least five runs of six:
+   it learns from whole batches and an hour is thirty-five of them.
+2. *SAC with the same hour:* I do not know. It reuses every step many times and the task is simple once the
+   reward names the answer; held at even that it is over 0.30 in the dark in at least two seeds of three with
+   one of the two rewards. Read.
+3. *With ten hours* at least one kind is at 0.30 or more in the dark in two seeds of three, and none is over
+   the oracle.
+4. *The control* (dark, another room's ears) is at or under 0.15 for every agent (it cannot orient to a voice
+   it does not hear).
+*What each outcome would let the paper say.* If the agents match or pass the head: that a rewarded agent
+reaches the head's level in N hours **given a reward the head never has**, and the comparison is what is
+given, not the score. If they do not at these budgets: that the head learns in an hour, unrewarded, what a
+standard rewarded agent does not at one or ten hours. Either way the next step is the one the head is built
+for and is stated then: **the ears swapped, with the reward taken away** (an agent that no longer learns
+cannot re-map; one that still learns needs the reward that the swap leaves it without, unless someone goes on
+telling it where the voice is).
+
+Order on the machine: after the lives of the neurogenesis study that are waiting (docs/LOOP.md); each run in
+its own capped unit, started by a launcher at its bound.

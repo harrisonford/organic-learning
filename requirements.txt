@@ -4,3 +4,5 @@ scikit-image
 mwparserfromhell  # experiments/world/simplewiki_speech.py: wiki markup to plain text
 mujoco  # organic/sim_room.py: the simulated room's camera (offscreen, MUJOCO_GL=egl)
 pyroomacoustics  # organic/sim_room.py: the room's sound at the two ears
+gymnasium>=1.0  # organic/gym_room.py: the orienting room behind the standard interface of reinforcement learning (optional)
+stable-baselines3>=2.4  # experiments/gym_rl.py: the standard agents (PPO, SAC) that live in it (optional; brings torch)
