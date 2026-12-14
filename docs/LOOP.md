@@ -7276,3 +7276,11 @@ Still Kris's own:
   dark 0.431, control 0.090, ears off 0.084, both 0.409** (the head's life 110: dark 0.364). Statement 1 (PPO
   under 0.15 in five of six) goes against me on its first run; read at six. The agent's neck travels 1,727
   degrees a minute (random: 1,790): the head's to be measured the same way. Second run started 16:10.
+- 2026-12-14 17:18 Healthy, 3.8 GB available, 33 units. **Second Gymnasium run whole: PPO, the distance as reward, seed 110:
+  dark 0.323, control 0.075, ears off 0.077, both 0.357** (two of six PPO runs orient by ear; statement 1 failed
+  twice). The neck's travel set beside the head's as a description (the head's examination already counted it;
+  I saw a value before stating anything): the head 774 degrees a minute in the dark and 167 with the ears off,
+  the agents 1,499 to 1,955 whatever they hear. Read on the way: real rooms 6 of 10 whole (seed 4 0.432, seed 5
+  0.384; mean dark 0.386 against the twins' 0.330); `sheet64_grow_s121` whole at +240 (0.373; the band whole
+  side to side again, nothing off patch and band); the camera examination has the growing heads 110 to 116
+  (twins after 117 to 119). Next Gymnasium run (SAC, measure) waits for 4.2 GB.

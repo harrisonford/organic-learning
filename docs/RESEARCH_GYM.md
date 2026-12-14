@@ -115,7 +115,7 @@ its own capped unit, started by a launcher at its bound.
 | ears off (sight alone) | 0.084 | 0.151 |
 | camera dark | **0.431** | 0.364 |
 | control: dark, another room's ears | 0.090 | 0.063 |
-| the neck's travel in the dark, degrees a minute | 1,727 (the random agent: 1,790) | not measured this way yet |
+| the neck's travel in the dark, degrees a minute | 1,727 (the random agent: 1,790) | 774 (read 17:1x, see below) |
 
 During its life it was on the talker on 0.198 of the talking steps; it lived 73,759 steps in 30 minutes of wall
 time. **Statement 1 (PPO with the same hour under 0.15 in the dark in five of six) is going against me on its
@@ -127,3 +127,30 @@ agent keeps its neck moving nearly as much as one that acts at random (1,727 deg
 top speed all the time); its reward has nothing about movement, and the head's examination does not score it.
 To set the two side by side the head's neck travel is measured the same way on its kept adults (the
 examination's counter, run on the head; stated when the twelve are whole, before it is read).
+
+### The second run whole (17:18; `ppo_distance_s110_h1`)
+
+| examination (life 110's rooms) | PPO, the measure as reward | PPO, the distance as reward | the head, after its hour (`std5_s110`) |
+|---|---|---|---|
+| both senses | 0.409 | 0.357 | 0.392 |
+| ears off (sight alone) | 0.084 | 0.077 | 0.151 |
+| camera dark | 0.431 | **0.323** | 0.364 |
+| control: dark, another room's ears | 0.090 | 0.075 | 0.063 |
+| the neck's travel in the dark, degrees a minute | 1,727 | 1,499 | 774 |
+
+During its life it was on the talker on 0.177 of the talking steps. Two of six PPO runs: both orient by ear
+in their hour (0.431 and 0.323, controls 0.090 and 0.075), both are at a random agent's level with the ears
+off. Statement 1 has failed twice of six; it is read at six.
+
+*The neck's travel, how it was read and what it is not.* The head's examination already counts it (the pan
+motor's meter, `JOINT=1`: the pan's speed times the step, summed over each two-minute examination and put
+per minute, then the mean of the eight; experiments/orient_gaze.py), which is the quantity the agents'
+examination counts (organic/gym_room.py `examine`: the pan's change at each step). I learned that only at
+17:09, reading a growing head's camera examination (682 degrees a minute in the dark, head 116), before I had
+stated anything; so the comparison is **a description, not a test**. Read from the head's own log, life 110 born
+whole after its hour: 774 in the dark, 773 in the control, 806 with both senses, **167 with the ears off**;
+the agents: 1,727 and 1,499 in the dark, **1,955 and over with the ears off**. The head moves its neck about
+half as much for a like score, and with nothing heard it hardly moves it; the agents keep moving whether they
+hear or not. Nothing in either is rewarded or punished for moving (the head feels its neck's effort through
+the pain circuit; the agents feel nothing of it). When the twelve are whole the same three rows are set out for
+all ten twins and all twelve agents.

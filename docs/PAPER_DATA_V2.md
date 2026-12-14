@@ -656,3 +656,9 @@ is living now).
 *Real rooms on the pain-on head, as they end (10:42, 2026-12-14; four of ten).* Seed 3, the other weak life of the
 earlier ten (0.149): dark 0.231 against its control 0.129 (above it, not twice it); both senses 0.225; range
 23.8. Statement 3 (the two weak seeds stay under 0.25): seed 3 holds, seed 2 does not (0.368).
+
+*Real rooms on the pain-on head, as they end (17:10, 2026-12-14; six of ten; out/tmp/read_real5.py).* Seed 4: dark
+0.432 (control 0.085; its twin without the joint 0.446), both senses 0.434, range 19.8. Seed 5: dark 0.384
+(control 0.047; twin 0.425), both senses 0.378, range 21.3. On the six whole: dark above its control in six,
+twice it or more in five (seed 3 the one); mean dark 0.386 against the twins' 0.330; within 0.10 of the twin in
+five; controls' mean 0.082. Seeds 6 to 9 are to come, one at a time.

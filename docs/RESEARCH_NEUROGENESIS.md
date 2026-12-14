@@ -1006,3 +1006,17 @@ came (0.063) and level with its twin 60 minutes later. *Read, not stated:* raise
 the three grow more of the map whole (107 and 136 of 160) than any life that heard from birth on the same rules
 (79 to 125); one life is not a count, and the deaf hour's births (sight alone, rules 2) are the likely source,
 which a read of where they were born would show.
+
+### Read on the way (17:10, 2026-12-14)
+
+*Section 9, the second large growing life whole* (`sheet64_grow_s121`, rules 1). Dark: the hour 0.277, +60
+0.298, +120 0.362, +240 **0.373** (control 0.127); its twin born whole: 0.142, 0.229, 0.392 (+240 to come). Its
+map at +240: 464 living, 464 whole, 93 born and 13 dead; **the band's two rows whole from side to side again
+(64 and 64), nothing whole off the patch and the band**. Statement 1 holds in both lives whole; statement 2
+(at or under its twin at each age) does not hold at the hour (0.277 against 0.142) nor at +60 (0.298 against
+0.229) and holds at +120: the same order as life 120. Statement 3 holds for both growing heads. Life 122's
+pair and the twins' +240 are to come.
+
+*Section 10's camera examination, the growing heads 110 to 116 whole* (the twins' rows come after 117 to 119
+in the same unit, so nothing is read against statements (a) and (b) yet). Both senses 0.359 to 0.455; ears
+off 0.081 to 0.223 (median 0.129); camera dark 0.387 to 0.455.
