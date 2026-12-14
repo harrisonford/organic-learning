@@ -718,3 +718,43 @@ activity; proofreading not finished (half of the synapse pairs joined to a cell 
 Not found: the formats, how the data is handed over. **The sign-up is Kris's to make** (his name and
 affiliation; no account is made by the loop). What it would bind: anything built from it stays out of the
 public repository, and a paper that uses it waits for that date.
+
+## 11. A whole-brain model of the fly from its wiring alone: Shiu et al. 2024, read (2026-12-13 23:12; Kris asked)
+
+Shiu, Sterne, Spiller, ... Seeds & Scott 2024, "A Drosophila computational brain model reveals sensorimotor
+processing", Nature 634:210-219, doi:10.1038/s41586-024-07763-9 (open; read by an agent from the Europe PMC
+full text, every figure seen by it; I looked at figures 1, 2 and 5 myself). First author now at Eon Systems.
+
+**What it is.** Every proofread neuron of the adult female fly's brain (FlyWire v630: 127,400 neurons) as a
+leaky integrate-and-fire cell; a connection's weight is its synapse count times one number (0.275 mV a
+synapse, the only free parameter, set so that sugar neurons at 100 Hz give about 80 % of the feeding motor
+neuron's top rate); a neuron's sign is its predicted transmitter (GABA or glutamate inhibit). Rest -52 mV,
+threshold -45 mV, membrane 20 ms, synapse 5 ms, delay 1.8 ms, refractory 2.2 ms. Brian2; about five minutes
+of one processor thread for a second of brain. **Not in it:** any learning or plasticity ("no training"),
+resting activity (every cell silent at rest), neuromodulators, gap junctions, cell shape, a body.
+**How it is used.** Three computed experiments on a circuit: drive a set of sensory neurons at rising rates
+and read who answers; drive each answering neuron alone and read the motor neuron (sufficient); silence each
+while the sense is driven and read the motor neuron (required). Then the same in real flies with light.
+**What held.** Of 164 predictions tested in flies, 91 % agreed (84 % without the screen). The screen: 106
+cell types driven one by one; of 11 predicted to extend the proboscis 10 did, of 95 predicted not to, 4 did.
+Shuffled weights: the motor neuron fires in 1 run of 100 (the real wiring: 100 of 100). The free weight
+30 % up or down: 85 to 88 %. Glutamate taken as exciting: bitter no longer stops feeding. New in the fly:
+Ir94e taste cells are mildly aversive; sugar and water share one pathway and add; the antennal grooming
+circuit recovered from its ends alone.
+**Its own limits:** rates are not to be believed in absolute; inhibition onto a silent cell does nothing;
+circuits run by neuromodulators fail (its named misses are two inhibitory types and one peptidergic).
+
+**Beside this project.** It is the opposite case: the animal's wiring given whole, nothing learned, no body.
+Ours: no wiring given, everything learned in a body. What can be taken, in order of cost:
+1. *The three computed experiments as a way of showing a learned circuit* (no life needed: kept adults,
+   learning off): drive the ears at rising level differences and plot every unit against it; drive each unit
+   alone and read the eye's command; silence each and read orienting. At birth and after the life, the same
+   three panels: the circuit the life made, drawn as theirs is.
+2. *The shuffle as a control of the learned wiring:* the adult's learned connections dealt out at random
+   among the same cells; stated before: orienting in the dark at its control's level.
+3. *One weight for all synapses and sign by transmitter* is how they read a connectome; our worm contrast gave
+   one sign a connection too (section 10). Nothing to change there; the worm is closed (stage 1 only).
+4. *A fly rung:* the fly's whole wiring is open and its model's code public
+   (github.com/philshiu/Drosophila_brain_model), at the scale our ladder calls "fish larva, fly" (1e5). Not
+   proposed now: stage 2's contrast is the zebrafish (Kris, 2026-12-13); put to Kris as an option only.
+Nothing is built on this entry.
