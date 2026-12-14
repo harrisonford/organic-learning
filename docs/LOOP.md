@@ -7122,3 +7122,17 @@ Still Kris's own:
   third decimal (0.364, 0.374, 0.447, 0.427, 0.374). 2.6 GB available after. **Rule for launchers from now:
   gate at 4.5 GB while `organic-real5` runs.** Still pending: out/tmp/sheet_diag2_s23_rules2.log (the diagnostic
   under rules 2, running), then `organic-sheetcheck4`.
+- 2026-12-14 00:44 **Neurogenesis: the mend passes its check and is the standard; the lives on rules 2 are queued.** The
+  grown head of life 23 under rules 2: the six half-joined sites above the patch are whole in thirty minutes
+  and three beyond them have begun (never under rules 1); the map spreads by sight a row at a time, slowly.
+  The default path's "same to the last digit" cannot be asked tonight: the same file differs from itself
+  between two processes in the fine values (births and points the same): recorded in RESEARCH_SIM2SIM as the
+  first shown mechanism for the open difference; `organic-sheetcheck5` asks whether Python's hash seed fixes
+  it. **Standard growing head from now: `HEAD_CENTRED=1 JOINT=1 RANGE=1 SHEET=6,4 SHEET_RULES=2`.**
+  `organic-ng2-go` (out/tmp/ng2.sh, ng2_go.sh; 4.5 GB a start) starts std7 x3, the deaf-raised pairs, the day
+  at half and double, the two controls, then std7's other seven (statements in RESEARCH_NEUROGENESIS, "The
+  lives on rules 2"). out/tmp/ng.sh and ng_go.sh (rules 1) are not used. Sizes on the pain-on head: thirteen
+  of eighteen whole. **Next:** sheet_check4/5 logs; reads as lives end (read scripts for std6/std7/ng2 are
+  still to write: rows by adult and stage, the last row of a stage, the kept heads' sheets with
+  out/tmp/sheet_log_read.py); the two analyses from Shiu et al. (computed experiments on a kept adult; the
+  learned wiring shuffled), each stated first.

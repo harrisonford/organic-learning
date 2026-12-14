@@ -752,3 +752,44 @@ same thing sim-to-sim's check met (docs/RESEARCH_SIM2SIM.md). *Not concluded on 
 news: it is the file, and it is found and mended before any life. An old equal to a new: it is the run, and
 it is one more case for the open question of the renderer, with this time a pair of four-minute runs that
 show it. No life on rules 2 before this is read.
+
+### The build's check, read whole (00:44, 2026-12-14): the mend does what the sources say; the fine values differ from run to run, not from file to file
+
+*(c) The grown head of life 23 with rules 2 switched on, thirty minutes more* (out/tmp/sheet_diag2_s23_rules2.log).
+The six sites kept beside the patch with 3.7 to 4.5 points now hold 9.0, 9.0, 8.7, 9.0, 9.0, 9.0: **the row
+above the patch is whole**. *Stated* "each gains one point or more": **holds** (four to five each). Next to
+them three sites have begun (0.6, 0.2 and 0.3 points); under rules 1 no site there ever held one. *Stated*
+"a young site off the band has neighbours exciting it over 0.15 % of the time": **does not hold** (0.15 %
+again over the 58 young sites seen: nearly all are still far from any site that holds points). *Read:* the
+map spreads by sight one row at a time and slowly (a row was finished in thirty minutes that had half its
+points); only the side above the patch had kept sites, none below. How far it goes in five hours is for the
+lives to say.
+*(a) The default path.* `organic-sheetcheck4` so far (new, old; two more to come): births and every site's
+points the same again between the files, the fine values different again; and **today's file differs from
+itself between the two checks** (the drives' sum 9.680669 then 9.692671; the points' sum 221.62 then 221.64).
+So it is the run and not the file: two processes with the same code and seed do not give the same fine
+values on this machine as it is tonight (forty processes drawing on one GPU), though they give the same
+births. In check 3 two processes did give each other's numbers to the last digit. *Stated branch:* "an old
+equal to a new" is not what came; what came is a new unequal to a new, which settles the same thing. The
+statement "the same to the last digit" cannot be asked of two processes tonight, and my earlier checks that
+passed it were on a quieter machine. One more look is cheap and is queued after check 4 (out/tmp/sheet_check5.sh:
+today's file twice with Python's hash seed fixed): equal numbers would say the difference is an order of
+iteration in our own code and not the GPU.
+**The mend passes its check. Rules 2 are the standard growing head from now** (`HEAD_CENTRED=1 JOINT=1 RANGE=1
+SHEET=6,4 SHEET_RULES=2`); section 10's lives (rules 1) stay as the row before the mend.
+
+### The lives on rules 2 (stated 00:44, before any is run)
+
+out/tmp/ng2.sh, started by `organic-ng2-go` at 4.5 GB each, in this order: three of the standard
+(`std7_s110..112`), the sense that comes late, the day at half and double, the two controls (three lives each,
+seeds 110 to 112), then the standard's other seven (`std7_s113..119`). Rows out/bench/orient_ng2_on.jsonl.
+C, D and E are as stated in section 11, now on rules 2. *For the standard on rules 2, ten lives, beside
+section 10's ten on rules 1 and the ten born whole (the same seeds):*
+1. Section 10's statements 1 to 4 again (it grows; behind after the hour; level at 240 minutes more; the range).
+2. In the dark at 240 minutes more within 0.10 of its twin on rules 1 in at least eight of ten (orienting by
+   ear hangs on the band, which both rules grow alike).
+3. More of the map is whole: at 240 minutes more over 50 sites hold all their points in at least eight of
+   ten (rules 1: 44 in every life). How many, and whether any site further than one place from the band and
+   the patch is whole: I do not know: read. If the count is 44 again in most lives the mend does not spread
+   the map in a life and the limit stands as B found it, with the waves as the next candidate.
+4. The examination with the camera at 240 minutes more is stated when these are whole.

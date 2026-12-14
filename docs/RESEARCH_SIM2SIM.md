@@ -108,3 +108,15 @@ within 0.015; the script against itself, equal. Isaac's rows are read against th
 *The third pass (read 21:04).* 0.381 a third time (out/tmp/s2s_thrice.log: three examinations of adult 111 with
 both senses in one process, every reading of the three the same to the last digit shown). The statement's
 first branch: three equal numbers, so the life's difference is not found by me and stays open under its bound.
+
+*A pair of runs that shows it (00:44, 2026-12-14; met while checking another build: docs/RESEARCH_NEUROGENESIS.md,
+"The build's check, read whole").* The same file, the same seed, a growing head living four minutes, in
+separate processes on the machine as it is tonight (forty processes on one GPU): the births and every
+site's points come out the same, **the values that hang on the picture's fine values do not** (the sum of the
+progenitors' drive 9.680669 in one run, 9.692671 in another; the eye's map and, in one pair, the sound's
+weights differ too). In another pair of processes the same evening every number was equal to the last digit.
+So two processes of this code are not always the same run, and a learning head carries the difference
+forward: enough to move a lit examination's score in the third decimal (the life's 0.396 against the
+script's 0.381 is larger than anything shown here and stays open, with this as its first shown mechanism).
+Whether it is the GPU's drawing or an order of iteration in our own code is asked by one more pair with
+Python's hash seed fixed (out/tmp/sheet_check5.log).
