@@ -7177,3 +7177,13 @@ Still Kris's own:
 - 2026-12-14 06:55 Tick: healthy, 3.8 GB available (least seen 2.5). Real rooms on the pain-on head: three of ten; seed 2,
   weak before (0.16), is at 0.37 now (noted in PAPER_DATA_V2; the read is at ten). std6's rows at 240
   minutes more are not in yet. The launcher has started nothing since 05:22 (no room).
+- 2026-12-14 07:42 **Section 10 read: the growing head (rules 1, range learned) on ten lives** (RESEARCH_NEUROGENESIS, "Section
+  10 read"): behind after the hour (median 0.24 against 0.38), **at 60 minutes more already where its twin
+  was after its hour (0.33 to 0.46), at 240 minutes more 0.33 to 0.46 in ten of ten**; the band whole in ten;
+  the range learned by 60 minutes more (22.3 to 24.0) in ten; 0.79 to 0.85 of the born die. One half-statement
+  fails (98 to 125 sites living, not 70 to 95). The twins at 240: three of three within 0.011; seven living
+  on. `organic-exam-std6` examines the ten kept heads with the camera (stated first; out/tmp/exam_std6.log,
+  rows out/bench/orient_std6_exam.jsonl; the seven later twins are to be examined when they exist, with a
+  new script). The launcher is letting lives in again (twins s115..s119, deafgrow s110, s111 since 07:30).
+  Real rooms: three of ten. **Next:** std7's three (rules 2) reach their hour soon; the twins; then PUBLISH's
+  entry for the growing head when the twins' rows are whole.

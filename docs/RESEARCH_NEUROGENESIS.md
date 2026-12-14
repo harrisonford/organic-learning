@@ -856,3 +856,54 @@ is more a child of experience than the animal's is.
 *Section 10's lives at 120 minutes more (04:56; not the read).* The ten growing heads in the dark: 0.402, 0.361,
 0.423, 0.423, 0.392, 0.411, 0.426, 0.389, 0.348, 0.400. The three twins that have lived on to 240 minutes
 more: 0.378, 0.391, 0.420.
+
+### Section 10 read (07:42, 2026-12-14): ten lives of the growing head (rules 1, the range learned) are level with their twins; an hour after their first they already were
+
+Ten lives whole to 240 minutes more, no errors (out/tmp/read_std6.py; the kept heads' maps read from
+out/heads/gaze_std6_s*_on*_adult.pkl). The twins born whole: three have reached 240 minutes more; seven are
+living on (two were stopped and started again at 00:19, the others waited for memory).
+
+| life | dark: the hour, +60, +120, **+240** | twin born whole: its hour; +240 where reached | living / whole / kept with part of their points, at +240 | born / died in five hours | range learned: hour, +60, +240 |
+|---|---|---|---|---|---|
+| 110 | 0.148, 0.365, 0.402, **0.389** | 0.364; 0.378 | 102 / 44 / 13 | 464 / 386 | 14.9, 23.9, 24.0 |
+| 111 | 0.239, 0.346, 0.361, **0.387** | 0.374; 0.391 | 125 / 50 / 24 | 494 / 393 | 15.0, 23.6, 24.0 |
+| 112 | 0.375, 0.426, 0.423, **0.416** | 0.447; 0.420 | 98 / 44 / 10 | 472 / 398 | 14.6, 24.0, 23.9 |
+| 113 | 0.250, 0.458, 0.423, **0.448** | 0.427 | 108 / 45 / 15 | 481 / 397 | 14.9, 24.0, 24.0 |
+| 114 | 0.310, 0.356, 0.392, **0.401** | 0.374 | 103 / 45 / 14 | 468 / 389 | 15.0, 22.3, 23.9 |
+| 115 | 0.241, 0.416, 0.411, **0.401** | 0.385 | 110 / 43 / 14 | 490 / 404 | 15.0, 24.0, 23.4 |
+| 116 | 0.107, 0.362, 0.426, **0.455** | 0.424 | 108 / 45 / 13 | 431 / 347 | 14.8, 23.2, 24.0 |
+| 117 | 0.240, 0.372, 0.389, **0.377** | 0.373 | 102 / 44 / 14 | 462 / 384 | 15.0, 23.9, 23.9 |
+| 118 | 0.196, 0.328, 0.348, **0.332** | 0.323 | 106 / 44 / 17 | 466 / 384 | 15.0, 23.4, 23.6 |
+| 119 | 0.219, 0.395, 0.400, **0.407** | 0.399 | 99 / 44 / 10 | 484 / 409 | 15.0, 23.5, 23.6 |
+
+1. *It grows* (ten or more born in the hour in nine of ten): **holds** (21 to 37, ten of ten). *At 240 minutes
+   more the band's two rows whole in eight*: **holds** (ten of ten). *Between 70 and 95 sites living*: **fails**:
+   98 to 125 in all ten. More live than in section 8's three lives (79 to 85), and more are kept with part of
+   their points (10 to 24 against 6 or 7): these heads move their eyes over a learned range, those did not.
+2. *Behind after the hour*: **holds** (under its twin in ten of ten; median 0.24 against 0.38).
+3. *Level at 240 minutes more* (0.30 or more in eight of ten): **holds**, ten of ten (0.33 to 0.46; median
+   0.40). *Within 0.10 of its twin at the same age in eight*: three of three so far (0.011, 0.004 and 0.004
+   apart); seven twins to come. Beside the twins' own first hour all ten are within 0.03 or above.
+4. *The range* (not known after the hour; 23 degrees or more at 240 minutes more in eight): at the hour it
+   had not moved (14.6 to 15.0); **at 60 minutes more it is at 22.3 to 24.0 and at 240 at 23.4 to 24.0, ten of
+   ten: holds.**
+*Read, not stated.* **Sixty minutes after its first hour the growing head is already where its twin was after
+its hour** (0.33 to 0.46 against 0.32 to 0.45), and it gains little after. The grown map is again the patch
+and the band: 44 sites with all their points in six lives, 43 to 45 in three, 50 in one (life 111, where six
+sites beside the patch became whole inside their window). 431 to 494 are born and 347 to 409 die in five
+hours: 0.79 to 0.85 of the born.
+*What can be said on ten lives:* a head born with 15 % of its eye's map, growing it by these rules, orients by
+ear as its twin born whole does, about an hour later, with 27 to 31 % of the map whole. *Its limits:* section
+11's (the band's place is given; sight alone grows nothing under rules 1; the day is mine); the twins' rows
+at 240 minutes more for seven lives are still to come; these are rules 1, which the sources contradict in
+two places, and the standard is now rules 2 (`std7`, three lives living).
+
+### The camera at 240 minutes more, ten lives (stated 07:42, before any is run)
+
+The ten kept growing heads at 240 minutes more and the twins at the same age take the standard examination
+with both senses, with the ears off and in the dark again (out/tmp/exam_kept.py, `organic-exam-std6`, rows
+out/bench/orient_std6_exam.jsonl; the three twins that exist now, the other seven when they have lived on).
+*Stated* (section 8's three lives: within 0.06 with both senses; with the ears off under the twin by 0.02 to
+0.05): (a) with both senses within 0.10 of its twin in at least eight of ten; (b) with the ears off under its
+twin in at least seven of ten, and by 0.05 or more in fewer than half (sight alone scores low for both
+heads: the examination hardly sees what the band lacks, as said in section 11).
