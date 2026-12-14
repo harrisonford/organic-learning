@@ -7102,3 +7102,12 @@ Still Kris's own:
   D, E on rules 2 (edit out/tmp/ng.sh into a new file with SHEET_RULES=2: do not edit ng.sh if anything runs
   it; nothing does). Kris asked for the Nature paper s41586-024-07763-9 (the whole-brain fly model) to be
   read and explained: an agent is fetching an open copy.
+- 2026-12-13 23:45 Tick: healthy, 2.9 GB available. Real rooms on the pain-on head: the first of ten whole (dark 0.45
+  against 0.10; twin 0.37; range 23.7; noted in PAPER_DATA_V2, not a read). Sizes: twelve of eighteen. std6:
+  fifteen of twenty started. Neurogenesis's build check: the default path differs from the old file in the
+  values that hang on the picture's fine values (RESEARCH_NEUROGENESIS, "the build's check, first part");
+  `organic-sheetcheck4` (new, old, new, old) waits for the thirty-minute diagnostic under rules 2 to end.
+  Shiu et al. 2024 read and explained to Kris (RESEARCH_CONNECTOME section 11): two things proposed for paper
+  1, not started (the three computed experiments on a kept adult; the learned wiring shuffled as a control).
+  **Next:** read out/tmp/sheet_check4.log and out/tmp/sheet_diag2_s23_rules2.log; then lives on rules 2 or the
+  file's mend.

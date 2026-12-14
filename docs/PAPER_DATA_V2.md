@@ -617,3 +617,7 @@ not in this script's examination: the range is what is read of the joint here, a
 *Sizes on the pain-on head, as they end (21:04, 2026-12-13; not a read: the read is when the eighteen are whole).*
 Four lives whole: the three at 64 units (read before) and the first at 84 units (seed 130): camera dark 0.322
 against its control 0.067, both senses 0.319, ears off 0.118, born 0.128. Fourteen run or wait.
+
+*Real rooms on the pain-on head, as they end (23:45, 2026-12-13; not a read: the read is when the ten are whole).*
+The first life (seed 0): camera dark 0.451 against its control 0.10 (its twin without the joint: 0.367), both
+senses 0.436, born 0.182; the range learned ends at 23.7 degrees. Nine run one after another.
