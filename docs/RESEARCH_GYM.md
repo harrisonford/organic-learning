@@ -328,3 +328,9 @@ its reward is section 5's question (720 minutes, queued). Not to be said: that t
 dark **0.343** (its one-hour run 0.431), control 0.081; on the talker in its life 0.37. `ppo_distance_s110_h10`: both
 senses **0.573**, ears off 0.070, dark **0.285** (one hour 0.323), control 0.083; on the talker in its life 0.40. Ten
 hours took 98 minutes of the machine each. The other four wait for the Isaac examination, which started 11:31.
+
+*Order changed again (12:52).* Isaac runs some nine hours at 6.1 GB of its 7.5 GB cap, with 4.6 GB available and half
+the cores idle, so the gym runs left go beside it: `organic-gym-go8` (out/tmp/gym_go8.sh, dry-run of its unit names)
+replaces go6 and go7 (stopped by name; nothing started since 09:52). While Isaac runs, a gym run starts only at
+4.0 GB available and with fewer than two going (Isaac at its cap would still leave 2 GB); after it, at 4.2 GB and
+fewer than four. The four ten-hour runs left first (the first, measure s111, at 12:52), then section 5's six.

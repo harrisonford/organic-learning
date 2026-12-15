@@ -7401,3 +7401,6 @@ Still Kris's own:
 - 2026-12-15 12:51 Healthy, 4.6 GB available (Isaac 6.1 GB), GPU 58 to 62 C. Isaac's first adult whole: std5_s110 in Isaac
   0.387 / 0.157 / 0.364 / 0.063 against its MuJoCo row 0.392 / 0.151 / 0.364 / 0.063 (read at ten; ten whole near
   21:30). Reader: out/tmp/read_s2s_isaac.py. Nothing else starts while Isaac runs.
+- 2026-12-15 12:52 The gym runs left go beside Isaac: `organic-gym-go8` replaces go6 and go7 (stopped by name, nothing of
+  theirs pending): at most two at once while Isaac runs, at 4.0 GB available (Isaac at its 7.5 GB cap would still
+  leave 2 GB). First: ten-hour PPO measure s111, 12:52. Then the other three ten-hour runs, then section 5's six.
