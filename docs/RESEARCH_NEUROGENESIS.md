@@ -1075,3 +1075,25 @@ change that birth and death stay in the standard head (Kris, 2026-12-13; the pro
 the animal has stays on); it changes what may be claimed of them. Why the two heads stop using their map is
 looked at now (out/tmp/d150_diag.py, `organic-d150-diag`: the map's slope over the living sites only, and
 where the eye sits in its orbit through one examination, against s111 and two standard twins).
+
+*The look at why, read (21:11; out/tmp/d150_diag.log; one examination room each, dark, two minutes).*
+| head | living | map's slope, living sites only | eye's range | the eye's mean distance from the orbit's middle | at the orbit's edge | saccades a second | neck moves a minute |
+|---|---|---|---|---|---|---|---|
+| day150 s112, +240 | 40 | 1.08 | 5.3 | 2.3 | 0.01 | 0.18 | 3.0 |
+| day150 s110, +240 | 44 | 1.13 | 7.5 | 5.6 | 0.02 | 0.36 | 5.5 |
+| day150 s111, +120 | 44 | 1.22 | 20.1 | 12.1 | 0.06 | 0.86 | 19.5 |
+| std7 s112, +240 | 118 | 1.06 | 23.9 | 13.9 | 0.06 | 1.57 | 15.5 |
+| std7 s110, +240 | 120 | 1.07 | 24.0 | 15.3 | 0.08 | 1.48 | 18.5 |
+
+- **The living sites' map is right in all five** (slope 1.06 to 1.22). The examination's `eye_map_slope_yaw`
+  (0.68 here) fits all 160 sites, the unborn at their birth value of a third, so **for a growing head it is not
+  the map's slope**; it is not used for growing heads anywhere in the paper and is said so here.
+- **My first guess is out:** the quiet heads' eyes are not held at the orbit's edge (1 and 2 % of the time);
+  they sit near the middle and seldom move.
+- **What comes first, from the rows of living on:** the sound map's fit to the eye's falls before the saccades
+  do. s110: r 0.54 at the hour, **0.08 at +60** (saccades still 0.67 a second), then 0.30 and 0.39; s112: 0.66,
+  0.53, **0.36 at +120** with saccades 0.01. In s111 and the standard twins it holds (0.59 to 0.73 throughout).
+  So in two of three heads with the day at half the ears' map is unlearned in living on, and the head then
+  stops being called to turn. Why it is unlearned when births stop is not found; what the sound map learns from
+  is what the eye sees changing while a sound is heard, through the sites that exist (44 here, 118 to 120 in the
+  twins), and s111 has 44 too and keeps its map. Left open with this order of events.

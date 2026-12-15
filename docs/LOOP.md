@@ -7304,3 +7304,7 @@ Still Kris's own:
   their map). By the rule set before, the growing map is a knob said with rigour, not a strong point (PUBLISH
   entry). Diagnostic `organic-d150-diag` running. Real rooms 7 of 10: seed 6 does not orient (0.158 against
   control 0.154). sheet64_whole_s121 at +240: 0.365 (its growing twin 0.373). Camera exam twins 110 to 114 coming in.
+- 2026-12-14 21:12 The half day's look read: the living sites' map is right (slope 1.08 to 1.22; the examination's slope
+  counts the unborn and is not the map's for a growing head); the quiet eyes sit near the middle, not at the
+  edge; the ears' map is unlearned first (s110 r 0.54 to 0.08 at +60), then saccades stop. Cause open. The
+  paper's paragraph on birth and death now says the result hangs on the day, with the numbers.

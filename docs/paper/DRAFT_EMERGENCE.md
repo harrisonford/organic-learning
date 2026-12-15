@@ -691,7 +691,12 @@ more). It reaches its twin's level about an hour later than the twin. In five ho
 about eight in ten of them die. What grows whole is the patch and the band of two rows at the eye's level, where what the
 ears call up falls (a place we set when we laid out the sound map); nothing off them is completed, because in this room sight alone rarely makes two neighbouring places active together.
 On a map sixteen times larger (64 by 40, born as a patch of 24 by 16) the band grows whole from side to side in both
-lives that have finished, and nothing off it. Three limits. Here activity makes the cells, as in the tadpole; this
+lives that have finished, and nothing off it. The result depends on a number we chose: the length of the rules' day
+(the time over which a progenitor remembers its drive, a newborn's window, and the hold on neighbours). At half that
+day, births nearly stop once the band is whole (20 in five hours against 433), and in two of three lives the ears' map
+is then unlearned and the head stops turning to voices (in the dark 0.14 and 0.11 after four hours more, at the level
+of their controls, against 0.38 and 0.43 for the standard lives of the same seeds). We do not yet know why. Three
+limits. Here activity makes the cells, as in the tadpole; this
 is not shown in the fish. Far more die than in any animal figure we found. And the animal builds most of its map
 before it has much to see (an inner programme and waves of spontaneous activity), which this head lacks. These ten
 lives ran on the first version of the rules. Two of those rules went against the sources (a kept site stopped taking
