@@ -178,3 +178,13 @@ level; the head 0.15 on s110). Read on the way, not stated: in three of five run
 keep their neck almost still when they hear nothing (74 to 88 degrees a minute; seed 110's two did not). By
 what was set before (section 3), the paper says what the agent is given: a reward the head never has. The
 sixth PPO run (distance, s112) and the six SAC runs are running.
+
+### PPO's six whole (01:12, 2026-12-15)
+
+The sixth, `ppo_distance_s112`: both senses 0.397, ears off 0.090, **dark 0.376**, control 0.087; neck 1,668 in
+the dark, 71 with the ears off; on the talker in its life 0.236. **PPO with the same hour, six runs:** dark 0.323
+to 0.467 (median 0.409; the head's three lives of these seeds 0.364, 0.374, 0.447 born whole, and the growing
+standard 0.312, 0.230, 0.342 after its hour), ears off 0.075 to 0.107, controls 0.075 to 0.096. *Statement 1*
+(under 0.15 in five of six): **fails, none of six**. *Statement 4* (controls at or under 0.15): holds for PPO's
+six. By reward: measure 0.431, 0.416, 0.467; distance 0.323, 0.402, 0.376 (the measure as reward is the
+better of the two on all three seeds). SAC's six are running (started 23:36 to 00:26; 5 to 6 h each).
