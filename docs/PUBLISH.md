@@ -1857,3 +1857,6 @@ organic learner behaves and what each part does, measured honestly, not a score.
 - 2026-12-15 11:30 **Fineness at 6,004 units on three grown heads (RESEARCH_NEUROGENESIS):** statement 3 holds on three of
   three at +240 of the second life (error at rest 4.7 to 9.5 degrees, four to six saccades); within 15 degrees level
   with the best standard adult in two rooms, ahead in one. In the size section.
+- 2026-12-15 16:03 **Kris: paper 1 closes with the 10,548-unit heads at +240** (some five days at the hour's pace, about
+  2026-12-20). Then every result is in: Isaac (ten adults, about 01:00 tonight), Gymnasium (ten-hour runs today, the
+  twelve-hour swap with reward tonight), the 10,548-unit heads at +240. Then the Google Doc in one pass and Kris told.

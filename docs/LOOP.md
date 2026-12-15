@@ -912,6 +912,10 @@ readers, two voices, the 10 ms clock, the live page). Then build and email draft
     Commons video with sound, then the learned pieces moved in one by one (docs/ASYNC.md).
 
 ## Decisions waiting for Kris
+- **(2026-12-15 16:03) Decided by Kris: paper 1 closes with the 10,548-unit heads at +240** ("cerramos con 240"),
+  not +960 (some 20 days). At the pace of the hour, +240 is some five days away (about 2026-12-20); the paper's
+  results are then all in, and the Google Doc is brought up to date in one pass. The three lives are not stopped
+  at +240: they live on toward 960 (later update; the paper says they live on), unless their memory is needed.
 - **(2026-12-09 12:08) Decided by Kris**: (1) **run the far field's twelve lives** on the build as it is
   (started 12:10: `organic-hunt20-<bare|far>-s6..8-<a|b>`, out/tmp/tick1200.sh, out/bench/orient_hunt20.jsonl,
   the five statements of section 79 unchanged); (2) **the floor and the paper: my recommendation**, which is the
@@ -7412,3 +7416,5 @@ Still Kris's own:
   other. Ten-hour PPO s111 pair whole; s112 pair started 14:36 and 14:50; then section 5's six.
 - 2026-12-15 15:52 Healthy, 3.8 GB available, GPU 59 C. Isaac 3 of 10 (s112: 0.457 / 0.152 / 0.447 / 0.062 against MuJoCo
   0.456 / 0.167 / 0.447 / 0.062). All six ten-hour PPO runs started (s112 pair living); section 5's six next.
+- 2026-12-15 16:03 **Kris decided: paper 1 closes with the 10,548-unit heads at +240** (Decisions, above). Answered his
+  question on the paper's state (15:59): what is in, what runs, the decision.

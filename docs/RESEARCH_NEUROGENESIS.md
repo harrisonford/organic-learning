@@ -1351,3 +1351,6 @@ it had two; I expect it to hold on all three (error at rest above 4 degrees, thr
 saccades to come within 5: four to six). Within 15 degrees against the best standard adult in the same room: room
 30 0.72 against 0.71, room 31 0.78 against 0.68, room 32 0.68 against 0.69: level in two rooms, ahead in one. Each
 figure stands on few rests (one to four). The paper's sentence is brought to the three heads.
+
+*Kris's decision (16:03, 2026-12-15):* paper 1 closes with the 10,548-unit heads at **+240** (statements 2 and 3 of
+section 7 are read there for the paper; the lives go on toward 960 for a later update).
