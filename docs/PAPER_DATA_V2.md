@@ -668,3 +668,8 @@ control 0.154** (its twin without the joint 0.312), both senses 0.164, range 23.
 ear. On the seven: dark above twice its control in five (seeds 3 and 6 not), so statement 1 (at least seven of
 ten) needs all three still to come; within 0.10 of its twin in five (seeds 2 and 6 not), statement 2 needs two
 of three; mean dark 0.353.
+
+*Real rooms on the pain-on head, as they end (00:10, 2026-12-15; eight of ten).* Seed 7: dark **0.435** (control 0.080;
+its twin without the joint 0.380), both senses 0.427, range 23.1. On the eight: dark above twice its control in
+six (seeds 3 and 6 not), so statement 1 needs seeds 8 and 9 both; within 0.10 of its twin in six, statement 2
+needs one of the two; mean dark 0.364 against the twins' 0.330.

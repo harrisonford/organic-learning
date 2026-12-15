@@ -1820,3 +1820,9 @@ organic learner behaves and what each part does, measured honestly, not a score.
   how much of the map grows; at half the day two of three stop using their map. **Not to be said:** that birth
   where activity is, or death, helps the head orient; that the growing map saves sites (at +240 the standard
   rules keep 118 to 148 of 160 living).
+- 2026-12-15 00:11 **Gymnasium: statement 1 fails (RESEARCH_GYM, "Runs three to five").** Five PPO runs of six whole:
+  the standard agent, rewarded at every step, orients by ear in the same hour at the head's level (dark 0.32 to
+  0.47; the head 0.36 to 0.45 on the same seeds), not by sight. Can be said: a standard rewarded agent reaches the
+  head's level in an hour, **given a reward the head never has**. **Not to be said:** that the head learns faster
+  or better than a standard agent. SAC and the ten-hour runs to come. Camera examination of the growing head:
+  (a) and (b) hold at ten.

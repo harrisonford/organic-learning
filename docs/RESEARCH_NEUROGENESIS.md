@@ -1193,3 +1193,21 @@ Dark (sound map's r from the eye):
   The paper's sentence that the hour was too short and the head was not the problem is kept, with this added
   plainly; three pairs, two draws each, do not settle it.
 - *(3) Both at 0.30 or more in the dark by +240 in two of three:* **holds, six of six** (0.341 to 0.413).
+
+### The camera at 240 minutes more, ten lives, read (00:11, 2026-12-15; out/bench/orient_std6_exam.jsonl)
+
+Rules 1, the ten growing heads (`std6_s110..119_on240`) and their twins born whole (`std5_s110..119_on240`).
+Medians, growing / whole: both senses 0.397 / 0.404; ears off 0.128 / 0.154; dark 0.401 / 0.405.
+
+| seed | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| both senses, growing / whole | .359 / .374 | .370 / .405 | .455 / .457 | .429 / .455 | .389 / .398 | .432 / .402 | .431 / .446 | .401 / .388 | .332 / .357 | .393 / .420 |
+| ears off, growing / whole | .086 / .129 | .223 / .219 | .081 / .162 | .147 / .188 | .119 / .113 | .129 / .202 | .133 / .149 | .127 / .139 | .080 / .125 | .149 / .159 |
+
+- (a) with both senses within 0.10 of its twin in at least eight of ten: **holds, ten of ten** (within 0.035).
+- (b) with the ears off under its twin in at least seven of ten, by 0.05 or more in fewer than half: **holds**
+  (under in eight; by 0.05 or more in two, seeds 112 and 115).
+So with the camera on, the growing head (rules 1) is level with its twin, and by sight alone it is a little
+lower (median 0.128 against 0.154), as the band it lacks would make it; both are low by sight alone in this room.
+The std7 lives (rules 2) on the way: s113 0.404 (control 0.067), s114 0.380 (0.121), s115 0.430 (0.089), s116
+0.467 at +240; s117 to s119 to come.

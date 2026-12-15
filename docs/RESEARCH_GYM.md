@@ -156,3 +156,25 @@ the pain circuit; the agents feel nothing of it). When the twelve are whole the 
 all ten twins and all twelve agents.
 
 *Order changed (18:15).* PPO's four remaining runs go first and SAC's six after (`organic-gym-go2`, out/tmp/gym_go2.sh), so that PPO's six are whole in hours and not after a day of SAC; the runs are unchanged.
+
+### Runs three to five whole (00:1x, 2026-12-15): statement 1 fails
+
+| run | both senses | ears off | camera dark | control | neck's travel in the dark / ears off, degrees a minute | on the talker in its life |
+|---|---|---|---|---|---|---|
+| ppo_measure_s110 | 0.409 | 0.084 | 0.431 | 0.090 | 1,727 / 1,553 | 0.198 |
+| ppo_distance_s110 | 0.357 | 0.077 | 0.323 | 0.075 | 1,499 / 1,955 | 0.177 |
+| ppo_measure_s111 | 0.331 | 0.075 | 0.416 | 0.096 | 1,089 / 83 | 0.195 |
+| ppo_distance_s111 | 0.295 | 0.107 | 0.402 | 0.086 | 1,577 / 88 | 0.226 |
+| ppo_measure_s112 | 0.290 | 0.093 | **0.467** | 0.087 | 1,756 / 74 | 0.210 |
+| the head after its hour, s110 / s111 / s112 (born whole) | 0.392 / . / . | 0.151 / . / . | 0.364 / 0.374 / 0.447 | 0.05 to 0.10 | 774 / 167 (s110) | |
+
+**Statement 1 (PPO with the same hour at its control's level in the dark in five runs of six) fails**: none of
+five is under 0.15 (0.323 to 0.467), whatever the sixth gives. Statement 4 (every control at or under 0.15)
+holds so far (0.075 to 0.096). Plainly: **a standard PPO agent, rewarded at every step, orients by ear in the
+same hour as the head, at the head's level** (dark 0.32 to 0.47; the head's three lives of these seeds 0.36 to
+0.45), and like the head of these seeds it does not orient by sight alone (0.075 to 0.107, a random agent's
+level; the head 0.15 on s110). Read on the way, not stated: in three of five runs sight lowers the score
+(both senses under the dark by 0.08 to 0.18; the head is level in both), and the agents of seeds 111 and 112
+keep their neck almost still when they hear nothing (74 to 88 degrees a minute; seed 110's two did not). By
+what was set before (section 3), the paper says what the agent is given: a reward the head never has. The
+sixth PPO run (distance, s112) and the six SAC runs are running.

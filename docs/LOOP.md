@@ -7323,3 +7323,9 @@ Still Kris's own:
   whole in three of three, nothing off it; all six heads at 0.34 to 0.41 by +240; statement 2 fails at the hour
   (two growing heads ahead of their twins, with their sound maps further along). Paper: the birth-and-death
   paragraph has the day at double, the two controls and the large map's three pairs. Camera exam: 19 of 20 rows' heads.
+- 2026-12-15 00:11 Healthy, 4.9 GB available, 24 units. **Gymnasium: statement 1 fails**: five PPO runs of six whole, all
+  orient by ear in the dark (0.32 to 0.47, controls 0.08 to 0.10), none by sight; the launcher has started PPO
+  s112 (distance) and four SAC runs (s110, s111). **Camera examination at ten: (a) and (b) hold.** Real rooms 8 of 10
+  (seed 7: 0.435, control 0.080). std7 s113 to s116 at +240 (0.38 to 0.47). Kris asked for the paper's state
+  (00:08): answered; asked whether to wait some 20 days for the 10,548-unit heads' 960 minutes or close the paper
+  with their hour and say they live on.
