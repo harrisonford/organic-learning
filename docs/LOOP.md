@@ -7359,3 +7359,11 @@ Still Kris's own:
   away** (experiments/gym_swap.py; `reward="none"` added to organic/gym_room.py, nothing else changed; smoke whole:
   frozen and swapped, 0.0 against control 0.116). `organic-gym-go4` replaces `organic-gym-go3` (stopped by name,
   had started nothing): after Isaac, the twelve swap runs, then the six ten-hour runs.
+- 2026-12-15 05:26 Healthy, 8.8 GB available. **The camera on rules 2 at +240 read whole: (a), (b), (c) hold** (both senses
+  level with the twins, median 0.406 / 0.404; by sight alone 0.146 against the twins' 0.154 and rules 1's 0.128; under
+  the twin by 0.05 or more in one of ten). Into the paper's birth-and-death paragraph. **Gymnasium into the paper**
+  (after the controllers' table: PPO six of six, SAC none, given a reward the head never has). **Isaac still lacks
+  0.2 GB** (9.0 needed) until a 6,004-unit head ends (+240: hours to a day; not stopped), so the gym runs use the
+  wait: `organic-gym-go5` replaces `organic-gym-go4` (stopped by name, nothing started): a run starts only while
+  all three on96 heads live or after Isaac, at most four at once; the first swap run started 05:24. Waiting on
+  Kris: the 10,548-unit heads, +240 (my proposal) or +960.

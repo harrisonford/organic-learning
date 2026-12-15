@@ -492,6 +492,20 @@ our read-out of the map, not the head's use of it, and one adult of four scores 
 The values are the mean and range over the same ten sets of examination rooms (the head's ten lives with swapped ears,
 and the controllers run with those lives' seeds).
 
+**Against standard reinforcement learning agents.** We put the same room, body and senses' front ends behind the
+standard interface of reinforcement learning (Gymnasium) and let two standard agents, PPO and SAC (Stable-Baselines3,
+the library's settings), live the head's hour in the rooms of three of its lives (seeds 110 to 112, each with two
+rewards: six runs of each). Unlike the head, an agent is given a reward at every step: the examination's own measure
+(1 when the gaze is within 15 degrees of the talking target, else 0), or that less the gaze's error. The agents lack
+the neck's tilt and the stabilising reflex. Examined as the head is, PPO orients by ear within the hour in all six
+runs (in the dark 0.32 to 0.47, median 0.41; controls 0.08 to 0.10), level with the head's lives of the same seeds
+born whole (0.36, 0.37 and 0.45). SAC does not in any of six (0.07 to 0.21; controls 0.07 to 0.13), and each of its
+hours took three hours of the machine. By sight alone every agent is at a random agent's level (0.08 to 0.13; the
+head's lives of these seeds 0.13 to 0.22). In the dark the PPO agents move the neck 1,100 to 1,760 degrees a minute,
+the head of seed 110 774; nothing in either is rewarded or punished for moving. So a standard agent learns this in
+the same hour when it is told at every step whether it is looking at the talker; the head learns it with no reward.
+Whether the agents re-map swapped ears with the reward and without it, and what ten hours give, is being run.
+
 **Compared with published systems.** Most published work reports an error in degrees toward a still or single source,
 not the time on a talking target among several targets that walk. The contrast is therefore one of kind (what is
 given, what adapts) more than of number (docs/RESEARCH_ORIENTING_BASELINES.md has the survey and marks what was read
@@ -741,7 +755,11 @@ inputs; only a complete neighbour counted). The mended rules are now the standar
 map's ten rows, and about seven in ten of the born die. The orienting is the same: after the hour under the twin
 born whole in all ten (median 0.27 against 0.38), after four hours more level with it (median 0.401 against 0.406,
 every pair within 0.03) and with the life of the same seed under the first rules (within 0.044); the eye's range is
-24 degrees in all ten.
+24 degrees in all ten. With the camera on as well they are level with their twins after four hours more (both
+senses within 0.02 in eight pairs, under by 0.05 and 0.06 in two). By sight alone their median is 0.15, against
+0.15 for the twins and 0.13 under the first rules (above the first rules' life of the same seed in seven of ten, by
+0.02 on average); sight alone is low for every head in this room, so this measure shows little of what the larger
+whole map adds.
 
 **Reward and need.** We put the same head in a room of prey that move in bouts; half of the prey buzz. The head
 catches a prey by holding it in the fovea for a second. It catches 1.4 to 2.6 prey a minute with both senses, 1.1 to

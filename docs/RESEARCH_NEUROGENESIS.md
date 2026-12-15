@@ -1304,3 +1304,23 @@ saccades). The 10,548-unit adults as kept (read beside, not grown): s31 (the one
 degrees 0.49, error at rest 11.0 on two rests, five saccades; s30 and s32 0.29 and 0.35 within 15. The paper's size
 section has the result (fineness not changed by size; sites six times closer, motors the same; the cause expected,
 not tested).
+
+### The camera at 240 minutes more on rules 2, read whole (05:25, 2026-12-15; out/bench/orient_std7_exam.jsonl)
+
+| seed | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| both senses, rules 2 / twin born whole | .385 / .374 | .348 / .405 | .454 / .457 | .403 / .455 | .412 / .398 | .417 / .402 | .450 / .446 | .382 / .388 | .341 / .357 | .409 / .420 |
+| ears off, rules 2 / twin / rules 1 | .114 / .129 / .086 | .174 / .219 / .223 | .155 / .162 / .081 | .134 / .188 / .147 | .176 / .113 / .119 | .181 / .202 / .129 | .116 / .149 / .133 | .137 / .139 / .127 | .113 / .125 / .080 | .159 / .159 / .149 |
+| camera dark, rules 2 | .381 | .351 | .428 | .404 | .380 | .430 | .467 | .398 | .352 | .403 |
+
+Medians: both senses 0.406 (twins 0.404); ears off **0.146** (twins 0.154, rules 1 0.128); dark 0.401.
+- (a) both senses within 0.10 of the twin in at least eight of ten: **holds, ten of ten** (eight within 0.02;
+  seeds 111 and 113 under by 0.057 and 0.052).
+- (b) ears off, the median at or above rules 1's growing heads' (0.128): **holds** (0.146).
+- (c) under the twin with the ears off by 0.05 or more in fewer than three of ten: **holds** (one: seed 113,
+  0.054; under the twin at all in eight).
+By sight alone the rules-2 heads are above the rules-1 heads of the same seed in seven of ten, by 0.019 on average
+(seeds 112 and 114 by 0.07 and 0.06; 111 under by 0.05): a small shift toward the twins, with far more of the map
+whole (72 to 125 sites against 44 to 50). Sight alone is low for every head in this room, so the measure says little
+about what the larger map adds. Driven saccades with the ears off 0.35 to 0.52 a second (with both senses 1.72 to 1.84).
+The paper's birth-and-death paragraph has the camera on rules 2.

@@ -244,3 +244,10 @@ told where the voice is, and the head does it with nobody telling it. If 2 fails
 agent has found its way back by something I did not foresee, and that is looked into before anything is said.
 *Order on the machine*: after the Isaac examination (which waits for memory and goes first), before the ten-hour
 runs: `organic-gym-go4` (out/tmp/gym_go4.sh) replaces `organic-gym-go3`, which had started nothing.
+
+*Order changed (05:26, 2026-12-15).* The Isaac examination waits for 9.0 GB available and the machine has 8.8 with the
+three 6,004-unit heads living on (their +240 is hours to a day away; they are not stopped). So the swap runs and then
+the ten-hour runs start now, in the wait: `organic-gym-go5` (out/tmp/gym_go5.sh) replaces `organic-gym-go4`
+(stopped by name; it had started nothing). A gym run starts only while all three 6,004-unit heads live (or after
+Isaac has started), never while Isaac runs, at 4.2 GB available, at most four at once (the load stays under the
+machine's 16 cores), ten minutes apart. The first, `organic-gym-swap-measure-s110-none`, started 05:24.

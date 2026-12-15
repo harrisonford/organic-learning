@@ -1840,3 +1840,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   before, 0.33); seven of ten above twice their control; two do not orient (seeds 6 and 8, strong before), seed 2
   (weak before) is strong. **Not to be said:** that the real-room ability is in every life, or that a weak life is
   explained by its recordings or its site mix.
+- 2026-12-15 05:26 **The camera on rules 2 at +240 (RESEARCH_NEUROGENESIS): (a), (b), (c) hold.** Both senses level with the
+  twins born whole (median 0.406 against 0.404; eight pairs within 0.02); by sight alone median 0.146 (twins 0.154,
+  rules 1 0.128). In the draft's birth-and-death paragraph. **Not to be said:** that the larger whole map makes the
+  head see better (0.02 on average, sight alone low for every head here).
+- 2026-12-15 05:26 **Gymnasium in the draft (section 3, after the controllers' table):** PPO six of six orient by ear in the
+  hour, SAC none of six; the agents are given a reward at every step, the head none. **Not to be said:** that the head
+  learns faster or better than a standard agent. The swap with and without reward and the ten-hour runs are running
+  now (`organic-gym-go5`: they use the wait while Isaac lacks 0.2 GB; Isaac still goes first when the 6,004-unit
+  heads end).
