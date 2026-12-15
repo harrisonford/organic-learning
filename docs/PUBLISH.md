@@ -1797,3 +1797,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   quiet). These are rules 1; the standard is now rules 2, whose first three lives grow 79 to 125 sites whole
   (rules 1: 44 to 50) and orient as these do: **not to be said until ten are whole.** Twin pairs on this machine
   are two draws, not replays (RESEARCH_NEUROGENESIS, "Two lives that should be one"): the claims stand on medians.
+- 2026-12-14 21:07 **The growing head: D fails at the day at half (RESEARCH_NEUROGENESIS, "D read for the day at half").**
+  With the progenitors' memory, the hold and the window at half (`SHEET_DAY=150`, rules 2), births nearly stop
+  once the band is whole and two of three heads stop using their map (dark 0.136 and 0.112 at +240, at their
+  controls' level; twins 0.381, 0.428). By the rule set before, the growing map is a knob said with rigour, not
+  a strong point. **Not to be said:** that the result does not hang on the day's length. Can be said, with the
+  numbers: at the standard day the growing head is level with its twin at +240 (ten of ten); at half the day
+  two of three are not. The day at double is read at +240.

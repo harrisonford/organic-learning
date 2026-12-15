@@ -662,3 +662,9 @@ earlier ten (0.149): dark 0.231 against its control 0.129 (above it, not twice i
 (control 0.047; twin 0.425), both senses 0.378, range 21.3. On the six whole: dark above its control in six,
 twice it or more in five (seed 3 the one); mean dark 0.386 against the twins' 0.330; within 0.10 of the twin in
 five; controls' mean 0.082. Seeds 6 to 9 are to come, one at a time.
+
+*Real rooms on the pain-on head, as they end (21:05, 2026-12-14; seven of ten).* Seed 6: dark **0.158 against its
+control 0.154** (its twin without the joint 0.312), both senses 0.164, range 23.3: this life does not orient by
+ear. On the seven: dark above twice its control in five (seeds 3 and 6 not), so statement 1 (at least seven of
+ten) needs all three still to come; within 0.10 of its twin in five (seeds 2 and 6 not), statement 2 needs two
+of three; mean dark 0.353.

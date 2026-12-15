@@ -1047,3 +1047,31 @@ map turned round in living on, as the swapped-ears lives do. Section 9's third g
 at +240: 0.341 in the dark (control 0.064), so statement 3 holds for the three growing heads; its map and the
 twins' +240 are read when the machine has room for the reader (2.0 GB available now). The camera examination's
 twins: 110 both 0.374, ears off 0.129, dark 0.378; 111 0.405, 0.219, 0.391; 112 both 0.457, ears off 0.162.
+
+### D read for the day at half (21:06, 2026-12-14): it fails
+
+*Stated (11, D):* at the day at half and at double, the band's two rows whole at 240 minutes more and the dark
+within 0.10 of the standard twin, in at least two of three each. The standard twins are rules 2's lives of the
+same seeds (`std7_s110..112`: 0.381, 0.351, 0.428 at +240).
+
+| the day at half (`ng2_day150`) | the hour | +60 | +120 | +240 (control) | its twin at +240 | sites living / born / died by +240 |
+|---|---|---|---|---|---|---|
+| s110 | 0.220 | 0.100 | 0.105 | **0.136** (0.094) | 0.381 | 44 / 20 / 0 |
+| s111 | 0.147 | 0.292 | 0.351 | to come | 0.351 | 44 / 20 / 0 at +120 |
+| s112 | 0.188 | 0.216 | 0.084 | **0.112** (0.083) | 0.428 | 40 / 21 / 5 |
+
+The band is whole (or within three sites of it) in all three, but the dark is under its twin by 0.245 and 0.316
+in two of three, so **D fails at the day at half**, whatever s111 gives. The two heads orient at their
+controls' level: they have not learned and lost a map, they have stopped using it (driven saccades 0.60 and
+0.23 a second at +240 against 1.56 to 1.62 for the twins; the eye's range learned from the joint 7.5 and 5.3
+degrees against 24). One thing the half day does that is plain in the numbers: **births nearly stop once the
+band is whole** (20 or 21 born in five hours; the standard twins 433 born and 337 dead, 120 living): with a
+progenitor's memory of half the time, a place must be driven twice as often to commit, and only the band's
+places are. The day at double is read at +240 (0.367 to 0.441 at +120).
+
+*By the rule set before (section 11, "What will decide it"):* D fails, so the growing map is **a knob said with
+rigour, not a strong point**: its result hangs on a number I chose. That is what the paper says. It does not
+change that birth and death stay in the standard head (Kris, 2026-12-13; the project's rule that a mechanism
+the animal has stays on); it changes what may be claimed of them. Why the two heads stop using their map is
+looked at now (out/tmp/d150_diag.py, `organic-d150-diag`: the map's slope over the living sites only, and
+where the eye sits in its orbit through one examination, against s111 and two standard twins).

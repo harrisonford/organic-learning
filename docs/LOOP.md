@@ -7299,3 +7299,8 @@ Still Kris's own:
 - 2026-12-14 20:09 Healthy, **2.0 GB available** (the real-room life at its peak, 2.7 GB); nothing started, no reader run.
   std7_s113's reversed map turned round (0.055 to 0.378 at +60); sheet64_grow_s122 at +240 0.341 (statement 3
   holds for the three growing); the camera examination's twins 110 to 112 coming in. The next PPO run waits.
+- 2026-12-14 21:07 Healthy, 4.1 GB available. **D read: the day at half fails** (two of three heads at their controls' level at
+  +240: 0.136, 0.112 against twins 0.381, 0.428; births nearly stop once the band is whole; the heads stop using
+  their map). By the rule set before, the growing map is a knob said with rigour, not a strong point (PUBLISH
+  entry). Diagnostic `organic-d150-diag` running. Real rooms 7 of 10: seed 6 does not orient (0.158 against
+  control 0.154). sheet64_whole_s121 at +240: 0.365 (its growing twin 0.373). Camera exam twins 110 to 114 coming in.
