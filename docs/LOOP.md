@@ -7410,3 +7410,5 @@ Still Kris's own:
   against MuJoCo 0.381 / 0.141 / 0.374 / 0.050); a head takes 78 minutes with two gym runs beside it (65 alone; 8
   cores, 16 threads): the ten whole near 01:00, the gym runs left about then too, sooner overall than one after the
   other. Ten-hour PPO s111 pair whole; s112 pair started 14:36 and 14:50; then section 5's six.
+- 2026-12-15 15:52 Healthy, 3.8 GB available, GPU 59 C. Isaac 3 of 10 (s112: 0.457 / 0.152 / 0.447 / 0.062 against MuJoCo
+  0.456 / 0.167 / 0.447 / 0.062). All six ten-hour PPO runs started (s112 pair living); section 5's six next.
