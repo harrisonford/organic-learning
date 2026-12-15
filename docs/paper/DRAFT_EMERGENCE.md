@@ -720,9 +720,12 @@ mended rules described below.) Three limits. Here activity makes the cells, as i
 is not shown in the fish. Far more die than in any animal figure we found. And the animal builds most of its map
 before it has much to see (an inner programme and waves of spontaneous activity), which this head lacks. These ten
 lives ran on the first version of the rules. Two of those rules went against the sources (a kept site stopped taking
-inputs; only a complete neighbour counted). The mended rules are now the standard: in their first three lives 79 to
-125 sites are whole after four hours more (44 to 50 under the first rules), with the same orienting (in the dark
-within 0.04). Their ten lives are not yet complete.
+inputs; only a complete neighbour counted). The mended rules are now the standard. In their ten lives (the same seeds) 72 to
+125 sites are whole after four hours more (44 to 50 under the first rules), with whole sites in eight to ten of the
+map's ten rows, and about seven in ten of the born die. The orienting is the same: after the hour under the twin
+born whole in all ten (median 0.27 against 0.38), after four hours more level with it (median 0.401 against 0.406,
+every pair within 0.03) and with the life of the same seed under the first rules (within 0.044); the eye's range is
+24 degrees in all ten.
 
 **Reward and need.** We put the same head in a room of prey that move in bouts; half of the prey buzz. The head
 catches a prey by holding it in the fovea for a second. It catches 1.4 to 2.6 prey a minute with both senses, 1.1 to

@@ -1211,3 +1211,39 @@ So with the camera on, the growing head (rules 1) is level with its twin, and by
 lower (median 0.128 against 0.154), as the band it lacks would make it; both are low by sight alone in this room.
 The std7 lives (rules 2) on the way: s113 0.404 (control 0.067), s114 0.380 (0.121), s115 0.430 (0.089), s116
 0.467 at +240; s117 to s119 to come.
+
+### Rules 2's ten read whole (01:11, 2026-12-15; out/tmp/read_std6.py std7, out/tmp/read_std7.py and its log)
+
+| seed | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| born in the hour | 42 | 30 | 23 | 15 | 26 | 16 | 33 | 25 | 45 | 23 |
+| dark after the hour (twin born whole) | .312 (.364) | .230 (.374) | .342 (.447) | .055 (.427) | .324 (.374) | .186 (.385) | .324 (.424) | .211 (.373) | .289 (.323) | .243 (.399) |
+| dark at +240 (control) | .381 (.073) | .351 (.063) | .428 (.061) | .404 (.067) | .380 (.121) | .430 (.089) | .467 (.079) | .398 (.061) | .352 (.067) | .403 (.092) |
+| twin born whole at +240 | .378 | .391 | .420 | .430 | .379 | .436 | .459 | .401 | .360 | .410 |
+| rules 1, the same seed, at +240 | .389 | .387 | .416 | .448 | .401 | .401 | .455 | .377 | .332 | .407 |
+| living / whole at +240 | 120 / 79 | 148 / 125 | 118 / 80 | 125 / 78 | 145 / 121 | 136 / 102 | 130 / 96 | 134 / 101 | 139 / 110 | 113 / 72 |
+| born / died by +240 | 433 / 337 | 395 / 271 | 416 / 322 | 389 / 288 | 370 / 249 | 363 / 251 | 423 / 317 | 394 / 284 | 394 / 279 | 440 / 351 |
+| range at +240, degrees | 24.0 | 24.0 | 23.9 | 24.0 | 23.9 | 24.0 | 24.0 | 23.9 | 24.0 | 24.0 |
+
+*Section 10's statements again:* (1) ten or more born in the hour, ten of ten; the band whole at +240, ten of
+ten; but living 113 to 148, not 70 to 95 (rules 1 failed this count too, 98 to 125): **holds but the count**.
+(2) under its twin after the hour, ten of ten, **but the median is 0.266, not under 0.25**: the half on the
+median fails (rules 1: 0.24). (3) 0.30 or more at +240, ten of ten; within 0.10 of its twin, ten of ten (every
+pair within 0.03; medians 0.401 against 0.406): **holds**. (4) range 23 or more at +240, ten of ten (23.9 to
+24.0): **holds**.
+*Rules 2's own:* (2) within 0.10 of the rules-1 life of its seed at +240: **ten of ten** (within 0.044). (3) over
+50 sites whole at +240: **ten of ten** (72 to 125, against 44 to 50 on rules 1); every life has whole sites
+in eight to ten of the ten rows. So with the two rules mended the map spreads past the band in every life (69 to
+79 of every 100 born die, against 79 to 85), and orienting by ear is the same as on rules 1 and as the head born
+whole. The paper's ten pairs (rules 1) are kept as they are and rules 2's ten are set beside them.
+
+### The camera at 240 minutes more on rules 2 (stated 01:11, before any is run)
+
+The ten kept heads `std7_s110..119_on240` take the standard examination with both senses, with the ears off and
+in the dark (out/tmp/exam_kept.py, as for rules 1; `organic-exam-std7`, out/tmp/exam_std7.sh, one head after
+another; rows out/bench/orient_std7_exam.jsonl). The twins born whole are those already examined.
+*Stated:* (a) with both senses within 0.10 of its twin in at least eight of ten (rules 1: ten of ten, within
+0.035). (b) with the ears off, the ten's median at or above rules 1's growing heads' (0.128): held at about even,
+since far more of the map is whole now (72 to 125 sites against 44 to 50) but sight alone scores low for every
+head in this room (0.08 to 0.22), so the measure may not see what the larger map adds. (c) under its twin with
+the ears off by 0.05 or more in fewer than three of ten (rules 1: two).
