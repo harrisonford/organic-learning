@@ -1247,3 +1247,14 @@ another; rows out/bench/orient_std7_exam.jsonl). The twins born whole are those 
 since far more of the map is whole now (72 to 125 sites against 44 to 50) but sight alone scores low for every
 head in this room (0.08 to 0.22), so the measure may not see what the larger map adds. (c) under its twin with
 the ears off by 0.05 or more in fewer than three of ten (rules 1: two).
+
+### Section 7, statement 3: the smoothness exam begun on the kept ages (02:13, 2026-12-15; nothing read)
+
+Section 7 said the smoothness exam of section 6 would run at each kept age; it had not. `organic-smooth-big`
+(out/tmp/smooth_big.sh, out/tmp/smooth_kept.py: section 6's exam unchanged, on any kept pickle; rows in
+out/bench/orient_gaze_smooth.jsonl, log out/tmp/smooth_big.log) runs the 6,004-unit heads at +120 of their second
+living-on first (s31 and s32 orient there: 0.421 and 0.483 in the dark; s30 does not, 0.104), then as kept and at
++60, then the three 10,548-unit adults as kept. *Which rows read statement 3*: only the heads grown up (orienting,
+0.30 or more in the dark): s31 and s32 at +120 for 6,004 units now; the 10,548-unit heads only when they are grown.
+The rest are read beside them, not counted. Measures as section 6 left them: error at rest on the talker and
+saccades to come within 5 degrees (the first landing was dropped there). A smoke of one head (0.1 minute) ran clean.
