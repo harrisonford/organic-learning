@@ -136,3 +136,23 @@ row in five of five; (3) both senses 0.30 or more in at least four of five, and 
 least four of five; (4) ears off within 0.05 in at least four of five. Four adults are whole and meet all four
 (read on the way, not counted until five). The reverse direction (adults raised in Isaac, examined in MuJoCo) is
 left out of paper 1 (said in its limits).
+
+### Section 2 read on five adults (18:24, 2026-12-15; out/tmp/read_s2s_isaac.py; Isaac stopped by name at 18:17 after s114)
+
+| adult | both senses, Isaac / MuJoCo | ears off | camera dark | control | height error (both), deg | GPU hottest |
+|---|---|---|---|---|---|---|
+| std5_s110 | 0.387 / 0.392 | 0.157 / 0.151 | 0.364 / 0.364 | 0.063 / 0.063 | 10.9 / 10.2 | 62 C |
+| std5_s111 | 0.367 / 0.381 | 0.187 / 0.141 | 0.374 / 0.374 | 0.050 / 0.050 | 9.9 / 7.0 | 59 C |
+| std5_s112 | 0.457 / 0.456 | 0.152 / 0.167 | 0.447 / 0.447 | 0.062 / 0.062 | 11.7 / 8.9 | 59 C |
+| std5_s113 | 0.450 / 0.468 | 0.143 / 0.145 | 0.427 / 0.427 | 0.079 / 0.079 | 14.2 / 14.5 | 60 C |
+| std5_s114 | 0.390 / 0.406 | 0.168 / 0.181 | 0.374 / 0.374 | 0.098 / 0.098 | 9.3 / 7.6 | 63 C |
+
+- (2) dark and control to 0.02 in five of five: **holds** (equal to the third decimal: only the picture differs).
+- (3) both senses 0.30 or more in four of five, within 0.08 in four of five: **holds, five of five** (at most 0.018
+  apart; lower in Isaac in four of five).
+- (4) ears off within 0.05 in four of five: **holds, five of five** (at most 0.046, s111; the others within 0.016).
+- (5) read: the eye map's slope is read from the head's weights and cannot differ (1.01 to 1.05 both); the reflex's
+  slope is the same to two decimals (0.83 to 0.98); the gaze's height error with both senses is larger in Isaac in
+  four of five (by 0.7 to 2.9 degrees). 76,800 pictures an adult; the GPU never above 63 C and never waited.
+The sixth process (s115) had started and written no row when it was stopped; its log removed. Into the paper's
+paragraph "From one simulator to the other" and the generalisation table.

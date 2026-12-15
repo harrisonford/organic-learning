@@ -1867,3 +1867,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
 - 2026-12-15 17:17 **Paper 1's remaining results, re-timed.** Isaac: five adults (Kris), whole about 18:30 today.
   Gymnasium section 5 (twelve hours with the reward, six runs): tonight. The 10,548-unit heads reached +60 at 12:00
   (dark 0.387, 0.114, 0.322); +240 about 2026-12-17 morning. Then the Google Doc in one pass the same day.
+- 2026-12-15 18:24 **Sim-to-sim read on five adults (RESEARCH_SIM2SIM section 2): all four statements hold, five of five.**
+  Raised in MuJoCo, examined in Isaac Sim: both senses at most 0.018 from MuJoCo (0.37 to 0.46), ears off at most
+  0.046, dark and control equal. In the draft. **Not to be said:** that the body transfers between physics engines
+  (neither moves the neck), or that sight transfers strongly (sight alone is low in this room for every head).

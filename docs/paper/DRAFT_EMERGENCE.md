@@ -209,7 +209,7 @@ The standard head feels its neck's joint and learns from it how far the eye goes
 below, and the ten further lives of the ear swap, come from that head. The other numbers of this section, and those of
 sections 5 and 6, were measured on the same head with the range held at 15 degrees (the standard head until
 2026-12-12; section 7 describes how we arrived at it). Where both heads lived the same lives they score alike (section
-6, pain), the real rooms have been run again on the head that learns its range (below), and the sizes and the second renderer are being run again. The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
+6, pain), the real rooms and the sizes up to 756 units have been run again on the head that learns its range (below), and adults of this head have been carried from one renderer to the other. The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
 degrees of the talking target's bearing. This measure covers bearing only. We report separately how far the gaze is
 from the talking target in height.
 
@@ -420,17 +420,22 @@ as before. Of the two weak lives on the head with the fixed range, one is now st
 weak. Two lives that were strong (0.31 and 0.37) now do not orient. So in real rooms two or three lives in ten learn
 poorly, and which ones changes with the head. The range the head learns ends at 20 to 24 degrees.
 
-**From one simulator to the other (being run).** In the three lives above, a head *lived* in the room that Isaac Sim
-draws. The harder test carries a head across: the ten adults of the standard head, raised in the room MuJoCo draws,
-are examined with learning switched off in the same rooms as Isaac Sim draws them, and later the other way round.
-Between the two rooms only the picture differs (the light, the materials, how the targets are drawn). The sound at
-the ears and the head's own movement are the same code in both, so this is a transfer of sight between two renderers.
-It is not yet a transfer of the body between two physics engines, because neither engine moves the neck here. We
-stated beforehand what would count: with both senses, 0.30 or more in at least eight adults of ten and within 0.08 of
-the adult's own score in MuJoCo in at least seven; with the ears off, within 0.05 of its score in MuJoCo in at least
-seven. Examined in MuJoCo by the same script, the ten adults give their lives' own numbers in the dark in twenty rows
-of twenty and with the camera on in fifteen of twenty (the other five are within 0.015). The side in Isaac Sim has not
-run yet, and this paragraph will carry its numbers.
+**From one simulator to the other.** In the three lives above, a head *lived* in the room that Isaac Sim draws. The
+harder test carries a head across: adults of the standard head, raised in the room MuJoCo draws, are examined with
+learning switched off in the same rooms as Isaac Sim draws them. Between the two rooms only the picture differs (the
+light, the materials, how the targets are drawn). The sound at the ears and the head's own movement are the same code
+in both, so this is a transfer of sight between two renderers. It is not a transfer of the body between two physics
+engines, because neither engine moves the neck here. We stated beforehand what would count, for five adults: in the
+dark and in its control, the adult's MuJoCo score to 0.02 in all five; with both senses, 0.30 or more and within 0.08
+of the MuJoCo score in at least four; with the ears off, within 0.05 in at least four. (Examined in MuJoCo by the same
+script, the adults give their lives' own numbers in the dark in twenty rows of twenty and with the camera on in
+fifteen of twenty; the other five are within 0.015.) All of it holds in five of five. With both senses the adults
+score 0.37 to 0.46 in Isaac Sim against 0.38 to 0.47 in MuJoCo, at most 0.018 apart (a little lower in Isaac Sim in
+four of five). With the ears off they score 0.14 to 0.19 against 0.14 to 0.18, at most 0.046 apart. In the dark and in
+its control every score is the same to the third decimal, as it must be when only the picture differs. The gaze's
+height error with both senses is larger in Isaac Sim in four of five (by 0.7 to 2.9 degrees). So sight learned in one
+renderer carries to the other at the level this examination can see; by sight alone every head is low in this room,
+so the test of sight is weak. The other way round (heads raised in Isaac Sim, examined in MuJoCo) was not run.
 
 **An emergent reading: the head learns the geometry of its own neck.** A pan-tilt neck turns about the vertical axis.
 When the gaze points up or down, a turn of the neck therefore shifts the image by less: by the cosine of the gaze's
@@ -564,7 +569,7 @@ We test the result against the three conditions of section 1:
 | a sense changed | ears swapped: recovered by the 120-minute examination, in ten of ten lives, and in ten of ten lives of the head that learns its range | yes |
 | a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all ten lives of each) |
 | the body changed | ten bodies never met | nine of ten, ten lives each; one plugged ear is absorbed only with timing cells (three of three lives; with level differences alone none of three is fully back in two hours) |
-| another renderer | Isaac Sim | lived in: in all three lives (0.37, 0.40, 0.47 against 0.09-0.11); raised in one renderer and examined in the other: being run |
+| another renderer | Isaac Sim | lived in: in all three lives (0.37, 0.40, 0.47 against 0.09-0.11); raised in MuJoCo and examined in Isaac Sim: five adults of five within 0.02 of their MuJoCo scores with both senses (0.37-0.46), within 0.05 by sight alone |
 | the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all ten lives are above their control and eight are above twice it (0.15 to 0.45, mean 0.33, against 0.04-0.14); two lives are weak (the heads, not their test recordings); on the head that learns its range seven of ten are above twice their control (mean 0.33), and the poor lives are other ones; the robot is next |
 
 What this result is not. The strategy of orienting (a map, competition, saccades, sight teaching sound) is designed,
@@ -897,7 +902,7 @@ gifts, not as findings.
 - The fixation zone compares two sums that fall together when nothing is seen, so it can keep holding the gaze on nothing. In this room something always moves, so the problem does not show. Among prey, the zone held the gaze on nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends this and changes none of the numbers here: in the dark, 0.39 on ten lives with the floor against 0.38 on five lives run beside them without it, and the control, the reflex and the eye's map are alike. The lives of this paper were run without the floor. The ear swap was not run with it.
 - Readaptation times are the ages at the examinations, not rates, and they are not an animal's times.
 - The orienting strategy is designed. The claim is about what calibrates and generalises inside it.
-- The sizes, the real rooms, the second renderer, the changed bodies and the comparison with controllers were measured with the neck's range held at 15 degrees. The standard head now learns that range. In the lives where both settings were run they score alike. The real rooms have been run again (the same mean; other lives are the poor ones), and the sizes and the second renderer are being run again.
+- The sizes, the real rooms, the second renderer, the changed bodies and the comparison with controllers were measured with the neck's range held at 15 degrees. The standard head now learns that range. In the lives where both settings were run they score alike. The real rooms have been run again (the same mean; other lives are the poor ones), as have the sizes up to 756 units (the same curve), and five adults of this head were carried from MuJoCo's renderer to Isaac Sim's; the three lives that lived in Isaac Sim, the changed bodies and the comparison with controllers were not run again.
 - The two simulators share our own code for the sound and for the head's movement. A head carried from one to the other meets another picture, not another body.
 - Lives last an hour or two of simulated time. Nothing here says what a month would do.
 

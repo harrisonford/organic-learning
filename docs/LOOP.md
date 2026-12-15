@@ -7429,3 +7429,8 @@ Still Kris's own:
   (corrected to him). Lesson: read every life's log at each tick, not the shared jsonl's last line.
 - 2026-12-15 17:52 Healthy, 3.7 GB available. Isaac on its fifth and last adult (s114); the stop watcher waits for its
   last line. Section 5's first two long swap runs living (s110 pair).
+- 2026-12-15 18:24 Healthy, 8.0 GB available (Isaac ended 18:17 by the watcher, after s114). **Sim-to-sim read on five
+  adults: all four statements hold, five of five** (both senses within 0.018 of MuJoCo, ears off within 0.046, dark
+  and control equal; GPU never above 63 C). Into the draft (paragraph, generalisation table; two stale "being run"
+  sentences brought up to date). The gym launcher now runs four at once (section 5's third run started 18:17).
+  Paper 1 waits only for section 5 (tonight) and the 10,548-unit heads at +240 (about 12-17 morning).
