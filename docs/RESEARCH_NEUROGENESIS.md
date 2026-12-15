@@ -1359,3 +1359,9 @@ section 7 are read there for the paper; the lives go on toward 960 for a later u
 **0.387**, s32 **0.322**, s31 0.114 (its sound map not yet turned the eye's way: r -0.06 from the eye). Two of three
 orient one hour after their first. Sixty minutes took 14.5 to 15.9 h of the machine, far less than the first hour
 (48 h); at that pace +240 is some 45 h away (about 2026-12-17 morning), not the five days I told Kris at 15:59.
+
+*The 10,548-unit heads at +120 (whole 18:14 to 18:20, read 20:24):* in the dark s30 **0.408**, s32 **0.474**, s31 0.170
+(its sound map still unturned: r 0.02 from the eye); the eye's map slope 0.51 to 0.57. Sixty minutes took 6.3 h of
+the machine this time (the machine lighter): **+240 is about 2026-12-16 07:00**. The smoothness exam on the two
+grown heads (s30, s32; s31 beside) started (`organic-smooth-128-120`): statement 3 at 10,548 units, expected to hold
+as at 6,004 (error at rest above 4 degrees, three or more saccades to 5 degrees); read again at +240.

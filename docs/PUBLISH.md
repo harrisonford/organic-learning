@@ -1871,3 +1871,5 @@ organic learner behaves and what each part does, measured honestly, not a score.
   Raised in MuJoCo, examined in Isaac Sim: both senses at most 0.018 from MuJoCo (0.37 to 0.46), ears off at most
   0.046, dark and control equal. In the draft. **Not to be said:** that the body transfers between physics engines
   (neither moves the neck), or that sight transfers strongly (sight alone is low in this room for every head).
+- 2026-12-15 20:24 **The 10,548-unit heads at +120:** dark 0.408, 0.474 and 0.170 (two of three orient). +240 is now about
+  **2026-12-16 07:00** (the last hour took 6.3 h of the machine). Paper 1's results then all in; the Doc that day.

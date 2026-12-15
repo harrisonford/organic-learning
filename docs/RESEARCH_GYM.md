@@ -362,3 +362,5 @@ both senses (0.48 to 0.57 in five runs of six against the head's 0.37 to 0.46); 
 min **0.191** (control 0.079); `ppo_measure_s110` 0.007, 0.017, 0.063, **0.186** (control 0.100). Both above twice
 their control at 720 minutes, neither at 0.30. Living: measure s111 at 240 minutes 0.238, distance s111 0.102.
 Each run takes about 2 h 15 min of the machine; the last four end about 21:00 to 21:30.
+*Section 5 on the way (20:24):* at 480 minutes distance s111 **0.398**, measure s111 0.259, measure s112 0.025; distance
+s112 0.032 at 240.

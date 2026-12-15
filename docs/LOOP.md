@@ -7436,3 +7436,5 @@ Still Kris's own:
   Paper 1 waits only for section 5 (tonight) and the 10,548-unit heads at +240 (about 12-17 morning).
 - 2026-12-15 19:24 Healthy, 7.5 GB available. Section 5: two of six whole (s110 pair: 0.19 at 720 minutes with the reward,
   above twice the control, under 0.30); four living, whole about 21:30. The 10,548-unit heads live toward +240.
+- 2026-12-15 20:24 Healthy, 7.5 GB available. **10,548-unit heads at +120** (18:14 to 18:20): 0.408, 0.474, 0.170; +240 about
+  12-16 07:00. Smoothness exam on the two grown ones started. Section 5: four living, one at 0.398 by 480 minutes.
