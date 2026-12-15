@@ -251,3 +251,13 @@ the ten-hour runs start now, in the wait: `organic-gym-go5` (out/tmp/gym_go5.sh)
 (stopped by name; it had started nothing). A gym run starts only while all three 6,004-unit heads live (or after
 Isaac has started), never while Isaac runs, at 4.2 GB available, at most four at once (the load stays under the
 machine's 16 cores), ten minutes apart. The first, `organic-gym-swap-measure-s110-none`, started 05:24.
+
+*A fault in the launcher, mended (06:28).* go5's check of the 6,004-unit heads looped over a variable named `s`, which a
+bash function shares with its caller, so after its first start every start took seed 32: three starts failed at once
+(no agent of seed 32; nothing ran, no rows; their units cleared and logs removed). Two started right
+(`measure-s110-none`, `measure-s111-none`) and run on. `organic-gym-go6` (out/tmp/gym_go6.sh, the helpers with
+local names, checked by a dry run of its unit names) starts the other ten swap runs and then the six ten-hour runs,
+under go5's rules; the first, `measure-s110-keep`, at 06:26.
+*On the way (not read):* `ppo_measure_s110` with the reward taken away, in the dark with the ears swapped: frozen
+0.007 (control 0.090), at 10 minutes 0.009, 30 minutes 0.012, 60 minutes 0.005; its neck's travel rises from 1,761 to
+2,330 degrees a minute. `ppo_measure_s111`, no reward: frozen 0.016 (control 0.096), 10 minutes 0.025.

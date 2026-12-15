@@ -7367,3 +7367,9 @@ Still Kris's own:
   wait: `organic-gym-go5` replaces `organic-gym-go4` (stopped by name, nothing started): a run starts only while
   all three on96 heads live or after Isaac, at most four at once; the first swap run started 05:24. Waiting on
   Kris: the 10,548-unit heads, +240 (my proposal) or +960.
+- 2026-12-15 06:28 Healthy, 7.8 GB available. **A launcher fault, mended:** `organic-gym-go5`'s helper looped over `s` and
+  clobbered the seed (bash functions share variables): three swap starts failed at once (seed 32 has no agent; nothing
+  ran). Stopped by name, the failed units cleared, `organic-gym-go6` (local names, dry-run of the unit names) starts
+  the ten left, then the ten-hour runs. Two swap runs right and running: without reward s110 stays looking away
+  (0.005 to 0.012 at 10 to 60 minutes; control 0.09). Isaac waits for 9.0 GB. Lesson kept: in launcher scripts,
+  every helper's variables are `local`, and a launcher is dry-run (its unit names printed) before it is started.
