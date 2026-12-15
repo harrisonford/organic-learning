@@ -357,3 +357,8 @@ a reward at every step the agents learn to use sight with hearing, where the hea
 1,756; the head of seed 110: 774). Each ten hours took 93 to 99 minutes of the machine.
 *For the paper:* PPO given a reward at every step for ten hours is level with the head in the dark and above it with
 both senses (0.48 to 0.57 in five runs of six against the head's 0.37 to 0.46); the head has one hour and no reward.
+
+*Section 5 on the way (19:24; read at six).* Whole: `ppo_distance_s110` frozen 0.004, 240 min 0.177, 480 min 0.213, 720
+min **0.191** (control 0.079); `ppo_measure_s110` 0.007, 0.017, 0.063, **0.186** (control 0.100). Both above twice
+their control at 720 minutes, neither at 0.30. Living: measure s111 at 240 minutes 0.238, distance s111 0.102.
+Each run takes about 2 h 15 min of the machine; the last four end about 21:00 to 21:30.
