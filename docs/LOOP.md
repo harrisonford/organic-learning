@@ -7427,3 +7427,5 @@ Still Kris's own:
   heads reached +60 at 12:00** (missed at the 12:51 to 16:52 ticks: I looked only at the jsonl's last line): dark
   0.387, 0.114, 0.322; +60 took 15 h of the machine, so +240 is about 2026-12-17 morning, not 12-20 as I told Kris
   (corrected to him). Lesson: read every life's log at each tick, not the shared jsonl's last line.
+- 2026-12-15 17:52 Healthy, 3.7 GB available. Isaac on its fifth and last adult (s114); the stop watcher waits for its
+  last line. Section 5's first two long swap runs living (s110 pair).
