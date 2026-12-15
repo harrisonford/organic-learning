@@ -7376,3 +7376,8 @@ Still Kris's own:
 - 2026-12-15 07:28 Healthy, 6.9 GB available, four swap runs living (load 10.6 on 16 cores). Two swap runs whole, no reward:
   under their control at every age (s110 0.006, s111 0.044 at 120 minutes). On the way: with the reward kept, s110
   still looks away at 60 minutes (0.006). Isaac waits for 9.0 GB; the 6,004-unit heads live on toward +240.
+- 2026-12-15 08:29 Healthy, 6.9 GB available, four swap runs living. Five swap runs whole: no reward, all three under their
+  control at 120 minutes (0.006 to 0.044); the reward kept, 0.021 and 0.107 at 120 minutes (one more at 0.094 by 60).
+  **Gymnasium section 5 stated**: the six PPO agents, ears swapped, reward kept, living 720 minutes (exams at 240,
+  480, 720), to learn how long a rewarded agent needs to re-map; `organic-gym-go7` waits for go6's ten-hour runs to
+  have started, same rules (Isaac first, four at once). Isaac waits for 9.0 GB.

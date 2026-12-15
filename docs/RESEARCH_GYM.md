@@ -274,3 +274,25 @@ Both under their control at every age; s111 creeps up (0.016 to 0.044) without r
 dark 1,761 to 2,330 (s110) and 1,066 to 1,305 (s111) degrees a minute. On the way, the reward kept:
 `ppo_measure_s110` at 60 minutes 0.006 (frozen 0.007), `ppo_distance_s110` at 30 minutes 0.009: no sign yet of
 re-mapping with the reward either.
+
+*Five swap runs whole (08:29).* With the reward kept: `ppo_measure_s110` at 120 minutes 0.021 (control 0.090),
+`ppo_distance_s110` **0.107** (control 0.076; 0.008 at 60). With none: `ppo_distance_s110` 0.006 (0.088). On the
+way, the reward kept: `ppo_measure_s111` 0.016, 0.023, 0.048, **0.094** at 0, 10, 30, 60 minutes. Read at twelve.
+
+## 5. How long a rewarded agent needs to re-map (stated 08:29, 2026-12-15, before any run)
+
+*Why.* Section 4's agents with the reward kept are still far from orienting at 120 minutes on the runs seen so far
+(0.02 and 0.11 whole; one at 0.09 by 60), where the head is back in all ten lives with no reward. Section 4 measures
+only to 120 minutes, so it cannot say how long the agent needs. *What is run:* the six PPO agents, ears swapped,
+**the reward kept**, living 720 minutes in rooms they never lived in (seed + 2 onward, thirty minutes each, as in
+section 4), examined in the dark with the ears swapped (and the control) frozen and at 240, 480 and 720 minutes
+(the same experiments/gym_swap.py, `AGES=240,480,720`, rows out/bench/gym_swap_long.jsonl; a fresh copy of each
+agent, not section 4's, which is not kept). Started by `organic-gym-go7` (out/tmp/gym_go7.sh, dry-run of its unit
+names) after section 3's ten-hour runs have started, under the same rules (Isaac first; four at once). *Stated
+(written after seeing three of section 4's six reward-kept runs to 60 or 120 minutes, said so):*
+1. At 720 minutes at least four of six are at 0.30 or more in the dark: with the reward the agent re-maps, given time.
+2. At 240 minutes at most two of six are at 0.30 or more: it takes the rewarded agent more than twice the head's
+   unrewarded 120 minutes.
+*What the paper may say from it:* how long a standard agent, told at every step whether it looks at the talker,
+needs to re-map swapped ears, beside the head's 120 minutes with nobody telling it. Not that one learning rule is
+better: the agent's network, its exploration and its budget are the library's, not tuned.
