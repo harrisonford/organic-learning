@@ -7389,3 +7389,8 @@ Still Kris's own:
   Smoothness exam on the three +240 heads started (`organic-smooth-240`). Their memory is free, but Isaac (9.0 GB)
   now waits for the two ten-hour PPO runs started 09:42 and 09:52 (the gym launcher's guard stops new starts; the
   two last swap runs end within the hour). Swap runs: ten of twelve whole.
+- 2026-12-15 11:30 Healthy, 8.5 GB available. **Gymnasium section 4 read whole**: frozen the six PPO agents look away; without
+  reward they stay away two hours (six of six); with their reward still far at two hours (0.02 to 0.11, statement 3
+  fails: none of six at 0.30). Into the draft. **Section 7 statement 3 holds on three grown 6,004-unit heads** at +240
+  (error at rest 4.7 to 9.5 degrees, four to six saccades). Isaac waits for the two ten-hour PPO runs (9.0 GB; 8.5 now);
+  the gym launcher starts nothing new until Isaac has run. Section 5 (twelve hours with the reward) queued after.

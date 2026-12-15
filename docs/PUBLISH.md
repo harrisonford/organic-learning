@@ -1849,3 +1849,11 @@ organic learner behaves and what each part does, measured honestly, not a score.
   learns faster or better than a standard agent. The swap with and without reward and the ten-hour runs are running
   now (`organic-gym-go5`: they use the wait while Isaac lacks 0.2 GB; Isaac still goes first when the 6,004-unit
   heads end).
+- 2026-12-15 11:30 **Gymnasium section 4, the ears swapped on the six PPO agents (RESEARCH_GYM): 1 and 2 hold, 3 fails.**
+  Frozen they look away (six of six); without reward they stay away for two hours (six of six, 0.01 to 0.04); with
+  their reward they are still far from orienting at two hours (six of six under 0.30: 0.02 to 0.11). In the draft's
+  Gymnasium paragraph. **Not to be said:** that the agent cannot re-map (section 5, twelve hours with the reward, is
+  queued), or that the head's rule is better than PPO in general (library settings, untuned).
+- 2026-12-15 11:30 **Fineness at 6,004 units on three grown heads (RESEARCH_NEUROGENESIS):** statement 3 holds on three of
+  three at +240 of the second life (error at rest 4.7 to 9.5 degrees, four to six saccades); within 15 degrees level
+  with the best standard adult in two rooms, ahead in one. In the size section.

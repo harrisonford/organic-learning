@@ -1338,3 +1338,16 @@ head within 0.035. All three orient at +240 both times; s31 got there an hour so
 +240 both times. The three units ended 09:43 to 10:13 with their heads kept (`*_on240_adult.pkl`). The smoothness
 exam runs on them now (`organic-smooth-240`, out/tmp/smooth_240.sh): statement 3 read on three grown heads where
 it had two; I expect it to hold on all three (error at rest above 4 degrees, three or more saccades to 5 degrees).
+
+### Section 7 statement 3 read again at +240 (11:29; out/tmp/smooth_240.log, rows in out/bench/orient_gaze_smooth.jsonl)
+
+| head (6,004 units, +240, grown) | gaze on the talker, dark (both) | within 15 deg | within 5 deg | s to 5 deg | saccades to 5 deg | wander, deg | error at rest, deg | rests |
+|---|---|---|---|---|---|---|---|---|
+| s30 | 0.38 (0.37) | 0.72 | 0.57 | 2.3 | 6 | 3.4 | 9.5 | 1 (0) |
+| s31 | 0.46 (0.44) | 0.78 | 0.68 | 1.8 | 5 | 4.0 | 5.9 | 4 (2) |
+| s32 | 0.48 (0.50) | 0.68 | 0.68 | 1.5 | 4 | 3.6 | 4.7 | 1 (0) |
+
+**Statement 3 holds on three grown heads of three** (error at rest above 4 degrees: 4.7 to 9.5; three or more
+saccades to come within 5: four to six). Within 15 degrees against the best standard adult in the same room: room
+30 0.72 against 0.71, room 31 0.78 against 0.68, room 32 0.68 against 0.69: level in two rooms, ahead in one. Each
+figure stands on few rests (one to four). The paper's sentence is brought to the three heads.

@@ -296,3 +296,30 @@ names) after section 3's ten-hour runs have started, under the same rules (Isaac
 *What the paper may say from it:* how long a standard agent, told at every step whether it looks at the talker,
 needs to re-map swapped ears, beside the head's 120 minutes with nobody telling it. Not that one learning rule is
 better: the agent's network, its exploration and its budget are the library's, not tuned.
+
+### Section 4 read whole (11:29, 2026-12-15; out/bench/gym_swap.jsonl)
+
+In the dark with the ears swapped, frozen / 10 / 30 / 60 / 120 minutes (control at 120 in brackets):
+
+| agent | reward taken away | reward kept |
+|---|---|---|
+| PPO measure s110 | 0.007 / 0.009 / 0.012 / 0.005 / **0.006** (0.088) | 0.007 / 0.005 / 0.001 / 0.006 / **0.021** (0.090) |
+| PPO measure s111 | 0.016 / 0.025 / 0.026 / 0.034 / **0.044** (0.123) | 0.016 / 0.023 / 0.048 / 0.094 / **0.109** (0.118) |
+| PPO measure s112 | 0.001 / 0.011 / 0.011 / 0.012 / **0.011** (0.067) | 0.001 / 0.001 / 0.005 / 0.014 / **0.015** (0.091) |
+| PPO distance s110 | 0.004 / 0.003 / 0.003 / 0.008 / **0.006** (0.088) | 0.004 / 0.010 / 0.009 / 0.008 / **0.107** (0.076) |
+| PPO distance s111 | 0.003 / 0.006 / 0.003 / 0.003 / **0.006** (0.059) | 0.003 / 0.007 / 0.009 / 0.012 / **0.040** (0.077) |
+| PPO distance s112 | 0.006 / 0.003 / 0.003 / 0.008 / **0.014** (0.107) | 0.006 / 0.004 / 0.005 / 0.004 / **0.017** (0.060) |
+
+1. Frozen, every agent under its control (six of six; 0.001 to 0.016 against 0.075 to 0.096): **holds**, as the head.
+2. Reward taken away, under 0.15 at 120 minutes in at least five of six: **holds, six of six** (0.006 to 0.044, every
+   one under its control at every age).
+3. Reward kept, 0.30 or more at 120 minutes in at least four of six: **fails, none of six** (0.015 to 0.109; one,
+   distance s110, above its control). I had held it at two to one.
+4. Read: with the reward kept, most of the climb comes between 60 and 120 minutes where it comes at all (s110
+   distance 0.008 to 0.107; s111 measure 0.094 to 0.109 after a start at 30). On the talker in the swapped life 0.02
+   to 0.07 a step. The neck's travel in the dark rises without reward in six of six (1,134 to 1,761 frozen, 1,305 to
+   2,671 at 120); with it, it falls in three of six (to 751 to 1,166) and rises or stays in three (1,699 to 2,110). Each run took 65 to 90 minutes of the machine.
+*What the paper may say* (by what was set before): with the ears swapped a standard agent looks away as the head
+does; without its reward it stays away for two hours (six of six); with its reward it is still far from orienting
+after two hours (six of six), where the head is back in all ten lives with no reward. How long the agent needs with
+its reward is section 5's question (720 minutes, queued). Not to be said: that the agent cannot re-map.

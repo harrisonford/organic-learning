@@ -504,7 +504,13 @@ hours took three hours of the machine. By sight alone every agent is at a random
 head's lives of these seeds 0.13 to 0.22). In the dark the PPO agents move the neck 1,100 to 1,760 degrees a minute,
 the head of seed 110 774; nothing in either is rewarded or punished for moving. So a standard agent learns this in
 the same hour when it is told at every step whether it is looking at the talker; the head learns it with no reward.
-Whether the agents re-map swapped ears with the reward and without it, and what ten hours give, is being run.
+We then swapped the ears of the six PPO agents and let each live on for two hours in rooms it had not lived in,
+learning as before, once with its reward and once with the reward taken away (zero at every step). Frozen, every
+agent looks away from the talker, as the head does (0.00 to 0.02, controls 0.08 to 0.10). Without its reward it stays
+away for the two hours in six of six (0.01 to 0.04, each under its control at every examination). With its reward it
+is still far from orienting after two hours in six of six (0.02 to 0.11; one above its control). The head, with no
+reward, is back at 0.36 to 0.42 by then in all ten lives. How long the agent needs with its reward is being
+measured (twelve hours), as is what ten hours of life give from birth.
 
 **Compared with published systems.** Most published work reports an error in degrees toward a still or single source,
 not the time on a talking target among several targets that walk. The contrast is therefore one of kind (what is
@@ -613,10 +619,12 @@ one hour, against 0.08), the first again only after four. Their eye's map is the
 largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
 about three hours at 2,740 units and five at 6,004, against one hour). Grown, the larger head is not finer. Once the gaze rests on a talker in the
 dark, it is 6.5 and 7.4 degrees off in the two grown heads of 6,004 units, which need four and three saccades to come
-within 5 degrees. The standard head's five adults, examined in the same rooms, rest 3.4 to 7.2 degrees off and need 3.5
+within 5 degrees; in the second life, after four hours, all three are grown and rest 4.7 to 9.5 degrees off with four
+to six saccades. The standard head's five adults, examined in the same rooms, rest 3.4 to 7.2 degrees off and need 3.5
 to 6 saccades. (Born whole, the heads from 172 to 756 units rest 6.7 to 7.4 degrees off and need four to five
 saccades.) The grown large heads come within 15 degrees of a new talker a little more often than the standard head in
-the same rooms (0.74 and 0.73, against 0.47 to 0.69), on two heads. Each of these figures stands on few rests, because
+the same rooms (0.74 and 0.73, against 0.47 to 0.69, on two heads; in the second life after four hours 0.72, 0.78 and
+0.68, against the best standard adult's 0.71, 0.68 and 0.69 in each head's rooms: level in two, ahead in one). Each of these figures stands on few rests, because
 the talkers take turns quickly. The large head's sites are six times closer together (0.6 degrees against 3.75), but
 its eye and neck have the same motor units and the same noise. We expect that this is what sets how fine the gaze is,
 but we have not tested it. With the same childhood, the heads of 2,740 and
