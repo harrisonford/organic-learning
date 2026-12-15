@@ -7422,3 +7422,8 @@ Still Kris's own:
   0.29 to 0.48, median 0.41 as after one hour; both senses up to 0.35 to 0.57, above the head's 0.37 to 0.46 on
   these seeds). Into the draft. Section 5's long swap runs begun (measure and distance s110, 16:24 and 16:40). Isaac 4
   of 10 (s113 0.450 / 0.143 / 0.427 / 0.079 against MuJoCo 0.468 / 0.145 / 0.427 / 0.079).
+- 2026-12-15 17:16 **Kris: Isaac with five adults, not ten.** `organic-isaac-stop5` stops `organic-s2s-isaac` by name after
+  s114's last line; section 2's statements set for five before s114 is read (RESEARCH_SIM2SIM). **The 10,548-unit
+  heads reached +60 at 12:00** (missed at the 12:51 to 16:52 ticks: I looked only at the jsonl's last line): dark
+  0.387, 0.114, 0.322; +60 took 15 h of the machine, so +240 is about 2026-12-17 morning, not 12-20 as I told Kris
+  (corrected to him). Lesson: read every life's log at each tick, not the shared jsonl's last line.

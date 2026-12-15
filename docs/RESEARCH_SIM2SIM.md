@@ -126,3 +126,13 @@ Python's hash seed fixed (out/tmp/sheet_check5.log).
 Adult 110, Isaac against the script's MuJoCo row: both senses 0.387 / 0.392, ears off 0.157 / 0.151, camera dark
 0.364 / 0.364, control 0.063 / 0.063; eye map slope 1.01 / 1.01, reflex 0.92 / 0.92, height error 10.9 / 10.2
 degrees. 76,800 pictures, the GPU at 62 C at its hottest, no wait. About an hour a head: the ten whole near 21:30.
+
+### Five adults, not ten (Kris, 2026-12-15 17:16: "podemos hacer 5 cabezas para isaac sim nomas, sobretodo si es consistente")
+
+The examination ends after its fifth adult (std5_s114, now running): `organic-isaac-stop5` (out/tmp/isaac_stop5.sh)
+stops `organic-s2s-isaac` by name once s114's last line is written. *Section 2's statements set for five, before
+s114 is read* (the proportions kept, rounded to the stricter side): (2) dark and control within 0.02 of the MuJoCo
+row in five of five; (3) both senses 0.30 or more in at least four of five, and within 0.08 of the MuJoCo row in at
+least four of five; (4) ears off within 0.05 in at least four of five. Four adults are whole and meet all four
+(read on the way, not counted until five). The reverse direction (adults raised in Isaac, examined in MuJoCo) is
+left out of paper 1 (said in its limits).

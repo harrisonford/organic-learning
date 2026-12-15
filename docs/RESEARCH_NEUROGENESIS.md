@@ -1354,3 +1354,8 @@ figure stands on few rests (one to four). The paper's sentence is brought to the
 
 *Kris's decision (16:03, 2026-12-15):* paper 1 closes with the 10,548-unit heads at **+240** (statements 2 and 3 of
 section 7 are read there for the paper; the lives go on toward 960 for a later update).
+
+*The 10,548-unit heads at +60 (whole 11:55 to 12:00, read 17:16; out/bench/orient_big_on.jsonl):* in the dark s30
+**0.387**, s32 **0.322**, s31 0.114 (its sound map not yet turned the eye's way: r -0.06 from the eye). Two of three
+orient one hour after their first. Sixty minutes took 14.5 to 15.9 h of the machine, far less than the first hour
+(48 h); at that pace +240 is some 45 h away (about 2026-12-17 morning), not the five days I told Kris at 15:59.
