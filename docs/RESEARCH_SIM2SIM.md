@@ -120,3 +120,9 @@ forward: enough to move a lit examination's score in the third decimal (the life
 script's 0.381 is larger than anything shown here and stays open, with this as its first shown mechanism).
 Whether it is the GPU's drawing or an order of iteration in our own code is asked by one more pair with
 Python's hash seed fixed (out/tmp/sheet_check5.log).
+
+### Isaac's rows begin (2026-12-15 12:51; `organic-s2s-isaac` started 11:31; out/tmp/read_s2s_isaac.py; read at ten)
+
+Adult 110, Isaac against the script's MuJoCo row: both senses 0.387 / 0.392, ears off 0.157 / 0.151, camera dark
+0.364 / 0.364, control 0.063 / 0.063; eye map slope 1.01 / 1.01, reflex 0.92 / 0.92, height error 10.9 / 10.2
+degrees. 76,800 pictures, the GPU at 62 C at its hottest, no wait. About an hour a head: the ten whole near 21:30.

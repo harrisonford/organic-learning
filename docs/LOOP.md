@@ -7398,3 +7398,6 @@ Still Kris's own:
   another; first row std5_s110 both senses 0.387); 6.1 GB for it, 4.7 GB available, GPU 58 C (isaac_room.py waits
   above 85 C and records the hottest). The gym launcher starts nothing while it runs. Two ten-hour PPO runs whole
   (s110: dark 0.343 measure, 0.285 distance; both senses 0.573 with the distance), read at six.
+- 2026-12-15 12:51 Healthy, 4.6 GB available (Isaac 6.1 GB), GPU 58 to 62 C. Isaac's first adult whole: std5_s110 in Isaac
+  0.387 / 0.157 / 0.364 / 0.063 against its MuJoCo row 0.392 / 0.151 / 0.364 / 0.063 (read at ten; ten whole near
+  21:30). Reader: out/tmp/read_s2s_isaac.py. Nothing else starts while Isaac runs.
