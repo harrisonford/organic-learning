@@ -1804,3 +1804,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   a strong point. **Not to be said:** that the result does not hang on the day's length. Can be said, with the
   numbers: at the standard day the growing head is level with its twin at +240 (ten of ten); at half the day
   two of three are not. The day at double is read at +240.
+- 2026-12-14 22:11 **The head of 10,548 units after the hour (RESEARCH_NEUROGENESIS section 7, statement 1 fails).** Born
+  whole, after the standard hour: dark 0.171, 0.314, 0.191 against controls 0.118, 0.095, 0.102; one of three
+  orients. Stated: all three at their control, as the 2,740 and 6,004-unit heads were. In the paper's size table
+  with a sentence. **Not to be said:** that the largest head is better than the 6,004 one (three lives, one
+  examination each), or anything of what it learns living on (some 20 days of machine to 960 minutes more).
+  Can be said: the size ladder's "larger is worse with the same childhood" holds at 2,740 and 6,004 and not
+  beyond them. D: the half day ends at one of three; the day at double's first head holds and grows all 160 sites.

@@ -1097,3 +1097,37 @@ where the eye sits in its orbit through one examination, against s111 and two st
   stops being called to turn. Why it is unlearned when births stop is not found; what the sound map learns from
   is what the eye sees changing while a sound is heard, through the sites that exist (44 here, 118 to 120 in the
   twins), and s111 has 44 too and keeps its map. Left open with this order of events.
+
+### Read on the way (22:11, 2026-12-14)
+
+*Section 7, statement 1 read (the 10,548-unit head born whole, after the standard hour; out/bench/orient_gaze_size4_128x80_d256_s*.log):*
+
+| life | born | lived with eyes, tested with eyes | both senses | ears off | camera dark | control | eye's map slope | sound map r |
+|---|---|---|---|---|---|---|---|---|
+| s30 | 0.127 | 0.154 | 0.189 | 0.134 | **0.171** | 0.118 | 0.40 | 0.38 |
+| s31 | 0.134 | 0.144 | 0.287 | 0.146 | **0.314** | 0.095 | 0.40 | 0.61 |
+| s32 | 0.190 | 0.127 | 0.219 | 0.221 | **0.191** | 0.102 | 0.39 | 0.48 |
+
+Stated: under 0.15 in the dark in three of three. **It fails: none is under 0.15.** One life orients (s31, 3.3
+times its control), one is near twice its control (s32, 1.9 times), one a little above (s30, 1.4 times). The
+2,740 and 6,004-unit heads were at their controls in all three lives after the same hour (0.12 to 0.17 against
+0.08 to 0.12), so the largest head is not the worst after the hour, though its eye's map is the least
+calibrated (slope 0.39 to 0.40, against 0.49 to 0.51 at 2,740). Three lives, one examination each: an order,
+not a law. Its numbers: 10,240 sites, 256 direction cells, 52 others = 10,548 units; 81,700 learned connections
+(the sound map 256 x 239 = 61,184, the eye's map 20,480, 36 others; out/tmp/count_conn.py). The hour took the
+machine some 48 hours a life (eyes alone 16 to 18 h, eyes and ears 30 h, at Nice=19 beside everything). At that
+pace living on to 960 minutes more is some 20 days; they go on (patience). Statements 2 and 3 are read there.
+
+*The 6,004-unit heads living on a second time (`organic-big-on96`), against the first time:* s30 0.082, 0.104 at
++60, +120 (first time 0.068, 0.103); s31 0.407, 0.421 (first 0.078, 0.173); s32 0.467, 0.483 (first 0.452, 0.460).
+Two of three follow their first time; s31 learned an hour sooner this time. Two lives of one kept head are two
+draws, not replays, as known. Read at +240 against 0.36, 0.44, 0.47.
+
+*D, the day at half, the third head:* `ng2_day150_s111` at +240 0.344 (control 0.059) against its twin's 0.351:
+it holds, with 44 sites living (20 born, none dead; the band 16 + 16 and 6 + 6 beside it). D at the half day is
+one of three. *The day at double, the first at +240:* `ng2_day600_s110` 0.376 (twin 0.381): it holds, and its
+whole map has grown, **160 of 160 sites living** (180 born, 44 dead); s111 and s112 at +120 have 150 and 128 of
+160 whole (out/tmp/read_d_2208.log). So the day sets how far the map grows past the band: at half 40 to 44
+sites, at the standard day 118 to 120, at double all 160. Read at +240 for all three.
+
+*The camera examination:* seven twins of ten whole (std5_s110..116); read at ten.

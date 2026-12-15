@@ -559,6 +559,7 @@ among them). The other sizes have three lives each:
 | 640 (32 x 20) | 64 | 756 | 5,156 | 0.37 (0.17-0.47) / 0.08 (0.06-0.10) | 10 of 10 |
 | 2,560 (64 x 40) | 128 | 2,740 | 20,388 | 0.12 / 0.09, 0.14 / 0.12, 0.16 / 0.09 (three lives) | 0 of 3 |
 | 5,760 (96 x 60) | 192 | 6,004 | 45,924 | 0.14 / 0.11, 0.15 / 0.09, 0.17 / 0.08 (three lives) | 0 of 3 |
+| 10,240 (128 x 80) | 256 | 10,548 | 81,700 | 0.17 / 0.12, 0.31 / 0.10, 0.19 / 0.10 (three lives) | 1 of 3 |
 | 8 (4 x 2) | 16 | 76 | 164 | 0.07 / 0.09, 0.13 / 0.08, 0.12 / 0.12 | 0 of 3 |
 | 40 (8 x 5) | 4 | 96 | 176 | 0.16 / 0.09, 0.07 / 0.08, 0.29 / 0.09 | 1 of 3, 1 weakly |
 | 24 (6 x 4) | 16 | 92 | 260 | 0.34 / 0.09, 0.24 / 0.08, 0.37 / 0.07 | 3 of 3 |
@@ -573,7 +574,9 @@ size, we had first written that the ability was complete by 108 units, at 0.39. 
 little lower. They also showed how far one life can lie from another: at every size from 84 up, one of the ten lives
 is low, and at five sizes it is the same life, the poor childhood of section 3.) With 2,740 units and with 6,004 units
 the head is back at the level of its control, in all three lives at each size. We had stated that it would be level
-with the smaller heads; on the head of draft 1 it was. The smaller of these two heads ends its hour with its eye half
+with the smaller heads; on the head of draft 1 it was. With 10,548 units (128 x 80 sites) it is not quite: one life
+of three orients after the hour (0.31, control 0.10), and the other two are a little above their controls (0.17
+and 0.19, against 0.12 and 0.10). We had stated that all three would be at their control. The smaller of these two heads ends its hour with its eye half
 calibrated (its map asks for 0.49 to 0.51 of the turn). Yet this is not what holds it back. When the classical
 controller's hearing drives this head's own learned body, the score in the dark is 0.32, 0.32 and 0.42. The head's own
 hearing scores 0.12 to 0.16 on any body. What is unfinished after the hour is its sound map, which has 119 columns of
@@ -584,8 +587,9 @@ longer life alone would not be enough. The three heads of 6,004 units, living lo
 and 0.45 after another hour, 0.10, 0.17 and 0.46 after two more hours, and **0.36, 0.44 and 0.47 after four**
 (controls 0.09 and 0.10). Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
 largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
-about three hours at 2,740 units and five at 6,004, against one hour). With the same childhood, the larger head is the
-worse head. Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
+about three hours at 2,740 units and five at 6,004, against one hour). With the same childhood, the heads of 2,740 and
+6,004 units are worse than the smaller heads; the head of 10,548 units is not worse than these two. Whether it
+learns with a longer life is not known yet (its three lives are living on). Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
 ears have. When we vary them one at a time (the last four rows), they fail in different ways. A coarse map (4 x 2)
 does not turn toward sound, whatever its ears. With 16 direction cells it stays at its control, as it does with 4. It
 makes almost no saccades triggered by sound (0.03 to 0.29 a second, where the other heads make 1.5). A map that is

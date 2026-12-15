@@ -7308,3 +7308,10 @@ Still Kris's own:
   counts the unborn and is not the map's for a growing head); the quiet eyes sit near the middle, not at the
   edge; the ears' map is unlearned first (s110 r 0.54 to 0.08 at +60), then saccades stop. Cause open. The
   paper's paragraph on birth and death now says the result hangs on the day, with the numbers.
+- 2026-12-14 22:11 Healthy, 3.5 GB available, 31 units. **Section 7 read: the 10,548-unit head is not at its control after
+  the hour** (dark 0.171, 0.314, 0.191; controls 0.118, 0.095, 0.102; stated under 0.15 in three; one orients);
+  48 h of machine a life for the hour, so 960 minutes more is some 20 days; they go on. The 6,004-unit heads'
+  second living-on at +120: two follow the first time, s31 learned an hour sooner. D: `day150_s111` holds at +240
+  (0.344, twin 0.351; one of three at half); `day600_s110` holds (0.376, twin 0.381) and has grown all 160 sites
+  (half day 40 to 44, standard 118 to 120). Paper: the 10,548 row and two sentences in the size section;
+  PUBLISH entry. Camera examination 7 of 10 twins; real rooms 7 of 10; the PPO run waits for 4.2 GB (3.2 now).
