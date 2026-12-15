@@ -334,3 +334,26 @@ the cores idle, so the gym runs left go beside it: `organic-gym-go8` (out/tmp/gy
 replaces go6 and go7 (stopped by name; nothing started since 09:52). While Isaac runs, a gym run starts only at
 4.0 GB available and with fewer than two going (Isaac at its cap would still leave 2 GB); after it, at 4.2 GB and
 fewer than four. The four ten-hour runs left first (the first, measure s111, at 12:52), then section 5's six.
+
+### Section 3's ten-hour runs read whole (16:52, 2026-12-15; out/bench/gym_rl.jsonl)
+
+| agent (ten hours) | both senses | ears off | camera dark | control | neck in the dark / ears off, deg/min | on the talker in its life | the same kind after one hour: dark / both |
+|---|---|---|---|---|---|---|---|
+| PPO measure s110 | 0.351 | 0.087 | **0.343** | 0.081 | 2,258 / 2,619 | 0.37 | 0.431 / 0.409 |
+| PPO measure s111 | 0.509 | 0.120 | **0.433** | 0.078 | 2,880 / 251 | 0.39 | 0.416 / 0.331 |
+| PPO measure s112 | 0.483 | 0.095 | **0.408** | 0.063 | 2,611 / 1,144 | 0.41 | 0.467 / 0.290 |
+| PPO distance s110 | 0.573 | 0.070 | **0.285** | 0.083 | 3,161 / 225 | 0.40 | 0.323 / 0.357 |
+| PPO distance s111 | 0.519 | 0.078 | **0.415** | 0.088 | 2,893 / 664 | 0.43 | 0.402 / 0.295 |
+| PPO distance s112 | 0.547 | 0.087 | **0.483** | 0.069 | 2,865 / 1,679 | 0.44 | 0.376 / 0.397 |
+
+**Statement 3** (with ten hours at least one kind at 0.30 or more in the dark in two seeds of three, none over the
+oracle): **holds** (the measure in three of three, the distance in two; the best row, 0.573 with both senses, is
+under the oracle's lowest room, 0.58). Statement 4 holds on all six (controls 0.063 to 0.088).
+*Read beside:* in the dark ten hours change little (median 0.41 after one hour and after ten); **with both senses
+they climb** (0.29 to 0.41 after one hour, 0.35 to 0.57 after ten; above the dark in six of six): given ten hours and
+a reward at every step the agents learn to use sight with hearing, where the head born whole with these seeds scores
+0.37, 0.41 and 0.46 with both senses after its hour. By sight alone they stay at a random agent's level (0.07 to
+0.12). Their neck travels more in the dark than after one hour (2,258 to 3,161 degrees a minute, against 1,089 to
+1,756; the head of seed 110: 774). Each ten hours took 93 to 99 minutes of the machine.
+*For the paper:* PPO given a reward at every step for ten hours is level with the head in the dark and above it with
+both senses (0.48 to 0.57 in five runs of six against the head's 0.37 to 0.46); the head has one hour and no reward.

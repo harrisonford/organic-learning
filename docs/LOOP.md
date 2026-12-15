@@ -7418,3 +7418,7 @@ Still Kris's own:
   0.456 / 0.167 / 0.447 / 0.062). All six ten-hour PPO runs started (s112 pair living); section 5's six next.
 - 2026-12-15 16:03 **Kris decided: paper 1 closes with the 10,548-unit heads at +240** (Decisions, above). Answered his
   question on the paper's state (15:59): what is in, what runs, the decision.
+- 2026-12-15 16:52 Healthy, 3.8 GB available, GPU 59 C. **Gymnasium's six ten-hour runs read: statement 3 holds** (dark
+  0.29 to 0.48, median 0.41 as after one hour; both senses up to 0.35 to 0.57, above the head's 0.37 to 0.46 on
+  these seeds). Into the draft. Section 5's long swap runs begun (measure and distance s110, 16:24 and 16:40). Isaac 4
+  of 10 (s113 0.450 / 0.143 / 0.427 / 0.079 against MuJoCo 0.468 / 0.145 / 0.427 / 0.079).

@@ -1860,3 +1860,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
 - 2026-12-15 16:03 **Kris: paper 1 closes with the 10,548-unit heads at +240** (some five days at the hour's pace, about
   2026-12-20). Then every result is in: Isaac (ten adults, about 01:00 tonight), Gymnasium (ten-hour runs today, the
   twelve-hour swap with reward tonight), the 10,548-unit heads at +240. Then the Google Doc in one pass and Kris told.
+- 2026-12-15 16:52 **Gymnasium's ten-hour runs (RESEARCH_GYM section 3): statement 3 holds.** In the dark PPO is where it
+  was after one hour (median 0.41); with both senses it climbs to 0.35 to 0.57, above the head's lives of these seeds
+  (0.37 to 0.46). In the draft. **Not to be said:** that the head is better than PPO; to be said: what each is given
+  (ten hours and a reward at every step against one hour and none).

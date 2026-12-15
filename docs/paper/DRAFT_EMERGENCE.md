@@ -504,13 +504,17 @@ hours took three hours of the machine. By sight alone every agent is at a random
 head's lives of these seeds 0.13 to 0.22). In the dark the PPO agents move the neck 1,100 to 1,760 degrees a minute,
 the head of seed 110 774; nothing in either is rewarded or punished for moving. So a standard agent learns this in
 the same hour when it is told at every step whether it is looking at the talker; the head learns it with no reward.
-We then swapped the ears of the six PPO agents and let each live on for two hours in rooms it had not lived in,
+With ten hours of life (the two rewards, the same three seeds), PPO in the dark is where it was after one hour
+(median 0.41), but with both senses it climbs to 0.35 to 0.57 (0.48 to 0.57 in five runs of six), above the head's
+lives of these seeds after their hour (0.37, 0.41 and 0.46): given a reward at every step for ten hours it learns to
+use sight together with hearing. By sight alone it stays at a random agent's level (0.07 to 0.12), and its neck
+travels 2,260 to 3,160 degrees a minute in the dark. We then swapped the ears of the six PPO agents and let each live on for two hours in rooms it had not lived in,
 learning as before, once with its reward and once with the reward taken away (zero at every step). Frozen, every
 agent looks away from the talker, as the head does (0.00 to 0.02, controls 0.08 to 0.10). Without its reward it stays
 away for the two hours in six of six (0.01 to 0.04, each under its control at every examination). With its reward it
 is still far from orienting after two hours in six of six (0.02 to 0.11; one above its control). The head, with no
 reward, is back at 0.36 to 0.42 by then in all ten lives. How long the agent needs with its reward is being
-measured (twelve hours), as is what ten hours of life give from birth.
+measured (twelve hours).
 
 **Compared with published systems.** Most published work reports an error in degrees toward a still or single source,
 not the time on a talking target among several targets that walk. The contrast is therefore one of kind (what is
