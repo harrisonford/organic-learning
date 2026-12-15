@@ -7373,3 +7373,6 @@ Still Kris's own:
   the ten left, then the ten-hour runs. Two swap runs right and running: without reward s110 stays looking away
   (0.005 to 0.012 at 10 to 60 minutes; control 0.09). Isaac waits for 9.0 GB. Lesson kept: in launcher scripts,
   every helper's variables are `local`, and a launcher is dry-run (its unit names printed) before it is started.
+- 2026-12-15 07:28 Healthy, 6.9 GB available, four swap runs living (load 10.6 on 16 cores). Two swap runs whole, no reward:
+  under their control at every age (s110 0.006, s111 0.044 at 120 minutes). On the way: with the reward kept, s110
+  still looks away at 60 minutes (0.006). Isaac waits for 9.0 GB; the 6,004-unit heads live on toward +240.

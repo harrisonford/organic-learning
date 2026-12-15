@@ -261,3 +261,16 @@ under go5's rules; the first, `measure-s110-keep`, at 06:26.
 *On the way (not read):* `ppo_measure_s110` with the reward taken away, in the dark with the ears swapped: frozen
 0.007 (control 0.090), at 10 minutes 0.009, 30 minutes 0.012, 60 minutes 0.005; its neck's travel rises from 1,761 to
 2,330 degrees a minute. `ppo_measure_s111`, no reward: frozen 0.016 (control 0.096), 10 minutes 0.025.
+
+*Two swap runs whole, the reward taken away (07:28; out/bench/gym_swap.jsonl; read at twelve).* In the dark with the
+ears swapped (control in brackets):
+
+| agent, no reward | frozen | 10 min | 30 min | 60 min | 120 min | on the talker in its swapped life |
+|---|---|---|---|---|---|---|
+| ppo_measure_s110 | 0.007 (0.090) | 0.009 | 0.012 | 0.005 | **0.006** (0.088) | 0.019 |
+| ppo_measure_s111 | 0.016 (0.096) | 0.025 | 0.026 | 0.034 | **0.044** (0.123) | 0.051 |
+
+Both under their control at every age; s111 creeps up (0.016 to 0.044) without reaching its control. Neck in the
+dark 1,761 to 2,330 (s110) and 1,066 to 1,305 (s111) degrees a minute. On the way, the reward kept:
+`ppo_measure_s110` at 60 minutes 0.006 (frozen 0.007), `ppo_distance_s110` at 30 minutes 0.009: no sign yet of
+re-mapping with the reward either.
