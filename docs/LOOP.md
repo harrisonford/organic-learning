@@ -7384,3 +7384,8 @@ Still Kris's own:
 - 2026-12-15 09:29 Healthy, 6.9 GB available, four swap runs living, the last one to start. Seven of twelve whole (read at
   twelve): no reward, four of four under their control at 120 minutes (0.006 to 0.044); the reward kept, 0.021, 0.107,
   0.109 at 120 minutes (controls 0.08 to 0.12). Isaac waits for 9.0 GB; the 6,004-unit heads live on toward +240.
+- 2026-12-15 10:29 Healthy, 7.6 GB available. **The 6,004-unit heads' second living-on whole at +240**: 0.395, 0.417, 0.475
+  (controls 0.07 to 0.10; first time 0.36, 0.44, 0.47: the same life, within 0.035). In the paper's size section.
+  Smoothness exam on the three +240 heads started (`organic-smooth-240`). Their memory is free, but Isaac (9.0 GB)
+  now waits for the two ten-hour PPO runs started 09:42 and 09:52 (the gym launcher's guard stops new starts; the
+  two last swap runs end within the hour). Swap runs: ten of twelve whole.

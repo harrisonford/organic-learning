@@ -1324,3 +1324,17 @@ By sight alone the rules-2 heads are above the rules-1 heads of the same seed in
 whole (72 to 125 sites against 44 to 50). Sight alone is low for every head in this room, so the measure says little
 about what the larger map adds. Driven saccades with the ears off 0.35 to 0.52 a second (with both senses 1.72 to 1.84).
 The paper's birth-and-death paragraph has the camera on rules 2.
+
+### The 6,004-unit heads' second living-on read at +240 (10:29, 2026-12-15; out/bench/orient_big_on.jsonl)
+
+| head | +60 | +120 | +240 (control) | first time at +240 | eye map slope at +240 | sound map r at +240 |
+|---|---|---|---|---|---|---|
+| s30 | 0.082 | 0.104 | **0.395** (0.102) | 0.36 | 0.69 | 0.62 |
+| s31 | 0.407 | 0.421 | **0.417** (0.089) | 0.44 | 0.69 | 0.72 |
+| s32 | 0.467 | 0.483 | **0.475** (0.072) | 0.47 | 0.70 | 0.67 |
+
+*The check that this is the same life* (the dark at +240 near the first time's 0.36, 0.44, 0.47): **holds**, every
+head within 0.035. All three orient at +240 both times; s31 got there an hour sooner the second time, s30 only at
++240 both times. The three units ended 09:43 to 10:13 with their heads kept (`*_on240_adult.pkl`). The smoothness
+exam runs on them now (`organic-smooth-240`, out/tmp/smooth_240.sh): statement 3 read on three grown heads where
+it had two; I expect it to hold on all three (error at rest above 4 degrees, three or more saccades to 5 degrees).

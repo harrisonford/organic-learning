@@ -607,7 +607,9 @@ bearing and 128 cells and must be taught in the same thirty minutes. When the sa
 more hours (their control is 0.08 to 0.09). The hour was too short; the head was not the problem. We had stated that a
 longer life alone would not be enough. The three heads of 6,004 units, living longer in the same way, score 0.07, 0.08
 and 0.45 after another hour, 0.10, 0.17 and 0.46 after two more hours, and **0.36, 0.44 and 0.47 after four**
-(controls 0.09 and 0.10). Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
+(controls 0.09 and 0.10). Living on a second time from the same kept heads, in the same rooms, they score 0.40, 0.42
+and 0.48 after four hours (controls 0.07 to 0.10); the second of them learned an hour sooner this time (0.41 after
+one hour, against 0.08), the first again only after four. Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
 largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
 about three hours at 2,740 units and five at 6,004, against one hour). Grown, the larger head is not finer. Once the gaze rests on a talker in the
 dark, it is 6.5 and 7.4 degrees off in the two grown heads of 6,004 units, which need four and three saccades to come
