@@ -1290,3 +1290,17 @@ standard head's five adults (psz244 s6 to s10, born whole) in the exam rooms of 
 `psz244_s<k>_adult` with seed 30 to 32. *Stated*: their median share within 15 degrees in the dark is under 0.65
 (their own rooms gave 0.47 to 0.55). If it is 0.70 or more, the rooms, not the size, made the large heads reach more
 often, and the sentence goes.
+
+### The rooms' control, read (04:17, 2026-12-15; rows psz244_s6..10_adult with seeds 30 to 32)
+
+The standard head's five adults in the rooms of seeds 30, 31, 32, camera dark: within 15 degrees median **0.65**
+(room 30: 0.59 to 0.71; room 31: 0.59 to 0.68; room 32: 0.47 to 0.69); error at rest 3.4 to 7.2 degrees (ten rests
+of fifteen exams); saccades to come within 5 degrees 3.5 to 6. *Stated under 0.65*: **fails, at 0.65**; not the
+0.70 that would put it all on the rooms. Most of the gap I read at 03:14 (0.73, 0.74 against 0.47 to 0.60) was the
+rooms; in their own rooms the grown 6,004-unit heads are 0.05 and 0.04 above the best standard adult (0.74 against
+0.68 in room 31, 0.73 against 0.69 in room 32). On two heads that is not a claim: the paper says "a little more
+often, on two heads". *Statement 3 stands* in the same rooms (the standard head rests as far off and needs as many
+saccades). The 10,548-unit adults as kept (read beside, not grown): s31 (the one that orients) dark 0.26, within 15
+degrees 0.49, error at rest 11.0 on two rests, five saccades; s30 and s32 0.29 and 0.35 within 15. The paper's size
+section has the result (fineness not changed by size; sites six times closer, motors the same; the cause expected,
+not tested).

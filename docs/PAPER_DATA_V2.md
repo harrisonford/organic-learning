@@ -673,3 +673,15 @@ of three; mean dark 0.353.
 its twin without the joint 0.380), both senses 0.427, range 23.1. On the eight: dark above twice its control in
 six (seeds 3 and 6 not), so statement 1 needs seeds 8 and 9 both; within 0.10 of its twin in six, statement 2
 needs one of the two; mean dark 0.364 against the twins' 0.330.
+
+*Real rooms on the pain-on head, read whole (04:17, 2026-12-15; ten of ten; out/tmp/read_real5.py).* Seed 8: dark **0.071
+against its control 0.063** (its twin 0.365; born 0.249), both senses 0.084, range 23.7: does not orient. Seed 9:
+dark 0.357 (control 0.090; twin 0.307), range 23.5. On the ten: dark 0.451, 0.449, 0.368, 0.231, 0.432, 0.384,
+0.158, 0.435, 0.071, 0.357 (mean **0.334**; controls 0.047 to 0.154, mean 0.088; both senses mean 0.331).
+(1) above its control in ten and above twice it in seven: **holds as worded**, though two of the ten (seeds 6 and 8)
+are at their control in substance (by 0.004 and 0.008). (2) mean within 0.05 of 0.33 (**0.334, holds**) and within
+0.10 of its twin in seven of ten (**seven, holds**: seeds 2, 6, 8 not). (3) the two weak seeds stay under 0.25:
+**fails** (seed 2 at 0.368; seed 3 0.231 holds). (4) the range: 19.8 to 23.8 (simulated room: 24). *What it says*:
+the mean is the same, the poor lives are other lives (two strong ones on the fixed range, 6 and 8, do not orient;
+one weak one, 2, is strong): two or three lives in ten learn poorly in real rooms, and which ones changes with the
+head, so the weakness is a life's, not its recordings'. In the paper (section 3, after the real rooms).

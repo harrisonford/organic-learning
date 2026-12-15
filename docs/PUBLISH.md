@@ -1826,3 +1826,17 @@ organic learner behaves and what each part does, measured honestly, not a score.
   head's level in an hour, **given a reward the head never has**. **Not to be said:** that the head learns faster
   or better than a standard agent. SAC and the ten-hour runs to come. Camera examination of the growing head:
   (a) and (b) hold at ten.
+- 2026-12-15 04:17 **SAC's six whole (RESEARCH_GYM): none orients by ear in the hour** (dark 0.07 to 0.21, controls 0.08
+  to 0.13); PPO six of six. Can be said: with the examination's own measure as reward, one standard algorithm
+  (PPO) reaches the head's level in the hour and another (SAC, library settings) does not. **Not to be said:** that
+  rewarded agents fail at this task, or that SAC cannot learn it (no settings were tuned and the ten-hour runs
+  are PPO's, by the rule set before).
+- 2026-12-15 04:17 **Fineness at 6,004 units (RESEARCH_NEUROGENESIS, section 7 statement 3 and the rooms' control).**
+  Grown, the large head rests on a talker 6.5 and 7.4 degrees off with three to four saccades, as the standard
+  head in the same rooms (3.4 to 7.2, 3.5 to 6). **Not to be said:** that more cells make the gaze finer or
+  smoother, or that the large head reaches the talker more often (0.74, 0.73 against at most 0.69 in the same
+  rooms, two heads, few rests); the motors as the cause is expected, not tested.
+- 2026-12-15 04:17 **Real rooms on the head that learns its range, ten of ten (PAPER_DATA_V2).** Mean dark 0.334 (as
+  before, 0.33); seven of ten above twice their control; two do not orient (seeds 6 and 8, strong before), seed 2
+  (weak before) is strong. **Not to be said:** that the real-room ability is in every life, or that a weak life is
+  explained by its recordings or its site mix.

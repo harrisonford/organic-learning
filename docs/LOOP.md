@@ -7347,3 +7347,11 @@ Still Kris's own:
   their rooms differ, so `organic-smooth-rooms` puts the standard head's five adults in those rooms (stated: under
   0.65). **SAC's first run whole**: `sac_measure_s110` does not orient by ear (dark 0.090, control 0.081). Camera exam
   rules 2: four heads of ten. Paper sentence on fineness waits for the rooms' control.
+- 2026-12-15 04:17 Healthy, 8.7 GB available (the real-room life and the twelve gym runs ended). **Real rooms whole on the
+  pain-on head**: mean dark 0.334, seven of ten above twice their control (statements 1, 2 hold; 3 fails: seed 2
+  strong now; seeds 6 and 8 do not orient). **SAC's six whole: none orients in the hour** (statement 2 fails;
+  statement 4 holds on all twelve). **The rooms' control for fineness**: the standard head reaches 0.65 in those
+  rooms (stated under 0.65: fails at it); the large head is not finer and reaches only a little more often (two
+  heads). Paper: real rooms paragraph, fineness sentences, limits; three PUBLISH entries. **Isaac goes first**:
+  `organic-s2s-go2` (9.5 GB) stopped by name and replaced by `organic-s2s-go3` (9.0 GB: the instance's 6.8 + 2
+  free + 0.2); the six ten-hour PPO runs (statement 3's two best kinds) wait for it in `organic-gym-go3`.

@@ -209,7 +209,7 @@ The standard head feels its neck's joint and learns from it how far the eye goes
 below, and the ten further lives of the ear swap, come from that head. The other numbers of this section, and those of
 sections 5 and 6, were measured on the same head with the range held at 15 degrees (the standard head until
 2026-12-12; section 7 describes how we arrived at it). Where both heads lived the same lives they score alike (section
-6, pain), and the sizes, the real rooms and the second renderer are being run again on the head that learns its range. The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
+6, pain), the real rooms have been run again on the head that learns its range (below), and the sizes and the second renderer are being run again. The measure is the share of the time a target is talking during which the gaze (neck plus eye) is within 15
 degrees of the talking target's bearing. This measure covers bearing only. We report separately how far the gaze is
 from the talking target in height.
 
@@ -412,6 +412,14 @@ that also lived forty more stays at 0.47. We do not know why these two lives lea
 two sites. Each weak life lived in 16 recordings of 40 from the second site, and the other eight lives in 12 to 21, so
 the mix of sites does not explain it.
 
+The same ten lives, in the same recordings, were run again on the head that learns its range (the standard head). In
+the dark they score **0.45, 0.45, 0.37, 0.23, 0.43, 0.38, 0.16, 0.44, 0.07 and 0.36, against controls of 0.05 to
+0.15** (mean 0.33, as before). All ten are above their control and seven above twice it. Two do not orient by ear
+(0.16 against 0.15, and 0.07 against 0.06), and one is weak (0.23 against 0.13). The poor lives are not the same ones
+as before. Of the two weak lives on the head with the fixed range, one is now strong (0.37) and the other is still
+weak. Two lives that were strong (0.31 and 0.37) now do not orient. So in real rooms two or three lives in ten learn
+poorly, and which ones changes with the head. The range the head learns ends at 20 to 24 degrees.
+
 **From one simulator to the other (being run).** In the three lives above, a head *lived* in the room that Isaac Sim
 draws. The harder test carries a head across: the ten adults of the standard head, raised in the room MuJoCo draws,
 are examined with learning switched off in the same rooms as Isaac Sim draws them, and later the other way round.
@@ -533,7 +541,7 @@ We test the result against the three conditions of section 1:
 | a sense never had | raised blind, raised deaf | as expected when one sense is missing from birth: raised blind, the head learns only the neck's gain; raised deaf, it learns the body and no sound map (in all ten lives of each) |
 | the body changed | ten bodies never met | nine of ten, ten lives each; one plugged ear is absorbed only with timing cells (three of three lives; with level differences alone none of three is fully back in two hours) |
 | another renderer | Isaac Sim | lived in: in all three lives (0.37, 0.40, 0.47 against 0.09-0.11); raised in one renderer and examined in the other: being run |
-| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all ten lives are above their control and eight are above twice it (0.15 to 0.45, mean 0.33, against 0.04-0.14); two lives are weak (the heads, not their test recordings); the robot is next |
+| the real world | recordings of real rooms; then a real pan-tilt neck with a camera and two microphones | recordings: all ten lives are above their control and eight are above twice it (0.15 to 0.45, mean 0.33, against 0.04-0.14); two lives are weak (the heads, not their test recordings); on the head that learns its range seven of ten are above twice their control (mean 0.33), and the poor lives are other ones; the robot is next |
 
 What this result is not. The strategy of orienting (a map, competition, saccades, sight teaching sound) is designed,
 modelled on the superior colliculus. The posture reflexes and the shift of the sound map with eye position are
@@ -587,7 +595,15 @@ longer life alone would not be enough. The three heads of 6,004 units, living lo
 and 0.45 after another hour, 0.10, 0.17 and 0.46 after two more hours, and **0.36, 0.44 and 0.47 after four**
 (controls 0.09 and 0.10). Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
 largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
-about three hours at 2,740 units and five at 6,004, against one hour). With the same childhood, the heads of 2,740 and
+about three hours at 2,740 units and five at 6,004, against one hour). Grown, the larger head is not finer. Once the gaze rests on a talker in the
+dark, it is 6.5 and 7.4 degrees off in the two grown heads of 6,004 units, which need four and three saccades to come
+within 5 degrees. The standard head's five adults, examined in the same rooms, rest 3.4 to 7.2 degrees off and need 3.5
+to 6 saccades. (Born whole, the heads from 172 to 756 units rest 6.7 to 7.4 degrees off and need four to five
+saccades.) The grown large heads come within 15 degrees of a new talker a little more often than the standard head in
+the same rooms (0.74 and 0.73, against 0.47 to 0.69), on two heads. Each of these figures stands on few rests, because
+the talkers take turns quickly. The large head's sites are six times closer together (0.6 degrees against 3.75), but
+its eye and neck have the same motor units and the same noise. We expect that this is what sets how fine the gaze is,
+but we have not tested it. With the same childhood, the heads of 2,740 and
 6,004 units are worse than the smaller heads; the head of 10,548 units is not worse than these two. Whether it
 learns with a longer life is not known yet (its three lives are living on). Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
 ears have. When we vary them one at a time (the last four rows), they fail in different ways. A coarse map (4 x 2)
@@ -840,7 +856,7 @@ gifts, not as findings.
 
 ## 8. Limits
 
-- We used one simulated room of one shape. Ten lives were examined in recordings of real rooms. Two of them are weak, and we do not know why. The real robot is not yet part of the claims.
+- We used one simulated room of one shape. Ten lives were examined in recordings of real rooms. Two or three of them learn poorly, which ones changes with the head, and we do not know why. The real robot is not yet part of the claims.
 - The measure is of bearing. In height, the gaze is 9 to 13 degrees from the talking target in the dark: a reflex brings the head near level, and the head does not aim in height at a voice.
 - The shift of the sound map with eye position, the posture reflexes and the way out of the trapping state are given.
 - A plugged ear is not absorbed with level differences alone. It is absorbed with timing cells, and those are not part of the standard head.
@@ -849,7 +865,7 @@ gifts, not as findings.
 - The fixation zone compares two sums that fall together when nothing is seen, so it can keep holding the gaze on nothing. In this room something always moves, so the problem does not show. Among prey, the zone held the gaze on nothing for up to twenty seconds. A floor under the hold (the zone holds only while it is itself active) ends this and changes none of the numbers here: in the dark, 0.39 on ten lives with the floor against 0.38 on five lives run beside them without it, and the control, the reflex and the eye's map are alike. The lives of this paper were run without the floor. The ear swap was not run with it.
 - Readaptation times are the ages at the examinations, not rates, and they are not an animal's times.
 - The orienting strategy is designed. The claim is about what calibrates and generalises inside it.
-- The sizes, the real rooms, the second renderer, the changed bodies and the comparison with controllers were measured with the neck's range held at 15 degrees. The standard head now learns that range. In the lives where both settings were run they score alike, and the sizes, the real rooms and the second renderer are being run again.
+- The sizes, the real rooms, the second renderer, the changed bodies and the comparison with controllers were measured with the neck's range held at 15 degrees. The standard head now learns that range. In the lives where both settings were run they score alike. The real rooms have been run again (the same mean; other lives are the poor ones), and the sizes and the second renderer are being run again.
 - The two simulators share our own code for the sound and for the head's movement. A head carried from one to the other meets another picture, not another body.
 - Lives last an hour or two of simulated time. Nothing here says what a month would do.
 

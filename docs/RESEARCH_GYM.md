@@ -195,3 +195,24 @@ Both senses 0.193, ears off 0.119, **dark 0.090**, control 0.081; neck in the da
 talker in its life 0.14 (PPO's same seed: 0.198); 72,031 steps in 3.1 h of the machine. SAC with the measure as
 reward has not learned to orient by ear in an hour on this seed. Statement 2 (over 0.30 in the dark in two seeds
 of three with one reward) is read at six. Statement 4 holds for this run.
+
+### SAC's six whole; the twelve read (04:17, 2026-12-15)
+
+| agent (one hour) | both senses | ears off | camera dark | control | neck in the dark, deg/min | on the talker in its life |
+|---|---|---|---|---|---|---|
+| SAC, measure, s110 / s111 / s112 | 0.193 / 0.124 / 0.124 | 0.119 / 0.121 / 0.077 | 0.090 / 0.118 / 0.211 | 0.081 / 0.121 / 0.089 | 1,596 / 711 / 1,708 | 0.14 / 0.13 / 0.12 |
+| SAC, distance, s110 / s111 / s112 | 0.223 / 0.243 / 0.222 | 0.108 / 0.131 / 0.079 | 0.074 / 0.094 / 0.137 | 0.101 / 0.131 / 0.077 | 1,279 / 1,534 / 1,673 | 0.17 / 0.20 / 0.27 |
+| PPO, measure (for comparison) | 0.409 / 0.331 / 0.290 | 0.084 / 0.075 / 0.093 | 0.431 / 0.416 / 0.467 | 0.090 / 0.096 / 0.087 | 1,727 / 1,089 / 1,756 | 0.20 / 0.20 / 0.21 |
+| PPO, distance | 0.357 / 0.295 / 0.397 | 0.077 / 0.107 / 0.090 | 0.323 / 0.402 / 0.376 | 0.075 / 0.086 / 0.087 | 1,499 / 1,577 / 1,668 | 0.18 / 0.23 / 0.24 |
+
+**Statement 2** (SAC over 0.30 in the dark in two seeds of three with one reward): **fails, none of six** (0.07 to
+0.21; the best, measure s112, 0.211 against its control 0.089, is the only SAC run above twice its control).
+**Statement 4** (every control at or under 0.15): **holds for all twelve** (0.075 to 0.131). *Read beside*: SAC with
+the distance as reward scores higher with both senses (0.22 to 0.24) than with either alone (0.08 to 0.14): it
+uses the two together and neither alone. Each SAC hour took 3.1 h of the machine (PPO 0.4 to 0.6 h).
+**Section 3's ten-hour runs, by its rule**: the two best kinds by their mean in the dark are PPO with the measure
+(0.438) and PPO with the distance (0.367): six runs, seeds 110 to 112 (`organic-gym-go3`, out/tmp/gym_go3.sh). They
+wait for the Isaac examination of the sim-to-sim study, which has waited since 2026-12-13 for memory and now goes
+first (paper 1's scope); some 7.5 h of the machine each. Statement 3 is read on them. **For the paper now**: a
+standard agent given the examination's own measure as reward learns to orient by ear in the same hour in six of
+six runs with PPO and none of six with SAC; the head does it with no reward.
