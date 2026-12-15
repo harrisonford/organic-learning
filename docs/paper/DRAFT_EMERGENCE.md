@@ -694,13 +694,27 @@ hour and then four hours more. After the hour the growing head is under its twin
 more). It reaches its twin's level about an hour later than the twin. In five hours 431 to 494 sites are born and
 about eight in ten of them die. What grows whole is the patch and the band of two rows at the eye's level, where what the
 ears call up falls (a place we set when we laid out the sound map); nothing off them is completed, because in this room sight alone rarely makes two neighbouring places active together.
-On a map sixteen times larger (64 by 40, born as a patch of 24 by 16) the band grows whole from side to side in both
-lives that have finished, and nothing off it. The result depends on a number we chose: the length of the rules' day
+On a map sixteen times larger (64 by 40, born as a patch of 24 by 16) the band grows whole from side to side in all
+three lives, and nothing off it. After four hours more the three growing heads and their three twins born whole all
+orient (in the dark 0.40, 0.37 and 0.34 against 0.41, 0.37 and 0.35). We had stated that growing would not make the
+large head sooner, since what holds it back is its sound map (section 5). After the hour two of the three growing
+heads were ahead of their twins (0.25 against 0.19, 0.28 against 0.14; the third 0.10 against 0.33), and in those
+two the sound map was further along. With three pairs this is not settled; it suggests that a map with fewer eye
+sites can teach the sound map sooner. The result depends on a number we chose: the length of the rules' day
 (the time over which a progenitor remembers its drive, a newborn's window, and the hold on neighbours). At half that
 day, births nearly stop once the band is whole (20 in five hours against 433), and in two of three lives the ears' map
 is then unlearned and the head stops turning to voices (in the dark 0.14 and 0.11 after four hours more, at the level
-of their controls, against 0.38 and 0.43 for the standard lives of the same seeds). We do not yet know why. Three
-limits. Here activity makes the cells, as in the tadpole; this
+of their controls, against 0.38 and 0.43 for the standard lives of the same seeds). We do not yet know why. At twice
+the day all three lives orient as their standard lives do (0.38, 0.39 and 0.42 after four hours more, against 0.38,
+0.35 and 0.43), and the whole map grows (160 of 160 sites). Two controls ask which rules the result needs (three
+lives each). With no death, every site born is kept, the map fills (160 of 160) and the head orients as the
+standard does (0.38, 0.39, 0.39). With births dealt out at random among the free progenitors, not where something
+happens, the band fills more slowly (after the hour 4 to 6 new living sites in its two rows, against 8 to 10), but
+the head is not behind: an hour later it is under its standard twin by 0.05 or more in one life of three, and after
+four hours more it is level (0.38, 0.35, 0.42), with more of the map grown (151 to 156 sites). So in this room the
+head orients as well whether its cells are born where something happens or anywhere, and whether the unused die or
+not; what these rules and the day decide is how much of the map grows. (The day and the two controls ran on the
+mended rules described below.) Three limits. Here activity makes the cells, as in the tadpole; this
 is not shown in the fish. Far more die than in any animal figure we found. And the animal builds most of its map
 before it has much to see (an inner programme and waves of spontaneous activity), which this head lacks. These ten
 lives ran on the first version of the rules. Two of those rules went against the sources (a kept site stopped taking

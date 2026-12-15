@@ -7315,3 +7315,11 @@ Still Kris's own:
   (0.344, twin 0.351; one of three at half); `day600_s110` holds (0.376, twin 0.381) and has grown all 160 sites
   (half day 40 to 44, standard 118 to 120). Paper: the 10,548 row and two sentences in the size section;
   PUBLISH entry. Camera examination 7 of 10 twins; real rooms 7 of 10; the PPO run waits for 4.2 GB (3.2 now).
+- 2026-12-14 23:10 Healthy, 5.5 GB available, 27 units; PPO s111 (measure, distance) running since 22:42 and 22:52.
+  **Section 11 decided: the growing map is a knob said with rigour.** C read on rules 2: no death holds (160 of
+  160 kept, dark within 0.04 of the twins); the shuffle fails (the band fills more slowly at the hour, 4 to 6 new
+  sites against 8 to 10, but the head is not behind at +60 and is level at +240). D at double holds three of
+  three (the whole map grows); D as stated fails on the half day. **Section 9 read whole:** the 64 x 40 band
+  whole in three of three, nothing off it; all six heads at 0.34 to 0.41 by +240; statement 2 fails at the hour
+  (two growing heads ahead of their twins, with their sound maps further along). Paper: the birth-and-death
+  paragraph has the day at double, the two controls and the large map's three pairs. Camera exam: 19 of 20 rows' heads.

@@ -1131,3 +1131,65 @@ whole map has grown, **160 of 160 sites living** (180 born, 44 dead); s111 and s
 sites, at the standard day 118 to 120, at double all 160. Read at +240 for all three.
 
 *The camera examination:* seven twins of ten whole (std5_s110..116); read at ten.
+
+### C and D read whole on rules 2 (23:09, 2026-12-14; out/tmp/read_cd.py, out/tmp/read_cd.log)
+
+Twins: `std7_s110..112` (rules 2), in the dark at +240 0.381, 0.351, 0.428; at +60 0.313, 0.345, 0.396.
+
+| life | the hour: new living sites in the band's rows (rows 4, 5; the patch's 12 taken off) | +60 dark | +240 dark (control) | +240 living / whole of 160 | born / died by +240 |
+|---|---|---|---|---|---|
+| std7 s110 | 10 | 0.313 | 0.381 (0.073) | 120 / 79 | 433 / 337 |
+| std7 s111 | 8 | 0.345 | 0.351 (0.063) | 148 / 125 | 395 / 271 |
+| std7 s112 | 8 | 0.396 | 0.428 (0.061) | 118 / 80 | 416 / 322 |
+| shuffle s110 | 4 | 0.364 | 0.376 (0.068) | 152 / 132 | 344 / 216 |
+| shuffle s111 | 6 | 0.338 | 0.353 (0.055) | 156 / 144 | 328 / 196 |
+| shuffle s112 | 4 | 0.345 | 0.424 (0.053) | 151 / 123 | 378 / 251 |
+| no death s110 | | 0.375 | 0.383 (0.061) | 160 / 160 | 136 / 0 |
+| no death s111 | | 0.362 | 0.386 (to come) | 160 / 160 | 136 / 0 |
+| no death s112 | | 0.388 | 0.388 (to come) | 160 / 160 | 136 / 0 |
+| day at double s110 | | 0.376 | 0.376 (0.064) | 160 / 160 | 180 / 44 |
+| day at double s111 | | 0.377 | 0.385 (0.063) | 160 / 160 | 170 / 34 |
+| day at double s112 | | 0.379 | 0.420 (0.058) | 160 / 160 | 187 / 51 |
+
+- **C, no death: holds.** Over 120 sites living in three of three (160: every site born is kept and the map
+  fills; births stop at 136 when no place is left) and in the dark within 0.10 of the twin in three of three
+  (+0.002, +0.035, -0.040). Death is not what makes the head orient; it is what keeps the map small.
+- **C, the shuffle: fails.** The first part holds (at the hour fewer new living sites in the band's rows than the
+  twin in three of three: 4, 6, 4 against 10, 8, 8), the second does not (at +60 under the twin by 0.05 or more
+  in one of three: s112 by 0.051; s110 is 0.051 *above*, s111 0.007 under). The band fills more slowly when
+  births are dealt out at random, but the head is not behind for it, and at +240 it is level (-0.005, +0.002,
+  -0.004) with more of the map grown (151 to 156 living, against 118 to 148). In this room **where cells are born
+  does not matter to orienting.** By section 11's rule this is the second way to "small, with rigour".
+- **D at double: holds** in three of three (band whole, the whole map whole, dark within 0.10: -0.005, +0.034,
+  -0.008). **D as stated (at both) fails**, on the half day (read at 21:06).
+- **Section 11 decided:** A holds (ten of ten level at +240, rules 1), E holds in what it asks (the band is built when the ears come, and
+  the head is level with its twin: statements 2 and 3; statement 1 failed, sight alone made 13 to 31 births in the
+  deaf hour), D fails at half, and the
+  shuffle does as well as the rule. So the growing map is **a knob said with rigour**: the head reaches the same
+  orienting when its map grows by these rules, an hour later; what decides how much of the map grows is the day
+  and whether the unused die, not where the births are put. The paper's paragraph says this with the numbers.
+
+### Section 9 read whole (23:10, 2026-12-14): the large map grows its band in three of three; at the hour the growing head is not behind its twin
+
+Rules 1, the 64 x 40 map born as a patch of 24 x 16 (384 sites), three lives, against twins born whole (the same seeds).
+Dark (sound map's r from the eye):
+
+| seed | the hour: growing / whole | +60 | +120 | +240 (controls) | growing map at +240: living / whole; born / died |
+|---|---|---|---|---|---|
+| 120 | 0.250 (0.79) / 0.189 (0.48) | 0.330 / 0.409 | 0.386 / 0.417 | 0.402 / 0.413 (0.085 / 0.103) | 481 / 464; 107 / 10 |
+| 121 | 0.277 (0.67) / 0.142 (0.26) | 0.298 / 0.229 | 0.362 / 0.392 | 0.373 / 0.365 (0.127 / 0.105) | 464 / 464; 93 / 13 |
+| 122 | 0.099 (-0.29) / 0.333 (0.66) | 0.199 / 0.334 | 0.340 / 0.351 | 0.341 / 0.352 (0.064 / 0.074) | 479 / 464; 113 / 18 |
+
+- *(1) The band whole from side to side by +240, and under a tenth of the places off the patch and band grown:*
+  **holds, three of three** (rows 20 and 21 whole, 64 and 64; no whole site off the patch and band; 0 to 17
+  living there of 2,096 places; out/tmp/read_sheet64_s122.log).
+- *(2) The growing head not sooner: at or under its twin at each age in two of three:* **fails at the hour**
+  (two of three growing heads above their twins, by 0.061 and 0.135; the third under by 0.234); holds at +60
+  (two of three), +120 (three of three) and +240 (two of three). What I set for a failure: "the eye's map and not
+  the sound's was the brake, and the paper's reading is wrong". What the rows show is narrower: where the growing
+  head is ahead at the hour, its sound map is further along (r 0.79 and 0.67 against 0.48 and 0.26), and where it
+  is behind, its sound map is reversed (-0.29, turned round by +120 as std7_s113's was). So the sound map is still
+  what is unfinished; what is new is that a head with fewer eye sites finished it sooner in two lives of three.
+  The paper's sentence that the hour was too short and the head was not the problem is kept, with this added
+  plainly; three pairs, two draws each, do not settle it.
+- *(3) Both at 0.30 or more in the dark by +240 in two of three:* **holds, six of six** (0.341 to 0.413).

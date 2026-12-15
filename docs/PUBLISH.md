@@ -1811,3 +1811,12 @@ organic learner behaves and what each part does, measured honestly, not a score.
   examination each), or anything of what it learns living on (some 20 days of machine to 960 minutes more).
   Can be said: the size ladder's "larger is worse with the same childhood" holds at 2,740 and 6,004 and not
   beyond them. D: the half day ends at one of three; the day at double's first head holds and grows all 160 sites.
+- 2026-12-14 23:09 **The growing head: section 11 decided, "a knob said with rigour" (RESEARCH_NEUROGENESIS, "C and D read whole").**
+  On rules 2, three lives each: with no death the map fills (160 of 160) and the head orients as the standard
+  (within 0.04); with births dealt out at random the band fills more slowly at the hour (4 to 6 new sites against
+  8 to 10) but the head is not behind at +60 (one of three under by 0.05) and is level at +240; at twice the day
+  all three are level and the whole map grows. Can be said: in this room the head orients as well whether its
+  cells are born where something happens or anywhere, and whether the unused die; the rules and the day decide
+  how much of the map grows; at half the day two of three stop using their map. **Not to be said:** that birth
+  where activity is, or death, helps the head orient; that the growing map saves sites (at +240 the standard
+  rules keep 118 to 148 of 160 living).
