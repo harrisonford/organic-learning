@@ -7404,3 +7404,5 @@ Still Kris's own:
 - 2026-12-15 12:52 The gym runs left go beside Isaac: `organic-gym-go8` replaces go6 and go7 (stopped by name, nothing of
   theirs pending): at most two at once while Isaac runs, at 4.0 GB available (Isaac at its 7.5 GB cap would still
   leave 2 GB). First: ten-hour PPO measure s111, 12:52. Then the other three ten-hour runs, then section 5's six.
+- 2026-12-15 13:52 Healthy, 3.7 GB available (Isaac 5.9 GB, two ten-hour PPO runs 0.4 GB each), GPU 59 C. Isaac on its
+  second adult (s111: both senses 0.367, ears off 0.187, dark 0.374 so far). Read at ten.
