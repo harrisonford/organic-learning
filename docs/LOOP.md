@@ -7406,3 +7406,7 @@ Still Kris's own:
   leave 2 GB). First: ten-hour PPO measure s111, 12:52. Then the other three ten-hour runs, then section 5's six.
 - 2026-12-15 13:52 Healthy, 3.7 GB available (Isaac 5.9 GB, two ten-hour PPO runs 0.4 GB each), GPU 59 C. Isaac on its
   second adult (s111: both senses 0.367, ears off 0.187, dark 0.374 so far). Read at ten.
+- 2026-12-15 14:52 Healthy, 3.8 GB available, GPU 59 C. Isaac 2 of 10 adults whole (s111: 0.367 / 0.187 / 0.374 / 0.050
+  against MuJoCo 0.381 / 0.141 / 0.374 / 0.050); a head takes 78 minutes with two gym runs beside it (65 alone; 8
+  cores, 16 threads): the ten whole near 01:00, the gym runs left about then too, sooner overall than one after the
+  other. Ten-hour PPO s111 pair whole; s112 pair started 14:36 and 14:50; then section 5's six.
