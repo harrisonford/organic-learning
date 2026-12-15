@@ -7341,3 +7341,9 @@ Still Kris's own:
   (`organic-smooth-big`: the 6,004-unit heads at +120 first, s31 and s32 grown up; then the other kept ages and the
   10,548-unit adults; statement 3 read on grown heads only). An old film watcher shell stopped. Waiting on Kris: the
   10,548-unit heads, +240 (my proposal) or +960.
+- 2026-12-15 03:14 Healthy, 4.2 GB available. **Section 7 statement 3 holds at 6,004 units**: grown (s31, s32 at +120) the
+  large head rests 6.5 and 7.4 degrees off the talker and takes three to four saccades, as the standard head (on two
+  rests a head: weak). Beside it, the grown heads come within 15 degrees more often (0.73, 0.74 against 0.47 to 0.60);
+  their rooms differ, so `organic-smooth-rooms` puts the standard head's five adults in those rooms (stated: under
+  0.65). **SAC's first run whole**: `sac_measure_s110` does not orient by ear (dark 0.090, control 0.081). Camera exam
+  rules 2: four heads of ten. Paper sentence on fineness waits for the rooms' control.

@@ -188,3 +188,10 @@ standard 0.312, 0.230, 0.342 after its hour), ears off 0.075 to 0.107, controls 
 (under 0.15 in five of six): **fails, none of six**. *Statement 4* (controls at or under 0.15): holds for PPO's
 six. By reward: measure 0.431, 0.416, 0.467; distance 0.323, 0.402, 0.376 (the measure as reward is the
 better of the two on all three seeds). SAC's six are running (started 23:36 to 00:26; 5 to 6 h each).
+
+### SAC's first whole (03:14, 2026-12-15; `sac_measure_s110_h1`)
+
+Both senses 0.193, ears off 0.119, **dark 0.090**, control 0.081; neck in the dark 1,596 degrees a minute; on the
+talker in its life 0.14 (PPO's same seed: 0.198); 72,031 steps in 3.1 h of the machine. SAC with the measure as
+reward has not learned to orient by ear in an hour on this seed. Statement 2 (over 0.30 in the dark in two seeds
+of three with one reward) is read at six. Statement 4 holds for this run.

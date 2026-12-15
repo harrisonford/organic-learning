@@ -1258,3 +1258,35 @@ living-on first (s31 and s32 orient there: 0.421 and 0.483 in the dark; s30 does
 0.30 or more in the dark): s31 and s32 at +120 for 6,004 units now; the 10,548-unit heads only when they are grown.
 The rest are read beside them, not counted. Measures as section 6 left them: error at rest on the talker and
 saccades to come within 5 degrees (the first landing was dropped there). A smoke of one head (0.1 minute) ran clean.
+
+### Section 7, statement 3 read at 6,004 units (03:14, 2026-12-15; out/bench/orient_gaze_smooth.jsonl, out/tmp/smooth_big.log)
+
+The exam runs fast with nothing learning (the nine 6,004-unit rows in under an hour). Camera dark (both senses in
+brackets); "rests" is the number of episodes in which the gaze rested on the talker long enough to measure:
+
+| head (6,004 units) | gaze on the talker | within 15 deg (share) | within 5 deg | s to 5 deg | saccades to 5 deg | wander, deg | error at rest, deg | rests |
+|---|---|---|---|---|---|---|---|---|
+| s31 +120 (grown) | 0.47 (0.47) | 0.74 (0.65) | 0.65 (0.62) | 1.55 | 4 | 2.9 | 6.5 | 2 (0) |
+| s32 +120 (grown) | 0.44 (0.47) | 0.73 (0.64) | 0.63 (0.61) | 1.23 | 3 | 4.3 | 7.4 | 2 (0) |
+| s31 +60 | 0.46 (0.46) | 0.69 (0.69) | 0.67 (0.67) | 1.38 | 3.5 | 9.3 | 9.7 | 1 (3) |
+| s32 +60 | 0.43 (0.44) | 0.66 (0.58) | 0.58 (0.52) | 1.6 | 4.5 | - | - | 0 (0) |
+| s30 +120 (not orienting) | 0.13 (0.13) | 0.14 (0.27) | 0.14 (0.22) | 1.83 | 3.5 | 5.2 | 6.6 | 2 (0) |
+| as kept, s30 / s31 / s32 | 0.17 / 0.10 / 0.18 | 0.18 / 0.26 / 0.23 | 0.15 / 0.22 / 0.23 | 2.1 to 2.4 | 4 to 6.5 | - | 7.4 (s30) | 1 / 0 / 0 |
+
+The standard head (244 units, section 6, five adults, seeds 6 to 10): within 15 degrees 0.47 to 0.55, error at rest
+3.9 to 7.3 (median 6.7), four saccades (3 to 5); 756 units: 0.54 to 0.60, median 6.9, four.
+**Statement 3 holds at 6,004 units** (error at rest above 4 degrees, three or more saccades to come within 5): the
+two grown heads rest 6.5 and 7.4 degrees off the talker and take four and three saccades. *Weak*: the error at rest
+stands on two episodes a head (the gaze seldom rests long enough with the room's talkers taking turns), and with
+both senses on none. *Read beside it*: the grown heads come within 15 degrees more often (0.73 and 0.74 against
+0.47 to 0.60 for the heads of 244 and 756 units), and within 5 degrees more often (0.63, 0.65 against 0.37 to
+0.53); their exam rooms are other rooms (9,700 + 10 seed + j, seeds 30 to 32 against 6 to 10), and the head of
+the same size that does not orient comes within 15 degrees in 0.14 of them (the rooms give nothing to a head that
+does not orient; whether they are easier for one that does is not known: the standard head has not been examined
+in them). If it holds, it is reaching more often, not finer: the grown large head finds the talker more often, and
+rests on it no more closely. To tell, the standard head's five adults take the same exam in rooms 30 to 32. The 10,548-unit adults are next in the unit (read beside, not counted: one of three orients).
+*The rooms' control (stated 03:14, before it is read)*: `organic-smooth-rooms` (out/tmp/smooth_rooms.sh) puts the
+standard head's five adults (psz244 s6 to s10, born whole) in the exam rooms of seeds 30, 31 and 32; rows named
+`psz244_s<k>_adult` with seed 30 to 32. *Stated*: their median share within 15 degrees in the dark is under 0.65
+(their own rooms gave 0.47 to 0.55). If it is 0.70 or more, the rooms, not the size, made the large heads reach more
+often, and the sentence goes.
