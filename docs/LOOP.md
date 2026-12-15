@@ -7394,3 +7394,7 @@ Still Kris's own:
   fails: none of six at 0.30). Into the draft. **Section 7 statement 3 holds on three grown 6,004-unit heads** at +240
   (error at rest 4.7 to 9.5 degrees, four to six saccades). Isaac waits for the two ten-hour PPO runs (9.0 GB; 8.5 now);
   the gym launcher starts nothing new until Isaac has run. Section 5 (twelve hours with the reward) queued after.
+- 2026-12-15 11:51 **Isaac started 11:31** (`organic-s2s-isaac`: the ten std5 adults in the room Isaac draws, one after
+  another; first row std5_s110 both senses 0.387); 6.1 GB for it, 4.7 GB available, GPU 58 C (isaac_room.py waits
+  above 85 C and records the hottest). The gym launcher starts nothing while it runs. Two ten-hour PPO runs whole
+  (s110: dark 0.343 measure, 0.285 distance; both senses 0.573 with the distance), read at six.

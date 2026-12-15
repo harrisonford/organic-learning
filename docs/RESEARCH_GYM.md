@@ -323,3 +323,8 @@ In the dark with the ears swapped, frozen / 10 / 30 / 60 / 120 minutes (control 
 does; without its reward it stays away for two hours (six of six); with its reward it is still far from orienting
 after two hours (six of six), where the head is back in all ten lives with no reward. How long the agent needs with
 its reward is section 5's question (720 minutes, queued). Not to be said: that the agent cannot re-map.
+
+*Two ten-hour runs whole, on the way (11:51; read at six).* `ppo_measure_s110_h10`: both senses 0.351, ears off 0.087,
+dark **0.343** (its one-hour run 0.431), control 0.081; on the talker in its life 0.37. `ppo_distance_s110_h10`: both
+senses **0.573**, ears off 0.070, dark **0.285** (one hour 0.323), control 0.083; on the talker in its life 0.40. Ten
+hours took 98 minutes of the machine each. The other four wait for the Isaac examination, which started 11:31.
