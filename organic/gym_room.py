@@ -42,8 +42,9 @@ class OrientRoomEnv(gym.Env):
     second) and the neck's pan velocity (x 60). The life goes through `rooms` (seeds), `minutes_per_room` in each, and
     does not start again at an episode's end: `reset` only cuts the bookkeeping (episodes are truncated, never
     terminated), as an animal's life has no episodes. A reset given a seed begins the life afresh.
-    reward: "measure" (1 on every step the gaze is within 15 degrees of the target that is talking, else 0) or
-    "distance" (that, less the gaze's angular error over 180 while a target talks)."""
+    reward: "measure" (1 on every step the gaze is within 15 degrees of the target that is talking, else 0),
+    "distance" (that, less the gaze's angular error over 180 while a target talks) or "none" (0 always: the reward
+    taken away, for the ears swapped; 2026-12-15)."""
     metadata = {"render_modes": []}
 
     def __init__(self, seed=0, rooms=None, minutes_per_room=30.0, reward="measure", vision=True, hearing=True, start_yaw=0.0, ears_from=None, swap_ears=False):
@@ -117,7 +118,7 @@ class OrientRoomEnv(gym.Env):
             on = err <= ON_DEG
             self.count["talk"] += 1
             self.count["on"] += bool(on)
-            rew = float(on) - (err / 180.0 if self.reward_kind == "distance" else 0.0)
+            rew = 0.0 if self.reward_kind == "none" else float(on) - (err / 180.0 if self.reward_kind == "distance" else 0.0)
         return self._observe(after), rew, False, False, {"talking": bool(talk), "on": bool(on), "error": err}
 
 

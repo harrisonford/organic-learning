@@ -7355,3 +7355,7 @@ Still Kris's own:
   heads). Paper: real rooms paragraph, fineness sentences, limits; three PUBLISH entries. **Isaac goes first**:
   `organic-s2s-go2` (9.5 GB) stopped by name and replaced by `organic-s2s-go3` (9.0 GB: the instance's 6.8 + 2
   free + 0.2); the six ten-hour PPO runs (statement 3's two best kinds) wait for it in `organic-gym-go3`.
+- 2026-12-15 04:22 **Gymnasium section 4 stated: the ears swapped on the six PPO agents, with the reward kept and taken
+  away** (experiments/gym_swap.py; `reward="none"` added to organic/gym_room.py, nothing else changed; smoke whole:
+  frozen and swapped, 0.0 against control 0.116). `organic-gym-go4` replaces `organic-gym-go3` (stopped by name,
+  had started nothing): after Isaac, the twelve swap runs, then the six ten-hour runs.

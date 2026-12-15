@@ -216,3 +216,31 @@ wait for the Isaac examination of the sim-to-sim study, which has waited since 2
 first (paper 1's scope); some 7.5 h of the machine each. Statement 3 is read on them. **For the paper now**: a
 standard agent given the examination's own measure as reward learns to orient by ear in the same hour in six of
 six runs with PPO and none of six with SAC; the head does it with no reward.
+
+## 4. The ears swapped, with and without the reward (stated 04:22, 2026-12-15, before any run)
+
+Section 3 said the next step either way is the one the head is built for. The head (paper, "A sense changed"):
+copies of the adult live on with the ears' wires exchanged, examined in the dark at fixed ages; immediately they
+look away (0.01 to 0.03), at 60 minutes 0.02 to 0.36, at 120 minutes all ten are back (0.36 to 0.42), with no
+reward. *The agents*: the six one-hour PPO agents (both rewards, seeds 110 to 112; SAC's six did not orient, so
+there is nothing to swap). Each is examined with its ears swapped, frozen; then a copy lives on 120 minutes with the
+ears swapped in rooms it never lived in (seed + 2 to seed + 5), learning as it learned before, **(i) with its own
+reward kept** and **(ii) with the reward taken away** (0 on every step; `reward="none"` in organic/gym_room.py, a
+new option that changes nothing else); examined with the ears swapped in the dark (and the control) at 10, 30, 60
+and 120 minutes (experiments/gym_swap.py, rows out/bench/gym_swap.jsonl; PPO learns in whole batches of 2,048
+steps, so an age is reached to the next batch, under two minutes more, and the steps lived are written). A smoke of
+one agent (one minute of life, short examinations) ran whole: frozen with the ears swapped it scored 0.0 in the
+dark against its control's 0.116 (it looks away).
+*Stated:*
+1. Frozen with the ears swapped, every agent is under its control in the dark (six of six), as the head is.
+2. **With the reward taken away**, at 120 minutes under 0.15 in the dark in at least five of six: it has nothing
+   to learn the new ears from (PPO normalises its advantages, so with no reward its updates follow the errors of
+   its own value estimate, which carry no news of where the voice is).
+3. **With the reward kept**, at 120 minutes 0.30 or more in the dark in at least four of six (held at two to one:
+   it learned from nothing in 60 minutes, but undoing a confident mirrored policy may be slower than learning one).
+4. Read: the ages 10, 30, 60; the neck's travel.
+*What each outcome lets the paper say*: if 2 and 3 hold, a standard agent re-maps swapped ears only while it is
+told where the voice is, and the head does it with nobody telling it. If 2 fails (it re-maps without reward), the
+agent has found its way back by something I did not foresee, and that is looked into before anything is said.
+*Order on the machine*: after the Isaac examination (which waits for memory and goes first), before the ten-hour
+runs: `organic-gym-go4` (out/tmp/gym_go4.sh) replaces `organic-gym-go3`, which had started nothing.
