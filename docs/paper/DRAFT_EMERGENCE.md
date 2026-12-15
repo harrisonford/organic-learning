@@ -691,7 +691,9 @@ one at a time, each when its place and a living neighbour are active together; a
 inputs within its window dies. Ten lives of this head and ten twins born whole, the same seeds, lived the standard
 hour and then four hours more. After the hour the growing head is under its twin (in the dark, median 0.24 against
 0.38). After four hours more it is level (median 0.401 against 0.406; every pair within 0.035; all ten at 0.33 or
-more). It reaches its twin's level about an hour later than the twin. In five hours 431 to 494 sites are born and
+more). It reaches its twin's level about an hour later than the twin. With the camera on as well, it is level with its twin
+after four hours more (both senses within 0.035 in all ten pairs), and by sight alone a little lower (median 0.13
+against 0.15; both are low by sight alone in this room). In five hours 431 to 494 sites are born and
 about eight in ten of them die. What grows whole is the patch and the band of two rows at the eye's level, where what the
 ears call up falls (a place we set when we laid out the sound map); nothing off them is completed, because in this room sight alone rarely makes two neighbouring places active together.
 On a map sixteen times larger (64 by 40, born as a patch of 24 by 16) the band grows whole from side to side in all
