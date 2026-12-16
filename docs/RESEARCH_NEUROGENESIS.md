@@ -1365,3 +1365,10 @@ orient one hour after their first. Sixty minutes took 14.5 to 15.9 h of the mach
 the machine this time (the machine lighter): **+240 is about 2026-12-16 07:00**. The smoothness exam on the two
 grown heads (s30, s32; s31 beside) started (`organic-smooth-128-120`): statement 3 at 10,548 units, expected to hold
 as at 6,004 (error at rest above 4 degrees, three or more saccades to 5 degrees); read again at +240.
+
+*Section 7 statement 3 at 10,548 units, +120 (21:24; out/tmp/smooth_128_120.log).* Grown s30 (dark 0.32 here) and s32
+(0.47): within 15 degrees 0.73 and 0.64, within 5 0.63 and 0.62, s to 5 degrees 1.7 and 1.45, saccades to 5 five and
+four; rests: s30 none, s32 one (error at rest 9.6 degrees). Statement 3 holds where it can be read (four or more
+saccades; the one rest 9.6 degrees off); the error at rest stands on one rest. Within 15 degrees level with the best
+standard adult in the same rooms (0.71 in room 30, 0.69 in room 32). s31 beside (0.15; within 15 degrees 0.29). Read
+again at +240.

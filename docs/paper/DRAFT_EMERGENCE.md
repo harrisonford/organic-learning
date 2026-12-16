@@ -518,8 +518,11 @@ learning as before, once with its reward and once with the reward taken away (ze
 agent looks away from the talker, as the head does (0.00 to 0.02, controls 0.08 to 0.10). Without its reward it stays
 away for the two hours in six of six (0.01 to 0.04, each under its control at every examination). With its reward it
 is still far from orienting after two hours in six of six (0.02 to 0.11; one above its control). The head, with no
-reward, is back at 0.36 to 0.42 by then in all ten lives. How long the agent needs with its reward is being
-measured (twelve hours).
+reward, is back at 0.36 to 0.42 by then in all ten lives. Living on with its reward for twelve hours, none of the six
+is at 0.30 after four hours, three are after twelve (0.34, 0.45 and 0.34; two of them got there between four and
+eight hours), two are partly back (0.19, above twice their control), and one never re-maps (0.02). So a standard
+agent told at every step whether it is looking at the talker re-maps swapped ears in half the runs within twelve
+hours; the head, told nothing, does it in two hours in every life.
 
 **Compared with published systems.** Most published work reports an error in degrees toward a still or single source,
 not the time on a talking target among several targets that walk. The contrast is therefore one of kind (what is

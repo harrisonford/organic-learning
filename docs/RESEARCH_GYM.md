@@ -364,3 +364,24 @@ their control at 720 minutes, neither at 0.30. Living: measure s111 at 240 minut
 Each run takes about 2 h 15 min of the machine; the last four end about 21:00 to 21:30.
 *Section 5 on the way (20:24):* at 480 minutes distance s111 **0.398**, measure s111 0.259, measure s112 0.025; distance
 s112 0.032 at 240.
+
+### Section 5 read whole (21:24, 2026-12-15; out/bench/gym_swap_long.jsonl)
+
+In the dark with the ears swapped, the reward kept (control in brackets):
+
+| agent | frozen | 240 min | 480 min | 720 min | on the talker in its swapped life |
+|---|---|---|---|---|---|
+| PPO measure s110 | 0.007 | 0.017 | 0.063 | **0.186** (0.100) | 0.23 |
+| PPO measure s111 | 0.016 | 0.238 | 0.259 | **0.337** (0.094) | 0.22 |
+| PPO measure s112 | 0.001 | 0.020 | 0.025 | **0.015** (0.089) | 0.06 |
+| PPO distance s110 | 0.004 | 0.177 | 0.213 | **0.191** (0.079) | 0.27 |
+| PPO distance s111 | 0.003 | 0.102 | 0.398 | **0.454** (0.110) | 0.27 |
+| PPO distance s112 | 0.006 | 0.032 | 0.385 | **0.342** (0.133) | 0.19 |
+
+1. At 720 minutes at least four of six at 0.30 or more: **fails, three of six** (0.337, 0.454, 0.342); two more above
+   twice their control (0.186, 0.191); one never re-maps (measure s112: 0.015, under its control, on the talker
+   0.06 of its life).
+2. At 240 minutes at most two of six at 0.30 or more: **holds, none** (0.017 to 0.238).
+*So:* told at every step whether it looks at the talker, a standard agent re-maps swapped ears in half the runs
+within twelve hours (two of them between four and eight hours), partly in two, not at all in one. The head, told
+nothing, is back in two hours in ten lives of ten. Each run took 2.1 to 2.3 h of the machine.

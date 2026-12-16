@@ -1873,3 +1873,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   (neither moves the neck), or that sight transfers strongly (sight alone is low in this room for every head).
 - 2026-12-15 20:24 **The 10,548-unit heads at +120:** dark 0.408, 0.474 and 0.170 (two of three orient). +240 is now about
   **2026-12-16 07:00** (the last hour took 6.3 h of the machine). Paper 1's results then all in; the Doc that day.
+- 2026-12-15 21:24 **Gymnasium section 5 (RESEARCH_GYM): the rewarded agents with swapped ears over twelve hours.** None at
+  0.30 by four hours (statement 2 holds); three of six by twelve (statement 1, four of six, fails); two partly; one
+  never. In the draft. **To be said:** half re-map within twelve hours with a reward at every step; the head does in
+  two hours with none, ten of ten. **Not to be said:** that PPO cannot re-map.

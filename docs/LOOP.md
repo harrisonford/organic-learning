@@ -7438,3 +7438,8 @@ Still Kris's own:
   above twice the control, under 0.30); four living, whole about 21:30. The 10,548-unit heads live toward +240.
 - 2026-12-15 20:24 Healthy, 7.5 GB available. **10,548-unit heads at +120** (18:14 to 18:20): 0.408, 0.474, 0.170; +240 about
   12-16 07:00. Smoothness exam on the two grown ones started. Section 5: four living, one at 0.398 by 480 minutes.
+- 2026-12-15 21:24 Healthy, 9.4 GB available (the gym runs all ended). **Gymnasium section 5 read whole**: with the reward,
+  none at 0.30 by 240 minutes (2 holds), three of six by 720 (1 fails: four stated), two partly, one never. Into the
+  draft. **Gymnasium is complete for paper 1.** Smoothness on the 10,548-unit heads at +120: statement 3 holds where
+  readable (one rest). Left for paper 1: the 10,548-unit heads at +240 (about 12-16 07:00), their smoothness, then the
+  Doc in one pass.
