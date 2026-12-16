@@ -8926,3 +8926,33 @@ Nat Commun 10:5471; Khan et al. 2023, Curr Biol 33:3179 [A]; Tian et al. 2025, C
 et al. 2017, Curr Biol 27:2407 [A]; Avitan et al. 2020, Curr Biol 30:3352 [A]; Carrillo & McHenry 2016, J Exp
 Biol 219:582 [A]; Markov et al. 2021, Nat Commun 12:6694 [A]; Cong et al. 2017, eLife 6:e28158; Wee et al.
 2019, eLife 8:e43775; Muto et al. 2017, Nat Commun 8:15029 [A]; Marques et al. 2020, Nature 577:239 [A].
+
+## 150. Section 149's first look, read in the hunters' rows (2026-12-16 06:08; no build, no new life)
+
+*What stands for "a hunt begins" in the hunter.* The rows (out/bench/orient_hunt45.jsonl, the converging hunter,
+ten adults a world, examined at once and after 60, 120 and 240 minutes, two minutes, both senses) carry the looks
+at a prey and the share of them that end in a catch within 5 s, the state cell's mean (the persistent state built
+from the larva's raphe group, sections 56 to 59), the strikes and their catches. Medians of ten:
+
+| world, age | looks at a prey | caught within 5 s of a look | state cell | strikes a minute | caught a strike | caught a minute |
+|---|---|---|---|---|---|---|
+| standing, at once | 107 | 0.03 | 0.005 | 1.75 | 0.28 | 0.44 |
+| standing, 60 min | 76 | 0.12 | 0.67 | 1.12 | 0.76 | 0.88 |
+| standing, 120 min | 73 | 0.19 | 0.70 | 1.13 | 0.88 | 0.94 |
+| standing, 240 min | 74 | 0.24 | 0.73 | 1.32 | 0.83 | 1.12 |
+| fleeing, at once | 126 | 0.00 | 0.004 | 0.69 | 0.00 | 0.00 |
+| fleeing, 60 min | 97 | 0.13 | 0.46 | 0.94 | 0.79 | 0.75 |
+| fleeing, 120 min | 98 | 0.16 | 0.58 | 0.88 | 0.73 | 0.69 |
+| fleeing, 240 min | 89 | 0.14 | 0.73 | 1.06 | 0.78 | 0.69 |
+
+Read plainly: with experience the hunter **looks at prey less often** (107 to 74 in two minutes where the prey
+stands, 126 to 89 where it flees), and **more of its looks end in a catch** (0.03 to 0.24 where it stands); the
+state cell is near zero at once and on about seven tenths of the time from the first hour. In the larva the
+best-established effect runs the other way: hunts *begin more often* with experience (section 149). So if "a look
+at a prey" is the hunter's "a hunt begins", what the hunter learns is which looks to follow, not to begin more;
+whether a look is the right stand-in is not settled (a look is the gaze on a prey, which can happen without the
+body's approach). *The strike's distance* (whether strikes from beyond the reach fall short) **cannot be read from
+the logs**: no row carries a strike's distance (section 148 said so), so section 149's "both are reads of logs
+that exist" was wrong for this half. It needs the examination instrumented (each strike's distance to the nearest
+prey at its start and whether it caught), on adults that are kept; the converging hunter's four-hour adults were
+not kept. Stated before anything is built, next.

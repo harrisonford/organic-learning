@@ -7463,3 +7463,7 @@ Still Kris's own:
   four batches by gen3.py, a fifth read clean; file renamed "borrador 4"). Kris told it is ready for his review. The
   10,548-unit lives go on toward 960; nothing else runs. Next, while Kris reads: the open questions (the half day's
   quieting; the sight-alone rise at 10,548 units), and stage 2 per the queue.
+- 2026-12-16 06:08 Healthy, 9.4 GB available; the 10,548-unit lives toward 960. **Stage 2 (second paper), section 149's first
+  look read from the rows** (RESEARCH_LADDER_PREY section 150): with experience the hunter looks at prey less often
+  (107 to 74 a two-minute exam) and more of its looks end in a catch (0.03 to 0.24); the larva's hunts begin more
+  often. The strike's distance is in no row: an instrumented examination is needed (stated before building, next).
