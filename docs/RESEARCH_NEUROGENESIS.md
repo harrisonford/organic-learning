@@ -1389,3 +1389,26 @@ out/bench/orient_big128_exam240.jsonl). *Stated before it runs (04:21):* the dar
 three (as kept 0.10 to 0.12); with both senses within 0.10 of the dark in three of three; by sight alone 0.10 to
 0.20 (low for every head here). And the smoothness exam on all three (`organic-smooth-128-240`): statement 3 read on
 three grown heads.
+
+*The four examinations at +240, read (05:03; out/bench/orient_big128_exam240.jsonl).*
+
+| head | camera dark (the life's row) | control | both senses | ears off | driven saccades, ears off |
+|---|---|---|---|---|---|
+| s30 | 0.408 (0.408) | 0.094 | 0.416 | 0.161 | 1.67 /s |
+| s31 | 0.382 (0.382) | 0.093 | 0.381 | 0.210 | 1.50 /s |
+| s32 | 0.469 (0.469) | 0.080 | 0.479 | 0.264 | 1.49 /s |
+
+- the dark row equals the life's to the third decimal: **holds** (the check);
+- the control under 0.15 in three of three: **holds** (0.080 to 0.094);
+- both senses within 0.10 of the dark in three of three: **holds** (within 0.010);
+- by sight alone 0.10 to 0.20: **fails at the top** (0.161, 0.210, 0.264): two of three see better alone than I
+  stated, at the level of the 756-unit heads (0.21 to 0.23) and above the standard twins (0.11 to 0.22), with many
+  more saccades by sight alone (1.5 to 1.7 a second, the standard head 0.35 to 0.52) and a large height error (18 to
+  26 degrees). Read, not explained.
+*Statement 3 at 10,548 units, +240 (out/tmp/smooth_128_240.log):* in the dark, error at rest 8.8 (s30, four rests)
+and 6.7 degrees (s32, two rests; s31 none long enough), saccades to come within 5 degrees five, three and four (s30,
+s32, s31): **holds** (above 4 degrees; three or more). Within 15 degrees 0.72, 0.64 (s31), 0.67 (s32) against the
+best standard adult in the same rooms 0.71, 0.68, 0.69: level or a little under. **Section 7 closes for paper 1:** the
+10,548-unit head is at its control's level after the hour in two of three (statement 1 failed in one), orients in
+three of three after four hours more (statement 2, read at +240), and is not finer grown (statement 3). In the
+draft's size section. The lives go on toward 960.

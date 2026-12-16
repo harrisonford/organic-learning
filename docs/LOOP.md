@@ -7455,3 +7455,7 @@ Still Kris's own:
   at +240 by Kris's decision) holds three of three. Living on ran no control before 960, so the kept +240 heads take
   the four examinations now (`organic-exam128-s30..32`, stated first) and the smoothness exam
   (`organic-smooth-128-240`). Then the paper's size section and the Doc in one pass. The lives go on toward 960.
+- 2026-12-16 05:03 **The 10,548-unit heads at +240 read whole**: dark 0.408 / 0.382 / 0.469 (the kept heads repeat the life's
+  rows exactly), controls 0.080 to 0.094, both senses 0.38 to 0.48, by sight alone 0.16 to 0.26 (higher than stated);
+  smoothness: not finer (statement 3 holds). Into the draft's size section. **All of paper 1's results are in.**
+  Next: the Doc in one pass.

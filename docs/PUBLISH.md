@@ -1877,3 +1877,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   0.30 by four hours (statement 2 holds); three of six by twelve (statement 1, four of six, fails); two partly; one
   never. In the draft. **To be said:** half re-map within twelve hours with a reward at every step; the head does in
   two hours with none, ten of ten. **Not to be said:** that PPO cannot re-map.
+- 2026-12-16 05:03 **The 10,548-unit heads at +240 (RESEARCH_NEUROGENESIS section 7): all three orient** (dark 0.41, 0.38,
+  0.47; controls 0.08 to 0.09; both senses 0.38 to 0.48); grown, not finer (error at rest 6.7 and 8.8 degrees, three
+  to five saccades). In the draft's size section. **Every result of paper 1 is in.** Next: the Google Doc in one pass
+  (out/tmp/docv2/gen3.py, after checking the Doc still equals draft 3), then Kris told.

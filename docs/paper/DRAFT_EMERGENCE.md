@@ -630,7 +630,7 @@ and 0.45 after another hour, 0.10, 0.17 and 0.46 after two more hours, and **0.3
 and 0.48 after four hours (controls 0.07 to 0.10); the second of them learned an hour sooner this time (0.41 after
 one hour, against 0.08), the first again only after four. Their eye's map is then at 0.65 to 0.70 and still rising. Five hours into its life, the
 largest head orients as well as the standard head does after one hour. A larger head needs a longer childhood (here
-about three hours at 2,740 units and five at 6,004, against one hour). Grown, the larger head is not finer. Once the gaze rests on a talker in the
+about three hours at 2,740 units, five at 6,004 and two to five at 10,548, against one hour). Grown, the larger head is not finer. Once the gaze rests on a talker in the
 dark, it is 6.5 and 7.4 degrees off in the two grown heads of 6,004 units, which need four and three saccades to come
 within 5 degrees; in the second life, after four hours, all three are grown and rest 4.7 to 9.5 degrees off with four
 to six saccades. The standard head's five adults, examined in the same rooms, rest 3.4 to 7.2 degrees off and need 3.5
@@ -641,8 +641,13 @@ the same rooms (0.74 and 0.73, against 0.47 to 0.69, on two heads; in the second
 the talkers take turns quickly. The large head's sites are six times closer together (0.6 degrees against 3.75), but
 its eye and neck have the same motor units and the same noise. We expect that this is what sets how fine the gaze is,
 but we have not tested it. With the same childhood, the heads of 2,740 and
-6,004 units are worse than the smaller heads; the head of 10,548 units is not worse than these two. Whether it
-learns with a longer life is not known yet (its three lives are living on). Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
+6,004 units are worse than the smaller heads; the head of 10,548 units is not worse than these two. Living longer, it
+learns: after another hour it scores 0.39, 0.11 and 0.32, after two more hours 0.41, 0.17 and 0.47, and after four
+0.41, 0.38 and 0.47 (controls 0.08 to 0.09; with both senses 0.38 to 0.48, by sight alone 0.16 to 0.26). All three
+orient five hours into their lives, as the heads of 6,004 units do; the eye's map is then at 0.59 to 0.64 and still
+rising. Grown, it is not finer either: in the dark it rests 8.8 and 6.7 degrees off the talker in the two heads that
+rested long enough to measure, needs three to five saccades to come within 5 degrees, and comes within 15 degrees as
+often as the best standard adult in the same rooms (0.72, 0.64 and 0.67 against 0.71, 0.68 and 0.69). Between 64 and 108 units two things grow together: how fine the map is, and how many direction cells the
 ears have. When we vary them one at a time (the last four rows), they fail in different ways. A coarse map (4 x 2)
 does not turn toward sound, whatever its ears. With 16 direction cells it stays at its control, as it does with 4. It
 makes almost no saccades triggered by sound (0.03 to 0.29 a second, where the other heads make 1.5). A map that is
