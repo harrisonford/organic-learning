@@ -1452,3 +1452,16 @@ more): **fails** (0.158 and 0.090). As expected: **the narrowing range is not th
 heads still lose most of their orienting (s110's sound map falls to 0.16 by +120 and climbs back to 0.54 at +240 with
 its saccades, s112's held head stops saccades at +240). The redos differ from the lives (two draws, as known). The
 paper's sentence: the range follows the quieting and does not cause it. Cause still open.
+
+*The order of events in the probe's rows (10:58, no new run).* Every quiet reading (dark under 0.1) with its driven
+saccades a second and the sound map's r: s110 redo +60 0.083 (saccades 0.76, r 0.14), +120 0.073 (0.05, 0.27), +240 0.087
+(0.05, 0.25); s110 held +120 0.086 (0.12, 0.16); s112 redo +120 0.085 (0.20, r 0.58); s112 held +240 0.090 (0.11, 0.35).
+(1) **Five of six quiet readings come with the driven saccades stopped** (0.2 a second or less, against 0.5 to 0.9 when
+the head orients); the sixth (s110 redo +60) still saccades but its sound map has fallen (r 0.14). (2) **The sound map
+does not always fall first**: in s112's redo at +120 the head is quiet with the map intact (r 0.58). So the "sound map
+falls first" read from s110 above does not hold for s112. (3) **The quieting comes and goes**: s110 held climbs back
+from 0.086 to 0.158 (saccades 0.64, r 0.54), s112's redo from 0.085 to 0.185 (saccades 0.48); its range narrowed to 6.0
+while it oriented again, a further sign the range is not the cause. What stops is the driven saccade; a map lost is one
+way there, not the only one. Next stated probe (not yet run): on the same kept adults, freeze the sound map (no Hebbian
+change) and live on as here; if the heads still stop their saccades, the cause is downstream of the map (the motor map
+or the drive to saccade).
