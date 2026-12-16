@@ -7451,3 +7451,7 @@ Still Kris's own:
 - 2026-12-16 01:23 Healthy, 9.4 GB available; waiting for +240. For the Doc's one pass: out/tmp/docv2/gen3.py (last sync draft 3, 2026-12-13 19:35; check first that the Doc still equals draft 3, from git, so no colleague's edit is lost).
 - 2026-12-16 02:23 Healthy, 9.4 GB available; waiting for +240.
 - 2026-12-16 03:22 Healthy, 9.4 GB available; waiting for +240.
+- 2026-12-16 04:22 **The 10,548-unit heads reached +240** (03:54 to 04:10): dark **0.408, 0.382, 0.469**; statement 2 (read
+  at +240 by Kris's decision) holds three of three. Living on ran no control before 960, so the kept +240 heads take
+  the four examinations now (`organic-exam128-s30..32`, stated first) and the smoothness exam
+  (`organic-smooth-128-240`). Then the paper's size section and the Doc in one pass. The lives go on toward 960.

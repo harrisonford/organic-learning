@@ -1372,3 +1372,20 @@ four; rests: s30 none, s32 one (error at rest 9.6 degrees). Statement 3 holds wh
 saccades; the one rest 9.6 degrees off); the error at rest stands on one rest. Within 15 degrees level with the best
 standard adult in the same rooms (0.71 in room 30, 0.69 in room 32). s31 beside (0.15; within 15 degrees 0.29). Read
 again at +240.
+
+### Section 7 at +240: the 10,548-unit heads (whole 03:54 to 04:10, 2026-12-16; read for paper 1 by Kris's decision)
+
+| head | as kept (after the hour) | +60 | +120 | **+240** (dark) | eye map slope | sound map r from the eye | height error |
+|---|---|---|---|---|---|---|---|
+| s30 | 0.171 | 0.387 | 0.408 | **0.408** | 0.64 | 0.64 | 11.0 |
+| s31 | 0.314 | 0.114 | 0.170 | **0.382** | 0.59 | 0.50 | 11.7 |
+| s32 | 0.191 | 0.322 | 0.474 | **0.469** | 0.63 | 0.71 | 10.0 |
+
+**Statement 2, read at +240 instead of 960** (at least two of three at 0.30 or more in the dark): **holds, three of
+three** (s31 got there between +120 and +240). Living on ran no control until its last age (960), so the control is
+run now on the kept heads, with the other three examinations (out/tmp/exam_kept4.py; `organic-exam128-s30..32`, rows
+out/bench/orient_big128_exam240.jsonl). *Stated before it runs (04:21):* the dark row equals the life's +240 row to
+0.01 (the check; if not, the life's row is the one read and the difference said); the control under 0.15 in three of
+three (as kept 0.10 to 0.12); with both senses within 0.10 of the dark in three of three; by sight alone 0.10 to
+0.20 (low for every head here). And the smoothness exam on all three (`organic-smooth-128-240`): statement 3 read on
+three grown heads.
