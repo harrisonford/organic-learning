@@ -7476,3 +7476,4 @@ Still Kris's own:
   range learned (a redo) and range held (`organic-d150r-*`, out/tmp/live_on_range.py); expected: the held heads go
   quiet too (the range a consequence). The four were started together, not ten minutes apart as the rule says (9.3 GB
   available, small lives; said here, kept to from now).
+- 2026-12-16 08:29 Healthy, 8.6 GB available. Range probe: the check holds (as-kept rows repeat the lives' own in all four); +60 within the hour, +240 about 11:30.

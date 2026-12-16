@@ -1432,3 +1432,5 @@ of a kept head are two draws; (2) if the shrinking range is the cause, both held
 more) while their learned redo that goes quiet does not. I expect the range is a consequence, not the cause: the
 held heads go quiet too (held at 60 to 40 against). If they do not, the range rule's balance (strain against
 fatigue) is what the half day upsets, and that is said in the paper's paragraph.
+*The check (08:29):* the as-kept rows repeat the lives' own (dark 0.220 and 0.188; sound map r 0.54 and 0.66; range 14.9
+and 15.0; neck 8.4 and 4.5 moves a minute) in all four runs; `learn_range` is on in the redo and off in the held.
