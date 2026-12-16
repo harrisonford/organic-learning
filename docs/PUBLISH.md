@@ -1881,3 +1881,10 @@ organic learner behaves and what each part does, measured honestly, not a score.
   0.47; controls 0.08 to 0.09; both senses 0.38 to 0.48); grown, not finer (error at rest 6.7 and 8.8 degrees, three
   to five saccades). In the draft's size section. **Every result of paper 1 is in.** Next: the Google Doc in one pass
   (out/tmp/docv2/gen3.py, after checking the Doc still equals draft 3), then Kris told.
+- 2026-12-16 05:07 **The paper's Google Doc holds draft 4** (every paper-1 result): checked first that the Doc still equalled
+  draft 3 (git a701b85; no edit, suggestion or comment from anyone since), then out/tmp/docv2/gen3.py in four batches
+  (the birth-and-death paragraph, the pain-on sizes' table and paragraph, the size section to 10,548 units at +240,
+  Gymnasium, sim-to-sim, real rooms on the pain-on head, the generalisation table's rows, two limits); a fifth read
+  finds nothing left to change. The file renamed to "borrador 4" with Kris's present title (the link is the same).
+  Not done: the new table's rendered layout not looked at; the PDF in the folder is still draft 2's (no PDF until
+  the colleagues' round). Kris told: all results in, the Doc ready for his review.

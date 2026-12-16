@@ -7459,3 +7459,7 @@ Still Kris's own:
   rows exactly), controls 0.080 to 0.094, both senses 0.38 to 0.48, by sight alone 0.16 to 0.26 (higher than stated);
   smoothness: not finer (statement 3 holds). Into the draft's size section. **All of paper 1's results are in.**
   Next: the Doc in one pass.
+- 2026-12-16 05:07 **Paper 1: every result in, the Google Doc holds draft 4** (equalled draft 3 before: nobody's edit lost;
+  four batches by gen3.py, a fifth read clean; file renamed "borrador 4"). Kris told it is ready for his review. The
+  10,548-unit lives go on toward 960; nothing else runs. Next, while Kris reads: the open questions (the half day's
+  quieting; the sight-alone rise at 10,548 units), and stage 2 per the queue.
