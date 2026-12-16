@@ -1434,3 +1434,7 @@ held heads go quiet too (held at 60 to 40 against). If they do not, the range ru
 fatigue) is what the half day upsets, and that is said in the paper's paragraph.
 *The check (08:29):* the as-kept rows repeat the lives' own (dark 0.220 and 0.188; sound map r 0.54 and 0.66; range 14.9
 and 15.0; neck 8.4 and 4.5 moves a minute) in all four runs; `learn_range` is on in the redo and off in the held.
+*On the way (08:56; read at +240):* s110 goes quiet again in both runs: redo dark 0.083, 0.073 at +60, +120 (sound map r
+0.14, 0.27), **held 0.121, 0.086 (r 0.27, 0.16) with its range kept at 14.9**. So in s110 the range is not the cause:
+the sound map falls first with the range held. s112: redo 0.244 then 0.085 at +120 (range 12.7); held 0.254 at +60
+(range 15.0), +120 to come.
