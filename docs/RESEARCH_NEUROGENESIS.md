@@ -1412,3 +1412,23 @@ best standard adult in the same rooms 0.71, 0.68, 0.69: level or a little under.
 10,548-unit head is at its control's level after the hour in two of three (statement 1 failed in one), orients in
 three of three after four hours more (statement 2, read at +240), and is not finer grown (statement 3). In the
 draft's size section. The lives go on toward 960.
+
+### The half day's quieting: is the shrinking range the cause? (2026-12-16 08:08, stated before any run)
+
+*What the rows already show* (out/bench/orient_ng2_on_day150_s11*.log, read now): the eye's range learned from the
+felt joint (organic/gaze_head.py: it widens by 3 degrees a minute while the neck is fatigued or aching and narrows
+while the eye is held at its orbit's edge) **narrows in the two heads that go quiet** (s110: 14.9, 11.9, 8.8, 7.5 at
+the hour, +60, +120, +240; s112: 15.0, 14.2, 11.2, 5.3) **and widens in the one that holds** (s111: 15.0, 18.2, 20.1,
+20.0; the standard twins end at 24). From the hour the two quiet heads move their neck less (8.4 and 4.5 times a
+minute, s111 12.3, the standard twins 15 to 18), so their neck seldom tires and the eye's strain at its edge wins.
+Which leads is not plain: s110's sound map has fallen by +60 (r 0.54 to 0.08) with its range still 11.9; s112's
+saccades stop at +120 (0.01 a second) and its range falls fastest after.
+*The probe* (out/tmp/live_on_range.py; `organic-d150r-<seed>-<mode>`; rows out/bench/orient_d150_range.jsonl): the
+kept hour's adults of s110 and s112 live on again as their lives did (same rooms, same ages 60, 120, 240), twice
+each: **learned** (as they lived: a second draw of the same life) and **held** (the range kept where it is, 15
+degrees; the only change). The as-kept row must repeat the life's own (dark 0.220 and 0.188): the check.
+*Stated:* (1) the learned redo goes quiet again in at least one of the two (dark under 0.15 at +240), as two lives
+of a kept head are two draws; (2) if the shrinking range is the cause, both held heads orient at +240 (0.25 or
+more) while their learned redo that goes quiet does not. I expect the range is a consequence, not the cause: the
+held heads go quiet too (held at 60 to 40 against). If they do not, the range rule's balance (strain against
+fatigue) is what the half day upsets, and that is said in the paper's paragraph.

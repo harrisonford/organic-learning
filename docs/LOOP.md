@@ -7470,3 +7470,9 @@ Still Kris's own:
 - 2026-12-16 07:07 **Stage 2: section 149's second read done from an existing log** (RESEARCH_LADDER_PREY section 150): the
   converging hunter's strikes from 0.4 to 0.6 m catch nine in ten; the misses are strikes released with no prey within
   0.9 m (one in five), not strikes that fall short, so a graded strike has little to mend; the release has. No build.
+- 2026-12-16 08:09 **The half day's quieting looked at again** (RESEARCH_NEUROGENESIS): the eye's learned range narrows in the
+  two heads that go quiet (to 7.5 and 5.3) and widens in the one that holds (to 20; the standard 24); they move their
+  neck less from the hour. **Probe stated and started**: the kept half-day hour adults s110, s112 live on twice each,
+  range learned (a redo) and range held (`organic-d150r-*`, out/tmp/live_on_range.py); expected: the held heads go
+  quiet too (the range a consequence). The four were started together, not ten minutes apart as the rule says (9.3 GB
+  available, small lives; said here, kept to from now).
