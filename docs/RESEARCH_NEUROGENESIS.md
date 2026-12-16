@@ -1465,3 +1465,13 @@ while it oriented again, a further sign the range is not the cause. What stops i
 way there, not the only one. Next stated probe (not yet run): on the same kept adults, freeze the sound map (no Hebbian
 change) and live on as here; if the heads still stop their saccades, the cause is downstream of the map (the motor map
 or the drive to saccade).
+
+### The half day's quieting: the sound map frozen (2026-12-16 11:58, stated before any run)
+The same kept hour adults (ng2_day150_s110, s112) live on as in the range probe (same rooms, same ages +60, +120, +240,
+range learned), with one change: the sound map does not learn (`sound_rate = sound_decay = 0` on the eye; A and the
+scaffold's maps stay as kept). out/tmp/live_on_frozen.py, rows to out/bench/orient_d150_frozen.jsonl, units
+`organic-d150f-110`, `organic-d150f-112` (started ten minutes apart). Check: the as-kept rows equal the range probe's.
+Statements: (1) at least one of the two goes quiet (dark under 0.1) at some age with its map frozen (r staying near
+0.54 and 0.66); if so, the cause is downstream of the map (the motor map or the drive to saccade); (2) if neither goes
+quiet at any age, the map's change is needed for the quieting. Expected: (1), since s112's redo went quiet with its
+map intact.
