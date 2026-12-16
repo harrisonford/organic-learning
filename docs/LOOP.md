@@ -7449,3 +7449,4 @@ Still Kris's own:
 - 2026-12-15 23:24 Healthy, 9.4 GB available; only the 10,548-unit heads living (+120 at 18:15; +240 expected about 06:00 to 07:00).
 - 2026-12-16 00:24 Healthy, 9.4 GB available; waiting for the 10,548-unit heads' +240 (about 06:00 to 07:00).
 - 2026-12-16 01:23 Healthy, 9.4 GB available; waiting for +240. For the Doc's one pass: out/tmp/docv2/gen3.py (last sync draft 3, 2026-12-13 19:35; check first that the Doc still equals draft 3, from git, so no colleague's edit is lost).
+- 2026-12-16 02:23 Healthy, 9.4 GB available; waiting for +240.
