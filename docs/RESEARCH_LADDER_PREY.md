@@ -8956,3 +8956,25 @@ the logs**: no row carries a strike's distance (section 148 said so), so section
 that exist" was wrong for this half. It needs the examination instrumented (each strike's distance to the nearest
 prey at its start and whether it caught), on adults that are kept; the converging hunter's four-hour adults were
 not kept. Stated before anything is built, next.
+
+*The strike's distance, found after all (07:07).* Section 148's check before its lives logged every bout of the
+converging hunter (out/tmp/diag_148.py: the prey's distance when the bout begins, the advance asked, strike or not,
+caught or not; three kept adults, seeds 6 to 8, the fleeing world, four minutes each, nothing learning; the adults
+are those of an earlier life with the learned call, given converged eyes). Its rows answer section 149's second
+half:
+
+| strike begun with the prey at | strikes (hold on / first check) | caught |
+|---|---|---|
+| 0.4 to 0.5 m | 4 / 4 | 4 / 4 |
+| 0.5 to 0.6 m | 21 / 24 | 0.90 / 0.83 |
+| 0.6 to 0.7 m | 1 / 0 | 0 |
+| 0.7 to 0.9 m | 0 / 2 | 0 |
+| beyond 0.9 m | 6 / 22 | 0 |
+
+Every strike advances the body's whole 0.3 m. Strikes from just beyond the reach are rare (one in 32 between 0.6 and
+0.7 m); the strikes that miss are released with no prey within 0.9 m (six in 32 with the hold, 22 in 52 at the first
+check), that is, at nothing near: section 148's "strikes at nothing", not strikes that fall short. *So a strike graded
+by distance (the larva's vigour, steeper with experience) has little to mend here*; what costs strikes is the
+release firing with no prey near, which a better reading of what the two eyes converge on would mend. Three adults,
+one world, four minutes each, on heads raised with the learned call: a look, not a claim. Nothing is built on it.
+Section 149's two reads are done; stage 2 waits for its next step (the second paper's plan) and for Kris.

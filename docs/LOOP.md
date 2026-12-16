@@ -7467,3 +7467,6 @@ Still Kris's own:
   look read from the rows** (RESEARCH_LADDER_PREY section 150): with experience the hunter looks at prey less often
   (107 to 74 a two-minute exam) and more of its looks end in a catch (0.03 to 0.24); the larva's hunts begin more
   often. The strike's distance is in no row: an instrumented examination is needed (stated before building, next).
+- 2026-12-16 07:07 **Stage 2: section 149's second read done from an existing log** (RESEARCH_LADDER_PREY section 150): the
+  converging hunter's strikes from 0.4 to 0.6 m catch nine in ten; the misses are strikes released with no prey within
+  0.9 m (one in five), not strikes that fall short, so a graded strike has little to mend; the release has. No build.
