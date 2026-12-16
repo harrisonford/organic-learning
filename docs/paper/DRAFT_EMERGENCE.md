@@ -764,7 +764,7 @@ sites can teach the sound map sooner. The result depends on a number we chose: t
 (the time over which a progenitor remembers its drive, a newborn's window, and the hold on neighbours). At half that
 day, births nearly stop once the band is whole (20 in five hours against 433), and in two of three lives the ears' map
 is then unlearned and the head stops turning to voices (in the dark 0.14 and 0.11 after four hours more, at the level
-of their controls, against 0.38 and 0.43 for the standard lives of the same seeds). We do not yet know why. At twice
+of their controls, against 0.38 and 0.43 for the standard lives of the same seeds). We do not yet know why. In those two lives the eye's learned range narrows as well (to 5 and 8 degrees, against 24), because the neck seldom tires; but when the two heads live their four hours again with the range held where it was, they go quiet too (0.16 and 0.09 in the dark, controls 0.06 and 0.07), so the narrowing range follows the quieting and does not cause it. At twice
 the day all three lives orient as their standard lives do (0.38, 0.39 and 0.42 after four hours more, against 0.38,
 0.35 and 0.43), and the whole map grows (160 of 160 sites). Two controls ask which rules the result needs (three
 lives each). With no death, every site born is kept, the map fills (160 of 160) and the head orients as the

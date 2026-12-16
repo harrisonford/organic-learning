@@ -7478,3 +7478,4 @@ Still Kris's own:
   available, small lives; said here, kept to from now).
 - 2026-12-16 08:29 Healthy, 8.6 GB available. Range probe: the check holds (as-kept rows repeat the lives' own in all four); +60 within the hour, +240 about 11:30.
 - 2026-12-16 08:56 Healthy, 8.5 GB available. Range probe on the way: s110 goes quiet with its range held (0.086 at +120), as in its redo; the range is not the cause there. s112 held at +120 to come; +240 about 11:30.
+- 2026-12-16 09:56 **Range probe read: the narrowing range is not the cause** of the half day's quieting (held at 15 degrees, the two heads go quiet too: 0.158 and 0.090). One sentence added to the draft's birth-and-death paragraph; the Doc brought to it.

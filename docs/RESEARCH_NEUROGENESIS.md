@@ -1438,3 +1438,17 @@ and 15.0; neck 8.4 and 4.5 moves a minute) in all four runs; `learn_range` is on
 0.14, 0.27), **held 0.121, 0.086 (r 0.27, 0.16) with its range kept at 14.9**. So in s110 the range is not the cause:
 the sound map falls first with the range held. s112: redo 0.244 then 0.085 at +120 (range 12.7); held 0.254 at +60
 (range 15.0), +120 to come.
+
+*The probe read whole (09:56; out/bench/orient_d150_range.jsonl).* At +240 in the dark (control in brackets):
+
+| head | its life | redo, range learned | range held at 15 |
+|---|---|---|---|
+| s110 | 0.136 (0.094) | **0.087** (0.050), range 7.6, r 0.25 | **0.158** (0.059), r 0.54 |
+| s112 | 0.112 (0.083) | **0.185** (0.106), range 6.0, r 0.58 | **0.090** (0.066), r 0.35 |
+
+(1) The redo goes quiet again in at least one of two: **holds** (s110 0.087; s112's redo stays a little above its
+control, 0.185 against 0.106, its range narrowing to 6.0 all the same). (2) Both held heads orient at +240 (0.25 or
+more): **fails** (0.158 and 0.090). As expected: **the narrowing range is not the cause**; held at 15 degrees, both
+heads still lose most of their orienting (s110's sound map falls to 0.16 by +120 and climbs back to 0.54 at +240 with
+its saccades, s112's held head stops saccades at +240). The redos differ from the lives (two draws, as known). The
+paper's sentence: the range follows the quieting and does not cause it. Cause still open.
