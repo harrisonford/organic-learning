@@ -385,3 +385,18 @@ In the dark with the ears swapped, the reward kept (control in brackets):
 *So:* told at every step whether it looks at the talker, a standard agent re-maps swapped ears in half the runs
 within twelve hours (two of them between four and eight hours), partly in two, not at all in one. The head, told
 nothing, is back in two hours in ten lives of ten. Each run took 2.1 to 2.3 h of the machine.
+
+### The neck's travel, the head's ten adults beside the agents (22:24; a description, as section 3 said; read from the
+ten born-whole lives' own logs, out/bench/orient_gaze_std5_s110..119.log, the examination's `neck_travel_deg_min`)
+
+| examination | the head's ten adults (std5), deg/min: min / median / max | PPO, one hour (six) | PPO, ten hours (six) |
+|---|---|---|---|
+| both senses | 732 / 751 / 809 | (not kept per row here) | (in the rows above) |
+| camera dark | 665 / 712 / 777 | 1,089 to 1,756 | 2,258 to 3,161 |
+| ears off | 165 / 195 / 203 | 74 to 1,955 | 225 to 2,619 |
+| control (another room's ears) | 627 / 710 / 783 | | |
+| ears swapped, at once / after 120 minutes | 659 to 766 / 653 to 769 | | |
+
+The head moves its neck about half as much as a one-hour agent in the dark and a quarter as much as a ten-hour one,
+and with nothing heard it hardly moves it in every life; the agents do so in some runs and not others. The head feels
+its neck's effort (the pain circuit); the agents feel nothing of it. In the draft's Gymnasium paragraph.

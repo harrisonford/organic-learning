@@ -507,7 +507,8 @@ runs (in the dark 0.32 to 0.47, median 0.41; controls 0.08 to 0.10), level with 
 born whole (0.36, 0.37 and 0.45). SAC does not in any of six (0.07 to 0.21; controls 0.07 to 0.13), and each of its
 hours took three hours of the machine. By sight alone every agent is at a random agent's level (0.08 to 0.13; the
 head's lives of these seeds 0.13 to 0.22). In the dark the PPO agents move the neck 1,100 to 1,760 degrees a minute,
-the head of seed 110 774; nothing in either is rewarded or punished for moving. So a standard agent learns this in
+the head's ten adults 665 to 777 (and 165 to 203 when they hear nothing); nothing in either is rewarded or punished
+for moving. So a standard agent learns this in
 the same hour when it is told at every step whether it is looking at the talker; the head learns it with no reward.
 With ten hours of life (the two rewards, the same three seeds), PPO in the dark is where it was after one hour
 (median 0.41), but with both senses it climbs to 0.35 to 0.57 (0.48 to 0.57 in five runs of six), above the head's
