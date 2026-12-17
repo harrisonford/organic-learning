@@ -7493,3 +7493,5 @@ Still Kris's own:
 - 2026-12-17 17:46 At Kris's word, the posture row taken out of the "given and learned" table (posture stays in Figure 2's caption and the "Three things are simply given" sentence).
 
 **2026-12-17 (Doc, Kris's ask): why rate neurons.** Size paragraph: "Each is a rate neuron, chosen because stage 1 runs on a single machine, and much simpler than a real one (section 6)". Units paragraph, after Goodman 1998: chosen for compute (20 steps per second of life at 50 ms against about 10,000 for spikes at 0.1 ms); what they leave out is single-spike timing (spike-timing learning, synchrony, rhythms); spiking neurons left for stage 2. Source: docs/ARCHITECTURE.md "Iterating the neuron itself", docs/RESEARCH_SCALE.md.
+
+**2026-12-17 (Doc, Kris):** the "chosen because stage 1 runs on a single machine" clause is taken out of the Size paragraph again; the whole explanation of the choice stays in the neurons section.
