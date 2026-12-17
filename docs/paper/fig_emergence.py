@@ -23,16 +23,20 @@ def save(fig, name):
 
 
 # 1. the ladder: neurons and what each animal does; our head as a line
-A = [("C. elegans", 302, "steers to food"), ("our model", 244, None), ("zebrafish", 9e4, "tracks prey\nwith its eyes"), ("fruit fly", 139255, "turns to\na sound"),
-     ("barn owl", 6.9e8, "re-aims hearing\nby sight"), ("cat", 1.2e9, "joins sight\nand sound"), ("human", 8.6e10, "language")]
-fig, ax = plt.subplots(figsize=(12, 6.2))
+# (2026-12-17, Kris: brief labels; owl and cat out, bee, mouse and dog in. Whole-brain counts: White 1986; zebrafish
+#  larva ~1e5; FlyWire 139,255; bee 960,000 Menzel & Giurfa 2001; mouse 70.9M Herculano-Houzel 2006; dog 2.25B
+#  Jardim-Messeder 2017 table 1; human 86B Azevedo 2009)
+A = [("C. elegans", 302, "basic\nmovement"), ("our model", 244, None), ("zebrafish", 9e4, "eye–body\ncoordination"),
+     ("fruit fly", 139255, "spatial\nawareness"), ("bee", 9.6e5, "primitive\ncognition"), ("mouse", 7.09e7, "bonds\nwith kin"),
+     ("dog", 2.25e9, "primitive\nlanguage"), ("human", 8.6e10, "language")]
+fig, ax = plt.subplots(figsize=(13, 6.2))
 for i, (n, c, lab) in enumerate(A):
     if lab is None:
         ax.axvline(i, color=FG, lw=1.5, alpha=0.7)
         ax.scatter([i], [c], s=260, color=FG, zorder=3)
         ax.text(i + 0.12, c * 4, "244 units:\norients by sound,\nre-aims by sight", color=FG, fontsize=13, va="bottom")
     else:
-        ax.scatter([i], [c], s=260, color=BLUE if i < 4 else ORANGE if i < 6 else GREEN, zorder=3)
+        ax.scatter([i], [c], s=260, color=BLUE if i < 5 else ORANGE if i < 7 else GREEN, zorder=3)
         ax.text(i, c * 3.2, lab, ha="center", va="bottom", fontsize=13)
 ax.set_yscale("log"); ax.set_ylim(30, 3e12); ax.set_xlim(-0.6, len(A) - 0.4)
 ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons (units, for our model)")
