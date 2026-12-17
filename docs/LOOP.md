@@ -7499,3 +7499,5 @@ Still Kris's own:
 **2026-12-17 (Doc, Kris):** Bi & Poo 1998 (J Neurosci 18:10464) cited after "learning by spike timing" in the neurons section and added to the references between Bermejo and Brainard.
 
 **2026-12-17 (Doc, Kris):** Figure 2 caption cut to "Figure 2. The head. Grey parts are given at birth; blue parts, numbered, learn by a rule that uses only what is at each connection."; the rest (sight, hearing, neck, what teaches each learned part) is now a body paragraph under it, led in bold "The head (Figure 2).", in the same style as the paragraphs that follow.
+
+**2026-12-17 (Doc, Kris):** the "Brain architecture (Figure 2)." paragraph rewritten as running prose (three pathways; then the five learned parts and what teaches each), same facts as the old caption text.
