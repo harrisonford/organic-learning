@@ -34,12 +34,12 @@ for i, (n, c, lab) in enumerate(A):
     if lab is None:
         ax.axvline(i, color=FG, lw=1.5, alpha=0.7)
         ax.scatter([i], [c], s=260, color=FG, zorder=3)
-        ax.text(i + 0.12, c * 4, "244 units:\norients by sound,\nre-aims by sight", color=FG, fontsize=13, va="bottom")
+        ax.text(i + 0.12, c * 4, "244 neurons:\norients by sound,\nre-aims by sight", color=FG, fontsize=13, va="bottom")
     else:
         ax.scatter([i], [c], s=260, color=BLUE if i < 5 else ORANGE if i < 7 else GREEN, zorder=3)
         ax.text(i, c * 3.2, lab, ha="center", va="bottom", fontsize=13)
 ax.set_yscale("log"); ax.set_ylim(30, 3e12); ax.set_xlim(-0.6, len(A) - 0.4)
-ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons (units, for our model)")
+ax.set_xticks(range(len(A))); ax.set_xticklabels([a[0] for a in A]); ax.set_ylabel("neurons")
 ax.yaxis.grid(True, color=FAINT, lw=1); ax.set_axisbelow(True)
 save(fig, "fig_ladder.png")
 
@@ -128,6 +128,8 @@ pts[244] = ([_r33["camera dark"]["gaze_on_talker"]], [_r33["control: camera dark
 for f in sorted(glob.glob("out/bench/orient_gaze_size4_*_s*.log")):
     r = read(f)
     if "control: camera dark, ears in another room" in r and "size" in r:
+        if r["size"]["units"] == 10548:  # (2026-12-17) the 10,548-unit heads are in the text, not in this figure (as the Doc has it)
+            continue
         d, c = pts.setdefault(r["size"]["units"], ([], []))
         d.append(r["camera dark"]["gaze_on_talker"]); c.append(r["control: camera dark, ears in another room"]["gaze_on_talker"])
 if len(pts) > 1:
@@ -146,7 +148,7 @@ if len(pts) > 1:
     ax.scatter([], [], s=200, color=BLUE, label="camera dark, after the hour of life"); ax.scatter([], [], s=200, color=MUTED, label="control")
     ax.scatter([], [], s=200, facecolor="none", edgecolor=GREEN, lw=2.5, label="the two largest, after two and four hours more")
     ax.set_xscale("log"); ax.set_xticks(main); ax.set_xticklabels([f"{u:,}" for u in main], rotation=40, ha="right"); ax.minorticks_off()
-    ax.set_ylim(0, 0.6); ax.set_xlabel("units in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=12, loc="upper left")
+    ax.set_ylim(0, 0.6); ax.set_xlabel("neurons in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=12, loc="upper left")
     save(fig, "fig_size.png")
 print(sorted(os.listdir(OUT)), {u: (len(d), len(c)) for u, (d, c) in pts.items()})
 
