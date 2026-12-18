@@ -92,3 +92,40 @@ the journal's record). Read in full text by a search agent on 2026-12-13
 Iino & Yoshida (2009), *J Neurosci* 29:5370; Suzuki et al. (2008), *Nature* 454:114; Kunitomo et al. (2013),
 *Nat Commun* 4:2210; Hiroki et al. (2022), *Nat Commun* 13:2928. Each is cited for what the agent's report says it
 measured, as recorded in those sections.
+
+**Added 2026-12-17 (the Doc is the source since 2026-12-16; these entries are in its reference list, not all in
+DRAFT_EMERGENCE.md).** Each record (authors, journal, year, volume, first page, DOI) was confirmed on 2026-12-17
+against Europe PMC's entry, or the publisher's where noted. The verdict says what was read of the supporting
+sentence: [V] the abstract's own sentence, read from Europe PMC; [V*] relayed by the search tool; [S] snippet,
+title or secondary only.
+
+Section 2, where each design choice now names the biology it comes from (Kris, 2026-12-17: "lo importante es
+explicar siempre que mencionamos decisiones de diseño el por qué, de dónde sacamos la feature biológica"):
+
+| reference | link | verdict | from the source | the Doc's sentence |
+|---|---|---|---|---|
+| Bahill AT, Adler D, Stark L (1975). Most naturally occurring human saccades have magnitudes of 15 degrees or less. *Invest Ophthalmol* 14:468-469 | PMID 1132942 | [S] | the title is the claim; no abstract on record | the size of the eye's spontaneous saccades (up to 15 degrees) |
+| Grothe B, Pecka M, McAlpine D (2010). Mechanisms of sound localization in mammals. *Physiol Rev* 90:983-1012 | doi:10.1152/physrev.00026.2009 | [S] | papers citing it: time and level differences between the ears are the major cues to a source's direction in the horizontal plane | the direction cells take the level difference, one of a mammal's two cues |
+| Harris CM, Wolpert DM (1998). Signal-dependent noise determines motor planning. *Nature* 394:780-784 | doi:10.1038/29528 | [V] | "the neural control signals are corrupted by noise whose variance increases with the size of the control signal" (their assumption, on which the theory rests) | commands carry noise proportional to their size |
+| McLaughlin SC (1967). Parametric adjustment in saccadic eye movements. *Percept Psychophys* 2:359-362 | doi:10.3758/BF03210071 (publisher's record; not in Europe PMC) | [V*] | a target shifted during the saccade: the overshoots shrink over repeated saccades | the motor map's rule (saccades kept calibrated by what is seen after them) |
+| Meredith MA, Stein BE (1986). Visual, auditory, and somatosensory convergence on cells in superior colliculus results in multisensory integration. *J Neurophysiol* 56:640-662 | doi:10.1152/jn.1986.56.3.640 | [V] | "Multisensory response interactions most often reflected a multiplicative, rather than summative, change in activity" | e = change x (1 + sound) + 0.3 x sound |
+| Munoz DP, Istvan PJ (1998). Lateral inhibitory interactions in the intermediate layers of the monkey superior colliculus. *J Neurophysiol* 79:1193-1209 | doi:10.1152/jn.1998.79.3.1193 | [V] | "Saccade neurons were inhibited at short latencies following electrical stimulation of either the ipsilateral (1-5 ms) or contralateral (2-7 ms) fixation or saccade zones" | the map's competition leaves one locus |
+| Munoz DP, Wurtz RH (1993). Fixation cells in monkey superior colliculus. I. Characteristics of cell discharge. *J Neurophysiol* 70:559-575 | doi:10.1152/jn.1993.70.2.559 | [V] for the fixation, [V*] for the pause | cells in the rostral pole "increased their tonic discharge rate when the monkey actively fixated"; they pause during saccades | the fixation zone |
+| Stahl JS (1999). Amplitude of human head movements associated with horizontal saccades. *Exp Brain Res* 126:41-54 | doi:10.1007/s002210050715 | [V] | "a central flat region in which gaze shifts were unaccompanied by head movements (the eye-only range)" and two flanking ranges where the head's movement grows; read before on 2026-12-06 (docs/RESEARCH_VALUE_AND_COST.md) | the neck follows the eye only beyond a range |
+| Turrigiano GG, Leslie KR, Desai NS, Rutherford LC, Nelson SB (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. *Nature* 391:892-896 | doi:10.1038/36103 | [V] | "Such 'synaptic scaling' may help to ensure that firing rates do not become saturated ... as well as stabilizing synaptic strengths during Hebbian modification and facilitating competition between synapses" | the sound map's incoming weights held to a fixed norm |
+
+Caron et al. 2013 (already listed) is now also cited in section 2 for the direction cells' random mixture (each
+Kenyon cell takes a random set of inputs: docs/RESEARCH_DEPTH.md). Knudsen & Knudsen 1989 (already listed) is now
+also cited under the table of rules for the sound map's rule.
+
+Other entries added to the Doc on 2026-12-17, records confirmed the same day:
+
+| reference | link | verdict | from the source | the Doc's sentence |
+|---|---|---|---|---|
+| Bi GQ, Poo MM (1998). Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. *J Neurosci* 18:10464-10472 | doi:10.1523/JNEUROSCI.18-24-10464.1998 | [V] | "The relative timing between the presynaptic and postsynaptic spiking determined the direction and the extent of synaptic changes" | what rate neurons leave out (learning by spike timing) |
+| Ehret G (1987). Left hemisphere advantage in the mouse brain for recognizing ultrasonic communication calls. *Nature* 325:249-251 | doi:10.1038/325249a0 | [V] | the ultrasonic calls of young mice, which evoke maternal caring, are recognized by mothers (preferentially by the left hemisphere) | mouse mothers find their pups by their calls (Figure 1's paragraph) |
+| Herculano-Houzel S, Mota B, Lent R (2006). Cellular scaling rules for rodent brains. *PNAS* 103:12138-12143 | doi:10.1073/pnas.0604911103 | [S] | the count (about 71 million neurons in the mouse brain) is in the paper's table, not in its abstract; not re-read on this date | Figure 1, the mouse |
+| Menzel R, Giurfa M (2001). Cognitive architecture of a mini-brain: the honeybee. *Trends Cogn Sci* 5:62-71 | doi:10.1016/S1364-6613(00)01601-6 | [S] | the count (about 960,000 neurons) is in the text, not in the abstract; not re-read on this date | Figure 1, the bee |
+| Pilley JW, Reid AK (2011). Border collie comprehends object names as verbal referents. *Behav Processes* 86:184-195 | doi:10.1016/j.beproc.2010.11.007 | [V] | "Chaser learned and retained, over a 3-year period of intensive training, the proper-noun names of 1022 objects" | Figure 1's paragraph, the dog |
+
+Removed from the Doc's list on 2026-12-17 as no longer cited: Olkowicz et al. 2016, Payne 1971, Stein & Meredith 1993.
