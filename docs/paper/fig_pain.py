@@ -37,7 +37,7 @@ for k in ("fixed", "learned"):
             "range": [r["camera dark"]["eye_only_range"] for r in rows]}
 LAB = ["range fixed\nat 15°", "range learned\nfrom fatigue"]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.2), gridspec_kw={"wspace": 0.35})
-for ax, key, title, top in ((a1, "fatigued", "the neck fatigued (share of the time)", 0.35), (a2, "gaze", "gaze on the talking target, camera dark", 0.5)):
+for ax, key, title, top in ((a1, "fatigued", "the neck fatigued (share of the time)", 0.35), (a2, "gaze", "gaze on target, camera dark", 0.5)):
     if key == "gaze":
         lo = min(G["fixed"]["control"] + G["learned"]["control"]); hi = max(G["fixed"]["control"] + G["learned"]["control"])
         ax.axhspan(lo, hi, color=FAINT, zorder=0)

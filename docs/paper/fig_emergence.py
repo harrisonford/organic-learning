@@ -70,7 +70,7 @@ for i in x:
     ax.plot([i, i], [ctrl[i], dark[i]], color=FAINT, lw=2, zorder=1)
 low = int(np.argmin(dark))
 ax.annotate("a poor childhood", (low, dark[low]), (low - 0.3, 0.24), color=MUTED, fontsize=12, ha="right", arrowprops=dict(arrowstyle="-", color=MUTED))
-ax.set_ylim(0, 0.6); ax.set_xticks(x); ax.set_xticklabels([str(i + 1) for i in x]); ax.set_xlabel("life"); ax.set_ylabel("share of talk time with the gaze on the talker")
+ax.set_ylim(0, 0.6); ax.set_xticks(x); ax.set_xticklabels([str(i + 1) for i in x]); ax.set_xlabel("life"); ax.set_ylabel("gaze on target")
 ax.legend(frameon=False, loc="upper right", fontsize=13, ncol=3)
 save(fig, "fig_dark.png")
 
@@ -87,7 +87,7 @@ for sv in S:
     ax.plot(range(6), sv, color=BLUE, lw=1.8, alpha=0.55, zorder=2)
     ax.scatter(range(6), sv, s=130, color=BLUE, zorder=3)
 ax.axvline(0.5, color=MUTED, lw=1, ls="--"); ax.text(0.55, 0.47, "ears swapped", color=MUTED, fontsize=13)
-ax.set_ylim(0, 0.5); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on the talker, camera dark")
+ax.set_ylim(0, 0.5); ax.set_xlim(-0.3, 5.6); ax.set_xticks(range(6)); ax.set_xticklabels(ages); ax.set_ylabel("gaze on target, camera dark")
 save(fig, "fig_swap.png")
 
 # 4. the reflex's strength by the gaze's elevation, three lives, and the cosine
@@ -148,7 +148,7 @@ if len(pts) > 1:
     ax.scatter([], [], s=200, color=BLUE, label="camera dark, after the hour of life"); ax.scatter([], [], s=200, color=MUTED, label="control")
     ax.scatter([], [], s=200, facecolor="none", edgecolor=GREEN, lw=2.5, label="the two largest, after two and four hours more")
     ax.set_xscale("log"); ax.set_xticks(main); ax.set_xticklabels([f"{u:,}" for u in main], rotation=40, ha="right"); ax.minorticks_off()
-    ax.set_ylim(0, 0.6); ax.set_xlabel("neurons in the head"); ax.set_ylabel("gaze on the talker"); ax.legend(frameon=False, fontsize=12, loc="upper left")
+    ax.set_ylim(0, 0.6); ax.set_xlabel("neurons in the head"); ax.set_ylabel("gaze on target"); ax.legend(frameon=False, fontsize=12, loc="upper left")
     save(fig, "fig_size.png")
 print(sorted(os.listdir(OUT)), {u: (len(d), len(c)) for u, (d, c) in pts.items()})
 
