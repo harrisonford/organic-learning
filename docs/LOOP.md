@@ -7527,3 +7527,5 @@ Still Kris's own:
 *Read from the lives' logs, not recorded before (out/bench/orient_big_on128_s30/31/32.log, written 12-16 22:29 to 22:41 while the loop was paused; no statement was written before this reading).* Gaze on target at +240 and at +480 minutes: s30 0.408 and 0.431, s31 0.382 and 0.404, s32 0.469 and 0.489; mean 0.420 and 0.441. Each of the three rose, by 0.020 to 0.023. The rest of those rows (the sound map, the maps' slopes, the reflex) is to be read when the loop resumes. The Doc closes with +240 (Kris, 12-15) and is not changed.
 
 *Still owed from 12-19.* Figures 6 and 7 drawn again from the logs (out/bench can be read again); `fig_dark.png` and `fig_swap.png` with the new label.
+
+**2026-12-26 10:20 (Kris: paper 1 is uploaded).** Kris: "el paper 1 ya fue subido así que tranqui". He did not say where (docs/PUBLISH.md has the line, to be completed when he does). Nothing more is owed on paper 1: the Doc is left as it is, and the redraw of Figures 6 and 7 noted just above is not needed for it (the scripts already write the new label, so the images follow the next time they are run). The +480 rows are for a later update or the second paper.

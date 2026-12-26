@@ -1888,3 +1888,7 @@ organic learner behaves and what each part does, measured honestly, not a score.
   finds nothing left to change. The file renamed to "borrador 4" with Kris's present title (the link is the same).
   Not done: the new table's rendered layout not looked at; the PDF in the folder is still draft 2's (no PDF until
   the colleagues' round). Kris told: all results in, the Doc ready for his review.
+- 2026-12-26 10:20 **Paper 1 is uploaded (Kris: "el paper 1 ya fue subido").** He did not say where; to be noted
+  here when he does. Nothing more is owed on it. Since draft 4 he edited the Doc himself (docs/LOOP.md, 12-16 to
+  12-19). Results read after it (the 10,548-neuron heads at +480: 0.431, 0.404, 0.489) are for a later update or
+  the second paper.
