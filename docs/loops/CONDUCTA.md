@@ -22,3 +22,26 @@ Una respuesta inmediata podría explicarse por un reflejo visual. Para medir ada
 ## Si la señal se pierde
 
 Elegir una sola explicación que pueda cambiar la decisión actual. Comprobar primero dónde se pierde la diferencia entre dos condiciones comparables. Puede faltar información sensorial, transmisión a las vías descendentes, autoridad mecánica para girar o aprendizaje de la consecuencia de una orden. El hambre puede sostener el motivo para actuar. El dolor puede indicar daño. Separar ambas señales del error entre la sensación prevista y la observada. Antes de añadir un mecanismo, leer el experimento primario en el animal y especificar qué refutaría su aplicación al robot.
+
+## Quién mueve cada motor
+
+Para afirmar control del cuerpo, seguir la señal desde las neuronas hasta cada actuador y de vuelta a los sensores. Registrar qué canal fija la intensidad, el sentido y la duración, quién puede iniciar y detener el movimiento y qué sigue haciendo el robot si se silencia la salida neuronal. Distinguir una respuesta ya presente de una que se aprende.
+
+**Referencia parcial.** Si la red emite un giro y el programa fija el avance, hay un solo grado de libertad bajo control neuronal. El mezclador diferencial envía a las ruedas una parte común fijada por el programa y una parte opuesta calculada a partir del giro. Dos motores físicos no equivalen a dos decisiones neuronales independientes. Una prueba así permite medir orientación. Si el avance está fijado, el mérito de avanzar no pertenece al conectoma. Con motores desactivados y empujes externos solo se mide la respuesta a una experiencia pasiva.
+
+**Objetivo para los ensayos de control corporal.** La interfaz final puede convertir unidades, aplicar límites físicos fijos y conectar poblaciones neuronales a sus actuadores. Documentar cualquier servo y la anatomía o hipótesis de cada conexión. Evitar toda política externa que elija avance, retroceso, giro, parada, ruta, secuencia de apoyos o fase de paso. Un programa que calcula esos comportamientos antes de emitir pares también los está decidiendo.
+
+| Cuerpo | Salida motora propuesta | Información local que debe volver al circuito |
+|---|---|---|
+| Rover | Esfuerzo con signo en cada una de las dos ruedas, sin velocidad de crucero impuesta. Comprobar si las vías neuronales pueden producir tanto esfuerzo común como diferencial. | Velocidad medida de cada rueda y señales de contacto disponibles. |
+| Hexápodo | Esfuerzo en cada una de las 18 articulaciones, tres por pata. Puede haber coordinación neural compartida. No se exige una neurona por motor. | Ángulo y velocidad articulares, apoyo y carga cuando haya un sensor que los mida. |
+
+Son requisitos para atribuir la conducta y propuestas de instrumentación. Las pruebas de orientación existentes conservan su alcance. Cualquier cambio de interfaz requiere una comparación nueva y simétrica entre brazos, con prerregistro y respetando las fases.
+
+**Base biológica [V].** En la mosca, las neuronas descendentes actúan sobre circuitos motores del cordón nervioso ventral. Se identificaron vías distintas para la flexión de la tibia y la elevación de las patas al caminar hacia atrás ([resultados, 2020](https://doi.org/10.1038/s41467-020-19936-x)). Las simulaciones del [conectoma ventral, resumen y planteamiento](https://pmc.ncbi.nlm.nih.gov/articles/PMC13142387/) identificaron un circuito candidato que transforma actividad descendente en actividad motora rítmica. Esto orienta la búsqueda de un circuito premotor. La conexión con ruedas es una hipótesis de ingeniería. Cualquier circuito premotor añadido debe declararse y mantenerse idéntico entre los brazos correspondientes.
+
+**Pruebas de atribución antes de afirmar autonomía**
+
+1. Registrar por paso la actividad descendente, la premotora si existe, la orden a cada actuador, el esfuerzo aplicado, el movimiento y la respuesta sensorial. Separar las variables del evaluador de las entradas al controlador.
+2. Desde el mismo estado, silenciar por separado la entrada descendente al circuito premotor y su salida final a los motores. Medir iniciativa, ritmo residual, inercia y corrección del rumbo. Un circuito espinal o ventral puede sostener un ritmo sin instrucciones continuas. Atribuirlo al nivel correspondiente.
+3. Desacoplar la retroalimentación del movimiento propio con un control emparejado. Restaurar los parámetros aprendidos por separado en el cerebro y en la periferia. Si la recuperación depende solo del adaptador, no atribuirla a plasticidad del conectoma.
