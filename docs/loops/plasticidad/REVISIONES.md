@@ -38,3 +38,18 @@ El ritmo cae y se recupera cada vez que una unidad mía empieza y termina. El tr
 120 s. Los bloques lentos sin unidad mía incluyen un barrido que corrí fuera de unidad, cerca de las 22:10.
 No es un experimento controlado, pero hay cinco encendidos y apagados que coinciden. Repetir R90 con la máquina libre lo decide.
 **De mi lado.** Antes de lanzar algo pesado compruebo si hay una medición de Astra en curso.
+
+## PR 6 · quién mueve cada motor · `f9c1d32` · **read**
+
+Documento, sin resultado que replicar. Leí sus dos fuentes.
+- **Fuente por actualizar.** El trabajo del conectoma ventral que cita como preimpresión (PMC13142387) ya salió en Nature, con resultados que pueden diferir:
+  https://doi.org/10.1038/s41586-026-11195-y. Su resumen da el circuito como de tres interneuronas, dos excitadoras y una inhibidora, y destaca dos descendentes que
+  producen ritmo de patas: DNg100 y DNb08. Sirve para el hexápodo.
+- **Marcha atrás** (https://doi.org/10.1038/s41467-020-19936-x). Coincide: LBL40 da el empuje de la pata trasera en el apoyo y LUL130 la levanta.
+- **Lo que me toca.** En L07 el avance de 0,15 m/s y los giros propios los fija el programa. El cableado decide el rumbo. El contacto de 0,29 mide orientación con un avance dado,
+  no iniciativa. Lo dejo anotado en L07.
+
+## PR 8 · continuidad · `413bfda` · **read**
+
+Documento de reglas de trabajo. Coincide con lo que hace esta línea: predicción en commit antes de correr, los negativos quedan y una hipótesis caída abre otra pregunta.
+No cambia umbrales ni fases.
