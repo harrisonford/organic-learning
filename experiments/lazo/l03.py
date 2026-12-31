@@ -11,6 +11,7 @@ import numpy as np
 
 from . import l02
 from .brain import Spikes
+from .learn import Plastic
 from .world import STEP, Motion, Rover, wrap
 
 OUT = Path("out/lazo/l03")
@@ -55,12 +56,14 @@ def life(job):
     else:
         a = np.radians(spin)
         goal = wander(seed, 30, .10) @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    tries = Plastic(brain, G["read"], lc, 0., 100 * seed + spin, learn=False) if part == "T" else None      # L07: B with the attempts of L05
     rate, log = np.zeros(2), []
     for g in goal:
         body.d.mocap_pos[0] = [*g, .17]
         x = eye(body.look())
         x = x[cross] if arm == "crossed" else x
-        n = brain.run(STEP * 1e3, lc, x * (0. if arm == "straight" else 100.))
+        n = brain.run(STEP * 1e3, lc, x * (0. if arm == "straight" else 100.),
+                      *((tries.goal, tries.own()) if tries else ()))
         now = np.array([sum(s * n[ix].mean() for ix, s in G["read"][k]) for k in ("left", "right")]) / STEP
         rate += (now - rate) * STEP / .05
         body.drive(0. if part == "A" else .15, GAIN * (rate[0] - rate[1]))
@@ -82,14 +85,16 @@ def main(part, only=""):
         s = Spikes(G["fly"].graph(r))
         s.w *= np.float32(3)
         G["net"][r] = s
-    arms = [("real", 0), ("crossed", 0), ("rewired", 4901), ("rewired", 4902), ("rewired", 4903)] + ([("straight", 0)] if part == "B" else [])
+    arms = [("real", 0), ("crossed", 0), ("rewired", 4901), ("rewired", 4902), ("rewired", 4903)] + ([("straight", 0)] if part != "A" else [])
     arms = [a for a in arms if (a[0] == "rewired") == (only == "rewired")] if only else arms
-    jobs = [(part, *a, s, q) for s in (21, 22, 23, 24) for q in (0, 120, 240) for a in arms]
+    jobs = [(part, *a, s, q) for s in ((31, 32, 33, 34) if part == "T" else (21, 22, 23, 24)) for q in (0, 120, 240) for a in arms]
     with mp.get_context("fork").Pool(7, maxtasksperchild=6) as pool:
         rows = list(pool.imap_unordered(life, jobs))
     (OUT / f"{part}{only}.json").write_text(json.dumps(rows))
     import pandas as pd
     d = pd.DataFrame(rows)
+    if part != "A":
+        print("distance by starting bearing", d.pivot_table(index=["arm", "wiring"], columns="spin", values="dist").round(2).to_string())
     for k in (["front"] if part == "A" else ["dist", "touch"]):
         print(k, d.pivot_table(index=["arm", "wiring"], columns="seed", values=k, margins=True).round(2).to_string())
     print(d.groupby(["arm", "wiring"])[["ahead", "front"]].mean().round(2).to_string(), round(time.time() - t), "s")
