@@ -459,3 +459,15 @@ Los cuerpos se movieron mediante fuerzas externas, con los motores deshabilitado
 2026-12-30 · Retirar una señal modificó la salida en 27 de 27 pruebas. Las 18 simulaciones de desarrollo completaron 198 segundos cada una.
 
 Los cuerpos se movieron por fuerzas externas, con motores deshabilitados. Los cambios de salida no demuestran una conducta útil.
+
+## R86 · El efecto del aprendizaje apenas llega a las salidas
+
+2026-12-30 · Tras 198 segundos de desarrollo, restaurar los parámetros iniciales cambió las salidas en 12 de 12 pruebas. Solo 2 superaron el margen establecido.
+
+Los cuerpos se movieron por fuerzas externas, con motores deshabilitados. Las diferencias neuronales no demuestran una conducta útil.
+
+## R87 · ¿Cuánto puede influir el debilitamiento de las conexiones?
+
+2026-12-30 · Se calcularon los límites del efecto de debilitar 2.595 conexiones neuronales. En 6 de 6 pruebas quedó abierta la posibilidad de superar el 0,1 % de cambio en las salidas.
+
+Los límites calculados no demuestran que ese cambio sea alcanzable. Los cuerpos se movieron por fuerzas externas, con motores deshabilitados.
