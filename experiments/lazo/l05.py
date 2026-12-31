@@ -69,7 +69,7 @@ def life(job):
     j["curve"] = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
     j["command"] = command(brain, j["seed"])
     j["after"] = exam(brain, p, j["sign"])
-    j["other_body"] = exam(brain, p, -j["sign"])
+    j["other_body"] = exam(brain, p, -j["sign"]) if j["arm"] != "rewired" else float("nan")
     j["changed"] = round(float((np.abs(np.log(p.m)) > .1).mean()), 3)
     j["bound"] = round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)
     name = f"{j['arm']}_{j['wiring']}_{j['seed']}"
