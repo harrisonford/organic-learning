@@ -5,7 +5,8 @@
 **Cada vuelta.** Ver qué terminó, escribir el resultado contra su predicción, revisar la cola de PR, dejar corriendo la siguiente prueba.
 
 **Turnos con Astra.** Astra parte y mide solo si no hay ninguna unidad `organic-plasticidad-*` viva. Todo cálculo de esta línea entra por
-[turn.sh](../../../experiments/lazo/turn.sh): espera mientras Astra espera o trabaja, y después corre una sola tarea de 25 minutos como máximo. Durante el turno de
+[turn.sh](../../../experiments/lazo/turn.sh): espera mientras Astra espera o trabaja, y después corre una sola tarea de 25 minutos como máximo. Varias tareas cortas van
+juntas en un turno con [batch.py](../../../experiments/lazo/batch.py), para no gastar una espera en cada una. Durante el turno de
 Astra se escribe, se lee, se programa y se analiza.
 
 | Prueba | Pregunta | Estado |
