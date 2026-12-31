@@ -68,7 +68,8 @@ def life(job):
         p.put(m)
         along.append(command(brain, j["seed"]))
     p.put(final)
-    return j | dict(curve=curve, along=along, command=command(brain, j["seed"]), changed=round(float((np.abs(np.log(p.m)) > .1).mean()), 3),
+    tests = [exam(brain, p, j["sign"])] if j.get("exam") else []
+    return j | dict(curve=curve, along=along, exam=tests, command=command(brain, j["seed"]), changed=round(float((np.abs(np.log(p.m)) > .1).mean()), 3),
                     bound=round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)), slip
 
 
@@ -77,8 +78,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     t = time.time()
     l02.ready([0])
-    jobs = [dict(seed=s, sign=-1, eta=e) for e in (30., 100., 300.) for s in (1, 2)] + [dict(seed=1, sign=1, eta=100.)]
+    jobs = [dict(seed=s, sign=-1, eta=e) for e in (300., 1000., 3000.) for s in (1, 2)] + [dict(seed=1, sign=1, eta=1000.)]
     with mp.get_context("fork").Pool(7) as pool:
-        for r, slip in pool.imap_unordered(life, [j | dict(seconds=180) for j in jobs], chunksize=1):
-            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("eta", "seed", "curve", "along", "command", "changed", "bound")}, flush=True)
+        for r, slip in pool.imap_unordered(life, [j | dict(seconds=300, exam=1) for j in jobs], chunksize=1):
+            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("eta", "seed", "curve", "along", "command", "exam", "changed", "bound")}, flush=True)
     print(round(time.time() - t), "s")
