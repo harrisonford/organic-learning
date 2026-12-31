@@ -29,5 +29,9 @@ Astra se escribe, se lee, se programa y se analiza.
 
 **Mientras corre L06** no cambiar `lif.cpp`, `brain.py`, `learn.py`, `l05.py`, `l06.py` ni `hold.py` en esta copia: los pasos en cola los cargan al partir.
 
-**Trabajo cercano.** Asis 2026, preimpresión (https://doi.org/10.48550/arXiv.2611.09930): aprendizaje de olores en el cerebro completo de FlyWire con el mismo tipo de neurona, con
-un cuerpo de mosca simulado. Cambia las sinapsis del cuerpo pedunculado con castigo inyectado. No trata un cuerpo distinto. Hay que citarlo y leer su método.
+**Trabajo cercano.** Asis 2026, preimpresión, leída completa (https://doi.org/10.48550/arXiv.2611.09930). Cerebro completo de FlyWire con los mismos parámetros de neurona.
+Aprende a evitar un olor castigado y a desaprenderlo, y mueve una mosca simulada (NeuroMechFly v2) en un corredor. Diferencias con esta línea:
+- Cambia las sinapsis de las células de Kenyon a las neuronas de salida del cuerpo pedunculado. Aquí cambian las que llegan a las descendentes de giro.
+- El castigo se inyecta en 12 neuronas dopaminérgicas. Aquí la consecuencia es lo que ven los ojos después del acto.
+- El cuerpo es el de una mosca y no cambia. No pregunta por un cuerpo distinto.
+- También ve ráfagas del cerebro entero al subir la fuerza de las sinapsis (0,37 a 0,39 mV). Coincide con el encendido de L08 y L09.
