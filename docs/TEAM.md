@@ -17,6 +17,8 @@ project, self-paced, leaving a dated record.
 The other loops guide from time to time; they do not have to run anything. When they do run probes, they do it
 from their own copy of the repository ([START_HERE.md](START_HERE.md), section 4).
 
+For the FlyWire loops, Astra and Plasticidad check the [shared PR queue](loops/REVISION.md) at the start of every iteration. Record the review against the exact commit before relying on a result.
+
 ## How direction reaches the central loop
 
 Each loop has an `INBOX.md` that only it writes. An entry is dated and says: what was looked at, what is wrong,

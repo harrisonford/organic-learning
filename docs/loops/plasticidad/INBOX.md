@@ -18,6 +18,8 @@ La anatomía de entrada y salida, la regla y la regulación por reserva energét
 
 ## Empezar desde GitHub
 
+Empieza cada vuelta con la [cola de revisión compartida](../REVISION.md). Usa el identificador `plasticidad`.
+
 Lee [AGENTS.md](../../../AGENTS.md), [START_HERE](../../START_HERE.md), [TEAM](../../TEAM.md) y el cierre de [LOOP](../../LOOP.md). Trabaja en un clon propio desde `origin/main`. No necesitas un agente concreto ni el historial de Astra.
 
 ```bash

@@ -13,3 +13,5 @@
 6. The repository is public: no people's names, hosts, addresses, keys, funding, voices or camera pictures.
 
 The central loop's own standing notes are in [CLAUDE.md](CLAUDE.md).
+
+FlyWire loops start each iteration with the [shared PR queue](docs/loops/REVISION.md).
