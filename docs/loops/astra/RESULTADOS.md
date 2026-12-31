@@ -603,3 +603,15 @@ Se midió actividad neuronal. No se demostró que los cambios mejoren el giro de
 2026-12-31 · Con el cuerpo inmóvil, el cambio neuronal ante un pulso olfativo lateral superó ambos márgenes en 0 de 3 pruebas originales y 0 de 3 recableadas.
 
 Se midió actividad neuronal durante medio segundo. No se evaluó si el robot podía girar hacia el olor.
+
+## R111 · La primera transmisión olfativa conserva el lado del estímulo
+
+2026-12-31 · Con el cuerpo inmóvil, ambas neuronas respondieron más al estímulo de su propio lado en 6 de 6 pruebas originales y 6 de 6 recableadas. Redistribuir la fuerza de las conexiones redujo esa diferencia.
+
+Los recableados conservaron las 135 conexiones estudiadas. No se comprobó si el robot podía girar hacia el olor.
+
+## R112 · La respuesta olfativa persiste por otras vías
+
+2026-12-31 · Con el cuerpo inmóvil, retirar la información de lado de dos neuronas olfativas cambió la respuesta descendente menos del 0,1 % exigido en las 12 pruebas. El cambio máximo fue del 0,00903 %.
+
+La prueba no identifica qué otras conexiones transmiten la señal ni demuestra que el robot pueda girar hacia el olor.
