@@ -21,10 +21,11 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L08](L08.md) | ¿Pueden los giros propios salir del cableado? | exploración: no con DopaMeander sola ni con actividad de fondo. El modelo pasa de mudo a encendido |
 | [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | predicción escrita, en cola |
 | [L12](L12.md) | ¿La misma regla sirve para otros cuerpos? | en cola: qué cuerpos descomponen al cerebro de nacimiento |
+| [L13](L13.md) | ¿Aprende con intentos que nacen en el complejo central? | las PFL3 mandan girar por el cableado, vaivén parecido al dado. Aprendizaje en cola |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
-0. De dónde salen los giros propios. Hoy son dados. Candidata: DopaMeander, una dopaminérgica por lado (AVLP476), que hace caminar con más giros (Liessem et al. 2026, https://doi.org/10.1016/j.cub.2026.06.045).
+0. Los giros propios desde las PFL3 (L13). DopaMeander sola no mueve nada en este modelo (L08).
 1. Avanzar y alcanzar el blanco con el cuerpo invertido.
 2. Unir el aprendizaje a la salida motora nativa que prepara Astra, en lugar de la lectura de diez descendentes a ruedas que uso aquí.
    El movimiento nativo del cuerpo es de Astra. Esta línea se queda con ver, aprender y conservar.
