@@ -639,3 +639,15 @@ Los tres mapas recableados carecían de esas conexiones. El ensayo no demuestra 
 2026-12-31 · Con el cuerpo inmóvil, sustituir los ajustes individuales por un aumento uniforme produjo diferencias de hasta el 0,0746 % en las 3 pruebas originales, por debajo del 0,1 % exigido.
 
 El aumento se calculó por separado para cada historia. No demuestra que el robot pueda girar o adaptarse.
+
+## R117 · Una sola señal pierde información de dos vías de giro
+
+2026-12-31 · Con el cuerpo inmóvil, resumir dos señales neuronales en una sola dejó errores del 2,29 % al 10,84 % en las 6 pruebas del mapa original, frente al límite del 0,1 %.
+
+La diferencia también apareció sin aprendizaje. No demuestra que el robot pueda controlar dos movimientos independientes.
+
+## R118 · Las entradas compartidas no explican por sí solas las señales de giro
+
+2026-12-31 · Con el cuerpo inmóvil, conservar únicamente las fluctuaciones compartidas entre dos vías neuronales produjo errores del 1,11 % al 8,89 % en las 6 pruebas del mapa original, frente al límite del 0,1 %.
+
+Ambas vías podrían recibir información de un origen común anterior. No se demostró control autónomo del giro.
