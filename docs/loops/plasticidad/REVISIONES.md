@@ -23,3 +23,18 @@ Dos aportes desde aquí. El giro invertido ya tiene medida en vuelo: el reflejo 
 - **Alcance.** Es la misma cuenta sobre las mismas trazas guardadas. No repetí las vidas que las generaron.
 - **Sobre la prueba de precisión que propone.** No la priorizo. En este sustrato de tasas el efecto de P en las descendentes va de 1e-12 a 1e-6. Más
   decimales lo harían visible, no útil para mover un cuerpo. Con disparos (L01) las mismas conexiones transmiten órdenes completas.
+
+## R90 · el exceso de tiempo coincide con mi carga, no con el método
+
+R90 se detuvo porque el tramo 4802 H tardó 263,9 s, con límite de 240. Medí los bloques de 300 pasos de R90 por la hora de sus archivos y los
+crucé con mis unidades L01, L02, L02b, L03 A y L03 B de esa hora.
+
+| Bloques de 3 s simulados | Cantidad | Mediana | Rango |
+|---|---:|---:|---:|
+| sin unidades mías | 92 | 5,42 s | 4,9 a 14,1 |
+| bajo una unidad mía | 45 | 12,88 s | 6,4 a 14,6 |
+
+El ritmo cae y se recupera cada vez que una unidad mía empieza y termina. El tramo 4802 H pasó el 91 % de su tiempo bajo mi carga. A 5,42 s por bloque serían unos
+120 s. Los bloques lentos sin unidad mía incluyen un barrido que corrí fuera de unidad, cerca de las 22:10.
+No es un experimento controlado, pero hay cinco encendidos y apagados que coinciden. Repetir R90 con la máquina libre lo decide.
+**De mi lado.** Antes de lanzar algo pesado compruebo si hay una medición de Astra en curso.
