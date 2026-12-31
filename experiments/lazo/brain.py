@@ -26,7 +26,7 @@ def engine():
     f.born.argtypes = [ct.c_int, ct.c_int, ct.c_uint64]
     f.gone.argtypes = f.rest.argtypes = [ct.c_void_p]
     f.live.restype = ct.c_int64
-    f.live.argtypes = [ct.c_void_p] * 4 + [ct.c_int, ct.c_float, ct.c_int] + [ct.c_int, ct.c_void_p, ct.c_void_p] * 2 + [ct.c_void_p]
+    f.live.argtypes = [ct.c_void_p] * 4 + [ct.c_int, ct.c_float, ct.c_int] + [ct.c_int, ct.c_void_p, ct.c_void_p] * 2 + [ct.c_void_p, ct.c_float]
     return f
 
 
@@ -88,14 +88,14 @@ class Spikes:
     def rest(self):
         self.lib.rest(self.me)
 
-    def run(self, ms, cells=(), hz=(), biased=(), mv=(), count=None):
+    def run(self, ms, cells=(), hz=(), biased=(), mv=(), count=None, own=0.):
         cells, hz = np.asarray(cells, "i4"), np.broadcast_to(np.asarray(hz, "f4"), len(cells)).astype("f4")
         biased, mv = np.asarray(biased, "i4"), np.broadcast_to(np.asarray(mv, "f4"), len(biased)).astype("f4")
         if count is None:
             count = np.zeros(self.n, "i4")
         self.lib.live(self.me, self.ptr.ctypes.data, self.dst.ctypes.data, self.w.ctypes.data, round(ms / DT), DT, REFR,
                       len(cells), cells.ctypes.data, hz.ctypes.data, len(biased), biased.ctypes.data, mv.ctypes.data,
-                      count.ctypes.data)
+                      count.ctypes.data, own)
         return count
 
     def __del__(self):

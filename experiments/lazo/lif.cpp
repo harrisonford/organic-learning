@@ -16,7 +16,7 @@ void gone(World*w){ delete[]w->v; delete[]w->g; delete[]w->hold; delete[]w->ring
 void rest(World*w){ memset(w->v,0,4*w->n); memset(w->g,0,4*w->n); memset(w->hold,0,2*w->n); memset(w->fill,0,4*w->slots); w->now=0; }
 // drive: mV added to v's target (steady current) for listed cells. rate: Hz of forced spikes for listed cells.
 int64_t live(World*w,const int*ptr,const int*dst,const float*wt,int steps,float dt,int refr,
-             int nr,const int*rc,const float*rate,int nd,const int*dc,const float*drive,int*count){
+             int nr,const int*rc,const float*rate,int nd,const int*dc,const float*drive,int*count,float own){
     const int n=w->n; float*__restrict v=w->v; float*__restrict g=w->g; int16_t*__restrict hold=w->hold;
     const float a=std::exp(-dt/20.f), b=std::exp(-dt/5.f), c=(5.f/(5.f-20.f))*(b-a);
     int64_t total=0;
@@ -30,6 +30,9 @@ int64_t live(World*w,const int*ptr,const int*dst,const float*wt,int steps,float 
             v[i]=open*(a*v[i]+c*g[i]); g[i]*=b; hold[i]-=(hold[i]>0);
         }
         for(int q=0;q<nr;q++) if((nextu(w->s)>>40)*(1.0/16777216.0)<rate[q]*dt*1e-3) v[rc[q]]=1e3f;
+        // own: each cell also fires by itself at `own` Hz, the same for all, independent
+        if(own>0){ double e=n*(double)own*dt*1e-3; int m=(int)e+((nextu(w->s)>>40)*(1.0/16777216.0)<e-(int)e);
+            for(int q=0;q<m;q++){ int i=(int)((nextu(w->s)>>32)*(uint64_t)n>>32); if(hold[i]<=0) v[i]=1e3f; } }
         for(int i=0;i<n;i+=64){
             int m=std::min(i+64,n); float top=-1e9f;
             for(int j=i;j<m;j++) top=std::max(top,v[j]);
