@@ -12,8 +12,9 @@
 | [L04](L04.md) | ¿Existe la vía para girar al revés? | cerrada, sí en la mosca, no en tres recableados |
 | [L05](L05.md) | ¿Reaprende con el giro invertido? | 4 de 7 vidas, predije 6. Faltan los recableados plásticos |
 | [L06](L06.md) | ¿Conserva lo aprendido? | exploración |
+| [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | primera prueba refutada por el margen, segunda en curso |
 
 **Después.**
-1. Actividad propia para buscar cuando no ve el blanco. El cerebro simulado está mudo sin estímulo (L03 B).
-2. Avanzar y alcanzar el blanco con el cuerpo invertido.
-3. Otro cuerpo con otra mecánica: patas.
+1. Avanzar y alcanzar el blanco con el cuerpo invertido.
+2. Unir el aprendizaje a la salida motora nativa que prepara Astra, en lugar de la lectura de diez descendentes a ruedas que uso aquí.
+   El movimiento nativo del cuerpo es de Astra. Esta línea se queda con ver, aprender y conservar.

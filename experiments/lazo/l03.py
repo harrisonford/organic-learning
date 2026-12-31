@@ -19,14 +19,14 @@ G = l02.G
 GAIN = 3.
 
 
-def wander(seed, seconds, speed):
+def wander(seed, seconds, speed, far=1.6):
     """positions of a target that starts 1 m away and strolls"""
     rng = np.random.default_rng(seed)
     p, way, out = np.array([1., 0.]), rng.uniform(-np.pi, np.pi), []
     for _ in range(round(seconds / STEP)):
         way += rng.normal(0, 1.2) * np.sqrt(STEP)
         q = p + speed * STEP * np.array([np.cos(way), np.sin(way)])
-        if np.linalg.norm(q) > 1.6:
+        if np.linalg.norm(q) > far:
             way += np.pi / 2
             q = p
         p = q
@@ -55,8 +55,8 @@ def life(job):
         goal = .55 * np.c_[np.cos(b), np.sin(b)]
     else:
         a = np.radians(spin)
-        goal = wander(seed, 30, .10) @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
-    tries = Plastic(brain, G["read"], lc, 0., 100 * seed + spin, learn=False) if part == "T" else None      # L07: B with the attempts of L05
+        goal = wander(seed, *((45, .10, 99) if part == "U" else (30, .10))) @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    tries = Plastic(brain, G["read"], lc, 0., 100 * seed + spin, learn=False) if part in "TU" else None      # L07: B with the attempts of L05
     rate, log = np.zeros(2), []
     for g in goal:
         body.d.mocap_pos[0] = [*g, .17]
@@ -87,7 +87,8 @@ def main(part, only=""):
         G["net"][r] = s
     arms = [("real", 0), ("crossed", 0), ("rewired", 4901), ("rewired", 4902), ("rewired", 4903)] + ([("straight", 0)] if part != "A" else [])
     arms = [a for a in arms if (a[0] == "rewired") == (only == "rewired")] if only else arms
-    jobs = [(part, *a, s, q) for s in ((31, 32, 33, 34) if part == "T" else (21, 22, 23, 24)) for q in (0, 120, 240) for a in arms]
+    jobs = [(part, *a, s, q) for s in dict(T=(31, 32, 33, 34), U=(35, 36, 37, 38)).get(part, (21, 22, 23, 24))
+            for q in ((120, 240) if part == "U" else (0, 120, 240)) for a in arms]
     with mp.get_context("fork").Pool(7, maxtasksperchild=6) as pool:
         rows = list(pool.imap_unordered(life, jobs))
     (OUT / f"{part}{only}.json").write_text(json.dumps(rows))
