@@ -627,3 +627,15 @@ Las dos respuestas detectables proceden de una misma escena. Todavía se descono
 2026-12-31 · Con el cuerpo inmóvil, las 2 pruebas evaluables mostraron cambios hacia el lado estimulado. Frente a la ausencia de pulso, la respuesta derecha alcanzó el 0,095 % de la actividad de referencia, por debajo del 0,1 % exigido.
 
 Ambas pruebas proceden de una misma escena y no demuestran un giro físico.
+
+## R115 · Dos conexiones influyen en la señal de giro
+
+2026-12-31 · Con el cuerpo inmóvil, interrumpir esas conexiones cambió el balance neuronal en 3 de 3 pruebas. Los ajustes adquiridos modificaron ese efecto como máximo un 0,00632 % del nivel de referencia, por debajo del 0,1 % exigido.
+
+Los tres mapas recableados carecían de esas conexiones. El ensayo no demuestra un giro físico.
+
+## R116 · Un aumento uniforme reproduce cuatro señales neuronales
+
+2026-12-31 · Con el cuerpo inmóvil, sustituir los ajustes individuales por un aumento uniforme produjo diferencias de hasta el 0,0746 % en las 3 pruebas originales, por debajo del 0,1 % exigido.
+
+El aumento se calculó por separado para cada historia. No demuestra que el robot pueda girar o adaptarse.
