@@ -675,3 +675,15 @@ El efecto también apareció sin aprendizaje previo. No demuestra que el robot p
 2026-12-31 · Con el cuerpo inmóvil, tras 198 segundos de experiencia pasiva, el cambio en la distinción entre las dos vías quedó bajo el umbral en 3 de 3 pruebas originales y 3 de 3 recableadas. La respuesta media sí cambió por encima del umbral en 2 de 3 originales.
 
 La actividad neuronal medida no demuestra que el robot pueda detenerse al encontrar alimento.
+
+## R123 · Las clasificaciones del gusto discrepan en 17 neuronas
+
+2026-12-31 · Se identificaron las mismas 40 neuronas en dos versiones del mapa cerebral. La clasificación coincidió en 12 de 22 neuronas asociadas al azúcar y 11 de 18 asociadas al agua.
+
+Se compararon anotaciones sin simular el cuerpo. Sigue sin saberse qué sustancias detecta cada neurona en disputa.
+
+## R124 · La reducción de actividad admite una explicación aditiva
+
+2026-12-31 · En 6 de 6 pruebas del mapa original, estimular una vía de detención redujo la señal neuronal asociada a la marcha. Al descontar su efecto aislado, ninguna alcanzó el umbral del 0,1 %.
+
+El cuerpo permaneció inmóvil. Se midió actividad neuronal, sin demostrar una parada efectiva.
