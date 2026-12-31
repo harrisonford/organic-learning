@@ -16,8 +16,8 @@ SIZE, HOLD = 6., .2                                # mV and s of the steering ce
 
 
 class Plastic:
-    def __init__(self, brain, read, lc, eta, seed, learn=True):
-        self.b, self.eta, self.learn, self.lc = brain, eta, learn, lc
+    def __init__(self, brain, read, lc, eta, seed, learn=True, credit="rate"):
+        self.b, self.eta, self.learn, self.lc, self.credit = brain, eta, learn, lc, credit
         self.goal = np.unique(np.concatenate([ix for s in read.values() for ix, _ in s]))
         self.slot = np.flatnonzero(np.isin(brain.dst, self.goal))
         self.pre = np.searchsorted(brain.ptr, self.slot, side="right") - 1
@@ -50,7 +50,8 @@ class Plastic:
         self.usual += (self.slip - self.usual) * STEP / USUAL
         if not self.learn:
             return
-        self.e += (self.x[self.at] * (self.y - self.ymean)[self.post] - self.e) * STEP / TRACE
+        act = self.y - self.ymean if self.credit == "rate" else self.noise / SIZE * .1      # "own": only what the cell did by itself
+        self.e += (self.x[self.at] * act[self.post] - self.e) * STEP / TRACE
         self.m = np.clip(self.m + self.eta * STEP * self.sign * self.e * better, 1 / K, K)
         self.put()
 

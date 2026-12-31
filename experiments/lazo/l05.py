@@ -23,7 +23,10 @@ def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips
     b = np.radians(l02.path(seed, seconds) + spin)
     rate, err, used = np.zeros(2), [], []
     keep, plastic.learn = plastic.learn, learn
+    plastic.snaps = []
     for i, a in enumerate(b):
+        if i % round(60 / STEP) == 0:
+            plastic.snaps.append(plastic.m.copy())
         body.d.mocap_pos[0] = [.55 * np.cos(a), .55 * np.sin(a), .17]
         n = brain.run(STEP * 1e3, lc, eye(body.look()) * 100., plastic.goal, plastic.own())
         now = np.array([sum(s * n[ix].mean() for ix, s in G["read"][k]) for k in ("left", "right")]) / STEP
@@ -52,15 +55,20 @@ def command(brain, seed):
 
 
 def life(job):
-    j = dict(wiring=0, trace=.1, seconds=120, arm="plastic") | job
+    j = dict(wiring=0, trace=.1, seconds=120, arm="plastic", credit="rate") | job
     learn.TRACE = j["trace"]
     brain = G["net"][j["wiring"]].twin(j["seed"])
-    p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"])
+    p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"], credit=j["credit"])
     err, slip = episode(brain, p, 500 + j["seed"], j["seconds"], j["sign"], learn=j["arm"] != "frozen", slips=j.get("slips"))
     w = round(30 / STEP)
     curve = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
     j.pop("slips", None)
-    return j | dict(curve=curve, command=command(brain, j["seed"]), changed=round(float((np.abs(np.log(p.m)) > .1).mean()), 3),
+    final, along = p.m.copy(), []
+    for m in p.snaps[1:]:
+        p.put(m)
+        along.append(command(brain, j["seed"]))
+    p.put(final)
+    return j | dict(curve=curve, along=along, command=command(brain, j["seed"]), changed=round(float((np.abs(np.log(p.m)) > .1).mean()), 3),
                     bound=round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)), slip
 
 
@@ -69,9 +77,10 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     t = time.time()
     l02.ready([0])
-    jobs = [dict(seed=1, sign=-1, eta=e, trace=q) for q, e in ((.1, 30.), (.1, 100.), (.1, 300.), (.1, 1000.), (.3, 100.), (.3, 300.))]
-    jobs.append(dict(seed=1, sign=1, eta=100.))
+    jobs = [dict(seed=s, sign=-1, eta=e) for e in (30., 10.) for s in (1, 2)]
+    jobs += [dict(seed=2, sign=1, eta=30.)] + [dict(seed=s, sign=-1, eta=30., credit="own") for s in (1, 2)]
     with mp.get_context("fork").Pool(7) as pool:
-        for r, _ in pool.imap_unordered(life, jobs, chunksize=1):
-            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("trace", "eta", "curve", "command", "changed", "bound")}, flush=True)
+        for r, slip in pool.imap_unordered(life, [j | dict(seconds=600) for j in jobs], chunksize=1):
+            np.save(OUT / f"slip_{r['credit']}_{r['eta']:.0f}_{r['sign']}_{r['seed']}.npy", slip)
+            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("credit", "eta", "seed", "curve", "along", "command", "changed", "bound")}, flush=True)
     print(round(time.time() - t), "s")
