@@ -687,3 +687,15 @@ Se compararon anotaciones sin simular el cuerpo. Sigue sin saberse qué sustanci
 2026-12-31 · En 6 de 6 pruebas del mapa original, estimular una vía de detención redujo la señal neuronal asociada a la marcha. Al descontar su efecto aislado, ninguna alcanzó el umbral del 0,1 %.
 
 El cuerpo permaneció inmóvil. Se midió actividad neuronal, sin demostrar una parada efectiva.
+
+## R125 · El déficit energético altera la actividad neuronal
+
+2026-12-31 · Retirar la señal de déficit produjo cambios superiores al umbral en 2 de 3 pruebas del mapa original. En ninguna de las 3 modificó suficientemente el efecto de los ajustes aprendidos.
+
+El cuerpo permaneció inmóvil. La prueba no demuestra motivación para moverse ni adaptación.
+
+## R126 · Los ajustes tempranos aproximan la respuesta neuronal final
+
+2026-12-31 · En 3 de 3 pruebas del mapa original, extrapolar los ajustes de 66 a 198 segundos dejó el error conjunto de seis salidas por debajo del 0,1 %. Borrar los ajustes superó ese límite en 2 de 3.
+
+El cuerpo permaneció inmóvil durante la evaluación y la actividad inicial conservaba la experiencia completa.
