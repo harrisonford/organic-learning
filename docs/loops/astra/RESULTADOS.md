@@ -699,3 +699,15 @@ El cuerpo permaneció inmóvil. La prueba no demuestra motivación para moverse 
 2026-12-31 · En 3 de 3 pruebas del mapa original, extrapolar los ajustes de 66 a 198 segundos dejó el error conjunto de seis salidas por debajo del 0,1 %. Borrar los ajustes superó ese límite en 2 de 3.
 
 El cuerpo permaneció inmóvil durante la evaluación y la actividad inicial conservaba la experiencia completa.
+
+## R127 · La señal de giro cambia sin invertir su sentido de forma sostenida
+
+2026-12-31 · Al borrar los ajustes adquiridos, la diferencia alcanzó la amplitud necesaria en 187 de 240 imágenes del mapa original. Ninguna combinación de las dos vías mantuvo signos opuestos durante los 50 milisegundos de una imagen.
+
+El cuerpo permaneció inmóvil durante la evaluación. No se midieron giros físicos ni adaptación.
+
+## R128 · Dos vías de giro convergen sin amplificación suficiente
+
+2026-12-31 · En 0 de 6 pruebas del mapa original, una vía neuronal amplificó suficientemente la señal lateral de la otra. Su contribución directa alcanzó como máximo el 0,01252 % de la actividad de referencia, frente al 0,1 % exigido.
+
+El cuerpo permaneció inmóvil. Ninguno de los tres mapas recableados conservó ambas vías de entrada.
