@@ -615,3 +615,15 @@ Los recableados conservaron las 135 conexiones estudiadas. No se comprobó si el
 2026-12-31 · Con el cuerpo inmóvil, retirar la información de lado de dos neuronas olfativas cambió la respuesta descendente menos del 0,1 % exigido en las 12 pruebas. El cambio máximo fue del 0,00903 %.
 
 La prueba no identifica qué otras conexiones transmiten la señal ni demuestra que el robot pueda girar hacia el olor.
+
+## R113 · Dos vías transmiten información sobre el lado del olor
+
+2026-12-31 · Con el cuerpo inmóvil, las dos pruebas con respuesta detectable conservaron la señal al mantener cualquiera de las dos vías por separado. Al retirar la información lateral de ambas, la diferencia desapareció en las 12 pruebas.
+
+Las dos respuestas detectables proceden de una misma escena. Todavía se desconoce si permiten girar hacia el olor.
+
+## R114 · La señal olfativa resulta insuficiente para orientar el giro
+
+2026-12-31 · Con el cuerpo inmóvil, las 2 pruebas evaluables mostraron cambios hacia el lado estimulado. Frente a la ausencia de pulso, la respuesta derecha alcanzó el 0,095 % de la actividad de referencia, por debajo del 0,1 % exigido.
+
+Ambas pruebas proceden de una misma escena y no demuestran un giro físico.
