@@ -17,6 +17,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L05](L05.md) | ¿Reaprende con el giro invertido? | cerrada: 4 de 7 vidas, predije 6. Acoplado 0,26 y barajados 0,33 contra 0,59 |
 | [L06](L06.md) | ¿Conserva lo aprendido? | exploración: 3 de 3 vidas de 15 min lo guardan; prueba con semillas 21 a 27 en curso |
 | [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
+| [L08](L08.md) | ¿Pueden los giros propios salir del cableado? | exploración: no con DopaMeander sola ni con actividad de fondo. El modelo pasa de mudo a encendido |
 
 **Después.**
 0. De dónde salen los giros propios. Hoy son dados. Candidata: DopaMeander, una dopaminérgica por lado (AVLP476), que hace caminar con más giros (Liessem et al. 2026, https://doi.org/10.1016/j.cub.2026.06.045).
