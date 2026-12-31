@@ -9,12 +9,14 @@ from pathlib import Path
 import numpy as np
 
 from . import l02, l04, learn
+from .brain import Spikes
 from .learn import Plastic
 from .world import STEP, Motion, Rover, wrap
 
 OUT = Path("out/lazo/l05")
 G = l02.G
 GAIN = 3.
+ETA = 300.
 
 
 def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips=None, tries=True):
@@ -43,7 +45,7 @@ def front(e):
     return float((np.abs(e[50:]) < 60).mean())
 
 
-def exam(brain, plastic, sign, seeds=(41, 42)):
+def exam(brain, plastic, sign, seeds=(51, 52)):
     return float(np.mean([front(episode(brain, plastic, s, 9, sign, q, learn=False, tries=False)[0]) for s in seeds for q in (0, 120, 240)]))
 
 
@@ -55,31 +57,60 @@ def command(brain, seed):
 
 
 def life(job):
-    j = dict(wiring=0, trace=.3, seconds=120, arm="plastic", credit="attempt") | job
+    j = dict(wiring=0, trace=.3, seconds=300, credit="attempt", eta=ETA) | job
     learn.TRACE = j["trace"]
     brain = G["net"][j["wiring"]].twin(j["seed"])
     p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"], credit=j["credit"])
-    err, slip = episode(brain, p, 500 + j["seed"], j["seconds"], j["sign"], learn=j["arm"] != "frozen", slips=j.get("slips"))
+    j["born"] = exam(brain, p, j["sign"])
+    j["command_born"] = command(brain, j["seed"])
+    brain.rest()
+    err, used = episode(brain, p, 500 + j["seed"], j["seconds"], j["sign"], slips=j.pop("slips", None))
     w = round(30 / STEP)
-    curve = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
-    j.pop("slips", None)
-    final, along = p.m.copy(), []
-    for m in p.snaps[1:]:
-        p.put(m)
-        along.append(command(brain, j["seed"]))
-    p.put(final)
-    tests = [exam(brain, p, j["sign"])] if j.get("exam") else []
-    return j | dict(curve=curve, along=along, exam=tests, command=command(brain, j["seed"]), changed=round(float((np.abs(np.log(p.m)) > .1).mean()), 3),
-                    bound=round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)), slip
+    j["curve"] = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
+    j["command"] = command(brain, j["seed"])
+    j["after"] = exam(brain, p, j["sign"])
+    j["other_body"] = exam(brain, p, -j["sign"])
+    j["changed"] = round(float((np.abs(np.log(p.m)) > .1).mean()), 3)
+    j["bound"] = round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)
+    name = f"{j['arm']}_{j['wiring']}_{j['seed']}"
+    np.savez(OUT / name, used=used, err=err, m=p.m)
+    (OUT / f"{name}.json").write_text(json.dumps(j))
+    return j
+
+
+def show(rows):
+    for j in rows:
+        print(f"{j['arm']:8s} {j['wiring']:4d} seed {j['seed']}  exam at birth {j['born']:.2f} after {j['after']:.2f} in the other body {j['other_body']:.2f}"
+              f"  command {j['command_born']} -> {j['command']}  while learning {j['curve']}  changed {j['changed']} at limit {j['bound']}", flush=True)
+
+
+SEEDS = range(11, 18)
+
+
+def main(arm):
+    """plastic, yoked (needs plastic first), normal, rewired, table"""
+    if arm == "table":
+        show([json.loads(f.read_text()) for f in sorted(OUT.glob("*_*_*.json"))])
+        return
+    t = time.time()
+    OUT.mkdir(parents=True, exist_ok=True)
+    l02.ready([0])
+    jobs = [dict(arm=arm, seed=s, sign=1 if arm == "normal" else -1) for s in SEEDS]
+    if arm == "yoked":                                          # the consequences another life got, out of step with its own acts
+        for i, j in enumerate(jobs):
+            with np.load(OUT / f"plastic_0_{SEEDS[(i + 1) % len(SEEDS)]}.npz") as z:
+                j["slips"] = z["used"].astype(float)
+    if arm == "rewired":
+        for r in (4901, 4902, 4903):
+            G["net"][r] = Spikes(G["fly"].graph(r))
+            G["net"][r].w *= np.float32(3)                      # the strength at which they move the robot, L03
+        jobs = [dict(arm=arm, wiring=r, seed=s, sign=-1) for s in SEEDS[:2] for r in (4901, 4902, 4903)]
+    with mp.get_context("fork").Pool(7) as pool:
+        for j in pool.imap_unordered(life, jobs, chunksize=1):
+            show([j])
+    print(round(time.time() - t), "s")
 
 
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
-    OUT.mkdir(parents=True, exist_ok=True)
-    t = time.time()
-    l02.ready([0])
-    jobs = [dict(seed=s, sign=-1, eta=e) for e in (300., 1000., 3000.) for s in (1, 2)] + [dict(seed=1, sign=1, eta=1000.)]
-    with mp.get_context("fork").Pool(7) as pool:
-        for r, slip in pool.imap_unordered(life, [j | dict(seconds=300, exam=1) for j in jobs], chunksize=1):
-            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("eta", "seed", "curve", "along", "command", "exam", "changed", "bound")}, flush=True)
-    print(round(time.time() - t), "s")
+    main(sys.argv[1])

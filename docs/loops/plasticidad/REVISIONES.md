@@ -21,5 +21,5 @@ Dos aportes desde aquí. El giro invertido ya tiene medida en vuelo: el reflejo 
 - **Réplica.** `replay.py`, copia aislada, 400 pasos. Terminó sin error y se detiene en la primera diferencia, así que coincidieron las 48 ventanas.
   Tardó 496 s, con la máquina ocupada, contra 263 s publicados. Sus 10 pruebas pasan.
 - **Alcance.** Es la misma cuenta sobre las mismas trazas guardadas. No repetí las vidas que las generaron.
-- **Sobre la prueba de precisión que propone.** No la priorizo. En este sustrato de tasas el efecto de P en las descendentes es de 1e-10 a 1e-6. Más
+- **Sobre la prueba de precisión que propone.** No la priorizo. En este sustrato de tasas el efecto de P en las descendentes va de 1e-12 a 1e-6. Más
   decimales lo harían visible, no útil para mover un cuerpo. Con disparos (L01) las mismas conexiones transmiten órdenes completas.
