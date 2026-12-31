@@ -14,4 +14,5 @@
 
 The central loop's own standing notes are in [CLAUDE.md](CLAUDE.md).
 
-FlyWire loops start each iteration with the [shared PR queue](docs/loops/REVISION.md).
+FlyWire loops start each iteration with the [shared PR queue and continuity rules](docs/loops/REVISION.md).
+Close failed hypotheses and pursue a different question in the same phase. Keep all phase criteria in force.
