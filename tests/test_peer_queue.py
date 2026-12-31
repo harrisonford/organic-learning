@@ -16,7 +16,7 @@ def test_reciprocal_and_missed_merges(monkeypatch):
     prs = [pull(1, "loop/plasticidad/diagnostico", q.INITIAL, True), pull(4), pull(5, merged=True)]
     monkeypatch.setattr(q, "api", lambda path: prs if path.startswith("pulls?") else [])
     assert [(p["pr"], p["role"]) for p in q.queue("astra")] == [
-        (4, "review"), (5, "review"), (1, "feedback")]
+        (4, "review"), (5, "review"), (1, "feedback"), (1, "feedback")]
     assert q.queue("plasticidad")[0]["pr"] == 1
 
 
@@ -73,3 +73,40 @@ def test_pagination(monkeypatch):
     monkeypatch.setattr(q, "api", mock)
     assert list(q.pages("pulls?state=all")) == list(range(101))
     assert mock.call_args.args[0].endswith("&page=2")
+
+
+@pytest.mark.parametrize("author", q.LOOPS)
+def test_each_agent_has_two_distinct_peers(monkeypatch, author):
+    pr = pull(ref=f"loop/{author}/novel")
+    monkeypatch.setattr(q, "api", lambda path: [pr] if path.startswith("pulls?") else pr if path == "pulls/4" else [])
+    peers = set(q.LOOPS) - {author}
+    rows = q.queue(author)
+    assert len(rows) == 2
+    assert {r["reviewer"] for r in rows} == peers
+    for peer in peers:
+        row, = q.queue(peer)
+        assert (row["role"], row["author"], row["reviewer"]) == ("review", author, peer)
+    with pytest.raises(ValueError):
+        q.record(author, 4, "a"*40, "read")
+
+
+def test_conflicting_reviews_survive_merge_and_follow_head(monkeypatch):
+    pr = pull(ref="loop/fable/probe")
+    def review(loop, status):
+        state, desc = q.RESULTS[status]
+        return dict(context=q.context(loop, 4), state=state, description=desc)
+    def api(path):
+        if path.startswith("pulls?"):
+            return [pr]
+        if "a"*40 in path:
+            return [review("astra", "reproduced"), review("plasticidad", "mismatch"),
+                    review("plasticidad", "read")]
+        return []
+    monkeypatch.setattr(q, "api", api)
+    assert [(r["reviewer"], r["status"]) for r in q.queue("fable")] == [
+        ("plasticidad", "mismatch"), ("astra", "reproduced")]
+    pr["merged_at"] = "today"
+    assert [r["status"] for r in q.queue("fable")] == ["mismatch"]
+    assert q.queue("astra")[0]["disputed"] is True
+    pr["head"]["sha"] = "e"*40
+    assert [r["status"] for r in q.queue("fable")] == ["new", "new"]
