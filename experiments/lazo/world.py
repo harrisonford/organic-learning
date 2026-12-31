@@ -91,6 +91,7 @@ class Motion:
             self.slow = dark.copy()
         m = self.slow[:, :-self.GAP] * dark[:, self.GAP:] - self.slow[:, self.GAP:] * dark[:, :-self.GAP]   # + = towards the left
         self.slow += (dark - self.slow) * STEP / self.TAU
-        m = m - m.mean()
-        out = np.where(self.left, self.field @ np.maximum(m, 0).ravel(), self.field @ np.maximum(-m, 0).ravel())
+        # wide-field motion only suppresses. Subtracting it from the signed map (first version, L02) invented motion elsewhere.
+        ways = [np.maximum(0, p - p.mean()).ravel() for p in (np.maximum(m, 0), np.maximum(-m, 0))]
+        out = np.where(self.left, self.field @ ways[0], self.field @ ways[1])
         return out / (out + self.HALF)

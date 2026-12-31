@@ -12,7 +12,7 @@ from .brain import Fly, Spikes
 from .retina import views
 from .world import STEP, Motion, Rover, wrap
 
-OUT = Path("out/lazo/l02")
+OUT = Path("out/lazo/l02b")
 READ = {"DNa01": 1, "DNa02": 1, "DNb05": 1, "DNg13": 1, "DNb06": -1}      # Yang et al. 2024
 G = {}
 
@@ -62,7 +62,7 @@ def life(job):
     log = np.array(log, "f4")
     np.save(OUT / f"{arm}_{wiring}_{seed}_{gain}.npy", log)
     e = np.abs(log[50:, 2])
-    return dict(arm=arm, wiring=wiring, seed=seed, gain=gain, ahead=float((e < 30).mean()), err=float(np.median(e)),
+    return dict(arm=arm, wiring=wiring, seed=seed, gain=gain, ahead=float((e < 30).mean()), front=float((e < 60).mean()), err=float(np.median(e)),
                 spikes=float(log[:, -1].mean() / STEP), turn=float(np.abs(log[:, 5]).mean()))
 
 
@@ -76,7 +76,7 @@ def ready(wirings):
              read={s: [(f.pick(t, s), k) for t, k in READ.items()] for s in ("left", "right")})
 
 
-def go(jobs, workers=6):
+def go(jobs, workers=7):
     OUT.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("MUJOCO_GL", "egl")
     ready(sorted({j[1] for j in jobs}))
@@ -87,16 +87,17 @@ def go(jobs, workers=6):
 
 if __name__ == "__main__":
     t, quick = time.time(), "--quick" in sys.argv
-    seeds = (1,) if quick else (1, 2, 3, 4, 5)
+    seeds = (11,) if quick else range(11, 19)
     jobs = [("real", 0, s, 1.5, 20) for s in seeds]
     if not quick:
         jobs += [("rewired", w, s, 1.5, 20) for w in (4901, 4902, 4903) for s in seeds]
         jobs += [(a, 0, s, 1.5, 20) for a in ("blind", "crossed") for s in seeds]
-        jobs += [("real", 0, s, g, 20) for g in (.75, 3.) for s in seeds]
+        jobs += [("real", 0, s, g, 20) for g in (3.,) for s in seeds]
     rows = list(go(jobs))
     (OUT / ("quick.json" if quick else "rows.json")).write_text(json.dumps(rows))
     import pandas as pd
     d = pd.DataFrame(rows)
-    print(d.pivot_table(index=["arm", "wiring", "gain"], columns="seed", values="ahead").round(2).to_string())
-    print(d.groupby(["arm", "wiring", "gain"])[["ahead", "err", "spikes", "turn"]].mean().round(2).to_string())
+    for k in ("ahead", "front"):
+        print(k, d.pivot_table(index=["arm", "wiring", "gain"], columns="seed", values=k).round(2).to_string())
+    print(d.groupby(["arm", "wiring", "gain"])[["ahead", "front", "err", "spikes", "turn"]].mean().round(2).to_string())
     print(round(time.time() - t), "s")
