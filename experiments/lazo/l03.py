@@ -74,19 +74,20 @@ def life(job):
                 dist=float(log[len(log) // 2:, 6].mean()), touch=float((log[len(log) // 2:, 6] < .3).mean()))
 
 
-def main(part):
+def main(part, only=""):
     OUT.mkdir(parents=True, exist_ok=True)
     t = time.time()
     l02.ready([0])
-    for r in (4901, 4902, 4903):
+    for r in (4901, 4902, 4903) if only != "fast" else ():
         s = Spikes(G["fly"].graph(r))
         s.w *= np.float32(3)
         G["net"][r] = s
     arms = [("real", 0), ("crossed", 0), ("rewired", 4901), ("rewired", 4902), ("rewired", 4903)] + ([("straight", 0)] if part == "B" else [])
+    arms = [a for a in arms if (a[0] == "rewired") == (only == "rewired")] if only else arms
     jobs = [(part, *a, s, q) for s in (21, 22, 23, 24) for q in (0, 120, 240) for a in arms]
     with mp.get_context("fork").Pool(7, maxtasksperchild=6) as pool:
         rows = list(pool.imap_unordered(life, jobs))
-    (OUT / f"{part}.json").write_text(json.dumps(rows))
+    (OUT / f"{part}{only}.json").write_text(json.dumps(rows))
     import pandas as pd
     d = pd.DataFrame(rows)
     for k in (["front"] if part == "A" else ["dist", "touch"]):
@@ -96,4 +97,4 @@ def main(part):
 
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
-    main(sys.argv[1])
+    main(*sys.argv[1:])
