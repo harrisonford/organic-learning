@@ -483,3 +483,93 @@ La ampliación se calculó sin simularla. Los cuerpos de referencia se movieron 
 2026-12-30 · Cada vida de 198 segundos simulados requirió entre 335,87 y 339,26 segundos de cálculo, incluyendo sensores, regulación y aprendizaje restringido. Los 198 estados neuronales comprobados coincidieron con las referencias.
 
 Los cuerpos se movieron por fuerzas externas con los motores deshabilitados. Todavía no se ha demostrado control neuronal.
+
+## R91 · Tres vidas simuladas dentro del presupuesto de cálculo
+
+2026-12-31 · Las 3 vidas de 198 s con plasticidad general requirieron entre 341,41 y 356,85 s de cálculo cada una, frente al límite de 720 s. El tramo más lento duró 121,24 s de los 240 permitidos.
+
+Los cuerpos se movieron por fuerzas externas con los motores deshabilitados. La prueba no demuestra control autónomo ni adaptación.
+
+## R92 · La actividad previa deja una señal pequeña
+
+2026-12-31 · Al restaurar los parámetros iniciales, 9 de 12 comparaciones mostraron diferencias en las salidas neuronales. La mayor diferencia relativa fue del 0,02884 %, inferior al umbral del 0,1 %.
+
+Los cuerpos se movieron por fuerzas externas durante el registro. La evaluación reprodujo señales sin mover el cuerpo ni medir conducta autónoma.
+
+## R93 · Mayor precisión revela diferencias diminutas
+
+2026-12-31 · Al restaurar las conexiones modificadas, la mayor precisión permitió detectar diferencias en 14.333 de 14.400 valores neuronales. Ninguna de las 6 comparaciones superó el umbral relativo del 0,1 %.
+
+Los cuerpos se movieron por fuerzas externas durante el registro. La evaluación reprodujo señales sin moverlos ni medir conducta autónoma.
+
+## R94 · La señal de orientación cambia al recablear la red
+
+2026-12-31 · Al interrumpir la señal de 47 neuronas, el cambio en las salidas superó el umbral del 0,1 % en 0 de 6 comparaciones del circuito original y en 6 de 6 de los recableados.
+
+Los cuerpos se movieron por fuerzas externas durante el registro y permanecieron inmóviles durante la evaluación. No se midió capacidad de giro autónomo.
+
+## R95 · El cableado permite el retorno de señales de giro
+
+2026-12-31 · Las dos neuronas asociadas al giro tienen caminos hacia los 2.595 sitios de aprendizaje en 3 de los 5 pasos entre imágenes. Los 20 circuitos recableados también cumplen el plazo.
+
+Solo se analizó el cableado, sin simular el cuerpo ni comprobar la transmisión efectiva de actividad.
+
+## R96 · La señal de giro vuelve demasiado débil
+
+2026-12-31 · Al intercambiar las emisiones de dos neuronas de giro, cambió la actividad conjunta en las 12 pruebas. Ninguna superó los dos umbrales establecidos.
+
+Se reprodujeron señales grabadas durante 50 milisegundos, sin mover el cuerpo ni actualizar los pesos neuronales.
+
+## R97 · Hay giros comparables en ambos sentidos
+
+2026-12-31 · Las 6 combinaciones de cuerpo y escena mostraron giros opuestos de cámara durante el mismo momento del movimiento de los objetos. Coincidieron entre 76 y 98 de los 119 momentos examinados por combinación.
+
+Fuerzas externas movieron los cuerpos con los motores desactivados. Falta comprobar si la red distingue esos giros.
+
+## R98 · El giro de cámara cambia la señal de ambos ojos
+
+2026-12-31 · Al retirar el giro horizontal, el contraste visual cambió por encima del margen previsto en 504 de 504 momentos comparables, en ambos sentidos. Los cuerpos permanecieron inmóviles durante cada reconstrucción.
+
+Las grabaciones originales usaron fuerzas externas. Falta comprobar si la red distingue hacia dónde gira.
+
+## R99 · La señal visual conserva pistas incluso sin giro
+
+2026-12-31 · El lector distinguió el sentido del giro, pero solo 5 de 6 combinaciones físicas cumplieron ambos criterios. En la restante, retirar el giro redujo el acierto del 82,41 % al 69,65 %, menos de los 15 puntos exigidos.
+
+Los cuerpos permanecieron inmóviles durante el análisis de grabaciones obtenidas con fuerzas externas. No se evaluó control neuronal.
+
+## R100 · El mapa de cámara pierde el orden visual esperado
+
+2026-12-31 · Al analizar 14.615 conexiones entre neuronas visuales, ninguno de los 4 grupos alcanzó el 65 % de concordancia horizontal exigido. Las puntuaciones estuvieron entre 45,90 % y 49,09 %.
+
+El análisis fue exclusivamente anatómico, sin cuerpo en movimiento. No determina cómo responderían las neuronas ante imágenes reales.
+
+## R101 · La posición del destello cambia la respuesta neuronal
+
+2026-12-31 · Con el cuerpo inmóvil y la misma iluminación por ojo, cambiar la posición del destello modificó la corriente en 46 de 47 neuronas en las 12 pruebas. Los circuitos recableados también respondieron.
+
+Los estímulos se aplicaron directamente a los receptores. No se demostró orientación autónoma ni ventaja del conectoma original.
+
+## R102 · El aprendizaje apenas modificó la respuesta visual del circuito original
+
+2026-12-31 · Con el cuerpo inmóvil, el efecto de redistribuir la fuerza de las conexiones superó los márgenes en 0 de 3 pruebas originales y 3 de 3 recableadas. Los 6 controles sin aprendizaje dieron cero.
+
+Se midió corriente neuronal con actividad de entrada fija. No se demostró una ventaja conductual.
+
+## R103 · La diferencia entre dos posiciones visuales se desvanece
+
+2026-12-31 · Con el cuerpo inmóvil, la actividad neuronal distinguió las dos posiciones en 12 de 12 pruebas al retirar la señal y en 0 de 12 tras 2,35 segundos.
+
+Se estimularon receptores simulados. La prueba no demuestra memoria de rumbo ni capacidad de orientarse.
+
+## R104 · La prueba matemática deja abierto el olvido neuronal
+
+2026-12-31 · Sin simular el cuerpo, 0 de 21 redes cumplieron el criterio que garantizaría la pérdida de toda diferencia inicial ante entradas idénticas. En el mapa original fallaron 861 de 139.262 desigualdades.
+
+El resultado tampoco demuestra que la red pueda conservar un rumbo.
+
+## R105 · Una vía neuronal contribuye a distinguir dos posiciones visuales
+
+2026-12-31 · Con el cuerpo inmóvil, igualar una señal neuronal redujo entre un 2,38 y un 3,12 % la diferencia de actividad tras retirar los estímulos visuales en 6 de 6 pruebas del mapa original.
+
+El efecto también apareció sin aprendizaje. Los recableados conservaron como máximo una de las 247 conexiones estudiadas, lo que impide concluir superioridad anatómica.
