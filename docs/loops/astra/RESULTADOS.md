@@ -663,3 +663,15 @@ La respuesta puede deberse a la dinámica temporal de la red. No demuestra apren
 2026-12-31 · Con el cuerpo inmóvil, al silenciar por separado dos grupos neuronales, la respuesta de BDN2 cambió entre un 2,94 % y un 8,60 % en las 6 pruebas del mapa original. Ninguna de las tres parejas habituales superó el umbral del 0,1 %.
 
 El efecto también apareció sin aprendizaje previo. No demuestra que el robot pueda detenerse por sí mismo.
+
+## R121 · El reparto de la señal cambia la respuesta de una vía de avance
+
+2026-12-31 · Con el cuerpo inmóvil y la misma cantidad de señal enviada por dos vías distintas, la respuesta de BDN2 varió entre un 1,77 % y un 5,20 % en las 6 pruebas del mapa original. La diferencia superó el umbral en 4 de 6 pruebas recableadas.
+
+El efecto también apareció sin aprendizaje previo. No demuestra que el robot pueda detenerse por sí mismo.
+
+## R122 · El aprendizaje apenas cambió la distinción entre dos vías de avance
+
+2026-12-31 · Con el cuerpo inmóvil, tras 198 segundos de experiencia pasiva, el cambio en la distinción entre las dos vías quedó bajo el umbral en 3 de 3 pruebas originales y 3 de 3 recableadas. La respuesta media sí cambió por encima del umbral en 2 de 3 originales.
+
+La actividad neuronal medida no demuestra que el robot pueda detenerse al encontrar alimento.
