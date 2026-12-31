@@ -16,10 +16,10 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L03](L03.md) | ¿Contra recableados que también mueven el robot? | A se cumple, 0,91 contra 0,35. B refutada: no busca |
 | [L04](L04.md) | ¿Existe la vía para girar al revés? | cerrada, sí en la mosca, no en tres recableados |
 | [L05](L05.md) | ¿Reaprende con el giro invertido? | cerrada: 4 de 7 vidas, predije 6. Acoplado 0,26 y barajados 0,33 contra 0,59 |
-| [L06](L06.md) | ¿Conserva lo aprendido? | exploración: 3 de 3 vidas de 15 min lo guardan; prueba con semillas 21 a 27 en curso |
+| [L06](L06.md) | ¿Conserva lo aprendido? | 0,78 contra 0,34 del acoplado, 5 de 7 vidas, pedía 6. Una lo pierde. Falta el brazo calma |
 | [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
 | [L08](L08.md) | ¿Pueden los giros propios salir del cableado? | exploración: no con DopaMeander sola ni con actividad de fondo. El modelo pasa de mudo a encendido |
-| [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | predicción escrita, en cola |
+| [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | sí, a medias: 0,11 contra 0 de los controles y 0,22 del cuerpo normal. Pedía 0,15 |
 | [L12](L12.md) | ¿La misma regla sirve para otros cuerpos? | en cola: qué cuerpos descomponen al cerebro de nacimiento |
 | [L13](L13.md) | ¿Aprende con intentos que nacen en el complejo central? | las PFL3 mandan girar por el cableado, vaivén parecido al dado. Aprendizaje en cola |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
