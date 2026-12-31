@@ -56,3 +56,5 @@ Mantén libres 2 GiB. Si no hay margen, espera. [audit.py](../../../experiments/
 ## 2026-12-30 · Comprobación de portabilidad
 
 Antes de ensayar otra regla, comprobar que la reconstrucción en este repositorio reproduce las trazas archivadas de R86. Se esperan los seis grafos con sus hashes originales y 48 ventanas de 400 pasos con 18 canales idénticos en cada paso. Una sola diferencia invalida la reconstrucción. Comparar las ramas conservada y restaurada de F, P, C y G para cada combinación de escena y grafo. Es una prueba de equivalencia de software con datos existentes, sin hipótesis nueva de comportamiento.
+
+**Resultado.** Se verificaron los seis hashes de grafo. Coincidieron las 48 ventanas y los 345.600 valores observados en 263,396 s con pico de memoria de 762 MiB. Las diez pruebas de plasticidad pasaron. La suite histórica completa se detuvo al importar `LOGIC_INTENTS` en `tests/test_organism.py`, fallo presente en la base. La prueba de precisión de la sección anterior queda abierta.
