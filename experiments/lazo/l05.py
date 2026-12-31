@@ -17,7 +17,7 @@ G = l02.G
 GAIN = 3.
 
 
-def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips=None):
+def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips=None, tries=True):
     f, lc = G["fly"], G["lc"]
     eye, body = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), Rover()
     b = np.radians(l02.path(seed, seconds) + spin)
@@ -28,11 +28,11 @@ def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips
         if i % round(60 / STEP) == 0:
             plastic.snaps.append(plastic.m.copy())
         body.d.mocap_pos[0] = [.55 * np.cos(a), .55 * np.sin(a), .17]
-        n = brain.run(STEP * 1e3, lc, eye(body.look()) * 100., plastic.goal, plastic.own())
+        n = brain.run(STEP * 1e3, lc, eye(body.look()) * 100., plastic.goal, plastic.own() if tries else 0.)
         now = np.array([sum(s * n[ix].mean() for ix, s in G["read"][k]) for k in ("left", "right")]) / STEP
         rate += (now - rate) * STEP / .05
         body.drive(0., body_sign * GAIN * (rate[0] - rate[1]))
-        plastic.step(n, None if slips is None else slips[i % len(slips)])
+        plastic.step(n, slips[i % len(slips)] if slips is not None else eye.seen if plastic.credit == "attempt" else None)
         err.append(wrap(np.degrees(a) - body.heading()))
         used.append(plastic.slip)
     plastic.learn = keep
@@ -44,7 +44,7 @@ def front(e):
 
 
 def exam(brain, plastic, sign, seeds=(41, 42)):
-    return float(np.mean([front(episode(brain, plastic, s, 9, sign, q, learn=False)[0]) for s in seeds for q in (0, 120, 240)]))
+    return float(np.mean([front(episode(brain, plastic, s, 9, sign, q, learn=False, tries=False)[0]) for s in seeds for q in (0, 120, 240)]))
 
 
 def command(brain, seed):
@@ -55,7 +55,7 @@ def command(brain, seed):
 
 
 def life(job):
-    j = dict(wiring=0, trace=.1, seconds=120, arm="plastic", credit="rate") | job
+    j = dict(wiring=0, trace=.3, seconds=120, arm="plastic", credit="attempt") | job
     learn.TRACE = j["trace"]
     brain = G["net"][j["wiring"]].twin(j["seed"])
     p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"], credit=j["credit"])
@@ -77,10 +77,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     t = time.time()
     l02.ready([0])
-    jobs = [dict(seed=s, sign=-1, eta=e) for e in (30., 10.) for s in (1, 2)]
-    jobs += [dict(seed=2, sign=1, eta=30.)] + [dict(seed=s, sign=-1, eta=30., credit="own") for s in (1, 2)]
+    jobs = [dict(seed=s, sign=-1, eta=e) for e in (30., 100., 300.) for s in (1, 2)] + [dict(seed=1, sign=1, eta=100.)]
     with mp.get_context("fork").Pool(7) as pool:
-        for r, slip in pool.imap_unordered(life, [j | dict(seconds=600) for j in jobs], chunksize=1):
-            np.save(OUT / f"slip_{r['credit']}_{r['eta']:.0f}_{r['sign']}_{r['seed']}.npy", slip)
-            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("credit", "eta", "seed", "curve", "along", "command", "changed", "bound")}, flush=True)
+        for r, slip in pool.imap_unordered(life, [j | dict(seconds=180) for j in jobs], chunksize=1):
+            print("body", "normal  " if r["sign"] > 0 else "INVERTED", {k: r[k] for k in ("eta", "seed", "curve", "along", "command", "changed", "bound")}, flush=True)
     print(round(time.time() - t), "s")

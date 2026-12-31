@@ -83,10 +83,12 @@ class Motion:
         g = np.exp(-((AZ[None] + 3 - see[:, None]) ** 2) / (2 * 8 ** 2))[:, None] * np.exp(-((EL[None] - el[:, None]) ** 2) / (2 * 10 ** 2))[:, :, None]
         g = g[:, :, :-self.GAP]
         self.field = (g / np.maximum(g.sum((1, 2), keepdims=True), 1e-6) * (g.max((1, 2), keepdims=True) > .3)).reshape(len(az), -1)
-        self.left = left
+        self.left, self.seen = left, 0.
 
     def __call__(self, lum):
         dark = np.maximum(0, 1 - lum / max(lum.mean(), 1e-3))
+        here = np.maximum(0, .9 - lum / np.maximum(lum.mean(1, keepdims=True), 1e-3))     # against its own row: the floor is not an object
+        self.seen = float((self.field @ here[:, :-self.GAP].ravel()).sum() / 20)      # how much dark object both eyes see, still or moving
         if self.slow is None:
             self.slow = dark.copy()
         m = self.slow[:, :-self.GAP] * dark[:, self.GAP:] - self.slow[:, self.GAP:] * dark[:, :-self.GAP]   # + = towards the left

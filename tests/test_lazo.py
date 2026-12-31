@@ -64,6 +64,16 @@ def test_motion_front_to_back_only():
     assert back[:, left].max() < .25 * away[:, left].max()
 
 
+def test_only_an_object_counts_as_seen():
+    az = np.array([30., 60., -30., -60.])
+    eye, grid = Motion(az, np.zeros(4), az > 0), np.meshgrid(AZ, EL)
+    floor = np.where(grid[1] < 0, .75, .85)
+    eye(floor)
+    assert eye.seen == 0
+    eye(floor * (1 - .9 * (np.hypot(grid[0] - 30, grid[1]) < 14)))
+    assert eye.seen > .02
+
+
 def plastic(eta=50., **k):
     b = net([(0, 6, 40), (1, 6, -40), (2, 7, 40), (3, 4, 40)])
     p = learn.Plastic(b, dict(left=[(np.array([6]), 1)], right=[(np.array([7]), 1)]), np.array([0]), eta, 1, **k)
@@ -82,7 +92,8 @@ def test_plasticity_keeps_signs_limits_and_the_rest_of_the_brain():
     before = b.w.copy()
     rng = np.random.default_rng(0)
     for _ in range(400):
-        p.step(rng.poisson(1., 8).astype("i4"))
+        p.own()
+        p.step(rng.poisson(1., 8).astype("i4"), consequence=rng.normal())
     inside = np.isin(b.dst, [6, 7])
     np.testing.assert_array_equal(b.w[~inside], before[~inside])
     np.testing.assert_array_equal(np.sign(b.w[inside]), np.sign(before[inside]))
@@ -90,16 +101,24 @@ def test_plasticity_keeps_signs_limits_and_the_rest_of_the_brain():
     assert ratio.min() >= 1 / learn.K - 1e-6 and ratio.max() <= learn.K + 1e-6 and np.ptp(ratio) > 0
 
 
-def test_act_followed_by_less_slip_is_favoured():
-    for after, grows in ((0., True), (2., False)):
+def test_attempt_followed_by_more_than_usual_is_favoured():
+    for after, grows in ((2., True), (0., False)):
         b, p = plastic()
         for _ in range(600):
-            p.step(counts(c2=1), consequence=1.)        # usual slip
+            p.step(counts(c2=1), consequence=1.)        # what it usually gets
         m = p.m.copy()
         for _ in range(5):
-            p.step(counts(c2=1, c7=3), consequence=after)
+            p.noise = np.array([-6., 6.])               # an attempt to turn right: cell 7 up, cell 6 down
+            p.step(counts(c2=1), consequence=after)
         d = (p.m - m)[(p.pre == 2)][0]
         assert (d > 0) == grows and d != 0
+
+
+def test_attempts_are_see_saw():
+    b, p = plastic()
+    z = np.array([p.own().copy() for _ in range(20000)])
+    np.testing.assert_allclose(z[:, 0], -z[:, 1])
+    assert z[:, 0].std() == pytest.approx(learn.SIZE, rel=.15)
 
 
 def test_frozen_changes_nothing():
