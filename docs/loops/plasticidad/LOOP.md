@@ -27,6 +27,8 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L33](L33.md) | Con el cuerpo sobre un eje, ¿aprender siempre deja de estropear lo innato? | **sí, con eje: normal 7 de 7 en 1,00, invertido 7 de 7 sobre 0,97 en 3 a 6 minutos.** Lo que fallaba era el robot corrido de su lugar |
 | [L34](L34.md) | Con más células del ojo encendidas, ¿el cerebro puede juzgar solo cómo le va? | explorando. El cerebro trae dos señales: "se me escapa" (AOTU025) y "lo veo" (CB0732, PVLP099, con cuatro tipos más del ojo). Falta probar si juntas enseñan |
 | [L35](L35.md) | ¿Aprende si el juicio lo ponen "lo veo" y "se me escapa", dos señales del propio cerebro? | **sí: 7 de 7, 0,99, contra 0,21 con la señal de otra vida, 0,95 con la del programa y 0,22 al nacer.** Las cuatro predicciones se cumplen |
+| [L39](L39.md) | ¿Enseña una sola de las dos señales? ¿Enseñan tres células cualquiera? | **"se me escapa" sola basta: 1,00, 7 de 7.** "Lo veo" sola, 0,21. Mis dos predicciones refutadas. Tres al azar, 0,38 |
+| [L42](L42.md) | "Se me escapa", ¿enseña el cuerpo que tiene o empuja siempre a invertir? | **enseña el que tiene: en el normal, 1,00 y 7 de 7.** El 98 % de las sinapsis cambia al revés en cada cuerpo. Con la señal de otra vida, 0,26. Basta el ojo simple, solo LC10a: 7 de 7 |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
