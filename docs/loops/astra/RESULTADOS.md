@@ -471,3 +471,9 @@ Los cuerpos se movieron por fuerzas externas, con motores deshabilitados. Las di
 2026-12-30 · Se calcularon los límites del efecto de debilitar 2.595 conexiones neuronales. En 6 de 6 pruebas quedó abierta la posibilidad de superar el 0,1 % de cambio en las salidas.
 
 Los límites calculados no demuestran que ese cambio sea alcanzable. Los cuerpos se movieron por fuerzas externas, con motores deshabilitados.
+
+## R88 · La reserva energética limita la duración del desarrollo
+
+2026-12-30 · Al ampliar el desarrollo de 198 a 216 segundos, ninguna de las 3 escenas conservaría energía positiva tras la evaluación final. El límite común calculado fue de 209,33 segundos de desarrollo.
+
+La ampliación se calculó sin simularla. Los cuerpos de referencia se movieron por fuerzas externas con los motores deshabilitados.
