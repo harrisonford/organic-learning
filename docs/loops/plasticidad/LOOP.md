@@ -1,0 +1,19 @@
+# Loop de plasticidad
+
+**Meta.** Que un conectoma se tome el cuerpo de un robot, se comporte en sus tareas de forma parecida a como lo hacía en el animal, y se adapte al cuerpo que le tocó.
+
+**Cada vuelta.** Ver qué terminó, escribir el resultado contra su predicción, revisar la cola de PR, dejar corriendo la siguiente prueba.
+
+| Prueba | Pregunta | Estado |
+|---|---|---|
+| [L01](L01.md) | ¿Transmite el cableado una orden hasta las descendentes? | cerrada, con disparos sí en 4 de 6 vías |
+| [L02](L02.md) | ¿Mantiene un punto al frente? | cerrada, predicción fallida, ventaja en 8 de 8 |
+| [L03](L03.md) | ¿Contra recableados que también mueven el robot? | A se cumple, 0,91 contra 0,35. B refutada: no busca |
+| [L04](L04.md) | ¿Existe la vía para girar al revés? | cerrada, sí en la mosca, no en tres recableados |
+| [L05](L05.md) | ¿Reaprende con el giro invertido? | 4 de 7 vidas, predije 6. Faltan los recableados plásticos |
+| [L06](L06.md) | ¿Conserva lo aprendido? | exploración |
+
+**Después.**
+1. Actividad propia para buscar cuando no ve el blanco. El cerebro simulado está mudo sin estímulo (L03 B).
+2. Avanzar y alcanzar el blanco con el cuerpo invertido.
+3. Otro cuerpo con otra mecánica: patas.
