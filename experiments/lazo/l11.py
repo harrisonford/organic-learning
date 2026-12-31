@@ -22,12 +22,17 @@ ARMS = dict(learned=("constant", -1), yoked=("yoked", -1), born=(None, -1), norm
 def reach(job):
     arm, seed, path, spin, seconds = job
     whose, sign = ARMS[arm]
-    f, lc = G["fly"], G["lc"]
     brain = G["net"][0].twin(10000 * seed + 10 * path + spin)
+    m = np.load(LIVES / f"{whose}_0_{seed}.npz")["m"] if whose else None
+    return dict(arm=arm, seed=seed) | drive(brain, m, sign, seed, path, spin, seconds)
+
+
+def drive(brain, m, sign, seed, path, spin, seconds):
+    """forward at a fixed speed, the brain steers, the target strolls"""
+    f, lc = G["fly"], G["lc"]
     p = Plastic(brain, G["read"], lc, 0., 10000 * seed + 10 * path + spin, learn=False)
-    if whose:
-        with np.load(LIVES / f"{whose}_0_{seed}.npz") as z:
-            p.m = z["m"]
+    if m is not None:
+        p.m = m
         p.put()
     eye, body = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), Rover()
     a = np.radians(spin)
@@ -43,7 +48,7 @@ def reach(job):
         log.append([wrap(np.degrees(np.arctan2(d[1], d[0])) - body.heading()), np.hypot(*d)])
     log = np.array(log, "f4")
     half = log[len(log) // 2:]
-    return dict(arm=arm, seed=seed, path=path, spin=spin, touch=float((half[:, 1] < .3).mean()), dist=float(half[:, 1].mean()),
+    return dict(path=path, spin=spin, touch=float((half[:, 1] < .3).mean()), dist=float(half[:, 1].mean()),
                 front=float((np.abs(log[50:, 0]) < 60).mean()))
 
 

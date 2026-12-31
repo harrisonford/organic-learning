@@ -142,3 +142,19 @@ def test_frozen_changes_nothing():
 
 def test_wrap():
     np.testing.assert_allclose(wrap([190, -190, 10]), [-170, 170, 10])
+
+
+def test_shuffle_keeps_degrees_signs_and_the_rest():
+    from experiments.lazo.l18 import shuffled
+    rng = np.random.default_rng(0)
+    m = sparse.random(200, 40, .3, "csr", random_state=1)
+    ptr, dst = m.indptr, m.indices.astype("i4")
+    pre = np.repeat(np.arange(200), np.diff(ptr))
+    w = (rng.integers(1, 9, len(dst)) * np.where(pre % 3 == 0, -1, 1)).astype("f4")
+    slot = np.flatnonzero(dst < 10)
+    new = shuffled(dst, w, pre[slot], slot, 5)
+    rest = np.setdiff1d(np.arange(len(dst)), slot)
+    assert (new[rest] == dst[rest]).all() and (new[slot] != dst[slot]).mean() > .5
+    for s in (1, -1):
+        assert (np.bincount(new[w * s > 0], minlength=40) == np.bincount(dst[w * s > 0], minlength=40)).all()
+    assert len(set(zip(pre.tolist(), new.tolist()))) == len(dst)
