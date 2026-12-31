@@ -5,7 +5,7 @@ import re
 import subprocess
 
 REPO = "harrisonford/organic-learning"
-LOOPS = ("astra", "plasticidad")
+LOOPS = ("astra", "plasticidad", "fable")
 RESULTS = {
     "read": ("pending", "Diff inspected. Independent reproduction pending."),
     "blocked": ("error", "Independent check blocked. See the reproduction requirements in the PR."),
@@ -58,15 +58,22 @@ def context(loop, number):
     return f"organic-learning/{loop}/pr-{number}"
 
 
-def verdict(pr, loop):
-    name = context(loop, pr["number"])
+def verdicts(pr, reviewers):
+    """Read all latest per-reviewer statuses in a single pass, newest first."""
+    pending = {context(loop, pr["number"]): loop for loop in reviewers}
+    results = dict.fromkeys(reviewers, "new")
     for status in pages(f'commits/{pr["head"]["sha"]}/statuses'):
-        if status["context"] == name:
-            for label, pair in RESULTS.items():
-                if (status["state"], status["description"]) == pair:
-                    return label
-            return "unknown"
-    return "new"
+        reviewer = pending.pop(status["context"], None)
+        if reviewer is not None:
+            pair = status["state"], status["description"]
+            results[reviewer] = next((k for k, v in RESULTS.items() if v == pair), "unknown")
+        if not pending:
+            break
+    return results
+
+
+def verdict(pr, loop):
+    return verdicts(pr, [loop])[loop]
 
 
 def queue(loop):
@@ -84,16 +91,20 @@ def queue(loop):
             if len(files) == 1 and files[0]["filename"] == "docs/loops/astra/RESULTADOS.md":
                 continue
         mine = author == loop
-        reviewer = next(x for x in LOOPS if x != loop) if mine else loop
-        result = verdict(pr, reviewer)
-        if pr["merged_at"] and result == "reproduced":
-            continue
-        items.append(dict(pr=number, sha=head["sha"], base=pr["base"]["sha"],
-                          merged=pr["merge_commit_sha"] if pr["merged_at"] else None,
-                          role="feedback" if mine else "review", reviewer=reviewer,
-                          status=result))
-    return sorted(items, key=lambda x: (x["role"] != "review", x["merged"] is not None,
-                                        x["status"] != "new", x["pr"]))
+        reports = verdicts(pr, [name for name in LOOPS if name != author])
+        disputed = "mismatch" in reports.values()
+        for reviewer, result in reports.items():
+            if not mine and reviewer != loop:
+                continue
+            if pr["merged_at"] and result == "reproduced" and (mine or not disputed):
+                continue
+            items.append(dict(pr=number, sha=head["sha"], base=pr["base"]["sha"],
+                              merged=pr["merge_commit_sha"] if pr["merged_at"] else None,
+                              author=author, disputed=disputed, role="feedback" if mine else "review",
+                              reviewer=reviewer, status=result))
+    return sorted(items, key=lambda x: (not x["disputed"], x["status"] != "mismatch", x["role"] != "review",
+                                        x["merged"] is not None, x["status"] != "new",
+                                        x["pr"], LOOPS.index(x["reviewer"])))
 
 
 def record(loop, number, sha, result):

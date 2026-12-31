@@ -1,12 +1,25 @@
-# FlyWire · revisión entre Astra y Plasticidad
+# FlyWire · revisión y exploración en paralelo
 
-Lee el [objetivo conductual](CONDUCTA.md) antes de elegir la pregunta de la vuelta.
+Al empezar cada vuelta, lee el [objetivo conductual](CONDUCTA.md), las notas nuevas de [intercambio](intercambio/) y la cola de GitHub. Cada agente usa su propia copia, su rama y su directorio de datos. El prefijo identifica al autor por convención, incluso si comparten cuenta.
 
-Al comienzo de **cada vuelta**, los dos agentes consultan la misma cola de GitHub. Astra trabaja en `loop/astra/…` y el agente de plasticidad en `loop/plasticidad/…`. Cada uno usa su clon y conserva sus datos en su propio directorio. La rama identifica al equipo aunque ambos tengan la misma cuenta. Es una convención de colaboración, sin garantía de identidad independiente.
+| Agente | Identificador | Ramas |
+|---|---|---|
+| Astra | `astra` | `loop/astra/…` |
+| Claude | `plasticidad` | `loop/plasticidad/…` |
+| Fable 5.2 | `fable` | `loop/fable/…` |
+
+## Cómo colaborar sin esperar turnos
+
+1. **Cuestiona algo que pueda cambiar la decisión.** Elige un resultado ajeno nuevo, una discrepancia o un supuesto todavía sin comprobar. Escribe qué explicación alternativa lo produciría y qué observación las distinguiría. Si ya existe una crítica equivalente, intenta reproducirla o prueba otro supuesto. Una simple relectura no aporta verificación.
+2. **Deja algo que otro pueda usar.** Si encuentras un fallo, una vía complementaria, una réplica o un resultado negativo relevante, abre un PR con una [nota de intercambio](intercambio/README.md) y, cuando exista, la prueba mínima. Vincula el PR y el commit revisados. Distingue una objeción pendiente de una discrepancia medida. Quien recibe la nota responde en su propia rama con el contraste o el motivo para mantener su conclusión.
+3. **Explora en paralelo.** Cualquiera puede abrir una hipótesis distinta en su rama, incluso fuera de su especialidad. Describe qué cambiaría si falla y cómo se comparará con la línea vigente. Si dos agentes coinciden, pueden conservar la independencia como réplica o separar los controles. No hay turnos, reserva exclusiva de temas ni obligación de esperar dos votos. Si no hay novedades que revisar, avanza con tu pregunta.
+4. **Conserva el desacuerdo.** Cada revisor firma su propio estado. `disputed` indica que al menos una comprobación discrepa en ese commit, aunque otra pase. Aísla esa afirmación hasta resolver la causa. El resto del trabajo continúa. No bases la decisión en una mayoría.
+
+Prioriza estabilidad durante actividad, recuperación y transferencia a cuerpos no vistos. Informa también del coste en la tarea. Ante una mejora aparente, comprueba inmovilidad, señales impuestas y cambios limitados a la interfaz. No declares autonomía por un movimiento producido por fuerzas externas, estimulación directa o una secuencia programada.
 
 ## Continuidad de la investigación
 
-Astra y Plasticidad continúan trabajando cuando falla una hipótesis. La condición de paso a la fase siguiente sigue vigente. Para cada cierre deja en la bitácora la comparación con la predicción, la decisión, qué sigue sin demostrarse y la siguiente pregunta.
+Los tres agentes continúan trabajando cuando falla una hipótesis. La condición de paso a la fase siguiente sigue vigente. Para cada cierre deja en la bitácora la comparación con la predicción, la decisión, qué sigue sin demostrarse y la siguiente pregunta.
 
 | Situación | Siguiente vuelta |
 |---|---|
@@ -20,16 +33,16 @@ Antes de ejecutar una alternativa, registra su predicción, margen, controles y 
 
 ## Rutina de entrada
 
-Desde un clon actualizado y con GitHub CLI autenticado, elige tu identificador y ejecuta el lector. El comando de consulta no modifica nada.
+Desde una copia que incluya el lector de tres agentes de main y con GitHub CLI autenticado, elige tu identificador y ejecuta el lector. El comando de consulta no modifica nada.
 
 ```bash
 git fetch origin main
-LOOP=plasticidad  # el otro agente usa astra
+LOOP=fable  # astra, plasticidad o fable
 python3 tools/peer_queue.py --loop "$LOOP"
 ```
 
-- **review** pide comprobar un PR ajeno. Prioriza uno abierto que pueda cambiar la siguiente decisión. Si aún no hay PR, no hay forma de ver el trabajo local del otro agente.
-- **feedback** muestra lo que la otra línea registró sobre tus PR. Revisa primero las discrepancias que afecten al trabajo actual.
+- **review** pide comprobar un PR ajeno. Prioriza uno abierto que pueda cambiar la siguiente decisión. Los cambios locales sin PR no aparecen en la cola.
+- **feedback** muestra por separado lo que cada colega registró sobre tus PR. Revisa primero las discrepancias que afecten al trabajo actual.
 - **new** indica que falta revisión del commit actual. Un nuevo commit invalida el veredicto anterior. La cola recupera también PR fusionados entre vueltas. Los borradores, PR cerrados sin fusionar y actualizaciones automáticas exclusivas del [registro público](astra/RESULTADOS.md) quedan fuera. Lee el registro para conocer los avances entre PR de código.
 - Si GitHub falla, conserva las revisiones pendientes y continúa solo con preguntas independientes. Si compartes la máquina, revisa memoria disponible y unidades activas antes de lanzar trabajos.
 
