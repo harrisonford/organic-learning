@@ -12,9 +12,10 @@
 | [L04](L04.md) | ¿Existe la vía para girar al revés? | cerrada, sí en la mosca, no en tres recableados |
 | [L05](L05.md) | ¿Reaprende con el giro invertido? | 4 de 7 vidas, predije 6. Faltan los recableados plásticos |
 | [L06](L06.md) | ¿Conserva lo aprendido? | exploración |
-| [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | primera prueba refutada por el margen, segunda en curso |
+| [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
 
 **Después.**
+0. De dónde salen los giros propios. Hoy son dados. En la mosca hay que buscar qué células los generan.
 1. Avanzar y alcanzar el blanco con el cuerpo invertido.
 2. Unir el aprendizaje a la salida motora nativa que prepara Astra, en lugar de la lectura de diez descendentes a ruedas que uso aquí.
    El movimiento nativo del cuerpo es de Astra. Esta línea se queda con ver, aprender y conservar.
