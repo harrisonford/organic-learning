@@ -105,7 +105,7 @@ def main(arm):
             G["net"][r] = Spikes(G["fly"].graph(r))
             G["net"][r].w *= np.float32(3)                      # the strength at which they move the robot, L03
         jobs = [dict(arm=arm, wiring=r, seed=s, sign=-1) for s in SEEDS[:2] for r in (4901, 4902, 4903)]
-    with mp.get_context("fork").Pool(7) as pool:
+    with mp.get_context("fork").Pool(4 if arm == "rewired" else 7) as pool:
         for j in pool.imap_unordered(life, jobs, chunksize=1):
             show([j])
     print(round(time.time() - t), "s")
