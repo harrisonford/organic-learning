@@ -18,9 +18,15 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L06](L06.md) | ¿Conserva lo aprendido? | exploración: 3 de 3 vidas de 15 min lo guardan; prueba con semillas 21 a 27 en curso |
 | [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
 | [L08](L08.md) | ¿Pueden los giros propios salir del cableado? | exploración: no con DopaMeander sola ni con actividad de fondo. El modelo pasa de mudo a encendido |
+| L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
 0. De dónde salen los giros propios. Hoy son dados. Candidata: DopaMeander, una dopaminérgica por lado (AVLP476), que hace caminar con más giros (Liessem et al. 2026, https://doi.org/10.1016/j.cub.2026.06.045).
 1. Avanzar y alcanzar el blanco con el cuerpo invertido.
 2. Unir el aprendizaje a la salida motora nativa que prepara Astra, en lugar de la lectura de diez descendentes a ruedas que uso aquí.
    El movimiento nativo del cuerpo es de Astra. Esta línea se queda con ver, aprender y conservar.
+
+**Mientras corre L06** no cambiar `lif.cpp`, `brain.py`, `learn.py`, `l05.py`, `l06.py` ni `hold.py` en esta copia: los pasos en cola los cargan al partir.
+
+**Trabajo cercano.** Asis 2026, preimpresión (https://doi.org/10.48550/arXiv.2611.09930): aprendizaje de olores en el cerebro completo de FlyWire con el mismo tipo de neurona, con
+un cuerpo de mosca simulado. Cambia las sinapsis del cuerpo pedunculado con castigo inyectado. No trata un cuerpo distinto. Hay que citarlo y leer su método.
