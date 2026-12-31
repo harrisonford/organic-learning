@@ -573,3 +573,33 @@ El resultado tampoco demuestra que la red pueda conservar un rumbo.
 2026-12-31 · Con el cuerpo inmóvil, igualar una señal neuronal redujo entre un 2,38 y un 3,12 % la diferencia de actividad tras retirar los estímulos visuales en 6 de 6 pruebas del mapa original.
 
 El efecto también apareció sin aprendizaje. Los recableados conservaron como máximo una de las 247 conexiones estudiadas, lo que impide concluir superioridad anatómica.
+
+## R106 · Una diferencia visual llega a neuronas relacionadas con el giro
+
+2026-12-31 · Con el cuerpo inmóvil, igualar dos entradas neuronales modificó la respuesta a dos posiciones visuales en 6 de 6 pruebas del mapa original. El cambio representó entre el 0,29 y el 2,62 % de la actividad de referencia.
+
+El efecto también apareció sin aprendizaje. Los recableados conservaron pocas conexiones de estas vías, lo que limita la comparación anatómica.
+
+## R107 · La señal visual apenas cambia por la vía de giro estudiada
+
+2026-12-31 · Con el cuerpo inmóvil, las neuronas descendentes distinguieron dos posiciones visuales en 12 de 12 pruebas. Alterar los mensajes de la vía estudiada produjo cambios inferiores al 0,002 % de la actividad de referencia en el mapa original.
+
+La prueba no demuestra que esa vía sea innecesaria para girar ni que el robot pueda corregir su rumbo.
+
+## R108 · Un ajuste común puede imitar las señales de giro
+
+2026-12-31 · Con el cuerpo inmóvil, ajustar conjuntamente cuatro señales neuronales dejó un error inferior al 0,1 % de la actividad de referencia en 6 de 6 pruebas.
+
+El ajuste conocía la respuesta correcta en cada instante y podía dejar parte del cambio sin explicar. No demuestra control autónomo.
+
+## R109 · Cuatro neuronas no explican por sí solas la respuesta
+
+2026-12-31 · Con el cuerpo inmóvil, conservar únicamente los ajustes adquiridos en cuatro neuronas asociadas al giro dejó errores superiores al margen en 2 de 3 pruebas originales y 0 de 3 recableadas.
+
+Se midió actividad neuronal. No se demostró que los cambios mejoren el giro del robot.
+
+## R110 · El ajuste interno apenas cambió la respuesta al olor
+
+2026-12-31 · Con el cuerpo inmóvil, el cambio neuronal ante un pulso olfativo lateral superó ambos márgenes en 0 de 3 pruebas originales y 0 de 3 recableadas.
+
+Se midió actividad neuronal durante medio segundo. No se evaluó si el robot podía girar hacia el olor.
