@@ -711,3 +711,15 @@ El cuerpo permaneció inmóvil durante la evaluación. No se midieron giros fís
 2026-12-31 · En 0 de 6 pruebas del mapa original, una vía neuronal amplificó suficientemente la señal lateral de la otra. Su contribución directa alcanzó como máximo el 0,01252 % de la actividad de referencia, frente al 0,1 % exigido.
 
 El cuerpo permaneció inmóvil. Ninguno de los tres mapas recableados conservó ambas vías de entrada.
+
+## R129 · Interrumpir una vía de giro altera otra indirectamente
+
+2026-12-31 · Al silenciar una vía neuronal durante medio segundo, la señal lateral de otra cambió por encima del margen en 4 de 6 pruebas originales y 0 de 6 recableadas. En esos cuatro casos volvió a la tolerancia entre 50 y 70 ms después.
+
+El cuerpo permaneció inmóvil. La recuperación de la señal neuronal no demuestra recuperación del rumbo ni aprendizaje.
+
+## R130 · El reparto entre lados importa para la señal de giro
+
+2026-12-31 · Al igualar durante 500 ms las señales de ambos lados de una vía neuronal, otra vía cambió por encima del margen en 6 de 6 pruebas originales y 0 de 6 recableadas. La señal original volvió a la tolerancia en 20–50 ms.
+
+El cuerpo permaneció inmóvil. Las pruebas proceden de un solo ejemplar y no demuestran recuperación del rumbo ni aprendizaje.
