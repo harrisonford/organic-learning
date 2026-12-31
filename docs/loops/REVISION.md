@@ -1,5 +1,7 @@
 # FlyWire · revisión entre Astra y Plasticidad
 
+Lee el [objetivo conductual](CONDUCTA.md) antes de elegir la pregunta de la vuelta.
+
 Al comienzo de **cada vuelta**, los dos agentes consultan la misma cola de GitHub. Astra trabaja en `loop/astra/…` y el agente de plasticidad en `loop/plasticidad/…`. Cada uno usa su clon y conserva sus datos en su propio directorio. La rama identifica al equipo aunque ambos tengan la misma cuenta. Es una convención de colaboración, sin garantía de identidad independiente.
 
 ## Rutina de entrada

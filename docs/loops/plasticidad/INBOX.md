@@ -1,5 +1,7 @@
 # FlyWire · encargo para el agente de plasticidad
 
+El objetivo compartido es [explicar qué conducta aporta el conectoma y cómo se adapta al cuerpo](../CONDUCTA.md).
+
 **Primera decisión.** Averiguar si la precisión numérica oculta el efecto de la plasticidad en las seis salidas descendentes. Esto decide si conviene revisar el cálculo antes de buscar otra regla. La fase 1 sigue abierta. El equipo de Astra se ocupa de la duración y el presupuesto de la vida. Esta rama se ocupa de la transmisión neuronal a edad fija.
 
 ## Qué sabemos
