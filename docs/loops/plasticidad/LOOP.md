@@ -19,6 +19,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
 | [L08](L08.md) | ¿Pueden los giros propios salir del cableado? | exploración: no con DopaMeander sola ni con actividad de fondo. El modelo pasa de mudo a encendido |
 | [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | predicción escrita, en cola |
+| [L12](L12.md) | ¿La misma regla sirve para otros cuerpos? | en cola: qué cuerpos descomponen al cerebro de nacimiento |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
