@@ -121,6 +121,17 @@ def test_attempts_are_see_saw():
     assert z[:, 0].std() == pytest.approx(learn.SIZE, rel=.15)
 
 
+def test_attempts_shrink_when_it_goes_well_only_if_calm():
+    for calm in (True, False):
+        b, p = plastic(calm=calm)
+        for _ in range(3000):
+            p.step(counts(), consequence=1.)
+        well = p.size()
+        for _ in range(3000):
+            p.step(counts(), consequence=0.)
+        assert (well < .3 * p.size()) == calm
+
+
 def test_frozen_changes_nothing():
     b, p = plastic(learn=False)
     before = b.w.copy()

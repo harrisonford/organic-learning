@@ -57,10 +57,10 @@ def command(brain, seed):
 
 
 def life(job):
-    j = dict(wiring=0, trace=.3, seconds=300, credit="attempt", eta=ETA) | job
+    j = dict(wiring=0, trace=.3, seconds=300, credit="attempt", eta=ETA, calm=False) | job
     learn.TRACE = j["trace"]
     brain = G["net"][j["wiring"]].twin(j["seed"])
-    p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"], credit=j["credit"])
+    p = Plastic(brain, G["read"], G["lc"], j["eta"], j["seed"], credit=j["credit"], calm=j["calm"])
     j["born"] = exam(brain, p, j["sign"])
     j["command_born"] = command(brain, j["seed"])
     brain.rest()
@@ -68,6 +68,11 @@ def life(job):
     w = round(30 / STEP)
     j["curve"] = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
     j["command"] = command(brain, j["seed"])
+    last, j["along"] = p.m.copy(), []
+    for m in p.snaps[2::2]:                                     # the command every 2 minutes of life
+        p.put(m)
+        j["along"].append(command(brain, j["seed"]))
+    p.put(last)
     j["after"] = exam(brain, p, j["sign"])
     j["other_body"] = exam(brain, p, -j["sign"]) if j["arm"] != "rewired" else float("nan")
     j["changed"] = round(float((np.abs(np.log(p.m)) > .1).mean()), 3)

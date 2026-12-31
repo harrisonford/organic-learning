@@ -16,12 +16,13 @@ from .world import STEP
 
 K = 10.
 TRACE, FAST, SLOW, USUAL = .3, .1, 1., dict(rate=5., own=5., attempt=1.)          # s: eligibility, activity, its mean, the usual slip
+LATELY, MET = 15., .25                             # s over which it judges how it is going; object seen when it is in front (L05 lives)
 SIZE, HOLD = 6., .2                                # mV and s of the steering cells' own fluctuation
 
 
 class Plastic:
-    def __init__(self, brain, read, lc, eta, seed, learn=True, credit="attempt"):
-        self.b, self.eta, self.learn, self.lc, self.credit = brain, eta, learn, lc, credit
+    def __init__(self, brain, read, lc, eta, seed, learn=True, credit="attempt", calm=False):
+        self.b, self.eta, self.learn, self.lc, self.credit, self.calm = brain, eta, learn, lc, credit, calm
         self.goal = np.unique(np.concatenate([ix for s in read.values() for ix, _ in s]))
         self.slot = np.flatnonzero(np.isin(brain.dst, self.goal))
         self.pre = np.searchsorted(brain.ptr, self.slot, side="right") - 1
@@ -36,6 +37,7 @@ class Plastic:
         self.ymean = np.zeros(len(self.goal))
         self.e = np.zeros(len(self.slot))
         self.usual, self.slip = 0., 0.                      # slip: the consequence, more is better
+        self.well = 0.                                      # how it has gone lately
         self.rng = np.random.default_rng(seed)
         self.noise = np.zeros(len(self.goal))
         self.turn = np.zeros(len(self.goal))                # +1 for the cells that turn left, -1 for those that turn right
@@ -43,12 +45,16 @@ class Plastic:
             for ix, s in read[k]:
                 self.turn[np.searchsorted(self.goal, ix)] = q * s
 
+    def size(self):
+        """mV of the attempts. calm: smaller the better it goes, as rats do (Dhawale et al. 2019). Not shown in flies"""
+        return SIZE * (np.clip(2 * (1 - self.well / MET), .1, 1) if self.calm else 1.)
+
     def own(self):
         """slow fluctuation of the steering cells (mV): see-saw attempts, or independent in the first versions"""
         k = STEP / HOLD
         if self.credit == "attempt":
             z = self.noise @ self.turn / len(self.turn)
-            self.noise = (z - z * k + SIZE * np.sqrt(2 * k) * self.rng.normal()) * self.turn
+            self.noise = (z - z * k + self.size() * np.sqrt(2 * k) * self.rng.normal()) * self.turn
         else:
             self.noise += -self.noise * k + SIZE * np.sqrt(2 * k) * self.rng.normal(size=len(self.noise))
         return self.noise
@@ -62,6 +68,7 @@ class Plastic:
         self.usual += better * STEP / USUAL[self.credit]
         if not self.learn:
             return
+        self.well += (self.slip - self.well) * STEP / LATELY
         act = self.y - self.ymean if self.credit == "rate" else self.noise / SIZE * .1      # "own": only what the cell did by itself
         self.e += (self.x[self.at] * act[self.post] - self.e) * STEP / TRACE
         self.m = np.clip(self.m + self.eta * STEP * self.sign * self.e * better, 1 / K, K)
