@@ -25,7 +25,7 @@ def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips
     b = np.radians(l02.path(seed, seconds) + spin)
     rate, err, used = np.zeros(2), [], []
     keep, plastic.learn = plastic.learn, learn
-    plastic.snaps = []
+    plastic.snaps, plastic.where = [], []
     for i, a in enumerate(b):
         if i % round(60 / STEP) == 0:
             plastic.snaps.append(plastic.m.copy())
@@ -37,6 +37,7 @@ def episode(brain, plastic, seed, seconds, body_sign, spin=0., learn=True, slips
         plastic.step(n, slips[i % len(slips)] if slips is not None else eye.seen if plastic.credit == "attempt" else None)
         err.append(wrap(np.degrees(a) - body.heading()))
         used.append(plastic.slip)
+        plastic.where.append(body.d.qpos[:2].copy())
     plastic.learn = keep
     return np.array(err, "f4"), np.array(used, "f4")
 
@@ -65,6 +66,8 @@ def life(job):
     j["command_born"] = command(brain, j["seed"])
     brain.rest()
     err, used = episode(brain, p, 500 + j["seed"], j["seconds"], j["sign"], slips=j.pop("slips", None))
+    where = np.array(p.where, "f4")                             # metres from the centre of the target's circle, .55 m
+    snaps = np.array(p.snaps, "f4")                             # synapse sizes at the start of every minute
     w = round(30 / STEP)
     j["curve"] = [round(float((np.abs(err[i:i + w]) < 60).mean()), 2) for i in range(0, len(err) - w + 1, w)]
     j["command"] = command(brain, j["seed"])
@@ -78,7 +81,7 @@ def life(job):
     j["changed"] = round(float((np.abs(np.log(p.m)) > .1).mean()), 3)
     j["bound"] = round(float(((p.m > .99 * learn.K) | (p.m < 1.01 / learn.K)).mean()), 3)
     name = f"{j['arm']}_{j['wiring']}_{j['seed']}"
-    np.savez(OUT / name, used=used, err=err, m=p.m)
+    np.savez(OUT / name, used=used, err=err, m=p.m, where=where, snaps=snaps)
     (OUT / f"{name}.json").write_text(json.dumps(j))
     return j
 

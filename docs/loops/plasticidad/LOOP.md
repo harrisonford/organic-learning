@@ -15,7 +15,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L03](L03.md) | ¿Contra recableados que también mueven el robot? | A se cumple, 0,91 contra 0,35. B refutada: no busca |
 | [L04](L04.md) | ¿Existe la vía para girar al revés? | cerrada, sí en la mosca, no en tres recableados |
 | [L05](L05.md) | ¿Reaprende con el giro invertido? | 4 de 7 vidas, predije 6. Faltan los recableados plásticos |
-| [L06](L06.md) | ¿Conserva lo aprendido? | exploración |
+| [L06](L06.md) | ¿Conserva lo aprendido? | exploración: 3 de 3 vidas de 15 min lo guardan; prueba con semillas 21 a 27 en curso |
 | [L07](L07.md) | ¿Encuentra el blanco si se mueve para ver? | sí en parte: contacto 0,29 contra 0,00 de los controles, falla en 2 de 4 trayectorias |
 
 **Después.**

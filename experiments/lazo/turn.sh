@@ -17,4 +17,4 @@ done
 echo "$(date +%T) our turn: $name"
 systemd-run --user --wait --pipe --collect --quiet --unit="$name" -p WorkingDirectory="$PWD" -p MemoryMax=3G -p RuntimeMaxSec=1500 \
     -p OOMScoreAdjust=900 -p Nice=15 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=MUJOCO_GL=egl "${PYTHON:-.venv/bin/python}" -B -m "$@" 9>&-
-echo "$(date +%T) done, exit $?"
+code=$?; echo "$(date +%T) done, exit $code"; exit $code

@@ -5,18 +5,25 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
+
 from . import l02, l05
 
-ARMS = {"constant": dict(calm=False), "calm": dict(calm=True)}
+ARMS = {"constant": dict(calm=False), "calm": dict(calm=True), "yoked": dict(calm=False)}
 
 
-def main(seeds, seconds=900):
+def main(arm, seeds, seconds=900):
+    """yoked: the consequences that another constant life got. Run constant first"""
     t = time.time()
     l05.OUT = Path("out/lazo/l06")
     l05.OUT.mkdir(parents=True, exist_ok=True)
     l02.ready([0])
-    jobs = [dict(arm=a, seed=s, sign=-1, seconds=seconds) | k for s in seeds for a, k in ARMS.items()]
-    with mp.get_context("fork").Pool(min(7, len(jobs))) as pool:
+    jobs = [dict(arm=arm, seed=s, sign=-1, seconds=seconds) | ARMS[arm] for s in seeds]
+    if arm == "yoked":
+        for i, j in enumerate(jobs):
+            with np.load(l05.OUT / f"constant_0_{seeds[(i + 1) % len(seeds)]}.npz") as z:
+                j["slips"] = z["used"].astype(float)
+    with mp.get_context("fork").Pool(7) as pool:
         for j in pool.imap_unordered(l05.life, jobs, chunksize=1):
             l05.show([j])
             print("   command every 2 min", j["along"], flush=True)
@@ -25,4 +32,4 @@ def main(seeds, seconds=900):
 
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
-    main([int(a) for a in sys.argv[1:]])
+    main(sys.argv[1], [int(a) for a in sys.argv[2:]])
