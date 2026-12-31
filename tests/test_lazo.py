@@ -158,3 +158,31 @@ def test_shuffle_keeps_degrees_signs_and_the_rest():
     for s in (1, -1):
         assert (np.bincount(new[w * s > 0], minlength=40) == np.bincount(dst[w * s > 0], minlength=40)).all()
     assert len(set(zip(pre.tolist(), new.tolist()))) == len(dst)
+
+
+def small(kind, **k):
+    ref = net([(0, 1, 1.), (2, 1, 1.)])
+    return kind(ref.twin(1), dict(left=[(np.array([1]), 1)], right=[(np.array([3]), 1)]), np.array([0]), 300., 1, **k)
+
+
+def test_the_rule_can_listen_to_cells_and_not_to_the_program():
+    from experiments.lazo.l29 import UNIT, Inner
+    a, b, deaf = (small(Inner).listen(np.array(c)) for c in ([4], [4], [5]))
+    n = np.zeros(8, "i4")
+    n[4] = 1                                                                   # one spike per step: 1 / STEP Hz
+    for _ in range(200):
+        a.step(n, 0.), b.step(n, 99.), deaf.step(n, 99.)
+    assert a.slip == b.slip == pytest.approx(UNIT / STEP, rel=.01)
+    assert deaf.slip == 0
+
+
+def test_seeing_it_counts_for_and_losing_it_counts_twice_against():
+    from experiments.lazo.l35 import UNIT, Judge
+    from experiments.lazo.teach import WEIGHT
+    see, lose, deaf = (small(Judge).listen(np.array([4]), np.array([5])) for _ in range(3))
+    a, b = np.zeros(8, "i4"), np.zeros(8, "i4")
+    a[4], b[5] = 1, 1
+    for _ in range(200):
+        see.step(a), lose.step(b), deaf.step(np.zeros(8, "i4"), 99.)
+    assert see.slip == pytest.approx(UNIT / STEP, rel=.01) and lose.slip == pytest.approx(-WEIGHT * UNIT / STEP, rel=.01)
+    assert deaf.slip == 0                                                      # nothing from the program gets in

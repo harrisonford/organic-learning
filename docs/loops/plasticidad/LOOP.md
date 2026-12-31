@@ -22,6 +22,11 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | sí, a medias: 0,11 contra 0 de los controles y 0,22 del cuerpo normal. Pedía 0,15 |
 | [L12](L12.md) | ¿La misma regla sirve para otros cuerpos? | en cola: qué cuerpos descomponen al cerebro de nacimiento |
 | [L13](L13.md) | ¿Aprende con intentos que nacen en el complejo central? | las PFL3 mandan girar por el cableado, vaivén parecido al dado. Aprendizaje en cola |
+| [L28](L28.md) | ¿Las vidas que fallan se quedan pegadas por estar corridas del centro? | sí: en el centro salen 14 de 15 y corridas 4 de 15. Varias fallas contadas a la regla eran del montaje |
+| [L29](L29.md) | ¿Aprende si el "me fue bien" lo dicen neuronas del propio cerebro? | no: 0,26, igual que con la señal de otra vida (0,29). Predicción refutada. Son muy estrechas, y al modelo solo le entra LC10a |
+| [L33](L33.md) | Con el cuerpo sobre un eje, ¿aprender siempre deja de estropear lo innato? | **sí, con eje: normal 7 de 7 en 1,00, invertido 7 de 7 sobre 0,97 en 3 a 6 minutos.** Lo que fallaba era el robot corrido de su lugar |
+| [L34](L34.md) | Con más células del ojo encendidas, ¿el cerebro puede juzgar solo cómo le va? | explorando. El cerebro trae dos señales: "se me escapa" (AOTU025) y "lo veo" (CB0732, PVLP099, con cuatro tipos más del ojo). Falta probar si juntas enseñan |
+| [L35](L35.md) | ¿Aprende si el juicio lo ponen "lo veo" y "se me escapa", dos señales del propio cerebro? | **sí: 7 de 7, 0,99, contra 0,21 con la señal de otra vida, 0,95 con la del programa y 0,22 al nacer.** Las cuatro predicciones se cumplen |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
