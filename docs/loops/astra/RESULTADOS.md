@@ -651,3 +651,15 @@ La diferencia también apareció sin aprendizaje. No demuestra que el robot pued
 2026-12-31 · Con el cuerpo inmóvil, conservar únicamente las fluctuaciones compartidas entre dos vías neuronales produjo errores del 1,11 % al 8,89 % en las 6 pruebas del mapa original, frente al límite del 0,1 %.
 
 Ambas vías podrían recibir información de un origen común anterior. No se demostró control autónomo del giro.
+
+## R119 · El orden previo de imágenes y sonidos cambia la respuesta neuronal
+
+2026-12-31 · Con el cuerpo inmóvil, cambiar el orden previo modificó la actividad neuronal entre un 1,09 % y un 6,47 % en las 3 pruebas del mapa original. La contribución de las ganancias adquiridas alcanzó apenas el 0,01555 %, frente al 0,1 % exigido.
+
+La respuesta puede deberse a la dinámica temporal de la red. No demuestra aprendizaje del giro ni control autónomo.
+
+## R120 · Una vía asociada al avance revela cambios que otras seis neuronas pasan por alto
+
+2026-12-31 · Con el cuerpo inmóvil, al silenciar por separado dos grupos neuronales, la respuesta de BDN2 cambió entre un 2,94 % y un 8,60 % en las 6 pruebas del mapa original. Ninguna de las tres parejas habituales superó el umbral del 0,1 %.
+
+El efecto también apareció sin aprendizaje previo. No demuestra que el robot pueda detenerse por sí mismo.
