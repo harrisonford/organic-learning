@@ -6,6 +6,8 @@ which abilities appear, at what size, and whether they hold outside the conditio
 
 **New here, or an agent working for someone who is? Read [docs/START_HERE.md](docs/START_HERE.md) first.**
 
+FlyWire · [Plasticity handoff and reproducible replay](docs/loops/plasticidad/INBOX.md) · [Published results](docs/loops/astra/RESULTADOS.md)
+
 ## Results
 
 Everything below is simulation, read from lives that were stated before they were run. What may and may not be
