@@ -378,3 +378,54 @@ def test_the_control_bills_every_contact_alike():
     own, alike = run(1), run(3)
     assert own[3] == 4 and own[:3].max() < 3.95                  # only the contacts that drove the act pay
     assert alike[3] < 3.97 and np.allclose(alike[:4], alike[0])  # the control takes from all of them
+
+
+# F09: contacts that remember a twitch for different lengths of time
+
+from experiments.fable.f09 import CHAIN, Late
+
+
+def test_with_one_branch_the_cord_of_f09_is_the_cord_of_f03_with_no_limit():
+    rng = np.random.default_rng(5)
+    a, b = Shared(30, 4, np.where(np.arange(30) % 5, 1., -1.), 7, .5, 1e9), Late(30, 4, np.where(np.arange(30) % 5, 1., -1.), 7, .5)
+    for t in range(1500):
+        spikes = 1. * (rng.random(30) < .1)
+        assert np.allclose(a.step(spikes, True, True, None, t % 3 > 0), b.step(spikes, True, True, None, t % 3 > 0))
+    assert a.w.sum() > 0 and np.allclose(a.w, b.w)
+
+
+def late(chain, delay, steps=3000):
+    """unit 0 twitches every 1.2 s; cell 0 falls silent `delay` steps after each twitch starts, for 5 steps; cell 1 never changes"""
+    cord = Late(2, 2, np.ones(2), 3, .5, chain)
+    cord.every = 1e12                                            # it never twitches by itself
+    for t in range(steps):
+        k = t % 60
+        cord.left[0] = 5 if k == 0 else cord.left[0]
+        cord.step(np.array([0. if delay <= k < delay + 5 else 1., 1.]), True, True, None, False)
+    return cord
+
+
+def test_the_branch_whose_memory_lasts_as_long_as_the_body_takes_is_the_one_that_wires():
+    soon, late_ = late(CHAIN["varias"], 2), late(CHAIN["varias"], 12)
+    share = lambda c: np.maximum(c.s[:, 0, 0], 0) / np.maximum(c.s[:, 0, 0], 0).sum()      # cell 0 on the unit that silences it, by branch
+    assert soon.w[0, 0] > 5 * soon.w[1, 0] and late_.w[0, 0] > 10 * late_.w[1, 0]          # both bodies wire the cell to the right unit
+    assert share(soon)[0] > share(soon)[3] and share(late_)[3] > share(late_)[0]
+    assert share(late_)[2:].sum() > share(soon)[2:].sum() + .2
+
+
+def test_one_short_memory_wires_the_prompt_body_and_hardly_the_late_one():
+    assert late(CHAIN["una"], 12).w[0, 0] < .2 * late(CHAIN["una"], 2).w[0, 0]
+    assert late(CHAIN["tarde"], 12).w[0, 0] > late(CHAIN["una"], 12).w[0, 0] * 3
+    wrong = late(CHAIN["tarde"], 2)                               # a prompt body with only the long memory: it meets the rebound
+    assert wrong.w[1, 0] > 10 * wrong.w[0, 0]
+
+
+def test_a_cord_that_hears_another_life_does_not_use_its_own_cells_to_learn():
+    rng = np.random.default_rng(1)
+    tape = 1. * (rng.random((600, 3)) < .2)
+    a, b = Late(3, 2, np.ones(3), 4, .5, CHAIN["ajena"]), Late(3, 2, np.ones(3), 4, .5, CHAIN["ajena"])
+    a.tape, b.tape = tape, tape
+    for t in range(600):
+        a.step(np.zeros(3), True, True, None, False)
+        b.step(1. * (rng.random(3) < .5), True, True, None, False)
+    assert a.w.sum() > 0 and np.allclose(a.s, b.s)
