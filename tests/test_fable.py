@@ -166,3 +166,132 @@ def test_a_cell_that_feels_a_joint_ends_on_the_unit_that_takes_it_away():
         a = float(np.clip(a + (u[0] - u[1]) * 4 * STEP, -1, 1))
     w = cord.w
     assert w[1, 0] > 5 * w[0, 0] and w[0, 1] > 5 * w[1, 1] and w[1, 0] > .1
+
+
+from experiments.fable.f06 import Inputs, scramble  # noqa: E402
+
+
+class Net:
+    """six cells that send (0-2 fire with A, 3-5 with B) and two descending cells (6, 7), every sender onto both"""
+    def __init__(self, seed):
+        self.n, self.ptr = 8, np.array([0, 2, 4, 6, 8, 10, 12, 12, 12], "i4")
+        self.dst = np.tile([6, 7], 6).astype("i4")
+        self.w = np.ones(12, "f4") if seed is None else np.random.default_rng(seed).uniform(.5, 1.5, 12).astype("f4")
+
+
+BORN = .2                                                       # the lean the toy is born with: (1.5 - 1) / (1.5 + 1)
+
+
+def wake(seed, heard=False, eta=.5, minutes=3., level=False, busy=1.):
+    rng, net = np.random.default_rng(seed), Net(None)
+    net.w[[0, 2, 4, 7, 9, 11]] *= 1.5                           # cell 6 is born leaning to A, cell 7 to B
+    inp = Inputs(net, np.array([6, 7]), eta, level=level)
+    inp.per = np.zeros(round(minutes))                          # how many times the two descending cells fired in each minute
+    for i in range(round(minutes * 60 / STEP)):
+        a, b = (rng.random(2) < np.array([.1 * busy, .1])) * 40.       # now and then A or B comes, as after a twitch; busy: A comes more often
+        n = np.zeros(8, int)
+        n[:3], n[3:6] = rng.poisson(a * STEP, 3), rng.poisson(b * STEP, 3)
+        drive = np.array([net.w[0:6:2] @ n[:3] + net.w[6:12:2] @ n[3:6], net.w[1:6:2] @ n[:3] + net.w[7:12:2] @ n[3:6]])
+        n[6:] = rng.poisson(drive * .5)
+        inp.step(n, net, rng.poisson(.4, 2) if heard else None)
+        inp.per[min(int(i * STEP / 60), len(inp.per) - 1)] += n[6:].sum()
+    return inp, net
+
+
+def every(inp, n, net):
+    """the inputs' rule as it was first written: every contact, every step"""
+    from experiments.fable.cordon import FAST, FULL, ROOM, USUAL
+    inp.now += (n[inp.cells] / STEP - inp.now) * STEP / FAST
+    inp.dnow += (n[inp.dn] / STEP - inp.dnow) * STEP / FAST
+    a, b = (inp.now - inp.usual) / FULL, (inp.dnow - inp.dusual) / FULL
+    dv = inp.eta * STEP * a[inp.x] * b[inp.d]
+    dv -= (np.bincount(inp.x, dv, len(inp.cells)) / inp.fan)[inp.x]
+    inp.v = np.maximum(inp.v + dv, 0.)
+    inp.v *= np.minimum(1., inp.room / np.maximum(np.bincount(inp.d, inp.v, len(inp.dn)), 1e-9))[inp.d]
+    net.w[inp.k] = inp.v * inp.total[inp.d] / ROOM
+    inp.usual += (inp.now - inp.usual) * STEP / USUAL
+    inp.dusual += (inp.dnow - inp.dusual) * STEP / USUAL
+
+
+def test_touching_only_the_contacts_off_their_usual_changes_nothing():
+    rng, nets = np.random.default_rng(5), (Net(3), Net(3))
+    one, other = Inputs(nets[0], np.array([6, 7])), Inputs(nets[1], np.array([6, 7]))
+    for i in range(3000):
+        n = np.zeros(8, int)
+        burst = rng.random(2) < .1
+        n[:3], n[3:6], n[6:] = rng.poisson(.8 * burst[0], 3), rng.poisson(.8 * burst[1], 3), rng.poisson(.5 * burst.any(), 2)
+        one.step(n, nets[0])
+        every(other, n, nets[1])
+    assert np.abs(one.v - other.v).max() < 1e-5 and np.abs(one.v - one.born).max() > .005
+    assert np.allclose(one.held, np.bincount(one.d, one.v, 2))
+
+
+def lean(net):
+    a, b = net.w[0:6:2].sum() - net.w[6:12:2].sum(), net.w[7:12:2].sum() - net.w[1:6:2].sum()
+    return (a + b) / net.w.sum()
+
+
+def test_what_fires_together_ends_together():
+    assert lean(wake(1)[1]) > BORN + .25
+
+
+def test_sorting_with_no_more_drive_than_the_birth_contacts_would_bring():
+    """A comes three times as often as B. Free, the cell that leans to A ends with more drive than it was born to; held, it does not."""
+    (free, _), (held, net) = wake(1, busy=3.), wake(1, level=True, busy=3.)
+    both = lambda inp: np.bincount(inp.d, inp.v * inp.seen[inp.x], 2) / np.bincount(inp.d, inp.born * inp.seen[inp.x], 2)
+    assert both(free).max() > 1.1 and both(held).max() < 1.01
+    assert lean(net) > BORN + .25
+
+
+def test_a_descending_cell_never_holds_more_than_it_was_born_with():
+    inp, net = wake(2)
+    total = np.bincount(inp.d, net.w[inp.k], 2)
+    assert np.all(total <= inp.total * (1 + 1e-5))
+
+
+def test_hearing_another_life_sorts_nothing():
+    own, yoked = lean(wake(3)[1]), lean(wake(3, heard=True)[1])
+    assert abs(yoked - BORN) < .3 * (own - BORN)
+
+
+def test_scrambling_keeps_what_each_sender_gives_and_each_cell_gets():
+    net = Net(4)
+    net.w[:4] *= -1
+    before = np.sort(net.w.copy()), np.bincount(net.dst[net.w > 0], minlength=8), np.bincount(net.dst[net.w < 0], minlength=8)
+    scramble(net, np.array([6, 7]), 5)
+    assert np.array_equal(np.sort(net.w), before[0])
+    assert np.array_equal(np.bincount(net.dst[net.w > 0], minlength=8), before[1]) and np.array_equal(np.bincount(net.dst[net.w < 0], minlength=8), before[2])
+
+
+def test_an_ear_cannot_tell_ahead_from_behind():
+    from experiments.fable.f07 import loud
+    assert np.allclose(loud(90), [100, 0]) and np.allclose(loud(0), [50, 50]) and np.allclose(loud(-90), [0, 100])
+    assert np.allclose(loud(40), loud(140)) and np.allclose(loud(0), loud(180))
+
+
+def ears(seed, spread, minutes=5.):
+    """two ears on a head that turns; unit 0 turns it left, unit 1 right. The sound is still, and every 4 to 8 s it comes from somewhere
+    else within +-spread deg of the front. Each ear fires by how much to its side the sound is, as f07.Ears."""
+    rng, cord, head, src, left, acc, u = np.random.default_rng(seed), Shared(2, 2, (1, 1), seed), 0., 0., 0., np.zeros(2), np.zeros(2)
+    for _ in range(round(minutes * 60 / STEP)):
+        if left <= 0:
+            src, left = head + rng.uniform(-spread, spread), rng.uniform(4, 8)
+        left -= STEP
+        head += (u[0] - u[1]) * 300 * STEP
+        side = np.sin(np.radians(src - head))
+        acc += 100. * .5 * np.array([1 + side, 1 - side]) * STEP
+        n = np.floor(acc)
+        acc -= n
+        u = cord.step(n, drive=False)
+    return cord.w
+
+
+def test_an_ear_finds_its_unit_when_the_sound_comes_from_ahead():
+    w = ears(1, 90)
+    assert w[0, 0] + w[1, 1] > .5 and w[1, 0] + w[0, 1] < .05
+
+
+def test_an_ear_finds_nothing_when_the_sound_comes_from_all_around():
+    """a cell that says where something is goes up and comes down again around the circle: a small turn gives evidence both ways"""
+    ahead, around = ears(1, 90), ears(1, 180)
+    assert abs((around[0, 0] + around[1, 1]) - (around[1, 0] + around[0, 1])) < .34 * (ahead[0, 0] + ahead[1, 1])
