@@ -6,7 +6,7 @@ The only thing that learns is the cord, by the rule of docs/loops/fable/F01.md: 
 contact among its units. Nobody tells it what a motor does, where anything is, or that it ate. Ten minutes in the nest, twitching; then thirty awake, still
 twitching and still learning; meals are counted in the last ten.
 
-  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round or front, and _floor, _motion, _motion_grow.  48 random bodies at once, a few seconds an arm
+  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round or front, and _floor, _motion, _motion_grow, _motion_grow_calm_need, _motion_grow_calm_near.  48 random bodies at once, a few seconds an arm
 Prints: meals of each kind a minute in the median body | of the worst-fed kind | bodies that eat every kind at half the pace it is needed | mean need | share of left eyes that
 turn left, of right eyes that turn right, of needs that go forward, of eyes that go backward, when the nest ends | and at the end of life (0.5 is chance)"""
 import sys
@@ -72,6 +72,8 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
         size = .25 / np.maximum(far, .25) * (np.cos(side) > 0)                                    # half the angle a thing fills, when it is ahead
         grow, big = (size - big) / DT if s else 0 * size, size
         grow = np.where(np.abs(grow) < 5, grow, 0) * ("grow" in sees)                             # a thing that comes near spreads over both eyes, front to back
+        if "calm" in sees:                                                                        # what holds back the cells that see growth: the need, or how near its goal is
+            grow = grow * relu(1 - (need if "calm_need" in sees else 1.5 * seen))
         if "motion" in sees:                                                                      # front to back in each eye: away to the left in the left, to the right in the right
             eye = relu(slip * (side > 0) + grow) * gate, relu(-slip * (side < 0) + grow) * gate
         else:
