@@ -350,6 +350,27 @@ Semilla 1, misma vida de 5 + 40 minutos. Los números y las predicciones están 
 6. **Acelerar la regla no es neutro.** La señal se acumula con el tiempo y el azar con su raíz: ocho veces más rápido deja unas 2,8 veces
    más ruido por parte de señal. F10 lo mide con una vida cuatro veces más lenta.
 
+### El cuerpo libre: la regla haría un estabilizador, no un perseguidor (idea; medido solo el ojo)
+
+Con el rover suelto en el piso, una sacudida también avanza o retrocede. La regla deja cada célula sobre los motores que la callan.
+¿Qué pasa con avanzar? Medido solo con el ojo dado, sin cerebro (Hz sumados que entran a las LC10a, punto a 0,55 m):
+
+| El punto | Al frente | A 20° | A 45° |
+|---|---:|---:|---:|
+| Se acerca a 0,3 m/s | 1.520 (los dos ojos) | 1.224 | 496 |
+| Se aleja a 0,3 m/s | 592 | 658 | 650 |
+| Se escapa del frente a 75 °/s | 1.289 (un ojo) | 1.145 | 1.102 |
+
+El ojo dado responde a un punto que se acerca de frente casi tanto como a uno que se escapa de lado, y en los dos ojos a la vez.
+
+**Lo que predice la regla.** Si las descendentes que hoy cablea heredan eso, en el cuerpo libre quedarán también sobre las unidades que
+retroceden: el robot encararía al punto y **se alejaría cuando crece**. Mantener distancia, no perseguir. Nadie se lo pediría.
+
+**Lo que dice de fondo.** La regla no tiene propósito propio: cablea cada célula a lo que la calla. Seguir un punto sale porque las
+células que oye disparan cuando el punto se escapa. Para que un cuerpo se acerque a algo hace falta una célula que dispare mientras eso
+falta y calle al alcanzarlo (hambre, olor que sube, presa chica y lejana). El propósito estaría en qué células llegan al cordón, y la
+regla sería la misma. Calza con la escalera de presa y hambre. Sin correr nada todavía: primero F09 y F10.
+
 ### Cuánto se lee una sacudida (10:40, vidas guardadas del ensayo, semilla 2)
 
 Lo que una sacudida causa en las células que la corregirían, en desviaciones de lo que pasa en un momento cualquiera sin sacudida.
