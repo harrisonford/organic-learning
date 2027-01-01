@@ -13,6 +13,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | Un cerebro con un cuerpo | la célula se conecta al motor cuya sacudida la calla | funciona en la mosca: línea de Fable, [PR 27](https://github.com/harrisonford/organic-learning/pull/27) |
 | Un cerebro con otro cerebro | la misma regla un piso más arriba: se sacuden las células del pedazo que ya maneja el cuerpo | [H1](H1.md), cuenta hecha, sin mosca |
 | Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | [H2](H2.md), cuenta hecha, sin mosca |
+| Una necesidad con lo que la alivia | se sacude la puerta de lo que se mira, y la necesidad se queda con la que la calla | [H4](H4.md), cuenta hecha, sin mosca |
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
 
@@ -26,11 +27,12 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 |---|---|---|---|
 | [H1](H1.md) | Coser de afuera hacia adentro: un cerebro se une a un cordón ajeno por las ráfagas de ese cordón | Fable, en su lista después de F09 y F10 | segunda versión; la mirada previa en la mosca pasó |
 | [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta; con un ojo que ve crecer necesita un freno, y la mosca tiene uno |
-| [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | la tomó, en L117; sale del mapa |
+| [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | **cayó** en la mosca (L117) |
+| [H4](H4.md) | Qué calla a cada necesidad se aprende con la misma regla, sacudiendo la puerta de lo que se mira | quien tome H2 | propuesta; va después de H2 |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py` y `hambre.py`. `rivales.py` lee el mapa de la mosca y necesita el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py` y `enchufe_mapa.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
@@ -38,6 +40,8 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | Un solo número, medido en el nido, predice si un cerebro se tomará el cuerpo (cuánto coincide el efecto de una sacudida en todos los lugares) | Cuenta: 600 cerebros, correlación de rangos −0,18 |
 | Con ojos propios, varias necesidades se turnan solas | Cuenta: con tres no come nadie |
 | La regla aprende en un nido parejo porque no lleva cuenta bajo cero, o por su tope | Cuenta: con cualquiera de las dos sigue en el azar. La razón es que el ojo ve movimiento, como dijo Fable |
+| AOTU019 sostiene la elección entre dos puntos, y sin AOTU025 el cerebro elige (H3) | **La mosca**, línea de plasticidad (L117): sin AOTU025 conserva 0,09; pedía 0,3 más que el normal en 5 de 7 y pasó en 1 |
+| Una necesidad se queda pegada a lo viejo porque su queja llega al techo | Cuenta: sin techo sigue igual que el azar, 0,57. Lo que la suelta es callarse al ver y volver |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
