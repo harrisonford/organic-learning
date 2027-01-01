@@ -112,3 +112,26 @@ Buscado en PubMed el 1 de enero de 2027. Las tres son **[R]**: leí el resumen, 
 **Lo que no hay.** Ninguna fuente muestra que la mosca forme estos reflejos por actividad: lo más probable es que nazcan cableados. La regla viene
 de la médula de la rata (primera tabla), donde el reflejo de retirada sí se ajusta con lo que vuelve de las sacudidas del sueño. Que las aferentes
 disparen a intervalos regulares y no al azar es lo habitual en propioceptores; no lo comprobé en una fuente para estas células.
+
+## El lado de giro de otras descendentes (para una prueba a ciegas)
+
+Buscado el 1 de enero de 2027 por un agente de búsqueda, con consultas genéricas. Las citas entre comillas las comprobé después, una por una,
+en el texto que bajó. Todas **[T]**. "Propio lado" es el lado del soma, que es también el lado que anota FlyWire.
+
+| Tipo | Lado publicado | Cómo se vio | Fuente |
+|---|---|---|---|
+| DNp09 | propio, caminando | activar una sola: "all animals that expressed CsChrimson unilaterally in the right P9 initiated forward walking with rightward turns" | Bidaye y otros 2020, [Neuron](https://doi.org/10.1016/j.neuron.2020.07.032) |
+| DNa15 (= DNae014) | propio, sacadas de vuelo | imagen, activar una sola y quitarla: las del lado izquierdo "form a functional unit that generates leftward saccades" | Ros, Omoto y Dickinson 2024, [Curr Biol](https://doi.org/10.1016/j.cub.2023.12.047); el nombre, en Croke y otros 2026, [Curr Biol](https://doi.org/10.1016/j.cub.2025.11.035) |
+| DNb01 | propio (el del soma; el axón baja por el otro lado), sacadas de vuelo | "unilateral activation of DNb01 also evoked syndirectional saccades" | Ros y otros 2024, el mismo |
+| DNa03 | propio, caminando. **Sin revisión** | activar una sola; silenciar una sola "biased angular velocity towards the contralateral side" | Feng y otros, [bioRxiv](https://doi.org/10.1101/2024.06.27.601106), versión 2 |
+| DNa11 | propio, caminando. **Sin revisión** | activar una sola; "DNa11 signals were predominantly confined to the side ipsilateral to the turn" | Feng y otros, el mismo |
+| DNa06 | propio, gira la cabeza y casi no el cuerpo. **Sin revisión** | "the neck turns robustly towards the ipsilateral side with minimal body turning when we unilaterally activated DNa06" | Feng y otros, el mismo |
+
+Las cinco que ya usaba (DNa01, DNa02, DNb05, DNg13 al propio lado y DNb06 al otro) son de Yang y otros 2024,
+[Cell](https://doi.org/10.1016/j.cell.2024.08.033): "Four of these five cell types were correlated with ipsiversive steering".
+
+**Sin lado publicado**, y por eso fuera de la prueba: DNb02 (giro sin lado al activar las dos), DNa10 (altura en vuelo), DNg97 (avance, "not
+rotational velocity"), aSP22 (cortejo), DNa04 (solo predicción por conectoma, y activarla no cambió el aleteo). Nada encontrado de DNde002,
+DNg111, DNge006, DNge033, DNge043, DNge052 ni DNpe023.
+
+**Cuidado.** DNa15 y DNb01 se midieron volando y este cuerpo rueda. DNa06 se midió sobre el cuello y el cuerpo `eje` no tiene cuello.
