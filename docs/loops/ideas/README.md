@@ -48,6 +48,7 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | AOTU019 sostiene la elección entre dos puntos, y sin AOTU025 el cerebro elige (H3) | **La mosca**, línea de plasticidad ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)): sin AOTU025 conserva 0,09; pedía 0,3 más que el normal en 5 de 7 y pasó en 1 |
 | Una necesidad se queda pegada a lo viejo porque su queja llega al techo | Cuenta: sin techo sigue igual que el azar, 0,57. Lo que la suelta es callarse al ver y volver |
 | Pedir girar lejos es casi una moneda entre los tipos visuales (H5, primera versión) | **La mosca**, línea de Fable (F13): con disparos son 11 de 50, y 3 de 39 fuera de los de huida. Mi suma contaba caminos que no disparan |
+| PVLP141 es el embudo por donde cruzan todas las alarmas (H5) | **La mosca**, línea de Fable (F13): lleva LC4, LPLC1 y LC16; LPLC2 y LC6 siguen. Queda como uno de dos caminos |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
