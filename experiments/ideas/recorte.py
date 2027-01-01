@@ -6,6 +6,7 @@ Ways to cut (share kept): contacts by lot, cells by lot, a lump (the cells neare
 chosen by what they fired in the whole brain x how much of the turning cells' input they are, direct or through one cell.
 "fed": every cell scales what it still gets back up to the contacts it was born with, ten times at most (synaptic scaling, one local rule).
 Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB. "whole" goes first: it writes WHOLE.npz.
+"contacts" takes "inside" (only contacts made by inside cells are lost) or "cable" (only those made by the eye cells and the output cells).
   recorte.py WHOLE.npz CORD.npz CORD.npz whole | whole2 | contacts .5 [fed] [seed] | cells .5 [fed] [seed] | lump .5 [fed] [seed] | path .03 [fed]"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -66,7 +67,10 @@ if __name__ == "__main__":
         keep[inner[np.argsort(-use[inner])[:round(share * len(inner))]]] = True
         del size
     elif what == "contacts":
-        m.data = np.sign(m.data) * rng.binomial(np.abs(m.data).astype(int), share).astype("f4")
+        few = np.sign(m.data) * rng.binomial(np.abs(m.data).astype(int), share).astype("f4")
+        if "inside" in job or "cable" in job:                                       # only the contacts the inside cells make, or only those the eye cells make
+            few = np.where(np.repeat(cable == ("cable" in job), np.diff(m.indptr)), few, m.data)
+        m.data = few
     m.data *= np.repeat(keep, np.diff(m.indptr))
     m.eliminate_zeros()
     if fed:
@@ -83,5 +87,5 @@ if __name__ == "__main__":
         np.savez_compressed(store, top=r.max(1), unit=unit, turn=t)
     way = np.array([-1] * len(AWAY) + [1] * len(TOWARDS))[:, None]
     ok = (way * t > .1).all(1)
-    print(f"{what} {share} {'fed' if fed else 'not fed'} seed {seed} | inside cells kept {keep[inner].sum()} of {len(inner)} | cells firing over 5 Hz, median of the tests {np.median((r > 5).sum(0)):.0f}"
+    print(f"{' '.join(a for a in job if a in ('inside', 'cable'))}{' ' if {'inside', 'cable'} & set(job) else ''}{what} {share} {'fed' if fed else 'not fed'} seed {seed} | inside cells kept {keep[inner].sum()} of {len(inner)} | cells firing over 5 Hz, median of the tests {np.median((r > 5).sum(0)):.0f}"
           f" | turns kept: away {ok[:8].sum()} of 8, towards {ok[8:].sum()} of 2 | " + " ".join(f"{a} {x[0]:+.2f} {x[1]:+.2f}" for a, x in zip(types, t)))
