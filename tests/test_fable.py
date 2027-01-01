@@ -153,3 +153,16 @@ def test_a_cell_the_cord_cannot_hear_gets_no_contact_and_moves_nothing():
     c.s[:, 1] = 1.                                              # even with contacts put there by hand
     quiet = [c.step(np.array([0, 9, 0]), learn=False, twitch=False).sum() for _ in range(20)]
     assert max(quiet) == 0
+
+
+def test_a_cell_that_feels_a_joint_ends_on_the_unit_that_takes_it_away():
+    """two afferents that fire regularly by where a joint is, one to each side; unit 0 moves it to the side that cell 0 feels"""
+    cord, a, acc = Shared(2, 2, (1, 1), 1), 0., np.zeros(2)
+    for _ in range(round(3 * 60 / STEP)):
+        acc += 100 * np.clip([a, -a], 0, 1) * STEP
+        n = np.floor(acc)
+        acc -= n
+        u = cord.step(n, drive=False)
+        a = float(np.clip(a + (u[0] - u[1]) * 4 * STEP, -1, 1))
+    w = cord.w
+    assert w[1, 0] > 5 * w[0, 0] and w[0, 1] > 5 * w[1, 1] and w[1, 0] > .1

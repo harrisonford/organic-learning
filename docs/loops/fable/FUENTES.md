@@ -98,3 +98,17 @@ Que oDN1 sea DNg97 viene solo de tablas de nombres, sin fuente primaria leída.
 
 No se encontró ningún trabajo que una un conectoma real a un cuerpo ajeno con una interfaz motora que se arme sola. La búsqueda no cubrió a
 fondo el pez cebra. La regla en sí no es nueva: lo nuevo sería que la use un conectoma para tomar un cuerpo.
+
+## Las fuentes de F05: lo que el cuerpo siente de sí mismo
+
+Buscado en PubMed el 1 de enero de 2027. Las tres son **[R]**: leí el resumen, y las citas entre comillas son de ahí.
+
+| Fuente | Animal | Qué muestra | Hasta dónde llega |
+|---|---|---|---|
+| Pratt, Dallmann, Chou y otros 2026, [Nat Commun 17:2664](https://doi.org/10.1038/s41467-026-69333-z) | mosca adulta, pata | Una placa de pelos de la coxa "detects the limits of anterior leg movement". Sus axones "are wired to excite posterior leg movement and inhibit anterior leg movement", y activarlos "elicited posterior postural reflexes". | Es el cableado del adulto en el cordón de la mosca. Es el sentido que la regla predice: la célula termina sobre lo que la aleja de lo que la enciende. No dice cómo se formó. Es la pata, no el cuello. |
+| Paulk y Gilbert 2006, [J Exp Biol 209:3913](https://doi.org/10.1242/jeb.02438) | mosca soldado, cuello | El órgano prosternal: "a few PN afferents are active at rest, but activity increases tonically in response to head deflections"; se excitan con el giro de la cabeza hacia su propio lado. Giro medido: ±30°. | De ahí sale `postura`: dos aferentes, cada una más activa cuanto más gira la cabeza a su lado. Otra especie de mosca. Qué reflejo gobiernan no está en el resumen. |
+| Burgess y Clark 1969, [J Physiol 203:317](https://doi.org/10.1113/jphysiol.1969.sp008866) | gato, rodilla | De 209 fibras de adaptación lenta, 140 respondían solo en flexión y extensión marcadas, 47 solo en flexión, 12 solo en extensión y 4 en posiciones intermedias. | De ahí sale `tope`: una célula que solo dispara cerca del límite. Es un mamífero. |
+
+**Lo que no hay.** Ninguna fuente muestra que la mosca forme estos reflejos por actividad: lo más probable es que nazcan cableados. La regla viene
+de la médula de la rata (primera tabla), donde el reflejo de retirada sí se ajusta con lo que vuelve de las sacudidas del sueño. Que las aferentes
+disparen a intervalos regulares y no al azar es lo habitual en propioceptores; no lo comprobé en una fuente para estas células.
