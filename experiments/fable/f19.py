@@ -23,6 +23,7 @@ F19d, which part of that cord does it: one branch with the short memory and no l
 the longest memory (fill=20 late=1 first=4)
 F19e, the mouth on other kinds of taste cell of the fly: arms clavija (taste peg), atractivo (putative_attractive), sal (high_salt/heavy_metal), agua (water)
 F20, F19c in the car of F17: body auto
+F19g, the cord of F09 with the limit of F03 (what a unit holds over all its branches cannot pass ROOM): the same with cap=1
 """
 import json
 import multiprocessing as mp
@@ -50,6 +51,20 @@ TASTE = dict(azucar="sugar", amargo="bitter", mudo=None, clavija="taste peg", at
 SETS = "out/fable/sentidos/dulce_CL210.npz"      # W and T, fixed on the bench before any life (dulce.py corte CL210)
 UNITS = dict(libre=([0, 2], [1, 3]), auto=([0], [1]))      # the units that take each body forward, and back
 AHEAD = 30.                                      # deg: the prey is ahead when it is this near the heading
+
+
+class Capped(Late):
+    """the cord of F09 with the limit of F03: what a unit holds, over all its branches, cannot pass room; past it everything shrinks alike"""
+
+    def __init__(self, cells, units, sign, seed, eta, chain, room):
+        super().__init__(cells, units, sign, seed, eta, chain)
+        self.room = room
+
+    def step(self, spikes, learn=True, twitch=True, heard=None, drive=True):
+        out = super().step(spikes, learn, twitch, heard, drive)
+        if learn:
+            self.s *= np.minimum(1, self.room / np.maximum(self.s.sum((0, 2)), 1e-9))[None, :, None]
+        return out
 
 
 def plugs(arm):
@@ -93,7 +108,7 @@ def share(w, cells, units):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1, late=0, first=1) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1, late=0, first=1, cap=0) | job
     seed, arm = j["seed"], j["arm"]
     plug = plugs(arm)
     if not j["brain"]:
@@ -102,7 +117,7 @@ def life(job):
     brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
     chain = tuple(range(int(j["first"]), int(j["first"]) + int(j["branches"])))      # the stages of each branch's memory of a twitch
     many = len(chain) > 1 or bool(j["late"])                                           # the cord of F09; late=1 asks for it with one branch
-    cord = Late(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], chain) if many else Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
+    cord = Capped(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], chain, j["room"]) if many and j["cap"] else Late(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], chain) if many else Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
     nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug, j["fill"])
