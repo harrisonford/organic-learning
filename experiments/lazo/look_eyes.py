@@ -4,6 +4,7 @@ the left eye has to add turns of one sign and the right eye of the other: + for 
 PYTHON=... experiments/lazo/look.sh -m experiments.lazo.look_eyes out/lazo/l52/calm_{}.npz [another pattern ...]
 PATTERN@k: the brain left by stage k, from 0, of a life with several (L73, L80). Lives whose file is not there are left out."""
 import multiprocessing as mp
+import os
 import sys
 import time
 from pathlib import Path
@@ -39,7 +40,7 @@ if __name__ == "__main__":
     t = time.time()
     ready("two")
     jobs = [(n, s) for n in sys.argv[1:] for s in range(41, 48) if Path(n.partition("@")[0].format(s)).exists()] + [("born", 0)]
-    with mp.get_context("fork").Pool(5, maxtasksperchild=4) as pool:
+    with mp.get_context("fork").Pool(int(os.environ.get("WORKERS", 5)), maxtasksperchild=4) as pool:
         for name, seed, rest, left, right in pool.imap(eyes, jobs, chunksize=1):
             print(name, seed, f"alone {rest} left eye {left:+d} right eye {right:+d} deg/s", "" if left > 100 and right < -100 else "<- not both", flush=True)
     print(round(time.time() - t), "s")

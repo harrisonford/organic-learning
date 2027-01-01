@@ -244,3 +244,10 @@ def test_a_brake_that_does_not_learn_stays_as_born(monkeypatch):
     for signal in (-.3, 0.) * 50:
         brake.step(np.ones(8), signal)
     assert (b.w == born).all()
+
+
+def test_the_borrowed_signal_comes_from_another_life_pulled_to_the_same_side():
+    from experiments.lazo.l82 import pull
+    for s in range(41, 48):
+        other = s + 2 if s < 46 else 88 - s
+        assert other != s and 41 <= other <= 47 and pull(other) == pull(s)
