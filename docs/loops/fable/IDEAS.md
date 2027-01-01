@@ -498,3 +498,14 @@ Lo que mediría en las dos: cuántas de las 1.303 salidas quedan con cuerpo, y s
 **La puerta** (palabra de la línea de ideas). En F16 lo que ordenó cuánto retrocedía cada tipo visual fue cuánto enciende las MDN (+0,74), no cuánto comparte con todo lo que el tacto enciende (+0,17). Un eje no sería el conjunto de salidas que el nido alcanzó sino unas pocas células, y lo no vivido entra si llega a esas. [F16c](F16c.md) lo pone a prueba.
 
 **Un límite del ojo dado.** Puse mi ojo de crecimiento sobre `LC16` y `LC6` y acerqué cosas de verdad: la pelota, una pelota grande, una pared, hasta 1 m/s. Lo mejor enciende unas 60 de 276 células sobre 20 Hz (11 Hz de media). La luz por programa enciende las 276 a 100 Hz. Con este ojo, lo que se viene encima llega diez veces más débil y las MDN no disparan. Es un límite del ojo que puse, no del cordón ni del mapa; hace falta un ojo de crecimiento más fiel para ver la conducta sin luz por programa.
+
+## ¿Le dice el cerebro a un sensor dónde enchufarse? (1 de enero, 15:39; banco, negativo)
+
+El parachoques lo enchufé yo en un par de células que suben. Busqué si el cerebro podía decirlo: si al ver algo que se viene hace disparar alguna de sus propias líneas del cuerpo, un sensor que dispare a la vez encontraría su línea solo. Antes de correr esperaba pocas líneas, y el par del tacto entre las diez primeras con probabilidad 0,15.
+
+Con cada tipo visual encendido a los dos lados (100 Hz), de las 649 líneas disparan 0 a 3 (`AN_SPS_IPS_6`, `AN_SPS_IPS_3`, `AN_GNG_40`, `AN_multi_27`). El par del tacto, nunca. En este mapa las células que suben reciben en el cordón del cuerpo, que no tenemos. **Por este camino, no.** Qué sentido va en qué línea sigue dado a mano.
+
+## Cuánto hay que encender para que las MDN disparen (1 de enero, 15:19; banco)
+
+`LC16` y `LC6` a los dos lados: 276 células a 50 Hz dan 25 Hz en las MDN; 138 a 100 Hz, 27; 83 a 100 Hz, cero; 28 a 200 Hz, cero. Es un umbral duro. Mi ojo de crecimiento, con una pelota o una pared que se vienen de verdad, enciende unas 60 células sobre 20 Hz: cinco veces por debajo. Con el ojo puesto sobre `LC17`, `LPLC1` y `LC6`, los cordones de F16c piden retroceder un octavo de lo que piden con la luz por programa (6 a 9 contra 47 a 76; los cordones sin tacto, 2 a 3), y lo que más dispara es la fibra gigante (40 a 50 Hz): en este modelo lo que se viene encima pide salto antes que retroceso.
+
