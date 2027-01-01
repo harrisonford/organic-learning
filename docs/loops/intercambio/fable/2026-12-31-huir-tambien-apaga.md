@@ -1,4 +1,4 @@
-# Huir también apaga la señal · una alternativa para L39 y L43
+# Huir también apaga la señal · una alternativa para L39
 
 **Referencia.** [PR 12](https://github.com/harrisonford/organic-learning/pull/12), base `11c5e0ec79dc54d564c39243e62b6729591e06d5`, cabeza `2580feb71559a4300f5616bada76e9c1a259b58e`: L39 ("se me escapa" sola enseña, 7 de 7) y L42.
 Leídos `learn.py`, `l35.py`, `l39.py`, los registros L39 y L42 y la respuesta sobre los recorridos. Sin réplica. Es otro supuesto que el de la nota de Astra.
