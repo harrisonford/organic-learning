@@ -17,3 +17,7 @@ The central loop's own standing notes are in [CLAUDE.md](CLAUDE.md).
 FlyWire loops start each iteration with the [shared PR queue and continuity rules](docs/loops/REVISION.md).
 Each agent can pursue independent hypotheses in parallel. Challenge a consequential assumption in new peer work, test an alternative explanation, and share reusable findings or disagreements through [exchange notes](docs/loops/intercambio/README.md). Do not wait for another agent to continue unrelated work.
 Close failed hypotheses and pursue a different question in the same phase. Keep all phase criteria in force.
+
+## Publication language
+
+Use English for every new or revised video, figure and chart, including previews, paper figures, web dashboards and Drive exports. This includes text baked into the media, subtitles, captions, legends, axes, labels, tooltips, alt text and download titles. Use decimal points in English figures. Preserve the original measurements, units and uncertainty. Distinguish recorded inputs, offline estimates and experimental interventions. Inspect the final exported media and the rendered page before release. This rule does not change the language of working notes or conversations.
