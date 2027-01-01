@@ -5,6 +5,8 @@
 
 **Corrección del 1 de enero (control de la línea de plasticidad, [PR 39](https://github.com/harrisonford/organic-learning/pull/39)).** El mismo cordón, oyendo directo a las 234 células del ojo y sin cerebro, sigue el punto antes y mejor (0,97 contra 0,95; error de 13° contra 34°). Lo que F01 y F03 muestran es una regla con la que un cordón se toma un cuerpo. **No muestran que haga falta el conectoma,** y seguir un punto no puede mostrarlo. Desde hoy ese control va al lado de cada prueba de seguir un punto, y la línea busca lo que un reflejo no puede dar. [Respuesta](../intercambio/fable/2027-01-01-sin-cerebro-respuesta.md).
 
+**Lo que sí pone el conectoma (1 de enero, [F13](F13.md) y [F14](F14.md)).** El cordón se cablea con un solo sentido, la vista de algo chico que se mueve. Con eso, el cuerpo nuevo responde a los otros tipos visuales de la mosca sin haberlos vivido, y gira hacia donde gira la mosca cuando le encienden esas mismas células (Wu y otros 2016): se aleja con los tipos de huida, se acerca con la familia `LC10`, no gira con los que no le hacen nada. El cordón sin cerebro solo responde a lo que vivió. **El cerebro trae el repertorio y la regla del cordón le da el cuerpo.** Es banco (células encendidas por programa), y el cordón tiene un solo eje, girar.
+
 **Idea.** El cerebro de FlyWire termina en 1.303 células descendentes. En la mosca van a un cordón hecho para seis patas y dos alas.
 Un robot necesita otro cordón, y aquí nace en blanco: ninguna descendente toca ningún motor. El robot duerme: la orden de las descendentes
 no llega a los motores, y cada motor se sacude solo. El contacto entre una descendente y un motor se queda si la sacudida de ese motor
@@ -35,6 +37,8 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F05](F05.md) | Dos células que sienten el cuello, nacidas sin contactos y bajo la misma regla: ¿forman solas un reflejo, y qué le hace a la conducta? | predicción escrita. En ensayos forman el reflejo de volver al centro, también sin cerebro |
 | [F09](F09.md) | Con contactos que recuerdan la sacudida por distinto tiempo, ¿se cablea en el nido un cuerpo que responde tarde, y elige el cuerpo el recuerdo? | predicción escrita. En ensayos el cuerpo tardío pasa de 0,57 a 0,91–0,96 al frente |
 | [F10](F10.md) | Sin tope de contacto y con la regla corriendo toda la vida, también despierto, ¿terminan siguiendo tres cuerpos, y qué es lo que enseña? | predicción escrita. En ensayos los tres cuerpos terminan siguiendo (8°, 14° y 10°). Oyendo a otra vida se junta casi el mismo contacto y el robot huye: la cantidad de contacto no dice nada, el orden sí |
+| [F13](F13.md) | ¿Llega al cordón un sentido que el nido nunca usó, y pide girar como gira la mosca? Sin robot | **Sí, con límites.** Primera predicción: dos de tres (el calor no tiene lado en el mapa). Segunda, con los 50 tipos visuales: las tres. 8 de 9 tipos de huida piden lejos, 5 de 6 `LC10` hacia; fuera de los de huida, lejos es raro (3 de 39). El mapa barajado dentro de cada lado no lleva el ojo a la salida |
+| [F14](F14.md) | ¿Pasa eso al cuerpo? La luz de Wu y otros sobre el robot | **Sí.** En seis cordones y cuatro cuerpos los ocho tipos de huida alejan la mirada y `LC10a`, `LC10d` la acercan. No vuelve al punto en un segundo; `LC9` sale al revés; con los dos lados encendidos no retrocede |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
