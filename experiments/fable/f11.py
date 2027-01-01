@@ -19,6 +19,7 @@ firing at random at the rate the eye gives it. If that cord does the same, the r
 
 cord=NAME takes the cord a life of the same arm, body and seed left in out/fable/f11/NAME, with no nest: only the exams are run again.
 do=exam,probes,past,two says which exams are run (all by default); the result is added to what the life already has in NAME.
+do=luz is Wu et al. 2016 on the robot: the cells of one visual type and one side fire by programme for a second (a bench control).
 
 python -m experiments.fable.f11 NAME "ARM BODY SEEDS [minutes=10 eta=.5 room=2 brain=0 cord=NAME]" ...     results in out/fable/f11/NAME
 """
@@ -86,10 +87,11 @@ def line(start, end):
     return np.c_[x, np.zeros(len(x))]
 
 
-def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=False, still=None):
+def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=False, still=None, lit=None, hide=False):
     """one stretch of life with the dot at `dots` on the floor, m, step by step. anchor: each new place of the dot is counted from where the
     robot is at that moment (the nest). Returns, per step: error (deg, where the dot is minus the gaze), commands, gaze, distance to the dot
-    and where the robot is."""
+    and where the robot is. lit = (cells, Hz, first step, last step): cells that fire by programme, a bench control. hide: the dot is under
+    the floor."""
     f, lc, dn = G["fly"], G["lc"], G["dn"]
     eye, rate, rover, base = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), np.zeros(2), b.model.body("rover").id, np.zeros(2)
     err, cmd, gaze, dist, pos = [], [], [], [], []
@@ -100,8 +102,11 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
         if anchor and (i == 0 or (p != dots[i - 1]).any()):
             base = b.d.xpos[rover][:2].copy()
         dot = base + p
-        b.d.mocap_pos[0] = [dot[0], dot[1], .17]
-        n = brain.run(STEP * 1e3, lc, eye(b.look()) * 100.)
+        b.d.mocap_pos[0] = [dot[0], dot[1], -5. if hide else .17]
+        cells, hz = lc, eye(b.look()) * 100.
+        if lit is not None and lit[2] <= i < lit[3]:
+            cells, hz = np.r_[lc, lit[0]], np.r_[hz, np.full(len(lit[0]), lit[1])]
+        n = brain.run(STEP * 1e3, cells, hz)
         c = b.hand(hand(n, rate)) if arm == "mano" else b.act(cord.step(n[dn], learn, twitch, None, drive))
         here = b.d.xpos[rover][:2].copy()
         gaze.append(b.gaze())
@@ -129,6 +134,30 @@ def fresh(brain, cord):
     brain.rest()
     if cord is not None:
         cord.now[:], cord.usual[:], cord.mark[:], cord.left[:] = 0, 0, 0, 0
+
+
+LIT = ("LC10a", "LC10d", "LPLC2", "LC6", "LC16", "LC15", "LC22", "LC12", "LC4", "LPLC1", "LC9", "LC11", "LC21", "LC25")
+SHOWN = ("LC10a", "LPLC2", "LC16", "LC11")                   # these also with the dot in front
+
+
+def light(brain, name, cord, arm, hz=100., lead=.2, on=1., after=1.):
+    """Wu et al. 2016 on the robot: all the cells of one visual type on one side (or on both) fire by programme for a second. First with no
+    dot to see, then with the dot still in front. Turn: deg the gaze moved during the light, + = left. Bench control, not conduct."""
+    f, out = G["fly"], {}
+    for dot in (False, True):
+        for t in (SHOWN if dot else LIT):
+            for side in (("left", "right") if dot else ("left", "right", "both")):
+                fresh(brain, cord)
+                b, a = body(name), round((1. if dot else lead) / STEP)
+                z = a + round(on / STEP)
+                cells = np.flatnonzero((f.type == t) & (np.isin(f.side, ("left", "right")) if side == "both" else f.side == side))
+                err, cmd, gaze, dist, pos = live(brain, b, cord, np.tile([DIST, 0.], (z + round(after / STEP), 1)), False, False, arm=arm,
+                                                 lit=(cells, hz, a, z), hide=not dot)
+                g = np.degrees(np.unwrap(np.radians(gaze)))
+                out[f"{t} {side}{' dot' if dot else ''}"] = dict(turn=round(float(g[z - 1] - g[a - 1]), 1), after=round(float(g[-1] - g[a - 1]), 1),
+                                                                 forward=round(float(moved(gaze[a - 1:z], pos[a - 1:z]).sum()), 3),
+                                                                 err_before=round(float(abs(err[a - 1])), 1), err_end=round(float(abs(err[-1])), 1))
+    return out
 
 
 def exam(brain, name, cord, arm, paths=EXAM):
@@ -236,6 +265,8 @@ def life(job):
     if "two" in do:
         j["two_rows"] = two(brain, j["body"], cord, arm)
         j["two"] = {k: round(float(np.mean([r[k] for r in j["two_rows"]])), 3) for k in j["two_rows"][0] if k not in ("path", "speed")}
+    if "luz" in do:
+        j["light"] = light(brain, j["body"], cord, arm)
     old.write_text(json.dumps(j))
     return j
 
@@ -257,6 +288,16 @@ def show(j):
              f"stays with the same one {t['held']:.1f} s | within 30 deg: {t['either30']:.2f}, stays {t['held30']:.1f} s | turned {t['turned']:.0f} deg/s" if t else "")
           + "".join(f"\n      the dot {k}: went forward {v['forward']:+.2f} m, dot ends at {v['dist_end']:.2f} m, error {v['err']:.0f} deg, second by second {v['forward_by_second']}"
                     for k, v in j.get("probe", {}).items()), flush=True)
+    lt = j.get("light")
+    if lt:
+        print("      lit for 1 s at 100 Hz, no dot | gaze turned towards the lit side, deg: mean of the two sides (left lit, right lit) | both sides lit: turn, m forward")
+        for t in LIT:
+            le, ri, bo = lt[f"{t} left"], lt[f"{t} right"], lt[f"{t} both"]
+            print(f"      {t:6s} {(le['turn'] - ri['turn']) / 2:+7.1f} ({le['turn']:+.1f}, {-ri['turn']:+.1f}) | {bo['turn']:+.1f} deg, {bo['forward']:+.3f} m")
+        print("      with the dot still in front | towards the lit side (left, right) | error to the dot before the light and a second after it, deg")
+        for t in SHOWN:
+            le, ri = lt[f"{t} left dot"], lt[f"{t} right dot"]
+            print(f"      {t:6s} {(le['turn'] - ri['turn']) / 2:+7.1f} ({le['turn']:+.1f}, {-ri['turn']:+.1f}) | before {le['err_before']:.0f} and {ri['err_before']:.0f}, after {le['err_end']:.0f} and {ri['err_end']:.0f}", flush=True)
 
 
 if __name__ == "__main__":
