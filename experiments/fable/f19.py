@@ -24,6 +24,8 @@ the longest memory (fill=20 late=1 first=4)
 F19e, the mouth on other kinds of taste cell of the fly: arms clavija (taste peg), atractivo (putative_attractive), sal (high_salt/heavy_metal), agua (water)
 F20, F19c in the car of F17: body auto
 F19g, the cord of F09 with the limit of F03 (what a unit holds over all its branches cannot pass ROOM): the same with cap=1
+F21, a second stage after the nest, awake: hungry in the world of the hunt, the cord drives the body, the units still twitch and the rule
+is on, for awake= minutes. The cord as the nest left it is kept in NAME_nido.npz
 """
 import json
 import multiprocessing as mp
@@ -112,7 +114,7 @@ def share(w, cells, units):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1, late=0, first=1, cap=0) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1, late=0, first=1, cap=0, awake=0.) | job
     seed, arm = j["seed"], j["arm"]
     plug = plugs(arm)
     if not j["brain"]:
@@ -125,6 +127,14 @@ def life(job):
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
     nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug, j["fill"])
+    if j["awake"]:                               # the second stage: awake
+        np.savez_compressed(OUT / j["name"] / f"{name}_nido", s=cord.s, dn=dn)
+        brain.rest()
+        cord.now[:], cord.usual[:], cord.mark[:], cord.left[:] = 0, 0, 0, 0
+        if many:
+            cord.m[:] = 0
+        day = live(brain, body(j["body"]), cord, Hunt(6000 + seed), j["awake"] * 60, True, True, True, plug, j["fill"])
+        j["day"] = dict(meals=int(day["meal"].sum()), walked=round(walked(day), 2), taste=round(float(day["taste"].mean()), 3), reserve=round(float(day["reserve"].mean()), 2))
     w, (fwd, back) = cord.w, UNITS[j["body"]]
     j["nest"] = dict(taste=round(float(nest["taste"].mean()), 3), begins=len(bouts(nest["taste"])), need=round(float(nest["need"].mean()), 1),
                      reserve=round(float(nest["reserve"].mean()), 2), walked=round(walked(nest), 2))
@@ -171,6 +181,7 @@ def life(job):
 def show(j):
     h, n = j["hunt"], j["nest"]
     print(f"{j['arm']:6s} {j['body']:6s} seed {j['seed']}{'' if j['brain'] else ' NO BRAIN'} | nest: mouth on the prey {n['taste']:.2f} of the time in {n['begins']} stretches, reserve {n['reserve']:.2f} | "
+          + (f"awake {j['awake']:g} min: meals {j['day']['meals']}, walked {j['day']['walked']:.1f} m | " if "day" in j else "")
           + (f"hunger alone pushes forward minus back {j['push']['net']:+.2f}" + (f" (by branch {' '.join(f'{x:+.2f}' for x in j['push']['by_branch'])})" if j["push"]["by_branch"] else "") + " | " if "push" in j else "")
           + " | ".join(f"{k} ({g['cells']} cells): contact {g['contact']:.2f}, on forward units {g['forward']:.2f}"
                        + (f", in the long branches {g['late'][0]:.2f} of what is on forward units and {g['late'][1]:.2f} of what is on back units" if "late" in g else "") for k, g in j["groups"].items()))
