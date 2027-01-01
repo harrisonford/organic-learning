@@ -281,10 +281,10 @@ def brief(rows):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two", eyes=1, near=0, pen=0, touch=0) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two", eyes=1, near=0, pen=0, touch=0, line=CELLS) | job
     seed, arm = j["seed"], j["arm"]
     if j["touch"]:                                               # the cells that carry the touch at the front (F16)
-        G["feel"] = np.flatnonzero((G["fly"].type == CELLS) & np.isin(G["fly"].side, ("left", "right")))
+        G["feel"] = np.flatnonzero((G["fly"].type == j["line"]) & np.isin(G["fly"].side, ("left", "right")))
     if j["eyes"] == 2:                                           # each life is its own process: nothing else sees these
         lo = np.flatnonzero(G["fly"].type == "LPLC2")
         G["lo"] = lo[~np.isnan(G["az"][lo])]
@@ -294,7 +294,7 @@ def life(job):
     brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
     cord = None if arm == "mano" else Shared(len(dn), bd.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
-    name = f"{arm}{'' if j['brain'] else '-ojo'}{'-2' if j['eyes'] == 2 else ''}{'-corral' if j['pen'] else ''}{'-tacto' if j['touch'] else ''}_{j['body']}_{seed}"
+    name = f"{arm}{'' if j['brain'] else '-ojo'}{'-2' if j['eyes'] == 2 else ''}{'-corral' if j['pen'] else ''}{'-tacto' if j['touch'] else ''}{'-' + j['line'] if j['touch'] and j['line'] != CELLS else ''}_{j['body']}_{seed}"
     if arm == "sueno" and j["cord"]:
         cord.s = np.load(OUT / j["cord"] / f"{name}.npz")["s"]
     elif arm == "sueno":
@@ -316,7 +316,7 @@ def life(job):
             r = np.load("out/fable/sentidos/ambos.npz")["rate"][0]
             j["back_grows"] = round(float((w[1] + w[3]) @ r / max(w.sum(0) @ r, 1e-12)), 3)
         if bd.units == 4 and (j["pen"] or j["touch"]):           # where the contact of the backward-walking cells lies, and of the touch cells if the cord hears them
-            for key, m in (("mdn", G["fly"].type[dn] == "MDN"), ("feel", G["fly"].type[dn] == CELLS)):
+            for key, m in (("mdn", G["fly"].type[dn] == "MDN"), ("feel", G["fly"].type[dn] == j["line"])):
                 if m.any():
                     j[key] = dict(contact=round(float(w[:, m].sum()), 3), back=round(float((w[1] + w[3])[m].sum() / max(w[:, m].sum(), 1e-12)), 3),
                                   units=[round(float(x), 3) for x in w[:, m].sum(1)])
@@ -346,7 +346,7 @@ def life(job):
 
 def parse(name, spec):
     arm, bod, seeds, *rest = spec.split()
-    extra = {k: v if k in ("cord", "do") else float(v) for k, v in (x.split("=") for x in rest)}
+    extra = {k: v if k in ("cord", "do", "line") else float(v) for k, v in (x.split("=") for x in rest)}
     return [dict(name=name, arm=arm, body=bod, seed=int(s)) | extra for s in seeds.split(",")]
 
 

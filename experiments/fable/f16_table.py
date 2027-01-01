@@ -1,5 +1,6 @@
-"""F16: what its predictions ask for, read from the lives in out/fable/f11/NAME and the bench kept in out/fable/sentidos/tacto.npz.
-python -m experiments.fable.f16_table f16"""
+"""F16: what its predictions ask for, read from the lives in out/fable/f11/NAME and the benches kept in out/fable/sentidos.
+python -m experiments.fable.f16_table f16                    the touch through AN_LAL_1 (F16, F16b)
+python -m experiments.fable.f16_table f16c AN_multi_63       the touch through another line: its answer is read from suben.npz"""
 import json
 import sys
 from pathlib import Path
@@ -40,12 +41,19 @@ if __name__ == "__main__":
         if not seeds:
             continue
         z = np.load("out/fable/sentidos/tacto.npz")
-        t, share = z["touch"], {}
+        t = z["touch"]
+        if len(sys.argv) > 2:
+            u = np.load("out/fable/sentidos/suben.npz")
+            t = u["rate"][[str(x) for x in u["names"]].index(sys.argv[2])]
+        from experiments.lazo.brain import Fly
+        mdn = Fly().type[z["dn"]] == "MDN"
+        share, only = {}, {}
         for k, r in zip(z["types"], z["rate"]):
-            share[str(k)] = float(t @ r / (t @ t))
+            share[str(k)], only[str(k)] = float(t @ r / (t @ t)), float(t[mdn] @ r[mdn] / max(t[mdn] @ t[mdn], 1e-9))
         extra = {k: [(by[yes, s]["light"][k + " both"]["forward"] - by[no, s]["light"][k + " both"]["forward"]) * 100 for s in seeds] for k in ALL}
         print(f"\n{yes}: cm the robot with touch goes back beyond the one without, both sides lit (negative = farther back), seeds {seeds}; and the share of the touch's answer the type fires in the bench")
         for k in ALL:
-            print(f"    {k:6s} share {share[k]:.2f} | " + " · ".join(f"{x:+.1f}" for x in extra[k]) + ("   <- predicted to go back" if k in YES else "   <- predicted not to" if k in NO else ""))
+            print(f"    {k:6s} share {share[k]:.2f}, through the MDN alone {only[k]:.2f} | " + " · ".join(f"{x:+.1f}" for x in extra[k]) + ("   <- predicted to go back" if k in YES else "   <- predicted not to" if k in NO else ""))
         a, b = rank([share[k] for k in ALL]), rank([-np.mean(extra[k]) for k in ALL])
-        print(f"rank correlation over the {len(ALL)} types between the bench's share and how much farther back it goes: {np.corrcoef(a, b)[0, 1]:+.2f}")
+        print(f"rank correlation over the {len(ALL)} types between the bench's share and how much farther back it goes: {np.corrcoef(a, b)[0, 1]:+.2f}"
+              f" | with the share through the MDN alone: {np.corrcoef(rank([only[k] for k in ALL]), b)[0, 1]:+.2f}")

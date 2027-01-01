@@ -5,11 +5,15 @@ in its middle. ACROSS is one and a half times the robot's length. Chosen before 
 at .40 m the front touches 3 to 7 % of the time, at .30 m 13 to 19 % (some 100 times in a ten-minute nest) and the robot still turns at
 four fifths of its free rate; at .27 m it turns at half.
 
-The touch: the front of the chassis is at a wall, or it is not (a bumper with 5 mm of give; all or none). While it is, the pair of
-ascending cells that puts the most contacts on the backward-walking cells of the map fires (`AN_LAL_1`, one cell on each side, both
-at once: one bumper). In the fly a pair of ascending cells carries touch on the front of the body to those cells and makes it walk
-backward (Sen, Wang and Dickson 2019, the TwoLumps cells). The map does not name the TwoLumps cells: that `AN_LAL_1` are the same pair is
-my guess from what they contact, not an annotation.
+The touch: the front of the chassis is at a wall, or it is not (a bumper with 5 mm of give; all or none). While it is, a pair of
+ascending cells fires, one on each side, both at once: one bumper. Which pair is the life's choice (`line=` in f11.py).
+
+In the fly a pair of ascending cells, the TwoLumps cells, carries touch on the front of the body to the backward-walking cells (MDN) and
+makes it walk backward (Sen, Wang and Dickson 2019). In this map that pair is `AN_multi_63`: the male CNS record of AN17A026 in Virtual
+Fly Brain gives "Sen 2019: TwoLumps Ascending (TLA), flywireType AN_multi_63" (found by the ideas line, read by me on 1 January 2027).
+CORRECTION of that day: F16 and F16b were run with `AN_LAL_1`, which I had taken for that pair only because it puts the most contacts on
+the MDN. It is not the fly's touch pair, and its transmitter is a guess of the map (serotonin, confidence .38) that the model counts as
+excitatory. F16 and F16b stand as "a pair that comes up from the body and fires the MDN", not as the fly's touch. F16c uses AN_multi_63.
 """
 import numpy as np
 
