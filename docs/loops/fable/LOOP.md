@@ -48,8 +48,10 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F19](F19.md) | ¿Puede el hambre entrar por la orden de caminar de la mosca, y el gusto de la mosca decidir qué es comida? | **No así.** Banco: el azúcar corta 70 de 89 salidas de la orden de caminar, el amargo ninguna. En el robot, ninguna cría llega a la presa y las órdenes de caminar no quedan sobre avanzar (0,53 a 0,55, igual con amargo). La cría estaba saciada cuando le llegaba la comida. |
 | [F19b](F19b.md) | ¿Y con la cría hambrienta (la reserva se llena en 20 s, no en 2)? | **Tampoco.** 0,52 a 0,57; comidas 0 · 0 · 1 con azúcar y 4 · 0 · 0 con amargo. Medido después: el freno funciona en el nido (1.180 Hz contra 208) pero llega 0,16 s después de la sacudida, y el cordón la recuerda 0,05 s. |
 | [F19c](F19c.md) | ¿Y con el cordón de F09, que encuentra el retardo? | **Caza lo dulce.** Azúcar 20 · 15 · 20 comidas en 3 min; amargo 12 · 0 · 0; sin sabor 0 · 0 · 0; sin cerebro 0 · 0 · 0. El hambre sola empuja adelante +0,76 a +1,13 con azúcar y −0,19 a +0,35 en los controles. Mi condición sobre el contacto de W (0,57 a 0,58, pedía 0,6) se dispara por la letra: la medida estaba mal. |
-| [F19d](F19d.md) | ¿Qué parte de ese cordón lo hizo: la memoria larga o la falta de tope? | Escrito antes de correr. Corriendo. |
-| [F19e](F19e.md) | ¿Sigue lo aprendido a cuánto frena cada gusto en el cerebro de la mosca? Cuatro gustos más. | Escrito antes de correr. En cola. |
+| [F19d](F19d.md) | ¿Qué parte de ese cordón lo hizo: la memoria larga o la falta de tope? | **La memoria larga.** Sola, pone el hambre sobre avanzar con azúcar en las tres (+1,14 · +1,89 · +0,92; 18 · 29 · 17 comidas) y deja el amargo cerca de cero. La corta sola da signo incierto (+0,87 · −0,61 · +1,19). Las cuatro predicciones se cumplen. Contar comidas no separa bien: un amargo con empuje +0,22 comió 10. |
+| [F19e](F19e.md) | ¿Sigue lo aprendido a cuánto frena cada gusto en el cerebro de la mosca? Cuatro gustos más. | Escrito antes de correr. Corriendo. |
+| [F19f](F19f.md) | ¿Ve la presa o la barre? Cazas nuevas (ciega, otros lugares, presa que se mueve, más lejos) para los cordones de F19c. | Escrito antes de correr. En cola. |
+| [F19g](F19g.md) | ¿Sobrevive la lección al tope de F03? La cuarta esquina. | Escrito antes de correr. En cola. |
 | [F20](F20.md) | ¿Sirve en otro cuerpo? El mismo cerebro con hambre, en el auto. | Escrito antes de correr. Corriendo. |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
