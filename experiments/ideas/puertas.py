@@ -1,7 +1,8 @@
 """H5: silencing PVLP141 removes the turn away of LC4, LPLC1 and LC16 and leaves LPLC2, LC6, LC22, LC15 and LC12 (Fable line, F13). Two roads. Do they end on the same few
 output cells, the "door" of turning? Reads the firing that line saved (visual.npz: 50 visual types, one side at 100 Hz) and two cords it finished. No map, no new firing.
 Each output cell's part of a turn = its weight on the wheels x its rate. Mean of the two sides, mirrored by cell type, and of the two cords.
-      python experiments/ideas/puertas.py VISUAL.npz IDS.npy ANNOTATIONS.tsv CORD.npz CORD.npz"""
+      python experiments/ideas/puertas.py VISUAL.npz IDS.npy ANNOTATIONS.tsv CORD.npz CORD.npz [new CORD.npz ...]
+The door was chosen looking at the first two cords; the new ones, sewn in other lives, test it."""
 import csv
 import sys
 
@@ -16,7 +17,7 @@ for r in csv.DictReader(open(sys.argv[3]), delimiter="\t"):
         k = who[int(r["root_id"])]
         name[k], side[k] = r["cell_type"] or r["root_id"][-6:], r["side"]
 WAY = np.array([-1, 1, 1, -1])                                                    # + turns left
-pull = [WAY @ np.maximum(np.load(p)["s"], 0) * sign for p in sys.argv[4:]]
+pull = [WAY @ np.maximum(np.load(p)["s"], 0) * sign for p in sys.argv[4:6]]
 CUT, LEFT, TO = ("LC4", "LPLC1", "LC16"), ("LPLC2", "LC6", "LC22", "LC15", "LC12"), ("LC10a", "LC10d")
 part = {}
 for t in CUT + LEFT + TO:
@@ -79,3 +80,18 @@ print("\nwhat is left of each turn if the cord stops hearing the door, both side
 for t in AWAY + TO:
     r = rate[types.index(t)][:, lit]
     print(f"  {t:6} {read(np.where(door, 0, r))[0] / read(r)[0]:+.2f}")
+
+if sys.argv[6:]:
+    eight, lots, weight = [], [], []
+    for p in sys.argv[6:]:
+        w = np.maximum(np.load(p)["s"], 0)
+        P = WAY @ (w.sum(0) if w.ndim == 3 else w) * sign                         # a contact with several branches sends their sum
+        eight.append([read(rate[types.index(t)][:, lit])[1] for t in AWAY])
+        lots.append([np.mean([read(np.stack([rng.permutation(x) for x in rate[types.index(t)][:, lit]]))[1] for _ in range(40)]) for t in AWAY])
+        weight.append(np.abs(P[lit][door]).sum() / np.abs(P[lit]).sum())
+    eight, lots = np.array(eight), np.array(lots)
+    print(f"\n{len(eight)} cords not looked at before, {np.median(weight):.0%} of their weight on the door (median). Share of the pull on the other side's door: median, lowest, highest | by lot, median")
+    for k, t in enumerate(AWAY):
+        print(f"  {t:6} {np.median(eight[:, k]):.2f}, {eight[:, k].min():.2f}, {eight[:, k].max():.2f} | {np.median(lots[:, k]):.2f}")
+    n = (eight > .5).sum(1)
+    print(f"alarms over one half: {(np.median(eight, 0) > .5).sum()} of 8 by the medians; cord by cord, median {np.median(n):.0f}, from {n.min()} to {n.max()}")
