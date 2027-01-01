@@ -34,6 +34,14 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
+**Ensayos que todavía no son experimentos** ([IDEAS](IDEAS.md), semillas de desarrollo, sin predicción):
+
+| Ensayo | Qué mostró | Qué sigue |
+|---|---|---|
+| F06, la regla un paso adentro del cerebro | "Dispara junto, cablea junto" hacia las descendentes baja el error de seguimiento de unos 30° a 12–15°, pero todo el beneficio es empuje (5 a 6 veces más sobre las células que el cordón usa). Ordenar sin dar más empuje deja igual que sin regla. Un freno por tasa propia apaga células y empeora. | No se preregistra así. La pregunta pasa a ser qué fija cuánto empuja el lazo en cada cuerpo. |
+| La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío. | En cola: el mismo cordón a varias fuerzas en tres cuerpos, y un cordón sin ese número, donde la unidad achica sus contactos cuando la empujan más allá de su actividad plena. |
+| F07, un sentido sin cableado (dos oídos) | Con la vista andando, cada oído toma las unidades que giran hacia su lado y el robot encara un sonido quieto en 4 y 5 lugares de 10. La vida ciega no sirvió de control: su sonido también vino más de adelante. | Un control con el sonido parejo alrededor, y vidas despiertas más largas. Después de la ganancia. |
+
 **Después.**
 1. Más de un grado de libertad: el rover libre, cada rueda por su cuenta, y una cabeza que también sube y baja. Nadie fija el avance.
 2. Un ojo que también vea el fondo, para que girar en una pieza con textura encienda algo.

@@ -63,6 +63,19 @@ def scramble(brain, dn, seed):
 BODY.update(flojo=dict(kind="eje", strength=(.3, .3)))          # for trials: both wheels at a third of their strength
 
 
+class Full(Shared):
+    """for trials: no room given. A unit driven beyond its full activity (1, the size of a twitch) scales its contacts down in proportion.
+    The drive counts asleep too, when it is not sent to the motors."""
+    def step(self, spikes, learn=True, twitch=True, heard=None, drive=True):
+        out = super().step(spikes, learn, twitch, heard, drive)
+        if learn:
+            d = self.w @ (self.now * self.sign / FULL)
+            over = d > 1
+            self.top = np.maximum(getattr(self, "top", np.zeros(len(d))) * (1 - STEP / 60.), d)      # the largest drive of the last minute or so
+            self.s[over] = np.where(self.s[over] > 0, self.s[over] / d[over, None], self.s[over])
+        return out
+
+
 class Inputs:
     """the excitatory contacts onto descending cells. Sizes are counted as in the cord: a descending cell is born full (ROOM) and cannot
     hold more, whatever it held in mV at birth; a cell that sends shares its changes out among its contacts there, so they add up to zero."""
@@ -190,7 +203,7 @@ def life(job):
     brain = own(G["net"][0], 3000 + seed)
     j["moved_at_birth"] = scramble(brain, dn, 7000 + seed) if j["wiring"] == "revuelto" else 0
     j["cap"] = j.pop("room")                                     # the room a unit is given; j["room"] below is what it ends up using
-    cord = Shared(len(dn), body(j["body"]).units, G["sign"][dn], 3000 + seed, j["eta"], j["cap"])
+    cord = (Full if j.get("full") else Shared)(len(dn), body(j["body"]).units, G["sign"][dn], 3000 + seed, j["eta"], 1e9 if j.get("full") else j["cap"])
     inputs = Inputs(brain, dn, -j["eta"] if j["rule"] == "alreves" else j["eta"], j["rule"] == "hebb-todo", j["rule"] == "casa", j["rule"] == "parejo")
     if j["rule"] == "ganancia":
         brain.w[inputs.k] *= np.float32(j["gain"])
@@ -219,11 +232,12 @@ def life(job):
     rate = fired / len(path) / STEP
     j["wired"], j["room"] = int((cord.s.max(0) > .01).sum()), [round(float(x), 2) for x in cord.w.sum(1)]
     j["firing"], j["rate"] = int((rate > .2).sum()), round(float(rate.mean()), 3)
+    j["top"] = [round(float(x), 2) for x in getattr(cord, "top", [])]                                # Full: the largest drive each unit got lately
     j["changed"] = round(float(np.abs(inputs.v - inputs.born).sum() / inputs.born.sum()), 3)          # share of the input strength that moved
     j["sides"] = sides(inputs, cord.w.sum(0))                                                        # at birth, at the end
     j["rooms"] = [round(float(x), 3) for x in np.quantile(inputs.room, [0, .1, .5])] + [int((inputs.room < ROOM * .99).sum())]
     j["drive"] = [round(inputs.drive(), 3), round(inputs.drive(cord.w.sum(0)), 3)]                    # all descending cells; those on the cord
-    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}" + (f"_room{j['cap']:g}" if j["cap"] != ROOM else "") + ("_reflex" if j.get("reflex") else "")
+    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}" + (f"_room{j['cap']:g}" if j["cap"] != ROOM else "") + ("_reflex" if j.get("reflex") else "") + ("_full" if j.get("full") else "")
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(OUT / j["name"] / name, s=cord.s, spikes=np.array(keep if keep else [], "u1"), dn=dn, v=inputs.v.astype("f4"),
                         born=inputs.born.astype("f4"), to=inputs.d.astype("i2"), source=inputs.cells[inputs.x].astype("i4"), rate=rate.astype("f4"),
@@ -242,7 +256,7 @@ def parse(name, spec):
 def show(j):
     print(f"{j['wiring']:8s} {j['rule']:9s} {j['body']:6s} room {j['cap']:g} seed {j['seed']:3d}  front {j['front']:.2f} unseen {j['front_unseen']:.2f} | by minutes asleep {j['along']} | "
           f"inputs: {j['changed']:.2f} of the strength moved, one-sidedness at birth and at the end {j['sides']} | descending cells above 0.2 Hz asleep "
-          f"{j['firing']}, mean {j['rate']} Hz, wired {j['wired']} | room used {j['room']} | descending cells' own room: least, tenth, median, how many gave up some {j['rooms']}"
+          f"{j['firing']}, mean {j['rate']} Hz, wired {j['wired']} | room used {j['room']}, largest drive lately {j['top']} | descending cells' own room: least, tenth, median, how many gave up some {j['rooms']}"
           f" | drive over what the birth contacts would bring: all cells, those on the cord {j['drive']} | ahead {j['ahead']:.2f}, error {j['err']:.0f} deg, effort {j['effort']:.2f}"
           + "".join(f"\n      contacts x{k}: front {v['front']:.2f}, ahead {v['ahead']:.2f}, error {v['err']:.0f} deg, effort {v['effort']:.2f}, turned {v['turned']:.0f} deg/s"
                     for k, v in j.get("scaled", {}).items()), flush=True)
