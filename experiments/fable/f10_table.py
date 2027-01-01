@@ -45,9 +45,10 @@ if __name__ == "__main__":
             print(f"{k[0]:7s} {k[1]:6s} {j['seed']:3d} | {[round(float(np.mean([x['front'] for x in a[i:i + 5]])), 2) for i in range(0, len(a), 5)]}")
 
 
-def caused(spikes, twitch, w, a, b):
+def caused(spikes, twitch, w, a, b, when=None):
     """what a twitch causes, from minute a to minute b awake: spikes added, in the 40 to 300 ms after a twitch starts against the 260 ms
-    before it, in the cells wired to the units that turn the other way (the ones that would correct it). Mean over twitches and units."""
+    before it, in the cells wired to the units that turn the other way (the ones that would correct it). Mean over twitches and units.
+    when: one truth value per step; only the twitches that start on a true step count."""
     per, way = 3000, np.array([-1, 1, 1, -1])                       # steps in a minute; the way each unit of the two-wheel bodies turns
     t0, t1 = int(a * per), min(int(b * per), len(twitch) - 16)
     out = []
@@ -56,6 +57,7 @@ def caused(spikes, twitch, w, a, b):
         cells = np.flatnonzero(other > .01 * other.sum())
         on = np.flatnonzero((twitch[t0 + 1:t1, u] > 0) & (twitch[t0:t1 - 1, u] == 0)) + t0 + 1
         on = on[on > 14]
+        on = on if when is None else on[when[on]]
         if len(on) and len(cells):
             post = np.array([spikes[t + 2:t + 15, cells].sum() for t in on], float)
             pre = np.array([spikes[t - 13:t, cells].sum() for t in on], float)
@@ -71,4 +73,8 @@ if __name__ == "__main__":
             j, w = json.loads(open(base + ".json").read()), np.maximum(np.load(base + ".npz")["s"], 0)
             w = w.sum(0) if w.ndim == 3 else w
             spikes, twitch, m = np.load(base + ".npy", mmap_mode="r"), np.load(p, mmap_mode="r"), len(j["along"])
-            print(f"{j['body']:7s} {j['arm']:6s} {j['seed']:3d} | {caused(spikes, twitch, w, 0, 5):.2f} -> {caused(spikes, twitch, w, m - 5, m):.2f}")
+            z = np.load(base + ".npz")
+            far = np.abs(z["err"].astype(float)) >= 30 if "err" in z else None
+            split = "" if far is None else (f" | twitches that start with the dot within 30 deg of the gaze: {caused(spikes, twitch, w, 0, m, ~far):.2f}, "
+                                            f"beyond: {caused(spikes, twitch, w, 0, m, far):.2f} (share of the time beyond {far.mean():.2f})")
+            print(f"{j['body']:7s} {j['arm']:6s} {j['seed']:3d} | {caused(spikes, twitch, w, 0, 5):.2f} -> {caused(spikes, twitch, w, m - 5, m):.2f}{split}")

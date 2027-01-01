@@ -444,3 +444,23 @@ def test_a_cord_where_each_cell_turns_one_way_is_ordered_and_one_that_pushes_a_w
     w[0, 2] = w[1, 2] = 3.          # cell 2 pushes the left wheel both ways
     one, both = order(w)
     assert one == .5 and both == .5
+
+
+from pytest import approx
+
+from experiments.fable.f10_table import caused
+
+
+def test_what_a_twitch_causes_counts_only_the_twitches_that_start_when_asked():
+    steps = 3000
+    twitch, spikes = np.zeros((steps, 4), bool), np.zeros((steps, 2), "u1")
+    for t in range(100, steps - 100, 100):
+        twitch[t:t + 5, 0] = True                       # unit 0 (turns right) twitches every 2 s
+        if t < steps // 2:
+            spikes[t + 3:t + 8, 0] = 1                  # in the first half, cell 0 answers each twitch with 5 spikes
+    w = np.zeros((4, 2))
+    w[1, 0] = 1.                                        # cell 0 is wired to a unit that turns the other way
+    early = np.arange(steps) < steps // 2
+    assert caused(spikes, twitch, w, 0, 1) == approx(2.5, abs=.3)
+    assert caused(spikes, twitch, w, 0, 1, early) == approx(5.)
+    assert caused(spikes, twitch, w, 0, 1, ~early) == approx(0.)

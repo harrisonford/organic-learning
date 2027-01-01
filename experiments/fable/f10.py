@@ -83,9 +83,11 @@ def life(job):
     path, per = l02.path(6000 + seed, j["awake"] * 60), round(60 / STEP)
     heard = np.load(OUT / j["name"] / f"vida_{j['body']}_{int(j['other'])}.npy", mmap_mode="r") if arm == "ajena" else None
     keep = (Tape(OUT / j["name"] / f"{name}.npy", len(path), len(dn)), Tape(OUT / j["name"] / f"{name}_twitch.npy", len(path), bd.units)) if j["keep"] else None
+    seen = []                                                                               # where the dot is from the gaze, deg, each step awake
     for k in range(0, len(path), per):
         err, cmd, _ = live(brain, bd, cord, path[k:k + per], True, True, None if heard is None else heard[k:k + per], keep=keep, drive=arm != "suelta")
         e = np.abs(err)
+        seen.append(err.astype("f2"))
         j["along"].append(dict(front=round(float((e < 60).mean()), 3), err=round(float(np.median(e)), 1), effort=round(float(np.abs(cmd / bd.top).mean()), 3),
                                contact=contact()))
     if keep:
@@ -95,7 +97,7 @@ def life(job):
     j["branches"] = [round(float(np.maximum(cord.s[k], 0).sum() / max(cord.w.sum(), 1e-12)), 3) for k in range(len(cord.s))] if arm == "ramas" else []
     j["end"] = look(brain, j, cord)
     j["scaled"] = {k: look(brain, j, cord, float(k)) for k in str(j["scale"]).split(",") if k}
-    np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
+    np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn, err=np.concatenate(seen))
     (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))
     return j
 
