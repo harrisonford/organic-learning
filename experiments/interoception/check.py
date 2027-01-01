@@ -18,6 +18,10 @@ for j in (0,4901,4902,4903):
         assert len(t)==7
         a,b,c,d,e,f,g=[t[k] for k in ('low','high','cut_low','cut_high','disconnected','dry','noncaloric')]
         assert all(np.array_equal(a[:,2],u[:,2]) for u in [b,c,d,e,g])
+        if a.shape[1]>10:
+            assert a.shape[1]==42
+            assert all(np.array_equal(a[:,10:],u[:,10:]) for u in [b,c,d,e,g])
+            assert np.array_equal(a[:,10:].sum(1),a[:,2])
         assert np.array_equal(c[:,3:7],d[:,3:7])
         assert not e[:,5:8].any() and not f[:,2:8].any()
         assert np.array_equal(a[0,:8],g[0,:8])

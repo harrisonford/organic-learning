@@ -28,7 +28,7 @@ class Valve:
             gap+=float(np.clip(self.d.qpos[0]/.001,0,1))/10
         return gap
 
-def run(model,inputs,outputs,slots,weights,seed,arm):
+def run(model,inputs,outputs,slots,weights,seed,arm,isolate):
     net=model.twin(seed)
     valve=Valve()
     energy=.8 if arm in ('high','cut_high') else .2
@@ -43,12 +43,13 @@ def run(model,inputs,outputs,slots,weights,seed,arm):
         amount=min(tank,.25*.02*opening)
         tank-=amount
         new=float(np.clip(energy-.003*.02+(amount if arm!='noncaloric' else 0.),0,1))
-        values.append([energy,gain,spikes[inputs].sum(),*motor,valve.d.ctrl[0],opening,amount,new,tank])
+        values.append([energy,gain,spikes[inputs].sum(),*motor,valve.d.ctrl[0],opening,amount,new,tank]+(spikes[inputs].tolist() if isolate else []))
         energy=new
     net.w[slots]=weights
     return np.array(values)
 
 def main():
+    isolate="--isolate" in sys.argv
     root=Path(sys.argv[1]).resolve()
     for name,digest in ENGINE.items():
         if sha(root/name)!=digest:raise ValueError(name)
@@ -60,22 +61,23 @@ def main():
     assert len(inputs)==32 and len(outputs)==2
     out=Path('out/interoception')
     out.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix='i01-',dir=out))
+    out=Path(tempfile.mkdtemp(prefix='i01b-' if isolate else 'i01-',dir=out))
     print(out,flush=True)
-    meta=dict(head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),data={p.name:sha(p) for p in
+    meta=dict(isolate=isolate,head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),data={p.name:sha(p) for p in
         [TABLE,DATA/'r01b/ids.npy',DATA/'r01b/counts.npz',*[DATA/f'r38/{n}.npy' for n in (4901,4902,4903)]]},
         input=f.ids[inputs].tolist(),output=f.ids[outputs].tolist(),engine=ENGINE,
-        columns='E gain sensory left_or_first right_or_second force_N gap_fraction volume E_next stock'.split())
+        columns='E gain sensory left_or_first right_or_second force_N gap_fraction volume E_next stock'.split()+([f'cell{i}' for i in inputs] if isolate else []))
     (out/'metadata.json').write_text(json.dumps(meta))
     with (out/'runs.jsonl').open('x') as log:
         for wiring in (0,4901,4902,4903):
             model=Spikes(f.graph(wiring))
+            if isolate:model.w[np.isin(model.dst,inputs)]=0.
             slots=np.concatenate([np.arange(model.ptr[i],model.ptr[i+1]) for i in inputs])
             weights=model.w[slots].copy()
             for seed in (41,42,43):
                 traces={}
                 for arm in ARMS:
-                    a=run(model,inputs,outputs,slots,weights,seed,arm)
+                    a=run(model,inputs,outputs,slots,weights,seed,arm,isolate)
                     traces[arm]=a
                     path=out/f'{wiring}-{seed}-{arm}.npy'
                     np.save(path,a)
