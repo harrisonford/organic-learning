@@ -134,7 +134,7 @@ repartido parejo alrededor de la cabeza, y las vidas despiertas más largas. Que
 Pensé en una regla que aprendiera despierta de lo que el cordón hace por sí mismo, por el orden en el tiempo: si la célula dispara, la
 unidad actúa y la célula se calla, el contacto se guarda. No la voy a probar, por esto. Con un ojo que solo ve movimiento, darle la espalda
 al punto calla a las células igual que encararlo. Las vidas de G8 lo muestran: con el cuerpo invertido y el cordón viejo el robot gira en
-contra hasta dejar el punto atrás (error 115° a 124°) y ahí se queda quieto 0,68 a 0,74 del tiempo, sin nada que ver y sin nada que
+contra hasta dejar el punto atrás (error 88° a 126° en las tres vidas) y ahí se queda quieto 0,66 a 0,73 del tiempo, sin nada que ver y sin nada que
 aprender. Para la célula, ese giro también "actuó contra lo que la hacía disparar". Una regla que premie eso fija la huida.
 
 Lo que rompe el empate es la sacudida: un pulso que el estímulo no causó. Girar un poco en contra mueve el punto hacia atrás en el ojo y
