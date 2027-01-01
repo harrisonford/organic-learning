@@ -19,6 +19,7 @@ firing at random at the rate the eye gives it. If that cord does the same, the r
 
 cord=NAME takes the cord a life of the same arm, body and seed left in out/fable/f11/NAME, with no nest: only the exams are run again.
 do=exam,probes,past,two says which exams are run (all by default); the result is added to what the life already has in NAME.
+eyes=2 adds the second given eye, one that sees growth (crece.Loom, on the LPLC2 cells); near=1 puts the nest's dot at .3 m half of the times (F15).
 do=luz is Wu et al. 2016 on the robot: the cells of one visual type and one side fire by programme for a second (a bench control).
 
 python -m experiments.fable.f11 NAME "ARM BODY SEEDS [minutes=10 eta=.5 room=2 brain=0 cord=NAME]" ...     results in out/fable/f11/NAME
@@ -37,6 +38,7 @@ from experiments.lazo.world import STEP, Motion, wrap
 
 from . import cuerpo
 from .cordon import ROOM
+from .crece import Loom
 from .f01 import BODY, EXAM, G, body, hand, ready
 from .f03 import Shared, still
 from .f06 import own          # f06 also adds the body `flojo`
@@ -77,8 +79,14 @@ class Two(cuerpo.Body):
 
 
 def circle(path, dist=DIST):
-    a = np.radians(path)
-    return dist * np.c_[np.cos(a), np.sin(a)]
+    a, d = np.radians(path), np.broadcast_to(dist, len(path))
+    return np.c_[d * np.cos(a), d * np.sin(a)]
+
+
+def nearby(path, seed):
+    """m for every step of a nest: each time the dot changes place it lands at DIST or at NEAR, half and half"""
+    new = np.r_[True, np.diff(path) != 0]
+    return np.random.default_rng(seed).choice([DIST, NEAR], new.sum())[np.cumsum(new) - 1]
 
 
 def line(start, end):
@@ -92,8 +100,9 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
     robot is at that moment (the nest). Returns, per step: error (deg, where the dot is minus the gaze), commands, gaze, distance to the dot
     and where the robot is. lit = (cells, Hz, first step, last step): cells that fire by programme, a bench control. hide: the dot is under
     the floor."""
-    f, lc, dn = G["fly"], G["lc"], G["dn"]
+    f, lc, dn, lo = G["fly"], G["lc"], G["dn"], G.get("lo")
     eye, rate, rover, base = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), np.zeros(2), b.model.body("rover").id, np.zeros(2)
+    grows = None if lo is None else Loom(G["az"][lo], G["el"][lo], f.side[lo] == "left")      # the second given eye (F15)
     err, cmd, gaze, dist, pos = [], [], [], [], []
     still = None if still is None else np.broadcast_to(still, (len(dots), 2))      # a second dot: one place, or a place for every step
     for i, p in enumerate(dots):
@@ -103,9 +112,12 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
             base = b.d.xpos[rover][:2].copy()
         dot = base + p
         b.d.mocap_pos[0] = [dot[0], dot[1], -5. if hide else .17]
-        cells, hz = lc, eye(b.look()) * 100.
+        lum = b.look()
+        cells, hz = lc, eye(lum) * 100.
+        if grows is not None:
+            cells, hz = np.r_[cells, lo], np.r_[hz, grows(lum) * 100.]
         if lit is not None and lit[2] <= i < lit[3]:
-            cells, hz = np.r_[lc, lit[0]], np.r_[hz, np.full(len(lit[0]), lit[1])]
+            cells, hz = np.r_[cells, lit[0]], np.r_[hz, np.full(len(lit[0]), lit[1])]
         n = brain.run(STEP * 1e3, cells, hz)
         c = b.hand(hand(n, rate)) if arm == "mano" else b.act(cord.step(n[dn], learn, twitch, None, drive))
         here = b.d.xpos[rover][:2].copy()
@@ -136,7 +148,7 @@ def fresh(brain, cord):
         cord.now[:], cord.usual[:], cord.mark[:], cord.left[:] = 0, 0, 0, 0
 
 
-LIT = ("LC10a", "LC10d", "LPLC2", "LC6", "LC16", "LC15", "LC22", "LC12", "LC4", "LPLC1", "LC9", "LC11", "LC21", "LC25")
+LIT = ("LC10a", "LC10d", "LPLC2", "LC6", "LC16", "LC15", "LC22", "LC12", "LC4", "LPLC1", "LC9", "LC11", "LC21", "LC25", "LC17")
 SHOWN = ("LC10a", "LPLC2", "LC16", "LC11")                   # these also with the dot in front
 
 
@@ -228,19 +240,23 @@ def brief(rows):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two") | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two", eyes=1, near=0) | job
     seed, arm = j["seed"], j["arm"]
+    if j["eyes"] == 2:                                           # each life is its own process: nothing else sees these
+        lo = np.flatnonzero(G["fly"].type == "LPLC2")
+        G["lo"] = lo[~np.isnan(G["az"][lo])]
     if not j["brain"]:
-        G["dn"] = G["lc"]                                        # each life is its own process: nothing else sees this
+        G["dn"] = np.r_[G["lc"], G["lo"]] if j["eyes"] == 2 else G["lc"]
     dn, bd = G["dn"], body(j["body"])
     brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
     cord = None if arm == "mano" else Shared(len(dn), bd.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
-    name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
+    name = f"{arm}{'' if j['brain'] else '-ojo'}{'-2' if j['eyes'] == 2 else ''}_{j['body']}_{seed}"
     if arm == "sueno" and j["cord"]:
         cord.s = np.load(OUT / j["cord"] / f"{name}.npz")["s"]
     elif arm == "sueno":
-        err, cmd, gaze, dist, pos = live(brain, bd, cord, circle(still(5000 + seed, j["minutes"] * 60)), True, True, drive=False, anchor=True)
+        path = still(5000 + seed, j["minutes"] * 60)
+        err, cmd, gaze, dist, pos = live(brain, bd, cord, circle(path, nearby(path, 7000 + seed) if j["near"] else DIST), True, True, drive=False, anchor=True)
         fwd = moved(gaze, pos)
         j["nest"] = dict(walked=round(float(np.abs(fwd).sum()), 2), forward=round(float(fwd.sum()), 2), away=round(float(np.hypot(*(pos[-1] - pos[0]))), 2),
                          dist=[round(float(x), 2) for x in np.percentile(dist, [5, 50, 95])])
@@ -249,6 +265,9 @@ def life(job):
         j["contact"], j["wired"] = [round(float(x), 2) for x in w.sum(1)], int((w.max(0) > .01).sum())
         j["one_sided"], j["both_ways"] = order(w) if bd.units == 4 else (None, None)
         j["back"] = round(float((w[1] + w[3]).sum() / max(w.sum(), 1e-12)), 3) if bd.units == 4 else None       # share on the units that pull a wheel back
+        if bd.units == 4 and j["eyes"] == 2 and j["brain"]:        # the same share among the cells that fire when both sides of LPLC2 do (kept by the bench)
+            r = np.load("out/fable/sentidos/ambos.npz")["rate"][0]
+            j["back_grows"] = round(float((w[1] + w[3]) @ r / max(w.sum(0) @ r, 1e-12)), 3)
         np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
     old = OUT / j["name"] / f"{name}.json"
     if j["cord"] and old.exists():                               # exams added to a life that is already there
@@ -279,8 +298,8 @@ def parse(name, spec):
 
 def show(j):
     e, p, t = j.get("exam"), j.get("past"), j.get("two")
-    print(f"{j['arm']:6s} {j['body']:7s} seed {j['seed']:3d}{'' if j['brain'] else ' NO BRAIN'}" + (f" | nest: walked {j['nest']['walked']} m, ended {j['nest']['away']} m away, dot at {j['nest']['dist']} m"
-          if "nest" in j else "") + (f" | contact {j['contact']}, one-sided {j['one_sided']}, on the units that pull back {j['back']}" if "contact" in j else "") +
+    print(f"{j['arm']:6s} {j['body']:7s} seed {j['seed']:3d}{'' if j['brain'] else ' NO BRAIN'}{' TWO EYES' if j.get('eyes') == 2 else ''}{' near nest' if j.get('near') else ''}" + (f" | nest: walked {j['nest']['walked']} m, ended {j['nest']['away']} m away, dot at {j['nest']['dist']} m"
+          if "nest" in j else "") + (f" | contact {j['contact']}, one-sided {j['one_sided']}, on the units that pull back {j['back']}" + (f", among the cells that answer to growth {j['back_grows']}" if "back_grows" in j else "") if "contact" in j else "") +
           (f"\n      exam: front {e['front']:.2f}, ahead {e['ahead']:.2f}, error {e['err']:.0f} deg, effort {e['effort']:.2f}, turned {e['turned']:.0f} deg/s | went forward {e['forward']:+.2f} m of "
           f"{e['walked']:.2f} walked, ended {e['away']:.2f} m from the start, dot at {e['dist']:.2f} m (end {e['dist_end']:.2f}) | unseen speeds {e['slow']:.2f}, {e['fast']:.2f}" if e else "")
           + (f"\n      past a still dot: front {p['front']:.2f}, ahead {p['ahead']:.2f}, error {p['err']:.0f} deg, turned {p['turned']:.0f} deg/s, still dot within 30 deg {p['on_still']:.2f} of the time" if p else "")
@@ -292,6 +311,8 @@ def show(j):
     if lt:
         print("      lit for 1 s at 100 Hz, no dot | gaze turned towards the lit side, deg: mean of the two sides (left lit, right lit) | both sides lit: turn, m forward")
         for t in LIT:
+            if f"{t} left" not in lt:
+                continue
             le, ri, bo = lt[f"{t} left"], lt[f"{t} right"], lt[f"{t} both"]
             print(f"      {t:6s} {(le['turn'] - ri['turn']) / 2:+7.1f} ({le['turn']:+.1f}, {-ri['turn']:+.1f}) | {bo['turn']:+.1f} deg, {bo['forward']:+.3f} m")
         print("      with the dot still in front | towards the lit side (left, right) | error to the dot before the light and a second after it, deg")
