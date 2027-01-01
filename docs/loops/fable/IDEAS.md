@@ -53,5 +53,13 @@ el ojo, y un giro mueve todo el campo en el mismo sentido. El cuello de F05 se s
 nido con una sola entrada), sí, y despierto gira hacia el lado más fuerte, que lleva también al frente una fuente que está atrás.
 Lo que el cuerpo puede aprender sacudiéndose depende de cómo es su nido. Sería F07, después de F05.
 
-**Biología a revisar antes de escribirlo.** Hay una mosca que caza por el oído, *Ormia ochracea*, y el grillo gira hacia el lado más fuerte
-con reflejos simples. No he leído las fuentes todavía.
+**En un juguete** (dos oídos, dos unidades, solo la regla del cordón, 5 minutos, 7 semillas): con el sonido en la mitad de adelante cada
+oído toma la unidad que gira hacia su lado (0,61 a 0,90 de contacto, y 0,00 en la otra) en 7 de 7. Con el sonido alrededor entero, los
+contactos quedan chicos y sin sentido fijo (0,00 a 0,19 en una, 0,00 a 0,29 en la otra). Con ±60° salen más grandes y con ±120° más chicos,
+como dice la cuenta. Falta verlo en el robot, con el cerebro al lado.
+
+**Biología** (según PubMed, leídos los resúmenes). Hay una mosca que caza por el oído: *Ormia ochracea* "localizes sound sources to within 2
+degrees azimuth" (Mason, Oshinsky y Hoy 2001, [Nature](https://doi.org/10.1038/35070564)), y en el campo "flies preferred phonotaxis to a
+forward source" (Lee, Elias y Mason 2009, [PNAS](https://doi.org/10.1073/pnas.0809886106)). En el grillo "auditory orientation emerges from
+reactive motor responses to individual sound pulses" (Hedwig y Poulet 2004, [Nature](https://doi.org/10.1038/nature02787)): un reflejo, como
+el que formaría el cordón. Ninguna dice cómo se forma ese reflejo.
