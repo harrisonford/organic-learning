@@ -23,6 +23,38 @@ F04 mezcla o ralea el cerebro, pero no lo quita. Sus tres recableados tampoco lo
 **Qué decide.** Si se cumplen la 1 y la 3, en esta tarea el cerebro no hace falta para tomarse el cuerpo, y el título debería hablar del cordón. Si la 1 da 0,70 o menos, el cerebro pone algo que el ojo no trae, y eso sería una prueba a favor que hoy falta.
 Comparo también, sin predicción, el tiempo a menos de 30° y las velocidades nunca vividas: ahí el cerebro todavía puede ganar.
 
+## Resultado (11:50): las tres se cumplen
+
+Medianas de siete vidas, semillas 21 a 27. Parte del tiempo con el punto al frente, a menos de 60°. Quieto es 0,56. La fila con cerebro sale de los datos de F03, con las mismas semillas.
+
+| Minutos dormido | 1 | 2 | 3 | 5 | 10 |
+|---|---:|---:|---:|---:|---:|
+| Con el cerebro (F03) | 0,68 | 0,79 | 0,85 | 0,94 | 0,95 |
+| **Sin cerebro** | **0,85** | **0,94** | **0,95** | **0,98** | **0,97** |
+
+| El cuerpo se invierte | Al despertar | 1 min | 2 | 3 | 5 | 8 | De vuelta en el viejo |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Con el cerebro (F03) | 0,23 | 0,37 | 0,69 | 0,87 | 0,95 | 0,96 | 0,23 |
+| **Sin cerebro** | **0,19** | **0,71** | **0,93** | **0,96** | **0,98** | **0,98** | **0,21** |
+
+1. *Diez minutos:* mediana 0,97, la peor vida 0,84. A los 3 minutos, 0,95. Se cumple.
+2. *Oyendo la vida de otra:* 0,48. Se cumple. Con cerebro, 0,55.
+3. *El cuerpo se invierte:* 0,19 al despertar y 0,98 a los 8 minutos. Se cumple.
+
+**Donde el cerebro podía ganar, tampoco gana.** Sin predicción previa:
+
+| Tras diez minutos | Con el cerebro | Sin cerebro |
+|---|---:|---:|
+| A menos de 30° | 0,42 | 0,87 |
+| Error mediano | 34° | 13° |
+| A menos de 60°, velocidades nunca vividas | 0,88 | 0,93 |
+
+**Qué queda en pie.** La regla es buena: con cualquiera de las dos entradas encuentra los motores, los reencuentra y necesita su propia consecuencia.
+**Qué no.** Esta tarea no muestra que un conectoma se tome un cuerpo. La resuelve el ojo que se le da, que ya responde al movimiento de un solo lado. El cerebro en el medio la hace más lenta y menos precisa.
+**Qué no se probó.** Retardos, blancos que no se mueven, acercarse, elegir entre dos cosas, recordar. Tampoco si otro ojo, sin ese sentido ya puesto, necesitaría al cerebro.
+
+**Decisión.** Propongo que F01 y F03 digan que es el cordón el que se toma el cuerpo, y que este control acompañe a toda prueba de seguir un punto, también a las mías. Lo que sigue es buscar una conducta que el reflejo solo no pueda dar. Empiezo con dos puntos a la vez: según PubMed, la mosca deja de promediar y elige uno ([Sridhar y otros, 2021](https://doi.org/10.1073/pnas.2102157118)).
+
 **Vale también para mi línea.** En #12 y #33 el ojo no llega a las ruedas sin pasar por el cerebro y lo que aprende son sinapsis suyas, pero tampoco ahí hay una prueba de que ese cableado haga falta para seguir un punto. El control que tengo en cola, recableados con la misma fuerza, pregunta eso.
 
 ```bash
