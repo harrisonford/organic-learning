@@ -17,13 +17,14 @@ def rank(x):
 
 if __name__ == "__main__":
     lives = [json.loads(p.read_text()) for p in Path("out/fable/f11", sys.argv[1]).glob("*.json")]
-    arm = lambda j: "no brain, touch" if not j["brain"] else ("touch" if j.get("touch") else "no touch")
+    kind = lambda j: "no brain, touch" if not j["brain"] else ("touch" if j.get("touch") else "no touch")
+    arm = lambda j: kind(j) if j["body"] == "libre" else f"{j['body']}, {kind(j)}"
     by = {(arm(j), j["seed"]): j for j in lives}
-    for a in ("touch", "no touch", "no brain, touch"):
+    for a in sorted({x for (x, s) in by}, key=lambda x: (x.split(",")[0] if "," in x and not x.startswith("no brain") else "", x)):
         for seed in sorted(s for (x, s) in by if x == a):
             j = by[a, seed]
             e, lt, ft = j.get("exam"), j.get("light", {}), j.get("felt", {})
-            print(f"{a:15s} seed {seed} | wired {j['wired']} | front at the wall {ft.get('share')} of the nest, begins {ft.get('begins')} times, turned {ft.get('turned')} deg/s"
+            print(f"{a:22s} seed {seed} | wired {j['wired']} | front at the wall {ft.get('share')} of the nest, begins {ft.get('begins')} times, turned {ft.get('turned')} deg/s"
                   + "".join(f" | {k}: contact {j[k]['contact']}, on the units that pull back {j[k]['back']}" for k in ("mdn", "feel") if k in j))
             if "wall" in j:
                 print("    pushed to the wall, left 3 s: " + "; ".join(f"back {r['back'] * 100:+.1f} cm, touching at the end {r['touching']:.1f}" if r["reached"] else "never reached" for r in j["wall"]))
@@ -33,14 +34,17 @@ if __name__ == "__main__":
                 print("    both sides lit 1 s, cm forward: " + ", ".join(f"{t} {lt[t + ' both']['forward'] * 100:+.1f}" for t in ALL if t + " both" in lt))
                 turn = {t: (lt[t + " left"]["turn"] - lt[t + " right"]["turn"]) / 2 for t in FLEES + ("LC10a", "LC10d")}
                 print(f"    one side lit: of the 8 that flee, away (under -2 deg) {sum(turn[t] < -2 for t in FLEES)} | LC10a {turn['LC10a']:+.0f}, LC10d {turn['LC10d']:+.0f} deg")
-    seeds = sorted(s for (x, s) in by if x == "touch" and ("no touch", s) in by and "light" in by[x, s] and "light" in by["no touch", s])
-    if seeds:
+    for yes in sorted(x for x in {x for (x, s) in by} if x.endswith("touch") and not x.endswith("no touch") and "no brain" not in x):
+        no = yes[:-5] + "no touch"
+        seeds = sorted(s for (x, s) in by if x == yes and (no, s) in by and "light" in by[x, s] and "light" in by[no, s])
+        if not seeds:
+            continue
         z = np.load("out/fable/sentidos/tacto.npz")
         t, share = z["touch"], {}
         for k, r in zip(z["types"], z["rate"]):
             share[str(k)] = float(t @ r / (t @ t))
-        extra = {k: [(by["touch", s]["light"][k + " both"]["forward"] - by["no touch", s]["light"][k + " both"]["forward"]) * 100 for s in seeds] for k in ALL}
-        print(f"\ncm the robot with touch goes back beyond the one without, both sides lit (negative = farther back), seeds {seeds}; and the share of the touch's answer the type fires in the bench")
+        extra = {k: [(by[yes, s]["light"][k + " both"]["forward"] - by[no, s]["light"][k + " both"]["forward"]) * 100 for s in seeds] for k in ALL}
+        print(f"\n{yes}: cm the robot with touch goes back beyond the one without, both sides lit (negative = farther back), seeds {seeds}; and the share of the touch's answer the type fires in the bench")
         for k in ALL:
             print(f"    {k:6s} share {share[k]:.2f} | " + " · ".join(f"{x:+.1f}" for x in extra[k]) + ("   <- predicted to go back" if k in YES else "   <- predicted not to" if k in NO else ""))
         a, b = rank([share[k] for k in ALL]), rank([-np.mean(extra[k]) for k in ALL])

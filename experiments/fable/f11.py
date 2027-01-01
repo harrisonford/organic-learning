@@ -46,6 +46,8 @@ from .f10 import order
 from .tacto import CELLS, RATE, Pen
 
 OUT = Path("out/fable/f11")
+BODY.update(libre_inv=dict(kind="libre", strength=(-1., -1.)),           # free on the floor, both wheels answer the other way (F16b)
+            libre_debil=dict(kind="libre", strength=(.3, 1.)))            # free on the floor, the left wheel at three tenths
 
 
 class Eye:
@@ -197,15 +199,18 @@ def probes(brain, name, cord, arm):
     return out
 
 
-def wall(brain, cord, free=3., most=2.):
-    """a bench control pushes the robot ahead until its front is at the pen's wall (both wheels forward by programme, half command); from then
+def wall(brain, cord, name="libre", free=3., most=2.):
+    """a bench control pushes the robot ahead until its front is at the pen's wall (both wheels at the same speed ahead, by programme, whatever
+    way and however hard each one answers); from then
     it is left to itself, awake, for `free` s. From three headings, with no dot. back: m the front ends farther from the wall than when it
     touched. touching: share of the last half second with the front at the wall."""
     f, lc, dn, feel, out = G["fly"], G["lc"], G["dn"], G.get("feel"), []
     for turn in (0., 120., 240.):
         fresh(brain, cord)
-        b = Pen(**({"kind": "libre"} | BODY["libre"]), turn=turn)
+        b = Pen(**({"kind": name} | BODY[name]), turn=turn)
         b.d.mocap_pos[0] = [0, 0, -5.]
+        push = np.zeros(b.units)
+        push[2 * np.arange(len(b.strength)) + (b.strength < 0)] = .5 * np.abs(b.strength).min() / np.abs(b.strength)
         eye, t0, gaps = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), None, []
         for i in range(round((most + free) / STEP)):
             at = b.touch()
@@ -216,7 +221,7 @@ def wall(brain, cord, free=3., most=2.):
             if t0 is None and at:
                 t0 = i
             if t0 is None:
-                b.act([.5, 0, .5, 0])
+                b.act(push)
                 continue
             gaps.append(b.gap())
             b.act(u)
@@ -334,7 +339,7 @@ def life(job):
     if "luz" in do:
         j["light"] = light(brain, j["body"], cord, arm)
     if "muro" in do and cord is not None:
-        j["wall"] = wall(brain, cord)
+        j["wall"] = wall(brain, cord, j["body"])
     old.write_text(json.dumps(j))
     return j
 
