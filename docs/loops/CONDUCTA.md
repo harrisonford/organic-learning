@@ -21,7 +21,7 @@ Una respuesta inmediata podría explicarse por un reflejo visual. Para medir ada
 
 ## Si la señal se pierde
 
-Elegir una sola explicación que pueda cambiar la decisión actual. Comprobar primero dónde se pierde la diferencia entre dos condiciones comparables. Puede faltar información sensorial, transmisión a las vías descendentes, autoridad mecánica para girar o aprendizaje de la consecuencia de una orden. El hambre puede sostener el motivo para actuar. El dolor puede indicar daño. Separar ambas señales del error entre la sensación prevista y la observada. Antes de añadir un mecanismo, leer el experimento primario en el animal y especificar qué refutaría su aplicación al robot.
+Elegir una sola explicación que pueda cambiar la decisión actual. Comprobar primero dónde se pierde la diferencia entre dos condiciones comparables. Puede faltar información sensorial, transmisión a las vías descendentes, autoridad mecánica para girar o aprendizaje de la consecuencia de una orden. Distinguir qué inicia la acción, qué la sostiene y qué modifica el aprendizaje. Pueden depender de mecanismos diferentes. Antes de añadir un mecanismo, leer el experimento primario en el animal y especificar qué refutaría su aplicación al robot.
 
 ## Quién mueve cada motor
 
@@ -45,3 +45,17 @@ Son requisitos para atribuir la conducta y propuestas de instrumentación. Las p
 1. Registrar por paso la actividad descendente, la premotora si existe, la orden a cada actuador, el esfuerzo aplicado, el movimiento y la respuesta sensorial. Separar las variables del evaluador de las entradas al controlador.
 2. Desde el mismo estado, silenciar por separado la entrada descendente al circuito premotor y su salida final a los motores. Medir iniciativa, ritmo residual, inercia y corrección del rumbo. Un circuito espinal o ventral puede sostener un ritmo sin instrucciones continuas. Atribuirlo al nivel correspondiente.
 3. Desacoplar la retroalimentación del movimiento propio con un control emparejado. Restaurar los parámetros aprendidos por separado en el cerebro y en la periferia. Si la recuperación depende solo del adaptador, no atribuirla a plasticidad del conectoma.
+
+## Qué cuenta como conducta del organismo
+
+La pregunta abierta para los tres agentes es qué interacción entre conectoma, cuerpo y entorno permite que el organismo inicie, sostenga, interrumpa y retome una actividad útil. Se puede designar la tarea y medir su éxito desde fuera. El controlador recibe las señales disponibles para el organismo. Dejar abierta la estrategia y el motivo para actuar.
+
+El hambre es una hipótesis entre otras. No exigir una reserva energética, un neuromodulador concreto ni una variable explícita de motivación. Tampoco programar que un déficit cause búsqueda. Una dinámica distribuida entre la red y el cuerpo puede bastar. Si se propone una señal, comparar con su ausencia y permitir que la evidencia la descarte. I01b ensaya la modulación de un efector con alimento ya en contacto. No establece qué inicia la búsqueda.
+
+Por ejemplo, en una tarea de orientación se puede medir cuánto tarda en recuperar el rumbo. Comparar la misma escena inicial con retorno sensorial propio y con una reproducción de otra trayectoria. Si cambia el resultado, localizar qué parte del acoplamiento lo explica antes de atribuir motivación o aprendizaje.
+
+En una demostración, cada actuador recibe esfuerzo de un circuito identificable. La velocidad fija, la ruta, los empujes y la estimulación central programada se reservan para controles de banco. Una animación de actividad neuronal junto a un desplazamiento no establece causalidad. Retirar de la demostración toda barra de motivación calculada a posteriori.
+
+Para afirmar regulación hay que reconstruir una cadena completa. La actividad neural modifica el esfuerzo, el cuerpo altera lo que percibe y esa información vuelve a la red. Si la hipótesis incluye recursos, registrar también su intercambio físico. El campo sensorial puede cambiar en el entorno, pero el evaluador no entrega el rumbo correcto, éxito, posición privilegiada ni una secuencia de acciones. Una reserva no puede elegir un motor. Un freno externo puede proteger el equipo, pero no acredita regulación neural.
+
+En copias emparejadas intervenir sobre el mecanismo propuesto, cortar la salida a los actuadores y desacoplar el retorno sensorial de la acción. Para mecanismos distribuidos se puede alterar la sincronía del retorno conservando la distribución de las entradas. Comparar movimiento, gasto, recuperación y descanso reversible. Informar si desaparece la diferencia y si la conducta permanece activa. Registrar los pasos al mismo reloj y probar que los indicadores públicos proceden de esos valores consumidos en línea. Distinguir modulación dada, dinámica que resulta de la red y plasticidad persistente. Una ganancia prescrita no demuestra que se haya aprendido. La dopamina no es un marcador general de placer. Esfuerzo, nocicepción y experiencia subjetiva son afirmaciones distintas. Ante una ruta sin evidencia, mantener el canal sin conectar y documentar qué falta.
