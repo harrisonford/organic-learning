@@ -7,12 +7,18 @@ of one unit both turns the robot and moves it. So the dot is a thing in the worl
   comes   the dot starts FAR ahead of the robot and comes to NEAR at SPEED, then waits
   goes    the dot starts NEAR ahead and goes to FAR, then waits
   stays   the dot waits NEAR ahead, as long as the other two last
+  past    (F12) the first three paths of the exam again, with a second dot just like the first that never moves, AWAY from where the robot
+          starts. Every turn the robot makes moves the image of that still dot, so a reflex that cancels motion should hold on to it
 Read from the robot: where the dot is from its gaze, how far it is, and how much the robot went forward or back.
 
 Arms:  sueno  the cord of F03, limit and all: `minutes` of nest, then the exams with nothing learning and nothing twitching
        mano   the interface written by hand, which turns on the spot, for reference
+brain=0 is the control of the plasticity line (PR 39), with any arm: there is no brain, and the cord hears the 234 cells of the eye (LC10a), each
+firing at random at the rate the eye gives it. If that cord does the same, the result speaks of the cord and the eye and not of the connectome.
 
-python -m experiments.fable.f11 NAME "ARM BODY SEEDS [minutes=10 eta=.5 room=2]" ...     results in out/fable/f11/NAME
+cord=NAME takes the cord a life of the same arm, body and seed left in out/fable/f11/NAME, with no nest: only the exams are run again.
+
+python -m experiments.fable.f11 NAME "ARM BODY SEEDS [minutes=10 eta=.5 room=2 brain=0 cord=NAME]" ...     results in out/fable/f11/NAME
 """
 import json
 import multiprocessing as mp
@@ -26,14 +32,45 @@ import numpy as np
 from experiments.lazo import l02
 from experiments.lazo.world import STEP, Motion, wrap
 
+from . import cuerpo
 from .cordon import ROOM
-from .f01 import EXAM, G, body, hand, ready
+from .f01 import BODY, EXAM, G, body, hand, ready
 from .f03 import Shared, still
 from .f06 import own          # f06 also adds the body `flojo`
 from .f10 import order
 
 OUT = Path("out/fable/f11")
+
+
+class Eye:
+    """in the place of the brain (after sin_cerebro.py of PR 39): the cells told to fire do so at random, one spike at most every 2.2 ms, and no
+    other cell exists"""
+    def __init__(self, n, seed):
+        self.n, self.rng = n, np.random.default_rng(seed)
+
+    def rest(self):
+        pass
+
+    def run(self, ms, cells=(), hz=(), **_):
+        n = np.zeros(self.n, "i4")
+        n[cells] = self.rng.binomial(round(ms / 2.2), np.minimum(1, np.asarray(hz) * 2.2e-3))
+        return n
+
 DIST, FAR, NEAR, SPEED, WAIT = .55, 1.2, .3, .3, 5.          # m, m, m, m/s, s. DIST is where the dot has been since F01
+AWAY, ASIDE = .8, 60.                                        # m and deg: the still dot of `past` is farther than the moving one, and starts this far to its left
+DOT = '<body name="prey" mocap="true" pos="1 0 .17"><geom name="prey" type="sphere" size=".12" rgba=".03 .03 .03 1" contype="0" conaffinity="0"/></body>'
+
+
+class Two(cuerpo.Body):
+    """the same body in a world with a second dot, equal to the first"""
+    def __init__(self, *a, **k):
+        one = cuerpo.build
+        assert DOT in one("eje")
+        cuerpo.build = lambda kind: one(kind).replace(DOT, DOT + DOT.replace('"prey"', '"still"').replace('pos="1 0 .17"', 'pos="1 1 .17"'))
+        try:
+            super().__init__(*a, **k)
+        finally:
+            cuerpo.build = one
 
 
 def circle(path, dist=DIST):
@@ -47,13 +84,15 @@ def line(start, end):
     return np.c_[x, np.zeros(len(x))]
 
 
-def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=False):
+def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=False, still=None):
     """one stretch of life with the dot at `dots` on the floor, m, step by step. anchor: each new place of the dot is counted from where the
     robot is at that moment (the nest). Returns, per step: error (deg, where the dot is minus the gaze), commands, gaze, distance to the dot
     and where the robot is."""
     f, lc, dn = G["fly"], G["lc"], G["dn"]
     eye, rate, rover, base = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), np.zeros(2), b.model.body("rover").id, np.zeros(2)
     err, cmd, gaze, dist, pos = [], [], [], [], []
+    if still is not None:
+        b.d.mocap_pos[1] = [still[0], still[1], .17]
     for i, p in enumerate(dots):
         if anchor and (i == 0 or (p != dots[i - 1]).any()):
             base = b.d.xpos[rover][:2].copy()
@@ -108,6 +147,19 @@ def probes(brain, name, cord, arm):
     return out
 
 
+def past(brain, name, cord, arm, paths=EXAM[:3]):
+    out = []
+    for seed, speed in paths:
+        fresh(brain, cord)
+        b, path = Two(**({"kind": name} | BODY[name])), l02.path(seed, 20, speed)
+        at = circle(path[:1] + ASIDE, AWAY)[0]
+        r = live(brain, b, cord, circle(path), False, False, arm=arm, still=at)
+        gaze, pos = r[2], r[4]
+        e = np.abs(wrap(np.degrees(np.arctan2(at[1] - pos[:, 1], at[0] - pos[:, 0])) - gaze))[50:]
+        out.append(dict(path=seed, speed=speed, on_still=float((e < 30).mean())) | read(*r, b))
+    return out
+
+
 def brief(rows):
     mean = lambda key, part: round(float(np.mean([r[key] for r in rows[part]])), 3)
     return {k: mean(k, slice(0, 3)) for k in ("front", "ahead", "err", "effort", "turned", "forward", "walked", "away", "dist", "dist_end")} | dict(
@@ -115,17 +167,23 @@ def brief(rows):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM) | job
-    dn, seed, arm = G["dn"], j["seed"], j["arm"]
-    brain, bd = own(G["net"][0], 3000 + seed), body(j["body"])
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="") | job
+    seed, arm = j["seed"], j["arm"]
+    if not j["brain"]:
+        G["dn"] = G["lc"]                                        # each life is its own process: nothing else sees this
+    dn, bd = G["dn"], body(j["body"])
+    brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
     cord = None if arm == "mano" else Shared(len(dn), bd.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
-    name = f"{arm}_{j['body']}_{seed}"
-    if arm == "sueno":
+    name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
+    if arm == "sueno" and j["cord"]:
+        cord.s = np.load(OUT / j["cord"] / f"{name}.npz")["s"]
+    elif arm == "sueno":
         err, cmd, gaze, dist, pos = live(brain, bd, cord, circle(still(5000 + seed, j["minutes"] * 60)), True, True, drive=False, anchor=True)
         fwd = moved(gaze, pos)
         j["nest"] = dict(walked=round(float(np.abs(fwd).sum()), 2), forward=round(float(fwd.sum()), 2), away=round(float(np.hypot(*(pos[-1] - pos[0]))), 2),
                          dist=[round(float(x), 2) for x in np.percentile(dist, [5, 50, 95])])
+    if arm == "sueno":
         w = cord.w
         j["contact"], j["wired"] = [round(float(x), 2) for x in w.sum(1)], int((w.max(0) > .01).sum())
         j["one_sided"], j["both_ways"] = order(w) if bd.units == 4 else (None, None)
@@ -133,22 +191,26 @@ def life(job):
         np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
     j["rows"] = exam(brain, j["body"], cord, arm)
     j["exam"], j["probe"] = brief(j["rows"]), probes(brain, j["body"], cord, arm)
+    j["past_rows"] = past(brain, j["body"], cord, arm)
+    j["past"] = {k: round(float(np.mean([r[k] for r in j["past_rows"]])), 3) for k in ("front", "ahead", "err", "turned", "on_still", "away")}
     (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))
     return j
 
 
 def parse(name, spec):
     arm, bod, seeds, *rest = spec.split()
-    extra = {k: float(v) for k, v in (x.split("=") for x in rest)}
+    extra = {k: v if k == "cord" else float(v) for k, v in (x.split("=") for x in rest)}
     return [dict(name=name, arm=arm, body=bod, seed=int(s)) | extra for s in seeds.split(",")]
 
 
 def show(j):
     e = j["exam"]
-    print(f"{j['arm']:6s} {j['body']:7s} seed {j['seed']:3d}" + (f" | nest: walked {j['nest']['walked']} m, ended {j['nest']['away']} m away, dot at {j['nest']['dist']} m | contact "
-          f"{j['contact']}, one-sided {j['one_sided']}, on the units that pull back {j['back']}" if "nest" in j else "") +
+    p = j["past"]
+    print(f"{j['arm']:6s} {j['body']:7s} seed {j['seed']:3d}{'' if j['brain'] else ' NO BRAIN'}" + (f" | nest: walked {j['nest']['walked']} m, ended {j['nest']['away']} m away, dot at {j['nest']['dist']} m"
+          if "nest" in j else "") + (f" | contact {j['contact']}, one-sided {j['one_sided']}, on the units that pull back {j['back']}" if "contact" in j else "") +
           f"\n      exam: front {e['front']:.2f}, ahead {e['ahead']:.2f}, error {e['err']:.0f} deg, effort {e['effort']:.2f}, turned {e['turned']:.0f} deg/s | went forward {e['forward']:+.2f} m of "
           f"{e['walked']:.2f} walked, ended {e['away']:.2f} m from the start, dot at {e['dist']:.2f} m (end {e['dist_end']:.2f}) | unseen speeds {e['slow']:.2f}, {e['fast']:.2f}"
+          + f"\n      past a still dot: front {p['front']:.2f}, ahead {p['ahead']:.2f}, error {p['err']:.0f} deg, turned {p['turned']:.0f} deg/s, still dot within 30 deg {p['on_still']:.2f} of the time"
           + "".join(f"\n      the dot {k}: went forward {v['forward']:+.2f} m, dot ends at {v['dist_end']:.2f} m, error {v['err']:.0f} deg, second by second {v['forward_by_second']}"
                     for k, v in j["probe"].items()), flush=True)
 
