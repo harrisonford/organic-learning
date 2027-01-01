@@ -21,3 +21,23 @@ python -m experiments.fable.f09_ojo ojo "varias tardio $S" "una tardio $S" "vari
 python -m experiments.fable.f09_ojo ojo "ajena eje $S" "ajena tardio $S"
 python -m experiments.fable.f09_table ojo
 ```
+
+## Resultado
+
+1 de enero de 2027, 17:19. 70 vidas sin cerebro (semillas 71 a 77). `python -m experiments.fable.f09_table ojo`.
+
+| Cuerpo | Brazo | Al frente, mediana [cada vida] | Contacto en las dos ramas largas |
+|---|---|---|---:|
+| `eje` | `varias` | 0,99 [0,99 en las siete] | 0,24 a 0,25 |
+| `tardio` | `varias` | 0,99 [0,99 en las siete] | 0,65 a 0,67 |
+| `tardio` | `una` (rama corta sola) | 0,84 [0,62 a 0,99] | |
+| `tardio2` | `varias` | 0,95 [0,65 a 0,99] | 0,67 a 0,72 |
+| `tardio2` | `una` | 0,47 [0,32 a 0,58] | |
+| `eje` | `ajena` | 0,40 [0,36 a 0,53] | |
+| `tardio` | `ajena` | 0,41 [0,32 a 0,60] | |
+
+1. *El contacto va a las ramas que recuerdan a tiempo.* **Se cumple**: 0,24 a 0,25 en las siete de `eje` (pedía 0,35 o menos) y 0,65 a 0,67 en las siete de `tardio` (pedía 0,55 o más).
+2. *`varias` cablea el cuerpo tardío.* **Se cumple**: 0,99 en las siete.
+3. *`ajena` no cablea.* **Se cumple**: todas bajo 0,65 en los dos cuerpos.
+
+**Lo que dice.** Encontrar el retardo del cuerpo es cosa del cordón y de su regla. Sin cerebro sale igual. F09 no dice nada del conectoma.
