@@ -2,7 +2,7 @@
 and the turn that the ten steering cells ask for is read. Toward: half of (asked when the left side fires minus asked when the right does), so what this brain asks whoever fires drops out.
 Brains: born, and with the synapses that the lives of L112 had after the inverted body (ten minutes) and at the end (forty). Nothing learns here.
 An inverted body turns against what is asked. Following a dot there needs toward < 0; getting away from what grows needs toward > 0.
-python -m experiments.lazo.l120 SEEDS [l112|l99]"""
+python -m experiments.lazo.l120 SEEDS [l112|l99] [exam]       exam: the steering cells rest with the currents those lives had (L80), and not with 9 mV each"""
 import multiprocessing as mp
 import os
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import l02, l35, l55, l68
+from . import l02, l35, l55, l68, l98
 from .learn import Plastic
 from .world import STEP
 
@@ -45,10 +45,12 @@ if __name__ == "__main__":
     t, seeds, life = time.time(), [int(s) for s in sys.argv[1].split(",")], sys.argv[2] if len(sys.argv) > 2 else "l112"
     OUT.mkdir(parents=True, exist_ok=True)
     l68.ready()
+    if exam := "exam" in sys.argv[3:]:
+        l98.setup("steady")
     with mp.get_context("fork").Pool(int(os.environ.get("WORKERS", 7)), maxtasksperchild=1) as pool:
         R = dict(pool.imap_unordered(job, [(s, life) for s in seeds]))
     R = np.array([R[s] for s in seeds])                          # life, brain, population, side that fires
-    np.savez(OUT / f"{life}_{'_'.join(map(str, seeds))}", asked=R, pops=[f"{a} {b}" for a, b in POPS])
+    np.savez(OUT / f"{life}{'_exam' * exam}_{'_'.join(map(str, seeds))}", asked=R, pops=[f"{a} {b}" for a, b in POPS])
     T = (R[..., 0] - R[..., 1]) / 2
     print("deg/s asked toward the side that fires; mean of the lives, and each life")
     for p, (name, hz) in enumerate(POPS):

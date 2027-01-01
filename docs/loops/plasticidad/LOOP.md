@@ -51,6 +51,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L99](L99.md) | ¿Hace falta decirle al cerebro cuánto buscar? La vida de L80 con un vaivén suave que nunca cambia, sin la fórmula de L44 | **no hace falta**: se acomodan las 28 de 28, 0,02 bajo el control; y en el examen dan 1,00, 0,99, 1,00 y 1,00. Al final guarda dos cuerpos, no los tres |
 | [L120](L120.md) | Aprendió el cuerpo invertido siguiendo un punto. ¿También sus otros sentidos? | **no**: el punto se da vuelta en 7 de 7, lo que crece en ninguna. En el cuerpo nuevo giraría hacia la amenaza. El signo del cuerpo hay que aprenderlo debajo del cerebro |
 | [L121](L121.md) | ¿Y si el cuerpo se aprende debajo del cerebro? Las vidas de F03, con la pregunta de L120 | **sí**: aprendido debajo, el punto y los cinco tipos de lo que crece se dan vuelta en 7 de 7, sin haberlos practicado. Dentro del cerebro, 0 de 7 |
+| [L122](L122.md) | el cuerpo invertido en un mismo robot, aprendido adentro y aprendido debajo: ¿hacia dónde gira cuando disparan las células de una amenaza que nunca vivió? | **depende de dónde aprendió**: los dos siguen el punto igual (0,95 y 0,96), pero aprendido adentro gira hacia la amenaza y aprendido debajo se aleja, con los cinco tipos, 7 de 7 |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
