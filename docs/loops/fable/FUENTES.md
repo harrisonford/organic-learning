@@ -12,6 +12,7 @@ una por una, en el texto que bajó. **[T]** texto completo, **[R]** solo resumen
 | Waldenström y otros 2003, [J Neurosci 23:7719](https://doi.org/10.1523/JNEUROSCI.23-20-07719.2003) **[T]** | rata, 10 a 21 días | Los errores de retirada bajan de 64 % a menos de 10 %. Anestesiar la cola lo impide; quitar solo el dolor, no. En adultos no pasa. | La regla es "tentatively proposed": se debilita la conexión "receiving increased mechanoreceptive input" y se refuerza la que recibe menos. |
 | Heisenberg, Wolf y Brembs 2001, [Learn Mem 8:1](https://doi.org/10.1101/lm.8.1.1) **[T]** | mosca adulta, vuelo sujeto | "Continue a behavior that reduces, and abandon a behavior that increases, the deviation from the desired state." Con el acople invertido, la mosca "learns in the course of 40 min to shift the stripe to the front". | Es una regla de conducta. Los mismos autores: por sí sola "is not suited to produce motor learning". |
 | Tiriac y otros 2014, [Curr Biol 24:2136](https://doi.org/10.1016/j.cub.2014.07.053) **[T]** | rata, 8 a 10 días | La corteza motora responde a lo que sigue a una sacudida del sueño y no a los movimientos de vigilia. | Muestra paso de señal, no cambio de sinapsis. |
+| Vogels, Sprekeler, Zenke, Clopath y Gerstner 2011, [Science 334:1569](https://doi.org/10.1126/science.1211095) **[R]** (PubMed) | modelo de corteza | Una sinapsis inhibidora que crece cuando su célula y la que recibe están activas juntas equilibra la excitación. | Es un modelo. Aquí solo apoya que la regla de un contacto inhibidor sea el espejo de la de uno excitador. Nada dice del cordón ni de la mosca. |
 
 ## En contra, o que la limita
 
@@ -24,6 +25,50 @@ una por una, en el texto que bajó. **[T]** texto completo, **[R]** solo resumen
 
 **En una línea.** La regla es de la médula de la rata, y allí está propuesta, no vista en la sinapsis. En la mosca adulta existe como regla de
 conducta. En el embrión de mosca hay un resultado en contra. Ningún animal tiene un cordón para ruedas: que se forme así es la hipótesis.
+
+## Los supuestos de F03: el nido quieto, el reparto y el contacto que no guarda cuenta
+
+Leído el 31 de diciembre de 2026 por un agente de búsqueda, con la orden de traer también lo que va en contra. De las citas de abajo comprobé
+ocho en los textos que bajó; las marcadas **[R]** vienen solo del resumen.
+
+**1. Una célula reparte: lo que retira de un destino lo pone en los otros. Apoyado a medias.**
+
+| Fuente | Animal | Qué dice | Hasta dónde llega |
+|---|---|---|---|
+| Ashley y otros 2019, [eLife](https://doi.org/10.7554/elife.42690) **[T]** | larva de mosca, una motoneurona | "MNISN-1s is normally specified to make a certain number of synaptic boutons, and that loss of boutons on proximal muscles m4, m3, m19, and m20 results in an increased number of boutons on distal muscles." | Es una inferencia en un mutante. No mide la fuerza de la sinapsis ni muestra que el total se conserve. |
+| Murphey y Lemere 1984, [Science](https://doi.org/10.1126/science.6729457) **[R]** | grillo, neurona sensorial | Quitar vecinas en una parte del terminal lo hace crecer ahí y retraerse en otras: "the size of an axonal arbor is determined intrinsically". | El sentido es ganar y luego perder, no al revés. Cuenta varicosidades. |
+| Kasthuri y Lichtman 2003, [Nature](https://doi.org/10.1038/nature01836) **[R]** | ratón recién nacido, unión neuromuscular | La competencia en cada fibra "depends on a globally distributed resource". | Correlación. El recurso no está identificado. |
+| **En contra.** Li y otros 2018, [eLife](https://doi.org/10.7554/elife.34338) **[T]** | larva de mosca | El ajuste de la liberación queda "restricted and target specific without influencing neurotransmission at neighboring synapses within the same motor neuron." | Prueba reforzar en un destino, no perder. |
+| **En contra.** Goel y otros 2020, [Front Cell Neurosci](https://doi.org/10.3389/fncel.2020.00196) **[T]** | larva de mosca, músculos 6 y 7 | Las zonas activas bajan en el músculo con más botones "without any apparent changes at adjacent terminals shared by the same neuron". | No da un total. |
+
+No se encontró ningún trabajo que debilite la sinapsis de una célula en un destino y registre que se refuerza en los otros. Que el árbol de una célula
+sea limitado y se reparta tiene apoyo en la forma (botones), no en la fuerza.
+
+**2. La sacudida del sueño se oye en un estado distinto. Apoyado a medias, y no como "mundo en silencio".**
+
+| Fuente | Animal | Qué dice | Hasta dónde llega |
+|---|---|---|---|
+| Tiriac, Del Rio-Bermudez y Blumberg 2014, [Curr Biol](https://doi.org/10.1016/j.cub.2014.07.053) **[T]** | rata, 8 a 10 días | "twitches, although self-generated, are processed as if they are unexpected"; con movimientos de vigilia "M1 activity was nearly absent". | Un toque externo llega igual dormida o despierta: el sueño no apaga los sentidos. |
+| Tiriac y Blumberg 2016, [eLife](https://doi.org/10.7554/elife.18749) **[T]** | rata, 8 a 10 días | Despierta, lo que vuelve del propio movimiento se frena en el núcleo cuneiforme externo; quitar ese freno "unmasked reafference". En la sacudida no hay freno. | La diferencia es una compuerta activa en vigilia, no un fondo más callado al dormir. |
+| Karlsson y Blumberg 2002, [Behav Neurosci](https://doi.org/10.1037//0735-7044.116.5.912) **[R]** | rata, 2 a 8 días | "muscle atonia preceded MT and persisted until awake behaviors occurred." | Un solo músculo, sin magnitud. |
+
+Que el mundo esté quieto mientras el robot duerme es un supuesto de esta línea. La biología apoya otra cosa cercana: que lo que vuelve de la sacudida
+pasa sin freno y sobre músculos sin tono. Cortar la orden descendente al dormir se parece a esa atonía.
+
+**3. Un contacto que se perdió no guarda cuenta. Sin evidencia directa, y lo indirecto apunta en contra.**
+
+| Fuente | Qué dice |
+|---|---|
+| Linkenhoker, von der Ohe y Knudsen 2005, [Nat Neurosci](https://doi.org/10.1038/nn1367) **[R]** | Lechuza con prismas: lo aprendido de joven persiste en la anatomía "even after they are no longer functionally expressed". El cerebro tiende a callar contactos antes que a borrarlos. |
+| Hofer y otros 2009, [Nature](https://doi.org/10.1038/nature07487) **[T]** | Ratón: las espinas nuevas se quedan, "weakened or silenced after eye re-opening – without withdrawal of the spines". |
+| Sing y Smith 2010, [PLoS Comput Biol](https://doi.org/10.1371/journal.pcbi.1000893) **[T]** | Personas alcanzando en un campo de fuerza: aprender lo contrario cuesta más cuanto más duró lo primero, y "after 15–40 learning trials, interference asymptotes". |
+
+Nadie ha comparado cuánto tarda en volver un contacto eliminado con lo que tardó en formarse. Por eso F03 prueba las dos variantes, con cuenta y sin ella.
+
+**4. En la mosca.** Hay sacudidas en arañas saltadoras dormidas (Rößler y otros 2022, [PNAS](https://doi.org/10.1073/pnas.2204754119) **[T]**) y en el embrión y la pupa de mosca.
+Ningún trabajo prueba si el cableado entre descendentes y motores se afina con la actividad. Lo que hay apunta a que la pareja está fijada
+(tres conectomas con "highly stereotyped morphology and connectivity", Stürner y otros 2025, [Nature](https://doi.org/10.1038/s41586-025-08925-z) **[T]**) y a que el número de sinapsis sí depende de la actividad.
+Esta línea no afirma que la mosca arme así su cordón. Pregunta si esa regla le sirve a un cuerpo que ningún animal tiene.
 
 ## Qué hace cada descendente en la mosca
 

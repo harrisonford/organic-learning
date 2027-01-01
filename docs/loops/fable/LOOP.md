@@ -4,9 +4,17 @@
 **cómo un cerebro que no conoce su cuerpo encuentra sus propios motores.**
 
 **Idea.** El cerebro de FlyWire termina en 1.303 células descendentes. En la mosca van a un cordón hecho para seis patas y dos alas.
-Un robot necesita otro cordón, y aquí nace en blanco: ninguna descendente toca ningún motor. Los motores se sacuden solos, y el contacto
-entre una descendente y un motor se queda si la sacudida de ese motor apaga lo que estaba encendiendo a esa célula.
+Un robot necesita otro cordón, y aquí nace en blanco: ninguna descendente toca ningún motor. El robot duerme: la orden de las descendentes
+no llega a los motores, y cada motor se sacude solo. El contacto entre una descendente y un motor se queda si la sacudida de ese motor
+apaga lo que estaba encendiendo a esa célula. Despierto, las descendentes mueven los motores por los contactos que quedaron y nada se aprende.
 Nadie le dice qué células giran, cuál juzga, qué motor hace qué, ni dónde está el blanco. El cerebro no cambia.
+
+**La regla, completa.** Un contacto de una célula que excita gana si la célula dispara menos después de la sacudida, y pierde si dispara más.
+En una célula que inhibe es al revés: gana si dispara más. En los dos casos el contacto que queda actúa contra lo que enciende a la célula.
+La cuenta de cada contacto puede ser negativa; transmite solo su parte positiva. El signo de una célula es el de su transmisor y no cambia.
+
+**Por qué dormido.** Aprendiendo despierta, una vida de tres aprendió a huir: perder de vista el blanco también apaga la causa.
+Dormido, lo que sigue a una sacudida no depende de lo que ya esté cableado.
 
 **Por qué importa.** En las otras líneas la interfaz está puesta a mano (cinco tipos de descendentes y un mezclador) y también la célula
 que juzga. Un cuerpo nuevo es, antes que nada, motores que el cerebro no conoce. Si la regla sirve, vale para cualquier cuerpo y para
@@ -19,11 +27,14 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 
 | Prueba | Pregunta | Estado |
 |---|---|---|
-| [F01](F01.md) | Con el cordón en blanco, ¿encuentra el cerebro de la mosca sus motores y sigue el blanco, en cuerpos distintos? | predicción escrita |
+| [F01](F01.md) | Con el cordón en blanco, ¿encuentra el cerebro de la mosca sus motores y sigue el blanco, en cuerpos distintos? | corriendo. Primer bloque: 6 de 7 vidas siguen, mediana 0,85 (a mano 0,92, quieto 0,56); una cableó un solo lado |
+| [F03](F03.md) | En un nido quieto, ¿basta lo que vuelve de la propia sacudida, y se rehace el cordón si el cuerpo cambia? | predicción escrita |
+
+F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
 **Después.**
-1. El cuerpo cambia a mitad de la vida (un motor se debilita, los cables se cruzan). ¿Se rehace el cordón solo?
-2. El rover libre, cada rueda por su cuenta. ¿Qué hace con la distancia al blanco? Nadie fija el avance.
-3. La misma regla dentro del cerebro, en las entradas de las descendentes, sin célula que juzgue. Contrasta con L35 y L43.
+1. Más de un grado de libertad: el rover libre, cada rueda por su cuenta, y una cabeza que también sube y baja. Nadie fija el avance.
+2. Un ojo que también vea el fondo, para que girar en una pieza con textura encienda algo.
+3. La misma regla dentro del cerebro, en las entradas de las descendentes, sin célula que juzgue. Contrasta con L35 y L39.
 4. Un conectoma a medias (solo totales entre clases, L74). ¿Le alcanza esta regla para tomar un cuerpo? Es la pregunta de la etapa 3.
 5. Los sentidos: que las entradas también encuentren su sitio por actividad propia.
