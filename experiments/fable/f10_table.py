@@ -45,36 +45,58 @@ if __name__ == "__main__":
             print(f"{k[0]:7s} {k[1]:6s} {j['seed']:3d} | {[round(float(np.mean([x['front'] for x in a[i:i + 5]])), 2) for i in range(0, len(a), 5)]}")
 
 
-def caused(spikes, twitch, w, a, b, when=None):
-    """what a twitch causes, from minute a to minute b awake: spikes added, in the 40 to 300 ms after a twitch starts against the 260 ms
-    before it, in the cells wired to the units that turn the other way (the ones that would correct it). Mean over twitches and units.
-    when: one truth value per step; only the twitches that start on a true step count."""
-    per, way = 3000, np.array([-1, 1, 1, -1])                       # steps in a minute; the way each unit of the two-wheel bodies turns
-    t0, t1 = max(int(a * per), 0), min(int(b * per), len(twitch) - 16)                # a life shorter than the stretch asked for starts at its first step
-    out = []
+def caused(spikes, twitch, w, a, b, when=None, seed=0):
+    """what a twitch causes, from minute a to minute b awake, in the cells wired to the units that turn the other way (the ones that
+    would correct it): their spikes in the 40 to 300 ms after a twitch starts, less those of the 260 ms before it, and less the same
+    difference at sham starts (steps with no start of that unit within 400 ms; twenty for each twitch). Without the shams, choosing the
+    twitches by what was happening before them gives a difference by itself: after a calm stretch the cells fire more, twitch or not.
+    when: one truth value per step; only the twitches and the shams that start on a true step count.
+    Returns the mean over twitches, and the same in standard deviations of the shams' difference."""
+    per, way, rng = 3000, np.array([-1, 1, 1, -1]), np.random.default_rng(seed)   # steps in a minute; the way each unit of a two-wheel body turns
+    t0, t1 = max(int(a * per), 0), min(int(b * per), len(twitch))       # a life shorter than the stretch asked for starts at its first step
+    real, shams = [], []
     for u in range(twitch.shape[1]):
         other = w[way != way[u]].sum(0)
         cells = np.flatnonzero(other > .01 * other.sum())
-        on = np.flatnonzero((twitch[t0 + 1:t1, u] > 0) & (twitch[t0:t1 - 1, u] == 0)) + t0 + 1
-        on = on[on > 14]
-        on = on if when is None else on[when[on]]
-        if len(on) and len(cells):
-            post = np.array([spikes[t + 2:t + 15, cells].sum() for t in on], float)
-            pre = np.array([spikes[t - 13:t, cells].sum() for t in on], float)
-            out.append((post - pre).mean())
-    return float(np.mean(out)) if out else float("nan")
+        if not len(cells):
+            continue
+        total = np.concatenate([[0.], np.cumsum(np.asarray(spikes[t0:t1][:, cells]).sum(1, dtype=float))])
+        tw = np.asarray(twitch[t0:t1, u]) > 0
+        on = np.flatnonzero(tw[1:] & ~tw[:-1]) + 1
+        near = np.zeros(len(tw), bool)
+        for t in on:
+            near[max(t - 20, 0):t + 20] = True
+        free = np.flatnonzero(~near)
+        sham = rng.choice(free, min(len(free), 20 * len(on)), replace=False)
+        for x, out in ((on, real), (sham, shams)):
+            x = x[(x > 14) & (x < len(tw) - 16)]
+            x = x if when is None else x[when[t0 + x]]
+            out.append((total[x + 15] - total[x + 2]) - (total[x] - total[x - 13]))
+    real, shams = np.concatenate(real or [[]]), np.concatenate(shams or [[]])
+    if not len(real) or not len(shams):
+        return float("nan"), float("nan")
+    effect = float(real.mean() - shams.mean())
+    return effect, effect / max(float(shams.std()), 1e-12)
 
 
 if __name__ == "__main__":
-    print("\nWhat a twitch causes in the cells that would correct it (spikes per twitch): first 5 minutes awake -> last 5, each life kept on disk")
+    print("\nWhat a twitch causes in the cells that would correct it (spikes per twitch, less the same at sham twitches): first 10 minutes awake -> last 10 "
+          "(last / first), each life kept on disk | in standard deviations of the shams, twitches that start with the dot within 30 deg of the gaze, and beyond")
+    pooled = defaultdict(list)
     for n in sys.argv[1:]:
         for p in sorted(glob.glob(str(OUT / n / "*_twitch.npy"))):
             base = p[:-len("_twitch.npy")]
-            j, w = json.loads(open(base + ".json").read()), np.maximum(np.load(base + ".npz")["s"], 0)
+            j, z = json.loads(open(base + ".json").read()), np.load(base + ".npz")
+            w = np.maximum(z["s"], 0)
             w = w.sum(0) if w.ndim == 3 else w
             spikes, twitch, m = np.load(base + ".npy", mmap_mode="r"), np.load(p, mmap_mode="r"), len(j["along"])
-            z = np.load(base + ".npz")
-            far = np.abs(z["err"].astype(float)) >= 30 if "err" in z else None
-            split = "" if far is None else (f" | twitches that start with the dot within 30 deg of the gaze: {caused(spikes, twitch, w, 0, m, ~far):.2f}, "
-                                            f"beyond: {caused(spikes, twitch, w, 0, m, far):.2f} (share of the time beyond {far.mean():.2f})")
-            print(f"{j['body']:7s} {j['arm']:6s} {j['seed']:3d} | {caused(spikes, twitch, w, 0, 5):.2f} -> {caused(spikes, twitch, w, m - 5, m):.2f}{split}")
+            first, last = caused(spikes, twitch, w, 0, 10)[0], caused(spikes, twitch, w, m - 10, m)[0]
+            pooled[(n, j["body"], j["arm"])].append((first, last))
+            split = ""
+            if "err" in z:
+                far = np.abs(z["err"].astype(float)) >= 30
+                split = f" | {caused(spikes, twitch, w, 0, m, ~far)[1]:+.2f}, {caused(spikes, twitch, w, 0, m, far)[1]:+.2f} (share of the time beyond {far.mean():.2f})"
+            print(f"{j['body']:7s} {j['arm']:6s} {j['seed']:3d} | {first:.2f} -> {last:.2f} ({last / first:.2f}){split}")
+    for k, v in sorted(pooled.items()):
+        v = np.array(v)
+        print(f"{k[0]} {k[1]:7s} {k[2]:6s} | mean of the {len(v)} lives: {v[:, 0].mean():.2f} -> {v[:, 1].mean():.2f} ({v[:, 1].mean() / v[:, 0].mean():.2f})")

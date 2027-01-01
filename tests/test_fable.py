@@ -451,8 +451,8 @@ from pytest import approx
 from experiments.fable.f10_table import caused
 
 
-def test_what_a_twitch_causes_counts_only_the_twitches_that_start_when_asked():
-    steps = 3000
+def test_what_a_twitch_causes_counts_only_the_twitches_that_start_when_asked_and_takes_away_what_happens_without_a_twitch():
+    steps = 6000
     twitch, spikes = np.zeros((steps, 4), bool), np.zeros((steps, 2), "u1")
     for t in range(100, steps - 100, 100):
         twitch[t:t + 5, 0] = True                       # unit 0 (turns right) twitches every 2 s
@@ -461,6 +461,17 @@ def test_what_a_twitch_causes_counts_only_the_twitches_that_start_when_asked():
     w = np.zeros((4, 2))
     w[1, 0] = 1.                                        # cell 0 is wired to a unit that turns the other way
     early = np.arange(steps) < steps // 2
-    assert caused(spikes, twitch, w, 0, 1) == approx(2.5, abs=.3)
-    assert caused(spikes, twitch, w, 0, 1, early) == approx(5.)
-    assert caused(spikes, twitch, w, 0, 1, ~early) == approx(0.)
+    assert caused(spikes, twitch, w, 0, 2)[0] == approx(2.5, abs=.3)
+    assert caused(spikes, twitch, w, 0, 2, early)[0] == approx(5., abs=.2)
+    assert caused(spikes, twitch, w, 0, 2, ~early)[0] == approx(0., abs=.2)
+    rng, steps = np.random.default_rng(5), 30000
+    twitch, ramp = np.zeros((steps, 4), bool), np.zeros((steps, 2), "u1")
+    for t in np.flatnonzero(rng.random(steps) < .01):
+        twitch[t:t + 5, 0] = True                       # twitches at any moment
+    phase = np.arange(steps) % 97
+    ramp[:, 0] = phase > 48                             # the cell fires half of the time on a rhythm of its own, twitch or no twitch
+    calm = (phase >= 13) & (phase <= 48)                # steps that come after 260 ms of silence of the cell
+    on = np.flatnonzero(twitch[1:, 0] & ~twitch[:-1, 0]) + 1
+    on, total = on[(on > 14) & (on < steps - 16) & calm[on]], np.concatenate([[0.], np.cumsum(ramp[:, 0])])
+    assert ((total[on + 15] - total[on + 2]) - (total[on] - total[on - 13])).mean() > 2          # with no shams it reads as spikes that the twitch caused
+    assert abs(caused(ramp, twitch, w, 0, 10, calm)[0]) < 1
