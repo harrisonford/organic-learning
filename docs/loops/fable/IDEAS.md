@@ -63,3 +63,19 @@ degrees azimuth" (Mason, Oshinsky y Hoy 2001, [Nature](https://doi.org/10.1038/3
 forward source" (Lee, Elias y Mason 2009, [PNAS](https://doi.org/10.1073/pnas.0809886106)). En el grillo "auditory orientation emerges from
 reactive motor responses to individual sound pulses" (Hedwig y Poulet 2004, [Nature](https://doi.org/10.1038/nature02787)): un reflejo, como
 el que formaría el cordón. Ninguna dice cómo se forma ese reflejo.
+
+**En el robot, sin cerebro** (dos oídos y el cordón, 5 minutos dormido, semillas de desarrollo, 02:48). Con el sonido en la mitad de
+adelante *del mundo*: una vida cablea bien cada oído (0,37 a su lado, 0,05 al otro) y con eso solo sigue el punto 0,89 del tiempo y encara
+un sonido quieto en 2,1 s, 10 de 10. La otra no cablea nada (0,10 y 0,11) y queda en 0,29, peor que quieto. La diferencia: dormido el robot
+gira con cada sacudida, y "adelante del mundo" deja de ser adelante de la cabeza. Un nido no puede poner los sonidos adelante.
+
+**Entonces, quién los pone adelante: el ojo.** Despierto, el robot gira hacia lo que ve, y lo que ve es lo que suena. El orden sale solo:
+primero la vista encuentra los motores, después el oído aprende de dónde viene el sonido porque la vista ya lo dejó al frente. Y el oído
+puede hacer algo que este ojo no: encarar algo que suena y no se mueve. En animales la vista calibra al oído (según PubMed): lechuzas criadas
+con un oído tapado corrigen su error al destaparlo, pero "did not correct their auditory localization errors when deprived of vision"
+(Knudsen y Knudsen 1985, [Science](https://doi.org/10.1126/science.4048948)); en el hurón "development of the auditory map is affected by
+visual activity or by information about eye position" (King y otros 1988, [Nature](https://doi.org/10.1038/332073a0)). Son mapas del
+cerebro medio de un ave y un mamífero, no un cordón: tomo el orden, no el mecanismo.
+
+**Brazos del piloto** (`experiments/fable/f07.py`, en cola): `oido`; `ciega` (sin ojo toda la vida: nada pone el sonido adelante);
+`ajena` (los oídos de otra vida); `sorda`; `suelta` (el sonido viene de otro lugar que el punto).
