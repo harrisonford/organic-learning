@@ -371,6 +371,19 @@ células que oye disparan cuando el punto se escapa. Para que un cuerpo se acerq
 falta y calle al alcanzarlo (hambre, olor que sube, presa chica y lejana). El propósito estaría en qué células llegan al cordón, y la
 regla sería la misma. Calza con la escalera de presa y hambre. Sin correr nada todavía: primero F09 y F10.
 
+**Lo que dice la mosca, y un límite de la regla.** Según PubMed:
+
+| Fuente | Qué muestra | Qué le dice a esta línea |
+|---|---|---|
+| Bidaye y otros 2020 ([doi](https://doi.org/10.1016/j.neuron.2020.07.032)) | La descendente P9 "drives forward walking with ipsilateral turning", recibe de neuronas visuales y de las que promueven el cortejo, y hace falta para perseguir a la hembra | En la mosca acercarse lo hace una célula que dispara **con** el objetivo a la vista. Avanzar no la calla: la enciende más. Ese contacto mi regla no lo puede formar nunca |
+| Hindmarsh Sten y otros 2021 ([doi](https://doi.org/10.1038/s41586-021-03714-w)) | El estado interno sube la ganancia de LC10a: "once amplified by P1-mediated arousal, almost fully specifies a male's tracking" | La ganancia del seguimiento la pone un estado del cerebro, momento a momento, y no solo el tamaño de los contactos del cordón. Toca a F10 |
+| Kim, Fitzgerald y Maimon 2015 ([doi](https://doi.org/10.1038/nn.4083)) | En vuelo, las neuronas visuales reciben en cada giro propio una señal motora "with a sign and latency appropriate for suppressing each targeted cell's visual response to the turn" | La mosca borra lo que vuelve de sus giros voluntarios. Una regla que aprende de lo que vuelve solo tendría las sacudidas, que nadie anuncia |
+
+**El límite.** "Queda lo que calla a la célula" solo forma reflejos que estabilizan. El cordón de la mosca también tiene contactos en que
+el acto aumenta lo que enciende a la célula (perseguir, acercarse, comer). Para esos hace falta otro principio. Dos candidatos con
+biología: que quien se calle sea una célula de necesidad (hambre) y no la que ve el objetivo; o una tercera señal que diga "esto fue
+bueno". Ninguno probado aquí.
+
 ### Cuánto se lee una sacudida (10:40, vidas guardadas del ensayo, semilla 2)
 
 Lo que una sacudida causa en las células que la corregirían, en desviaciones de lo que pasa en un momento cualquiera sin sacudida.

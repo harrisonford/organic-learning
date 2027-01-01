@@ -154,3 +154,17 @@ Buscado en PubMed el 1 de enero de 2027. Todas son **[R]**: leí el resumen, y l
 **Lo que no hay.** Nadie mostró en la mosca contactos con recuerdos de distinto largo hacia las motoneuronas, ni que la ganancia del
 seguimiento se fije por sacudidas propias a nivel de sinapsis. Wolf y Heisenberg lo muestran en la conducta. Las ramas de F09 y el
 "toda la vida" de F10 son propuestas de esta línea.
+
+## Fuentes leídas el 1 de enero para lo que viene (cuerpo libre, ganancia, dormir)
+
+Solo el resumen de cada una, según PubMed. Las citas entre comillas son del resumen.
+
+| Fuente | Cita | Para qué | Qué va en contra o qué no dice |
+|---|---|---|---|
+| Bidaye y otros 2020, Neuron ([doi](https://doi.org/10.1016/j.neuron.2020.07.032)) | P9 "drives forward walking with ipsilateral turning ... and is necessary for a male to pursue a female" | Cómo se acerca la mosca a un objetivo | Es cortejo en machos. Muestra un contacto que mi regla no forma |
+| Hindmarsh Sten y otros 2021, Nature ([doi](https://doi.org/10.1038/s41586-021-03714-w)) | "The gain of LC10a visual projection neurons is selectively increased during courtship" | Quién pone la ganancia del seguimiento | Estado de cortejo; no habla de aprender la ganancia |
+| Kim, Fitzgerald y Maimon 2015, Nat Neurosci ([doi](https://doi.org/10.1038/nn.4083)) | Entradas motoras "with a sign and latency appropriate for suppressing each targeted cell's visual response to the turn" | Qué oye el cerebro de sus propios giros | Vuelo, y células de flujo óptico. Para las de objeto chico dicen que podría ser propiocepción |
+| Bushey, Tononi y Cirelli 2011, Science ([doi](https://doi.org/10.1126/science.1202839)) | "synapse size or number increases after a few hours of wake and decreases only if flies are allowed to sleep" | Qué achica el contacto | Tres circuitos del cerebro, no el cordón |
+| Gilestro, Tononi y Cirelli 2009, Science ([doi](https://doi.org/10.1126/science.1166673)) | "sleep was necessary for their decline" | Lo mismo, en proteínas de la sinapsis de todo el cerebro | Proteínas, no fuerza de contactos |
+| de Vivo y otros 2017, Science ([doi](https://doi.org/10.1126/science.aah5982)) | La sinapsis se achica "~18% after sleep", "sparing synapses that were large" | Cuánto y a cuáles | Ratón, corteza |
+| Tiriac, Del Rio-Bermudez y Blumberg 2014, Curr Biol ([doi](https://doi.org/10.1016/j.cub.2014.07.053)) | "twitches, although self-generated, are processed as if they are unexpected" | Por qué la sacudida enseña y el movimiento despierto no | Cría de rata |
