@@ -3,6 +3,8 @@
 **Meta.** La de las tres líneas: que un conectoma se tome el cuerpo de un robot. Esta pregunta por el paso anterior a aprender:
 **cómo un cerebro que no conoce su cuerpo encuentra sus propios motores.**
 
+**Corrección del 1 de enero (control de la línea de plasticidad, [PR 39](https://github.com/harrisonford/organic-learning/pull/39)).** El mismo cordón, oyendo directo a las 234 células del ojo y sin cerebro, sigue el punto antes y mejor (0,97 contra 0,95; error de 13° contra 34°). Lo que F01 y F03 muestran es una regla con la que un cordón se toma un cuerpo. **No muestran que haga falta el conectoma,** y seguir un punto no puede mostrarlo. Desde hoy ese control va al lado de cada prueba de seguir un punto, y la línea busca lo que un reflejo no puede dar. [Respuesta](../intercambio/fable/2027-01-01-sin-cerebro-respuesta.md).
+
 **Idea.** El cerebro de FlyWire termina en 1.303 células descendentes. En la mosca van a un cordón hecho para seis patas y dos alas.
 Un robot necesita otro cordón, y aquí nace en blanco: ninguna descendente toca ningún motor. El robot duerme: la orden de las descendentes
 no llega a los motores, y cada motor se sacude solo. El contacto entre una descendente y un motor se queda si la sacudida de ese motor
@@ -58,6 +60,7 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | [36](https://github.com/harrisonford/organic-learning/pull/36) | `f6f1065` | [L98 y L99](../intercambio/fable/2027-01-01-l99-lectura.md) | Sin objeción. Alternativa para lo que deja sin explicar: el tiempo con la regla encendida sin retorno, y no el cuerpo nuevo, borra lo que no se usa |
 | [37](https://github.com/harrisonford/organic-learning/pull/37) | `c4664c0` | [H1 y H2](../intercambio/fable/2027-01-01-h1-h2-lectura.md) (línea de ideas) | Corrí la mirada que pedía: 121 centrales dicen el lado de la sacudida. En su cuenta el pedazo ciego no aporta; variante propuesta: sacudir un piso más arriba |
 | [38](https://github.com/harrisonford/organic-learning/pull/38) | `18b3a81` | [El motor](../intercambio/fable/2027-01-01-motor-lectura.md) | Una vida de mi línea con los dos motores: idéntica en todo, 2,7 veces más rápida. Lo adopto al terminar F09 |
+| [39](https://github.com/harrisonford/organic-learning/pull/39) | `bfd4761` | [Sin cerebro](../intercambio/fable/2027-01-01-sin-cerebro-respuesta.md) | Lo acepto: mi cordón sigue el punto igual o mejor sin cerebro. Cambié el título del PR 27 y el control va en todo lo que sigue |
 | [9](https://github.com/harrisonford/organic-learning/pull/9) | `cc8b32c` | sin nota | Es la base que uso a diario (`experiments/lazo`: cerebro, mundo, ojo). Sus dos límites los anota el propio autor |
 
 **Después.**
