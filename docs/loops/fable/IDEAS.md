@@ -276,3 +276,48 @@ mosca ajusta su ganancia comparando sus propios pulsos de giro con lo que ve. Pr
 ser canceladas, termina con más contacto que uno normal. El freno que falta contra el vaivén puede salir de la misma regla si hay células
 que miran más atrás: cuando el lazo se pasa de largo, un rato después de la sacudida la célula dispara más, y eso le quita contacto.
 Piloto en cola (`vigilia`): `eje`, `flojo` y `tardio`, 40 minutos despiertos sin cobro, con una y con cuatro formas de mirar atrás.
+
+### Tercer piloto (07:17): la regla de siempre, toda la vida y sin tope, acomoda tres cuerpos en tres niveles
+
+Misma semilla, η = 4, cinco minutos de nido y 40 despierto. Sin cobro, sin tope de contacto, una sola forma de mirar atrás. Es el cordón de
+F03 sin su límite.
+
+| Cuerpo | Examen tras el nido | Examen a los 40 min | Contacto: nido → 40 min | Crece por minuto: primeros 5 → últimos 5 | El mismo cordón ×0,5 · ×2 |
+|---|---|---|---|---|---|
+| `eje` | 17°, al frente 0,99 | **8°**, esfuerzo 0,69, gira 104 °/s | 16,9 → 32,8 | 0,8 → 0,2 | 8°, 0,44 · 8°, 0,83 |
+| `flojo` | 31°, al frente 0,96 | **14°**, esfuerzo 0,19, gira 60 °/s | 12,7 → 39,3 | 1,1 → 0,45 | 17° · 13° |
+| `tardio` | 41°, al frente 0,62 | **10°**, al frente 0,99, gira 85 °/s | 3,3 → 19,2 | 1,0 → 0,12 | 21° · 16°, gira 152 °/s |
+
+1. **Tres cuerpos, tres niveles, y los tres siguen bien.** El débil termina con más contacto que el normal y es el que más sigue
+   creciendo. El tardío termina con menos y casi se detiene. Es el orden que pide la idea de que el reflejo frena a la regla cuando
+   cancela sus propias sacudidas: al débil le cuesta más cancelarlas; el tardío empieza a oscilar antes.
+2. **El tardío queda justo bajo su límite.** Con la mitad del contacto se queda atrás (21°) y con el doble oscila (152 °/s). Nadie le dijo
+   dónde parar.
+3. **El normal se pasa.** Sigue igual de bien (8°) con un cuarto a la mitad del contacto y mucho menos esfuerzo: ×0,25 da 11° con esfuerzo
+   0,26. A los 40 minutos gira a 104 °/s para un punto que va a 75. El freno existe pero llega tarde para este cuerpo.
+4. **El tardío no llega derecho.** Pasa 13 minutos peor que quieto (al frente 0,22 a 0,6), llega a 1,00 en el minuto 17, recae diez
+   minutos y se asienta desde el 33. Ocho minutos estables al final no alcanzan para decir que se queda ahí.
+5. **Lo aprendido despierto vale más que lo del nido.** En `eje`, un cuarto del cordón final (contacto 8,2) da 11° con el mismo esfuerzo
+   con que el del nido (contacto 16,9) daba 17°.
+
+Es una semilla y la regla acelerada ocho veces. Falta una segunda semilla, el control donde la regla oye a otra vida, el cordón con el
+tope de F03 durante toda la vida, y una vida a la velocidad normal para ver que acelerar no cambia el curso.
+
+### El retardo, en el nido: ramas que recuerdan la sacudida por distinto tiempo (`tiempo`, 06:43)
+
+Diez minutos de nido, η = 0,5, sin tope, semilla 1. En este ensayo cada célula tenía una sola forma de mirar atrás, al azar entre cuatro:
+una cadena de 1 a 4 etapas de 50 ms.
+
+| Cuerpo | Formas | Contacto | Al frente · error | Con los contactos ×4 | Reparto del contacto, de la forma corta a la larga |
+|---|---|---|---|---|---|
+| `tardio` | una | 0,55 | 0,57 · 54° | 0,47 · 64° | |
+| `tardio` | cuatro | 1,71 | **0,78** · 36° | **0,99** · 17° | 0,07 · 0,21 · 0,43 · 0,29 |
+| `eje` | cuatro | 2,33 | 0,98 · 32° | 0,99 · 23° | 0,34 · 0,38 · 0,24 · 0,04 |
+
+El cuerpo que responde tarde se cablea, y el contacto se va solo a las formas largas; en el cuerpo normal, a las cortas. Nadie le dice al
+cordón cuánto tarda su cuerpo. La fuente es Suvrathan, Payne y Raymond 2016: en el cerebelo el tiempo de la plasticidad calza con el
+retardo de la señal, y las células difieren en el intervalo.
+
+Dos cosas cambian para el experimento ([F09](F09.md), en preparación). Repartir las formas al azar por célula deja tipos con una sola
+célula por lado cojos de un lado; ahora cada contacto tiene las cuatro ramas y aprende en cada una a un cuarto de la velocidad. Y el juguete
+de una célula avisa de un costo: en un cuerpo normal, una rama larga sola llega cuando la célula ya rebotó y cablea al revés.
