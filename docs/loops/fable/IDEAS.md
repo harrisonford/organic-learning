@@ -350,6 +350,31 @@ Semilla 1, misma vida de 5 + 40 minutos. Los números y las predicciones están 
 6. **Acelerar la regla no es neutro.** La señal se acumula con el tiempo y el azar con su raíz: ocho veces más rápido deja unas 2,8 veces
    más ruido por parte de señal. F10 lo mide con una vida cuatro veces más lenta.
 
+### Qué podría detener el contacto: dormir (idea, nada corrido)
+
+Con la regla de F03 el contacto de una célula, sumado sobre sus unidades, nunca baja: lo que pierde en una unidad lo gana en otras, y lo
+que llega a cero se queda en cero. Lo único que achicaba era el tope, que era mío y que despierto desordena. Sin tope, el contacto solo
+puede subir. Si F10 confirma que no hay nivel (P6), falta algo que achique.
+
+La mosca lo tiene, y es dormir. Según PubMed:
+
+| Fuente | Qué muestra |
+|---|---|
+| Bushey, Tononi y Cirelli 2011 ([doi](https://doi.org/10.1126/science.1202839)) | En tres circuitos de la mosca "synapse size or number increases after a few hours of wake and decreases only if flies are allowed to sleep" |
+| Gilestro, Tononi y Cirelli 2009 ([doi](https://doi.org/10.1126/science.1166673)) | Proteínas de la sinapsis altas tras la vigilia y bajas tras el sueño, en todo el cerebro de la mosca; "sleep was necessary for their decline" |
+| de Vivo y otros 2017 ([doi](https://doi.org/10.1126/science.aah5982)) | Ratón: la sinapsis se achica cerca de 18 % tras dormir, en proporción a su tamaño, "sparing synapses that were large" |
+| Tiriac, Del Rio-Bermudez y Blumberg 2014 ([doi](https://doi.org/10.1016/j.cub.2014.07.053)) | Cría de rata: lo que vuelve de una sacudida dormida enciende el cerebro; lo que vuelve de un movimiento despierto, no |
+
+**La idea.** Un ciclo: despierto el contacto crece como en F10; dormido, en el nido quieto, todo contacto se achica en una proporción fija
+y las sacudidas reordenan sin el ruido de la vigilia. El nivel sería donde lo que se gana en un día iguala lo que se pierde en una noche.
+Como lo que se gana depende del cuerpo (el reflejo le quita a la regla parte de lo que aprende, y más cuanto más fuerte es), el nivel
+saldría distinto en cada cuerpo con una sola proporción para todos. Esa proporción sería un número nuevo; el 18 % del ratón es el único
+medido que conozco.
+
+**Lo que hay que mirar antes de gastarse en esto.** Si el contacto desordenado del cuerpo tardío está en contactos chicos (entonces achicar
+en proporción, perdonando a los grandes, lo limpia) o repartido igual. Y la cuarta fuente calza con algo que ya vimos: el nido enseña
+limpio porque está quieto, y despierto el retorno de los propios actos llega mezclado con todo lo demás.
+
 ### Lo mismo con cuatro formas de mirar atrás (07:47): mirar más atrás no frena, quita el freno
 
 Misma vida, y cada célula con una de cuatro formas de mirar atrás al azar (50 a 200 ms).
