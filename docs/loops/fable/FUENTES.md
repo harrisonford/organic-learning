@@ -1,0 +1,170 @@
+# Loop de Fable · fuentes y cómo se leyeron
+
+Leído el 31 de diciembre de 2026 por un agente de búsqueda; las citas entre comillas de las dos primeras tablas las comprobé después,
+una por una, en el texto que bajó. **[T]** texto completo, **[R]** solo resumen.
+
+## De dónde sale la regla
+
+| Fuente | Animal | Qué muestra | Hasta dónde llega |
+|---|---|---|---|
+| Petersson, Waldenström, Fåhraeus y Schouenborg 2003, [Nature 424:72](https://doi.org/10.1038/nature01719) **[R]**; detalles de la [tesis del primer autor](https://lup.lub.lu.se/record/466034) **[T]** | rata, crías dormidas de 12 a 17 días | Un soplo de aire unos 40 ms después de cada sacudida de la cola, 2 h al día. Si cae en el lado equivocado, el reflejo de retirada empeora 9,2 % por sesión. Si no va atado a la sacudida, nada cambia. | Se midió la conducta, no sinapsis. El soplo en el lado correcto no mejoró de forma significativa. |
+| La misma tesis **[T]** | modelo | "a reversed type of Hebbian learning (with the postsynaptic activity in reflex interneurons preceding the afferent input)". "connections from skin areas from which stronger tactile input is received after a twitch will weaken". | Las sinapsis del modelo van de interneuronas del asta dorsal a interneuronas del reflejo. No son entradas descendentes. |
+| Waldenström y otros 2003, [J Neurosci 23:7719](https://doi.org/10.1523/JNEUROSCI.23-20-07719.2003) **[T]** | rata, 10 a 21 días | Los errores de retirada bajan de 64 % a menos de 10 %. Anestesiar la cola lo impide; quitar solo el dolor, no. En adultos no pasa. | La regla es "tentatively proposed": se debilita la conexión "receiving increased mechanoreceptive input" y se refuerza la que recibe menos. |
+| Heisenberg, Wolf y Brembs 2001, [Learn Mem 8:1](https://doi.org/10.1101/lm.8.1.1) **[T]** | mosca adulta, vuelo sujeto | "Continue a behavior that reduces, and abandon a behavior that increases, the deviation from the desired state." Con el acople invertido, la mosca "learns in the course of 40 min to shift the stripe to the front". | Es una regla de conducta. Los mismos autores: por sí sola "is not suited to produce motor learning". |
+| Tiriac y otros 2014, [Curr Biol 24:2136](https://doi.org/10.1016/j.cub.2014.07.053) **[T]** | rata, 8 a 10 días | La corteza motora responde a lo que sigue a una sacudida del sueño y no a los movimientos de vigilia. | Muestra paso de señal, no cambio de sinapsis. |
+| Vogels, Sprekeler, Zenke, Clopath y Gerstner 2011, [Science 334:1569](https://doi.org/10.1126/science.1211095) **[R]** (PubMed) | modelo de corteza | Una sinapsis inhibidora que crece cuando su célula y la que recibe están activas juntas equilibra la excitación. | Es un modelo. Aquí solo apoya que la regla de un contacto inhibidor sea el espejo de la de uno excitador. Nada dice del cordón ni de la mosca. |
+
+## En contra, o que la limita
+
+| Fuente | Qué dice |
+|---|---|
+| Crisp, Evers y Bate 2011, [J Neurosci 31:10445](https://doi.org/10.1523/JNEUROSCI.0346-11.2011) **[T]** | Embrión de mosca. Apagar solo las motoneuronas en el período sensible, sin movimiento, no retrasa la coordinación: "patterned sensory input in response to early, immature movement sequences does not contribute directly to the maturation of central networks". |
+| Carreira-Rosario y otros 2021, [Curr Biol 31:5341](https://doi.org/10.1016/j.cub.2021.08.022) **[T]** | Embrión de mosca. El movimiento frena la actividad de la red. Un cambio de conexiones es solo una hipótesis de los autores. |
+| Cellini y otros 2024, [Curr Biol 34:68](https://doi.org/10.1016/j.cub.2023.11.045) **[R]** | Mosca adulta en vuelo. Con el acople invertido el reflejo al fondo sigue igual durante 30 minutos. No todo lazo se adapta. |
+| Ehweiner, Duch y Brembs 2024, [F1000Research 13:116](https://doi.org/10.12688/f1000research.146347.2) **[T]** | Aprender a preferir un giro necesita aPKC en motoneuronas del ala. Es aprendizaje con castigo, no calibración por lo que vuelve del propio movimiento. |
+
+**En una línea.** La regla es de la médula de la rata, y allí está propuesta, no vista en la sinapsis. En la mosca adulta existe como regla de
+conducta. En el embrión de mosca hay un resultado en contra. Ningún animal tiene un cordón para ruedas: que se forme así es la hipótesis.
+
+## Los supuestos de F03: el nido quieto, el reparto y el contacto que no guarda cuenta
+
+Leído el 31 de diciembre de 2026 por un agente de búsqueda, con la orden de traer también lo que va en contra. De las citas de abajo comprobé
+ocho en los textos que bajó; las marcadas **[R]** vienen solo del resumen.
+
+**1. Una célula reparte: lo que retira de un destino lo pone en los otros. Apoyado a medias.**
+
+| Fuente | Animal | Qué dice | Hasta dónde llega |
+|---|---|---|---|
+| Ashley y otros 2019, [eLife](https://doi.org/10.7554/elife.42690) **[T]** | larva de mosca, una motoneurona | "MNISN-1s is normally specified to make a certain number of synaptic boutons, and that loss of boutons on proximal muscles m4, m3, m19, and m20 results in an increased number of boutons on distal muscles." | Es una inferencia en un mutante. No mide la fuerza de la sinapsis ni muestra que el total se conserve. |
+| Murphey y Lemere 1984, [Science](https://doi.org/10.1126/science.6729457) **[R]** | grillo, neurona sensorial | Quitar vecinas en una parte del terminal lo hace crecer ahí y retraerse en otras: "the size of an axonal arbor is determined intrinsically". | El sentido es ganar y luego perder, no al revés. Cuenta varicosidades. |
+| Kasthuri y Lichtman 2003, [Nature](https://doi.org/10.1038/nature01836) **[R]** | ratón recién nacido, unión neuromuscular | La competencia en cada fibra "depends on a globally distributed resource". | Correlación. El recurso no está identificado. |
+| **En contra.** Li y otros 2018, [eLife](https://doi.org/10.7554/elife.34338) **[T]** | larva de mosca | El ajuste de la liberación queda "restricted and target specific without influencing neurotransmission at neighboring synapses within the same motor neuron." | Prueba reforzar en un destino, no perder. |
+| **En contra.** Goel y otros 2020, [Front Cell Neurosci](https://doi.org/10.3389/fncel.2020.00196) **[T]** | larva de mosca, músculos 6 y 7 | Las zonas activas bajan en el músculo con más botones "without any apparent changes at adjacent terminals shared by the same neuron". | No da un total. |
+
+No se encontró ningún trabajo que debilite la sinapsis de una célula en un destino y registre que se refuerza en los otros. Que el árbol de una célula
+sea limitado y se reparta tiene apoyo en la forma (botones), no en la fuerza.
+
+**2. La sacudida del sueño se oye en un estado distinto. Apoyado a medias, y no como "mundo en silencio".**
+
+| Fuente | Animal | Qué dice | Hasta dónde llega |
+|---|---|---|---|
+| Tiriac, Del Rio-Bermudez y Blumberg 2014, [Curr Biol](https://doi.org/10.1016/j.cub.2014.07.053) **[T]** | rata, 8 a 10 días | "twitches, although self-generated, are processed as if they are unexpected"; con movimientos de vigilia "M1 activity was nearly absent". | Un toque externo llega igual dormida o despierta: el sueño no apaga los sentidos. |
+| Tiriac y Blumberg 2016, [eLife](https://doi.org/10.7554/elife.18749) **[T]** | rata, 8 a 10 días | Despierta, lo que vuelve del propio movimiento se frena en el núcleo cuneiforme externo; quitar ese freno "unmasked reafference". En la sacudida no hay freno. | La diferencia es una compuerta activa en vigilia, no un fondo más callado al dormir. |
+| Karlsson y Blumberg 2002, [Behav Neurosci](https://doi.org/10.1037//0735-7044.116.5.912) **[R]** | rata, 2 a 8 días | "muscle atonia preceded MT and persisted until awake behaviors occurred." | Un solo músculo, sin magnitud. |
+
+Que el mundo esté quieto mientras el robot duerme es un supuesto de esta línea. La biología apoya otra cosa cercana: que lo que vuelve de la sacudida
+pasa sin freno y sobre músculos sin tono. Cortar la orden descendente al dormir se parece a esa atonía.
+
+**3. Un contacto que se perdió no guarda cuenta. Sin evidencia directa, y lo indirecto apunta en contra.**
+
+| Fuente | Qué dice |
+|---|---|
+| Linkenhoker, von der Ohe y Knudsen 2005, [Nat Neurosci](https://doi.org/10.1038/nn1367) **[R]** | Lechuza con prismas: lo aprendido de joven persiste en la anatomía "even after they are no longer functionally expressed". El cerebro tiende a callar contactos antes que a borrarlos. |
+| Hofer y otros 2009, [Nature](https://doi.org/10.1038/nature07487) **[T]** | Ratón: las espinas nuevas se quedan, "weakened or silenced after eye re-opening – without withdrawal of the spines". |
+| Sing y Smith 2010, [PLoS Comput Biol](https://doi.org/10.1371/journal.pcbi.1000893) **[T]** | Personas alcanzando en un campo de fuerza: aprender lo contrario cuesta más cuanto más duró lo primero, y "after 15–40 learning trials, interference asymptotes". |
+
+Nadie ha comparado cuánto tarda en volver un contacto eliminado con lo que tardó en formarse. Por eso F03 prueba las dos variantes, con cuenta y sin ella.
+
+**4. En la mosca.** Hay sacudidas en arañas saltadoras dormidas (Rößler y otros 2022, [PNAS](https://doi.org/10.1073/pnas.2204754119) **[T]**) y en el embrión y la pupa de mosca.
+Ningún trabajo prueba si el cableado entre descendentes y motores se afina con la actividad. Lo que hay apunta a que la pareja está fijada
+(tres conectomas con "highly stereotyped morphology and connectivity", Stürner y otros 2025, [Nature](https://doi.org/10.1038/s41586-025-08925-z) **[T]**) y a que el número de sinapsis sí depende de la actividad.
+Esta línea no afirma que la mosca arme así su cordón. Pregunta si esa regla le sirve a un cuerpo que ningún animal tiene.
+
+## Qué hace cada descendente en la mosca
+
+| Célula | Efecto | Cómo se supo | Fuente |
+|---|---|---|---|
+| DNa02 | giro hacia su lado | activación de un lado, imagen, registro | [Yang y otros 2024](https://doi.org/10.1016/j.cell.2024.08.033) **[T]**, [Rayshubskiy y otros 2025](https://doi.org/10.7554/eLife.102230) **[T]** |
+| DNa01 | acompaña el giro hacia su lado, poca ganancia | imagen y registro; sin activación de un lado | los mismos |
+| DNg13 | giro hacia el lado del soma | corriente inyectada, los dos signos | Yang 2024 |
+| DNb05 | acompaña el giro hacia su lado | solo imagen | Yang 2024 |
+| DNb06 | acompaña el giro hacia el lado contrario | solo imagen | Yang 2024 |
+| DNp09 | avance con giro hacia su lado; también inmovilidad | activación de un lado, silenciado | [Bidaye y otros 2020](https://doi.org/10.1016/j.neuron.2020.07.032) **[T]** |
+| MDN | marcha atrás | activación y silenciado | [Bidaye y otros 2014](https://doi.org/10.1126/science.1249964) **[R]** |
+| oDN1 | inicia el avance | activación | [Sapkal y otros 2024](https://doi.org/10.1038/s41586-024-07854-7) **[T]** |
+
+Que oDN1 sea DNg97 viene solo de tablas de nombres, sin fuente primaria leída.
+
+## Trabajo cercano
+
+| Trabajo | Interfaz motora | Aprende |
+|---|---|---|
+| Marques, Bharadwaj e Iida 2014, [PLoS Comput Biol](https://doi.org/10.1371/journal.pcbi.1003653) **[T]** | pierna simulada, sin conectoma | sacudidas y regla anti-Hebb forman los reflejos; las ganancias finales se ajustaron a mano |
+| Enander, Loeb y Jörntell 2022, [J Neurophysiol](https://doi.org/10.1152/jn.00242.2021) **[T]** | médula simulada, sin conectoma | sacudidas al azar y regla de Hebb |
+| Der y Martius 2015, [PNAS](https://doi.org/10.1073/pnas.1508400112) **[R]** | robots simulados, sin conectoma | regla diferencial sin meta |
+| Eon Systems, nota de marzo de 2026, sin revisión | mosca simulada; descendentes elegidas a mano | nada |
+| "The cyborg fly", [arXiv:2611.31644](https://arxiv.org/abs/2611.31644) **[R]**, sin revisión | cuerpo con actuadores cambiados; interfaz fija tomada de anotaciones | nada |
+| [arXiv:2611.09930](https://arxiv.org/abs/2611.09930) **[R]** | mosca simulada | solo sinapsis del cuerpo pedunculado, con castigo inyectado |
+
+No se encontró ningún trabajo que una un conectoma real a un cuerpo ajeno con una interfaz motora que se arme sola. La búsqueda no cubrió a
+fondo el pez cebra. La regla en sí no es nueva: lo nuevo sería que la use un conectoma para tomar un cuerpo.
+
+## Las fuentes de F05: lo que el cuerpo siente de sí mismo
+
+Buscado en PubMed el 1 de enero de 2027. Las tres son **[R]**: leí el resumen, y las citas entre comillas son de ahí.
+
+| Fuente | Animal | Qué muestra | Hasta dónde llega |
+|---|---|---|---|
+| Pratt, Dallmann, Chou y otros 2026, [Nat Commun 17:2664](https://doi.org/10.1038/s41467-026-69333-z) | mosca adulta, pata | Una placa de pelos de la coxa "detects the limits of anterior leg movement". Sus axones "are wired to excite posterior leg movement and inhibit anterior leg movement", y activarlos "elicited posterior postural reflexes". | Es el cableado del adulto en el cordón de la mosca. Es el sentido que la regla predice: la célula termina sobre lo que la aleja de lo que la enciende. No dice cómo se formó. Es la pata, no el cuello. |
+| Paulk y Gilbert 2006, [J Exp Biol 209:3913](https://doi.org/10.1242/jeb.02438) | mosca soldado, cuello | El órgano prosternal: "a few PN afferents are active at rest, but activity increases tonically in response to head deflections"; se excitan con el giro de la cabeza hacia su propio lado. Giro medido: ±30°. | De ahí sale `postura`: dos aferentes, cada una más activa cuanto más gira la cabeza a su lado. Otra especie de mosca. Qué reflejo gobiernan no está en el resumen. |
+| Burgess y Clark 1969, [J Physiol 203:317](https://doi.org/10.1113/jphysiol.1969.sp008866) | gato, rodilla | De 209 fibras de adaptación lenta, 140 respondían solo en flexión y extensión marcadas, 47 solo en flexión, 12 solo en extensión y 4 en posiciones intermedias. | De ahí sale `tope`: una célula que solo dispara cerca del límite. Es un mamífero. |
+
+**Lo que no hay.** Ninguna fuente muestra que la mosca forme estos reflejos por actividad: lo más probable es que nazcan cableados. La regla viene
+de la médula de la rata (primera tabla), donde el reflejo de retirada sí se ajusta con lo que vuelve de las sacudidas del sueño. Que las aferentes
+disparen a intervalos regulares y no al azar es lo habitual en propioceptores; no lo comprobé en una fuente para estas células.
+
+## El lado de giro de otras descendentes (para una prueba a ciegas)
+
+Buscado el 1 de enero de 2027 por un agente de búsqueda, con consultas genéricas. Las citas entre comillas las comprobé después, una por una,
+en el texto que bajó. Todas **[T]**. "Propio lado" es el lado del soma, que es también el lado que anota FlyWire.
+
+| Tipo | Lado publicado | Cómo se vio | Fuente |
+|---|---|---|---|
+| DNp09 | propio, caminando | activar una sola: "all animals that expressed CsChrimson unilaterally in the right P9 initiated forward walking with rightward turns" | Bidaye y otros 2020, [Neuron](https://doi.org/10.1016/j.neuron.2020.07.032) |
+| DNa15 (= DNae014) | propio, sacadas de vuelo | imagen, activar una sola y quitarla: las del lado izquierdo "form a functional unit that generates leftward saccades" | Ros, Omoto y Dickinson 2024, [Curr Biol](https://doi.org/10.1016/j.cub.2023.12.047); el nombre, en Croke y otros 2026, [Curr Biol](https://doi.org/10.1016/j.cub.2025.11.035) |
+| DNb01 | propio (el del soma; el axón baja por el otro lado), sacadas de vuelo | "unilateral activation of DNb01 also evoked syndirectional saccades" | Ros y otros 2024, el mismo |
+| DNa03 | propio, caminando. **Sin revisión** | activar una sola; silenciar una sola "biased angular velocity towards the contralateral side" | Feng y otros, [bioRxiv](https://doi.org/10.1101/2024.06.27.601106), versión 2 |
+| DNa11 | propio, caminando. **Sin revisión** | activar una sola; "DNa11 signals were predominantly confined to the side ipsilateral to the turn" | Feng y otros, el mismo |
+| DNa06 | propio, gira la cabeza y casi no el cuerpo. **Sin revisión** | "the neck turns robustly towards the ipsilateral side with minimal body turning when we unilaterally activated DNa06" | Feng y otros, el mismo |
+
+Las cinco que ya usaba (DNa01, DNa02, DNb05, DNg13 al propio lado y DNb06 al otro) son de Yang y otros 2024,
+[Cell](https://doi.org/10.1016/j.cell.2024.08.033): "Four of these five cell types were correlated with ipsiversive steering".
+
+**Sin lado publicado**, y por eso fuera de la prueba: DNb02 (giro sin lado al activar las dos), DNa10 (altura en vuelo), DNg97 (avance, "not
+rotational velocity"), aSP22 (cortejo), DNa04 (solo predicción por conectoma, y activarla no cambió el aleteo). Nada encontrado de DNde002,
+DNg111, DNge006, DNge033, DNge043, DNge052 ni DNpe023.
+
+**Cuidado.** DNa15 y DNb01 se midieron volando y este cuerpo rueda. DNa06 se midió sobre el cuello y el cuerpo `eje` no tiene cuello.
+
+## Las fuentes de F08 a F10: cuánto empujar y cuánto esperar
+
+Buscado en PubMed el 1 de enero de 2027. Todas son **[R]**: leí el resumen, y las citas entre comillas son de ahí.
+
+| Fuente | Animal | Qué muestra | Hasta dónde llega |
+|---|---|---|---|
+| Wolf y Heisenberg 1990, [J Comp Physiol A 167:269](https://doi.org/10.1007/BF00188119) | mosca, vuelo sujeto | Compara sus pulsos de giro con lo que ve moverse y "adjusts its internal gain so as to keep the total gain constant" | Conducta. No dice qué cambia ni dónde |
+| Ahrens y otros 2012, [Nature](https://doi.org/10.1038/nature11057) | larva de pez cebra | Cambia cuánto nada cuando cambia cuánto se mueve el mundo con cada impulso | Minutos, y con el cerebelo y la oliva de un vertebrado |
+| Kawashima y otros 2016, [Cell](https://doi.org/10.1016/j.cell.2016.09.055) | larva de pez cebra | La ganancia aprendida se guarda unos segundos en el rafe | Memoria corta, no un cableado |
+| Petersson y otros 2003, [Nature](https://doi.org/10.1038/nature01719) | cría de rata | "tactile feedback resulting from spontaneous muscle twitches during sleep does indeed modify sensorimotor transformation" | Es la base de F01. Mide crías dormidas, no un adulto despierto |
+| Suvrathan, Payne y Raymond 2016, [Neuron](https://doi.org/10.1016/j.neuron.2016.10.022) | ratón, cerebelo | El intervalo que pide la plasticidad calza con el retardo de la señal de error (120 ms en el flóculo); en otra zona las células difieren en su intervalo | Cerebelo. Difiere la célula que recibe |
+| He y otros 2015, [Neuron](https://doi.org/10.1016/j.neuron.2015.09.037) | ratón, corteza | "distinct traces for LTP and LTD", huellas silenciosas que un neuromodulador convierte en cambio | Dos huellas, no un abanico de largos |
+| Handler y otros 2019, [Cell](https://doi.org/10.1016/j.cell.2019.05.040) | mosca, cuerpo pedunculado | Dos receptores de dopamina "detect the order of events to instruct opposing forms of synaptic and behavioral plasticity" | Olfato y dopamina |
+| Bell y otros 1997, [Nature](https://doi.org/10.1038/387278a0) | pez eléctrico | Plasticidad que depende del orden entre la entrada y la espiga, en una estructura parecida al cerebelo | Fue la fuente del cobro de F08, que no sirvió |
+
+**Lo que no hay.** Nadie mostró en la mosca contactos con recuerdos de distinto largo hacia las motoneuronas, ni que la ganancia del
+seguimiento se fije por sacudidas propias a nivel de sinapsis. Wolf y Heisenberg lo muestran en la conducta. Las ramas de F09 y el
+"toda la vida" de F10 son propuestas de esta línea.
+
+## Fuentes leídas el 1 de enero para lo que viene (cuerpo libre, ganancia, dormir)
+
+Solo el resumen de cada una, según PubMed. Las citas entre comillas son del resumen.
+
+| Fuente | Cita | Para qué | Qué va en contra o qué no dice |
+|---|---|---|---|
+| Bidaye y otros 2020, Neuron ([doi](https://doi.org/10.1016/j.neuron.2020.07.032)) | P9 "drives forward walking with ipsilateral turning ... and is necessary for a male to pursue a female" | Cómo se acerca la mosca a un objetivo | Es cortejo en machos. Muestra un contacto que mi regla no forma |
+| Hindmarsh Sten y otros 2021, Nature ([doi](https://doi.org/10.1038/s41586-021-03714-w)) | "The gain of LC10a visual projection neurons is selectively increased during courtship" | Quién pone la ganancia del seguimiento | Estado de cortejo; no habla de aprender la ganancia |
+| Kim, Fitzgerald y Maimon 2015, Nat Neurosci ([doi](https://doi.org/10.1038/nn.4083)) | Entradas motoras "with a sign and latency appropriate for suppressing each targeted cell's visual response to the turn" | Qué oye el cerebro de sus propios giros | Vuelo, y células de flujo óptico. Para las de objeto chico dicen que podría ser propiocepción |
+| Bushey, Tononi y Cirelli 2011, Science ([doi](https://doi.org/10.1126/science.1202839)) | "synapse size or number increases after a few hours of wake and decreases only if flies are allowed to sleep" | Qué achica el contacto | Tres circuitos del cerebro, no el cordón |
+| Gilestro, Tononi y Cirelli 2009, Science ([doi](https://doi.org/10.1126/science.1166673)) | "sleep was necessary for their decline" | Lo mismo, en proteínas de la sinapsis de todo el cerebro | Proteínas, no fuerza de contactos |
+| de Vivo y otros 2017, Science ([doi](https://doi.org/10.1126/science.aah5982)) | La sinapsis se achica "~18% after sleep", "sparing synapses that were large" | Cuánto y a cuáles | Ratón, corteza |
+| Tiriac, Del Rio-Bermudez y Blumberg 2014, Curr Biol ([doi](https://doi.org/10.1016/j.cub.2014.07.053)) | "twitches, although self-generated, are processed as if they are unexpected" | Por qué la sacudida enseña y el movimiento despierto no | Cría de rata |

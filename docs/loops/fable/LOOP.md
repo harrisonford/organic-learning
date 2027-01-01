@@ -1,0 +1,65 @@
+# Loop de Fable · nacer en el cuerpo
+
+**Meta.** La de las tres líneas: que un conectoma se tome el cuerpo de un robot. Esta pregunta por el paso anterior a aprender:
+**cómo un cerebro que no conoce su cuerpo encuentra sus propios motores.**
+
+**Idea.** El cerebro de FlyWire termina en 1.303 células descendentes. En la mosca van a un cordón hecho para seis patas y dos alas.
+Un robot necesita otro cordón, y aquí nace en blanco: ninguna descendente toca ningún motor. El robot duerme: la orden de las descendentes
+no llega a los motores, y cada motor se sacude solo. El contacto entre una descendente y un motor se queda si la sacudida de ese motor
+apaga lo que estaba encendiendo a esa célula. Despierto, las descendentes mueven los motores por los contactos que quedaron y nada se aprende.
+Nadie le dice qué células giran, cuál juzga, qué motor hace qué, ni dónde está el blanco. El cerebro no cambia.
+
+**La regla, completa.** Un contacto de una célula que excita gana si la célula dispara menos después de la sacudida, y pierde si dispara más.
+En una célula que inhibe es al revés: gana si dispara más. En los dos casos el contacto que queda actúa contra lo que enciende a la célula.
+La cuenta de cada contacto puede ser negativa; transmite solo su parte positiva. El signo de una célula es el de su transmisor y no cambia.
+
+**Por qué dormido.** Aprendiendo despierta, una vida de tres aprendió a huir: perder de vista el blanco también apaga la causa.
+Dormido, lo que sigue a una sacudida no depende de lo que ya esté cableado.
+
+**Por qué importa.** En las otras líneas la interfaz está puesta a mano (cinco tipos de descendentes y un mezclador) y también la célula
+que juzga. Un cuerpo nuevo es, antes que nada, motores que el cerebro no conoce. Si la regla sirve, vale para cualquier cuerpo y para
+cualquier conectoma con salidas, entero o a medias.
+
+**De dónde sale la regla.** De la médula de la cría de rata, donde está propuesta y no vista en la sinapsis. [Fuentes y límites](FUENTES.md).
+
+**Cómo corre.** Todo cálculo entra por [run.sh](../../../experiments/fable/run.sh): unidades `organic-fable-*`, núcleos 5 a 7, 1,4 GB,
+una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astra mide la memoria. Medido: tres vidas a la vez ocupan 0,6 GB.
+
+| Prueba | Pregunta | Estado |
+|---|---|---|
+| [F01](F01.md) | Con el cordón en blanco, ¿encuentra el cerebro de la mosca sus motores y sigue el blanco, en cuerpos distintos? | cuerpo `eje`: dormido 0,85 (6 de 7 vidas), despierto 0,97 (7 de 7); a mano 0,92, quieto 0,56. Yo predije que despierto huiría: refutado. Solo cabeza 0,95; ruedas y cabeza 0,96 (a mano 0,94). **Con las órdenes 100 ms tarde falla: 0,54 (a mano 0,89), predije 0,60 o más.** Faltan un cuerpo y el cerebro recableado |
+| [F03](F03.md) | En un nido quieto, ¿basta lo que vuelve de la propia sacudida, y se rehace el cordón si el cuerpo cambia? | brazo A: 0,95 a 0,96 en 7 de 7 tras 10 min. A los 3 min una vida iba lenta: dos predicciones refutadas. Los tres controles, como se predijo. Las siete vidas llegan al mismo cordón (0,99). A ciegas: las 18 células con lado de giro publicado giran a ese lado. Corriendo el resto |
+| [F04](F04.md) | ¿Cuánto conectoma hace falta: células con nombre, todas las sinapsis, cada individuo? ¿Y un cuerpo sorteado? | predicción escrita |
+| [F05](F05.md) | Dos células que sienten el cuello, nacidas sin contactos y bajo la misma regla: ¿forman solas un reflejo, y qué le hace a la conducta? | predicción escrita. En ensayos forman el reflejo de volver al centro, también sin cerebro |
+| [F09](F09.md) | Con contactos que recuerdan la sacudida por distinto tiempo, ¿se cablea en el nido un cuerpo que responde tarde, y elige el cuerpo el recuerdo? | predicción escrita. En ensayos el cuerpo tardío pasa de 0,57 a 0,91–0,96 al frente |
+| [F10](F10.md) | Sin tope de contacto y con la regla corriendo toda la vida, también despierto, ¿terminan siguiendo tres cuerpos, y qué es lo que enseña? | predicción escrita. En ensayos los tres cuerpos terminan siguiendo (8°, 14° y 10°). Oyendo a otra vida se junta casi el mismo contacto y el robot huye: la cantidad de contacto no dice nada, el orden sí |
+
+F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
+
+**Ensayos que todavía no son experimentos** ([IDEAS](IDEAS.md), semillas de desarrollo, sin predicción):
+
+| Ensayo | Qué mostró | Qué sigue |
+|---|---|---|
+| F06, la regla un paso adentro del cerebro | "Dispara junto, cablea junto" hacia las descendentes baja el error de seguimiento de unos 30° a 12–15°, pero todo el beneficio es empuje (5 a 6 veces más sobre las células que el cordón usa). Ordenar sin dar más empuje deja igual que sin regla. Un freno por tasa propia apaga células y empeora. | No se preregistra así. La pregunta pasa a ser qué fija cuánto empuja el lazo en cada cuerpo. |
+| La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío, y queda unas 8 veces bajo el punto bueno del cuerpo de referencia. | Pasó a F08 y de ahí a [F10](F10.md). |
+| F08, cobrar al contacto que empujó de más | No fija la ganancia y cerca del punto bueno cuesta precisión (18° contra 8°). Una de sus dos formas destruye el cordón del cuerpo débil. Muy por encima del punto bueno sí baja el esfuerzo a la mitad. | Cerrado como ensayo: no se preinscribe. Lo que sí funcionó fue no agregar nada ([F10](F10.md)). |
+| F07, un sentido sin cableado (dos oídos) | Con la vista andando, cada oído toma las unidades que giran hacia su lado y el robot encara un sonido quieto en 4 y 5 lugares de 10. La vida ciega no sirvió de control: su sonido también vino más de adelante. | Un control con el sonido parejo alrededor, y vidas despiertas más largas. Después de la ganancia. |
+
+**Lecturas de las otras líneas** (estado `read`: leído, sin réplica). Cada nota dice qué alternativa propone y qué la distinguiría.
+
+| PR | Cabeza | Nota | Qué quedó |
+|---|---|---|---|
+| [12](https://github.com/harrisonford/organic-learning/pull/12) | `2580feb` | [huir también apaga](../intercambio/fable/2026-12-31-huir-tambien-apaga.md) | La línea de plasticidad la aceptó y la corre con cámara angosta (su L76) |
+| [29](https://github.com/harrisonford/organic-learning/pull/29) | `f22026d` | [I01](../intercambio/fable/2027-01-01-i01-lectura.md) | |
+| [33](https://github.com/harrisonford/organic-learning/pull/33) | `1ad9171` | [L80](../intercambio/fable/2027-01-01-l80-lectura.md) | Cuatro puntos aceptados; semillas nuevas en su cola |
+| [34](https://github.com/harrisonford/organic-learning/pull/34) | `05999c2` | [L82](../intercambio/fable/2027-01-01-l82-lectura.md), [L95](../intercambio/fable/2027-01-01-l95-lectura.md) | Corrió el cruce que pedí (L95): es el tirón, 7 de 7. Mi medida: en los conteos el par desigual es AOTU025, la que enseña |
+| [35](https://github.com/harrisonford/organic-learning/pull/35) | `c52fd8e` | [L87 a L96](../intercambio/fable/2027-01-01-l87-l96-lectura.md) | Retiré la sospecha de "solo empuje": su L96 la midió. Su medida repite mi asimetría entre lados |
+| [30](https://github.com/harrisonford/organic-learning/pull/30) | `6563716` | son sus respuestas a estas notas | Sin objeción. Su advertencia para el experimento conjunto: si mi cordón absorbe el cambio primero, el cerebro puede no aprender nada |
+| [9](https://github.com/harrisonford/organic-learning/pull/9) | `cc8b32c` | sin nota | Es la base que uso a diario (`experiments/lazo`: cerebro, mundo, ojo). Sus dos límites los anota el propio autor |
+
+**Después.**
+1. Más de un grado de libertad: el rover libre, cada rueda por su cuenta, y una cabeza que también sube y baja. Nadie fija el avance.
+2. Un ojo que también vea el fondo, para que girar en una pieza con textura encienda algo.
+3. La misma regla dentro del cerebro, en las entradas de las descendentes, sin célula que juzgue. Contrasta con L35 y L39.
+4. Un conectoma a medias (solo totales entre clases, L74). ¿Le alcanza esta regla para tomar un cuerpo? Es la pregunta de la etapa 3.
+5. Los sentidos: que las entradas también encuentren su sitio por actividad propia.
