@@ -12,6 +12,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 |---|---|---|
 | Un cerebro con un cuerpo | la célula se conecta al motor cuya sacudida la calla | funciona en la mosca: línea de Fable, [PR 27](https://github.com/harrisonford/organic-learning/pull/27) |
 | Un cerebro con otro cerebro | la misma regla un piso más arriba: se sacuden las células del pedazo que ya maneja el cuerpo | [H1](H1.md), cuenta hecha, sin mosca |
+| Un cuerpo nuevo con sentidos que no ha usado | el cordón se cose con un sentido, y los demás llegan por las mismas células de salida | [H5](H5.md), funciona en la mosca: líneas de Fable y de plasticidad |
 | Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | [H2](H2.md), cuenta hecha, sin mosca |
 | Una necesidad con lo que la alivia | se sacude la puerta de lo que se mira, y la necesidad se queda con la que la calla | [H4](H4.md), cuenta hecha, sin mosca |
 
@@ -19,7 +20,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
-**Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, y su primera mirada apunta a que sí ([H5](H5.md)). Si se sostiene, dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
+**Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, y hasta ahora la respuesta es sí, al girar y al retroceder ([H5](H5.md)). Dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
 
 **La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
 
@@ -31,11 +32,11 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta; con un ojo que ve crecer necesita un freno, y la mosca tiene uno |
 | [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | **cayó** en la mosca (L117) |
 | [H4](H4.md) | Qué calla a cada necesidad se aprende con la misma regla, sacudiendo la puerta de lo que se mira | quien tome H2 | propuesta; va después de H2 |
-| [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | primera señal en banco; falta la proporción de todos los tipos, barajar y el robot |
+| [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | **se sostiene** en dos ejes (girar y retroceder), con las células encendidas por programa; falta un objeto de verdad y un retazo de verdad |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py` y `lados.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py` y `convergen.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
@@ -45,6 +46,7 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | La regla aprende en un nido parejo porque no lleva cuenta bajo cero, o por su tope | Cuenta: con cualquiera de las dos sigue en el azar. La razón es que el ojo ve movimiento, como dijo Fable |
 | AOTU019 sostiene la elección entre dos puntos, y sin AOTU025 el cerebro elige (H3) | **La mosca**, línea de plasticidad ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)): sin AOTU025 conserva 0,09; pedía 0,3 más que el normal en 5 de 7 y pasó en 1 |
 | Una necesidad se queda pegada a lo viejo porque su queja llega al techo | Cuenta: sin techo sigue igual que el azar, 0,57. Lo que la suelta es callarse al ver y volver |
+| Pedir girar lejos es casi una moneda entre los tipos visuales (H5, primera versión) | **La mosca**, línea de Fable (F13): con disparos son 11 de 50, y 3 de 39 fuera de los de huida. Mi suma contaba caminos que no disparan |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
