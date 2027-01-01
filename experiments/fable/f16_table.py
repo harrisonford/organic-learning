@@ -1,0 +1,47 @@
+"""F16: what its predictions ask for, read from the lives in out/fable/f11/NAME and the bench kept in out/fable/sentidos/tacto.npz.
+python -m experiments.fable.f16_table f16"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+FLEES = ("LPLC2", "LC6", "LC16", "LC15", "LC22", "LC12", "LC4", "LPLC1")
+YES, NO = ("LC16", "LC22", "LC6"), ("LPLC2", "LC4", "LC25")
+ALL = ("LC16", "LC22", "LC6", "LC15", "LC11", "LC12", "LC10d", "LC10a", "LC21", "LC17", "LPLC1", "LC9", "LC4", "LPLC2", "LC25")
+
+
+def rank(x):
+    return np.argsort(np.argsort(x)).astype(float)
+
+
+if __name__ == "__main__":
+    lives = [json.loads(p.read_text()) for p in Path("out/fable/f11", sys.argv[1]).glob("*.json")]
+    arm = lambda j: "no brain, touch" if not j["brain"] else ("touch" if j.get("touch") else "no touch")
+    by = {(arm(j), j["seed"]): j for j in lives}
+    for a in ("touch", "no touch", "no brain, touch"):
+        for seed in sorted(s for (x, s) in by if x == a):
+            j = by[a, seed]
+            e, lt, ft = j.get("exam"), j.get("light", {}), j.get("felt", {})
+            print(f"{a:15s} seed {seed} | wired {j['wired']} | front at the wall {ft.get('share')} of the nest, begins {ft.get('begins')} times, turned {ft.get('turned')} deg/s"
+                  + "".join(f" | {k}: contact {j[k]['contact']}, on the units that pull back {j[k]['back']}" for k in ("mdn", "feel") if k in j))
+            if "wall" in j:
+                print("    pushed to the wall, left 3 s: " + "; ".join(f"back {r['back'] * 100:+.1f} cm, touching at the end {r['touching']:.1f}" if r["reached"] else "never reached" for r in j["wall"]))
+            if e:
+                print(f"    exam: front {e['front']:.2f}, error {e['err']:.0f} deg")
+            if lt:
+                print("    both sides lit 1 s, cm forward: " + ", ".join(f"{t} {lt[t + ' both']['forward'] * 100:+.1f}" for t in ALL if t + " both" in lt))
+                turn = {t: (lt[t + " left"]["turn"] - lt[t + " right"]["turn"]) / 2 for t in FLEES + ("LC10a", "LC10d")}
+                print(f"    one side lit: of the 8 that flee, away (under -2 deg) {sum(turn[t] < -2 for t in FLEES)} | LC10a {turn['LC10a']:+.0f}, LC10d {turn['LC10d']:+.0f} deg")
+    seeds = sorted(s for (x, s) in by if x == "touch" and ("no touch", s) in by and "light" in by[x, s] and "light" in by["no touch", s])
+    if seeds:
+        z = np.load("out/fable/sentidos/tacto.npz")
+        t, share = z["touch"], {}
+        for k, r in zip(z["types"], z["rate"]):
+            share[str(k)] = float(t @ r / (t @ t))
+        extra = {k: [(by["touch", s]["light"][k + " both"]["forward"] - by["no touch", s]["light"][k + " both"]["forward"]) * 100 for s in seeds] for k in ALL}
+        print(f"\ncm the robot with touch goes back beyond the one without, both sides lit (negative = farther back), seeds {seeds}; and the share of the touch's answer the type fires in the bench")
+        for k in ALL:
+            print(f"    {k:6s} share {share[k]:.2f} | " + " · ".join(f"{x:+.1f}" for x in extra[k]) + ("   <- predicted to go back" if k in YES else "   <- predicted not to" if k in NO else ""))
+        a, b = rank([share[k] for k in ALL]), rank([-np.mean(extra[k]) for k in ALL])
+        print(f"rank correlation over the {len(ALL)} types between the bench's share and how much farther back it goes: {np.corrcoef(a, b)[0, 1]:+.2f}")

@@ -43,6 +43,7 @@ from .f01 import BODY, EXAM, G, body, hand, ready
 from .f03 import Shared, still
 from .f06 import own          # f06 also adds the body `flojo`
 from .f10 import order
+from .tacto import CELLS, RATE, Pen
 
 OUT = Path("out/fable/f11")
 
@@ -103,6 +104,7 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
     f, lc, dn, lo = G["fly"], G["lc"], G["dn"], G.get("lo")
     eye, rate, rover, base = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), np.zeros(2), b.model.body("rover").id, np.zeros(2)
     grows = None if lo is None else Loom(G["az"][lo], G["el"][lo], f.side[lo] == "left")      # the second given eye (F15)
+    feel, pen = G.get("feel"), hasattr(b, "touch")                                            # the touch at the front, in a pen (F16)
     err, cmd, gaze, dist, pos = [], [], [], [], []
     still = None if still is None else np.broadcast_to(still, (len(dots), 2))      # a second dot: one place, or a place for every step
     for i, p in enumerate(dots):
@@ -118,6 +120,10 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
             cells, hz = np.r_[cells, lo], np.r_[hz, grows(lum) * 100.]
         if lit is not None and lit[2] <= i < lit[3]:
             cells, hz = np.r_[cells, lit[0]], np.r_[hz, np.full(len(lit[0]), lit[1])]
+        if pen:
+            at = b.touch()
+            if feel is not None:
+                cells, hz = np.r_[cells, feel], np.r_[hz, np.full(len(feel), RATE * at)]
         n = brain.run(STEP * 1e3, cells, hz)
         c = b.hand(hand(n, rate)) if arm == "mano" else b.act(cord.step(n[dn], learn, twitch, None, drive))
         here = b.d.xpos[rover][:2].copy()
@@ -191,6 +197,36 @@ def probes(brain, name, cord, arm):
     return out
 
 
+def wall(brain, cord, free=3., most=2.):
+    """a bench control pushes the robot ahead until its front is at the pen's wall (both wheels forward by programme, half command); from then
+    it is left to itself, awake, for `free` s. From three headings, with no dot. back: m the front ends farther from the wall than when it
+    touched. touching: share of the last half second with the front at the wall."""
+    f, lc, dn, feel, out = G["fly"], G["lc"], G["dn"], G.get("feel"), []
+    for turn in (0., 120., 240.):
+        fresh(brain, cord)
+        b = Pen(**({"kind": "libre"} | BODY["libre"]), turn=turn)
+        b.d.mocap_pos[0] = [0, 0, -5.]
+        eye, t0, gaps = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), None, []
+        for i in range(round((most + free) / STEP)):
+            at = b.touch()
+            cells, hz = lc, eye(b.look()) * 100.
+            if feel is not None:
+                cells, hz = np.r_[cells, feel], np.r_[hz, np.full(len(feel), RATE * at)]
+            u = cord.step(brain.run(STEP * 1e3, cells, hz)[dn], False, False, None, True)
+            if t0 is None and at:
+                t0 = i
+            if t0 is None:
+                b.act([.5, 0, .5, 0])
+                continue
+            gaps.append(b.gap())
+            b.act(u)
+            if i - t0 >= round(free / STEP):
+                break
+        out.append(dict(turn=turn, reached=t0 is not None, back=round(float(gaps[-1] - gaps[0]), 3) if gaps else None, most=round(float(max(gaps) - gaps[0]), 3) if gaps else None,
+                        touching=round(float(np.mean(b.felt[-25:])), 2)))
+    return out
+
+
 def past(brain, name, cord, arm, paths=EXAM[:3]):
     out = []
     for seed, speed in paths:
@@ -240,24 +276,30 @@ def brief(rows):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two", eyes=1, near=0) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two", eyes=1, near=0, pen=0, touch=0) | job
     seed, arm = j["seed"], j["arm"]
+    if j["touch"]:                                               # the cells that carry the touch at the front (F16)
+        G["feel"] = np.flatnonzero((G["fly"].type == CELLS) & np.isin(G["fly"].side, ("left", "right")))
     if j["eyes"] == 2:                                           # each life is its own process: nothing else sees these
         lo = np.flatnonzero(G["fly"].type == "LPLC2")
         G["lo"] = lo[~np.isnan(G["az"][lo])]
     if not j["brain"]:
-        G["dn"] = np.r_[G["lc"], G["lo"]] if j["eyes"] == 2 else G["lc"]
+        G["dn"] = np.r_[G["lc"], G["lo"] if j["eyes"] == 2 else [], G["feel"] if j["touch"] else []].astype(int)
     dn, bd = G["dn"], body(j["body"])
     brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
     cord = None if arm == "mano" else Shared(len(dn), bd.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
-    name = f"{arm}{'' if j['brain'] else '-ojo'}{'-2' if j['eyes'] == 2 else ''}_{j['body']}_{seed}"
+    name = f"{arm}{'' if j['brain'] else '-ojo'}{'-2' if j['eyes'] == 2 else ''}{'-corral' if j['pen'] else ''}{'-tacto' if j['touch'] else ''}_{j['body']}_{seed}"
     if arm == "sueno" and j["cord"]:
         cord.s = np.load(OUT / j["cord"] / f"{name}.npz")["s"]
     elif arm == "sueno":
         path = still(5000 + seed, j["minutes"] * 60)
-        err, cmd, gaze, dist, pos = live(brain, bd, cord, circle(path, nearby(path, 7000 + seed) if j["near"] else DIST), True, True, drive=False, anchor=True)
+        nest = Pen(**({"kind": j["body"]} | BODY[j["body"]])) if j["pen"] else bd
+        err, cmd, gaze, dist, pos = live(brain, nest, cord, circle(path, nearby(path, 7000 + seed) if j["near"] else DIST), True, True, drive=False, anchor=True)
         fwd = moved(gaze, pos)
+        if j["pen"]:
+            on = np.array(nest.felt)
+            j["felt"] = dict(share=round(float(on.mean()), 3), begins=int((np.diff(on) > 0).sum()), turned=round(float(np.abs(wrap(np.diff(gaze))).sum() / len(gaze) / STEP), 1))
         j["nest"] = dict(walked=round(float(np.abs(fwd).sum()), 2), forward=round(float(fwd.sum()), 2), away=round(float(np.hypot(*(pos[-1] - pos[0]))), 2),
                          dist=[round(float(x), 2) for x in np.percentile(dist, [5, 50, 95])])
     if arm == "sueno":
@@ -268,6 +310,11 @@ def life(job):
         if bd.units == 4 and j["eyes"] == 2 and j["brain"]:        # the same share among the cells that fire when both sides of LPLC2 do (kept by the bench)
             r = np.load("out/fable/sentidos/ambos.npz")["rate"][0]
             j["back_grows"] = round(float((w[1] + w[3]) @ r / max(w.sum(0) @ r, 1e-12)), 3)
+        if bd.units == 4 and (j["pen"] or j["touch"]):           # where the contact of the backward-walking cells lies, and of the touch cells if the cord hears them
+            for key, m in (("mdn", G["fly"].type[dn] == "MDN"), ("feel", G["fly"].type[dn] == CELLS)):
+                if m.any():
+                    j[key] = dict(contact=round(float(w[:, m].sum()), 3), back=round(float((w[1] + w[3])[m].sum() / max(w[:, m].sum(), 1e-12)), 3),
+                                  units=[round(float(x), 3) for x in w[:, m].sum(1)])
         np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
     old = OUT / j["name"] / f"{name}.json"
     if j["cord"] and old.exists():                               # exams added to a life that is already there
@@ -286,6 +333,8 @@ def life(job):
         j["two"] = {k: round(float(np.mean([r[k] for r in j["two_rows"]])), 3) for k in j["two_rows"][0] if k not in ("path", "speed")}
     if "luz" in do:
         j["light"] = light(brain, j["body"], cord, arm)
+    if "muro" in do and cord is not None:
+        j["wall"] = wall(brain, cord)
     old.write_text(json.dumps(j))
     return j
 
@@ -307,6 +356,12 @@ def show(j):
              f"stays with the same one {t['held']:.1f} s | within 30 deg: {t['either30']:.2f}, stays {t['held30']:.1f} s | turned {t['turned']:.0f} deg/s" if t else "")
           + "".join(f"\n      the dot {k}: went forward {v['forward']:+.2f} m, dot ends at {v['dist_end']:.2f} m, error {v['err']:.0f} deg, second by second {v['forward_by_second']}"
                     for k, v in j.get("probe", {}).items()), flush=True)
+    if "felt" in j:
+        print(f"      in the pen{' WITH TOUCH' if j.get('touch') else ''}: front at the wall {j['felt']['share']:.2f} of the nest, begins {j['felt']['begins']} times, turned {j['felt']['turned']:.0f} deg/s"
+              + "".join(f" | {k}: contact {j[k]['contact']}, on the units that pull back {j[k]['back']}, by unit {j[k]['units']}" for k in ("mdn", "feel") if k in j), flush=True)
+    if "wall" in j:
+        print("      pushed to the wall, then left to itself 3 s: " + "; ".join(f"went back {r['back'] * 100:+.1f} cm (at most {r['most'] * 100:+.1f}), touching at the end {r['touching']:.1f}" if r["reached"] else "never reached"
+                                                                       for r in j["wall"]), flush=True)
     lt = j.get("light")
     if lt:
         print("      lit for 1 s at 100 Hz, no dot | gaze turned towards the lit side, deg: mean of the two sides (left lit, right lit) | both sides lit: turn, m forward")
