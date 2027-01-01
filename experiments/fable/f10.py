@@ -12,6 +12,8 @@ Arms:
   vida     the cord of F03 with no limit: NEST minutes asleep, then AWAKE minutes following the dot, twitching and learning all along
   tope     the same life with the limit of F03
   ramas    vida with the four branches of F09 on each contact
+  suelta   vida, but awake nothing of what the brain says reaches the motors: the robot only twitches while the dot goes by. No reflex
+           acts, so nothing can cancel what a twitch causes
   ajena    vida, but awake the rule hears the descending cells of another life in the same body, a `vida` run with keep=1:
            the next seed of the list, or other=SEED
 
@@ -75,7 +77,7 @@ def life(job):
     heard = np.load(OUT / j["name"] / f"vida_{j['body']}_{int(j['other'])}.npy", mmap_mode="r") if arm == "ajena" else None
     keep = (Tape(OUT / j["name"] / f"{name}.npy", len(path), len(dn)), Tape(OUT / j["name"] / f"{name}_twitch.npy", len(path), bd.units)) if j["keep"] else None
     for k in range(0, len(path), per):
-        err, cmd, _ = live(brain, bd, cord, path[k:k + per], True, True, None if heard is None else heard[k:k + per], keep=keep)
+        err, cmd, _ = live(brain, bd, cord, path[k:k + per], True, True, None if heard is None else heard[k:k + per], keep=keep, drive=arm != "suelta")
         e = np.abs(err)
         j["along"].append(dict(front=round(float((e < 60).mean()), 3), err=round(float(np.median(e)), 1), effort=round(float(np.abs(cmd / bd.top).mean()), 3),
                                contact=contact()))
