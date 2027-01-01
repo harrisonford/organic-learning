@@ -7,6 +7,8 @@ cell of the head. For each, which of the 1,303 output cells answer. Kept in out/
 
 python -m experiments.fable.suben            fire them all (some 20 minutes on one core)
 python -m experiments.fable.suben read       the tables
+python -m experiments.fable.suben lado       the same lines with the left side alone, then the right alone: out/fable/sentidos/suben_lado.npz
+                                             (rate[line, side, output cell]; asked for by the ideas line, to test a prediction of theirs)
 """
 import sys
 
@@ -32,6 +34,17 @@ def lines(f):
 
 
 if __name__ == "__main__":
+    if "lado" in sys.argv:
+        from .f01 import G, ready
+        from .f06 import own
+        from .sentidos import fire
+        ready([0])
+        f, dn = G["fly"], G["dn"]
+        brain, todo = own(G["net"][0], 3001), lines(f)
+        rate = np.array([[fire(brain, c[f.side[c] == s], 100., dn, seconds=2.) for s in ("left", "right")] for c in todo.values()], "f4")
+        np.savez_compressed(OUT.replace("suben", "suben_lado"), names=np.array(list(todo)), cells=np.array([[int((f.side[c] == s).sum()) for s in ("left", "right")] for c in todo.values()]),
+                            kind=np.array([f.kind[c[0]] for c in todo.values()]), rate=rate, dn=dn, side=f.side[dn])
+        sys.exit(print("kept", rate.shape))
     if "read" not in sys.argv:
         from .f01 import G, ready
         from .f06 import own
