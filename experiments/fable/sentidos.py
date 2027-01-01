@@ -6,6 +6,7 @@ The turn is given in units of what the LC10a of one side ask for at 20 Hz throug
 python -m experiments.fable.sentidos CORD.npz [CORD.npz ...]
 python -m experiments.fable.sentidos visual CORD.npz [CORD.npz ...]     every visual projection type with 20 or more cells a side, at 100 Hz"""
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -56,8 +57,9 @@ if __name__ == "__main__":
     cords = [np.maximum(np.load(p)["s"], 0) for p in paths]
     turn = lambda r: [float(WAY @ (w @ (r * sign / FULL))) for w in cords]
     side = {s: f.side == s for s in ("left", "right")}
-    pops, rates, tally = (visual(f), (100.,), {}) if wide else (groups(f), RATES, {})
-    ref = {s: turn(fire(brain, np.flatnonzero(pops["LC10a"] & side[s]), 20., dn)) for s in side}
+    pops, rates, tally, kept = (visual(f), (100.,), {}, {}) if wide else (groups(f), RATES, {}, {})
+    kept["unit"] = [fire(brain, np.flatnonzero(pops["LC10a"] & side[s]), 20., dn) for s in side]
+    ref = {s: turn(r) for s, r in zip(side, kept["unit"])}
     unit = [(ref["left"][k] - ref["right"][k]) / 2 for k in range(len(cords))]
     print("cords:", paths, "\nLC10a of one side at 20 Hz asks, left then right:", [[round(x, 3) for x in ref[s]] for s in side], "| the unit:", [round(u, 3) for u in unit])
     print("population | cells left, right | Hz | turn towards the side that fires, each cord: left side fires; right side fires | descending cells firing, Hz: same side, other side (left fires; right fires)")
@@ -66,6 +68,7 @@ if __name__ == "__main__":
             row, fired = [], []
             for s, towards in (("left", 1), ("right", -1)):
                 r = fire(brain, np.flatnonzero(mask & side[s]), hz, dn)
+                kept.setdefault("rate", []).append(r)
                 row.append([round(towards * t / u, 2) for t, u in zip(turn(r), unit)])
                 same, other = side[s][dn], side["right" if s == "left" else "left"][dn]
                 fired.append((round(float(r[same].mean()), 2), round(float(r[other].mean()), 2)))
@@ -73,3 +76,6 @@ if __name__ == "__main__":
             tally.setdefault(verdict(row), []).append(str(name))
     if wide:
         print({k: (len(v), v) for k, v in tally.items()})
+        (OUT := Path("out/fable/sentidos")).mkdir(parents=True, exist_ok=True)       # what the descending cells fire, to read other cords without firing again
+        np.savez_compressed(OUT / "visual", types=np.array(list(pops)), rate=np.array(kept["rate"], "f4").reshape(len(pops), 2, -1),
+                            unit=np.array(kept["unit"], "f4"), sign=sign, dn=dn)
