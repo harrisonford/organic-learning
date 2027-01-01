@@ -33,7 +33,7 @@ from experiments.lazo.brain import SLOTS, Spikes
 from experiments.lazo.world import STEP, Motion
 
 from .cordon import FAST, FULL, ROOM, USUAL
-from .f01 import EXAM, G, body, exam, ready
+from .f01 import BODY, EXAM, G, body, exam, ready
 from .f03 import Shared, front, still
 
 OUT = Path("out/fable/f06")
@@ -58,6 +58,9 @@ def scramble(brain, dn, seed):
         q = k[np.sign(brain.w[k]) == s]
         brain.dst[q] = brain.dst[q][rng.permutation(len(q))]
     return len(k)
+
+
+BODY.update(flojo=dict(kind="eje", strength=(.3, .3)))          # for trials: both wheels at a third of their strength
 
 
 class Inputs:
@@ -182,11 +185,12 @@ def sides(inputs, weight):
 
 
 def life(job):
-    j = dict(minutes=10., at="2,5", eta=.5) | job
+    j = dict(minutes=10., at="2,5", eta=.5, room=ROOM) | job
     dn, seed = G["dn"], j["seed"]
     brain = own(G["net"][0], 3000 + seed)
     j["moved_at_birth"] = scramble(brain, dn, 7000 + seed) if j["wiring"] == "revuelto" else 0
-    cord = Shared(len(dn), body(j["body"]).units, G["sign"][dn], 3000 + seed, j["eta"])
+    j["cap"] = j.pop("room")                                     # the room a unit is given; j["room"] below is what it ends up using
+    cord = Shared(len(dn), body(j["body"]).units, G["sign"][dn], 3000 + seed, j["eta"], j["cap"])
     inputs = Inputs(brain, dn, -j["eta"] if j["rule"] == "alreves" else j["eta"], j["rule"] == "hebb-todo", j["rule"] == "casa", j["rule"] == "parejo")
     if j["rule"] == "ganancia":
         brain.w[inputs.k] *= np.float32(j["gain"])
@@ -212,7 +216,7 @@ def life(job):
     j["sides"] = sides(inputs, cord.w.sum(0))                                                        # at birth, at the end
     j["rooms"] = [round(float(x), 3) for x in np.quantile(inputs.room, [0, .1, .5])] + [int((inputs.room < ROOM * .99).sum())]
     j["drive"] = [round(inputs.drive(), 3), round(inputs.drive(cord.w.sum(0)), 3)]                    # all descending cells; those on the cord
-    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}"
+    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}" + (f"_room{j['cap']:g}" if j["cap"] != ROOM else "")
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(OUT / j["name"] / name, s=cord.s, spikes=np.array(keep if keep else [], "u1"), dn=dn, v=inputs.v.astype("f4"),
                         born=inputs.born.astype("f4"), to=inputs.d.astype("i2"), source=inputs.cells[inputs.x].astype("i4"), rate=rate.astype("f4"),
@@ -229,7 +233,7 @@ def parse(name, spec):
 
 
 def show(j):
-    print(f"{j['wiring']:8s} {j['rule']:9s} {j['body']:6s} seed {j['seed']:3d}  front {j['front']:.2f} unseen {j['front_unseen']:.2f} | by minutes asleep {j['along']} | "
+    print(f"{j['wiring']:8s} {j['rule']:9s} {j['body']:6s} room {j['cap']:g} seed {j['seed']:3d}  front {j['front']:.2f} unseen {j['front_unseen']:.2f} | by minutes asleep {j['along']} | "
           f"inputs: {j['changed']:.2f} of the strength moved, one-sidedness at birth and at the end {j['sides']} | descending cells above 0.2 Hz asleep "
           f"{j['firing']}, mean {j['rate']} Hz, wired {j['wired']} | room used {j['room']} | descending cells' own room: least, tenth, median, how many gave up some {j['rooms']}"
           f" | drive over what the birth contacts would bring: all cells, those on the cord {j['drive']} | ahead {j['ahead']:.2f}, error {j['err']:.0f} deg, effort {j['effort']:.2f}", flush=True)

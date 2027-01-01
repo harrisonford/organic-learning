@@ -37,6 +37,44 @@ se dirá. Primera vista, una vida de ensayo con el cerebro entero: 0,98 al frent
 - Que una célula regule la suma de lo que recibe, cada sinapsis en proporción a su tamaño: Turrigiano y otros 1998,
   [Nature](https://doi.org/10.1038/36103). Allá la suma sigue a cuánto dispara la célula; aquí queda fija desde que nace, que es menos.
 
+### Ensayo largo: lo que la regla 2 da es empuje, no orden (1 de enero, 04:40)
+
+Vidas de 10 minutos dormidas en el nido, cuerpo `eje`, semillas de ensayo 1 y 2. "Revuelto": cada célula que no es descendente conserva
+cuántos contactos hace sobre descendentes y con qué fuerza, y se sortea a cuáles. Examen: las tres rutas de siempre. Error: mediana del
+ángulo entre la mirada y el punto. Empuje: lo que los contactos traen al final sobre lo que traerían los de nacimiento, con cada célula
+disparando como disparó en la vida; la segunda cifra cuenta solo las descendentes que el cordón usa.
+
+| Cerebro | Regla adentro | Semilla | Al frente (60°) | A menos de 30° | Error | Empuje, todas · las del cordón |
+|---|---|---|---|---|---|---|
+| revuelto | ninguna (solo el cordón) | 1 · 2 | 0,92 · 0,89 | 0,53 · 0,47 | 29° · 32° | 1 · 1 |
+| revuelto | Hebb | 1 · 2 | 0,98 · 0,98 | 0,86 · 0,72 | 12° · 15° | 1,45 · 5,0 y 1,60 · 5,9 |
+| revuelto | Hebb sin más empuje (`parejo`) | 1 · 2 | 0,93 · 0,88 | 0,56 · 0,48 | 27° · 31° | 0,84 · 0,99 y 0,82 · 1,00 |
+| revuelto | ninguna, contactos 1,3 y 1,7 veces más fuertes | 1 · 2 | 0,95 · 0,92 | 0,56 · 0,57 | 27° · 26° | |
+| entero | Hebb | 1 | 0,99 | 0,82 | 18° | 1,67 · 5,4 |
+| entero | Hebb sin más empuje | 1 | 0,95 | 0,61 | 21° | 0,72 · 0,98 |
+
+`parejo` es la misma regla con un tope: una descendente nunca recibe más empuje que el que le traerían sus contactos de nacimiento. Ordena
+igual (los contactos de cada descendente pasan de venir de los dos lados de la cabeza a venir de uno: 0,13 a 0,49), y no sirve de nada: queda
+como el cordón solo.
+
+**Lectura.** En este cuerpo la mosca sigue la velocidad del punto y se queda atrás unos 30°. Lo que Hebb arregla es eso, y lo arregla
+empujando cinco veces más a las descendentes que el cordón usa. No es que el cerebro revuelto se ordene. Subir todos los contactos por igual
+1,7 veces ayuda poco: el empuje tiene que caer en esas células. Dos cosas en contra de la regla tal como está: no tiene freno (con el cerebro
+entero las descendentes pasan de 0,02 a 0,6 Hz dormidas en 10 minutos) y el freno que probé antes, que cada célula vuelva a cuánto disparaba
+en su primer minuto, apaga las células que casi no disparaban y deja peor que sin regla (0,53 a 0,64 al frente contra 0,83, semilla 1).
+
+**Lo que cambia.** La pregunta ya no es cómo se ordena el mapa, es qué fija cuánto empuja el lazo en cada cuerpo. Hoy es un número mío
+(lo que cabe en una unidad motora, 2). Un cuerpo débil pide más y uno fuerte o lento pide menos. La mosca lo mide: en vuelo sujeto compara
+sus pulsos de giro con lo que ve moverse y "adjusts its internal gain so as to keep the total gain constant" (Wolf y Heisenberg 1990,
+[J Comp Physiol A](https://doi.org/10.1007/BF00188119), según PubMed, resumen). En la larva de pez cebra hay células que llevan esa
+cuenta: las de serotonina del rafe responden "phasically to swim-induced visual motion, but little to motion that is not self-generated" y
+su actividad sostenida "stores the learned efficacy of motor commands and adapts future locomotor drive for tens of seconds" (Kawashima y
+otros 2016, [Cell](https://doi.org/10.1016/j.cell.2016.09.055), según PubMed, resumen; antes Ahrens y otros 2012,
+[Nature](https://doi.org/10.1038/nature11057)). Lo contrario no sirve aquí: una motoneurona de mosca que recibe más se vuelve menos
+excitable (Baines y otros 2001, [J Neurosci](https://doi.org/10.1523/JNEUROSCI.21-05-01523.2001); Mee y otros 2004,
+[J Neurosci](https://doi.org/10.1523/JNEUROSCI.2282-04.2004), según PubMed, resúmenes), y en un cuerpo débil el error dura más, llega más
+empuje y esa regla bajaría la fuerza justo donde falta.
+
 ## Un sentido que la mosca no tiene cableado: oír (idea, 1 de enero, sin correr nada)
 
 El robot puede tener oídos y el conectoma no trae nada para ellos. F05 muestra en ensayos que dos células que sienten el cuello entran al
