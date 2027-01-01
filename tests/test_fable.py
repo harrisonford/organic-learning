@@ -295,3 +295,74 @@ def test_an_ear_finds_nothing_when_the_sound_comes_from_all_around():
     """a cell that says where something is goes up and comes down again around the circle: a small turn gives evidence both ways"""
     ahead, around = ears(1, 90), ears(1, 180)
     assert abs((around[0, 0] + around[1, 1]) - (around[1, 0] + around[0, 1])) < .34 * (ahead[0, 0] + ahead[1, 1])
+
+
+# F08, trial code: how hard to push, and when to look back after a twitch
+from experiments.fable.f08 import Edge  # noqa: E402
+
+
+def test_with_one_kind_of_cell_and_no_bill_the_trial_cord_is_the_cord_of_f03():
+    rng, sign = np.random.default_rng(0), np.where(np.arange(40) % 7 == 0, -1., 1.)
+    old, new = Shared(40, 4, sign, 5, .5, 1e9), Edge(40, 4, sign, 5, .5, 1e9)
+    for t in range(2000):
+        spikes = rng.poisson(.3, 40) * (rng.random(40) < .2)
+        a, b = old.step(spikes, True, True, None, t > 1000), new.step(spikes, True, True, None, t > 1000)
+        assert np.allclose(a, b, atol=1e-12)
+    assert np.allclose(old.s, new.s, atol=1e-12) and old.w.sum() > .1
+
+
+def acts(first, then, gap, bill=1, known=None):
+    """two units. Cells 0 to 2 drive unit 0, cells 3 to 5 drive unit 1. Every 0.8 s cells `first` fire for 0.1 s and, `gap` steps after
+    they start, cells `then` fire for 0.1 s."""
+    cord = Edge(6, 2, np.ones(6), 1, .5, 1e9)
+    cord.s[0, :3], cord.s[1, 3:], cord.bill = 4., 4., bill
+    if known is not None:
+        cord.known[:] = known
+    for t in range(400):
+        spikes, k = np.zeros(6), t % 40
+        spikes[first] = k < 5
+        spikes[then] += gap <= k < gap + 5
+        cord.step(spikes, True, False, None, True)
+    return cord
+
+
+def test_an_act_that_goes_too_far_is_paid_by_the_contacts_that_drove_it():
+    cord = acts(slice(0, 3), slice(3, 6), 6)                     # unit 0 acts, and right after the cells of the other side fire
+    assert cord.w[0].sum() < 11.7 and np.allclose(cord.w[0, :3], cord.w[0, 0]) and cord.w[0, 3:].sum() == 0
+    assert cord.w[1].sum() > 11.99                               # unit 1 was driven after, by its own cells: nobody bills it
+
+
+def test_cells_that_go_on_firing_or_fire_much_later_bill_nobody():
+    cord = acts(slice(0, 3), slice(3, 6), 25)
+    assert cord.w.sum(1).min() > 11.95
+    cord = acts(slice(0, 3), slice(0, 3), 5)                     # its own drivers go on: the unit is weak, not wrong
+    assert cord.w.sum(1).min() > 11.99
+
+
+def test_without_being_driven_nobody_pays():
+    cord = Edge(6, 2, np.ones(6), 1, .5, 1e9)
+    cord.s[0, :3], cord.s[1, 3:], cord.bill = 4., 4., 1
+    for t in range(400):
+        cord.step((np.arange(6) >= 3) * (t % 40 < 5), True, False, None, False)      # asleep: the drive does not reach the units
+    assert cord.paid.sum() == 0
+
+
+def test_a_cell_bills_the_unit_whose_twitches_fire_it_when_told_so():
+    known = np.zeros((2, 6))
+    known[0, 3:], known[1, :3] = 1., 1.                          # unit 0's twitches fire cells 3 to 5, unit 1's fire cells 0 to 2
+    assert acts(slice(0, 3), slice(3, 6), 6, 2, known).w[0].sum() < 11.7
+    assert acts(slice(0, 3), slice(3, 6), 6, 2, known * 0).paid.sum() == 0         # cells that no unit's twitches fire bill nobody
+
+
+def test_a_cell_that_looks_back_later_learns_from_what_comes_late():
+    """one unit twitches; cell 0 fires right away, cell 1 fires 0.2 s later. Kind 0 (the cord of F03) catches the first, kind 3 the second."""
+    def run(kind):
+        cord = Edge(2, 2, np.ones(2), 3, .5, 1e9, 1e12, delays=4)          # it never twitches by itself
+        cord.kind[:] = kind
+        for t in range(3000):
+            k = t % 60
+            cord.left[0] = 5 if k == 0 else cord.left[0]
+            cord.step(np.array([1. * (1 <= k < 6), 1. * (11 <= k < 16)]), True, True, None, False)
+        return cord.w[1]                                         # the contact each cell made on the unit that did not twitch
+    early, late = run(0), run(3)
+    assert early[0] > 4 * early[1] and late[1] > 2 * late[0]
