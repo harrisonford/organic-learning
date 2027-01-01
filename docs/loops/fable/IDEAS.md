@@ -1,0 +1,38 @@
+# Loop de Fable · ensayos que no son experimentos
+
+Pruebas cortas con semillas de ensayo (1 a 3) y juguetes sin mosca. No son resultados: dicen qué vale la pena preregistrar y qué no.
+
+## La regla, un paso más adentro (1 de enero de 2027)
+
+**La pregunta.** Hasta aquí el cerebro no cambia: solo se forma el cordón. ¿Puede un mapa incompleto completarse solo con el cuerpo?
+El caso que pruebo: se sabe quién le habla a las descendentes y con qué fuerza, pero no a cuál. Es lo que da un mapa por regiones.
+
+**Dos reglas posibles para los contactos que llegan a las descendentes.**
+
+1. *La del cordón, una capa más adentro.* La descendente dispara una ráfaga por sí sola; el contacto de la célula que dispara más después
+   se debilita. En un juguete de 20 células de ojo y 12 de relevo arma el lazo desde un mapa revuelto: 0,83 al frente contra 0,32 con los
+   motores apagados, también con el cuerpo invertido. En un juguete más parecido a la mosca (100 de relevo, ráfagas según lo cableado) casi
+   no cambia nada en 10 minutos: cada ráfaga enseña solo los contactos de una célula. Pediría vidas de horas. Queda para después.
+2. *Lo que dispara junto se conecta* (Hebb), con cada descendente llena desde que nace y cada célula que envía repartiendo sus cambios.
+   En el nido quieto lo único que hace disparar juntas a las células es lo que vuelve de las sacudidas. Cada sacudida enseña todos los
+   contactos a la vez. En el juguete grande el mapa revuelto se ordena (0,61 a 0,80) y recupera casi todo en 10 minutos.
+
+**Lo que falló, y por qué.** Con la regla 2 sobre todos los contactos, dos de tres vidas de ensayo se encendieron en menos de un minuto:
+descendentes a 180 Hz sin parar. Los contactos que crecieron son entre descendentes (uno pasó de 0,001 a 0,455 de lo que cabe en la célula):
+dos células que disparan juntas se conectan, eso las hace disparar más juntas, y el lazo se sostiene solo. Este modelo de neurona no tiene
+nada que lo frene. Sin los contactos entre descendentes no pasó en tres vidas de dos minutos (media 0,02 a 0,05 Hz, como sin la regla).
+
+**Qué queda.** La regla 2 solo sobre contactos que vienen de células que no son descendentes. Es una restricción mía, no de la mosca, y así
+se dirá. Primera vista, una vida de ensayo con el cerebro entero: 0,98 al frente a los dos minutos (sin la regla, F03 iba en 0,79). Es una vida.
+
+**Fuentes** (según PubMed, leídos los resúmenes):
+- Las neuronas del núcleo rojo de la rata recién nacida "fired phasically before twitching" y una parte responde después del movimiento:
+  la sacudida "provides an opportunity for sensorimotor integration and activity-dependent development of topography"
+  (Del Rio-Bermudez, Sokoloff y Blumberg 2015, [J Neurosci](https://doi.org/10.1523/JNEUROSCI.0564-15.2015)). Cortar el puente baja las
+  sacudidas 76 % y deja las lentas, "thought to be contributed by local spinal circuits" (Kreider y Blumberg 2000,
+  [Brain Res](https://doi.org/10.1016/s0006-8993(00)02518-x)). De ahí la regla 1: hay sacudidas que nacen arriba.
+- En la pupa de la mosca hay actividad espontánea en todo el sistema visual mientras se forman las sinapsis, y "the activity of neurons that
+  are synaptic partners in the adult was highly correlated during development" (Akin y otros 2019,
+  [Neuron](https://doi.org/10.1016/j.neuron.2019.01.008)). De ahí la regla 2. No muestra que esa actividad ordene los contactos.
+- Que una célula regule la suma de lo que recibe, cada sinapsis en proporción a su tamaño: Turrigiano y otros 1998,
+  [Nature](https://doi.org/10.1038/36103). Allá la suma sigue a cuánto dispara la célula; aquí queda fija desde que nace, que es menos.
