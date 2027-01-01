@@ -11,7 +11,7 @@ wheels the same number tracks badly. Here nothing is told. Two things move a uni
 
 Which cells bill a unit, two ways tried: bill=1, those with no contact on it (less than the cell's mean contact over the units);
 bill=2, those that have fired after its twitches more than after the average unit's, over the life. Only excitatory cells count, as
-bills and as payers.
+bills and as payers. bill=3 is a control: billed as in 1, and every contact of the unit pays by its size, whether it drove the act or not.
 
 The fly does this in tethered flight: it compares its own torque pulses with what it sees move and "adjusts its internal gain so as to keep
 the total gain constant" (Wolf and Heisenberg 1990, doi 10.1007/BF00188119).
@@ -75,7 +75,7 @@ class Edge(Shared):
                 else:                                                        # the cell has no contact to speak of on this unit
                     none = w < w.mean(0, keepdims=True) + 1e-12
                 owed = self.eta * STEP * self.did * (none * (np.maximum(rise, 0) * plus)).sum(1)
-                part = w * (self.x * plus)                                   # who had just driven the unit, and how much
+                part = w * (plus if self.bill == 3 else self.x * plus)       # who had just driven the unit, and how much (3: all alike)
                 total = part.sum(1)
                 ok = (total > 1e-9) & (owed > 0)
                 self.s[ok] = np.where(w[ok] > 0, np.maximum(self.s[ok] - owed[ok, None] * part[ok] / total[ok, None], 0), self.s[ok])
@@ -130,7 +130,7 @@ def life(job):
         cord.s = s0 * float(k)
         j["scaled"][k] = test(brain, j, cord)
         cord.s = s0
-    name = f"{j['body']}_{seed}_start{j['start']:g}" + {0: "_nobill", 1: "", 2: "_bill2"}[int(j["bill"])] + (f"_delays{j['delays']:g}" if j["delays"] > 1 else "")
+    name = f"{j['body']}_{seed}_start{j['start']:g}" + {0: "_nobill", 1: "", 2: "_bill2", 3: "_bill3"}[int(j["bill"])] + (f"_delays{j['delays']:g}" if j["delays"] > 1 else "")
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn, kind=cord.kind)
     (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))

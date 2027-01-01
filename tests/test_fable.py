@@ -366,3 +366,15 @@ def test_a_cell_that_looks_back_later_learns_from_what_comes_late():
         return cord.w[1]                                         # the contact each cell made on the unit that did not twitch
     early, late = run(0), run(3)
     assert early[0] > 4 * early[1] and late[1] > 2 * late[0]
+
+
+def test_the_control_bills_every_contact_alike():
+    def run(bill):
+        cord = Edge(6, 2, np.ones(6), 1, .5, 1e9)
+        cord.s[0, :3], cord.s[0, 3], cord.s[1, 4:], cord.bill = 4., 4., 4., bill       # cell 3 has contact on unit 0 and never fires
+        for t in range(400):
+            cord.step(1. * np.array([t % 40 < 5] * 3 + [0] + [6 <= t % 40 < 11] * 2), True, False, None, True)
+        return cord.w[0]
+    own, alike = run(1), run(3)
+    assert own[3] == 4 and own[:3].max() < 3.95                  # only the contacts that drove the act pay
+    assert alike[3] < 3.97 and np.allclose(alike[:4], alike[0])  # the control takes from all of them
