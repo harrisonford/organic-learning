@@ -15,6 +15,6 @@ while :; do
 done
 echo "$(date +%T) beside the other lines: $name, $free MB free"
 systemd-run --user --wait --pipe --collect --quiet --unit="$name" -p WorkingDirectory="$PWD" -p CPUAffinity='5-7 13-15' -p MemoryMax=${cap}M \
-    -p RuntimeMaxSec=${MAXSEC:-3600} -p OOMScoreAdjust=900 -p Nice=15 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 --setenv=MUJOCO_GL=egl \
+    -p RuntimeMaxSec=${MAXSEC:-9000} -p OOMScoreAdjust=900 -p Nice=15 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 --setenv=MUJOCO_GL=egl \
     --setenv=WORKERS=${WORKERS:-3} "${PYTHON:-$HOME/organic-learning/.venv/bin/python}" -B -m "$@" 9>&-
 code=$?; echo "$(date +%T) done, exit $code"; exit $code
