@@ -5,7 +5,7 @@
 3. With an eye that sees only motion away from the front, two targets S degrees apart and a pull W(angle): the middle holds if W grows outward and
    gives way if W falls. Turning is the pull of both eyes; the targets move together and the noise is the same for every W.
 
-  python -m experiments.ideas.rivales        needs experiments/lazo of the plasticity line (branch loop/plasticidad/lazo-cerrado, d9c35c4) and its data"""
+  python -m experiments.ideas.rivales        needs experiments/lazo of the plasticity line (branch loop/plasticidad/sin-cerebro) and its data"""
 import numpy as np
 from scipy import sparse
 
