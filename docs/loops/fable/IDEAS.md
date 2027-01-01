@@ -480,3 +480,7 @@ Después de [F13](F13.md) y [F14](F14.md). El nido con un ojo deja con cuerpo a 
 **2. Que lo ya cableado se extienda a lo que dispara con ello.** Dormido y sin sentidos, con el cerebro movido al azar, una célula de salida sin contacto que dispara junto con las que ya empujan una unidad se suma a ese empuje. No abre un eje nuevo: agranda los que hay. Podría arreglar `LC9`, que el cableado a mano gira bien y el cordón aprendido no. Riesgo conocido de esta línea: "dispara junto, cablea junto" sin freno hace crecer la ganancia (ensayo F06, más arriba).
 
 Lo que mediría en las dos: cuántas de las 1.303 salidas quedan con cuerpo, y si lo no vivido que pasa por las nuevas sale con el signo de la mosca.
+
+## Sacudidas de a pares (1 de enero, no tomada todavía)
+
+[F15](F15.md) falló porque una rueda sola gira: acercarse o alejarse lo mueve el par. En las crías de rata las sacudidas vienen en grupos de articulaciones (Blumberg y otros 2013). Se podría dejar que dos unidades se sacudan juntas a veces, cualquier par, sin elegir cuál. No la tomé primero porque [F16](F16.md) llega al mismo eje por el camino que usa la mosca (el tacto) y sin tocar las sacudidas. Si F16 sale, esta queda para ejes que ningún tacto enseña.
