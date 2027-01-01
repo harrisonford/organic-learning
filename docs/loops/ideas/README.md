@@ -19,7 +19,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
-**Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, que la va a mirar en el mapa. Si es así, dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
+**Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, y su primera mirada apunta a que sí ([H5](H5.md)). Si se sostiene, dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
 
 **La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
 
@@ -31,10 +31,11 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta; con un ojo que ve crecer necesita un freno, y la mosca tiene uno |
 | [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | **cayó** en la mosca (L117) |
 | [H4](H4.md) | Qué calla a cada necesidad se aprende con la misma regla, sacudiendo la puerta de lo que se mira | quien tome H2 | propuesta; va después de H2 |
+| [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | primera señal en banco; falta la proporción de todos los tipos, barajar y el robot |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py` y `enchufe_mapa.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py` y `lados.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
