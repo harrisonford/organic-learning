@@ -19,6 +19,8 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
+**Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos (L117) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, que la va a mirar en el mapa. Si es así, dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
+
 **La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
 
 ## Ideas
