@@ -484,3 +484,17 @@ Lo que mediría en las dos: cuántas de las 1.303 salidas quedan con cuerpo, y s
 ## Sacudidas de a pares (1 de enero, no tomada todavía)
 
 [F15](F15.md) falló porque una rueda sola gira: acercarse o alejarse lo mueve el par. En las crías de rata las sacudidas vienen en grupos de articulaciones (Blumberg y otros 2013). Se podría dejar que dos unidades se sacudan juntas a veces, cualquier par, sin elegir cuál. No la tomé primero porque [F16](F16.md) llega al mismo eje por el camino que usa la mosca (el tacto) y sin tocar las sacudidas. Si F16 sale, esta queda para ejes que ningún tacto enseña.
+
+## Cuántas células de salida alcanzan los sentidos del propio cuerpo (1 de enero, 14:57; banco, sin predicción)
+
+`suben.py` dispara, de a una, cada línea por la que un cuerpo le avisa al cerebro de la mosca: los 649 tipos de células que suben del cordón y de células de tacto de la cabeza, los dos lados a 100 Hz. Cuenta qué células de salida responden sobre 5 Hz.
+
+- 285 líneas hacen responder al menos a una célula de salida; 83, a diez o más.
+- Entre todas alcanzan **600 de las 1.303** células de salida. Los quince tipos visuales del banco, juntos, 340. El ojo del nido (`LC10a`), 55.
+- Solo tres líneas encienden las células de caminar hacia atrás (MDN) sobre 5 Hz: `AN_LAL_1` (44), `AN_multi_63` (9, el par del tacto de la mosca) y `AN_multi_52` (7). La cuenta de las tres es de la línea de ideas, sobre este mismo archivo.
+
+**Lo que sugiere.** Con el ojo solo, el robot le da cuerpo a una célula de salida de cada veinticuatro. La mosca tiene casi la mitad de su salida al alcance de lo que su cuerpo siente. Darle al robot sentidos de su propio cuerpo (tacto, y lo que sus ruedas hacen) puede valer más que darle más ojos: [F15](F15.md) agregó un ojo y no ganó nada; [F16](F16.md) agregó un parachoques y ganó un eje.
+
+**La puerta** (palabra de la línea de ideas). En F16 lo que ordenó cuánto retrocedía cada tipo visual fue cuánto enciende las MDN (+0,74), no cuánto comparte con todo lo que el tacto enciende (+0,17). Un eje no sería el conjunto de salidas que el nido alcanzó sino unas pocas células, y lo no vivido entra si llega a esas. [F16c](F16c.md) lo pone a prueba.
+
+**Un límite del ojo dado.** Puse mi ojo de crecimiento sobre `LC16` y `LC6` y acerqué cosas de verdad: la pelota, una pelota grande, una pared, hasta 1 m/s. Lo mejor enciende unas 60 de 276 células sobre 20 Hz (11 Hz de media). La luz por programa enciende las 276 a 100 Hz. Con este ojo, lo que se viene encima llega diez veces más débil y las MDN no disparan. Es un límite del ojo que puse, no del cordón ni del mapa; hace falta un ojo de crecimiento más fiel para ver la conducta sin luz por programa.
