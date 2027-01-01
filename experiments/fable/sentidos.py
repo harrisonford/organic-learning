@@ -70,6 +70,6 @@ if __name__ == "__main__":
                 same, other = side[s][dn], side["right" if s == "left" else "left"][dn]
                 fired.append((round(float(r[same].mean()), 2), round(float(r[other].mean()), 2)))
             print(f"{name:13s} | {int((mask & side['left']).sum()):4d} {int((mask & side['right']).sum()):4d} | {hz:3.0f} | {row[0]} ; {row[1]} | {fired[0]} ; {fired[1]} | {verdict(row)}", flush=True)
-            tally.setdefault(verdict(row), []).append(name)
+            tally.setdefault(verdict(row), []).append(str(name))
     if wide:
         print({k: (len(v), v) for k, v in tally.items()})
