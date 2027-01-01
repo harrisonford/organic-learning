@@ -13,7 +13,7 @@ Arms:
   una        one branch, a chain of one stage: the cord of F03 with no limit to its contact
   varias     four branches, chains of 1, 2, 3 and 4 stages
   tarde      one branch, a chain of 4 stages: every contact looks back late (is it the variety, or only looking later?)
-  ajena      varias, and the rule hears the descending cells of another life in the same body: the seed given as other=
+  ajena      varias, and the rule hears the descending cells of another life in the same body: the next seed of the list, or other=
 
 A life is MINUTES asleep in the still nest: the units twitch and nothing of what the brain says reaches the motors. Then the exam of F01,
 with the cord as it is and with every contact multiplied by each number in scale=.
@@ -111,7 +111,8 @@ def life(job):
 def parse(name, spec):
     arm, bod, seeds, *rest = spec.split()
     extra = {k: v if k == "scale" else float(v) for k, v in (x.split("=") for x in rest)}
-    return [dict(name=name, arm=arm, body=bod, seed=int(s)) | extra for s in seeds.split(",")]
+    seeds = [int(s) for s in seeds.split(",")]                 # ajena: each life hears the next seed of the list, the last hears the first
+    return [dict(name=name, arm=arm, body=bod, seed=s, other=seeds[(i + 1) % len(seeds)]) | extra for i, s in enumerate(seeds)]
 
 
 def show(j):
