@@ -303,7 +303,7 @@ F03 sin su límite.
 Es una semilla y la regla acelerada ocho veces. Falta una segunda semilla, el control donde la regla oye a otra vida, el cordón con el
 tope de F03 durante toda la vida, y una vida a la velocidad normal para ver que acelerar no cambia el curso.
 
-### Segunda semilla y una cautela (09:10): se repite, pero el porqué no está probado
+### Segunda semilla y una cautela (09:04): se repite, pero el porqué no está probado
 
 Semilla 2, mismo diseño, con el código de F10 (`vida`): error final 7°, 15° y 13° en `eje`, `flojo` y `tardio`; contacto 32,4 · 39,3 · 18,3
 (la semilla 1 dio 32,8 · 39,2 · 19,2). El tardío esta vez sale del nido bien (al frente 0,98), pasa diez minutos en 0,57 a 0,62 y se
@@ -323,6 +323,32 @@ distingue un freno de un paseo al azar.
 reflejo: señal sin nada que la cancele). Si `ajena` crece como `vida`, el nivel no es algo que el cuerpo encuentre. Si `suelta` crece más
 que `vida`, el reflejo frena. Otra posibilidad que no había considerado: el cordón que sigue mejor hace que las células disparen menos, y
 con eso cambia menos.
+
+### Los controles, una semilla (10:00): lo que el cuerpo fija es el orden, no la cantidad
+
+Semilla 1, misma vida de 5 + 40 minutos. Los números y las predicciones están en [F10](F10.md).
+
+| Cuerpo | `vida` | `ajena` (oye a otra vida) | `suelta` (sin reflejo despierto) | `tope` (el límite de F03) |
+|---|---|---|---|---|
+| `eje` | 8°, contacto 33, gira 104 °/s | | 11°, contacto 60, gira 77 °/s | |
+| `flojo` | 14°, contacto 39 | | 22°, contacto 46 | 48°, al frente 0,61 |
+| `tardio` | 10°, contacto 19, al frente 0,99 | 93°, contacto 16, **al frente 0,29** | 101°, contacto 24, **al frente 0,34** | 52°, al frente 0,56 |
+
+1. **La cantidad de contacto no es lo que el cuerpo encuentra.** Oyendo a otra vida el tardío junta casi el mismo contacto (16 contra 19),
+   con la misma forma de frenarse, y termina huyendo. Lo que dije a las 07:17, que cada cuerpo encuentra su nivel, no se sostiene así.
+   Lo que cambia con el retorno propio es el orden: contacto de un solo lado 0,94 a 0,97 en `eje` y `flojo`, 0,54 a 0,67 en `tardio`,
+   0,41 oyendo a otra vida.
+2. **El reflejo sí le quita a la regla parte de lo que aprende.** Sin reflejo el contacto crece más en los tres cuerpos (60, 46 y 24 contra
+   33, 39 y 19), y en `eje` y `flojo` lo que una sacudida causa cae 9 y 7 veces al final de una vida con reflejo. Es un freno parcial: no
+   detiene el crecimiento.
+3. **Al cuerpo lento lo endereza actuar.** Con el reflejo puesto termina en 10° a 13°. Sin reflejo, u oyendo a otra vida, huye. No sé
+   todavía qué lo protege: una posibilidad es que los contactos que mantienen el punto a la vista son los que siguen recibiendo señal.
+4. **Con el tope, vivir despierto desordena el cordón** (de un solo lado 0,34 a 0,42). El tope achica todo cuando algo crece, y el ruido
+   de estar despierto va reemplazando lo ordenado.
+5. **Dormir en un mundo que se mueve** (`suelta` en `eje`): 17° → 11° sin oscilar. Si se sostiene, hay una forma de aprender sin actuar
+   que sirve al cuerpo normal y no al lento.
+6. **Acelerar la regla no es neutro.** La señal se acumula con el tiempo y el azar con su raíz: ocho veces más rápido deja unas 2,8 veces
+   más ruido por parte de señal. F10 lo mide con una vida cuatro veces más lenta.
 
 ### Lo mismo con cuatro formas de mirar atrás (07:47): mirar más atrás no frena, quita el freno
 
