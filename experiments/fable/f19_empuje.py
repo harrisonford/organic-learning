@@ -22,8 +22,19 @@ if __name__ == "__main__":
         if len(c["dn"]) != len(alone):
             continue
         w, out = np.maximum(0, c["s"]), []
+        w = w.sum(0) if w.ndim == 3 else w                     # the cord of F09: the sum over the branches
         for k, g in groups.items():
             u = w[:, g] @ (alone[g] * sign[g] / FULL)
             out.append(f"{k}: forward {u[0] + u[2]:+.2f}, back {u[1] + u[3]:+.2f}")
         u = w @ (alone * sign / FULL)
         print(f"{p.stem:16s} | all cells: units {np.round(u, 2).tolist()}, forward minus back {u[0] + u[2] - u[1] - u[3]:+.2f} | " + " | ".join(out))
+    # the cord of F09: the same push, branch by branch (short memory of the twitch to long)
+    for p in sorted(Path("out/fable/f19", sys.argv[1]).glob("*_libre_?.npz")):
+        c = np.load(p)
+        if c["s"].ndim == 3 and len(c["dn"]) == len(alone):
+            s = np.maximum(0, c["s"])
+            row = []
+            for k in range(len(s)):
+                u = s[k] @ (alone * sign / FULL)
+                row.append(f"{u[0] + u[2] - u[1] - u[3]:+.2f}")
+            print(f"{p.stem:16s} | forward minus back under hunger, by branch (short to long): " + " ".join(row))
