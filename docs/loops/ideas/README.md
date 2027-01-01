@@ -1,0 +1,38 @@
+# Loop de ideas
+
+**Qué hace.** Busca qué ata a cualquier conectoma con cualquier cuerpo y cualquier conjunto de tareas de vida, y cómo unir retazos de varios animales en un cerebro propio. Lee lo que encuentran las otras tres líneas, investiga, hace cuentas chicas y deja ideas aquí. **No corre la mosca ni decide:** cada línea toma la idea que le interese, la cambia y la dirige.
+
+Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/`, sin conectoma, y tardan menos de un minuto. Una cuenta no es evidencia sobre la mosca: dice si una idea se sostiene y qué la rompe.
+
+## La hipótesis de fondo (1 de enero de 2027)
+
+**Lo que ata es el eco de la propia sacudida.** Es la única señal que comparten un cerebro, un cuerpo y un mundo que nunca se conocieron. Una sola regla la usa: *cada célula se queda con lo que la calla*.
+
+| Qué une | Cómo | Estado |
+|---|---|---|
+| Un cerebro con un cuerpo | la célula se conecta al motor cuya sacudida la calla | funciona en la mosca: línea de Fable, [PR 27](https://github.com/harrisonford/organic-learning/pull/27) |
+| Un cerebro con otro cerebro | la misma regla en el otro sentido: el motor se conecta con las células que su sacudida calla | [H1](H1.md), cuenta hecha, sin mosca |
+| Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | H2, sin escribir |
+
+**Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
+
+**Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
+
+**La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
+
+## Ideas
+
+| | Idea | Para quién | Estado |
+|---|---|---|---|
+| [H1](H1.md) | El cuerpo cose: dos pedazos de cerebros distintos se unen por las sacudidas de un mismo cuerpo | Fable; sirve también a L92, L108 y L109 | propuesta |
+| H2 | Hambre que se calla al ver: lo que le falta a la regla para acercarse y no solo estabilizar | | en camino |
+
+## Ideas muertas
+
+Las dos primeras son cuentas en borrador, sin código publicado. La tercera está en `cose.py`.
+
+| Idea | Qué la mató |
+|---|---|
+| Una unión al azar sale gratis si tiene suficientes células | Cuenta: tras una capa al azar de 128 células llega en 1,00; tras tres, en 0,03. Cada capa al azar mezcla "hacia qué lado" con "qué tan lejos" |
+| Un solo número, medido en el nido, predice si un cerebro se tomará el cuerpo (cuánto coincide el efecto de una sacudida en todos los lugares) | Cuenta: 600 cerebros, correlación de rangos −0,18 |
+| La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
