@@ -53,6 +53,13 @@ class Tape:
         self.a[self.i], self.i = row, self.i + 1
 
 
+def order(w):
+    """for the bodies on two wheels (units: left forward, left back, right forward, right back): the share of the contact that is
+    one-sided, cell by cell (1: every cell is wired to turn one way only), and the share that pushes a wheel both ways at once"""
+    left, right, total = w[1] + w[2], w[0] + w[3], max(float(w.sum()), 1e-12)
+    return round(float(np.abs(left - right).sum() / total), 3), round(float((np.minimum(w[0], w[1]) + np.minimum(w[2], w[3])).sum() * 2 / total), 3)
+
+
 def look(brain, j, cord, k=1.):
     s0 = cord.s.copy()
     cord.s = s0 * k
@@ -84,6 +91,7 @@ def life(job):
     if keep:
         keep[0].a.flush(), keep[1].a.flush()
     j["contact"], j["wired"] = contact(), int((cord.w.max(0) > .01).sum())
+    j["one_sided"], j["both_ways"] = order(cord.w) if bd.units == 4 else (None, None)
     j["branches"] = [round(float(np.maximum(cord.s[k], 0).sum() / max(cord.w.sum(), 1e-12)), 3) for k in range(len(cord.s))] if arm == "ramas" else []
     j["end"] = look(brain, j, cord)
     j["scaled"] = {k: look(brain, j, cord, float(k)) for k in str(j["scale"]).split(",") if k}

@@ -31,6 +31,13 @@ if __name__ == "__main__":
         scaled = "  ".join(f"x{s}: {np.median([j['scaled'][s]['err'] for j in g]):.0f} ({np.median([j['scaled'][s]['turned'] for j in g]):.0f})" for s in g[0]["scaled"])
         print(f"{k[0]:7s} {k[1]:6s} | {[f'{gain(j, 0, 5):.2f}->{gain(j, n - 6, n - 1):.2f}' for j in g] if n > 10 else ''} | x1: {np.median([j['end']['err'] for j in g]):.0f} "
               f"({np.median([j['end']['turned'] for j in g]):.0f})  {scaled}")
+    print("\nShare of the contact that is one-sided, each life | that pushes a wheel both ways, median | contact at minute 40 -> at the end, each life | "
+          "in front over the first 10 minutes awake, each life")
+    for k, g in sorted(group.items()):
+        g = sorted(g, key=lambda j: j["seed"])
+        at40 = [f"{mean(j['along'][min(39, len(j['along']) - 1)]['contact']):.1f}->{mean(j['contact']):.1f}" for j in g]
+        print(f"{k[0]:7s} {k[1]:6s} | {[j.get('one_sided') for j in g]} | {np.median([j.get('both_ways') or 0 for j in g]):.2f} | {at40} | "
+              f"{[round(mean([x['front'] for x in j['along'][:10]]), 2) for j in g]}")
     print("\nIn front, by stretches of 5 minutes awake, each life:")
     for k, g in sorted(group.items()):
         for j in sorted(g, key=lambda j: j["seed"]):

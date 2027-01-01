@@ -429,3 +429,18 @@ def test_a_cord_that_hears_another_life_does_not_use_its_own_cells_to_learn():
         a.step(np.zeros(3), True, True, None, False)
         b.step(1. * (rng.random(3) < .5), True, True, None, False)
     assert a.w.sum() > 0 and np.allclose(a.s, b.s)
+
+
+# F10: the measure of order of a cord on two wheels
+
+from experiments.fable.f10 import order
+
+
+def test_a_cord_where_each_cell_turns_one_way_is_ordered_and_one_that_pushes_a_wheel_both_ways_is_not():
+    w = np.zeros((4, 3))
+    w[1, 0] = w[2, 0] = 1.          # cell 0: left wheel back, right wheel forward: turns left
+    w[0, 1] = w[3, 1] = 2.          # cell 1 turns right
+    assert order(w) == (1., 0.)
+    w[0, 2] = w[1, 2] = 3.          # cell 2 pushes the left wheel both ways
+    one, both = order(w)
+    assert one == .5 and both == .5
