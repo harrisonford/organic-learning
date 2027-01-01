@@ -50,7 +50,7 @@ def caused(spikes, twitch, w, a, b, when=None):
     before it, in the cells wired to the units that turn the other way (the ones that would correct it). Mean over twitches and units.
     when: one truth value per step; only the twitches that start on a true step count."""
     per, way = 3000, np.array([-1, 1, 1, -1])                       # steps in a minute; the way each unit of the two-wheel bodies turns
-    t0, t1 = int(a * per), min(int(b * per), len(twitch) - 16)
+    t0, t1 = max(int(a * per), 0), min(int(b * per), len(twitch) - 16)                # a life shorter than the stretch asked for starts at its first step
     out = []
     for u in range(twitch.shape[1]):
         other = w[way != way[u]].sum(0)
