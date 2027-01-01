@@ -47,7 +47,10 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F18](F18.md) | ¿Aprende a ir a buscar la presa con una necesidad que calla con la presa en la boca? | **En una de tres.** Donde la necesidad quedó sobre avanzar (0,84) caza y se regula: 7 comidas, reserva 0,66. En las otras dos no (0,55 y 0,52; 2 y 0 comidas). Los controles comen 0 · 0 · 2 y 0 · 0 · 4. La condición de muerte se dispara: la regla no aprende de forma confiable qué calma la necesidad. |
 | [F19](F19.md) | ¿Puede el hambre entrar por la orden de caminar de la mosca, y el gusto de la mosca decidir qué es comida? | **No así.** Banco: el azúcar corta 70 de 89 salidas de la orden de caminar, el amargo ninguna. En el robot, ninguna cría llega a la presa y las órdenes de caminar no quedan sobre avanzar (0,53 a 0,55, igual con amargo). La cría estaba saciada cuando le llegaba la comida. |
 | [F19b](F19b.md) | ¿Y con la cría hambrienta (la reserva se llena en 20 s, no en 2)? | **Tampoco.** 0,52 a 0,57; comidas 0 · 0 · 1 con azúcar y 4 · 0 · 0 con amargo. Medido después: el freno funciona en el nido (1.180 Hz contra 208) pero llega 0,16 s después de la sacudida, y el cordón la recuerda 0,05 s. |
-| [F19c](F19c.md) | ¿Y con el cordón de F09, que encuentra el retardo? | Escrito antes de correr, después de ver F19 y parte de F19b. Corriendo. |
+| [F19c](F19c.md) | ¿Y con el cordón de F09, que encuentra el retardo? | **Caza lo dulce.** Azúcar 20 · 15 · 20 comidas en 3 min; amargo 12 · 0 · 0; sin sabor 0 · 0 · 0; sin cerebro 0 · 0 · 0. El hambre sola empuja adelante +0,76 a +1,13 con azúcar y −0,19 a +0,35 en los controles. Mi condición sobre el contacto de W (0,57 a 0,58, pedía 0,6) se dispara por la letra: la medida estaba mal. |
+| [F19d](F19d.md) | ¿Qué parte de ese cordón lo hizo: la memoria larga o la falta de tope? | Escrito antes de correr. Corriendo. |
+| [F19e](F19e.md) | ¿Sigue lo aprendido a cuánto frena cada gusto en el cerebro de la mosca? Cuatro gustos más. | Escrito antes de correr. En cola. |
+| [F20](F20.md) | ¿Sirve en otro cuerpo? El mismo cerebro con hambre, en el auto. | Escrito antes de correr. Corriendo. |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
