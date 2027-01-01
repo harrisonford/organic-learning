@@ -18,10 +18,10 @@ AWAY, TOWARDS = ("LPLC2", "LPLC1", "LC4", "LC6", "LC16", "LC15", "LC22", "LC12")
 WAY, THREADS = np.array([-1, 1, 1, -1]), 3
 
 
-def fire(brain, drives):
+def fire(brain, drives, first=3001):
     """mean rate of every cell for each drive (cells, Hz). Worlds share the wiring and have their own state"""
     def one(k):
-        b = brain.twin(3001 + k)
+        b = brain.twin(first + k)
         b.run(500, *drives[k])
         return (b.run(2000, *drives[k]) / 2).astype("f4")
     with ThreadPoolExecutor(THREADS) as pool:
@@ -71,13 +71,13 @@ if __name__ == "__main__":
     m.eliminate_zeros()
     if fed:
         m.data *= np.clip(born / np.maximum(1, np.asarray(abs(m).sum(0)).ravel()), 1, 10).astype("f4")[m.indices]
-    brain = Spikes(m, 7 if what == "whole2" else 1)
+    brain = Spikes(m)
     if what == "whole":
         ref = fire(brain, [(fly.pick("LC10a", s), 20.) for s in ("left", "right")])
         unit = asks(ref[dn], pull)[0]
     else:
         unit = np.load(store)["unit"]
-    r = fire(brain, drives if what != "whole2" else [(c, hz * 1.0001) for c, hz in drives])
+    r = fire(brain, drives, 3001 if what != "whole2" else 9001)                     # other throws of the eye cells' spikes
     t = asks(r[dn], pull) / unit
     if what == "whole":
         np.savez_compressed(store, top=r.max(1), unit=unit, turn=t)
