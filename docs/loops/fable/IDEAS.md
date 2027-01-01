@@ -470,3 +470,13 @@ retardo de la señal, y las células difieren en el intervalo.
 Dos cosas cambian para el experimento ([F09](F09.md), en preparación). Repartir las formas al azar por célula deja tipos con una sola
 célula por lado cojos de un lado; ahora cada contacto tiene las cuatro ramas y aprende en cada una a un cuarto de la velocidad. Y el juguete
 de una célula avisa de un costo: en un cuerpo normal, una rama larga sola llega cuando la célula ya rebotó y cablea al revés.
+
+### Cuánto cuerpo alcanza un nido, y dos maneras de alcanzar más (13:26, ideas; nada corrido)
+
+Después de [F13](F13.md) y [F14](F14.md). El nido con un ojo deja con cuerpo a 50 de las 1.303 células de salida. Lo no vivido pasa solo por esas 50. [F15](F15.md) prueba la manera obvia de alcanzar más: otro sentido dado y un nido que ejercite otro eje. Hay dos maneras más, y ninguna está probada.
+
+**1. Que el sentido del propio cuerpo haga el trabajo.** En un animal cada sacudida vuelve al cerebro por los sensores del músculo, no por el ojo. El cerebro de la mosca tiene esas entradas: las células que suben desde el cordón, muchas directo sobre las descendentes. El robot tiene sensores en cada rueda y en el cuello. Si entraran por ahí, cada célula de salida tendría algo propio que apagar y no haría falta un sentido externo por eje. El problema es el espejo del que ya resolví: a qué células que suben va cada sensor. También nace en blanco. Una regla posible, del mismo espíritu: se queda el contacto de entrada que cierra un lazo que se frena a sí mismo. Con los dos extremos en blanco cualquier par coherente sirve; lo que rompe el empate es el mapa de adentro, que ya une ciertas células que suben con ciertas que bajan. Fuente por buscar antes de nada: qué se sabe de las ascendentes de la mosca y la marcha.
+
+**2. Que lo ya cableado se extienda a lo que dispara con ello.** Dormido y sin sentidos, con el cerebro movido al azar, una célula de salida sin contacto que dispara junto con las que ya empujan una unidad se suma a ese empuje. No abre un eje nuevo: agranda los que hay. Podría arreglar `LC9`, que el cableado a mano gira bien y el cordón aprendido no. Riesgo conocido de esta línea: "dispara junto, cablea junto" sin freno hace crecer la ganancia (ensayo F06, más arriba).
+
+Lo que mediría en las dos: cuántas de las 1.303 salidas quedan con cuerpo, y si lo no vivido que pasa por las nuevas sale con el signo de la mosca.
