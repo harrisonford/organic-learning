@@ -20,12 +20,12 @@ AWAY, TOWARDS = ("LPLC2", "LPLC1", "LC4", "LC6", "LC16", "LC15", "LC22", "LC12")
 WAY, THREADS = np.array([-1, 1, 1, -1]), 3
 
 
-def fire(brain, drives, first=3001):
+def fire(brain, drives, first=3001, ms=2000):
     """mean rate of every cell for each drive (cells, Hz). Worlds share the wiring and have their own state"""
     def one(k):
         b = brain.twin(first + k)
-        b.run(500, *drives[k])
-        return (b.run(2000, *drives[k]) / 2).astype("f4")
+        b.run(ms / 4, *drives[k])
+        return (b.run(ms, *drives[k]) * 1e3 / ms).astype("f4")
     with ThreadPoolExecutor(THREADS) as pool:
         return np.stack(list(pool.map(one, range(len(drives)))), 1)
 
@@ -91,11 +91,12 @@ if __name__ == "__main__":
         unit = asks(ref[dn], pull)[0]
     else:
         unit = np.load(store)["unit"]
-    r = fire(brain, drives, 3001 if what != "whole2" else 9001)                     # other throws of the eye cells' spikes
+    wild = int((fire(brain, drives[:1], ms=400)[:, 0] > 5).sum())                   # a brain that seizes is slow to run: it is read for 0.5 s, not 2, and says so
+    r = fire(brain, drives, ms=500 if wild > 5000 else 2000, first=3001 if what != "whole2" else 9001)                     # other throws of the eye cells' spikes
     t = asks(r[dn], pull) / unit
     if what == "whole":
         np.savez_compressed(store, top=r.max(1), unit=unit, turn=t)
     way = np.array([-1] * len(AWAY) + [1] * len(TOWARDS))[:, None]
     ok = (way * t > .1).all(1)
-    print(f"{' '.join(a for a in job if a in ('inside', 'cable'))}{' ' if {'inside', 'cable'} & set(job) else ''}{what} {share} {fed or 'not fed'} seed {seed} | inside cells kept {keep[inner].sum()} of {len(inner)} | cells firing over 5 Hz, median of the tests {np.median((r > 5).sum(0)):.0f}"
+    print(f"{'SEIZURE, read 0.5 s: ' if wild > 5000 else ''}{' '.join(a for a in job if a in ('inside', 'cable'))}{' ' if {'inside', 'cable'} & set(job) else ''}{what} {share} {fed or 'not fed'} seed {seed} | inside cells kept {keep[inner].sum()} of {len(inner)} | cells firing over 5 Hz, median of the tests {np.median((r > 5).sum(0)):.0f}"
           f" | turns kept: away {ok[:8].sum()} of 8, towards {ok[8:].sum()} of 2 | " + " ".join(f"{a} {x[0]:+.2f} {x[1]:+.2f}" for a, x in zip(types, t)))
