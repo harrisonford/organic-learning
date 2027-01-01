@@ -21,6 +21,8 @@ F19c, F19b with the cord of F09 (each unit takes its input through four branches
 the same with fill=20 branches=4
 F19d, which part of that cord does it: one branch with the short memory and no limit to its contact (fill=20 late=1), and one branch with
 the longest memory (fill=20 late=1 first=4)
+F19e, the mouth on other kinds of taste cell of the fly: arms clavija (taste peg), atractivo (putative_attractive), sal (high_salt/heavy_metal), agua (water)
+F20, F19c in the car of F17: body auto
 """
 import json
 import multiprocessing as mp
@@ -44,8 +46,10 @@ from .f18 import BALL, EAT, EMPTY, FILL, FRONT, RATE, REACH, Hunt, Nest, walked
 
 OUT = Path("out/fable/f19")
 WALK = "CL210"
-TASTE = dict(azucar="sugar", amargo="bitter", mudo=None)
+TASTE = dict(azucar="sugar", amargo="bitter", mudo=None, clavija="taste peg", atractivo="putative_attractive", sal="high_salt/heavy_metal", agua="water")
 SETS = "out/fable/sentidos/dulce_CL210.npz"      # W and T, fixed on the bench before any life (dulce.py corte CL210)
+UNITS = dict(libre=([0, 2], [1, 3]), auto=([0], [1]))      # the units that take each body forward, and back
+AHEAD = 30.                                      # deg: the prey is ahead when it is this near the heading
 
 
 def plugs(arm):
@@ -57,10 +61,11 @@ def plugs(arm):
 def live(brain, b, cord, world, seconds, learn, twitch, drive, plug, fill=FILL):
     f, lc, dn = G["fly"], G["lc"], G["dn"]
     eye, rover = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), b.model.body("rover").id
-    cells, reserve, on, eaten, out = np.r_[lc, plug[0], plug[1]], 0., 0., False, dict(need=[], taste=[], reserve=[], pos=[], gaze=[], dist=[], meal=[])
+    cells, reserve, on, eaten, out = np.r_[lc, plug[0], plug[1]], 0., 0., False, dict(need=[], taste=[], reserve=[], pos=[], gaze=[], dist=[], meal=[], bear=[])
     for i in range(round(seconds / STEP)):
         pos, head = b.d.xpos[rover][:2].copy(), np.radians(b.gaze())
         at = world.prey(pos, head, eaten)
+        bear = float(wrap(np.degrees(np.arctan2(at[1] - pos[1], at[0] - pos[0])) - b.gaze()))     # where the prey is, from the heading
         b.d.mocap_pos[0] = [at[0], at[1], .17]
         mouth = pos + FRONT * np.array([np.cos(head), np.sin(head)])
         taste = bool(np.hypot(*(at - mouth)) <= BALL + REACH)
@@ -71,7 +76,7 @@ def live(brain, b, cord, world, seconds, learn, twitch, drive, plug, fill=FILL):
         on += STEP * taste
         eaten = on >= EAT
         on = 0. if eaten else on
-        for k, v in zip(out, (need, taste, reserve, pos, b.gaze(), np.hypot(*(at - pos)), eaten)):
+        for k, v in zip(out, (need, taste, reserve, pos, b.gaze(), np.hypot(*(at - pos)), eaten, bear)):
             out[k].append(v)
     return {k: np.array(v) for k, v in out.items()}
 
@@ -101,7 +106,7 @@ def life(job):
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
     nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug, j["fill"])
-    w, fwd, back = cord.w, [0, 2], [1, 3]
+    w, (fwd, back) = cord.w, UNITS[j["body"]]
     j["nest"] = dict(taste=round(float(nest["taste"].mean()), 3), begins=len(bouts(nest["taste"])), need=round(float(nest["need"].mean()), 1),
                      reserve=round(float(nest["reserve"].mean()), 2), walked=round(walked(nest), 2))
     j["contact"] = [round(float(x), 2) for x in w.sum(1)]
@@ -115,8 +120,11 @@ def life(job):
     j["groups"] = {k: dict(cells=len(c), contact=round(float(w[:, c].sum()), 3), forward=share(w, c, fwd), by_unit=[round(float(x), 3) for x in w[:, c].sum(1)]) for k, c in groups.items() if len(c)}
     if j["brain"]:                               # what hunger alone asks of the units: the bench firing under the walking command, through this cord
         hz = z["alone"] * sign / FULL
-        net = lambda m: round(float(m[fwd].sum() - m[back].sum()), 3)
-        j["push"] = dict(units=[round(float(x), 3) for x in w @ hz], net=net(w @ hz), by_branch=[net(np.maximum(0, k) @ hz) for k in cord.s] if many else [])
+    else:                                        # without brain: the need cells at full rate
+        hz = np.zeros(len(dn))
+        hz[groups["need"]] = RATE * G["sign"][dn][groups["need"]] / FULL
+    net = lambda m: round(float(m[fwd].sum() - m[back].sum()), 3)
+    j["push"] = dict(units=[round(float(x), 3) for x in w @ hz], net=net(w @ hz), by_branch=[net(np.maximum(0, k) @ hz) for k in cord.s] if many else [])
     if len(chain) > 1:                           # of each group's contact, the part in the longer half of the branches: on the forward units, and on the others
         p, half = np.maximum(0, cord.s), len(chain) // 2
         for k, c in groups.items():
@@ -133,6 +141,10 @@ def life(job):
     j["hunt"] = dict(meals=int(r["meal"].sum()), lost=int(world.lost), walked=round(walked(r), 2), reserve=round(float(r["reserve"].mean()), 2), mouth=round(float(r["taste"].mean()), 3),
                      bouts=len(on), bout=round(float(np.median(on)), 2) if len(on) else 0., at=[round(float(x), 1) for x in np.flatnonzero(r["meal"]) * STEP],
                      turned=round(float(np.abs(wrap(np.diff(r["gaze"]))).sum() / j["hunt"]), 1), nearest=round(float(r["dist"].min()), 2))
+    go = np.diff(r["pos"], axis=0)                 # of the way made forward, the part made with the prey ahead (1/6 if the heading ignores the prey)
+    go = np.maximum(0, go[:, 0] * np.cos(np.radians(r["gaze"][:-1])) + go[:, 1] * np.sin(np.radians(r["gaze"][:-1])))
+    j["hunt"] |= dict(forward=round(float(go.sum()), 2), toward=round(float(go[np.abs(r["bear"][:-1]) < AHEAD].sum() / max(go.sum(), 1e-9)), 3))
+    np.savez_compressed(OUT / j["name"] / f"{name}_caza", pos=r["pos"].astype("f4"), gaze=r["gaze"].astype("f4"), bear=r["bear"].astype("f4"), dist=r["dist"].astype("f4"), taste=r["taste"], meal=r["meal"])
     (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))
     return j
 
@@ -144,12 +156,13 @@ def show(j):
           + " | ".join(f"{k} ({g['cells']} cells): contact {g['contact']:.2f}, on forward units {g['forward']:.2f}"
                        + (f", in the long branches {g['late'][0]:.2f} of what is on forward units and {g['late'][1]:.2f} of what is on back units" if "late" in g else "") for k, g in j["groups"].items()))
     print(f"      hunt: reserve {h['reserve']:.2f}, meals {h['meals']} (at s {h['at']}), mouth on a prey {h['mouth']:.2f} of the time in {h['bouts']} stretches of {h['bout']:.2f} s (median), "
-          f"prey moved after 30 s {h['lost']}, walked {h['walked']:.2f} m, turned {h['turned']:.0f} deg/s, nearest {h['nearest']:.2f} m", flush=True)
+          f"prey moved after 30 s {h['lost']}, walked {h['walked']:.2f} m, turned {h['turned']:.0f} deg/s, nearest {h['nearest']:.2f} m"
+          + (f", made {h['forward']:.1f} m forward, {h['toward']:.2f} of it with the prey ahead" if "toward" in h else ""), flush=True)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "tabla":
-        for j in sorted((json.loads(p.read_text()) for p in (OUT / sys.argv[2]).glob("*.json")), key=lambda j: (not j["brain"], j["arm"], j["seed"])):
+        for j in sorted((json.loads(p.read_text()) for p in (OUT / sys.argv[2]).glob("*.json")), key=lambda j: (j["body"], not j["brain"], j["arm"], j["seed"])):
             show(j)
         sys.exit()
     os.environ.setdefault("MUJOCO_GL", "egl")
