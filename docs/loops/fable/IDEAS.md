@@ -237,3 +237,42 @@ De lo cobrado, 0,69 a 0,77 ocurre sin ninguna sacudida cerca: no es un efecto de
 propios actos causan. La sacudida dice hacia dónde debe girar cada célula; el uso despierto saca a las que empujan de más en ese cuerpo.
 Falta ver el curso natural, sin multiplicar contactos (en cola, con la regla ocho veces más rápida), gemelos sin cobro en cada cuerpo, y
 un control donde se cobre lo mismo pero repartido a todos.
+
+### Segundo piloto (06:40): cerca del punto bueno el cobro cuesta precisión, y sin cobro la vigilia sola mejora el cordón
+
+Misma semilla. La regla ocho veces más rápida (η = 4 en vez de 0,5) hace las veces de una vida ocho veces más larga; no se multiplican
+contactos. Cinco minutos de nido y 20 despierto.
+
+| Cuerpo | Cobro | Contacto: tras el nido → a los 20 min | Examen tras el nido | Examen al final: error, esfuerzo, giro | El mismo cordón ×0,5 · ×2 (error, esfuerzo) |
+|---|---|---|---|---|---|
+| `eje` | no | 16,9 → 27,5 | 17°, 0,25, 66 °/s | **8°**, 0,60, 97 °/s | 9°, 0,33 · 8°, 0,78 |
+| `eje` | forma 1 | 16,9 → 19,0 | igual | 18°, 0,20, 56 °/s | 26°, 0,16 · 11°, 0,25 |
+| `eje` | forma 2 | 16,9 → 18,8 | igual | 18°, 0,21, 57 °/s | 25°, 0,16 · 12°, 0,25 |
+| `flojo` | forma 1 | 12,7 → 10,2 | 31°, al frente 0,96 | **53°, al frente 0,55** | 50° · 50° |
+| `flojo` | forma 2 | 12,7 → 22,0 | igual | 32°, al frente 0,97 | 35° · 29° |
+| `torre` | forma 2 | 28,1 → 33,3 | 11°, 0,29 | 12°, 0,24 | 23°, 0,19 · 9°, 0,28 |
+
+Forma 1: cobran las células que no tienen contacto en la unidad. Forma 2: cobran las que las sacudidas de esa unidad hacen disparar.
+
+1. **El cobro no fija un nivel.** Con cobro el contacto sigue subiendo en todas las vidas menos la que se rompe. Lo que se paga por
+   minuto queda constante (cerca de 1) y las sacudidas crean más que eso.
+2. **Cerca del punto bueno el cobro cuesta precisión.** En `eje`, 18° con cobro contra 8° sin él, con un tercio del esfuerzo. El resultado
+   del primer piloto (mismo error con la mitad del esfuerzo) vale muy por encima del punto bueno, no aquí. A igual esfuerzo (0,25) el
+   cordón que pagó sigue mejor que el del nido (11° a 12° contra 17°), así que no es solo pérdida; falta la curva completa de error contra
+   esfuerzo para compararlos bien.
+3. **La forma 1 se desboca en el cuerpo débil.** Una unidad que pierde contacto pasa a contar a sus propias células como ajenas, ellas le
+   cobran, y pierde más. La unidad 1 cae de 12 a 6 entre los minutos 7 y 9 y después caen otras dos. Es un defecto de esa forma de decidir
+   quién cobra; la forma 2 no lo tiene. Queda descartada.
+4. **Lo que no esperaba: sin cobro, seguir sacudiéndose despierto baja el error de 17° a 8°.** Y no es solo más contacto: el mismo cordón a
+   la mitad de fuerza (contacto 13,8, menos que tras el nido) da 9° con esfuerzo 0,33 y gira a 74 °/s para un punto que va a 75. Lo que se
+   aprende siguiendo al punto sirve más, por unidad de contacto, que lo que se aprende en el nido.
+5. **Ese crecimiento se frena solo.** En la vida sin cobro lo que se gana por minuto baja de 0,8 a 0,35 mientras el contacto sube de 18 a
+   27. Con contacto 135 (primer piloto, regla lenta) quedaba en 0,03 por minuto, que a esta velocidad serían 0,24. Cuando el reflejo
+   cancela lo que la sacudida causa, la sacudida deja de enseñar. No llega a cero: el reflejo no puede cancelar el primer instante.
+
+**Cómo queda.** La regla candidata del cobro no hace lo que se le pedía. Lo más simple que queda por probar no agrega nada: la regla de
+siempre durante toda la vida, sin tope de contacto, y el reflejo como su propio freno. Es además lo que Wolf y Heisenberg describen: la
+mosca ajusta su ganancia comparando sus propios pulsos de giro con lo que ve. Predice que un cuerpo débil, cuyas sacudidas tardan más en
+ser canceladas, termina con más contacto que uno normal. El freno que falta contra el vaivén puede salir de la misma regla si hay células
+que miran más atrás: cuando el lazo se pasa de largo, un rato después de la sacudida la célula dispara más, y eso le quita contacto.
+Piloto en cola (`vigilia`): `eje`, `flojo` y `tardio`, 40 minutos despiertos sin cobro, con una y con cuatro formas de mirar atrás.
