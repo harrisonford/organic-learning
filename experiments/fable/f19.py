@@ -15,6 +15,8 @@ arms:  azucar   the mouth fires the sugar receptors
        brain=0  no brain: the cord hears the cells of the eye, the cells of the need and the taste receptors themselves
 python -m experiments.fable.f19 f19 "azucar libre 1" "amargo libre 1" "azucar libre 2" "amargo libre 2" "azucar libre 3" "amargo libre 3" "mudo libre 1,2,3" "azucar libre 1,2,3 brain=0"
 python -m experiments.fable.f19 tabla f19
+F19b, a newborn that stays hungry while it eats (the reserve fills in 20 s of mouth on the prey, not in 2): the same with fill=20
+python -m experiments.fable.f19 f19b "azucar libre 1 fill=20" "amargo libre 1 fill=20" ... ; python -m experiments.fable.f19 tabla f19b
 """
 import json
 import multiprocessing as mp
@@ -47,7 +49,7 @@ def plugs(arm):
     return np.flatnonzero(f.type == WALK), np.flatnonzero(sub == TASTE[arm]) if TASTE[arm] else np.zeros(0, int)
 
 
-def live(brain, b, cord, world, seconds, learn, twitch, drive, plug):
+def live(brain, b, cord, world, seconds, learn, twitch, drive, plug, fill=FILL):
     f, lc, dn = G["fly"], G["lc"], G["dn"]
     eye, rover = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), b.model.body("rover").id
     cells, reserve, on, eaten, out = np.r_[lc, plug[0], plug[1]], 0., 0., False, dict(need=[], taste=[], reserve=[], pos=[], gaze=[], dist=[], meal=[])
@@ -57,7 +59,7 @@ def live(brain, b, cord, world, seconds, learn, twitch, drive, plug):
         b.d.mocap_pos[0] = [at[0], at[1], .17]
         mouth = pos + FRONT * np.array([np.cos(head), np.sin(head)])
         taste = bool(np.hypot(*(at - mouth)) <= BALL + REACH)
-        reserve = min(1., reserve + STEP / FILL) if taste else max(0., reserve - STEP / EMPTY)
+        reserve = min(1., reserve + STEP / fill) if taste else max(0., reserve - STEP / EMPTY)
         need = RATE * (1 - reserve)
         n = brain.run(STEP * 1e3, cells, np.r_[eye(b.look()) * 100., np.full(len(plug[0]), need), np.full(len(plug[1]), RATE * taste)])[dn]
         b.act(cord.step(n, learn, twitch, None, drive))
@@ -81,7 +83,7 @@ def share(w, cells, units):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180.) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL) | job
     seed, arm = j["seed"], j["arm"]
     plug = plugs(arm)
     if not j["brain"]:
@@ -91,7 +93,7 @@ def life(job):
     cord = Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
-    nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug)
+    nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug, j["fill"])
     w, fwd, back = cord.w, [0, 2], [1, 3]
     j["nest"] = dict(taste=round(float(nest["taste"].mean()), 3), begins=len(bouts(nest["taste"])), need=round(float(nest["need"].mean()), 1),
                      reserve=round(float(nest["reserve"].mean()), 2), walked=round(walked(nest), 2))
@@ -108,7 +110,7 @@ def life(job):
     brain.rest()
     cord.now[:], cord.usual[:], cord.mark[:], cord.left[:] = 0, 0, 0, 0
     b, world = body(j["body"]), Hunt(7000 + seed)
-    r = live(brain, b, cord, world, j["hunt"], False, False, True, plug)
+    r = live(brain, b, cord, world, j["hunt"], False, False, True, plug, j["fill"])
     on = bouts(r["taste"])
     j["hunt"] = dict(meals=int(r["meal"].sum()), lost=int(world.lost), walked=round(walked(r), 2), reserve=round(float(r["reserve"].mean()), 2), mouth=round(float(r["taste"].mean()), 3),
                      bouts=len(on), bout=round(float(np.median(on)), 2) if len(on) else 0., at=[round(float(x), 1) for x in np.flatnonzero(r["meal"]) * STEP],
