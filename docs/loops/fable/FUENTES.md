@@ -135,3 +135,22 @@ rotational velocity"), aSP22 (cortejo), DNa04 (solo predicción por conectoma, y
 DNg111, DNge006, DNge033, DNge043, DNge052 ni DNpe023.
 
 **Cuidado.** DNa15 y DNb01 se midieron volando y este cuerpo rueda. DNa06 se midió sobre el cuello y el cuerpo `eje` no tiene cuello.
+
+## Las fuentes de F08 a F10: cuánto empujar y cuánto esperar
+
+Buscado en PubMed el 1 de enero de 2027. Todas son **[R]**: leí el resumen, y las citas entre comillas son de ahí.
+
+| Fuente | Animal | Qué muestra | Hasta dónde llega |
+|---|---|---|---|
+| Wolf y Heisenberg 1990, [J Comp Physiol A 167:269](https://doi.org/10.1007/BF00188119) | mosca, vuelo sujeto | Compara sus pulsos de giro con lo que ve moverse y "adjusts its internal gain so as to keep the total gain constant" | Conducta. No dice qué cambia ni dónde |
+| Ahrens y otros 2012, [Nature](https://doi.org/10.1038/nature11057) | larva de pez cebra | Cambia cuánto nada cuando cambia cuánto se mueve el mundo con cada impulso | Minutos, y con el cerebelo y la oliva de un vertebrado |
+| Kawashima y otros 2016, [Cell](https://doi.org/10.1016/j.cell.2016.09.055) | larva de pez cebra | La ganancia aprendida se guarda unos segundos en el rafe | Memoria corta, no un cableado |
+| Petersson y otros 2003, [Nature](https://doi.org/10.1038/nature01719) | cría de rata | "tactile feedback resulting from spontaneous muscle twitches during sleep does indeed modify sensorimotor transformation" | Es la base de F01. Mide crías dormidas, no un adulto despierto |
+| Suvrathan, Payne y Raymond 2016, [Neuron](https://doi.org/10.1016/j.neuron.2016.10.022) | ratón, cerebelo | El intervalo que pide la plasticidad calza con el retardo de la señal de error (120 ms en el flóculo); en otra zona las células difieren en su intervalo | Cerebelo. Difiere la célula que recibe |
+| He y otros 2015, [Neuron](https://doi.org/10.1016/j.neuron.2015.09.037) | ratón, corteza | "distinct traces for LTP and LTD", huellas silenciosas que un neuromodulador convierte en cambio | Dos huellas, no un abanico de largos |
+| Handler y otros 2019, [Cell](https://doi.org/10.1016/j.cell.2019.05.040) | mosca, cuerpo pedunculado | Dos receptores de dopamina "detect the order of events to instruct opposing forms of synaptic and behavioral plasticity" | Olfato y dopamina |
+| Bell y otros 1997, [Nature](https://doi.org/10.1038/387278a0) | pez eléctrico | Plasticidad que depende del orden entre la entrada y la espiga, en una estructura parecida al cerebelo | Fue la fuente del cobro de F08, que no sirvió |
+
+**Lo que no hay.** Nadie mostró en la mosca contactos con recuerdos de distinto largo hacia las motoneuronas, ni que la ganancia del
+seguimiento se fije por sacudidas propias a nivel de sinapsis. Wolf y Heisenberg lo muestran en la conducta. Las ramas de F09 y el
+"toda la vida" de F10 son propuestas de esta línea.
