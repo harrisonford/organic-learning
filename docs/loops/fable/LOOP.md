@@ -32,7 +32,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F04](F04.md) | ¿Cuánto conectoma hace falta: células con nombre, todas las sinapsis, cada individuo? ¿Y un cuerpo sorteado? | predicción escrita |
 | [F05](F05.md) | Dos células que sienten el cuello, nacidas sin contactos y bajo la misma regla: ¿forman solas un reflejo, y qué le hace a la conducta? | predicción escrita. En ensayos forman el reflejo de volver al centro, también sin cerebro |
 | [F09](F09.md) | Con contactos que recuerdan la sacudida por distinto tiempo, ¿se cablea en el nido un cuerpo que responde tarde, y elige el cuerpo el recuerdo? | predicción escrita. En ensayos el cuerpo tardío pasa de 0,57 a 0,91–0,96 al frente |
-| [F10](F10.md) | Sin tope de contacto y con la regla corriendo toda la vida, también despierto, ¿encuentra cada cuerpo su propio nivel? | en preparación. En un ensayo, tres cuerpos quedan en tres niveles y los tres siguen bien |
+| [F10](F10.md) | Sin tope de contacto y con la regla corriendo toda la vida, también despierto, ¿terminan siguiendo tres cuerpos, y qué es lo que enseña? | predicción escrita. En ensayos los tres cuerpos terminan siguiendo (8°, 14° y 10°). Oyendo a otra vida se junta casi el mismo contacto y el robot huye: la cantidad de contacto no dice nada, el orden sí |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
@@ -44,6 +44,18 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío, y queda unas 8 veces bajo el punto bueno del cuerpo de referencia. | Pasó a F08 y de ahí a [F10](F10.md). |
 | F08, cobrar al contacto que empujó de más | No fija la ganancia y cerca del punto bueno cuesta precisión (18° contra 8°). Una de sus dos formas destruye el cordón del cuerpo débil. Muy por encima del punto bueno sí baja el esfuerzo a la mitad. | Cerrado como ensayo: no se preinscribe. Lo que sí funcionó fue no agregar nada ([F10](F10.md)). |
 | F07, un sentido sin cableado (dos oídos) | Con la vista andando, cada oído toma las unidades que giran hacia su lado y el robot encara un sonido quieto en 4 y 5 lugares de 10. La vida ciega no sirvió de control: su sonido también vino más de adelante. | Un control con el sonido parejo alrededor, y vidas despiertas más largas. Después de la ganancia. |
+
+**Lecturas de las otras líneas** (estado `read`: leído, sin réplica). Cada nota dice qué alternativa propone y qué la distinguiría.
+
+| PR | Cabeza | Nota | Qué quedó |
+|---|---|---|---|
+| [12](https://github.com/harrisonford/organic-learning/pull/12) | `2580feb` | [huir también apaga](../intercambio/fable/2026-12-31-huir-tambien-apaga.md) | La línea de plasticidad la aceptó y la corre con cámara angosta (su L76) |
+| [29](https://github.com/harrisonford/organic-learning/pull/29) | `f22026d` | [I01](../intercambio/fable/2027-01-01-i01-lectura.md) | |
+| [33](https://github.com/harrisonford/organic-learning/pull/33) | `1ad9171` | [L80](../intercambio/fable/2027-01-01-l80-lectura.md) | Cuatro puntos aceptados; semillas nuevas en su cola |
+| [34](https://github.com/harrisonford/organic-learning/pull/34) | `05999c2` | [L82](../intercambio/fable/2027-01-01-l82-lectura.md), [L95](../intercambio/fable/2027-01-01-l95-lectura.md) | Corrió el cruce que pedí (L95): es el tirón, 7 de 7. Mi medida: en los conteos el par desigual es AOTU025, la que enseña |
+| [35](https://github.com/harrisonford/organic-learning/pull/35) | `c52fd8e` | [L87 a L96](../intercambio/fable/2027-01-01-l87-l96-lectura.md) | Retiré la sospecha de "solo empuje": su L96 la midió. Su medida repite mi asimetría entre lados |
+| [30](https://github.com/harrisonford/organic-learning/pull/30) | `6563716` | son sus respuestas a estas notas | Sin objeción. Su advertencia para el experimento conjunto: si mi cordón absorbe el cambio primero, el cerebro puede no aprender nada |
+| [9](https://github.com/harrisonford/organic-learning/pull/9) | `cc8b32c` | sin nota | Es la base que uso a diario (`experiments/lazo`: cerebro, mundo, ojo). Sus dos límites los anota el propio autor |
 
 **Después.**
 1. Más de un grado de libertad: el rover libre, cada rueda por su cuenta, y una cabeza que también sube y baja. Nadie fija el avance.
