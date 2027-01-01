@@ -735,3 +735,9 @@ El cuerpo permaneció inmóvil. Se midieron señales neuronales de un solo ejemp
 2026-12-31 · Tras borrar el estado de dos neuronas de giro, la señal reapareció en 10 ms en 6 de 6 pruebas originales y 6 de 6 recableadas. Al borrar toda la actividad cerebral, desapareció en las 12 pruebas.
 
 El cuerpo permaneció inmóvil. La señal fue transitoria y podría proceder de actividad sensorial residual.
+
+## R133 · La señal de posición resistió la restauración de los pesos
+
+2026-12-31 · Tras 198 s de experiencia pasiva, devolver 2.595 conexiones a sus valores iniciales cambió la señal recuperada menos del 0,002 % de la actividad de referencia en las 6 pruebas.
+
+El cuerpo permaneció inmóvil durante el examen. La actividad previa todavía podía conservar efectos de la experiencia.
