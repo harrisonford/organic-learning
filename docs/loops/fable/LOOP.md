@@ -27,8 +27,9 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 
 | Prueba | Pregunta | Estado |
 |---|---|---|
-| [F01](F01.md) | Con el cordón en blanco, ¿encuentra el cerebro de la mosca sus motores y sigue el blanco, en cuerpos distintos? | corriendo. Primer bloque: 6 de 7 vidas siguen, mediana 0,85 (a mano 0,92, quieto 0,56); una cableó un solo lado |
-| [F03](F03.md) | En un nido quieto, ¿basta lo que vuelve de la propia sacudida, y se rehace el cordón si el cuerpo cambia? | predicción escrita |
+| [F01](F01.md) | Con el cordón en blanco, ¿encuentra el cerebro de la mosca sus motores y sigue el blanco, en cuerpos distintos? | cuerpo `eje`: dormido 0,85 (6 de 7 vidas), despierto 0,97 (7 de 7); a mano 0,92, quieto 0,56. Yo predije que despierto huiría: refutado. Faltan los otros cuerpos y el cerebro recableado |
+| [F03](F03.md) | En un nido quieto, ¿basta lo que vuelve de la propia sacudida, y se rehace el cordón si el cuerpo cambia? | brazo A: 0,95 a 0,96 en 7 de 7 tras 10 min. A los 3 min una vida iba lenta: dos predicciones refutadas. Corriendo el resto |
+| [F04](F04.md) | ¿Cuánto conectoma hace falta: células con nombre, todas las sinapsis, cada individuo? ¿Y un cuerpo sorteado? | predicción escrita |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
