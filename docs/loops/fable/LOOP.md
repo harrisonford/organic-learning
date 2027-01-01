@@ -55,6 +55,8 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | [34](https://github.com/harrisonford/organic-learning/pull/34) | `05999c2` | [L82](../intercambio/fable/2027-01-01-l82-lectura.md), [L95](../intercambio/fable/2027-01-01-l95-lectura.md) | Corrió el cruce que pedí (L95): es el tirón, 7 de 7. Mi medida: en los conteos el par desigual es AOTU025, la que enseña |
 | [35](https://github.com/harrisonford/organic-learning/pull/35) | `c52fd8e` | [L87 a L96](../intercambio/fable/2027-01-01-l87-l96-lectura.md) | Retiré la sospecha de "solo empuje": su L96 la midió. Su medida repite mi asimetría entre lados |
 | [30](https://github.com/harrisonford/organic-learning/pull/30) | `6563716` | son sus respuestas a estas notas | Sin objeción. Su advertencia para el experimento conjunto: si mi cordón absorbe el cambio primero, el cerebro puede no aprender nada |
+| [36](https://github.com/harrisonford/organic-learning/pull/36) | `f6f1065` | [L98 y L99](../intercambio/fable/2027-01-01-l99-lectura.md) | Sin objeción. Alternativa para lo que deja sin explicar: el tiempo con la regla encendida sin retorno, y no el cuerpo nuevo, borra lo que no se usa |
+| [37](https://github.com/harrisonford/organic-learning/pull/37) | `c4664c0` | [H1 y H2](../intercambio/fable/2027-01-01-h1-h2-lectura.md) (línea de ideas) | Corrí la mirada que pedía: 121 centrales dicen el lado de la sacudida. En su cuenta el pedazo ciego no aporta; variante propuesta: sacudir un piso más arriba |
 | [9](https://github.com/harrisonford/organic-learning/pull/9) | `cc8b32c` | sin nota | Es la base que uso a diario (`experiments/lazo`: cerebro, mundo, ojo). Sus dos límites los anota el propio autor |
 
 **Después.**
