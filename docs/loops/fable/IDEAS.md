@@ -190,3 +190,50 @@ cuando llega la señal de error. Aquí la señal de error no es una célula apar
 
 Cada cuerpo queda cerca de su codo sin que nadie se lo diga, y fuerza por contacto queda parecida (3 × 1,4 y 1 × 2,7). Dos límites ya
 a la vista: un cuerpo que no puede pasarse de largo no tiene freno, y bajar desde muy arriba es lento. Piloto en la mosca, en cola.
+
+### Primer piloto en la mosca (06:05): no fija un nivel en 20 minutos, pero poda, y lo que poda importa
+
+Semilla de ensayo 1. Cinco minutos de nido, todos los contactos multiplicados por un factor (hace las veces de una infancia más larga,
+y no es lo mismo), y 20 minutos despierto siguiendo el punto, con sacudidas. Contacto: media por unidad motora.
+
+| Cuerpo | Nace con | Cobro | Contacto al despertar → a los 20 min | Pagado por minuto, al inicio → al final | Examen: error, esfuerzo, giro |
+|---|---|---|---|---|---|
+| `eje` | ×4 | sí | 8,4 → 9,1 | 0,23 → 0,13 | 24°, 0,19, 54 °/s |
+| `eje` | ×64 | sí | 132 → 115 | 2,7 → 0,6 | **15°, 0,30, 77 °/s** |
+| `eje` | ×64 | no | 135 → 136 | nada | **14°, 0,70, 123 °/s** |
+| `flojo` | ×4 | sí | 6,3 → 8,0 | 0,24 → 0,11 | 35°, 0,10, 30 °/s |
+| `flojo` | ×64 | sí | 101 → 91 | 1,05 → 0,47 | 25°, 0,17, 55 °/s |
+| `torre` | ×16 | sí | 55 → 49 | 1,21 → 0,36 | 16°, 0,28, 69 °/s |
+
+**Lo que no pasa.** El contacto no llega a un nivel en 20 minutos. Desde abajo sube muy lento (las sacudidas crean unos 0,2 por minuto
+despierto) y desde arriba baja lento (lo que se paga no depende de cuánto contacto hay). A esta velocidad el encuentro, si existe, toma
+horas. Y sin cobro, con mucha ganancia, las sacudidas casi no crean nada: el reflejo anula lo que la sacudida causa.
+
+**Lo que sí pasa, y no lo esperaba.** Con el mismo punto de partida, el cordón que pagó sigue igual de bien (15° contra 14°) con menos de
+la mitad del esfuerzo (0,30 contra 0,70) y girando 77 °/s en vez de 123 para un punto que va a 75. Perdió solo el 15 % del contacto. El
+que no pagó oscila. Y al doble de fuerza el que pagó baja a 11° con esfuerzo 0,36; el que no pagó, a cualquier fuerza, queda en 14° a 15°
+con esfuerzo 0,50 a 0,84.
+
+**Qué podó.** No bajó todo parejo. Comparado célula por célula con su gemelo sin cobro:
+
+| Tipo de descendente | Contacto que conserva |
+|---|---|
+| DNp31, las dos | 0,04 y 0,06 |
+| DNae002, derecha e izquierda | 0,16 y 0,40 |
+| DNa02 izquierda · derecha | 0,77 · 0,98 |
+| DNa16 | 0,81 y 0,91 |
+| DNa06, DNa15, DNa03, DNa13, DNa11, DNa04, DNge033, DNg75 | 1,00 |
+
+Las que cobran y las que pagan son las mismas: las cuentas de una unidad vienen todas de células cableadas para girar al otro lado
+(1,00 en las cuatro unidades; nada de células sin contacto), y sobre todo de DNp31, DNae002 y aSP22. Son dos grupos que se contestan uno
+al otro: el acto que empuja uno hace disparar al otro. El cobro apaga ese vaivén y deja intactas a las que siguen al punto. La DNa02, que
+en la mosca es la que gira hacia un lado, es la que más contacto tiene y casi no paga.
+De lo cobrado, 0,69 a 0,77 ocurre sin ninguna sacudida cerca: no es un efecto de que una unidad se sacuda mientras la empujan.
+
+**En otros cuerpos poda otras células** (comparando la vida que pagó poco con la que pagó mucho, que es más débil que un gemelo): en
+`flojo` bajan DNg111 (0,031 → 0,006 del contacto) y DNg97 (0,058 → 0,032), y DNae002 queda igual. Una vida por cuerpo.
+
+**Cómo queda la idea.** Empezó como "quién fija la ganancia" y lo que muestra es otra cosa: despierto, el cordón se poda con lo que sus
+propios actos causan. La sacudida dice hacia dónde debe girar cada célula; el uso despierto saca a las que empujan de más en ese cuerpo.
+Falta ver el curso natural, sin multiplicar contactos (en cola, con la regla ocho veces más rápida), gemelos sin cobro en cada cuerpo, y
+un control donde se cobre lo mismo pero repartido a todos.
