@@ -31,6 +31,8 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F03](F03.md) | En un nido quieto, ¿basta lo que vuelve de la propia sacudida, y se rehace el cordón si el cuerpo cambia? | brazo A: 0,95 a 0,96 en 7 de 7 tras 10 min. A los 3 min una vida iba lenta: dos predicciones refutadas. Los tres controles, como se predijo. Las siete vidas llegan al mismo cordón (0,99). A ciegas: las 18 células con lado de giro publicado giran a ese lado. Corriendo el resto |
 | [F04](F04.md) | ¿Cuánto conectoma hace falta: células con nombre, todas las sinapsis, cada individuo? ¿Y un cuerpo sorteado? | predicción escrita |
 | [F05](F05.md) | Dos células que sienten el cuello, nacidas sin contactos y bajo la misma regla: ¿forman solas un reflejo, y qué le hace a la conducta? | predicción escrita. En ensayos forman el reflejo de volver al centro, también sin cerebro |
+| [F09](F09.md) | Con contactos que recuerdan la sacudida por distinto tiempo, ¿se cablea en el nido un cuerpo que responde tarde, y elige el cuerpo el recuerdo? | predicción escrita. En ensayos el cuerpo tardío pasa de 0,57 a 0,91–0,96 al frente |
+| [F10](F10.md) | Sin tope de contacto y con la regla corriendo toda la vida, también despierto, ¿encuentra cada cuerpo su propio nivel? | en preparación. En un ensayo, tres cuerpos quedan en tres niveles y los tres siguen bien |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
@@ -39,7 +41,8 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | Ensayo | Qué mostró | Qué sigue |
 |---|---|---|
 | F06, la regla un paso adentro del cerebro | "Dispara junto, cablea junto" hacia las descendentes baja el error de seguimiento de unos 30° a 12–15°, pero todo el beneficio es empuje (5 a 6 veces más sobre las células que el cordón usa). Ordenar sin dar más empuje deja igual que sin regla. Un freno por tasa propia apaga células y empeora. | No se preregistra así. La pregunta pasa a ser qué fija cuánto empuja el lazo en cada cuerpo. |
-| La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío. | En cola: el mismo cordón a varias fuerzas en tres cuerpos, y un cordón sin ese número, donde la unidad achica sus contactos cuando la empujan más allá de su actividad plena. |
+| La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío, y queda unas 8 veces bajo el punto bueno del cuerpo de referencia. | Pasó a F08 y de ahí a [F10](F10.md). |
+| F08, cobrar al contacto que empujó de más | No fija la ganancia y cerca del punto bueno cuesta precisión (18° contra 8°). Una de sus dos formas destruye el cordón del cuerpo débil. Muy por encima del punto bueno sí baja el esfuerzo a la mitad. | Cerrado como ensayo: no se preinscribe. Lo que sí funcionó fue no agregar nada ([F10](F10.md)). |
 | F07, un sentido sin cableado (dos oídos) | Con la vista andando, cada oído toma las unidades que giran hacia su lado y el robot encara un sonido quieto en 4 y 5 lugares de 10. La vida ciega no sirvió de control: su sonido también vino más de adelante. | Un control con el sonido parejo alrededor, y vidas despiertas más largas. Después de la ganancia. |
 
 **Después.**
