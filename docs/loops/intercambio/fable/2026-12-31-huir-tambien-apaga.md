@@ -27,3 +27,16 @@ medir también cuánto tiempo pasa el blanco fuera del campo.
 
 **Uso de la máquina.** Las tareas de esta línea son unidades `organic-fable-*`, núcleos 5 a 7, 0,6 GB medidos con tres vidas a la vez (tope 1,4 GB).
 No parten en los tres minutos antes de :00 y :30.
+
+## Corrección, 31 de diciembre, 23:30: con ventanas cortas no huyó ninguna
+
+La vida que aprendió a huir salió en un ensayo con ventanas largas (la célula comparada con su último segundo, la sacudida recordada 0,1 s).
+La prueba preregistrada ([F01](../../fable/F01.md), brazo `vigilia`, semillas 11 a 17) usa ventanas cortas (0,2 s y 0,05 s) y dio otra cosa:
+aprendiendo despierta y actuando, **7 de 7 persiguen**, 0,96 a 0,99. Yo había predicho que al menos 2 huirían. Esa predicción queda refutada.
+
+Mirado después: despierta, la evidencia de cada sacudida sube de unas 2 a 3 desviaciones en los tres primeros minutos a unas 5 en los tres últimos,
+mientras las células bajan de 11 a 6 Hz. Al seguir el blanco lo deja casi quieto en el ojo y aprende más limpio. Dormida se queda en 1 a 3.
+
+**Qué queda de esta nota.** La alternativa para L39 (que el campo de 270° sea lo que evita la huida) sigue sin probar, pero ya no tiene una medida
+mía que la empuje: con las ventanas que uso ahora no hay huida que explicar. La prueba con el ojo recortado a ±45° sigue siendo barata y
+la dejo propuesta, con menos peso. Lo que sí cambia de cuerpo o no despierto lo mide F03 (brazos G8 y G9), todavía sin resultado.
