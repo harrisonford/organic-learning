@@ -186,3 +186,25 @@ def test_seeing_it_counts_for_and_losing_it_counts_twice_against():
         see.step(a), lose.step(b), deaf.step(np.zeros(8, "i4"), 99.)
     assert see.slip == pytest.approx(UNIT / STEP, rel=.01) and lose.slip == pytest.approx(-WEIGHT * UNIT / STEP, rel=.01)
     assert deaf.slip == 0                                                      # nothing from the program gets in
+
+
+def test_the_engine_gives_every_spike_of_the_plain_loop(monkeypatch):
+    """lif.cpp skips cells at rest and goes in blocks; lif_plain.cpp visits every cell at every step"""
+    from scipy import sparse
+    from experiments.lazo import brain
+    rng, n = np.random.default_rng(3), 5000
+    w = sparse.random(n, n, .01, "csr", random_state=3, data_rvs=lambda k: rng.choice([-3., 1, 2, 5, 9], k))
+    fed, held = np.sort(rng.choice(n, 300, replace=False)), np.sort(rng.choice(n, 12, replace=False))
+    told = []
+    for source in ("lif.cpp", "lif_plain.cpp"):
+        monkeypatch.setattr(brain.Spikes, "lib", brain.engine(source))
+        b, r, out = brain.Spikes(w, 5), np.random.default_rng(4), []
+        for k in range(60):
+            if k == 40:
+                b.rest()
+            quiet = 20 <= k < 30
+            out.append(b.run(20 if k % 7 else 3, fed, 0. if quiet else r.uniform(0, 90, len(fed)), held, 0. if quiet else r.uniform(0, 12, len(held)), own=.5 if k % 3 == 0 else 0.))
+        told.append(np.array(out))
+        del b                                                   # before the other engine comes: each frees only what it made
+    assert told[0].sum() > 5000 and (told[0].sum(0) > 0).sum() > 1000
+    assert np.array_equal(*told)

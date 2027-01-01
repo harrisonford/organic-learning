@@ -16,8 +16,8 @@ DT, SLOTS, REFR = 0.2, 9, 11          # 1.8 ms delay, 2.2 ms refractory
 PLUS = ["acetylcholine", "dopamine", "serotonin", "octopamine"]
 
 
-def engine():
-    src = HERE / "lif.cpp"
+def engine(source="lif.cpp"):
+    src = HERE / source
     lib = HERE / f"_lif_{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}.so"
     if not lib.exists():
         subprocess.run(["g++", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", str(src), "-o", str(lib)], check=True)
