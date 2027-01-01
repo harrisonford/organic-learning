@@ -6,9 +6,9 @@ The only thing that learns is the cord, by the rule of docs/loops/fable/F01.md: 
 contact among its units. Nobody tells it what a motor does, where anything is, or that it ate. Ten minutes in the nest, twitching; then thirty awake, still
 twitching and still learning; meals are counted in the last ten.
 
-  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round front round_floor front_floor.  48 random bodies at once, a few seconds an arm
+  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round or front, and _floor, _motion, _motion_grow.  48 random bodies at once, a few seconds an arm
 Prints: meals of each kind a minute in the median body | of the worst-fed kind | bodies that eat every kind at half the pace it is needed | mean need | share of left eyes that
-turn left, of right eyes that turn right, of needs that go forward, when the nest ends | and at the end of life (0.5 is chance)"""
+turn left, of right eyes that turn right, of needs that go forward, of eyes that go backward, when the nest ends | and at the end of life (0.5 is chance)"""
 import sys
 
 import numpy as np
@@ -28,7 +28,7 @@ ARMS = {"whole": "need hushed by the sight of its thing, and it opens its own ey
         "unborn": "whole, and the cord never learns"}
 
 
-def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twitch_s=.2, jump_s=2., speed=(2., 1.), keep=300., floor=False):
+def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twitch_s=.2, jump_s=2., speed=(2., 1.), keep=300., floor=False, sees="place"):
     rng = np.random.default_rng(seed)
     b = rng.normal(size=(DRAWS, 2, MOTORS)) / np.sqrt(MOTORS) * np.array(speed)[:, None]       # rad/s and m/s at full effort
     b = np.concatenate([b, -b], 2)
@@ -37,7 +37,7 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
     at, head, thing = rng.uniform(0, ROOM, (DRAWS, 2)), rng.uniform(-np.pi, np.pi, DRAWS), rng.uniform(0, ROOM, (DRAWS, kinds, 2))
     need, w = rng.uniform(0, 1, (DRAWS, kinds)), np.zeros((DRAWS, units, cells))
     on, now, usual, mark, left, meals, hungry = np.zeros(DRAWS, int), np.zeros((DRAWS, cells)), np.zeros((DRAWS, cells)), np.zeros((DRAWS, units)), np.zeros((DRAWS, units)), np.zeros((DRAWS, kinds)), 0.
-    luck = np.zeros(DRAWS, int)
+    luck, was, big = np.zeros(DRAWS, int), 0, 0
     steps, end, way = round(nest_min * 60 / DT), round((nest_min + awake_min) * 60 / DT), []
 
     def put(awake):
@@ -53,7 +53,7 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
             thing = put(True)
         if s in (steps, end - 1):                  # what does each cell ask of the body?
             p = b @ relu(w)
-            way.append([np.mean(p[:, 0, :eyes] > 0), np.mean(p[:, 0, eyes:2 * eyes] < 0), np.mean(p[:, 1, 2 * eyes:] > 0)])
+            way.append([np.mean(p[:, 0, :eyes] > 0), np.mean(p[:, 0, eyes:2 * eyes] < 0), np.mean(p[:, 1, 2 * eyes:] > 0), np.mean(p[:, 1, :2 * eyes] < 0)])
         to = thing - at[:, None]
         far = np.linalg.norm(to, axis=2)
         side = (np.arctan2(to[..., 1], to[..., 0]) - head[:, None] + np.pi) % (2 * np.pi) - np.pi
@@ -67,7 +67,15 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
                 on = luck = np.where(rng.random(DRAWS) < DT / 10, rng.integers(0, kinds, DRAWS), luck)
             voice = need * (np.arange(kinds) == on[:, None])
         gate = 1 if "ungated" in arm or arm == "noneed" else voice
-        eye = relu(np.sin(side)) * gate, relu(-np.sin(side)) * gate
+        slip, was = (side - was + np.pi) % (2 * np.pi) - np.pi if s else 0 * side, side              # how the image moved in this step
+        slip = np.where(np.abs(slip) < .5, slip / DT, 0)                                          # a thing that changes place is not seen moving
+        size = .25 / np.maximum(far, .25) * (np.cos(side) > 0)                                    # half the angle a thing fills, when it is ahead
+        grow, big = (size - big) / DT if s else 0 * size, size
+        grow = np.where(np.abs(grow) < 5, grow, 0) * ("grow" in sees)                             # a thing that comes near spreads over both eyes, front to back
+        if "motion" in sees:                                                                      # front to back in each eye: away to the left in the left, to the right in the right
+            eye = relu(slip * (side > 0) + grow) * gate, relu(-slip * (side < 0) + grow) * gate
+        else:
+            eye = relu(np.sin(side)) * gate, relu(-np.sin(side)) * gate
         want = voice * (0 if arm == "noneed" else 1 if arm == "untilfed" else relu(1 - 1.5 * seen))
         if "shared" in arm:
             eye, want = [e.sum(1, keepdims=True) for e in eye], want.sum(1, keepdims=True)
@@ -106,5 +114,5 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
 if __name__ == "__main__":
     kinds, seed, nest = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     for arm in sys.argv[4:] or ARMS:
-        m, h, way, out = live(arm, kinds, seed, nest.split("_")[0], floor="floor" in nest)
+        m, h, way, out = live(arm, kinds, seed, nest.split("_")[0], floor="floor" in nest, sees=nest)
         print(f"{kinds} {seed} {nest} | {ARMS[arm]} | {np.median(m.mean(1)):.2f} | {np.median(m.min(1)):.2f} | {np.mean(m.min(1) >= .5 / kinds):.2f} | {np.median(h):.2f} | " + " | ".join(" ".join(f"{v:.2f}" for v in t) for t in way) + f" | out of reach when the nest ended {out:.2f}", flush=True)

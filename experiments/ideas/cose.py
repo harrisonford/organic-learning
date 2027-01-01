@@ -1,4 +1,7 @@
-"""The body sews: can two pieces of foreign brains, with no code in common, be joined by the twitches of one body? Arithmetic, no fly.
+"""SUPERSEDED by piso.py: here the blind piece adds nothing. It only passes the request on, blurred; A does better alone (last rows of `main`, controls by the
+Fable line). Kept because docs/loops/ideas/H1.md says so.
+
+The body sews: can two pieces of foreign brains, with no code in common, be joined by the twitches of one body? Arithmetic, no fly.
 
 A body: 3 numbers say where it is, 6 motors move it through a random matrix. A piece: 40 cells that sense where the body is, and 128 cells behind
 them through random signed contacts. Every piece is another random draw, so no cell of one means anything to another. Each has its own sense.
@@ -87,6 +90,8 @@ if __name__ == "__main__":
         direct = relu(direct * sign) * sign
         size = (a(places(50)) @ direct).std((1, 2), keepdims=True)
         lives("no units between: change together, join together", lambda x: relu(a(x) @ direct / size), b, back)
+        lives("A with its own cord, without Z", a, b, onto)
+        lives("Z replaced by a table of units by units", lambda x: rival(a(x) @ t(onto)), b, t(back @ t(back)))
         RIVAL = False
         lives("units that do not hold back their opposite", hears(a, onto, back), b, back)
     if part == "limits":

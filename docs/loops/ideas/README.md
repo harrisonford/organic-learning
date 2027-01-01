@@ -6,12 +6,12 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/`, sin conectom
 
 ## La hipótesis de fondo (1 de enero de 2027)
 
-**Lo que ata es el eco de la propia sacudida.** Es la única señal que comparten un cerebro, un cuerpo y un mundo que nunca se conocieron. Una sola regla la usa: *cada célula se queda con lo que la calla*.
+**Lo que ata es el eco de la propia sacudida.** Es la única señal que comparten un cerebro, un cuerpo y un mundo que nunca se conocieron. Una sola regla la usa: *cada célula se queda con lo que la calla*. En la mosca conviene leerla al revés, *suelta lo que la enciende*: en el nido casi nada dispara, y una sacudida casi solo puede encender (Fable).
 
 | Qué une | Cómo | Estado |
 |---|---|---|
 | Un cerebro con un cuerpo | la célula se conecta al motor cuya sacudida la calla | funciona en la mosca: línea de Fable, [PR 27](https://github.com/harrisonford/organic-learning/pull/27) |
-| Un cerebro con otro cerebro | la misma regla en el otro sentido: el motor se conecta con las células que su sacudida calla | [H1](H1.md), cuenta hecha, sin mosca |
+| Un cerebro con otro cerebro | la misma regla un piso más arriba: se sacuden las células del pedazo que ya maneja el cuerpo | [H1](H1.md), cuenta hecha, sin mosca |
 | Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | [H2](H2.md), cuenta hecha, sin mosca |
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
@@ -24,17 +24,18 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/`, sin conectom
 
 | | Idea | Para quién | Estado |
 |---|---|---|---|
-| [H1](H1.md) | El cuerpo cose: dos pedazos de cerebros distintos se unen por las sacudidas de un mismo cuerpo | Fable; sirve también a L92, L108 y L109 | propuesta |
-| [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta |
+| [H1](H1.md) | Coser de afuera hacia adentro: un cerebro se une a un cordón ajeno por las ráfagas de ese cordón | Fable, en su lista después de F09 y F10 | segunda versión; la mirada previa en la mosca pasó |
+| [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | le falta una pieza: con un ojo que ve crecer, el robot no llega |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py` y `hambre.py`.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py` y `hambre.py`.
 
 | Idea | Qué la mató |
 |---|---|
 | Una unión al azar sale gratis si tiene suficientes células | Cuenta: tras una capa al azar de 128 células llega en 1,00; tras tres, en 0,03. Cada capa al azar mezcla "hacia qué lado" con "qué tan lejos" |
 | Un solo número, medido en el nido, predice si un cerebro se tomará el cuerpo (cuánto coincide el efecto de una sacudida en todos los lugares) | Cuenta: 600 cerebros, correlación de rangos −0,18 |
 | Con ojos propios, varias necesidades se turnan solas | Cuenta: con tres no come nadie |
-| La regla aprende en un nido parejo porque no lleva cuenta bajo cero, o por su tope | Cuenta: con cualquiera de las dos sigue en el azar. Por qué aprende F03 queda abierto |
+| La regla aprende en un nido parejo porque no lleva cuenta bajo cero, o por su tope | Cuenta: con cualquiera de las dos sigue en el azar. La razón es que el ojo ve movimiento, como dijo Fable |
+| Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
