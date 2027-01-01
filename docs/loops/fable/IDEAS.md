@@ -350,6 +350,28 @@ Semilla 1, misma vida de 5 + 40 minutos. Los números y las predicciones están 
 6. **Acelerar la regla no es neutro.** La señal se acumula con el tiempo y el azar con su raíz: ocho veces más rápido deja unas 2,8 veces
    más ruido por parte de señal. F10 lo mide con una vida cuatro veces más lenta.
 
+### Cuánto se lee una sacudida (10:40, vidas guardadas del ensayo, semilla 2)
+
+Lo que una sacudida causa en las células que la corregirían, en desviaciones de lo que pasa en un momento cualquiera sin sacudida.
+Primeros 10 minutos despierto, separando las sacudidas por cuánto disparaban esas células en los 260 ms de antes (tercios).
+
+| Cuerpo | Tras un rato en calma | Tercio medio | Con las células ya disparando |
+|---|---:|---:|---:|
+| `eje` | 0,36 | 0,42 | 0,31 |
+| `flojo` | 0,10 | 0,09 | 0,17 |
+| `tardio` | **0,20** | 0,11 | **0,04** |
+
+1. **Una sacudida sola casi no se lee.** Ninguna pasa de media desviación. La regla aprende porque suma cientos.
+2. **En el cuerpo tardío se lee cinco veces mejor en calma.** Sería la razón de que actuar lo enderece: cuando ya sigue al punto, la imagen
+   está quieta y sus sacudidas se leen; cuando lo pierde, se dejan de leer y el azar manda. Un círculo que sirve en las dos direcciones.
+   Es una vida y la separación es indirecta. F10 guarda dónde está el punto en cada paso para medirlo de verdad.
+3. **Trampa que casi dejo en una predicción.** Si se eligen las sacudidas por lo que pasaba antes (calma, o el punto al frente), las células
+   disparan más después aunque no haya sacudida: tras la calma vuelve el ruido. Sin restar sacudidas simuladas, eso se lee como efecto
+   (+2 a +9 espigas de pura vuelta a la media). P5 de F10 quedó enmendada por esto antes de correr.
+4. **Idea, sin correr.** En la cría de rata lo que vuelve de una sacudida dormida enciende el cerebro y lo que vuelve de un movimiento
+   despierto no (Tiriac y otros 2014, abajo). Aquí equivaldría a que una sacudida dada mientras la unidad ya empuja por orden del cerebro no
+   deje marca. Lo miraría después de F10, junto con el ciclo de dormir.
+
 ### Qué podría detener el contacto: dormir (idea, nada corrido)
 
 Con la regla de F03 el contacto de una célula, sumado sobre sus unidades, nunca baja: lo que pierde en una unidad lo gana en otras, y lo
