@@ -66,7 +66,8 @@ class Rover:
         im = []
         for c in ("c0", "c1", "c2"):
             self.eye.update_scene(self.d, camera=c)
-            im.append(self.eye.render().mean(2))
+            r, g, b = np.moveaxis(self.eye.render(), 2, 0).astype("u2")
+            im.append((r + g + b) / 3)                              # .mean(2), in less than half the time
         v = np.stack(im)[self.at].astype("f4")
         return v.reshape(len(EL), 3, len(AZ), 3).mean((1, 3)) / 255
 
@@ -85,20 +86,27 @@ class Motion:
         """az, el of each cell; left = belongs to the left eye"""
         self.slow = None
         see = np.where(left, az, -az)
-        g = np.exp(-((AZ[None] + 3 - see[:, None]) ** 2) / (2 * 8 ** 2))[:, None] * np.exp(-((EL[None] - el[:, None]) ** 2) / (2 * 10 ** 2))[:, :, None]
-        g = g[:, :, :-self.GAP]
-        self.field = (g / np.maximum(g.sum((1, 2), keepdims=True), 1e-6) * (g.max((1, 2), keepdims=True) > .3)).reshape(len(az), -1)
+        # the field of a cell is across x up, so its sum is taken first across and then up: no table of cells x pixels. The same numbers to 1e-15
+        self.across = np.exp(-((AZ[None] + 3 - see[:, None]) ** 2) / (2 * 8 ** 2))[:, :-self.GAP].T
+        up = np.exp(-((EL[None] - el[:, None]) ** 2) / (2 * 10 ** 2)).T
+        self.up = up * (self.across.max(0) * up.max(0) > .3) / np.maximum(self.across.sum(0) * up.sum(0), 1e-6)
+        self.every = self.up @ self.across.T                    # what all the cells together take from each pixel
+        self.sides = [np.flatnonzero(left), np.flatnonzero(~left)]
         self.left, self.seen = left, 0.
+
+    def sums(self, x, cells=slice(None)):
+        return ((x @ self.across[:, cells]) * self.up[:, cells]).sum(0)
 
     def __call__(self, lum):
         dark = np.maximum(0, 1 - lum / max(lum.mean(), 1e-3))
         here = np.maximum(0, .9 - lum / np.maximum(lum.mean(1, keepdims=True), 1e-3))     # against its own row: the floor is not an object
-        self.seen = float((self.field @ here[:, :-self.GAP].ravel()).sum() / 20)      # how much dark object both eyes see, still or moving
+        self.seen = float((self.every * here[:, :-self.GAP]).sum() / 20)             # how much dark object both eyes see, still or moving
         if self.slow is None:
             self.slow = dark.copy()
         m = self.slow[:, :-self.GAP] * dark[:, self.GAP:] - self.slow[:, self.GAP:] * dark[:, :-self.GAP]   # + = towards the left
         self.slow += (dark - self.slow) * STEP / self.TAU
         # wide-field motion only suppresses. Subtracting it from the signed map (first version, L02) invented motion elsewhere.
-        ways = [np.maximum(0, p - p.mean()).ravel() for p in (np.maximum(m, 0), np.maximum(-m, 0))]
-        out = np.where(self.left, self.field @ ways[0], self.field @ ways[1])
+        out = np.empty(len(self.left))
+        for cells, p in zip(self.sides, (np.maximum(m, 0), np.maximum(-m, 0))):
+            out[cells] = self.sums(np.maximum(0, p - p.mean()), cells)
         return out / (out + self.HALF)

@@ -32,7 +32,7 @@ class Spot(Motion):
             self.slow = dark.copy()
         m = self.slow[:, :-self.GAP] * dark[:, self.GAP:] - self.slow[:, self.GAP:] * dark[:, :-self.GAP]
         self.slow += (dark - self.slow) * STEP / self.TAU
-        r = self.field @ np.abs(m).ravel()
+        r = self.sums(np.abs(m))
         return r / (r + self.HALF)
 
 
