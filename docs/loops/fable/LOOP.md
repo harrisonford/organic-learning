@@ -50,6 +50,8 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | La ganancia, cuerpo por cuerpo | Con las ruedas a un tercio de su fuerza el cordón de siempre sigue mal: 0,71 al frente contra 0,95. Lo que cabe en una unidad (2) es un número mío, y queda unas 8 veces bajo el punto bueno del cuerpo de referencia. | Pasó a F08 y de ahí a [F10](F10.md). |
 | F08, cobrar al contacto que empujó de más | No fija la ganancia y cerca del punto bueno cuesta precisión (18° contra 8°). Una de sus dos formas destruye el cordón del cuerpo débil. Muy por encima del punto bueno sí baja el esfuerzo a la mitad. | Cerrado como ensayo: no se preinscribe. Lo que sí funcionó fue no agregar nada ([F10](F10.md)). |
 | F07, un sentido sin cableado (dos oídos) | Con la vista andando, cada oído toma las unidades que giran hacia su lado y el robot encara un sonido quieto en 4 y 5 lugares de 10. La vida ciega no sirvió de control: su sonido también vino más de adelante. | Un control con el sonido parejo alrededor, y vidas despiertas más largas. Después de la ganancia. |
+| [F11](F11.md), el cuerpo libre en el suelo | El nido quieto cablea igual con el robot suelto: sigue el punto (0,97 al frente) sin irse del lugar ni caminar hacia él | Un nido con algo que se acerca, para el segundo eje |
+| [F12](F12.md), dos puntos | Ni pasar junto a un punto quieto ni elegir entre dos separa al cerebro de un reflejo: un reflejo firme elige solo. Comparar cerebro contra ojo exige igualar antes la firmeza del seguimiento | Cerrado. Lo que separa es F13 |
 
 **Lecturas de las otras líneas** (estado `read`: leído, sin réplica). Cada nota dice qué alternativa propone y qué la distinguiría.
 
