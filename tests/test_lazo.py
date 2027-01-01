@@ -251,3 +251,23 @@ def test_the_borrowed_signal_comes_from_another_life_pulled_to_the_same_side():
     for s in range(41, 48):
         other = s + 2 if s < 46 else 88 - s
         assert other != s and 41 <= other <= 47 and pull(other) == pull(s)
+
+
+def test_the_curve_says_where_each_pull_holds_the_target():
+    from experiments.lazo.look_band import AT, held, rising
+    assert rising([1., 3., 2., 5.]).tolist() == [1, 2.5, 2.5, 5] and rising([3., 2., 1.]).tolist() == [2, 2, 2]
+    straight = 2. * AT                                          # asks 2 deg/s for each degree: a pull of 60 to the left holds the target 30 to the right
+    assert abs(held(straight, 60) + 30) < 1e-3 and abs(held(straight, 0)) < 1e-3
+    assert held(straight, 400) == -np.inf and held(straight, -400) == np.inf
+
+
+def test_gain_and_pattern_are_the_two_halves_of_a_change():
+    from experiments.lazo.l96 import split
+    w0, post = np.array([1., 2., -1., 3., 1.]), np.array([0, 0, 0, 1, 1])
+    m1, m2 = np.array([1., 1., 2., .5, 1.]), np.array([4., 1., 1., .5, 1.])
+    gain, pattern, f = split(w0, post, m1, m2)
+    total = lambda m: [(np.abs(w0) * m)[g].sum() for g in (slice(0, 2), slice(2, 3), slice(3, 5))]
+    np.testing.assert_allclose(total(gain), total(m2))
+    np.testing.assert_allclose(total(pattern), total(m1))
+    np.testing.assert_allclose(gain[0] / gain[1], m1[0] / m1[1])            # gain keeps who weighs more than whom
+    np.testing.assert_allclose(pattern * f, m2)
