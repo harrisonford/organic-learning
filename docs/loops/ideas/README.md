@@ -37,7 +37,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py` y `convergen.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py` y `recorte.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
