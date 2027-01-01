@@ -33,6 +33,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | **cayó** en la mosca (L117) |
 | [H4](H4.md) | Qué calla a cada necesidad se aprende con la misma regla, sacudiendo la puerta de lo que se mira | quien tome H2 | propuesta; va después de H2 |
 | [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | **se sostiene** en dos ejes (girar y retroceder), con las células encendidas por programa; falta un objeto de verdad y un retazo de verdad |
+| [H6](H6.md) | Recortar la mosca: una célula que repone las entradas que perdió podría salvar un retazo incompleto | quien arme un híbrido; Fable, si la cuenta vale | predicciones escritas, sin correr |
 
 ## Ideas muertas
 
