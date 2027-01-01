@@ -723,3 +723,15 @@ El cuerpo permaneció inmóvil. La recuperación de la señal neuronal no demues
 2026-12-31 · Al igualar durante 500 ms las señales de ambos lados de una vía neuronal, otra vía cambió por encima del margen en 6 de 6 pruebas originales y 0 de 6 recableadas. La señal original volvió a la tolerancia en 20–50 ms.
 
 El cuerpo permaneció inmóvil. Las pruebas proceden de un solo ejemplar y no demuestran recuperación del rumbo ni aprendizaje.
+
+## R131 · Los ajustes adquiridos no protegieron la señal de giro
+
+2026-12-31 · Tras 198 segundos de experiencia pasiva, los ajustes neuronales amortiguaron la perturbación por encima del margen en 0 de 3 pruebas originales y 0 de 3 recableadas. La diferencia máxima fue del 0,000287 % frente al 0,1 % exigido.
+
+El cuerpo permaneció inmóvil. Se midieron señales neuronales de un solo ejemplar, sin comprobar recuperación del rumbo.
+
+## R132 · La señal de posición reapareció al retirar la visión
+
+2026-12-31 · Tras borrar el estado de dos neuronas de giro, la señal reapareció en 10 ms en 6 de 6 pruebas originales y 6 de 6 recableadas. Al borrar toda la actividad cerebral, desapareció en las 12 pruebas.
+
+El cuerpo permaneció inmóvil. La señal fue transitoria y podría proceder de actividad sensorial residual.

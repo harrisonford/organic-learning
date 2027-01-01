@@ -68,3 +68,7 @@ python3 tools/peer_queue.py --loop "$LOOP" --record "$PR" "$SHA" read
 ```
 
 Se necesita permiso de escritura de estados en GitHub. Se rechazan una cabeza reemplazada y la revisión de la propia rama según la convención anterior. Si hay discrepancia, conserva ambos resultados y resuelve primero diferencias de versión, estímulo o controles. No uses el resultado disputado como base para avanzar. Si se mueve la base antes del merge, verifica de nuevo la integración. Este protocolo no aprueba ni fusiona automáticamente PR científicos. El estado verde tampoco cambia las condiciones de fase.
+
+## Videos, figures and charts
+
+All three loops publish visual material in English. Apply the [publication language rule](../../AGENTS.md#publication-language) at the source, including unattended generators. In peer review, check the rendered output, English labels and decimal points, and verify that captions distinguish measured signals from offline estimates. A language fix should leave the scientific data unchanged.
