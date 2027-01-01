@@ -48,6 +48,8 @@ from .f18 import BALL, EAT, EMPTY, FILL, FRONT, RATE, REACH, Hunt, Nest, walked
 OUT = Path("out/fable/f19")
 WALK = "CL210"
 TASTE = dict(azucar="sugar", amargo="bitter", mudo=None, clavija="taste peg", atractivo="putative_attractive", sal="high_salt/heavy_metal", agua="water")
+# clavija148: the 73 gustatory taste-peg cells and the 75 mechanosensory cells of the same sub-class. F19e's first `clavija` lives ran so by
+# mistake (the arm was picked by sub-class alone); kept under this name
 SETS = "out/fable/sentidos/dulce_CL210.npz"      # W and T, fixed on the bench before any life (dulce.py corte CL210)
 UNITS = dict(libre=([0, 2], [1, 3]), auto=([0], [1]))      # the units that take each body forward, and back
 AHEAD = 30.                                      # deg: the prey is ahead when it is this near the heading
@@ -69,8 +71,10 @@ class Capped(Late):
 
 def plugs(arm):
     f = G["fly"]
-    sub = f.cells.cell_sub_class.fillna("").to_numpy(str)
-    return np.flatnonzero(f.type == WALK), np.flatnonzero(sub == TASTE[arm]) if TASTE[arm] else np.zeros(0, int)
+    sub, cls = f.cells.cell_sub_class.fillna("").to_numpy(str), f.cells.cell_class.fillna("").to_numpy(str)
+    if arm == "clavija148":
+        return np.flatnonzero(f.type == WALK), np.flatnonzero(sub == "taste peg")
+    return np.flatnonzero(f.type == WALK), np.flatnonzero((sub == TASTE[arm]) & (cls == "gustatory")) if TASTE[arm] else np.zeros(0, int)
 
 
 def live(brain, b, cord, world, seconds, learn, twitch, drive, plug, fill=FILL):
