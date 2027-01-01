@@ -40,7 +40,7 @@ def verdict(row, edge=.1):
 
 def fire(brain, cells, hz, dn, seconds=3., skip=.5):
     brain.rest()
-    n, rate = np.zeros(len(dn)), np.full(len(cells), float(hz))
+    n, rate = np.zeros(len(dn)), np.broadcast_to(np.asarray(hz, float), len(cells)).copy()
     for t in range(round((seconds + skip) / STEP)):
         c = brain.run(STEP * 1e3, cells, rate)[dn]
         if t >= round(skip / STEP):
