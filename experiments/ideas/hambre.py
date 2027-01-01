@@ -6,7 +6,7 @@ The only thing that learns is the cord, by the rule of docs/loops/fable/F01.md: 
 contact among its units. Nobody tells it what a motor does, where anything is, or that it ate. Ten minutes in the nest, twitching; then thirty awake, still
 twitching and still learning; meals are counted in the last ten.
 
-  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round or front, and _floor, _motion, _motion_grow, _motion_grow_calm_need, _motion_grow_calm_near.  48 random bodies at once, a few seconds an arm
+  python -I experiments/ideas/hambre.py KINDS SEED NEST [ARM ...]      NEST: round or front, and _floor, _motion, _motion_grow, _motion_grow_calm_need, _motion_grow_calm_near, _wheels, _equal, _still.  48 random bodies at once, a few seconds an arm
 Prints: meals of each kind a minute in the median body | of the worst-fed kind | bodies that eat every kind at half the pace it is needed | mean need | share of left eyes that
 turn left, of right eyes that turn right, of needs that go forward, of eyes that go backward, when the nest ends | and at the end of life (0.5 is chance)"""
 import sys
@@ -31,13 +31,15 @@ ARMS = {"whole": "need hushed by the sight of its thing, and it opens its own ey
 def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twitch_s=.2, jump_s=2., speed=(2., 1.), keep=300., floor=False, sees="place"):
     rng = np.random.default_rng(seed)
     b = rng.normal(size=(DRAWS, 2, MOTORS)) / np.sqrt(MOTORS) * np.array(speed)[:, None]       # rad/s and m/s at full effort
+    if "wheels" in sees:                                                                          # the rover of F11: two wheels, each with a unit forward and one backward, unequal by a tenth
+        b = np.array([[-1., 1], [.5, .5]])[None] * np.array(speed)[:, None] * rng.normal(1, 0 if "equal" in sees else .1, (DRAWS, 1, 2))
     b = np.concatenate([b, -b], 2)
-    units, eyes = 2 * MOTORS, 1 if "shared" in arm else kinds                                     # eyes: how many pairs, each with its cell of need
+    units, eyes = b.shape[2], 1 if "shared" in arm else kinds                                     # eyes: how many pairs, each with its cell of need
     cells = 3 * eyes
     at, head, thing = rng.uniform(0, ROOM, (DRAWS, 2)), rng.uniform(-np.pi, np.pi, DRAWS), rng.uniform(0, ROOM, (DRAWS, kinds, 2))
     need, w = rng.uniform(0, 1, (DRAWS, kinds)), np.zeros((DRAWS, units, cells))
     on, now, usual, mark, left, meals, hungry = np.zeros(DRAWS, int), np.zeros((DRAWS, cells)), np.zeros((DRAWS, cells)), np.zeros((DRAWS, units)), np.zeros((DRAWS, units)), np.zeros((DRAWS, kinds)), 0.
-    luck, was, big = np.zeros(DRAWS, int), 0, 0
+    luck, was, big, back = np.zeros(DRAWS, int), 0, 0, []
     steps, end, way = round(nest_min * 60 / DT), round((nest_min + awake_min) * 60 / DT), []
 
     def put(awake):
@@ -53,6 +55,8 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
             thing = put(True)
         if s in (steps, end - 1):                  # what does each cell ask of the body?
             p = b @ relu(w)
+            c = relu(w)[:, :, :2 * eyes].sum(2)
+            back.append(c[b[:, 1] < 0].sum() / c.sum())                                           # of the eyes' contact, how much sits on units that go backward (F11 measures it)
             way.append([np.mean(p[:, 0, :eyes] > 0), np.mean(p[:, 0, eyes:2 * eyes] < 0), np.mean(p[:, 1, 2 * eyes:] > 0), np.mean(p[:, 1, :2 * eyes] < 0)])
         to = thing - at[:, None]
         far = np.linalg.norm(to, axis=2)
@@ -84,6 +88,8 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
         rate = relu(np.concatenate([*eye, want], 1) + rng.normal(0, NOISE, (DRAWS, cells)))
         now += (rate - now) * DT / .1
         left = np.where((left <= 0) & (rng.random((DRAWS, units)) < DT / 4), twitch_s, left - DT)
+        if "still" in sees and s >= end - last * 60 / DT:                                         # as in the exam of F11: no twitching while it is watched
+            left = 0 * left
         twitch = (left > 0) * 1.
         if arm != "unborn":
             w += -2 * DT * mark[..., None] * (now - usual)[:, None]
@@ -98,7 +104,7 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
         if arm == "cut":
             c = c * (np.arange(cells) >= 2 * eyes)
         u = (c @ now[..., None])[..., 0] * awake
-        u = relu(u - np.roll(u, MOTORS, 1))                                                       # a unit holds back its opposite
+        u = relu(u - np.roll(u, units // 2, 1))                                                       # a unit holds back its opposite
         u = u / np.maximum(1, u.max(1, keepdims=True)) + twitch
         turn, go = (b @ u[..., None])[..., 0].T
         head = head + DT * turn
@@ -110,11 +116,11 @@ def live(arm, kinds, seed, nest="front", nest_min=10, awake_min=30, last=10, twi
         if s >= end - last * 60 / DT:
             meals += ate / last
             hungry = hungry + need.mean(1) * DT / last / 60
-    return meals, hungry, way, out
+    return meals, hungry, way, (out, *back)
 
 
 if __name__ == "__main__":
     kinds, seed, nest = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     for arm in sys.argv[4:] or ARMS:
         m, h, way, out = live(arm, kinds, seed, nest.split("_")[0], floor="floor" in nest, sees=nest)
-        print(f"{kinds} {seed} {nest} | {ARMS[arm]} | {np.median(m.mean(1)):.2f} | {np.median(m.min(1)):.2f} | {np.mean(m.min(1) >= .5 / kinds):.2f} | {np.median(h):.2f} | " + " | ".join(" ".join(f"{v:.2f}" for v in t) for t in way) + f" | out of reach when the nest ended {out:.2f}", flush=True)
+        print(f"{kinds} {seed} {nest} | {ARMS[arm]} | {np.median(m.mean(1)):.2f} | {np.median(m.min(1)):.2f} | {np.mean(m.min(1) >= .5 / kinds):.2f} | {np.median(h):.2f} | " + " | ".join(" ".join(f"{v:.2f}" for v in t) for t in way) + f" | out of reach when the nest ended {out[0]:.2f} | of the eyes' contact, on units that go back {out[1]:.2f}, at the end {out[2]:.2f}", flush=True)
