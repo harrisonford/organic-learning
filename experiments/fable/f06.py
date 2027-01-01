@@ -155,7 +155,7 @@ class Inputs:
         return float((self.v * r).sum() / max((self.born * r).sum(), 1e-12))
 
 
-def sleep(brain, b, cord, path, inputs=None, heard=None, keep=None):
+def sleep(brain, b, cord, path, inputs=None, heard=None, keep=None, drive=False):
     """a stretch of sleep in the still nest: the units twitch, the cord's rule runs, and the inputs' rule if there is one.
     Returns how many times each descending cell fired."""
     f, lc, dn = G["fly"], G["lc"], G["dn"]
@@ -163,7 +163,7 @@ def sleep(brain, b, cord, path, inputs=None, heard=None, keep=None):
     for i, a in enumerate(np.radians(path)):
         b.d.mocap_pos[0] = [.55 * np.cos(a), .55 * np.sin(a), .17]
         n = brain.run(STEP * 1e3, lc, eye(b.look()) * 100.)
-        b.act(cord.step(n[dn], True, True, None, False))
+        b.act(cord.step(n[dn], True, True, None, drive))
         if inputs is not None:
             inputs.step(n, brain, None if heard is None else heard[i])
         fired += n[dn]
@@ -198,7 +198,7 @@ def life(job):
     per, keep, along, k, rows, fired = round(60 / STEP), [] if j.get("keep") else None, {}, 0, None, np.zeros(len(dn))
     path, bd = still(5000 + seed, j["minutes"] * 60), body(j["body"])
     for stop in sorted({round(float(m) * per) for m in str(j["at"]).split(",") if m and 0 < float(m) * per < len(path)} | {len(path)}):
-        fired += sleep(brain, bd, cord, path[k:stop], None if j["rule"] in ("cordon", "ganancia") else inputs, None if heard is None else heard[k:stop], keep)
+        fired += sleep(brain, bd, cord, path[k:stop], None if j["rule"] in ("cordon", "ganancia") else inputs, None if heard is None else heard[k:stop], keep, bool(j.get("reflex")))
         k, hold = stop, (cord.now.copy(), cord.usual.copy(), cord.mark.copy(), cord.left.copy(), cord.twitch.copy())
         rows = exam(brain, j["body"], cord, "sueno", EXAM if stop == len(path) else EXAM[:3])
         cord.now, cord.usual, cord.mark, cord.left, cord.twitch = hold
@@ -206,6 +206,13 @@ def life(job):
         inputs.rest()
         along[round(stop / per, 2)] = front(rows)
     j["along"], j["exam"] = along, rows
+    if j.get("scale"):                                           # for trials: the same cord with every contact k times as strong
+        s0, j["scaled"] = cord.s.copy(), {}
+        for k in str(j["scale"]).split(","):
+            cord.s = s0 * float(k)
+            scaled = exam(brain, j["body"], cord, "sueno", EXAM[:3])
+            j["scaled"][k] = {key: round(float(np.mean([r[key] for r in scaled])), 3) for key in ("front", "ahead", "err", "effort", "turned")}
+        cord.s = s0
     for key in ("ahead", "front", "err", "effort", "still", "turned"):
         j[key] = float(np.mean([r[key] for r in rows[:3]]))
         j[key + "_unseen"] = float(np.mean([r[key] for r in rows[3:]]))
@@ -216,7 +223,7 @@ def life(job):
     j["sides"] = sides(inputs, cord.w.sum(0))                                                        # at birth, at the end
     j["rooms"] = [round(float(x), 3) for x in np.quantile(inputs.room, [0, .1, .5])] + [int((inputs.room < ROOM * .99).sum())]
     j["drive"] = [round(inputs.drive(), 3), round(inputs.drive(cord.w.sum(0)), 3)]                    # all descending cells; those on the cord
-    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}" + (f"_room{j['cap']:g}" if j["cap"] != ROOM else "")
+    name = f"{j['wiring']}_{j['rule']}_{j['body']}_{seed}" + (f"_room{j['cap']:g}" if j["cap"] != ROOM else "") + ("_reflex" if j.get("reflex") else "")
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     np.savez_compressed(OUT / j["name"] / name, s=cord.s, spikes=np.array(keep if keep else [], "u1"), dn=dn, v=inputs.v.astype("f4"),
                         born=inputs.born.astype("f4"), to=inputs.d.astype("i2"), source=inputs.cells[inputs.x].astype("i4"), rate=rate.astype("f4"),
@@ -227,7 +234,7 @@ def life(job):
 
 def parse(name, spec):
     wiring, rule, bod, seeds, *rest = spec.split()
-    extra = {k: v if k == "at" else float(v) for k, v in (x.split("=") for x in rest)}
+    extra = {k: v if k in ("at", "scale") else float(v) for k, v in (x.split("=") for x in rest)}
     seeds = [int(s) for s in seeds.split(",")]
     return [dict(name=name, wiring=wiring, rule=rule, body=bod, seed=s, other=seeds[(i + 1) % len(seeds)]) | extra for i, s in enumerate(seeds)]
 
@@ -236,7 +243,9 @@ def show(j):
     print(f"{j['wiring']:8s} {j['rule']:9s} {j['body']:6s} room {j['cap']:g} seed {j['seed']:3d}  front {j['front']:.2f} unseen {j['front_unseen']:.2f} | by minutes asleep {j['along']} | "
           f"inputs: {j['changed']:.2f} of the strength moved, one-sidedness at birth and at the end {j['sides']} | descending cells above 0.2 Hz asleep "
           f"{j['firing']}, mean {j['rate']} Hz, wired {j['wired']} | room used {j['room']} | descending cells' own room: least, tenth, median, how many gave up some {j['rooms']}"
-          f" | drive over what the birth contacts would bring: all cells, those on the cord {j['drive']} | ahead {j['ahead']:.2f}, error {j['err']:.0f} deg, effort {j['effort']:.2f}", flush=True)
+          f" | drive over what the birth contacts would bring: all cells, those on the cord {j['drive']} | ahead {j['ahead']:.2f}, error {j['err']:.0f} deg, effort {j['effort']:.2f}"
+          + "".join(f"\n      contacts x{k}: front {v['front']:.2f}, ahead {v['ahead']:.2f}, error {v['err']:.0f} deg, effort {v['effort']:.2f}, turned {v['turned']:.0f} deg/s"
+                    for k, v in j.get("scaled", {}).items()), flush=True)
 
 
 if __name__ == "__main__":

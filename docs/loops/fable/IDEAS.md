@@ -117,3 +117,28 @@ cerebro medio de un ave y un mamífero, no un cordón: tomo el orden, no el meca
 
 **Brazos del piloto** (`experiments/fable/f07.py`, en cola): `oido`; `ciega` (sin ojo toda la vida: nada pone el sonido adelante);
 `ajena` (los oídos de otra vida); `sorda`; `suelta` (el sonido viene de otro lugar que el punto).
+
+**Primer piloto con cerebro** (semillas de ensayo, 5 minutos de nido y 5 despierto, 04:50). Con la vista andando el punto queda al frente
+casi todo el tiempo (0,93 a 1,00 por minuto) y cada oído toma las unidades que giran hacia su lado: 0,14 y 0,16 contra 0,03 y 0,01 al otro
+(semilla 1); 0,11 y 0,13 contra 0,01 y 0,01 (semilla 2). Son contactos chicos: llegan cuando las unidades ya están llenas de descendentes.
+Con eso encara un sonido quieto en 4 y 5 lugares de 10 (este ojo no ve un punto quieto) y con el ojo cortado sigue el punto 0,65 del tiempo
+(0,54 a 0,59 antes de despertar; quieto da 0,56).
+
+**El control no sirvió.** La vida ciega también cableó los oídos hacia su lado (0,14 y 0,18 contra 0,06 y 0,02), aunque encara mal (1 de 10,
+los dos lados le quedaron disparejos). En esa vida el sonido estuvo en la mitad de adelante 0,65 del tiempo: la ruta del punto pasa más por
+el frente del mundo y un robot ciego casi no gira. No es "sonido de todas partes". Antes de preregistrar, el control tiene que ser un sonido
+repartido parejo alrededor de la cabeza, y las vidas despiertas más largas. Queda detrás de la pregunta de la ganancia.
+
+## Por qué un acto empujado por el cerebro no sirve de evidencia (1 de enero, 05:00, sin correr nada)
+
+Pensé en una regla que aprendiera despierta de lo que el cordón hace por sí mismo, por el orden en el tiempo: si la célula dispara, la
+unidad actúa y la célula se calla, el contacto se guarda. No la voy a probar, por esto. Con un ojo que solo ve movimiento, darle la espalda
+al punto calla a las células igual que encararlo. Las vidas de G8 lo muestran: con el cuerpo invertido y el cordón viejo el robot gira en
+contra hasta dejar el punto atrás (error 115° a 124°) y ahí se queda quieto 0,68 a 0,74 del tiempo, sin nada que ver y sin nada que
+aprender. Para la célula, ese giro también "actuó contra lo que la hacía disparar". Una regla que premie eso fija la huida.
+
+Lo que rompe el empate es la sacudida: un pulso que el estímulo no causó. Girar un poco en contra mueve el punto hacia atrás en el ojo y
+las células disparan; girar un poco a favor no. Por eso la evidencia limpia sale de pulsos propios y no de actos empujados, y por eso
+despierto cuesta: el punto pasa poco rato a la vista. La mosca hace lo mismo en vuelo: mide con sus pulsos de giro (Wolf y Heisenberg 1990,
+arriba). Y hay moscas que huyen de la raya en vez de fijarla (Ilius, Wolf y Heisenberg 1994,
+[J Neurogenet](https://doi.org/10.3109/01677069409167279), según PubMed, resumen: "some even trying to fly away from it (antifixation)").
