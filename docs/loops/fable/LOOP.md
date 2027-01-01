@@ -53,9 +53,10 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F19f](F19f.md) | ¿Ve la presa o la barre? Cazas nuevas para los cordones de F19c. | **La ve.** Con ojo 25 · 15 · 20 comidas y 0,80 a 0,89 del camino con la presa delante; ciego 1 · 0 · 0 y 0,14 a 0,18 (azar 0,17). En lugares nuevos 26 · 17 · 20; presa que se mueve 21 · 13 · 17; desde 1,5 m 18 · 11 · 14. Las cinco predicciones se cumplen. |
 | [F19g](F19g.md) | ¿Sobrevive la lección al tope de F03? La cuarta esquina. | **Casi no.** Memoria larga con tope: empuje +0,27 · +0,41 · −0,01 con azúcar y 2 · 2 · 0 comidas (sin tope +1,14 · +1,89 · +0,92 y 18 · 29 · 17). Todo lo que cazó depende de un cordón sin el tope rápido. Cómo limitar el contacto en vidas largas queda abierto. |
 | [F20](F20.md) | ¿Sirve en otro cuerpo? El mismo cerebro con hambre, en el auto. | **A medias.** El hambre queda sobre la tracción adelante con azúcar (+0,69 · +0,79 · +0,41; amargo +0,50 · +0,02 · +0,09), pero el auto corre derecho y no va a la presa (0 · 0 · 2 comidas; 0,01 · 0,01 · 0,17 del camino con la presa delante). Mi predicción de F17 queda refutada. |
-| [F21](F21.md) | ¿Aprende el auto a girar en una segunda etapa, despierto, cuando ya avanza? | Escrito antes de correr. Corriendo. |
+| [F21](F21.md) | ¿Aprende el auto a girar en una segunda etapa, despierto, cuando ya avanza? | **No caza** (21 vidas): 0 comidas, hacia la presa 0,18 · 0,08 · 0,20; la línea que lo mata se cumple. El cordón sí aprendió a girar hacia el lado encendido (0,80 · 0,42 · 0,84 contra 0,31 · 0,13 · 0,33) y aprender despierto no rompe al robot libre (26 · 19 · 17 comidas). Sospecha, a posteriori: el ojo le pide al motor retroceder más que el hambre avanzar, y parado no gira. |
 | [F22](F22.md) | ¿Se repite lo de F19c a F19f con siete semillas que no he corrido nunca (91 a 97), sin elegir nada? | Escrito antes de correr. En fila tras F21. |
 | [F23](F23.md) | ¿Enseña el freno o cualquier descarga? Las cinco clases del gusto que faltaban; una dispara más salidas que el azúcar sin frenar la orden de caminar. | Escrito antes de correr. En fila tras F22. |
+| [F24](F24.md) | Control: ¿caza el auto de F21 si la marcha atrás no se oye? Prueba la lectura de F21. | Escrito antes de correr. Corriendo. |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
