@@ -142,3 +142,51 @@ las células disparan; girar un poco a favor no. Por eso la evidencia limpia sal
 despierto cuesta: el punto pasa poco rato a la vista. La mosca hace lo mismo en vuelo: mide con sus pulsos de giro (Wolf y Heisenberg 1990,
 arriba). Y hay moscas que huyen de la raya en vez de fijarla (Ilius, Wolf y Heisenberg 1994,
 [J Neurogenet](https://doi.org/10.3109/01677069409167279), según PubMed, resumen: "some even trying to fly away from it (antifixation)").
+
+## Cuánto empujar: la ganancia del lazo, cuerpo por cuerpo (1 de enero, 05:25)
+
+**Lo medido** (`f06`, brazo `cordon` con `scale`; semilla de ensayo 1, cerebro entero, 10 minutos de nido sin tope de lo que cabe en una
+unidad). Después examino el mismo cordón con todos sus contactos multiplicados. Error: mediana del ángulo entre la mirada y el punto.
+`flojo`: las dos ruedas a un tercio de su fuerza. `tardio`: las órdenes llegan 100 ms tarde.
+
+| Cuerpo | Contacto por unidad tras 10 min | ×0,5 | ×1 | ×2 | ×4 | ×8 | ×16 |
+|---|---|---|---|---|---|---|---|
+| `eje` | 3,3 a 3,7 | 34° | 30° | 24° | 17° | **14°** | 15° (esfuerzo 0,47 contra 0,31) |
+| `flojo` | 2,3 a 3,0 | 42° | 38° | 34° | 30° | 24° | 20° |
+| `tardio` | 0,4 a 1,0 | 51° | 49° | 46° | 39° | 33° | 24° |
+
+Al frente (a menos de 60°) con ×1: `eje` 0,99, `flojo` 0,80, `tardio` 0,61. Con ×16: 0,99, 0,99 y 0,93.
+
+**Lectura.**
+- El contacto crece parejo con el tiempo dormido (2,1 a los 5 minutos, 3,4 a los 10 en `eje`) y nada lo para salvo mi número (2).
+- En los tres cuerpos, más empuje es mejor seguimiento hasta muy arriba. En `eje` el codo está cerca de ×8, unos 27 de contacto por
+  unidad: trece veces mi número. Pasado el codo gasta más y no sigue mejor.
+- El cuerpo débil necesita más contacto que el normal para lo mismo, y con la regla de hoy recibe menos: sus sacudidas mueven menos la
+  imagen y dan menos evidencia. La regla va al revés de lo que el cuerpo pide.
+- El cuerpo lento casi no cablea. La marca que deja una sacudida dura 50 ms y lo que ella causa le llega después de 100. No es un asunto
+  de empuje: es que la ventana de la regla es más corta que el retardo del cuerpo. Queda anotado aparte.
+- Dejar el reflejo encendido en el nido (que el cordón empuje mientras duerme) no cambia nada a esta ganancia: 2,8 a 3,0 de contacto
+  contra 3,3 a 3,7, y el mismo examen.
+
+**Una regla sin ese número** (`experiments/fable/f08.py`, ensayo). Las sacudidas siguen siendo lo único que crea contacto. Despierto, una
+unidad actúa porque hay células que la empujan. Si justo después de ese acto dispara una célula que no tiene contacto en la unidad (la que
+dispararía su propia sacudida: el acto se pasó de largo), lo que la regla de la sacudida le habría quitado a esa célula se lo quita a los
+contactos que acababan de empujar, a cada uno según su parte. Una sacudida no la empujó nadie y no la paga nadie. No hay constante nueva:
+la cuenta es la misma de la regla de siempre.
+
+Es lo que hace la mosca en vuelo sujeto (Wolf y Heisenberg 1990, arriba): mide sus pulsos contra lo que ve y ajusta su ganancia para que
+el total quede igual. Y es la forma conocida del aprendizaje del cerebelo de los vertebrados: lo que acaba de estar activo se debilita
+cuando llega la señal de error. Aquí la señal de error no es una célula aparte: son las células que el propio acto hizo disparar.
+
+**En un juguete** (una mirada que gira, un punto, dos células que solo ven el punto alejarse del frente, dos unidades;
+40 minutos despierto con sacudidas). Contacto donde queda, naciendo con 0,5 y con 64:
+
+| Cuerpo del juguete | Codo medido (contacto) | Nace con 0,5 | Nace con 64 |
+|---|---|---|---|
+| normal | cerca de 4 | 2,7 | bajando, 4,4 a los 40 min |
+| tres veces más fuerte | 1 a 2 | 1,4 | 1,5 |
+| 100 ms de retardo | 2 a 4 | 2,0 | bajando lento, 36 a los 40 min |
+| a un tercio de fuerza | no alcanza al punto ni con 64 | sube lento, 2,8 | 61,5: nunca se pasa, nadie cobra |
+
+Cada cuerpo queda cerca de su codo sin que nadie se lo diga, y fuerza por contacto queda parecida (3 × 1,4 y 1 × 2,7). Dos límites ya
+a la vista: un cuerpo que no puede pasarse de largo no tiene freno, y bajar desde muy arriba es lento. Piloto en la mosca, en cola.
