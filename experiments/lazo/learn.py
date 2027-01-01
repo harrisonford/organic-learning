@@ -39,7 +39,9 @@ class Plastic:
     def __init__(self, brain, read, lc, eta, seed, learn=True, credit="attempt", calm=False):
         self.b, self.eta, self.learn, self.lc, self.credit, self.calm = brain, eta, learn, lc, credit, calm
         self.goal = np.unique(np.concatenate([ix for s in read.values() for ix, _ in s]))
-        self.slot = np.flatnonzero(np.isin(brain.dst, self.goal))
+        mine = np.zeros(brain.n, bool)                          # np.isin gives the same and takes 165 MB more in each process, all at once at the start
+        mine[self.goal] = True
+        self.slot = np.flatnonzero(mine[brain.dst])
         self.pre = np.searchsorted(brain.ptr, self.slot, side="right") - 1
         self.post = np.searchsorted(self.goal, brain.dst[self.slot])
         brain.w = own(brain.w)

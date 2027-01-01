@@ -244,3 +244,40 @@ def test_a_brake_that_does_not_learn_stays_as_born(monkeypatch):
     for signal in (-.3, 0.) * 50:
         brake.step(np.ones(8), signal)
     assert (b.w == born).all()
+
+
+def test_leap_is_the_first_of_three_good_minutes():
+    from experiments.lazo.look_leap import MIN, leap, minutes
+    assert leap(np.array([.4, .95, .5, .9, 1., .92, .3])) == 4
+    assert leap(np.array([.4, .95, .95, .5])) == 0 and leap(np.ones(3)) == 1 and leap(np.ones(0)) == 0
+    near, at = minutes(np.r_[np.full(MIN, 80.), np.full(MIN, -10.), 0.])
+    assert near.tolist() == [0., 1.] and at.tolist() == [80., -10.]
+
+
+def test_a_resumed_life_feels_as_it_did():
+    from experiments.lazo.l97 import lately
+    from experiments.lazo.learn import LATELY
+    from experiments.lazo.world import STEP
+    slip = np.random.default_rng(1).normal(-.05, .1, 400)
+    assert lately(slip) == pytest.approx(sum(x * STEP / LATELY * (1 - STEP / LATELY) ** (399 - i) for i, x in enumerate(slip)))
+    assert lately(np.zeros(5)) == 0
+
+
+def test_without_the_pump_the_see_saw_is_the_old_one(monkeypatch):
+    from experiments.lazo import l13, l65
+    from experiments.lazo.look_pump import Pumped
+    heard = []
+    monkeypatch.setattr(l13.Steered, "run", lambda self, ms, cells, hz, biased, mv, **k: (heard.append(mv.copy()), np.full(2, 1))[1])
+
+    def currents(kind, pump, steps=400):
+        b = object.__new__(kind)
+        b.turns, b.rng, b.level, b.z, b.tired, b.pump = np.arange(2), np.random.default_rng(3), 1., np.zeros(2), np.zeros(2), pump
+        heard.clear()
+        for _ in range(steps):
+            b.run(20.)
+        return np.array(heard)
+    old, same, tires = currents(l65.Lit, 0.), currents(Pumped, 0.), currents(Pumped, 70.)
+    np.testing.assert_array_equal(old, same)
+    drop = (old - tires).mean(1)
+    assert drop[0] == 0 and np.all(np.diff(drop) >= 0)                      # it only builds up while the cells fire the same
+    assert drop[-1] == pytest.approx(70 * .5 * (1 - np.exp(-399 * .02 / 6.)), rel=.01)      # 1 spike per 20 ms is 50 Hz
