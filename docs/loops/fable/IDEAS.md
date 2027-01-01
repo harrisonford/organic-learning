@@ -303,6 +303,27 @@ F03 sin su límite.
 Es una semilla y la regla acelerada ocho veces. Falta una segunda semilla, el control donde la regla oye a otra vida, el cordón con el
 tope de F03 durante toda la vida, y una vida a la velocidad normal para ver que acelerar no cambia el curso.
 
+### Segunda semilla y una cautela (09:10): se repite, pero el porqué no está probado
+
+Semilla 2, mismo diseño, con el código de F10 (`vida`): error final 7°, 15° y 13° en `eje`, `flojo` y `tardio`; contacto 32,4 · 39,3 · 18,3
+(la semilla 1 dio 32,8 · 39,2 · 19,2). El tardío esta vez sale del nido bien (al frente 0,98), pasa diez minutos en 0,57 a 0,62 y se
+asienta. Termina algo pasado de su punto: gira a 110 °/s y con la mitad del contacto da el mismo error a 75 °/s.
+
+**Lo que una sacudida causa**, medido en las vidas grabadas (espigas agregadas de 40 a 300 ms después de la sacudida, en las células
+cableadas al giro contrario): `eje` 1,64 → 0,18; `flojo` 1,21 → 0,18; `tardio` 2,12 → 2,31. En dos cuerpos el reflejo cancela la sacudida
+al final. En el tardío no, y aun así su contacto deja de crecer (0,92 → 0,19 por minuto). La cancelación no puede ser toda la historia.
+
+**Puede ser ruido.** Repetí la regla sobre la grabación. Despierto, la evidencia a favor y en contra de cada contacto son grandes y casi
+iguales (en `tardio`, 4,2 contra 4,6 por minuto; en `eje`, 1,5 contra 1,0), porque las células disparan por el punto que se mueve y no solo
+por las sacudidas. Una cuenta que sube y baja al azar y no puede pasar de cero crece igual, y crece cada vez más lento. En la prueba de
+humo, una vida que oía a otra ganó tanto contacto en un minuto como una que se oía a sí misma. Así que "el contacto crece y se frena" no
+distingue un freno de un paseo al azar.
+
+**Lo que sí distingue**, en cola antes de escribir predicciones: `ajena` (la regla oye a otra vida: solo ruido) y `suelta` (despierto sin
+reflejo: señal sin nada que la cancele). Si `ajena` crece como `vida`, el nivel no es algo que el cuerpo encuentre. Si `suelta` crece más
+que `vida`, el reflejo frena. Otra posibilidad que no había considerado: el cordón que sigue mejor hace que las células disparen menos, y
+con eso cambia menos.
+
 ### Lo mismo con cuatro formas de mirar atrás (07:47): mirar más atrás no frena, quita el freno
 
 Misma vida, y cada célula con una de cuatro formas de mirar atrás al azar (50 a 200 ms).
