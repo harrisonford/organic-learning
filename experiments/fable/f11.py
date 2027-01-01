@@ -9,6 +9,7 @@ of one unit both turns the robot and moves it. So the dot is a thing in the worl
   stays   the dot waits NEAR ahead, as long as the other two last
   past    (F12) the first three paths of the exam again, with a second dot just like the first that never moves, AWAY from where the robot
           starts. Every turn the robot makes moves the image of that still dot, so a reflex that cancels motion should hold on to it
+  two     (F12) the same three paths with a second dot that goes its own way, at the same distance: two things to follow and one gaze
 Read from the robot: where the dot is from its gaze, how far it is, and how much the robot went forward or back.
 
 Arms:  sueno  the cord of F03, limit and all: `minutes` of nest, then the exams with nothing learning and nothing twitching
@@ -17,6 +18,7 @@ brain=0 is the control of the plasticity line (PR 39), with any arm: there is no
 firing at random at the rate the eye gives it. If that cord does the same, the result speaks of the cord and the eye and not of the connectome.
 
 cord=NAME takes the cord a life of the same arm, body and seed left in out/fable/f11/NAME, with no nest: only the exams are run again.
+do=exam,probes,past,two says which exams are run (all by default); the result is added to what the life already has in NAME.
 
 python -m experiments.fable.f11 NAME "ARM BODY SEEDS [minutes=10 eta=.5 room=2 brain=0 cord=NAME]" ...     results in out/fable/f11/NAME
 """
@@ -91,9 +93,10 @@ def live(brain, b, cord, dots, learn, twitch, arm="sueno", drive=True, anchor=Fa
     f, lc, dn = G["fly"], G["lc"], G["dn"]
     eye, rate, rover, base = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), np.zeros(2), b.model.body("rover").id, np.zeros(2)
     err, cmd, gaze, dist, pos = [], [], [], [], []
-    if still is not None:
-        b.d.mocap_pos[1] = [still[0], still[1], .17]
+    still = None if still is None else np.broadcast_to(still, (len(dots), 2))      # a second dot: one place, or a place for every step
     for i, p in enumerate(dots):
+        if still is not None:
+            b.d.mocap_pos[1] = [still[i, 0], still[i, 1], .17]
         if anchor and (i == 0 or (p != dots[i - 1]).any()):
             base = b.d.xpos[rover][:2].copy()
         dot = base + p
@@ -160,6 +163,35 @@ def past(brain, name, cord, arm, paths=EXAM[:3]):
     return out
 
 
+def seen(at, gaze, pos):
+    """deg, where a thing on the floor is from the gaze, step by step"""
+    return wrap(np.degrees(np.arctan2(at[..., 1] - pos[:, 1], at[..., 0] - pos[:, 0])) - gaze)
+
+
+def pair(a, b, near=60., skip=50):
+    """two dots and one gaze, from where each dot is (deg from the gaze, per step): the share of the time with one of them within `near`, with the
+    gaze between the two and neither within `near`, and how long the gaze stays with the same dot (s, time-weighted mean)"""
+    a, b = np.asarray(a)[skip:], np.asarray(b)[skip:]
+    which = np.where(np.minimum(np.abs(a), np.abs(b)) < near, np.where(np.abs(a) <= np.abs(b), 0, 1), -1)
+    cut = np.flatnonzero(np.diff(which) != 0) + 1
+    runs = [(which[i], k - i) for i, k in zip(np.r_[0, cut], np.r_[cut, len(which)])]
+    held = np.array([n for w, n in runs if w >= 0], float)
+    return dict(either=float((which >= 0).mean()), first=float((which == 0).mean()), second=float((which == 1).mean()),
+                between=float(((which < 0) & (np.sign(a) != np.sign(b))).mean()), held=float((held ** 2).sum() / max(held.sum(), 1) * STEP))
+
+
+def two(brain, name, cord, arm, paths=EXAM[:3]):
+    out = []
+    for seed, speed in paths:
+        fresh(brain, cord)
+        b, path, other = Two(**({"kind": name} | BODY[name])), l02.path(seed, 20, speed), circle(l02.path(seed + 50, 20, speed))
+        r = live(brain, b, cord, circle(path), False, False, arm=arm, still=other)
+        gaze, pos = r[2], r[4]
+        wide, narrow = pair(r[0], seen(other, gaze, pos)), pair(r[0], seen(other, gaze, pos), 30.)
+        out.append(dict(path=seed, speed=speed, turned=float(np.abs(np.diff(gaze[50:])).sum() / (len(gaze) - 50) / STEP)) | wide | {k + "30": v for k, v in narrow.items()})
+    return out
+
+
 def brief(rows):
     mean = lambda key, part: round(float(np.mean([r[key] for r in rows[part]])), 3)
     return {k: mean(k, slice(0, 3)) for k in ("front", "ahead", "err", "effort", "turned", "forward", "walked", "away", "dist", "dist_end")} | dict(
@@ -167,7 +199,7 @@ def brief(rows):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="") | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, cord="", do="exam,probes,past,two") | job
     seed, arm = j["seed"], j["arm"]
     if not j["brain"]:
         G["dn"] = G["lc"]                                        # each life is its own process: nothing else sees this
@@ -189,30 +221,42 @@ def life(job):
         j["one_sided"], j["both_ways"] = order(w) if bd.units == 4 else (None, None)
         j["back"] = round(float((w[1] + w[3]).sum() / max(w.sum(), 1e-12)), 3) if bd.units == 4 else None       # share on the units that pull a wheel back
         np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
-    j["rows"] = exam(brain, j["body"], cord, arm)
-    j["exam"], j["probe"] = brief(j["rows"]), probes(brain, j["body"], cord, arm)
-    j["past_rows"] = past(brain, j["body"], cord, arm)
-    j["past"] = {k: round(float(np.mean([r[k] for r in j["past_rows"]])), 3) for k in ("front", "ahead", "err", "turned", "on_still", "away")}
-    (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))
+    old = OUT / j["name"] / f"{name}.json"
+    if j["cord"] and old.exists():                               # exams added to a life that is already there
+        j = json.loads(old.read_text()) | j
+    do = j["do"].split(",")
+    if "exam" in do:
+        j["rows"] = exam(brain, j["body"], cord, arm)
+        j["exam"] = brief(j["rows"])
+    if "probes" in do:
+        j["probe"] = probes(brain, j["body"], cord, arm)
+    if "past" in do:
+        j["past_rows"] = past(brain, j["body"], cord, arm)
+        j["past"] = {k: round(float(np.mean([r[k] for r in j["past_rows"]])), 3) for k in ("front", "ahead", "err", "turned", "on_still", "away")}
+    if "two" in do:
+        j["two_rows"] = two(brain, j["body"], cord, arm)
+        j["two"] = {k: round(float(np.mean([r[k] for r in j["two_rows"]])), 3) for k in j["two_rows"][0] if k not in ("path", "speed")}
+    old.write_text(json.dumps(j))
     return j
 
 
 def parse(name, spec):
     arm, bod, seeds, *rest = spec.split()
-    extra = {k: v if k == "cord" else float(v) for k, v in (x.split("=") for x in rest)}
+    extra = {k: v if k in ("cord", "do") else float(v) for k, v in (x.split("=") for x in rest)}
     return [dict(name=name, arm=arm, body=bod, seed=int(s)) | extra for s in seeds.split(",")]
 
 
 def show(j):
-    e = j["exam"]
-    p = j["past"]
+    e, p, t = j.get("exam"), j.get("past"), j.get("two")
     print(f"{j['arm']:6s} {j['body']:7s} seed {j['seed']:3d}{'' if j['brain'] else ' NO BRAIN'}" + (f" | nest: walked {j['nest']['walked']} m, ended {j['nest']['away']} m away, dot at {j['nest']['dist']} m"
           if "nest" in j else "") + (f" | contact {j['contact']}, one-sided {j['one_sided']}, on the units that pull back {j['back']}" if "contact" in j else "") +
-          f"\n      exam: front {e['front']:.2f}, ahead {e['ahead']:.2f}, error {e['err']:.0f} deg, effort {e['effort']:.2f}, turned {e['turned']:.0f} deg/s | went forward {e['forward']:+.2f} m of "
-          f"{e['walked']:.2f} walked, ended {e['away']:.2f} m from the start, dot at {e['dist']:.2f} m (end {e['dist_end']:.2f}) | unseen speeds {e['slow']:.2f}, {e['fast']:.2f}"
-          + f"\n      past a still dot: front {p['front']:.2f}, ahead {p['ahead']:.2f}, error {p['err']:.0f} deg, turned {p['turned']:.0f} deg/s, still dot within 30 deg {p['on_still']:.2f} of the time"
+          (f"\n      exam: front {e['front']:.2f}, ahead {e['ahead']:.2f}, error {e['err']:.0f} deg, effort {e['effort']:.2f}, turned {e['turned']:.0f} deg/s | went forward {e['forward']:+.2f} m of "
+          f"{e['walked']:.2f} walked, ended {e['away']:.2f} m from the start, dot at {e['dist']:.2f} m (end {e['dist_end']:.2f}) | unseen speeds {e['slow']:.2f}, {e['fast']:.2f}" if e else "")
+          + (f"\n      past a still dot: front {p['front']:.2f}, ahead {p['ahead']:.2f}, error {p['err']:.0f} deg, turned {p['turned']:.0f} deg/s, still dot within 30 deg {p['on_still']:.2f} of the time" if p else "")
+          + (f"\n      two dots: one of them within 60 deg {t['either']:.2f} of the time (the first {t['first']:.2f}, the second {t['second']:.2f}), between the two with neither {t['between']:.2f}, "
+             f"stays with the same one {t['held']:.1f} s | within 30 deg: {t['either30']:.2f}, stays {t['held30']:.1f} s | turned {t['turned']:.0f} deg/s" if t else "")
           + "".join(f"\n      the dot {k}: went forward {v['forward']:+.2f} m, dot ends at {v['dist_end']:.2f} m, error {v['err']:.0f} deg, second by second {v['forward_by_second']}"
-                    for k, v in j["probe"].items()), flush=True)
+                    for k, v in j.get("probe", {}).items()), flush=True)
 
 
 if __name__ == "__main__":
