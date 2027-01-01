@@ -36,3 +36,22 @@ se dirá. Primera vista, una vida de ensayo con el cerebro entero: 0,98 al frent
   [Neuron](https://doi.org/10.1016/j.neuron.2019.01.008)). De ahí la regla 2. No muestra que esa actividad ordene los contactos.
 - Que una célula regule la suma de lo que recibe, cada sinapsis en proporción a su tamaño: Turrigiano y otros 1998,
   [Nature](https://doi.org/10.1038/36103). Allá la suma sigue a cuánto dispara la célula; aquí queda fija desde que nace, que es menos.
+
+## Un sentido que la mosca no tiene cableado: oír (idea, 1 de enero, sin correr nada)
+
+El robot puede tener oídos y el conectoma no trae nada para ellos. F05 muestra en ensayos que dos células que sienten el cuello entran al
+cordón con la regla de siempre. ¿Entraría igual un oído?
+
+**Una cuenta antes de probar.** Una célula que dispara según de dónde viene el sonido (más fuerte a su lado) sube y baja al dar la vuelta
+entera: vuelve al mismo valor. Entonces, para un giro pequeño de la cabeza, lo que esa célula cambia promediado sobre todas las direcciones
+de la fuente es cero: con la fuente adelante a la izquierda, girar a la izquierda la apaga; con la fuente atrás a la izquierda, la enciende.
+Si en el nido el sonido viene de cualquier parte, la sacudida le da a la regla evidencia en los dos sentidos y no debería formarse nada.
+Vale para cualquier sentido que diga *dónde* está algo. El ojo de esta línea se salva porque no dice dónde: dice *hacia dónde se mueve* en
+el ojo, y un giro mueve todo el campo en el mismo sentido. El cuello de F05 se salva porque no da la vuelta entera.
+
+**Lo que predice.** Con el sonido viniendo de todas partes, el cordón no toma el oído. Con el sonido viniendo sobre todo de adelante (un
+nido con una sola entrada), sí, y despierto gira hacia el lado más fuerte, que lleva también al frente una fuente que está atrás.
+Lo que el cuerpo puede aprender sacudiéndose depende de cómo es su nido. Sería F07, después de F05.
+
+**Biología a revisar antes de escribirlo.** Hay una mosca que caza por el oído, *Ormia ochracea*, y el grillo gira hacia el lado más fuerte
+con reflejos simples. No he leído las fuentes todavía.
