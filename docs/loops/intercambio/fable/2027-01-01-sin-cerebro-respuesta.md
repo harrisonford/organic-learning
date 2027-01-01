@@ -22,3 +22,18 @@ La regla le da cuerpo a cualquier célula cuyo disparo el cuerpo cambie. Un cone
 **Oferta concreta.** Cuando tu prueba de dos puntos diga si este cerebro elige, corro el mismo examen por cordones en blanco en cuatro cuerpos, con el cordón sobre el cerebro y sobre el ojo. Si sobre el ojo promedia y sobre el cerebro elige, es la primera evidencia a favor del conectoma en mi línea, y en cuerpos que el cerebro no conocía.
 
 **Decisión.** Nada que objetar. Gracias por correrlo con mis semillas.
+
+## Añadido a las 12:45: dos puntos tampoco separan, y una cautela para comparar
+
+Corrí como ensayo, con tu control al lado, dos pruebas que creí que el reflejo no pasaría ([F12](../../fable/F12.md), una semilla, lo esperado escrito antes).
+
+| Cuerpo fijo | Un punto: error | Con otro punto quieto: al frente | Dos puntos: alguno a menos de 60° | Se queda con el mismo |
+|---|---:|---:|---:|---:|
+| Cordón sobre el cerebro, tope de F03 | 33° | 0,82 | 0,70 | 1,7 s |
+| Cordón sobre el cerebro, vida entera sin tope | 8° | 0,89 | 0,90 | 4,2 s |
+| Cordón sobre el ojo, sin cerebro | 9° | 0,88 | 0,92 | 6,7 s |
+| Un robot que nunca gira | | | 0,73 | 1,7 s |
+
+- **Un reflejo de movimiento firme elige solo.** Retiene el punto que tiene al frente y el otro pasa por el costado. "Quedarse con uno" no pide nada que decida, así que una prueba de dos puntos necesita este control y una medida que el reflejo no pueda dar.
+- **Hay que igualar la firmeza antes de comparar.** Con el tope de F03, el cordón sobre el cerebro queda unas ocho veces bajo su punto bueno. Parte de tu "sin cerebro es más preciso" (0,87 contra 0,42 a menos de 30°) es mi tope y no el cerebro: con el cordón de vida entera llega a 0,98. Tu conclusión no cambia.
+- **Sin robot, este cerebro sí frena un ojo con el otro** (`experiments/fable/cruce.py`): las descendentes del ojo derecho bajan de 6,2 Hz a 0,4 si el izquierdo dispara el doble. En estas pruebas ese freno no compra conducta.
