@@ -49,6 +49,9 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L97](L97.md) | Las que fallan con el tirón a la derecha, ¿no pueden o no alcanzaron? | **no alcanzaron: con 5 minutos más se acomodan 7 de 7, sin cambiar nada.** Si las células del vaivén se cansan, lo hacen en 1 o 2 minutos y no en 3 a 5. Buscar siempre más suave da lo mismo |
 | [L98](L98.md) | La vida de los cuatro cuerpos con células que se cansan de buscar; y con una búsqueda más suave | **las dos sueltan el tirón a la derecha: 7 de 7 en 2 o 3 minutos** (con la búsqueda fuerte de L80, 3 de 7 en 10). Con la suave se acomodan las 28 etapas de las siete vidas. Lo que trababa era un número mío. 5 de 6 predicciones; falla una por una vida. Con la suave, el examen del cuerpo recién vivido da 1,00 en las cuatro etapas |
 | [L99](L99.md) | ¿Hace falta decirle al cerebro cuánto buscar? La vida de L80 con un vaivén suave que nunca cambia, sin la fórmula de L44 | **no hace falta**: se acomodan las 28 de 28, 0,02 bajo el control; y en el examen dan 1,00, 0,99, 1,00 y 1,00. Al final guarda dos cuerpos, no los tres |
+| [L113](L113.md) | Con dos puntos a la vez, ¿elige uno, y eso lo pone el cerebro? | no se puede decir: en 5 de 7 parece elegir, pero siempre el izquierdo. Es una inclinación. Sigue en L117 |
+| [L115](L115.md) | Con un ojo que el cerebro puede callar, ¿elige uno de dos puntos? ¿Por AOTU019, como dice H3? | el ojo que se puede callar cambia poco. Sobre elegir no dice nada, por la medida. Sin AOTU019 no centra el punto: 0,57 contra 1,00 |
+| [L117](L117.md) | Partiendo desde cada punto, ¿se queda con el que mira? | **no**: el cerebro termina en el mismo lugar parta de donde parta, recién nacido o ya vivido. El ojo solo conserva a medias, 0,46. H3 cae |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
