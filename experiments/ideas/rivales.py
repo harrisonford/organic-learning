@@ -15,24 +15,36 @@ from experiments.lazo.brain import DATA, Fly
 BINS = np.array([0, 20, 40, 60, 90, 130])
 
 
-def choose(w, apart, lives=400, seconds=60, dt=.02, gain=3., seed=0, hush=0., push=0., until=1e9):
+def choose(w, apart, lives=400, seconds=60, dt=.02, gain=3., seed=0, hush=0., push=0., until=1e9, start=None, lean=0.):
     """share of lives that spend half their time at one target and a fifth more than in the middle (the reading of L113), and time in the middle.
-    hush: how much the right eye is silenced; push: deg/s towards the left whatever is seen; both until that second. Then: time at the left target."""
-    rng, at, near = np.random.default_rng(seed), np.zeros(lives), max(10., apart / 6)
+    hush: how much the right eye is silenced; push: deg/s towards the left whatever is seen; both until that second. Then: time at the left target.
+    start: where it looks at birth, deg; lean: deg by which this brain misses a single target, to the left. With a start, returns where each life ends (last 10 s)."""
+    rng, at, near, end = np.random.default_rng(seed), np.full(lives, float(start or 0)), max(10., apart / 6), 0.
     seen, own, phase = np.zeros((3, lives)), np.zeros(lives), rng.uniform(0, 2 * np.pi, lives)
     for k in range(round(seconds / dt)):
         v = 30 * np.cos(k * dt * 2 * np.pi / 6 + phase) - own + 40 * rng.normal(size=lives)        # deg/s: how the image slips towards the left
         pull = 0.
         for s in (1, -1):
-            a = s * apart / 2 - at
+            a = s * apart / 2 + lean - at
             pull = pull + w(np.abs(a)) * np.where(a > 0, np.maximum(0, v), -(1 - hush * (k * dt < until)) * np.maximum(0, -v)) * (np.abs(a) < 130)
         own += (gain * pull + push * (k * dt < until) - own) * dt / .1
         at += own * dt - 30 * np.cos(k * dt * 2 * np.pi / 6 + phase) * dt
+        end = end + at * dt / 10 * (k * dt >= seconds - 10)
         if k * dt > 5:
             seen += np.abs(at - apart / 2) < near, np.abs(at + apart / 2) < near, np.abs(at) < near
+    if start is not None:
+        return end
     seen /= (seconds - 5) / dt
     top = seen[:2].max(0)
     return np.mean((top >= .5) & (top >= seen[2] + .2)), seen[2].mean(), seen[0].mean()
+
+
+
+def keeps(w, apart, **kw):
+    """the measure of L117: the same life begun looking at each target. Distance between the two ends over the distance between the targets: 1, it stays
+    with the one it was looking at; 0, where it began is forgotten. Median life."""
+    a, b = (choose(w, apart, 150, 40, start=s * apart / 2, **kw) for s in (1, -1))
+    return np.median((a - b) / apart), np.mean((a > 0) & (b > 0)), np.mean((a < 0) & (b < 0))
 
 
 if __name__ == "__main__":
@@ -62,8 +74,11 @@ if __name__ == "__main__":
     print("pull | share of lives that choose, and time in the middle, with targets 40, 80, 120 deg apart")
     for name, w in pulls.items():
         print(name, "|", " | ".join("%.2f %.2f" % choose(w, s)[:2] for s in (40, 80, 120)))
-    print("the same with a hand on the scale | time at the left target, in the middle")
+    print("keeps (L117): does a life stay with the target it began looking at? 1 yes, 0 forgotten | with a fixed turn of 0, 10, 20 deg/s on top")
     pulls["as AOTU019 and AOTU025 together listen"] = (lambda y: lambda a: np.interp(a, mid, y / y.mean()))(real["AOTU019"] + real["AOTU025"])
+    for name, w in pulls.items():
+        print(name, "|", " | ".join(" ".join("%.2f" % keeps(w, s, push=p)[0] for p in (0., 10., 20.)) for s in (40, 80, 120)))
+    print("the same with a hand on the scale | time at the left target, in the middle")
     for name in list(pulls)[3:5] + list(pulls)[-1:]:
         for how, kw in (("nothing", {}), ("right eye half silenced", dict(hush=.5)), ("push of 20 deg/s", dict(push=20.)), ("right eye silenced, 5 s only", dict(hush=.9, until=5))):
             print(name, "|", how, "|", " | ".join("%.2f %.2f" % choose(pulls[name], s, 150, 40, **kw)[2:0:-1] for s in (40, 80, 120)))

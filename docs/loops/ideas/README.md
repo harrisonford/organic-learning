@@ -26,7 +26,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 |---|---|---|---|
 | [H1](H1.md) | Coser de afuera hacia adentro: un cerebro se une a un cordón ajeno por las ráfagas de ese cordón | Fable, en su lista después de F09 y F10 | segunda versión; la mirada previa en la mosca pasó |
 | [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta; con un ojo que ve crecer necesita un freno, y la mosca tiene uno |
-| [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | la tomó, en L115; sale del mapa |
+| [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | la tomó, en L117; sale del mapa |
 
 ## Ideas muertas
 
