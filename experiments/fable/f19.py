@@ -1,0 +1,143 @@
+"""F19 · The fly decides what is food: the robot's hunger goes in through the fly's command to walk, and its mouth through the fly's taste.
+
+F18 gives the cord a need made by hand (cells that fall silent while the mouth is on the prey). Here nothing falls silent by hand. The
+body's reserve fires the fly's cells that start forward walking (type CL210: the Bolt neurons of Bidaye et al. 2020), more the emptier it
+is, and goes on firing them while the robot eats. The mouth fires taste receptors of the fly. The cord, born blank, hears the 1,303
+descending cells and nothing else. In the fly's brain the taste of sugar switches off walking commands on their way down (Sapkal et al.
+2024; in our bench it cuts 69 of the 89 output cells that CL210 fires, and bitter cuts none): if the cord's rule keeps a contact on the unit
+that quiets a cell, those cells should end on the units that bring the mouth to what tastes of sugar.
+
+The nest and the hunt are those of F18 (f18.py). A prey is eaten after a second of mouth on it, in all.
+
+arms:  azucar   the mouth fires the sugar receptors
+       amargo   the mouth fires the bitter receptors
+       mudo     the mouth fires nothing (the reserve fills the same)
+       brain=0  no brain: the cord hears the cells of the eye, the cells of the need and the taste receptors themselves
+python -m experiments.fable.f19 f19 "azucar libre 1" "amargo libre 1" "azucar libre 2" "amargo libre 2" "azucar libre 3" "amargo libre 3" "mudo libre 1,2,3" "azucar libre 1,2,3 brain=0"
+python -m experiments.fable.f19 tabla f19
+"""
+import json
+import multiprocessing as mp
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from experiments.lazo.world import STEP, Motion, wrap
+
+from .cordon import ROOM
+from .f01 import G, ready
+from .f03 import Shared
+from .f06 import own
+from .f11 import Eye
+from .f17 import body
+from .f18 import BALL, EAT, EMPTY, FILL, FRONT, RATE, REACH, Hunt, Nest, walked
+
+OUT = Path("out/fable/f19")
+WALK = "CL210"
+TASTE = dict(azucar="sugar", amargo="bitter", mudo=None)
+SETS = "out/fable/sentidos/dulce_CL210.npz"      # W and T, fixed on the bench before any life (dulce.py corte CL210)
+
+
+def plugs(arm):
+    f = G["fly"]
+    sub = f.cells.cell_sub_class.fillna("").to_numpy(str)
+    return np.flatnonzero(f.type == WALK), np.flatnonzero(sub == TASTE[arm]) if TASTE[arm] else np.zeros(0, int)
+
+
+def live(brain, b, cord, world, seconds, learn, twitch, drive, plug):
+    f, lc, dn = G["fly"], G["lc"], G["dn"]
+    eye, rover = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), b.model.body("rover").id
+    cells, reserve, on, eaten, out = np.r_[lc, plug[0], plug[1]], 0., 0., False, dict(need=[], taste=[], reserve=[], pos=[], gaze=[], dist=[], meal=[])
+    for i in range(round(seconds / STEP)):
+        pos, head = b.d.xpos[rover][:2].copy(), np.radians(b.gaze())
+        at = world.prey(pos, head, eaten)
+        b.d.mocap_pos[0] = [at[0], at[1], .17]
+        mouth = pos + FRONT * np.array([np.cos(head), np.sin(head)])
+        taste = bool(np.hypot(*(at - mouth)) <= BALL + REACH)
+        reserve = min(1., reserve + STEP / FILL) if taste else max(0., reserve - STEP / EMPTY)
+        need = RATE * (1 - reserve)
+        n = brain.run(STEP * 1e3, cells, np.r_[eye(b.look()) * 100., np.full(len(plug[0]), need), np.full(len(plug[1]), RATE * taste)])[dn]
+        b.act(cord.step(n, learn, twitch, None, drive))
+        on += STEP * taste
+        eaten = on >= EAT
+        on = 0. if eaten else on
+        for k, v in zip(out, (need, taste, reserve, pos, b.gaze(), np.hypot(*(at - pos)), eaten)):
+            out[k].append(v)
+    return {k: np.array(v) for k, v in out.items()}
+
+
+def bouts(taste):
+    """s of each stretch with the mouth on the prey"""
+    t = np.r_[0, taste.astype(int), 0]
+    return (np.flatnonzero(np.diff(t) < 0) - np.flatnonzero(np.diff(t) > 0)) * STEP
+
+
+def share(w, cells, units):
+    """of the contact of these cells, the part on these units"""
+    return round(float(w[np.ix_(units, cells)].sum() / max(w[:, cells].sum(), 1e-9)), 3)
+
+
+def life(job):
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180.) | job
+    seed, arm = j["seed"], j["arm"]
+    plug = plugs(arm)
+    if not j["brain"]:
+        G["dn"] = np.r_[G["lc"], plug[0], plug[1]]
+    dn, b = G["dn"], body(j["body"])
+    brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
+    cord = Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
+    (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
+    name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
+    nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug)
+    w, fwd, back = cord.w, [0, 2], [1, 3]
+    j["nest"] = dict(taste=round(float(nest["taste"].mean()), 3), begins=len(bouts(nest["taste"])), need=round(float(nest["need"].mean()), 1),
+                     reserve=round(float(nest["reserve"].mean()), 2), walked=round(walked(nest), 2))
+    j["contact"] = [round(float(x), 2) for x in w.sum(1)]
+    if j["brain"]:
+        z = np.load(SETS)
+        W, T, sign = z["W"], z["T"], G["sign"][dn]
+        groups = dict(W=W, T_exc=T[sign[T] > 0], T_inh=T[sign[T] < 0], rest=np.setdiff1d(np.arange(len(dn)), np.r_[W, T]))
+    else:
+        n = len(G["lc"])
+        groups = dict(eye=np.arange(n), need=np.arange(n, n + len(plug[0])), taste=np.arange(n + len(plug[0]), len(dn)))
+    j["groups"] = {k: dict(cells=len(c), contact=round(float(w[:, c].sum()), 3), forward=share(w, c, fwd), by_unit=[round(float(x), 3) for x in w[:, c].sum(1)]) for k, c in groups.items() if len(c)}
+    np.savez_compressed(OUT / j["name"] / name, s=cord.s, dn=dn)
+    brain.rest()
+    cord.now[:], cord.usual[:], cord.mark[:], cord.left[:] = 0, 0, 0, 0
+    b, world = body(j["body"]), Hunt(7000 + seed)
+    r = live(brain, b, cord, world, j["hunt"], False, False, True, plug)
+    on = bouts(r["taste"])
+    j["hunt"] = dict(meals=int(r["meal"].sum()), lost=int(world.lost), walked=round(walked(r), 2), reserve=round(float(r["reserve"].mean()), 2), mouth=round(float(r["taste"].mean()), 3),
+                     bouts=len(on), bout=round(float(np.median(on)), 2) if len(on) else 0., at=[round(float(x), 1) for x in np.flatnonzero(r["meal"]) * STEP],
+                     turned=round(float(np.abs(wrap(np.diff(r["gaze"]))).sum() / j["hunt"]), 1), nearest=round(float(r["dist"].min()), 2))
+    (OUT / j["name"] / f"{name}.json").write_text(json.dumps(j))
+    return j
+
+
+def show(j):
+    h, n = j["hunt"], j["nest"]
+    print(f"{j['arm']:6s} {j['body']:6s} seed {j['seed']}{'' if j['brain'] else ' NO BRAIN'} | nest: mouth on the prey {n['taste']:.2f} of the time in {n['begins']} stretches, reserve {n['reserve']:.2f} | "
+          + " | ".join(f"{k} ({g['cells']} cells): contact {g['contact']:.2f}, on forward units {g['forward']:.2f}" for k, g in j["groups"].items()))
+    print(f"      hunt: reserve {h['reserve']:.2f}, meals {h['meals']} (at s {h['at']}), mouth on a prey {h['mouth']:.2f} of the time in {h['bouts']} stretches of {h['bout']:.2f} s (median), "
+          f"prey moved after 30 s {h['lost']}, walked {h['walked']:.2f} m, turned {h['turned']:.0f} deg/s, nearest {h['nearest']:.2f} m", flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "tabla":
+        for j in sorted((json.loads(p.read_text()) for p in (OUT / sys.argv[2]).glob("*.json")), key=lambda j: (not j["brain"], j["arm"], j["seed"])):
+            show(j)
+        sys.exit()
+    os.environ.setdefault("MUJOCO_GL", "egl")
+    t, name = time.time(), sys.argv[1]
+    jobs = []
+    for spec in sys.argv[2:]:
+        arm, bod, seeds, *rest = spec.split()
+        jobs += [dict(name=name, arm=arm, body=bod, seed=int(s)) | {k: float(v) for k, v in (x.split("=") for x in rest)} for s in seeds.split(",")]
+    ready([0])
+    with mp.get_context("fork").Pool(int(os.environ.get("WORKERS", 3)), maxtasksperchild=1) as pool:
+        for r in pool.imap(life, jobs, chunksize=1):
+            show(r)
+    print(round(time.time() - t), "s")
