@@ -55,6 +55,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F20](F20.md) | ¿Sirve en otro cuerpo? El mismo cerebro con hambre, en el auto. | **A medias.** El hambre queda sobre la tracción adelante con azúcar (+0,69 · +0,79 · +0,41; amargo +0,50 · +0,02 · +0,09), pero el auto corre derecho y no va a la presa (0 · 0 · 2 comidas; 0,01 · 0,01 · 0,17 del camino con la presa delante). Mi predicción de F17 queda refutada. |
 | [F21](F21.md) | ¿Aprende el auto a girar en una segunda etapa, despierto, cuando ya avanza? | Escrito antes de correr. Corriendo. |
 | [F22](F22.md) | ¿Se repite lo de F19c a F19f con siete semillas que no he corrido nunca (91 a 97), sin elegir nada? | Escrito antes de correr. En fila tras F21. |
+| [F23](F23.md) | ¿Enseña el freno o cualquier descarga? Las cinco clases del gusto que faltaban; una dispara más salidas que el azúcar sin frenar la orden de caminar. | Escrito antes de correr. En fila tras F22. |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
