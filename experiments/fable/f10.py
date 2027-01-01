@@ -42,18 +42,13 @@ OUT = Path("out/fable/f10")
 
 
 class Tape:
-    """what the descending cells fire, step by step, kept on disk and not in memory"""
+    """what the descending cells fire, or which units twitch, step by step, kept on disk and not in memory"""
 
     def __init__(self, path, steps, cells):
         self.a, self.i = np.lib.format.open_memmap(path, mode="w+", dtype="u1", shape=(steps, cells)), 0
 
     def append(self, row):
         self.a[self.i], self.i = row, self.i + 1
-
-
-class Nothing:
-    def append(self, row):
-        pass
 
 
 def look(brain, j, cord, k=1.):
@@ -78,14 +73,14 @@ def life(job):
     j["contact_nest"], j["after_nest"], j["along"] = contact(), look(brain, j, cord), []
     path, per = l02.path(6000 + seed, j["awake"] * 60), round(60 / STEP)
     heard = np.load(OUT / j["name"] / f"vida_{j['body']}_{int(j['other'])}.npy", mmap_mode="r") if arm == "ajena" else None
-    keep = (Tape(OUT / j["name"] / f"{name}.npy", len(path), len(dn)), Nothing()) if j["keep"] else None
+    keep = (Tape(OUT / j["name"] / f"{name}.npy", len(path), len(dn)), Tape(OUT / j["name"] / f"{name}_twitch.npy", len(path), bd.units)) if j["keep"] else None
     for k in range(0, len(path), per):
         err, cmd, _ = live(brain, bd, cord, path[k:k + per], True, True, None if heard is None else heard[k:k + per], keep=keep)
         e = np.abs(err)
         j["along"].append(dict(front=round(float((e < 60).mean()), 3), err=round(float(np.median(e)), 1), effort=round(float(np.abs(cmd / bd.top).mean()), 3),
                                contact=contact()))
     if keep:
-        keep[0].a.flush()
+        keep[0].a.flush(), keep[1].a.flush()
     j["contact"], j["wired"] = contact(), int((cord.w.max(0) > .01).sum())
     j["branches"] = [round(float(np.maximum(cord.s[k], 0).sum() / max(cord.w.sum(), 1e-12)), 3) for k in range(len(cord.s))] if arm == "ramas" else []
     j["end"] = look(brain, j, cord)
