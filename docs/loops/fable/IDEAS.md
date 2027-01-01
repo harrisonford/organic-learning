@@ -303,6 +303,27 @@ F03 sin su límite.
 Es una semilla y la regla acelerada ocho veces. Falta una segunda semilla, el control donde la regla oye a otra vida, el cordón con el
 tope de F03 durante toda la vida, y una vida a la velocidad normal para ver que acelerar no cambia el curso.
 
+### Lo mismo con cuatro formas de mirar atrás (07:47): mirar más atrás no frena, quita el freno
+
+Misma vida, y cada célula con una de cuatro formas de mirar atrás al azar (50 a 200 ms).
+
+| Cuerpo | Examen tras el nido | A los 40 min | Contacto: nido → 40 min | Crece por minuto: primeros 5 → últimos 5 | El mismo cordón ×0,25 |
+|---|---|---|---|---|---|
+| `eje` | 22° | 12°, esfuerzo 0,40, gira 79 °/s | 11,9 → 27,4 | 0,5 → 0,35 | 22° |
+| `flojo` | 34° | 28°, gira 46 °/s | 8,6 → 28,5 | 0,8 → 0,37 | 32° |
+| `tardio` | **19°, al frente 0,98** | 20°, esfuerzo 0,64, **gira 167 °/s** | 8,8 → 29,6 | 0,7 → 0,45 | **13°**, gira 89 °/s |
+
+1. **En el nido sirve:** el cuerpo tardío despierta siguiendo bien (0,98 al frente, contra 0,62 con una sola forma) y no pasa la media hora
+   mala.
+2. **Despierto no frena.** Yo esperaba que mirar más atrás viera el rebote del lazo y quitara contacto. Pasa lo contrario: el contacto
+   crece casi sin frenarse, el tardío pasa su límite y termina oscilando (167 °/s), peor que con un cuarto de su contacto (13°).
+   Con una sola forma se detenía en 19 y quedaba en 10°.
+3. **En el débil cuesta caro:** 28° contra 14° con una sola forma.
+
+Una lectura, sin probar: el freno funciona cuando el reflejo alcanza a cancelar lo que la sacudida causa *dentro* del tiempo que el
+contacto la recuerda. Un recuerdo largo en un cuerpo lento siempre ve la consecuencia antes de que el reflejo llegue. Para probarla hay que
+medir lo que una sacudida causa al inicio y al final de la vida; F10 guarda las sacudidas para eso.
+
 ### El retardo, en el nido: ramas que recuerdan la sacudida por distinto tiempo (`tiempo`, 06:43)
 
 Diez minutos de nido, η = 0,5, sin tope, semilla 1. En este ensayo cada célula tenía una sola forma de mirar atrás, al azar entre cuatro:
