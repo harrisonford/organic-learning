@@ -19,6 +19,8 @@ F19b, a newborn that stays hungry while it eats (the reserve fills in 20 s of mo
 python -m experiments.fable.f19 f19b "azucar libre 1 fill=20" "amargo libre 1 fill=20" ... ; python -m experiments.fable.f19 tabla f19b
 F19c, F19b with the cord of F09 (each unit takes its input through four branches that remember a twitch for different lengths of time):
 the same with fill=20 branches=4
+F19d, which part of that cord does it: one branch with the short memory and no limit to its contact (fill=20 late=1), and one branch with
+the longest memory (fill=20 late=1 first=4)
 """
 import json
 import multiprocessing as mp
@@ -31,7 +33,7 @@ import numpy as np
 
 from experiments.lazo.world import STEP, Motion, wrap
 
-from .cordon import ROOM
+from .cordon import FULL, ROOM
 from .f01 import G, ready
 from .f03 import Shared
 from .f06 import own
@@ -86,15 +88,16 @@ def share(w, cells, units):
 
 
 def life(job):
-    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1) | job
+    j = dict(minutes=10., eta=.5, room=ROOM, brain=1, hunt=180., fill=FILL, branches=1, late=0, first=1) | job
     seed, arm = j["seed"], j["arm"]
     plug = plugs(arm)
     if not j["brain"]:
         G["dn"] = np.r_[G["lc"], plug[0], plug[1]]
     dn, b = G["dn"], body(j["body"])
     brain = own(G["net"][0], 3000 + seed) if j["brain"] else Eye(G["fly"].n, 3000 + seed)
-    many = int(j["branches"]) > 1
-    cord = Late(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], tuple(range(1, int(j["branches"]) + 1))) if many else Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
+    chain = tuple(range(int(j["first"]), int(j["first"]) + int(j["branches"])))      # the stages of each branch's memory of a twitch
+    many = len(chain) > 1 or bool(j["late"])                                           # the cord of F09; late=1 asks for it with one branch
+    cord = Late(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], chain) if many else Shared(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], j["room"])
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
     name = f"{arm}{'' if j['brain'] else '-ojo'}_{j['body']}_{seed}"
     nest = live(brain, b, cord, Nest(5000 + seed), j["minutes"] * 60, True, True, False, plug, j["fill"])
@@ -110,8 +113,12 @@ def life(job):
         n = len(G["lc"])
         groups = dict(eye=np.arange(n), need=np.arange(n, n + len(plug[0])), taste=np.arange(n + len(plug[0]), len(dn)))
     j["groups"] = {k: dict(cells=len(c), contact=round(float(w[:, c].sum()), 3), forward=share(w, c, fwd), by_unit=[round(float(x), 3) for x in w[:, c].sum(1)]) for k, c in groups.items() if len(c)}
-    if many:                                     # of each group's contact, the part in the longer half of the branches: on the forward units, and on the others
-        p, half = np.maximum(0, cord.s), int(j["branches"]) // 2
+    if j["brain"]:                               # what hunger alone asks of the units: the bench firing under the walking command, through this cord
+        hz = z["alone"] * sign / FULL
+        net = lambda m: round(float(m[fwd].sum() - m[back].sum()), 3)
+        j["push"] = dict(units=[round(float(x), 3) for x in w @ hz], net=net(w @ hz), by_branch=[net(np.maximum(0, k) @ hz) for k in cord.s] if many else [])
+    if len(chain) > 1:                           # of each group's contact, the part in the longer half of the branches: on the forward units, and on the others
+        p, half = np.maximum(0, cord.s), len(chain) // 2
         for k, c in groups.items():
             if len(c):
                 j["groups"][k]["late"] = [round(float(p[half:][:, u][:, :, c].sum() / max(p[:, u][:, :, c].sum(), 1e-9)), 3) for u in (fwd, back)]
@@ -133,6 +140,7 @@ def life(job):
 def show(j):
     h, n = j["hunt"], j["nest"]
     print(f"{j['arm']:6s} {j['body']:6s} seed {j['seed']}{'' if j['brain'] else ' NO BRAIN'} | nest: mouth on the prey {n['taste']:.2f} of the time in {n['begins']} stretches, reserve {n['reserve']:.2f} | "
+          + (f"hunger alone pushes forward minus back {j['push']['net']:+.2f}" + (f" (by branch {' '.join(f'{x:+.2f}' for x in j['push']['by_branch'])})" if j["push"]["by_branch"] else "") + " | " if "push" in j else "")
           + " | ".join(f"{k} ({g['cells']} cells): contact {g['contact']:.2f}, on forward units {g['forward']:.2f}"
                        + (f", in the long branches {g['late'][0]:.2f} of what is on forward units and {g['late'][1]:.2f} of what is on back units" if "late" in g else "") for k, g in j["groups"].items()))
     print(f"      hunt: reserve {h['reserve']:.2f}, meals {h['meals']} (at s {h['at']}), mouth on a prey {h['mouth']:.2f} of the time in {h['bouts']} stretches of {h['bout']:.2f} s (median), "
