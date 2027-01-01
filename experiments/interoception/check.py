@@ -35,3 +35,11 @@ for j in (0,4901,4902,4903):
         print(j,seed,'gap',round(diff,6),'feedback',fb,'low,high,cut,zero kcal Hz',*[v[-50:,3:5].sum()/2 for v in [a,b,c,g]])
     gaps.append(np.mean(values))
 print('mean gaps',gaps,'advantage',gaps[0]-max(gaps[1:]))
+real=[r for r in rows if r['wiring']==0]
+def metric(seed,arm,field):
+    return next(r[field] for r in real if r['seed']==seed and r['arm']==arm)
+for seed in (41,42,43):
+    assert metric(seed,'low','volume')-metric(seed,'high','volume')>=.02
+    assert metric(seed,'noncaloric','hz')-metric(seed,'low','hz')>=2.
+assert gaps[0]-max(gaps[1:])>=.01
+print('All preregistered checks passed for this directory.')
