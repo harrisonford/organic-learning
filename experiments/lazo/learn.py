@@ -9,6 +9,9 @@ eyes see. This is Wolf and Heisenberg's scheme (1991): keep the motor attempt th
 The goal, the attempts and the rule are given. That these synapses of the fly do this is a hypothesis.
 credit "rate" and "own": first versions, kept for the record in L05. Their consequence is slip over the pursuit cells.
 """
+import os
+from pathlib import Path
+
 import numpy as np
 
 from . import l02
@@ -20,6 +23,18 @@ LATELY, MET = 15., .25                             # s over which it judges how 
 SIZE, HOLD = 6., .2                                # mV and s of the steering cells' own fluctuation
 
 
+def own(w, file=Path("out/lazo/synapses.f4")):
+    """a brain's own copy of the synapses that takes memory only where it writes: a few of 15 million change, and a whole copy is 58 MB per brain.
+    The numbers are those of w.copy(). A brain whose synapses are not the ones in the file gets a whole copy."""
+    if not file.exists() or file.stat().st_size != w.nbytes:
+        file.parent.mkdir(parents=True, exist_ok=True)
+        new = file.with_suffix(f".{os.getpid()}")
+        w.tofile(new)
+        os.replace(new, file)
+    mine = np.memmap(file, w.dtype, "c").view(np.ndarray)
+    return mine if np.array_equal(mine, w) else w.copy()
+
+
 class Plastic:
     def __init__(self, brain, read, lc, eta, seed, learn=True, credit="attempt", calm=False):
         self.b, self.eta, self.learn, self.lc, self.credit, self.calm = brain, eta, learn, lc, credit, calm
@@ -27,7 +42,7 @@ class Plastic:
         self.slot = np.flatnonzero(np.isin(brain.dst, self.goal))
         self.pre = np.searchsorted(brain.ptr, self.slot, side="right") - 1
         self.post = np.searchsorted(self.goal, brain.dst[self.slot])
-        brain.w = brain.w.copy()
+        brain.w = own(brain.w)
         self.w0 = brain.w[self.slot].copy()
         self.sign = np.sign(self.w0)
         self.m = np.ones(len(self.slot), "f4")

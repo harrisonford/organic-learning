@@ -186,3 +186,61 @@ def test_seeing_it_counts_for_and_losing_it_counts_twice_against():
         see.step(a), lose.step(b), deaf.step(np.zeros(8, "i4"), 99.)
     assert see.slip == pytest.approx(UNIT / STEP, rel=.01) and lose.slip == pytest.approx(-WEIGHT * UNIT / STEP, rel=.01)
     assert deaf.slip == 0                                                      # nothing from the program gets in
+
+
+def test_an_attempt_fires_one_side_of_the_central_complex_and_none_when_there_is_no_attempt():
+    from types import SimpleNamespace
+    from experiments.lazo.l37 import Burst
+    p = object.__new__(Burst)
+    p.b, p.z, p.turn, p.rng, p.size = SimpleNamespace(next=None), 0., np.array([1., -1.]), np.random.default_rng(3), lambda: 6.
+    seen = []
+    for _ in range(300):
+        p.own()
+        seen.append((*p.b.next, p.noise[0]))
+    left, right, told = np.array(seen).T
+    assert (np.minimum(left, right) == 0).all() and left.max() > 10 and right.max() > 10
+    assert (told[right > 0] > 0).all() and (told[left > 0] < 0).all()          # the right cells make the turn to the left
+    p.size = lambda: 0.
+    p.own()
+    assert p.b.next == (0., 0.) and not p.noise.any()
+
+
+def test_own_synapses_are_a_copy(tmp_path):
+    from experiments.lazo.learn import own
+    w = np.arange(10, dtype="f4")
+    a, b = own(w, tmp_path / "s.f4"), own(w, tmp_path / "s.f4")
+    a[3] = 99
+    assert w[3] == 3 and b[3] == 3 and a[3] == 99
+    assert np.array_equal(own(w, tmp_path / "s.f4"), w)                  # what one brain writes never reaches the file
+    other = own(w + 1, tmp_path / "s.f4")                               # synapses that are not the ones in the file
+    assert np.array_equal(other, w + 1)
+
+
+def braked(monkeypatch, eta):
+    """cells 0 (seen ahead) and 1 (seen to one side) excite the brake, cell 3; 0 also excites 2, which is no brake"""
+    from types import SimpleNamespace
+    from experiments.lazo import l02, l78
+    b = net([(0, 3, 10), (1, 3, 10), (0, 2, 10)])
+    monkeypatch.setitem(l02.G, "fly", SimpleNamespace(type=np.array(["x", "x", "x", "VES041", "x", "x", "x", "x"])))
+    return b, l78.Brake(b, eta)
+
+
+def test_the_brake_learns_from_what_it_sees_when_things_get_better(monkeypatch):
+    b, brake = braked(monkeypatch, 300.)
+    born, ahead, side = b.w.copy(), np.array([1, 0, 0, 0, 0, 0, 0, 0]), np.array([0, 1, 0, 0, 0, 0, 0, 0])
+    for _ in range(20):                                         # one second with the target to one side and a bad signal, one ahead and a good one
+        for n, signal in ((side, -.2), (ahead, 0.)):
+            for _ in range(50):
+                brake.step(n, signal)
+    post = np.repeat(np.arange(8), np.diff(b.ptr))
+    at = lambda s, d: float((b.w / born)[(post == s) & (b.dst == d)][0])
+    assert at(0, 3) > 1.5 and at(1, 3) < .7 and at(0, 2) == 1
+    assert brake.m.max() <= 10 and brake.m.min() >= .1 and (np.sign(b.w) == np.sign(born)).all()
+
+
+def test_a_brake_that_does_not_learn_stays_as_born(monkeypatch):
+    b, brake = braked(monkeypatch, 0.)
+    born = b.w.copy()
+    for signal in (-.3, 0.) * 50:
+        brake.step(np.ones(8), signal)
+    assert (b.w == born).all()

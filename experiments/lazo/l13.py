@@ -3,7 +3,8 @@
 PFL3, 12 per side, turn the difference between heading and goal into steering (Mussells Pires et al. 2024). Here a goal that
 wanders pushes one side's PFL3 up and the other's down. Given: the wandering, its size and its 0.2 s. From the wiring: everything it does.
 credit "copy": each steering cell is told the attempt (as in L05). "local": each cell only has the current that its own PFL3
-synapses bring, against its last second. Cells without PFL3 synapses learn nothing under "local"."""
+synapses bring, against its last second. Cells without PFL3 synapses learn nothing under "local".
+credit "calm": "copy" with a goal that wanders less the better it goes, as the attempts of L06."""
 import json
 import multiprocessing as mp
 import os
@@ -59,9 +60,10 @@ class Central(Plastic):
     def own(self):
         k = STEP / HOLD
         self.z += -self.z * k + np.sqrt(2 * k) * self.rng.normal()
-        self.b.next = (max(0., self.base * (1 - self.z)), max(0., self.base * (1 + self.z)))     # z > 0: a turn to the left, by the right PFL3
+        z = self.z * self.size() / SIZE                         # the same size as ever without calm
+        self.b.next = (max(0., self.base * (1 - z)), max(0., self.base * (1 + z)))     # z > 0: a turn to the left, by the right PFL3
         if not self.local:
-            self.noise = SIZE * self.z * self.turn
+            self.noise = SIZE * z * self.turn
         return 0.
 
     def step(self, n, consequence=None):
@@ -104,7 +106,7 @@ def main(credit, bases, etas, seeds, seconds):
     l05.OUT = OUT
     for base in bases:
         ready(base, credit == "local")
-        jobs = [dict(arm=f"{credit}{base:g}x{e:g}", seed=int(s), sign=-1, seconds=seconds, eta=e) for s in seeds for e in etas]
+        jobs = [dict(arm=f"{credit}{base:g}x{e:g}", seed=int(s), sign=-1, seconds=seconds, eta=e, calm=credit == "calm") for s in seeds for e in etas]
         with mp.get_context("fork").Pool(7) as pool:
             for j in pool.imap_unordered(l05.life, jobs, chunksize=1):
                 l05.show([j])
