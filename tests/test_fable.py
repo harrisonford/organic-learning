@@ -103,3 +103,53 @@ def test_in_the_nest_another_life_does_not_teach():
     own, yoked = nest(3).w, nest(3, other=np.array(mine)).w
     side = lambda w: abs(w[0, 0] - w[1, 0]) + abs(w[1, 1] - w[0, 1])
     assert side(yoked) < .34 * side(own)
+
+
+def graph(seed, n=60):
+    from scipy import sparse
+    rng = np.random.default_rng(seed)
+    m = sparse.random(n, n, density=.3, random_state=seed, data_rvs=lambda k: rng.integers(1, 30, k).astype("f4")).tocsr()
+    m.data *= np.repeat(rng.choice([-1., 1.], n), np.diff(m.indptr)).astype("f4")
+    return m
+
+
+def test_a_map_known_in_part_keeps_that_part_and_no_sign_changes():
+    from experiments.fable.f04 import thin
+    m = graph(1)
+    t = thin(m, .25, 2)
+    assert abs(np.abs(t.data).sum() / np.abs(m.data).sum() - .25) < .03
+    assert (np.sign(t.toarray()) * np.sign(m.toarray()) >= 0).all() and (np.abs(t.toarray()) <= np.abs(m.toarray())).all()
+
+
+def test_forgetting_individuals_keeps_what_each_cell_gives_to_each_label():
+    from experiments.fable.f04 import mixed
+    m, label = graph(3), np.arange(60) % 4
+    x = mixed(m, label, 5)
+    give = lambda g: np.array([np.bincount(label[g.indices[g.indptr[i]:g.indptr[i + 1]]], g.data[g.indptr[i]:g.indptr[i + 1]], 4) for i in range(60)])
+    assert np.allclose(give(m), give(x))
+    assert (np.bincount(m.indices, minlength=60) == np.bincount(x.indices, minlength=60)).all()
+    assert (m.indices != x.indices).mean() > .5
+    alone = mixed(m, np.arange(60), 5)
+    assert (alone.indices == m.indices).all()
+
+
+def test_a_body_drawn_by_lot_is_always_the_same_body():
+    from experiments.fable.f04 import lot
+    assert lot(3) == lot(3) and len({str(lot(k)) for k in range(1, 13)}) == 12
+    for k in range(1, 13):
+        b = lot(k)
+        assert all(.3 <= abs(s) <= 1 for s in b["strength"]) and 0 <= b["lag"] <= 5
+
+
+def test_a_cell_the_cord_cannot_hear_gets_no_contact_and_moves_nothing():
+    from experiments.fable.f04 import Deaf
+    c = Deaf(3, 4, (1, 1, 1), 1)
+    c.hears = np.array([True, False, True])
+    rng = np.random.default_rng(1)
+    for _ in range(3000):
+        c.step(rng.poisson([.4, .4, .4]))
+    assert np.abs(c.s[:, 1]).max() == 0 and np.abs(c.s[:, 0]).max() > 0
+    c.s[:], c.now[:] = 0., 0.
+    c.s[:, 1] = 1.                                              # even with contacts put there by hand
+    quiet = [c.step(np.array([0, 9, 0]), learn=False, twitch=False).sum() for _ in range(20)]
+    assert max(quiet) == 0
