@@ -3,7 +3,8 @@ No robot, nothing learns. One side of an eye type fires at 100 Hz for 2 s, alone
 in units of what LC10a of one side asks at 20 Hz through the WHOLE brain. A turn is kept if it goes the right way by more than .1 in both cords.
 The eye cells and the output cells are never cut: they are the cables of the scrap. The inside of the optic lobes goes in every cut but "contacts".
 Ways to cut (share kept): contacts by lot, cells by lot, a lump (the cells nearest to one drawn by lot, as a block of tissue), and path: the cells that carry the turns,
-chosen by what they fired in the whole brain x how much of the turning cells' input they are, direct or through one cell.
+"blocks": two lumps, one a side, where those cells are the densest. "path" and "blocks" look at the whole brain to choose.
+Path cells are chosen by what they fired in the whole brain x how much of the turning cells' input they are, direct or through one cell.
 "fed": every cell scales what it still gets back up to the contacts it was born with, ten times at most (synaptic scaling, one local rule).
 "fedin": the same, without making up for what came from inside the optic lobes. "fedei": as fedin, excitation and brake each to its own count.
 Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB. "whole" goes first: it writes WHOLE.npz.
@@ -39,7 +40,7 @@ def asks(r, pull):
 if __name__ == "__main__":
     store, job = sys.argv[1], sys.argv[4:]
     what, fed, seed = job[0], next((a for a in job if a.startswith("fed")), ""), next((int(a) for a in job[2:] if a.isdigit()), 0)
-    share = float(job[1]) if what in ("contacts", "cells", "lump", "path") else 1.
+    share = float(job[1]) if what in ("contacts", "cells", "lump", "path", "blocks") else 1.
     fly, rng = Fly(), np.random.default_rng(seed)
     m, dn, sign = fly.graph(), np.load(sys.argv[2])["dn"], fly.sign()
     dn = np.flatnonzero(np.isin(fly.ids, dn)) if dn.max() > fly.n else dn
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     del row, heard, full
     keep, cable = np.ones(n, bool), np.isin(fly.kind, ("visual_projection", "descending"))
     inner = np.flatnonzero(~cable & (fly.kind != "optic"))
-    if what in ("cells", "lump", "path"):
+    if what in ("cells", "lump", "path", "blocks"):
         keep[~cable] = False
     if what == "cells":
         keep[rng.choice(inner, round(share * len(inner)), replace=False)] = True
@@ -61,14 +62,24 @@ if __name__ == "__main__":
         at = fly.cells[["pos_x", "pos_y", "pos_z"]].to_numpy(float) * [4, 4, 40]
         centre = at[rng.choice(inner[fly.kind[inner] == "central"])]
         keep[inner[np.argsort(np.linalg.norm(at[inner] - centre, axis=1))[:round(share * len(inner))]]] = True
-    elif what == "path":
+    elif what in ("path", "blocks"):
         top, want = np.load(store)["top"], np.zeros(n, "f4")
         want[dn] = np.abs(pull[0]) + np.abs(pull[1])
         want /= np.maximum(1, born)
         size = abs(m)
         one = size @ want
         use = top * (one + size @ (one / np.maximum(1, born)))
-        keep[inner[np.argsort(-use[inner])[:round(share * len(inner))]]] = True
+        if what == "path":
+            keep[inner[np.argsort(-use[inner])[:round(share * len(inner))]]] = True
+        else:                                                                       # one block a side, where the cells that carry the turns are the densest
+            at, best = fly.cells[["pos_x", "pos_y", "pos_z"]].to_numpy(float) * [4, 4, 40], inner[np.argsort(-use[inner])[:1571]]
+            for side in ("left", "right"):
+                here, good = inner[fly.side[inner] == side], best[fly.side[best] == side]
+                size_of = round(share * len(inner) / 2)
+                near = [here[np.argpartition(((at[here] - at[c]) ** 2).sum(1), size_of)[:size_of]] for c in rng.choice(good, 150, replace=False)]
+                block = max(near, key=lambda b: np.isin(b, good).sum())
+                keep[block] = True
+                print(f"  {side}: block of {len(block)} cells, {np.isin(block, good).sum()} of the {len(good)} that carry the turns; radius {np.sqrt(((at[block] - at[block].mean(0)) ** 2).sum(1).max()) / 1e3:.0f} um")
         del size
     elif what == "contacts":
         few = np.sign(m.data) * rng.binomial(np.abs(m.data).astype(int), share).astype("f4")
