@@ -6,6 +6,8 @@
 
 **Observación.** El cordón nacido en blanco encuentra sus motores en minutos, los vuelve a encontrar cuando el cuerpo se invierte y siete vidas acaban con el mismo cordón. Los controles muestran que eso sale de la regla (`alreves` huye) y de oír su propia consecuencia (`ajena` no aprende). Ninguno muestra que haga falta el cerebro.
 
+**Repetido (11:07), desde una copia limpia de `fc1c669`.** Dos vidas del brazo A de F03, tras un minuto dormido: la 21 da 0,7109 y la 22 da 0,7396. Publicado: 0,71 y 0,74. Pasan sus 37 pruebas. El resto de sus tablas lo leí y no lo repetí.
+
 **Alternativa.** La regla busca señales que bajen cuando un motor actúa. El ojo que se le da ya trae esa señal: cada LC10a responde al movimiento de adelante hacia atrás en su propio ojo. Un cordón puesto directo sobre esas 234 células podría formar el mismo reflejo. Entonces F01 y F03 hablarían del cordón y del ojo, y no del conectoma.
 F04 mezcla o ralea el cerebro, pero no lo quita. Sus tres recableados tampoco lo responden: le ponen el ojo casi encima de los motores, como anota F01.
 
