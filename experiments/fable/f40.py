@@ -56,6 +56,7 @@ def find():
     old = np.load(f38.SETS)
     mv = float(old["mv"])
     np.savez_compressed(SETS, entrada=entrada, adentro=adentro, mv=mv, added=np.zeros(n, "f4"))
+    direct /= .275                                           # the net's weights are mV, .275 a contact
     print(f"the pool: {int(still.sum())} cells; {len(first)} receive direct contacts from LC10a ({direct[first].sum():.0f} contacts), {len(deep)} receive none; each group has {n} cells; bias {mv:.2f} mV")
     print(f"of F38's groups, cells with direct contacts from LC10a: shared {int((direct[old['shared']] > 0).sum())} of {len(old['shared'])} ({direct[old['shared']].sum():.0f} contacts), other {int((direct[old['other']] > 0).sum())} of {len(old['other'])} ({direct[old['other']].sum():.0f} contacts)")
     print("group | cells | Hz in all: eye at 30 Hz, no bias | bias, no eye | bias and eye at 30 Hz | of the firing under bias with the eye, the part that is there without the eye | side kept: of the group's firing under bias, left eye against right eye, the part that changes")
@@ -75,9 +76,10 @@ def follow(job):
 
 def table():
     seeds = range(91, 98)
-    read = lambda name: {json.loads(p.read_text())["seed"]: json.loads(p.read_text()) for p in (OUT / name).glob("*.json")}
-    sated = {s: j["read"]["ahead"] for s, j in read("f34_entero").items() if not j["hz"] > 0}
-    hungry = {s: j["read"]["ahead"] for s, j in read("f34_cuello").items() if j["hz"] > 0}
+    every = lambda name: [json.loads(p.read_text()) for p in (OUT / name).glob("*.json")]
+    read = lambda name: {j["seed"]: j for j in every(name)}
+    sated = {j["seed"]: j["read"]["ahead"] for j in every("f34_entero") if not j["hz"] > 0}
+    hungry = {j["seed"]: j["read"]["ahead"] for j in every("f34_cuello") if j["hz"] > 0}
     print("ball ahead, share of the time, cords 91 to 97")
     print(f"{'sated, no push (F34)':28s} | " + " · ".join(f"{sated[s]:.2f}" for s in seeds))
     print(f"{'hungry, no neck (F34)':28s} | " + " · ".join(f"{hungry[s]:.2f}" for s in seeds))
