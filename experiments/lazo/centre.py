@@ -7,18 +7,23 @@ order=True adds the other half, also the fly's: dopamine that comes BEFORE the K
 (the dopamine that fell on the output cell stays marked TRACE seconds too, and strengthens what a Kenyon cell says when it starts firing after a silence), and the ceiling TOP: the paper gives no size for the potentiation.
 order="primed" is that other half written again (L141). The form of order=True does not do what it says: it takes a cell as silent in the measure that its mark is below the mark of 100 Hz, so a cell that fires steadily
 at 50 Hz with dopamine is strengthened half as much as it is weakened, against the paper (together = depression). Here each synapse is primed by the dopamine that falls on its output cell WHILE its Kenyon cell is silent
-(its mark smaller than what one spike leaves); the priming fades in TRACE seconds, and a spike of the Kenyon cell strengthens the synapse by what priming is left. A cell that is firing when the dopamine comes is only weakened."""
+(its mark smaller than what one spike leaves); the priming fades in TRACE seconds, and a spike of the Kenyon cell strengthens the synapse by what priming is left. A cell that is firing when the dopamine comes is only weakened.order="restore" is the recovery the fly's papers support best (L144): dopamine that falls on an output cell while a Kenyon cell is SILENT brings that synapse back toward the strength it was born with, and no
+further (Berry et al. 2018, https://doi.org/10.1016/j.celrep.2018.09.051: dopamine unpaired with the odor restores the depressed response and leaves the other odor's as it was; Cohn et al. 2015,
+https://doi.org/10.1016/j.cell.2015.11.019; Aso and Rubin 2016, https://doi.org/10.7554/eLife.16135; full texts through PubMed). With the cell firing, dopamine weakens as in the half rule. Given: BACK, how fast it
+restores beside how fast it weakens (no paper gives it), and that it stops at the born strength (Berry 2018; Cohn 2015 saw naive synapses go above).
+"""
 import numpy as np
 
 from .world import STEP
 
-ETA, TRACE, FULL, UNIT, TOP = 1., 1., 100., .275, 2.
+ETA, TRACE, FULL, UNIT, TOP, BACK = 1., 1., 100., .275, 2., 1.
 ONE = .5 * STEP / TRACE                                                  # the mark one spike leaves on its Kenyon cell                      # FULL: contacts x (rate / 100 Hz) of dopamine that weaken a marked synapse at ETA a second. UNIT: mV per contact in the model
 
 
 class Centre:
-    def __init__(self, brain, kinds, eta=ETA, order=False):
+    def __init__(self, brain, kinds, eta=ETA, order=False, back=BACK):
         """kinds: the type of every cell. brain.w must be this life's own"""
+        self.back = back
         named = lambda p: np.flatnonzero(np.char.startswith(kinds, p))
         self.order, self.b, self.eta, self.kc, self.mb, self.dan = order, brain, eta, named("KC"), named("MBON"), np.sort(np.r_[named("PAM"), named("PPL1")])
         of = np.full(brain.n, -1)
@@ -50,6 +55,9 @@ class Centre:
         elif self.eta and self.order == "primed":
             self.p += (self.d[self.post] * (self.x < ONE)[self.pre] - self.p) * STEP / TRACE
             self.m = np.clip(self.m + self.eta * STEP * (now[self.pre] * self.p - self.x[self.pre] * self.d[self.post]), 0., TOP)
+            self.put()
+        elif self.eta and self.order == "restore":
+            self.m = np.clip(self.m + self.eta * STEP * self.d[self.post] * (self.back * (self.x < ONE)[self.pre] - self.x[self.pre]), 0., 1.)
             self.put()
         elif self.eta:
             fresh = now * np.clip(1. - was, 0., 1.)               # a Kenyon cell that fires now and was silent

@@ -420,3 +420,37 @@ def test_dopamine_strengthens_only_a_cell_that_was_silent_when_it_came():
     assert late - 1 < (strong[0, 2] - 1) / 50
     two = lived(lambda k: (0,) if k < 25 else (4,) if 25 <= k < 50 else (1,) if 60 <= k < 85 else (), seconds=3.)       # one burst of dopamine between two cells
     assert two[0, 2] < .99 and two[1, 2] > 1.01 and two[0, 3] == two[1, 3] == 1                      # weakens the one before it and strengthens the one after
+
+
+def test_dopamine_alone_brings_back_what_it_weakened_and_no_further():
+    """the recovery of the fly's rule (order="restore"): dopamine on a silent Kenyon cell restores its synapse up to the born strength; the circuit of the tests above"""
+    from types import SimpleNamespace
+
+    from experiments.lazo.centre import UNIT, Centre
+    kinds = np.array(["KCa", "KCb", "MBON1", "MBON2", "PPL101", "PAM01", "other"])
+    w = np.zeros((7, 7), "f4")
+    w[0, 2] = w[0, 3] = w[1, 2] = w[1, 3] = 10 * UNIT
+    w[4, 2], w[5, 3], w[6, 2] = 100 * UNIT, 100 * UNIT, 5 * UNIT
+    g = sparse.csr_matrix(w)
+
+    def lived(fire, seconds, order="restore", back=1.):
+        b = SimpleNamespace(n=7, ptr=g.indptr, dst=g.indices, w=g.data.copy())
+        c = Centre(b, kinds, 1., order, back)
+        for k in range(round(seconds / STEP)):
+            n = np.zeros(7)
+            n[list(fire(k))] = 1
+            c.step(n)
+        return {(int(c.kc[a]), int(c.mb[z])): float(m) for a, z, m in zip(c.pre, c.post, c.m)}
+
+    pair = lambda k: (0, 4) if k < 50 else ()                                                        # a cell and the dopamine together, one second
+    alone = lambda k: pair(k) if k < 400 else (4,) if k < 425 else ()                                # and 7 s later the dopamine alone, half a second
+    weak, half = lived(pair, 9.), lived(pair, 9., False)
+    assert weak[0, 2] == half[0, 2] < .95 and weak[1, 2] == weak[0, 3] == weak[1, 3] == 1            # together: as the half rule; nothing else moves
+    back = lived(alone, 9.)
+    assert weak[0, 2] + .05 < back[0, 2] <= 1 and back[1, 2] == back[0, 3] == 1                      # dopamine alone restores it; the other cell, already whole, stays
+    assert lived(lambda k: pair(k) if k < 400 else (4,) if k < 800 else (), 17.)[0, 2] == 1          # much dopamine alone: back to the born strength and no further
+    assert lived(alone, 9., back=0.)[0, 2] == lived(alone, 9., False)[0, 2]                          # with no recovery it is the half rule
+    soon = lived(lambda k: pair(k) if k < 50 else (4,) if k < 75 else (), 9.)[0, 2]
+    assert soon < weak[0, 2]                                                                         # dopamine just after the cell still weakens: the cell is not silent yet
+    turn = lived(lambda k: pair(k) if k < 400 else (1, 4) if k < 450 else (), 10.)                   # reversal: now the other cell comes with the dopamine
+    assert turn[0, 2] > weak[0, 2] + .05 and turn[1, 2] < .95                                        # the first memory goes back as the second is written

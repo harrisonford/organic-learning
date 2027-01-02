@@ -1,8 +1,8 @@
 """A look: the newborn robot of L136 with a thing on one side and nothing to see. Deg it turns in a second (+ = to the left), side by side, and the Hz of the output cells of each side meanwhile.
 L140 found the flight lopsided with a dot in sight (it arrives from the left, never from the right): is it so on the bench too, where L136 only read the difference between the sides?
 A control by hand, asked by the review of the ideas line: the map says that a thing's cells of one side make on MBON32 and MBON35 (toward) 0.28 of the contacts that the other side's make.
-`in` raises what the thing's cells of the thin side say to those two output cells until it adds up to the other side's; `inout` also raises what those two output cells of the thin side say further down.
-python -m experiments.lazo.look_flight FOLDER_OF_F03_LIVES [cords] [in|inout]"""
+`in` raises what the thing's cells of the thin side say to those two output cells until it adds up to the other side's; `inout` also raises what those two output cells of the thin side say further down. `out` raises only the second.
+python -m experiments.lazo.look_flight FOLDER_OF_F03_LIVES [cords] [in|out|inout]"""
 import os
 import sys
 
@@ -33,8 +33,9 @@ def evened(b, kinds, side, how):
         thin = min(SIDES, key=lambda s: w[s][0])
         full = SIDES[1 - SIDES.index(thin)]
         by[t] = (thin, round(float(w[full][0] / w[thin][0]), 2), round(float(w[full][1] / w[thin][1]), 2))
-        b.w[hears[thin]] *= by[t][1]
-        if how == "inout":
+        if how in ("in", "inout"):
+            b.w[hears[thin]] *= by[t][1]
+        if how in ("out", "inout"):
             b.w[says[thin]] *= by[t][2]
     return by
 
