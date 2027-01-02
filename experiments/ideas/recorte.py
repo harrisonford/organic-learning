@@ -2,9 +2,9 @@
 No robot, nothing learns. One side of an eye type fires at 100 Hz for 2 s, alone, and the turn is read through two cords that line finished with LC10a as the only sense,
 in units of what LC10a of one side asks at 20 Hz through the WHOLE brain. A turn is kept if it goes the right way by more than .1 in both cords.
 The eye cells and the output cells are never cut: they are the cables of the scrap. The inside of the optic lobes goes in every cut but "contacts".
-Ways to cut (share kept): contacts by lot, cells by lot, a lump (the cells nearest to one drawn by lot, as a block of tissue), and path: the cells that carry the turns,
-"blocks": two lumps, one a side, where those cells are the densest. "path" and "blocks" look at the whole brain to choose.
-Path cells are chosen by what they fired in the whole brain x how much of the turning cells' input they are, direct or through one cell.
+Ways to cut (share kept): contacts by lot, cells by lot, a lump (the cells nearest to one drawn by lot, as a block of tissue), path: the cells that carry the
+turns, and blocks: two lumps, one a side, where those cells are the densest. The last two look at the whole brain to choose: what a cell fired there x how much of the
+turning cells' input it is, direct or through one cell.
 "fed": every cell scales what it still gets back up to the contacts it was born with, ten times at most (synaptic scaling, one local rule).
 "fedin": the same, without making up for what came from inside the optic lobes. "fedei": as fedin, excitation and brake each to its own count.
 Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB. "whole" goes first: it writes WHOLE.npz.
@@ -49,7 +49,7 @@ if __name__ == "__main__":
     types, n = AWAY + TOWARDS, fly.n
     drives = [(fly.pick(t, s), 100.) for t in types for s in ("left", "right")]
     full, row = m.data, np.repeat(np.arange(n), np.diff(m.indptr))
-    heard = np.where(fly.kind[row] == "optic", 0, full) if fed in ("fedin", "fedei") else full      # these two do not make up for the optic lobes, silent in this bench
+    heard = np.where((fly.kind == "optic")[row], 0, full) if fed in ("fedin", "fedei") else full      # these two do not make up for the optic lobes, silent in this bench
     born, born2 = np.bincount(m.indices, np.abs(heard), n), {s: np.bincount(m.indices, np.maximum(heard * s, 0), n) for s in (1, -1)}
     del row, heard, full
     keep, cable = np.ones(n, bool), np.isin(fly.kind, ("visual_projection", "descending"))
@@ -71,6 +71,11 @@ if __name__ == "__main__":
         use = top * (one + size @ (one / np.maximum(1, born)))
         if what == "path":
             keep[inner[np.argsort(-use[inner])[:round(share * len(inner))]]] = True
+            if "names" in job:
+                count = {}
+                for i in np.flatnonzero(keep & ~cable):
+                    count.setdefault((fly.type[i] or f"(no type, {fly.kind[i]})", fly.tx[i]), []).append(fly.side[i][:1])
+                print("  kept: " + ", ".join(f"{t} {tx[:4]} {''.join(sorted(v))}" for (t, tx), v in sorted(count.items(), key=lambda x: -len(x[1]))))
         else:                                                                       # one block a side, where the cells that carry the turns are the densest
             at, best = fly.cells[["pos_x", "pos_y", "pos_z"]].to_numpy(float) * [4, 4, 40], inner[np.argsort(-use[inner])[:1571]]
             for side in ("left", "right"):

@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 z, ids = np.load(sys.argv[1], allow_pickle=True), np.load(sys.argv[2])
-types, rate, dn = [str(t) for t in z["types"]], z["rate"].astype(float), z["dn"]
+types, rate, dn = [str(t) for t in (z["types"] if "types" in z.files else z["names"])], z["rate"].astype(float), z["dn"]
 who = {int(i): k for k, i in enumerate(ids[dn])}
 name, side = np.array([""] * len(dn), object), np.array([""] * len(dn), object)
 for r in csv.DictReader(open(sys.argv[3]), delimiter="\t"):

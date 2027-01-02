@@ -1,0 +1,72 @@
+"""H8: does the fly's own map say which dopamine is the prize? Bench with spikes: nothing learns, no robot, no cord.
+Each class of taste cell (both sides, 100 Hz, 1 s) fires alone, and then over the walking command the Fable line uses as hunger (CL210).
+Read: how much of that command is left on the output cells it fires (the brake, that line's measure); which dopamine cells of the learning centre fire; and on which of
+its output cells that dopamine lands. Two groups, as the plasticity line named them in L134 before this count: AWAY, the types that push a robot away (weaken them and it
+comes near), and NEAR, the types that pull it near (weaken them and it goes away). Landing on a group = mean Hz of the dopamine cells, weighted by their contacts on it.
+Controls: five groups of 30 sensory cells that are not taste, drawn by lot; and the contacts dealt by lot among the dopamine cells (1000 deals).
+Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   premio.py"""
+import numpy as np
+from scipy.stats import spearmanr
+
+from recorte import fire
+
+from experiments.lazo.brain import Fly, Spikes
+
+AWAY, NEAR, LEAST = ("MBON27", "MBON26"), ("MBON32", "MBON35", "MBON20", "MBON33"), 5.
+
+fly = Fly()
+m = fly.graph()
+m.data = m.data.astype("f4")
+cls, sub = (fly.cells[c].fillna("").to_numpy(str) for c in ("cell_class", "cell_sub_class"))
+names = [k for k in sorted(set(sub[cls == "gustatory"])) if ((cls == "gustatory") & (sub == k)).sum() >= 10]
+taste = [np.flatnonzero((cls == "gustatory") & (sub == k)) for k in names]
+walk, out, dan = fly.pick("CL210"), np.flatnonzero(fly.kind == "descending"), np.flatnonzero(cls == "DAN")
+size = abs(m[dan]).tocsc()
+on = np.stack([np.asarray(size[:, fly.pick(g)].sum(1)).ravel() for g in (AWAY, NEAR)])     # group x dopamine cell: contacts
+other = np.flatnonzero((fly.kind == "sensory") & (cls != "gustatory"))
+lots = [np.random.default_rng(s).choice(other, 30, replace=False) for s in range(5)]
+drives = [(g, 100.) for g in taste + lots] + [(walk, 100.)] + [(np.r_[walk, g], 100.) for g in taste]
+brain = Spikes(m)
+r = fire(brain, drives, ms=1000)                                                            # cells x drives
+k, alone = len(taste), r[:, len(taste) + len(lots)]
+W = out[alone[out] > LEAST]
+land = on @ r[dan] / on.sum(1, keepdims=True)                                               # group x drive, Hz
+pam, ppl = (np.char.startswith(fly.type[dan], p) for p in ("PAM", "PPL1"))
+print(f"CL210: {len(walk)} cells fire {len(W)} output cells over {LEAST:.0f} Hz. Dopamine cells: {pam.sum()} PAM, {ppl.sum()} PPL1, {len(dan)} in all. Contacts on AWAY "
+      f"{on[0].sum():.0f} (PAM {on[0][pam].sum():.0f}, PPL1 {on[0][ppl].sum():.0f}), on NEAR {on[1].sum():.0f} (PAM {on[1][pam].sum():.0f}, PPL1 {on[1][ppl].sum():.0f})")
+print(f"CL210 alone lands {land[0, k + 5]:.1f} Hz on AWAY and {land[1, k + 5]:.1f} on NEAR; at rest the model is silent")
+print("class | cells | left of the walking command | PAM, PPL1 cells over 5 Hz | lands on AWAY, on NEAR (Hz) | the same with hunger on | dopamine types that fire most")
+cut, lean = [], []
+for i, name in enumerate(names):
+    j = k + 6 + i
+    left = r[W, j].sum() / alone[W].sum()
+    top = {}
+    for t, x in zip(fly.type[dan], r[dan, i]):
+        top[t] = top.get(t, 0) + x
+    best = ", ".join(f"{t} {x:.0f}" for t, x in sorted(top.items(), key=lambda p: -p[1])[:4] if x >= LEAST)
+    print(f"{name[:26]:26} {len(taste[i]):3} | {left:4.2f} | {int((r[dan, i][pam] > LEAST).sum()):3} {int((r[dan, i][ppl] > LEAST).sum()):2} | {land[0, i]:5.1f} {land[1, i]:5.1f} | "
+          f"{land[0, j]:5.1f} {land[1, j]:5.1f} | {best}", flush=True)
+    cut.append(1 - left)
+    lean.append(land[0, i] - land[1, i])
+for s in range(5):
+    i = k + s
+    print(f"lot {s}: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: {int((r[dan, i][pam] > LEAST).sum())} {int((r[dan, i][ppl] > LEAST).sum())} | lands {land[0, i]:5.1f} {land[1, i]:5.1f}")
+rho, p = spearmanr(cut, lean)
+print(f"\n11 classes: rank correlation of the brake (1 - left) with AWAY minus NEAR: {rho:+.2f} (p {p:.2g})")
+rng, deal = np.random.default_rng(1), []
+for _ in range(1000):
+    d = on[:, rng.permutation(len(dan))]
+    deal.append((d @ r[dan] / d.sum(1, keepdims=True))[0] - (d @ r[dan] / d.sum(1, keepdims=True))[1])
+deal = np.array(deal)
+for name in ("sugar", "bitter"):
+    i = names.index(name)
+    print(f"{name}: AWAY minus NEAR {lean[i]:+.2f} Hz; with the contacts dealt by lot among the dopamine cells, mean {deal[:, i].mean():+.2f}, "
+          f"share of deals below it {float((deal[:, i] < lean[i]).mean()):.3f}")
+print(f"sugar minus bitter: {lean[names.index('sugar')] - lean[names.index('bitter')]:+.2f} Hz; share of deals below it "
+      f"{float(((deal[:, names.index('sugar')] - deal[:, names.index('bitter')]) < lean[names.index('sugar')] - lean[names.index('bitter')]).mean()):.3f}")
+mb = np.flatnonzero(np.char.startswith(fly.type, "MBON"))
+for name in ("sugar", "bitter"):
+    i, top = names.index(name), {}
+    for t, x in zip(fly.type[mb], r[mb, i]):
+        top[t] = max(top.get(t, 0), x)
+    print(f"{name} fires these output cells of the learning centre (Hz of the most active cell): " + ", ".join(f"{t} {x:.0f}" for t, x in sorted(top.items(), key=lambda p: -p[1])[:8] if x >= LEAST))
