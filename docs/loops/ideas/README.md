@@ -28,6 +28,20 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
 
+## Lo que le falta a la regla (2 de enero de 2027)
+
+La hipótesis de fondo sigue en pie: la regla cose un cuerpo, y una necesidad enseña a cazar. En un día de pruebas de las otras líneas le aparecieron cinco faltas. Ninguna es de rendimiento. Son cosas que un animal tiene y la regla no.
+
+| Qué le falta | Dónde se vio | Qué tiene el animal | Idea | Estado |
+|---|---|---|---|---|
+| **Acercarse.** Centra una cosa y se aleja de ella. Solo el hambre acerca | Fable, [F30](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F30.md) y [F36](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F36.md) | una queja rápida que calla al ver la comida y un empuje lento que sigue hasta comer | [H26](H26.md) | propuesta |
+| **La escala de un sentido.** El ojo y el hambre pelean por las mismas células de salida y gana el más fuerte | Fable, [F52](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F52.md) y [F54](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F54.md); mi reparto, repetido | no lo sé: un ajuste donde entra cada sentido (reparo de Fable) | [H27](H27.md) | abierta |
+| **Guardar lo primero.** Lo último que aprende gana | Fable, [F53](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F53.md) | células que maduran y células que nacen | [H30](H30.md), problema A | Fable lo diseña: un cordón que nace de a poco |
+| **Guardar un cuerpo que vuelve.** Escribe siempre en el mismo rincón | plasticidad, [L151](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/centro-de-aprendizaje/docs/loops/plasticidad/L151.md) y [L153](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/centro-de-aprendizaje/docs/loops/plasticidad/L153.md); mi cuenta de sus sinapsis | dos relojes del lado motor: uno rápido que se descarga y uno lento que queda | [H30](H30.md), problema B | plasticidad lo prueba en [L156](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/centro-de-aprendizaje/docs/loops/plasticidad/L156.md) |
+| **Quedarse quieta.** Sigue escribiendo con el cuerpo igual; una vida de tres derivó hasta girar, y un cazador de tres dejó de llegar tras dos horas | plasticidad, [L151](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/centro-de-aprendizaje/docs/loops/plasticidad/L151.md); Fable, [F46](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F46.md) | no lo sé | ninguna | abierta. Plasticidad vio que la regla aprende a golpes justo donde su señal dice menos |
+
+**Para un híbrido**, las tres del medio son una sola pregunta: dónde se escribe un retazo nuevo sin borrar lo que ya hay.
+
 ## Ideas
 
 | | Idea | Para quién | Estado |
