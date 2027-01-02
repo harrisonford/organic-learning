@@ -31,30 +31,32 @@ def both(cells):
     return [(np.r_[e, cells], np.r_[np.full(len(e), EYE), np.full(len(cells), 100.)]) for e in eye]
 
 
-def times(brain, cells):
+def times(brain, cells, first=3001):
     """turn the eye asks for, alone and with the state: one value a cord"""
-    t = asks(fire(brain, [(e, EYE) for e in eye] + both(cells))[dn], pull)
-    return t[0], t[1]
+    t = asks(fire(brain, [(e, EYE) for e in eye] + both(cells), first=first)[dn], pull)
+    return t[1] / t[0]
 
 
+SEEDS = [3001 + 1000 * s for s in range(int(sys.argv[3]) if len(sys.argv) > 3 else 1)]
 whole = Spikes(m)
 r0 = fire(whole, [(e, 100.) for e in eye] + [(c, 100.) for c in states.values()])
 seen = (r0[:, 0] > LEAST) | (r0[:, 1] > LEAST)
 seen[np.r_[eye[0], eye[1]]] = True
-print(f"the eye alone (LC10a, 100 Hz, either side) fires {int(seen.sum())} cells, {int((seen & out).sum())} of them output cells")
+print(f"the eye alone (LC10a, 100 Hz, either side) fires {int(seen.sum())} cells, {int((seen & out).sum())} of them output cells. {len(SEEDS)} draws; times the eye asks for more with the state, cord 1 and cord 2")
 for k, (name, cells) in enumerate(states.items()):
     own = (r0[:, 2 + k] > LEAST) & ~seen
     own[cells] = True
-    alone, with_ = times(whole, cells)
-    base = with_ / alone
     print(f"\n{name}: {len(cells)} cells fired; its own cells {int(own.sum())} ({int((own & out).sum())} output cells); fired by both {int(((r0[:, 2 + k] > LEAST) & seen).sum())}")
-    print(f"  whole brain: the eye asks {alone.round(2)} alone and {with_.round(2)} with the state: x{base.round(2)}")
     cross = (own[row] != own[col]) & ~out[col]
     neck = own[row] & ~out[row] & out[col]
+    got = {"whole": np.array([times(whole, cells, s) for s in SEEDS])}
     for arm, cut in (("seam", cross), ("neck", neck)):
-        g = sparse.csr_matrix((np.where(cut, 0, m.data).astype("f4"), col, m.indptr), shape=m.shape)
+        g = sparse.csr_matrix((np.where(cut, 0, m.data).astype("f4"), col.copy(), m.indptr.copy()), shape=m.shape)   # copies: eliminate_zeros works in place
         g.eliminate_zeros()
-        a, w = times(Spikes(g), cells)
-        kept = (w / a - 1) / (base - 1)
-        print(f"  {arm}: {int(cut.sum())} contact pairs cut ({np.abs(m.data[cut]).sum():.0f} contacts; the state's cells make {np.abs(m.data[own[row]]).sum():.0f}): "
-              f"the eye asks {a.round(2)} alone and {w.round(2)} with the state: x{(w / a).round(2)}; kept of what the state adds {kept.round(2)}", flush=True)
+        b = Spikes(g)
+        got[arm] = np.array([times(b, cells, s) for s in SEEDS])
+        print(f"  {arm}: {int(cut.sum())} contact pairs cut ({np.abs(m.data[cut]).sum():.0f} contacts; the state's cells make {np.abs(m.data[own[row]]).sum():.0f})")
+    for arm, v in got.items():
+        kept = (v.mean(0) - 1) / (got["whole"].mean(0) - 1)
+        print(f"  {arm:5}: each draw " + " ".join(f"{a:.2f},{b:.2f}" for a, b in v) + f" | mean x{v.mean(0).round(2)}, lowest x{v.min(0).round(2)}, highest x{v.max(0).round(2)} | kept of what the state adds {kept.round(2)}", flush=True)
+    print(f"  draws where seam > whole: {(got['seam'] > got['whole']).sum(0)} of {len(SEEDS)}; where neck < whole: {(got['neck'] < got['whole']).sum(0)} of {len(SEEDS)}")

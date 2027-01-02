@@ -18,6 +18,8 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
 
+**Dónde se juntan las partes, candidato desde la noche del 1 de enero: el cuello.** Los sentidos, las necesidades y el centro de aprendizaje de la mosca casi no necesitan hablarse por dentro: todos escriben en la misma capa angosta de células de salida, y ahí se suman antes del umbral ([H9](H9.md)). Sería lo único que un híbrido necesita compartir: arriba del cuello no hay nada del cuerpo, y abajo el cordón lo aprende.
+
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
 **Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, y hasta ahora la respuesta es sí, al girar y al retroceder ([H5](H5.md)). Dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
@@ -37,11 +39,12 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | **se sostiene** en dos ejes (girar y retroceder), con las células encendidas por programa; falta un objeto de verdad y un retazo de verdad |
 | [H6](H6.md) | Recortar la mosca: una célula que repone las entradas que perdió podría salvar un retazo incompleto | quien arme un híbrido; Fable, si la cuenta vale | corrida: reponer arregla un mapa ralo y no uno al que le faltan pedazos; un bloque del 10 % bien puesto guarda 8 giros de 10 |
 | [H7](H7.md) | Leer un retazo antes de coserlo: encender sus sentidos de un lado y buscar en qué discrepan izquierda y derecha | Fable, con las líneas que suben encendidas de un solo lado | primera cuenta: separa acercarse de huir en 51 de 54 pares, sin cordón; mis dos predicciones sobre la puerta fallaron (con la vista y con las líneas del cuerpo). Un retazo trae varios ejes con lado, no uno |
-| [H8](H8.md) | Un solo maestro: el alivio que cose el cuerpo también marca qué es cada cosa. El mapa diría cuál dopamina es premio | plasticidad (L134) y Fable (F19 a F23) | predicción escrita, cuenta en curso |
+| [H8](H8.md) | Un solo maestro: el alivio que cose el cuerpo también marca qué es cada cosa. El mapa diría cuál dopamina es premio | plasticidad (L134) y Fable (F19 a F23) | **muerta** en este modelo: ni el azúcar ni el amargo encienden dopamina del centro de aprendizaje, y el hambre tampoco |
+| [H9](H9.md) | El cuello: los retazos no se cosen entre sí. Se juntan en las células de salida, y ahí un estado le abre el paso a un sentido | Fable (F26), y quien arme un híbrido | **se sostiene en el banco**: sin contactos por dentro el hambre le agrega al ojo el doble; sin sus contactos sobre las salidas, un cuarto. Falta la conducta |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py` y `recorte.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py` y `cuello.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
@@ -55,6 +58,7 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | PVLP141 es el embudo por donde cruzan todas las alarmas (H5) | **La mosca**, línea de Fable (F13): lleva LC4, LPLC1 y LC16; LPLC2 y LC6 siguen. Queda como uno de dos caminos |
 | Retroceder entra por una puerta angosta, las MDN (H5) | **La mosca**, línea de Fable (F16c): con el par verdadero del tacto lo heredan tipos que no las encienden. Lo que cuenta es el sentido con que se cosió |
 | Lo heredado se calcula comparando cada sentido con el del nido (H7) | La cuenta, por mi condición: +0,01 en un nido, y en el otro lo mismo que el azar |
+| Los gustos que frenan la orden de caminar encienden la dopamina de premio, y así el mapa dice qué es bueno (H8) | La cuenta, por mi condición: ninguna clase del gusto que frena llega a esa dopamina, salvo una que cae parejo en premio y castigo. Cualquier olor sí la enciende, siempre igual |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
