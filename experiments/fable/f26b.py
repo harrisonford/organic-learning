@@ -21,6 +21,7 @@ from experiments.lazo.world import STEP
 
 from . import f26
 from .f01 import G, ready
+from .f11 import Eye
 from .f19 import AHEAD, OUT, SETS
 
 NEAR, OFF = 10., 30.
@@ -38,6 +39,10 @@ class Paste:
 
 
 def follow(job):
+    if not job.get("brain", 1):                               # no brain (after PR 39): the cord hears the eye, hunger and taste cells themselves
+        G["dn"] = np.load(OUT / job.get("source", "f19c") / f"{job.get('arm', 'azucar')}_libre_{job['seed']}.npz")["dn"]
+        f26.own = lambda net, seed: Eye(G["fly"].n, seed)
+        job = job | dict(state="sin")                         # only names the file
     if job.get("paste"):
         real, alone = f26.own, np.load(SETS)["alone"]
         f26.own = lambda net, seed: Paste(real(net, seed), G["dn"], alone)
@@ -50,7 +55,7 @@ def towards(path):
     bear, ask = z["bear"], z["ask"]
     m = (np.abs(bear) >= NEAR) & (np.abs(bear) <= OFF)
     side = [float((ask[m & (bear > 0)]).mean()) if (m & (bear > 0)).sum() > 20 else float("nan"), float((-ask[m & (bear < 0)]).mean()) if (m & (bear < 0)).sum() > 20 else float("nan")]
-    return float(np.nanmean(side)), side, float(m.mean()), float(ask.mean()), float((np.abs(bear) < AHEAD).mean())
+    return float(np.nanmean(side)), side, float(m.mean()), float(ask.mean()), float((np.abs(bear) < AHEAD).mean()), float(np.median(bear))
 
 
 if __name__ == "__main__":
@@ -60,13 +65,13 @@ if __name__ == "__main__":
             for p in sorted((OUT / name).glob("*.npz")):
                 j = json.loads(p.with_suffix(".json").read_text())
                 rows.append((j, towards(p)))
-        key = lambda j: "pasted hunger" if j.get("paste") else (f"hunger {j['hz']:.0f} Hz" if j["hz"] else "sated") + (f" + {j['state']}" if j["state"] else "")
+        key = lambda j: "pasted hunger" if j.get("paste") else (f"hunger {j['hz']:.0f} Hz" if j["hz"] else "sated") + (" no brain" if not j.get("brain", 1) else f" + {j['state']}" if j["state"] else "")
         rows.sort(key=lambda r: (r[0]["speed"], key(r[0]), r[0]["seed"]))
-        base = {(j["seed"], j["speed"], j.get("source", "f19c")): t[0] for j, t in rows if key(j) == "sated"}
+        base = {(j["seed"], j["speed"], j.get("source", "f19c"), j.get("brain", 1)): t[0] for j, t in rows if key(j).startswith("sated") and (not j["state"] or j["state"] == "sin")}
         print("ball deg/s | condition | cord | turn asked towards a ball 10-30 deg off (ball on the left, on the right) | against sated | time the ball is there | mean turn asked (+ left) | ball ahead")
-        for j, (t, side, share, lean, ahead) in rows:
-            b = base.get((j["seed"], j["speed"], j.get("source", "f19c")))
-            print(f"{j['speed']:3.0f} | {key(j):24s} | {j['seed']} | {t:+.3f} ({side[0]:+.3f}, {side[1]:+.3f}) | {t / b if b else float('nan'):5.2f} | {share:.2f} | {lean:+.3f} | {ahead:.2f}")
+        for j, (t, side, share, lean, ahead, offset) in rows:
+            b = base.get((j["seed"], j["speed"], j.get("source", "f19c"), j.get("brain", 1)))
+            print(f"{j['speed']:3.0f} | {key(j):24s} | {j['seed']:2d} | {t:+.3f} ({side[0]:+.3f}, {side[1]:+.3f}) | {t / b if b else float('nan'):5.2f} | {share:.2f} | {lean:+.3f} | {ahead:.2f} | ball at {offset:+5.1f} deg (median)")
         sys.exit()
     os.environ.setdefault("MUJOCO_GL", "egl")
     t, name, jobs = time.time(), sys.argv[1], []
