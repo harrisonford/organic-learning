@@ -7,7 +7,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 - **Cómo se leyó** sale de las palabras de la página: las que rodean la cita (250 letras a cada lado), si no su párrafo, y si no las líneas anteriores de su sección (hasta 12; ahí lo marca). Dice *texto completo*, *resumen*, *PubMed, sin decir cuánto* o *no lo dice*. "No lo dice" queda pendiente de cotejo: la página no permite saber cuánto se leyó. Las citas de otra línea que una página repite cuentan como cita de esa página.
 - El pasaje, la figura o la afirmación que se usó está en la página que cita, junto a la cita.
 
-121 fuentes en 78 páginas.
+122 fuentes en 79 páginas.
 
 | Fuente | Título y publicación | DOI | Citada desde | Cómo se leyó, y en qué páginas |
 |---|---|---|---|---|
@@ -101,6 +101,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Rayshubskiy y otros, 2025 | Neural circuit mechanisms for steering control in walking Drosophila. *eLife* | [10.7554/eLife.102230](https://doi.org/10.7554/eLife.102230) | 2026-12-31 | PubMed, sin decir cuánto: L60 · texto completo: L54 |
 | Reichardt y Poggio, 1975 | A theory of the pattern induced flight orientation of the fly Musca domestica II. *Biological Cybernetics* | [10.1007/BF00337127](https://doi.org/10.1007/BF00337127) | 2027-01-01 | resumen: L93 |
 | Reichardt y Poggio, 1976 | Visual control of orientation behaviour in the fly: Part I. A quantitative analysis. *Quarterly Reviews of Biophysics* | [10.1017/s0033583500002523](https://doi.org/10.1017/s0033583500002523) | 2027-01-01 | resumen: L93 |
+| Ribeiro y otros, 2018 | Visual Projection Neurons Mediating Directed Courtship in Drosophila. *Cell* | [10.1016/j.cell.2018.06.020](https://doi.org/10.1016/j.cell.2018.06.020) | 2027-01-02 | resumen: L169 |
 | Ros y otros, 2024 | Descending control and regulation of spontaneous flight turns in Drosophila. *Current Biology* | [10.1016/j.cub.2023.12.047](https://doi.org/10.1016/j.cub.2023.12.047) | 2026-12-31 | resumen: L54, L78 |
 | Royer y Paré, 2003 | Conservation of total synaptic weight through balanced synaptic depression and potentiation. *Nature* | [10.1038/nature01530](https://doi.org/10.1038/nature01530) | 2027-01-01 | resumen: L131 |
 | Salem y otros, 2023 | Flies adaptively control flight to compensate for added inertia. *Proceedings of the Royal Society B: Biological Sciences* | [10.1098/rspb.2023.1115](https://doi.org/10.1098/rspb.2023.1115) | 2027-01-02 | resumen: L151 |
@@ -126,7 +127,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Volotsky y otros, 2024 | The archerfish uses motor adaptation in shooting to correct for changing physical conditions. *eLife* | [10.7554/eLife.92909](https://doi.org/10.7554/eLife.92909) | 2027-01-02 | resumen (lo dice su sección, no la cita): L151 |
 | Westeinde y otros, 2024 | Transforming a head direction signal into a goal-oriented steering command. *Nature* | [10.1038/s41586-024-07039-2](https://doi.org/10.1038/s41586-024-07039-2) | 2026-12-30 | texto completo: REVISIONES |
 | Wilson y Laurent, 2005 | Role of GABAergic Inhibition in Shaping Odor-Evoked Spatiotemporal Patterns in the Drosophila Antennal Lobe. *The Journal of Neuroscience* | [10.1523/JNEUROSCI.2070-05.2005](https://doi.org/10.1523/JNEUROSCI.2070-05.2005) | 2027-01-01 | resumen: L81 |
-| Wolf y Heisenberg, 1990 | Visual control of straight flight in Drosophila melanogaster. *Journal of Comparative Physiology A* | [10.1007/BF00188119](https://doi.org/10.1007/BF00188119) | 2027-01-02 | no lo dice: L157 · resumen: L158 · resumen (lo dice su sección, no la cita): L155 |
+| Wolf y Heisenberg, 1990 | Visual control of straight flight in Drosophila melanogaster. *Journal of Comparative Physiology A* | [10.1007/BF00188119](https://doi.org/10.1007/BF00188119) | 2027-01-02 | no lo dice: L157 · resumen: L158, L169 · resumen (lo dice su sección, no la cita): L155 |
 | Wolf y Heisenberg, 1991 | Basic organization of operant behavior as revealed in Drosophila flight orientation. *Journal of Comparative Physiology A* | [10.1007/BF00194898](https://doi.org/10.1007/BF00194898) | 2027-01-01 | resumen (lo dice su sección, no la cita): L90 |
 | Wu y otros, 2016 | Visual projection neurons in the Drosophila lobula link feature detection to distinct behavioral programs. *eLife* | [10.7554/eLife.21022](https://doi.org/10.7554/eLife.21022) | 2026-12-31 | texto completo: L34 |
 | Xu y otros, 2009 | Rapid formation and selective stabilization of synapses for enduring motor memories. *Nature* | [10.1038/nature08389](https://doi.org/10.1038/nature08389) | 2026-12-31 | texto completo (lo dice su sección, no la cita): L75 |

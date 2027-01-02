@@ -33,7 +33,8 @@ def life(job):
     rider, pull = l123.Rider(seed, True), (1 if seed % 2 else -1) * PULL
     l129.awake(seed, l88.RATE)
     p = l132.rule("quick", seed)                                  # the steering rule on its searching brain
-    who = many()
+    who = G["many"]                                               # chosen once before the lives part: three lives choosing at once did not fit in memory (vuelta344)
+    assert float(np.dot(p.b.w, p.b.w)) == G["sum"]                 # the synapses the choice read are the ones this life is born with
     cells = Cells(who, 161 + seed, p.eta)                         # the steering rule's own rate
     p.eta *= 0                                                    # the steering rule does not learn; its search stays
     k, lag, wander = BODIES[arm]
@@ -86,6 +87,7 @@ if __name__ == "__main__":
     seconds = float(sys.argv[4]) if len(sys.argv) > 4 else LONG
     if seconds != LONG:
         OUT = Path(f"out/tmp/l165_{seconds:.0f}")
+    G["many"], G["sum"] = many(), float(np.dot(G["net"][0].w, G["net"][0].w))
     with mp.get_context("fork").Pool(int(os.environ.get("WORKERS", 3)), maxtasksperchild=1) as pool:
         for got in pool.imap_unordered(life, [(a, s, seconds) for s in seeds for a in arms], chunksize=1):
             show(*got)

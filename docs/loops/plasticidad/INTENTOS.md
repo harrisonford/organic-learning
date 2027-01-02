@@ -10,7 +10,7 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 - Los datos por corrida quedan en el clon de la línea, en `out/lazo/<programa>/` (no se publican). Los ensayos cortos escriben en `out/tmp/` y se borran al revisarlos: su resultado es la línea que la página cita.
 - Lo que se pidió y no llegó a empezar (una orden detenida mientras esperaba memoria, o que no partió porque su commit no estaba) no está en el registro del sistema y no aparece aquí.
 
-286 corridas desde el 30-12-2026.
+291 corridas desde el 30-12-2026.
 
 | Intento | Empezó | Duró | Memoria | Cómo terminó | Orden | Commit antes | Página |
 |---|---|---|---|---|---|---|---|
@@ -299,4 +299,9 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta340 | 02-01 11:48 | 23min 47.009s | 830.6M | terminó | `python -m experiments.lazo.l163 CARPETA cells,played 23` | 85775dca | [L163](L163.md) |
 | vuelta348 | 02-01 12:12 | 3min 23.429s | 600M | terminó | `python -m experiments.lazo.l167 CARPETA slow 21 4` | 6d9a0452 | [L167](L167.md) |
 | vuelta350 | 02-01 12:15 | 46.220s | 599.4M | terminó | `python -m experiments.lazo.l168 CARPETA rest_free 21 20` | d132ee1c | [L168](L168.md) |
-| vuelta341 | 02-01 12:16 | — | — | corriendo | `python -m experiments.lazo.l163 CARPETA played 21,22` | d132ee1c | [L163](L163.md) |
+| vuelta341 | 02-01 12:16 | 23min 52.703s | 867.8M | terminó | `python -m experiments.lazo.l163 CARPETA played 21,22` | d132ee1c | [L163](L163.md) |
+| vuelta352 | 02-01 12:40 | 11.488s | 740.8M | terminó | `python -m experiments.lazo.look_says CARPETA 21,22,23 .125` | 25dce3a2 | [L169](L169.md) |
+| vuelta353 | 02-01 12:40 | 55.957s | 725.1M | terminó | `python -m experiments.lazo.look_says CARPETA` | 25dce3a2 | [L169](L169.md) |
+| vuelta344 | 02-01 12:41 | 4.726s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.l165 CARPETA` | 25dce3a2 | [L165](L165.md) |
+| vuelta349 | 02-01 12:41 | 21.850s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.l167 CARPETA` | 25dce3a2 | [L167](L167.md) |
+| vuelta346 | 02-01 12:42 | — | — | corriendo | `python -m experiments.lazo.l166 CARPETA fired_free,fired_pull,fired_late` | 25dce3a2 | [L166](L166.md) |
