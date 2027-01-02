@@ -1,0 +1,23 @@
+10 pairs | weaker twin higher, cord by cord: 0.60 · 0.57 · 0.71 | rank correlation -0.28 · +0.21 · -0.31 | right AOTU019 above: [True, False, True]
+  1. the right AOTU019 ends above the left, 2 cords of 3: met
+  2. the weaker twin ends higher in 60% or more of the pairs that differ by 0.5 mV or more (mean of the cords): met
+  3. over the pairs, right minus left number against the log of right over left road: rank correlation of -0.3 or under (mean): fails
+  kill. the stronger twin ends higher in 60% or more of those pairs: not reached
+free cord 21: pairs that differ by 0.5 mV or more: 5 of 10; the weaker twin higher in 3
+free cord 22: pairs that differ by 0.5 mV or more: 7 of 10; the weaker twin higher in 4
+free cord 23: pairs that differ by 0.5 mV or more: 7 of 10; the weaker twin higher in 5
+pull cord 21: pull +120
+pull cord 22: pull -120
+pull cord 23: pull +120
+pooled over the three cords: 12 of 19; chance of that many or more if a coin decided: 0.18
+pair (right over left road) | free: left/right number in cords 21 · 22 · 23 | pull: the same
+  AOTU019        x0.63 | +1.1/+4.6 · +0.4/+0.2 · +2.0/+3.2 | -0.1/+2.4 · +5.0/+1.1 · +0.4/+2.7
+  AOTU026        x1.41 | +0.0/-0.4 · -0.6/+3.1 · -2.8/+2.5 | +0.8/-1.5 · +1.9/-0.1 · -0.5/+4.2
+  AOTU027        x1.37 | +0.4/+0.1 · +0.3/+1.1 · +1.8/+2.2 | -1.4/+1.0 · +4.0/+2.8 · -2.1/-1.4
+  AOTUv4B_P02    x1.18 | -1.9/+0.0 · +0.5/-0.3 · -0.6/-2.0 | +0.9/-2.9 · -3.3/+0.5 · -0.9/-1.3
+  AOTU015b       x0.86 | +0.8/-2.2 · +0.0/+0.8 · +0.1/+1.7 | +1.4/-3.4 · -0.7/+0.4 · -3.1/+3.4
+  AOTU012        x0.87 | -1.4/-0.7 · +0.4/-1.2 · -0.6/+1.1 | +1.4/+1.6 · -2.1/-0.6 · +1.4/+0.1
+  AOTUv3B_P01    x1.12 | -1.7/-1.6 · -0.9/-1.4 · -0.4/-0.7 | +0.7/+1.7 · -2.7/-2.4 · -2.9/+0.3
+  CB0359         x1.08 | +1.3/+1.4 · +2.3/-0.9 · -0.7/+0.1 | +0.6/+1.2 · +1.6/+2.7 · -0.4/+2.8
+  AOTU025        x0.98 | -1.1/+3.0 · -0.1/-0.2 · -0.8/+0.3 | +0.2/-0.4 · +1.6/-1.8 · -1.8/+1.0
+  AOTUv3B_P02    x0.99 | +0.4/+0.1 · +1.7/+1.2 · +2.0/+1.8 | -0.5/+1.5 · -0.2/-2.1 · +0.1/+0.9

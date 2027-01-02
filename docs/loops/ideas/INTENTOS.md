@@ -14,7 +14,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | `camino.py` | e11557f 2027-01-01 22:45 | e11557f 2027-01-01 22:45 | [H6](H6.md), [README](README.md) | no se guardó |
 | `centro_lado.py` | c3d86d5 2027-01-02 00:57 | c3d86d5 2027-01-02 00:57 | [H13](H13.md), [README](README.md) | [`centro_lado.out`](salidas/centro_lado.out) |
 | `compartidas.py` | 2baa512 2027-01-01 23:55 | 2baa512 2027-01-01 23:55 | [H12](H12.md), [README](README.md) | [`compartidas.out`](salidas/compartidas.out) [`compartidas_c.out`](salidas/compartidas_c.out) |
-| `completa.py` | ea9170e 2027-01-02 13:09 | ea9170e 2027-01-02 13:09 | [H43](H43.md), [README](README.md) | [`completa.out`](salidas/completa.out) [`completa_born.out`](salidas/completa_born.out) [`completa_pred.json`](salidas/completa_pred.json) |
+| `completa.py` | ea9170e 2027-01-02 13:09 | ea9170e 2027-01-02 13:09 | [H43](H43.md), [README](README.md) | [`completa.out`](salidas/completa.out) [`completa_born.out`](salidas/completa_born.out) [`completa_pred.json`](salidas/completa_pred.json) [`completa_score.out`](salidas/completa_score.out) |
 | `conexiones.py` | aa14057 2027-01-02 01:27 | 91f2fbe 2027-01-02 01:28 | [H17](H17.md), [README](README.md) | [`conexiones.out`](salidas/conexiones.out) [`conexiones_1.out`](salidas/conexiones_1.out) |
 | `convergen.py` | fa6af13 2027-01-01 14:44 | 14a6d49 2027-01-01 14:47 | [H5](H5.md) | [`convergen.out`](salidas/convergen.out) |
 | `cose.py` | f964644 2027-01-01 11:28 | b9dcffa 2027-01-01 11:53 | [README](README.md) | no se guardó |
@@ -29,7 +29,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | `espiral.py` | ca2c1db 2027-01-02 02:54 | ca2c1db 2027-01-02 02:54 | [H23](H23.md), [README](README.md) | no se guardó |
 | `fuentes.py` | 5d8af52 2027-01-02 11:12 | 5d8af52 2027-01-02 11:12 | [README](README.md) | no se guardó |
 | `gemelas.py` | 7e59901 2027-01-02 01:21 | 5234d5d 2027-01-02 01:22 | [H18](H18.md), [README](README.md) | [`gemelas.out`](salidas/gemelas.out) [`gemelas32.out`](salidas/gemelas32.out) [`gemelas_s.out`](salidas/gemelas_s.out) |
-| `halla.py` | 24a56df 2027-01-02 11:41 | 24a56df 2027-01-02 11:41 | [H38](H38.md), [README](README.md) | [`halla.out`](salidas/halla.out) [`halla_pred.json`](salidas/halla_pred.json) |
+| `halla.py` | 24a56df 2027-01-02 11:41 | 24a56df 2027-01-02 11:41 | [H38](H38.md), [README](README.md) | [`halla.out`](salidas/halla.out) [`halla_pred.json`](salidas/halla_pred.json) [`halla_score.out`](salidas/halla_score.out) |
 | `hambre.py` | 24a5775 2027-01-01 11:39 | 38672cf 2027-01-01 12:24 | [H2](H2.md), [README](README.md) | no se guardó |
 | `hongo.py` | ae36dc4 2027-01-02 09:53 | 5a4c3ca 2027-01-02 09:58 | [H35](H35.md), [README](README.md) | [`hongo.out`](salidas/hongo.out) [`hongo_why.out`](salidas/hongo_why.out) |
 | `huida.py` | ad559b8 2027-01-02 04:05 | ad559b8 2027-01-02 04:05 | [H22](H22.md), [README](README.md) | [`huida.out`](salidas/huida.out) |
