@@ -7,8 +7,7 @@ up to the firing hunger gives them. Beside it, the same push on as many cells of
 
   shared cells   fire over 5 Hz with hunger alone (CL210, 100 Hz) and with the eye alone (LC10a of either side, 100 Hz); not output cells,
                  not CL210, not LC10a
-  other cells    fire over 5 Hz with the eye alone, not with hunger alone, and with the eye at 30 Hz hunger changes their firing by less
-                 than a tenth; as many as the shared ones, drawn by lot
+  other cells    fire over 5 Hz with the eye alone and not with hunger alone; not output cells; as many as the shared ones, drawn by lot
   push=1 spikes  each cell gets extra spikes at the rate hunger adds to it with the eye at 30 Hz (mean of the two eyes)
   push=2 bias    every cell gets the same steady depolarisation, the one that makes the shared cells fire in all what they fire with the
                  eye at 30 Hz and hunger (found on the bench by halving; the cell fires at 7 mV)
@@ -84,10 +83,10 @@ def find():
     h30 = [fire(brain, np.r_[e, walk], np.r_[np.full(len(e), 30.), np.full(len(walk), 100.)]) for e in eye]
     calm, fed = (e30[0] + e30[1]) / 2, (h30[0] + h30[1]) / 2
     added = np.maximum(0, fed - calm)[shared]
-    still = seen & ~(hungry > LEAST) & ~out & ~given & (np.abs(fed - calm) < .1 * np.maximum(calm, 1e-9)) & (calm > 0)
+    still = seen & ~(hungry > LEAST) & ~out & ~given
     other = np.sort(np.random.default_rng(38).choice(np.flatnonzero(still), len(shared), replace=False))
     print(f"fired by hunger and by the eye {int(both.sum())} cells, {int((both & out).sum())} of them output cells; shared cells that are not output cells {len(shared)} "
-          f"(the ideas line counted 127, 46 and 81); cells of the eye's path that hunger does not move {int(still.sum())}, drawn {len(other)}")
+          f"(the ideas line counted 127, 46 and 81); cells of the eye's path that hunger alone does not fire {int(still.sum())} (with the eye at 30 Hz they fire {calm[still].sum():.0f} Hz in all, with hunger {fed[still].sum():.0f}), drawn {len(other)}")
     target = fed[shared].sum()
     print(f"with the eye at 30 Hz the shared cells fire {calm[shared].sum():.0f} Hz in all, with hunger {target:.0f} ({target / calm[shared].sum():.2f} times); the other cells {calm[other].sum():.0f} and {fed[other].sum():.0f}")
 
