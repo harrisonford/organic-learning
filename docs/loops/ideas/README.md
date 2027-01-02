@@ -18,7 +18,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
 
-**Dónde se juntan las partes.** No es en las células de salida: esa idea ([H9](H9.md)) se sostuvo en el banco y murió en el robot. La necesidad y el sentido se juntan por dentro. Y no por una costura angosta que se pueda nombrar ([H12](H12.md), muerta): el hambre le sube la voz a una parte chica del camino del ojo, 81 células de 655, y les llega por muchos lados. Sigue abierto.
+**Dónde se juntan las partes.** No es en las células de salida: esa idea ([H9](H9.md)) se sostuvo en el banco y murió en el robot. La necesidad y el sentido se juntan por dentro. Y no por una costura angosta que se pueda nombrar ([H12](H12.md), muerta): el hambre le sube la voz a una parte chica del camino del ojo, 81 células de 655, y les llega por muchos lados. Sigue abierto. Candidato nuevo: que no se junten por cables ([H14](H14.md)).
 
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
@@ -45,6 +45,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H11](H11.md) | Si un estado multiplica o tapa lo que pide un sentido se lee de sus contactos sobre las células de salida | quien arme un híbrido | **muerta** la lectura por contactos (correlación +0,10 y −0,07). Queda un dato: multiplicar es muy raro, 0 de 50 tipos al azar |
 | [H12](H12.md) | La necesidad entra al camino del sentido por una costura angosta: mil contactos sobre 81 células | Fable (queda propuesto un brazo) | **muerta** en el banco: sin esos mil contactos el hambre sigue subiendo a esas células 3,9 veces (entero 4,6). Llega por muchos lados |
 | [H13](H13.md) | La necesidad vence al miedo y el premio lo borra: la tarea sale de nacer con miedo, tener hambre y que comer premie | plasticidad (L138), con el hambre de Fable | propuesta al robot. Mi banco no repite lo que hace el robot (allá la cosa le gana al ojo, aquí no), así que no dice nada |
+| [H14](H14.md) | El segundo mapa: las necesidades y los premios no van por cables, se difunden y los oye quien tiene el receptor. Para el ratón ese mapa se puede armar hoy; el de cables no | Fable (F38, corriendo) | predicción escrita antes de la tabla de F38 |
 
 ## Ideas muertas
 
