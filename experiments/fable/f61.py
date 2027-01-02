@@ -17,8 +17,9 @@ is why the last to mature takes the mark first. Chosen by me: the half, and that
 Without deaths, the mature contact less its marks plus the young contact is the cord of F09 to the last digit (python -m ... prueba).
 
 python -m experiments.fable.f61 prueba
-python -m experiments.fable.f61 cambia NAME CORD "SEEDS [minutes=10 then=10]"     CORD: f09 | nace | muere. Ten minutes asleep in the free
+python -m experiments.fable.f61 cambia NAME CORD "SEEDS [minutes=10 then=10]"     CORD: f09 | nace | muere | azar | recambio. Ten minutes asleep in the free
     body, then the two wheels answer the other way and it sleeps ten more. Saved as azucar_libre_inv_SEED in out/fable/f19/NAME
+    azar and recambio are controls that need the lives of f61_muere: the same deaths, of cells drawn by lot (azar: at the same moments; recambio: at moments drawn by lot)
 python -m experiments.fable.f61 nuevo NAME "SEEDS"                                  the cord of F09 born in the body with the wheels the other way
 python -m experiments.fable.f61 vida NAME 0,1 "azucar libre SEEDS fill=20 branches=4"     a life of F58 with the cord that dies (eye by halves)
 python -m experiments.fable.f19_caza NAME_caza NAME "azucar libre_inv SEEDS see=1 world=1"
@@ -115,6 +116,32 @@ class Mortal(Born):
         return np.maximum(0, (self.w @ (self.now * self.sign / FULL) if drive else 0.) + self.twitch)
 
 
+class Chance(Mortal):
+    """control: no mark kills. Cells die when a list says, and the one that dies is a mature cell of that unit drawn by lot"""
+
+    def __init__(self, cells, units, sign, seed, eta, chain, room, plan):
+        super().__init__(cells, units, sign, seed, eta, chain, room, 1e9)
+        self.plan, self.lot = sorted(plan), np.random.default_rng(70000 + seed)
+
+    def step(self, spikes, learn=True, twitch=True, heard=None, drive=True):
+        while learn and self.plan and self.plan[0][0] <= self.clock:
+            u = self.plan.pop(0)[1]
+            if self.mature[u]:
+                self.mature[u].pop(int(self.lot.integers(len(self.mature[u]))))
+                self.old[:, u] = sum((c[0] for c in self.mature[u]), np.zeros_like(self.young[:, u]))
+                self.died[u] += 1
+                self.deaths.append((self.clock, int(u)))
+        return super().step(spikes, learn, twitch, heard, drive)
+
+
+def plan(kind, seed, steps):
+    """the deaths of the life of f61_muere with this seed: at the same moments (azar), or as many in each unit at moments drawn by lot over the whole life (recambio)"""
+    dead = json.loads((f19.OUT / "f61_muere" / f"azucar_libre_inv_{seed}.json").read_text())["deaths"]
+    if kind == "azar":
+        return [(round(t / STEP), u) for t, u in dead]
+    return [(int(x), u) for x, (t, u) in zip(np.random.default_rng(80000 + seed).integers(0, steps, len(dead)), dead)]
+
+
 def seen(kind):
     """the same cord, keeping a picture of what every cell sends to every unit twice a minute while it learns"""
     class Seen(kind):
@@ -174,7 +201,10 @@ def change(j):
     j = dict(minutes=10., then=10., eta=.5, fill=20., room=ROOM, arm="azucar", body="libre_inv") | j
     seed, plug, dn = j["seed"], f19.plugs("azucar"), G["dn"]
     b, brain = body("libre"), own(G["net"][0], 3000 + seed)
-    cord = CORDS[j["cord"]](len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], (1, 2, 3, 4), j["room"])
+    if j["cord"] in ("azar", "recambio"):
+        cord = seen(Chance)(len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], (1, 2, 3, 4), j["room"], plan(j["cord"], seed, round((j["minutes"] + j["then"]) * 60 / STEP)))
+    else:
+        cord = CORDS[j["cord"]](len(dn), b.units, G["sign"][dn], 3000 + seed, j["eta"], (1, 2, 3, 4), j["room"])
     nest = Nest(5000 + seed)
     f19.live(brain, b, cord, nest, j["minutes"] * 60, True, True, False, plug, j["fill"])
     at = len(cord.film)
@@ -207,14 +237,21 @@ def table(seeds=range(91, 98)):
     total = lambda v: sum(x for x in v if x is not None)
     back = {}
     print("the body changes at mid-life (both wheels answer the other way); hunger's push in the new body's sense")
-    for cord in ("f09", "nace", "muere"):
+    for cord in ("f09", "nace", "muere", "azar", "recambio"):
         js = [load(f"f61_{cord}", "libre_inv", s) for s in seeds]
+        if not any(js):
+            continue
         back[cord] = [None if j is None else next(((i + 1) * SNAP * STEP / 60 for i, x in enumerate(j["push"]["film"][j["push"]["change"]:]) if x > 0), np.inf) for j in js]
         meals = [fed(f"f61_{cord}_caza", "libre_inv", s) for s in seeds]
         print(f"{cord:5s} push at the change {row([j and j['push']['film'][j['push']['change'] - 1] for j in js], '+.2f')} | at the end {row([j and j['push']['net'] for j in js], '+.2f')}\n"
               f"      minutes until it is forward again {row(back[cord], '.1f')} | meals in new places, new body {row(meals, 'd')} | total {total(meals)}"
               + ("" if cord == "f09" else f"\n      cells matured {row([j and sum(j['born']) for j in js], 'd')}" + ("" if cord == "nace" else f" | died {row([j and sum(j['died']) for j in js], 'd')}, before the change "
                  f"{row([j and sum(1 for t, u in j['deaths'] if t < j['minutes'] * 60) for j in js], 'd')}")))
+    for c in ("azar", "recambio"):
+        ok = [i for i in range(len(back["muere"])) if back["muere"][i] is not None and back.get(c, [None] * 7)[i] is not None]
+        if ok:
+            m, x = (np.array([back[k][i] for i in ok]) for k in ("muere", c))
+            print(f"control {c}, of {len(ok)}: within 1 min of the cord that dies by its marks in {int((np.abs(np.where(np.isinf(x), 99, x) - np.where(np.isinf(m), 99, m)) < 1).sum())} | later by 1 min or more in {int((np.where(np.isinf(x), 99, x) - np.where(np.isinf(m), 99, m) >= 1).sum())}")
     ref = [fed("f61_nuevo_caza", "libre_inv", s) for s in seeds]
     print(f"cord of F09 born in the new body: push {row([(j := load('f61_nuevo', 'libre_inv', s)) and j['push']['net'] for s in seeds], '+.2f')} | meals {row(ref, 'd')} | total {total(ref)}")
     ok = [i for i in range(len(back["muere"])) if back["muere"][i] is not None and back["nace"][i] is not None and back["f09"][i] is not None]

@@ -618,4 +618,4 @@ No es el paso siguiente: primero el cordón que nace y muere ([F61](F61.md)).
 
 ## Una señal del mapa de "se me va" (13:02; de la línea de plasticidad, su L169; abierto)
 
-`TuTuAa` (una célula por lado) dispara 56 a 120 Hz cuando la cosa se aleja del frente y 0 a 6 cuando viene, en todo el campo. Es una señal de cómo va la persecución que el mapa ya trae. Para esta línea: podría decirle al cordón despierto si lo que hizo sirvió, sin un número puesto por el programa. Su medida, no la mía.
+`TuTuAa` (una célula por lado) dispara más cuando la cosa se aleja del frente que cuando viene, en todo el campo y en los 14 tramos medidos: a 30°/s, 56 a 120 Hz al alejarse y 0 a 21 al venir; a 90°/s, 100 a 166 y 0 a 37 (rango corregido por esa línea a las 13:05; el primero que anoté era solo de 30°/s). Es una señal de cómo va la persecución que el mapa ya trae. Para esta línea: podría decirle al cordón despierto si lo que hizo sirvió, sin un número puesto por el programa. Su medida, no la mía.
