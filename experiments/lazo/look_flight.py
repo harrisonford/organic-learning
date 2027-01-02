@@ -1,6 +1,8 @@
 """A look: the newborn robot of L136 with a thing on one side and nothing to see. Deg it turns in a second (+ = to the left), side by side, and the Hz of the output cells of each side meanwhile.
 L140 found the flight lopsided with a dot in sight (it arrives from the left, never from the right): is it so on the bench too, where L136 only read the difference between the sides?
-python -m experiments.lazo.look_flight FOLDER_OF_F03_LIVES [cords]"""
+A control by hand, asked by the review of the ideas line: the map says that a thing's cells of one side make on MBON32 and MBON35 (toward) 0.28 of the contacts that the other side's make.
+`in` raises what the thing's cells of the thin side say to those two output cells until it adds up to the other side's; `inout` also raises what those two output cells of the thin side say further down.
+python -m experiments.lazo.look_flight FOLDER_OF_F03_LIVES [cords] [in|inout]"""
 import os
 import sys
 
@@ -13,6 +15,29 @@ from .learn import Plastic
 G = l02.G
 READ = ("MBON27", "MBON32", "MBON35")
 
+
+def evened(b, kinds, side, how):
+    """a control by hand, not the fly: the thin side of MBON32 and MBON35 raised to the other side's sum of contacts. Changes the synapses of b; returns what it multiplied by"""
+    kc, by = np.flatnonzero(kinds == "KCg-d"), {}
+    slots = lambda cells: np.concatenate([np.arange(b.ptr[c], b.ptr[c + 1]) for c in cells])
+    for t in ("MBON32", "MBON35"):
+        cells = np.flatnonzero(kinds == t)
+        hears, says, own = {}, {}, {}
+        for s in SIDES:                                           # an output cell belongs to the side whose thing cells talk to it
+            i = slots(kc[side[kc] == s])
+            i = i[np.isin(b.dst[i], cells)]
+            mine = np.unique(b.dst[i])
+            hears[s], own[s], says[s] = i, mine, slots(mine)
+        assert not set(own["left"]) & set(own["right"]), t
+        w = {s: (np.abs(b.w[hears[s]]).sum(), np.abs(b.w[says[s]]).sum()) for s in SIDES}
+        thin = min(SIDES, key=lambda s: w[s][0])
+        full = SIDES[1 - SIDES.index(thin)]
+        by[t] = (thin, round(float(w[full][0] / w[thin][0]), 2), round(float(w[full][1] / w[thin][1]), 2))
+        b.w[hears[thin]] *= by[t][1]
+        if how == "inout":
+            b.w[says[thin]] *= by[t][2]
+    return by
+
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
     G["folder"] = sys.argv[1]
@@ -23,6 +48,9 @@ if __name__ == "__main__":
     kinds, side = f.type.astype(str), f.side.astype(str)
     watch = [np.flatnonzero((kinds == t) & (side == s)) for t in READ for s in SIDES]
     a, z = steps(.4), steps(1.4)
+    how = sys.argv[3] if len(sys.argv) > 3 else ""
+    if how:
+        print(f"by hand ({how}): thin side, what its thing cells say x, what the output cell says x:", evened(G["net"][0], kinds, side, how), flush=True)
     for seed in [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else "21,22,23").split(",")]:
         rider = l123.Rider(seed, True)
         l129.awake(seed, l88.RATE)
