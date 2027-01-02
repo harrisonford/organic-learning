@@ -10,7 +10,7 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 - Los datos por corrida quedan en el clon de la línea, en `out/lazo/<programa>/` (no se publican). Los ensayos cortos escriben en `out/tmp/` y se borran al revisarlos: su resultado es la línea que la página cita.
 - Lo que se pidió y no llegó a empezar (una orden detenida mientras esperaba memoria, o que no partió porque su commit no estaba) no está en el registro del sistema y no aparece aquí.
 
-304 corridas desde el 30-12-2026.
+308 corridas desde el 30-12-2026.
 
 | Intento | Empezó | Duró | Memoria | Cómo terminó | Orden | Commit antes | Página |
 |---|---|---|---|---|---|---|---|
@@ -317,4 +317,8 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta367 | 02-01 14:17 | 15min 51.011s | 806.6M | terminó | `python -m experiments.lazo.l170 CARPETA whole 21,22` | 5e71eefc | [L170](L170.md) |
 | vuelta372 | 02-01 14:33 | 2min 58.120s | 879.7M | terminó | `python -m experiments.lazo.look_loud CARPETA` | 4cc2b5f8 | [L170](L170.md) |
 | vuelta371 | 02-01 14:36 | 36.994s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.look_otherbody CARPETA` | c3a48a72 | [L172](L172.md) |
-| vuelta368 | 02-01 14:37 | — | — | corriendo | `python -m experiments.lazo.l171 CARPETA trial 21,22` | c3a48a72 | [L171](L171.md) |
+| vuelta368 | 02-01 14:37 | 20min 13.141s | 812.3M | terminó | `python -m experiments.lazo.l171 CARPETA trial 21,22` | c3a48a72 | [L171](L171.md) |
+| vuelta379 | 02-01 14:57 | 1min 28.277s | 598.9M | terminó | `python -m experiments.lazo.look_echo CARPETA` | c2c0d80a | [L173](L173.md) |
+| vuelta373 | 02-01 14:58 | 4min 36.274s | 762.2M | terminó | `python -m experiments.lazo.look_otherbody CARPETA 21,22` | c2c0d80a | [L172](L172.md) |
+| vuelta374 | 02-01 15:03 | 4min 23.329s | 599M | terminó | `python -m experiments.lazo.look_otherbody CARPETA 23` | d8150ac0 | [L172](L172.md) |
+| vuelta369 | 02-01 15:07 | — | — | corriendo | `python -m experiments.lazo.l171 CARPETA trial,gain 23` | d8150ac0 | [L171](L171.md) |
