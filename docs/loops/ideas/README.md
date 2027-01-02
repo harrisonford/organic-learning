@@ -44,7 +44,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H10](H10.md) | El valor no tiene lado: lo que se sabe o se necesita le abre o le cierra el paso a un sentido que sí lo tiene | plasticidad (L137) | **a medias**: las salidas del centro de aprendizaje le cambian la voz al ojo, pero la bajan, al revés del valor. Solo el hambre multiplica. Para la vista la premisa estaba mal |
 | [H11](H11.md) | Si un estado multiplica o tapa lo que pide un sentido se lee de sus contactos sobre las células de salida | quien arme un híbrido | **muerta** la lectura por contactos (correlación +0,10 y −0,07). Queda un dato: multiplicar es muy raro, 0 de 50 tipos al azar |
 | [H12](H12.md) | La necesidad entra al camino del sentido por una costura angosta: mil contactos sobre 81 células | Fable (queda propuesto un brazo) | **muerta** en el banco: sin esos mil contactos el hambre sigue subiendo a esas células 3,9 veces (entero 4,6). Llega por muchos lados |
-| [H13](H13.md) | La necesidad vence al miedo y el premio lo borra: la tarea sale de nacer con miedo, tener hambre y que comer premie | plasticidad (L138), con el hambre de Fable | predicción escrita |
+| [H13](H13.md) | La necesidad vence al miedo y el premio lo borra: la tarea sale de nacer con miedo, tener hambre y que comer premie | plasticidad (L138), con el hambre de Fable | propuesta al robot. Mi banco no repite lo que hace el robot (allá la cosa le gana al ojo, aquí no), así que no dice nada |
 
 ## Ideas muertas
 
