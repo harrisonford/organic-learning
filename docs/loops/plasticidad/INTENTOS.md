@@ -10,7 +10,7 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 - Los datos por corrida quedan en el clon de la línea, en `out/lazo/<programa>/` (no se publican). Los ensayos cortos escriben en `out/tmp/` y se borran al revisarlos: su resultado es la línea que la página cita.
 - Lo que se pidió y no llegó a empezar (una orden detenida mientras esperaba memoria, o que no partió porque su commit no estaba) no está en el registro del sistema y no aparece aquí.
 
-291 corridas desde el 30-12-2026.
+298 corridas desde el 30-12-2026.
 
 | Intento | Empezó | Duró | Memoria | Cómo terminó | Orden | Commit antes | Página |
 |---|---|---|---|---|---|---|---|
@@ -304,4 +304,11 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta353 | 02-01 12:40 | 55.957s | 725.1M | terminó | `python -m experiments.lazo.look_says CARPETA` | 25dce3a2 | [L169](L169.md) |
 | vuelta344 | 02-01 12:41 | 4.726s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.l165 CARPETA` | 25dce3a2 | [L165](L165.md) |
 | vuelta349 | 02-01 12:41 | 21.850s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.l167 CARPETA` | 25dce3a2 | [L167](L167.md) |
-| vuelta346 | 02-01 12:42 | — | — | corriendo | `python -m experiments.lazo.l166 CARPETA fired_free,fired_pull,fired_late` | 25dce3a2 | [L166](L166.md) |
+| vuelta346 | 02-01 12:42 | 13min 29.885s | 812.3M | terminó | `python -m experiments.lazo.l166 CARPETA fired_free,fired_pull,fired_late` | 25dce3a2 | [L166](L166.md) |
+| vuelta354 | 02-01 12:55 | 3min 19.497s | 1012M | terminó | `python -m experiments.lazo.l169 CARPETA tutu 21,22,23 4` | fa7294c4 | [L169](L169.md) |
+| vuelta358 | 02-01 12:58 | 15min 34.499s | 812.3M | terminó | `python -m experiments.lazo.l169 CARPETA tutu 21,22` | f8635e8a | [L169](L169.md) |
+| vuelta362 | 02-01 13:14 | 57.725s | 707.8M | terminó | `python -m experiments.lazo.look_crawl CARPETA` | 23be05da | [L169](L169.md) |
+| vuelta359 | 02-01 13:15 | 14min 43.945s | 598.5M | terminó | `python -m experiments.lazo.l169 CARPETA tutu 23` | a24ea1a4 | [L169](L169.md) |
+| vuelta363 | 02-01 13:30 | 53.356s | 680.5M | terminó | `python -m experiments.lazo.look_ownbrake CARPETA` | 872049a2 | [L170](L170.md) |
+| vuelta357 | 02-01 13:31 | 10min 37.504s | 821M | terminó | `python -m experiments.lazo.l165 CARPETA` | 872049a2 | [L165](L165.md) |
+| vuelta364 | 02-01 13:41 | — | — | corriendo | `python -m experiments.lazo.l170 CARPETA brake 21,22` | a2eda0ac | [L170](L170.md) |

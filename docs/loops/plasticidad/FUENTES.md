@@ -7,7 +7,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 - **Cómo se leyó** sale de las palabras de la página: las que rodean la cita (250 letras a cada lado), si no su párrafo, y si no las líneas anteriores de su sección (hasta 12; ahí lo marca). Dice *texto completo*, *resumen*, *PubMed, sin decir cuánto* o *no lo dice*. "No lo dice" queda pendiente de cotejo: la página no permite saber cuánto se leyó. Las citas de otra línea que una página repite cuentan como cita de esa página.
 - El pasaje, la figura o la afirmación que se usó está en la página que cita, junto a la cita.
 
-122 fuentes en 79 páginas.
+123 fuentes en 80 páginas.
 
 | Fuente | Título y publicación | DOI | Citada desde | Cómo se leyó, y en qué páginas |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Chiu y otros, 2025 | Cell type-specific contributions to a persistent aggressive internal state in female Drosophila. *eLife* | [10.7554/eLife.88598](https://doi.org/10.7554/eLife.88598) | 2027-01-02 | resumen (lo dice su sección, no la cita): L149 |
 | Cohn y otros, 2015 | Coordinated and Compartmentalized Neuromodulation Shapes Sensory Processing in Drosophila. *Cell* | [10.1016/j.cell.2015.11.019](https://doi.org/10.1016/j.cell.2015.11.019) | 2027-01-02 | texto completo (lo dice su sección, no la cita): L145 |
 | Collie y otros, 2025 | Specialized parallel pathways for adaptive control of visual object pursuit. *bioRxiv* (sin revisión de pares) | [10.1101/2025.04.23.650240](https://doi.org/10.1101/2025.04.23.650240) | 2026-12-31 | resumen: L42 · texto completo: L104, L155 · texto completo, por un ayudante: L158, L164 · texto completo, por un ayudante (lo dice su sección, no la cita): L158 |
-| Collie y otros, 2026 | Specialized parallel pathways for adaptive control of visual object pursuit. *Neuron* | [10.1016/j.neuron.2026.01.001](https://doi.org/10.1016/j.neuron.2026.01.001) | 2026-12-31 | resumen: L42 · texto completo: L104, L155 |
+| Collie y otros, 2026 | Specialized parallel pathways for adaptive control of visual object pursuit. *Neuron* | [10.1016/j.neuron.2026.01.001](https://doi.org/10.1016/j.neuron.2026.01.001) | 2026-12-31 | resumen: L42, L170 · texto completo: L104, L155 |
 | Coltman y otros, 2019 | Both fast and slow learning processes contribute to savings following sensorimotor adaptation. *Journal of Neurophysiology* | [10.1152/jn.00794.2018](https://doi.org/10.1152/jn.00794.2018) | 2027-01-01 | resumen: L110 |
 | Davis y Mongeau, 2023 | The influence of saccades on yaw gaze stabilization in fly flight. *PLOS Computational Biology* | [10.1371/journal.pcbi.1011746](https://doi.org/10.1371/journal.pcbi.1011746) | 2027-01-02 | resumen: L151 · resumen (lo dice su sección, no la cita): L155 |
 | Desai y otros, 1999 | Plasticity in the intrinsic excitability of cortical pyramidal neurons. *Nature Neuroscience* | [10.1038/9165](https://doi.org/10.1038/9165) | 2027-01-01 | resumen (lo dice su sección, no la cita): L88 |
@@ -89,6 +89,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Mulroe y otros, 2022 | Targeting firing rate neuronal homeostasis can prevent seizures. *Disease Models &amp; Mechanisms* | [10.1242/dmm.049703](https://doi.org/10.1242/dmm.049703) | 2027-01-01 | resumen (lo dice su sección, no la cita): L88 |
 | Mussells Pires y otros, 2024 | Converting an allocentric goal into an egocentric steering signal. *Nature* | [10.1038/s41586-023-07006-3](https://doi.org/10.1038/s41586-023-07006-3) | 2026-12-31 | PubMed, sin decir cuánto (lo dice su sección, no la cita): L13 · resumen: L163 |
 | Namiki y otros, 2018 | The functional organization of descending sensory-motor pathways in Drosophila. *eLife* | [10.7554/eLife.34272](https://doi.org/10.7554/eLife.34272) | 2026-12-31 | texto completo (lo dice su sección, no la cita): L19 |
+| Nelson y otros 2003 | pendiente: el DOI no está en Crossref | [10.1016/s0896-6273(03](https://doi.org/10.1016/s0896-6273(03) | 2027-01-02 | resumen: L170 |
 | Neuser y otros, 2008 | Analysis of a spatial orientation memory in Drosophila. *Nature* | [10.1038/nature07003](https://doi.org/10.1038/nature07003) | 2027-01-02 | resumen: L163 |
 | Owald y otros, 2015 | Activity of Defined Mushroom Body Output Neurons Underlies Learned Olfactory Behavior in Drosophila. *Neuron* | [10.1016/j.neuron.2015.03.025](https://doi.org/10.1016/j.neuron.2015.03.025) | 2027-01-01 | resumen: L137 |
 | Palazzo y otros, 2020 | Identification of FoxP circuits involved in locomotion and object fixation in Drosophila. *Open Biology* | [10.1098/rsob.200295](https://doi.org/10.1098/rsob.200295) | 2027-01-02 | resumen (lo dice su sección, no la cita): L155 |
