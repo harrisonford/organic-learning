@@ -1,7 +1,7 @@
 """F49 · With the robot's eye also on the sibling cells LC10d: does the sight of the ball light the fly's arousal cell, and does the
 sated robot then follow it? Nothing is fired by programme; nothing learns. The runner of F26 with a wider eye and a reading of pC1d, pC1e.
 
-python -m experiments.fable.f49 NAME "SEEDS eye=LC10a+LC10d [mute=pC1d speed=60 hz=0]" ...      results in out/fable/f19/f49_NAME
+python -m experiments.fable.f49 NAME "SEEDS eye=LC10a+LC10d [mute=pC1d speed=60 hz=0 gain=100]" ...      results in out/fable/f19/f49_NAME
 python -m experiments.fable.f49 tabla
 """
 import json
@@ -22,11 +22,12 @@ from .sentidos import WAY
 
 READ = ("pC1e right", "pC1d right", "pC1e left", "pC1d left")
 ARMS = (("LC10a alone, sated (F26c)", "f26c"), ("LC10a and LC10d", "f49_ad"), ("LC10d alone", "f49_d"), ("LC10a and LC10e", "f49_ae"), ("LC10a and LC10b", "f49_ab"),
-        ("LC10a and LC10d, pC1d silenced", "f49_ad_mudo"), ("LC10a and LC10d, hungry", "f49_ad_hambre"))
+        ("LC10a and LC10d, pC1d silenced", "f49_ad_mudo"), ("LC10a and LC10d, hungry", "f49_ad_hambre"),
+        ("LC10a alone, eye twice as strong", "f49_a_doble"), ("LC10a and LC10d, eye half as strong", "f49_ad_mitad"))
 
 
 def follow(job):
-    j = dict(speed=60., hz=0., eye="LC10a+LC10d", mute="", seconds=60., source="f22", arm="azucar") | job
+    j = dict(speed=60., hz=0., eye="LC10a+LC10d", mute="", seconds=60., source="f22", arm="azucar", gain=100.) | job
     seed, f, dn, net = j["seed"], G["fly"], G["dn"], G["net"][0]
     s, b, brain = np.load(OUT / j["source"] / f"{j['arm']}_libre_{seed}.npz")["s"], body("libre"), own(net, 3000 + seed)
     cord = Late(len(dn), b.units, G["sign"][dn], 3000 + seed, .5, tuple(range(1, len(s) + 1)))
@@ -47,7 +48,7 @@ def follow(job):
         at = pos + FAR * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
         b.d.mocap_pos[0] = [at[0], at[1], .17]
         see = eye(b.look())
-        n = brain.run(STEP * 1e3, cells, np.r_[see * 100., np.full(len(walk), j["hz"])])
+        n = brain.run(STEP * 1e3, cells, np.r_[see * j["gain"], np.full(len(walk), j["hz"])])
         u = cord.step(n[dn], False, False, None, True)
         b.act(u)
         for k, v in zip(r, (float(wrap(a - b.gaze())), float(u @ WAY), n[state].copy(), float(see.sum()))):
