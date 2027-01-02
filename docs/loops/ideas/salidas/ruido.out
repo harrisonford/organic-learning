@@ -1,0 +1,20 @@
+3 draws, 7 cords (one firing read by all of them: the repeats are the draws), 1000 ms read. + = turn left. Median of the cords; in brackets each draw
+background 0 Hz
+   at rest the cords ask +0.000 [+0.000 +0.000 +0.000]; with hunger alone -0.887 [-0.599 -1.017 -1.047]
+   sated:  what serves +0.294 [+0.100 +0.296 +0.479], the hand +0.170 [+0.100 -0.068 +0.479]
+   hungry: what serves +0.714 [+0.941 +0.447 +0.751], the hand -0.705 [-0.666 -0.916 -0.533]; the hand over what serves 0.99 [0.71 2.05 0.71]
+   output cells in all, Hz: at rest left 0 right 0; with hunger alone left 700 right 1040; what hunger adds: left 700 right 1040, difference over sum -0.195 [-0.161 -0.208 -0.214]
+   with hunger alone (at rest), Hz left·right: DNge007 4·40 (0·0), DNge006 0·15 (0·0), DNge026 0·13 (0·0), DNg75 25·42 (0·0), DNg13 26·35 (0·0), DNa02 20·28 (0·0)
+background 0.5 Hz
+   at rest the cords ask +1.595 [+1.804 +1.644 +1.337]; with hunger alone +1.722 [+1.555 +1.831 +1.780]
+   sated:  what serves -0.134 [-0.187 -0.107 -0.098], the hand +1.718 [+1.521 +1.869 +1.764]
+   hungry: what serves +0.258 [+0.255 +0.217 +0.318], the hand +1.756 [+1.571 +1.866 +1.832]; the hand over what serves 6.80 [6.17 8.59 5.77] = 6.89 of its value with no background; what serves = 0.36 of its value
+   output cells in all, Hz: at rest left 2856 right 2875; with hunger alone left 3029 right 3009; what hunger adds: left 172 right 134, difference over sum +0.125 [-0.227 -0.279 +0.686]
+   with hunger alone (at rest), Hz left·right: DNge007 1·1 (0·0), DNge006 0·1 (1·1), DNge026 0·1 (0·1), DNg75 0·0 (1·0), DNg13 59·57 (54·54), DNa02 48·12 (46·16)
+background 2 Hz
+   at rest the cords ask +2.241 [+2.184 +2.526 +2.013]; with hunger alone +2.074 [+2.033 +2.209 +1.982]
+   sated:  what serves +0.034 [-0.115 +0.125 +0.098], the hand +2.567 [+2.813 +2.424 +2.465]
+   hungry: what serves +0.142 [+0.060 +0.371 -0.010], the hand +2.137 [+2.216 +2.191 +2.015]; the hand over what serves 15.07 [36.78 5.91 194.55] = 15.27 of its value with no background; what serves = 0.20 of its value
+   output cells in all, Hz: at rest left 3842 right 3855; with hunger alone left 3879 right 3882; what hunger adds: left 37 right 27, difference over sum +0.156 [+0.373 -0.711 +0.667]
+   with hunger alone (at rest), Hz left·right: DNge007 2·1 (2·3), DNge006 2·2 (2·2), DNge026 2·2 (2·4), DNg75 1·3 (3·1), DNg13 58·50 (63·53), DNa02 60·18 (59·15)
+   94 s

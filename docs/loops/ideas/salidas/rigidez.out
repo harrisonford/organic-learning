@@ -1,0 +1,21 @@
+cord 21 | when | rests with no pull | midpoint of the two pulls | stiffness, deg/s per deg | half-time with no pull, s | wobble with no pull
+   at birth           |    -7 |    -3 |   3.0 | 0.70 | 9
+   after the pull     |   +19 |   +21 |   3.4 | 0.68 | 8
+   after none         |    +7 |   +15 |   3.8 | 0.38 | 10
+   after the opposite |   -16 |   -20 |   5.2 | 0.68 | 8
+   after none again   |   -14 |   -20 |   6.6 | 0.30 | 8
+cord 22 | when | rests with no pull | midpoint of the two pulls | stiffness, deg/s per deg | half-time with no pull, s | wobble with no pull
+   at birth           |    -5 |    +3 |   3.1 | 0.58 | 8
+   after the pull     |   -26 |   -45 |   3.0 | 0.46 | 6
+   after none         |   -22 |   -29 |   3.9 | 0.36 | 10
+   after the opposite |   -10 |   -11 |   6.9 | 0.27 | 15
+   after none again   |    -9 |    -2 |  16.1 | 0.54 | 103
+cord 23 | when | rests with no pull | midpoint of the two pulls | stiffness, deg/s per deg | half-time with no pull, s | wobble with no pull
+   at birth           |    -9 |   -14 |   2.7 | 0.58 | 9
+   after the pull     |    -2 |    +4 |   4.1 | 0.72 | 13
+   after none         |    +7 |   +11 |   4.5 | 0.61 | 9
+   after the opposite |   -11 |   -10 |   5.9 | 0.48 | 10
+   after none again   |   -11 |   -11 |   7.8 | 0.76 | 10
+1. the half-time with no pull is shorter in the last battery than at birth: cords [21, 22] (2 of 3) -> failed
+2. over the 15 batteries, rank correlation of stiffness with one over the half-time: +0.15 -> failed
+what kills 'the rule stiffens the loop': the half-time does not shorten in two cords or more -> not met

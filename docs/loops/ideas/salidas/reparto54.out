@@ -1,0 +1,28 @@
+output cells: only hunger 46 (hunger's Hz summed 828), hunger and the eye 43 (hunger's Hz summed 890), only the eye 58 (hunger's Hz summed 56), neither 1156 (hunger's Hz summed 58)
+only hunger:
+   raised with half            | +0.50 · +0.39 · +0.59 · +0.66 · +0.74 · +0.46 · +0.38 | sum +3.72, over zero in 7 of 7
+   raised with usual           | +0.52 · +0.43 · +0.62 · +0.54 · +0.74 · +0.36 · +0.36 | sum +3.58, over zero in 7 of 7
+   raised with twice           | +0.47 · +0.30 · +0.45 · +0.45 · +0.60 · +0.33 · +0.35 | sum +2.95, over zero in 7 of 7
+hunger and the eye:
+   raised with half            | +0.46 · +0.25 · +0.46 · +0.62 · +0.67 · +0.47 · +0.27 | sum +3.20, over zero in 7 of 7
+   raised with usual           | +0.26 · +0.23 · +0.35 · +0.28 · +0.45 · -0.03 · +0.20 | sum +1.74, over zero in 6 of 7
+   raised with twice           | -0.10 · -0.11 · +0.01 · +0.09 · +0.24 · -0.23 · -0.10 | sum -0.20, over zero in 3 of 7
+only the eye:
+   raised with half            | -0.01 · +0.00 · -0.01 · -0.00 · +0.01 · +0.00 · +0.00 | sum -0.01, over zero in 4 of 7
+   raised with usual           | -0.01 · -0.01 · -0.01 · -0.01 · -0.00 · -0.01 · -0.00 | sum -0.06, over zero in 0 of 7
+   raised with twice           | -0.03 · -0.03 · -0.02 · -0.01 · -0.00 · -0.02 · -0.01 | sum -0.12, over zero in 0 of 7
+neither:
+   raised with half            | -0.00 · +0.01 · -0.00 · +0.00 · +0.00 · +0.01 · -0.00 | sum +0.02, over zero in 4 of 7
+   raised with usual           | +0.00 · -0.00 · +0.00 · -0.00 · -0.00 · +0.00 · +0.01 | sum +0.00, over zero in 4 of 7
+   raised with twice           | -0.00 · -0.01 · -0.00 · +0.00 · -0.01 · -0.00 · +0.00 | sum -0.02, over zero in 2 of 7
+all cells, sum of the seven: half +6.93, usual +5.26, twice +2.61
+kept from half to twice: only hunger 0.79, hunger and the eye -0.06
+1. the cells only hunger fires keep two thirds or more: 0.79 -> met
+2. the cells hunger shares with the eye keep a third or less: -0.06 -> met
+   nest, raised with half  | meals begun 49 · 28 · 43 · 48 · 36 · 34 · 40 (sum 278) | share of the time tasting 0.093 · 0.104 · 0.123 · 0.122 · 0.104 · 0.107 · 0.137 | walked 20 · 20 · 20 · 20 · 20 · 21 · 19
+   nest, raised with usual | meals begun 49 · 28 · 43 · 48 · 36 · 34 · 40 (sum 278) | share of the time tasting 0.093 · 0.104 · 0.123 · 0.122 · 0.104 · 0.107 · 0.137 | walked 20 · 20 · 20 · 20 · 20 · 21 · 19
+   nest, raised with twice | meals begun 49 · 28 · 43 · 48 · 36 · 34 · 40 (sum 278) | share of the time tasting 0.093 · 0.104 · 0.123 · 0.122 · 0.104 · 0.107 · 0.137 | walked 20 · 20 · 20 · 20 · 20 · 21 · 19
+3. the nest's meals do not explain it (twice ate two thirds or more of half): 1.00 -> met
+what kills 'the fight is inside the shared cells': the cells only hunger fires keep no more than 0.15 above the shared ones -> not met
+the shared cells against the amount of eye: half +3.20, usual +1.74, twice -0.20; a straight line gives +2.07 at the usual eye, off by 0.33 -> within 0.5
+the shared cells raised with twice the eye are below zero in 4 of 7

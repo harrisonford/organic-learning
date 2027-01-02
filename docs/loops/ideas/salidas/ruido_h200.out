@@ -1,0 +1,8 @@
+3 draws, 7 cords (one firing read by all of them: the repeats are the draws), 2000 ms read. + = turn left. Median of the cords; in brackets each draw
+background 0 Hz
+   at rest the cords ask +0.000 [+0.000 +0.000 +0.000]; with hunger alone -0.542 [-0.665 -0.248 -0.748]
+   sated:  what serves +0.289 [+0.143 +0.248 +0.470], the hand +0.186 [+0.143 -0.054 +0.470]
+   hungry: what serves +0.597 [+0.807 +0.145 +0.839], the hand -0.326 [-0.505 -0.142 -0.330]; the hand over what serves 0.55 [0.63 0.98 0.39]
+   output cells in all, Hz: at rest left 0 right 0; with hunger alone left 1561 right 1898; what hunger adds: left 1561 right 1898, difference over sum -0.097 [-0.102 -0.089 -0.103]
+   with hunger alone (at rest), Hz left·right: DNge007 31·78 (0·0), DNge006 0·14 (0·0), DNge026 0·18 (0·0), DNg75 49·62 (0·0), DNg13 64·71 (0·0), DNa02 36·42 (0·0)
+   3 s

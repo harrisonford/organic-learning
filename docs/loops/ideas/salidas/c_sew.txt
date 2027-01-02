@@ -1,0 +1,6 @@
+  piece B with its own sense                     near in 1.00 | left 0.00 | grip 0.330
+  B blind, hears A by a seam sewn in same body           near in 0.82 | left 0.02
+  B blind, hears A by a random seam                      near in 0.00 | left 6.56
+  B blind, hears A by a seam sewn in the body of another near in 0.05 | left 6.61
+  B blind, hears A by a random seam                      near in 0.00 | left 6.61
+exit 0

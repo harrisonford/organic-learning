@@ -1,0 +1,6 @@
+  two halves, random seam of 2 cells ends near in 0.00 of draws | distance left, median 1.17
+  two halves, random seam of 4 cells ends near in 0.00 of draws | distance left, median 1.55
+  two halves, random seam of 8 cells ends near in 0.00 of draws | distance left, median 1.69
+  two halves, random seam of 16 cells ends near in 0.00 of draws | distance left, median 1.58
+  two halves, random seam of 64 cells ends near in 0.00 of draws | distance left, median 1.55
+exit 0

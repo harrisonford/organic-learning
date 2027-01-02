@@ -1,0 +1,6 @@
+  random brain ending in 2 cells     ends near in 0.00 of draws | distance left, median 1.00
+  random brain ending in 4 cells     ends near in 0.04 of draws | distance left, median 1.18
+  random brain ending in 8 cells     ends near in 0.04 of draws | distance left, median 1.07
+  random brain ending in 16 cells    ends near in 0.28 of draws | distance left, median 0.53
+  random brain ending in 64 cells    ends near in 0.57 of draws | distance left, median 0.14
+exit 0

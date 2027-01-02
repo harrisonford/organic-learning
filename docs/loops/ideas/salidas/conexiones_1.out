@@ -1,0 +1,7 @@
+6724 types with the same number of cells a side; 2877 connections with 200 contacts or more on the larger side
+the larger side over the smaller: median x1.20, 90% under x1.81, 99% under x5.67; over x2: 215, over x3: 88
+of those over x2: a cell flagged outlier_seg on the thin side (either end) in 75; any flag at either end on either side in 85
+what the KCg-d make onto each type of their side, right over left (100 contacts or more), thinnest first: 
+   ... and fullest: 
+connections over x2 that end on an output (descending) type: 20 of 326; the largest: SMP594 L onto DNpe053 L 576 vs 185, OCG01e L onto DNp18 L 357 vs 171, aMe3 L onto DNp27 L 346 vs 53, OCG01e L onto DNb06 L 339 vs 116, CB2700 L onto DNp03 L 327 vs 70, PS058 L onto DNp10 L 290 vs 14, AN_IPS_GNG_7 L onto DNge086 L 284 vs 77, LHAV2p1 L onto DNp32 L 139 vs 280
+   6 s

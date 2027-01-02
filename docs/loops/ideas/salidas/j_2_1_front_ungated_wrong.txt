@@ -1,0 +1,3 @@
+2 1 front | the same, but the eyes are open to every thing all the time | 0.00 | 0.00 | 0.00 | 1.00 | 0.99 0.99 0.60
+2 1 front | need hushed by the sight of another life's thing | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 0.98 0.52
+exit 0

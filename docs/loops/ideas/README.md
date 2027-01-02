@@ -4,6 +4,8 @@
 
 Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan menos de un minuto. Una cuenta no es evidencia sobre la mosca: dice si una idea se sostiene y qué la rompe.
 
+**Registro** (regla de [REGISTRO.md](../REGISTRO.md)): [FUENTES.md](FUENTES.md) tiene cada fuente citada, dónde se usa, cómo dice la página que se leyó y qué día quedó registrada su consulta. [INTENTOS.md](INTENTOS.md) ata cada programa con sus commits, las páginas que lo nombran y sus salidas crudas, guardadas en `salidas/`. Los dos los arma `fuentes.py`.
+
 ## La hipótesis de fondo (1 de enero de 2027)
 
 **Lo que ata es el eco de la propia sacudida.** Es la única señal que comparten un cerebro, un cuerpo y un mundo que nunca se conocieron. Una sola regla la usa: *cada célula se queda con lo que la calla*. En la mosca conviene leerla al revés, *suelta lo que la enciende*: en el nido casi nada dispara, y una sacudida casi solo puede encender (Fable).
@@ -88,7 +90,7 @@ La hipótesis de fondo sigue en pie: la regla cose un cuerpo, y una necesidad en
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py`, `cuello.py`, `valor.py`, `multiplica.py`, `compartidas.py`, `miedo.py`, `quien_oye.py`, `inclinacion.py`, `mano_hambre.py`, `que.py`, `parche.py`, `elige.py`, `centro_lado.py`, `parejas.py`, `lee_mano.py`, `marcadas.py`, `gemelas.py`, `conexiones.py`, `ruido.py`, `endereza.py`, `enchufes.py` y `no_suman.py` leen el mapa; `espiral.py` es geometría, sin cerebro; `sostiene.py` lee las miradas que guardó la línea de plasticidad; `huida.py` es banco con espigas; `retorno.py` lee el mapa; `vuelta.py` y `reparto.py` leen lo que guardó Fable; `rigidez.py`, `cable.py`, `despierto.py`, `perilla.py`, `ondas.py`, `hongo.py` lee las miradas de L151 de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py`, `cuello.py`, `valor.py`, `multiplica.py`, `compartidas.py`, `miedo.py`, `quien_oye.py`, `inclinacion.py`, `mano_hambre.py`, `que.py`, `parche.py`, `elige.py`, `centro_lado.py`, `parejas.py`, `lee_mano.py`, `marcadas.py`, `gemelas.py`, `conexiones.py`, `ruido.py`, `endereza.py`, `enchufes.py` y `no_suman.py` leen el mapa; `espiral.py` es geometría, sin cerebro; `sostiene.py` lee las miradas que guardó la línea de plasticidad; `huida.py` es banco con espigas; `retorno.py` lee el mapa; `vuelta.py` y `reparto.py` leen lo que guardó Fable; `rigidez.py`, `cable.py`, `despierto.py`, `perilla.py`, `ondas.py`, `hongo.py` lee las miradas de L151 de la mosca y necesitan el código de la línea de plasticidad. `numero.py` lee las vidas que guardó la línea de plasticidad en L161. `fuentes.py` arma el registro de fuentes y de intentos.
 
 | Idea | Qué la mató |
 |---|---|

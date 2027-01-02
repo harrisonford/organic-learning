@@ -1,0 +1,8 @@
+output cells: 646 left, 649 right, 8 with another side; contacts they receive: left 1067125, right 1136368
+thing | cells left, right | output cells, Hz in all: left, right | lean (+ left fires more) | types that differ most between sides (left - right Hz)
+hunger (CL210), 100 Hz                             3   4 |    670   1106 | -0.245 | DNge007 -41, DNg75 -24, DNb08 -23, DNge018 -20, DNa11 -17
+the eye (LC10a), both eyes, 30 Hz                115 119 |    336    188 | +0.282 | DNae002 +32, DNa02 +31, DNge043 +22, DNbe004 -20, DNa16 +17
+a thing on both sides (a fifth of KCg-d), 100 Hz  29  29 |    360    236 | +0.209 | DNa02 +29, DNa15 +18, DNa16 +18, DNae002 +16, DNa13 +15
+smell (DM1 and VA2), both antennae, 100 Hz        69  66 |   2620   2728 | -0.020 | DNpe014 -59, DNp26 +58, DNp32 +52, DNp10 +50, DNg35 -42
+pC1d with pC1e, 100 Hz                             2   2 |    532    551 | -0.018 | DNge018 -25, DNpe053 +24, DNp54 -17, DNa02 +14, DNbe006 +14
+   43 s

@@ -1,0 +1,25 @@
+8665 types with cells on both sides; 3400 with the same number of cells a side and over 2,000 contacts made
+contacts made, the larger side over the smaller: median x1.10, 90% under x1.36, 95% under x1.53, 99% under x2.43
+right over left, all of those types together: made 1.047, received 1.078; types where the right makes less than half: 41, where the left does: 32
+   MBON32  cells 1+1: made L 3298 R 1079 (x0.33), received L 7955 R 5120 (x0.64); more lopsided than 100% of the pairs
+   MBON35  cells 1+1: made L 4564 R 4696 (x1.03), received L 11254 R 8631 (x0.77); more lopsided than 15% of the pairs
+   MBON27  cells 1+1: made L 1938 R 2004 (x1.03), received L 3445 R 3807 (x1.11); more lopsided than 18% of the pairs
+   MBON11  cells 1+1: made L 2906 R 3936 (x1.35), received L 9428 R 11127 (x1.18); more lopsided than 90% of the pairs
+   MBON26  cells 1+1: made L 5106 R 6025 (x1.18), received L 6188 R 7373 (x1.19); more lopsided than 71% of the pairs
+   DNa02   cells 1+1: made L 776 R 849 (x1.09), received L 12269 R 13160 (x1.07); more lopsided than 46% of the pairs
+   DNa03   cells 1+1: made L 4393 R 4774 (x1.09), received L 13745 R 12576 (x0.91); more lopsided than 43% of the pairs
+   CL210   cells 3+4: made L 659 R 877 (x1.33), received L 616 R 868 (x1.41); more lopsided than 89% of the pairs
+Kenyon cells, by type: cells L+R | made right/left | received right/left
+   KCab       844+799 | 0.93 | 0.90
+   KCab-p     67+61 | 0.80 | 0.87
+   KCapbp-ap1 148+132 | 0.90 | 0.78
+   KCapbp-ap2 138+160 | 1.05 | 0.98
+   KCapbp-m   164+174 | 0.92 | 0.87
+   KCg-d      147+148 | 0.69 | 0.77
+   KCg-m      1069+1120 | 0.84 | 0.81
+   KCg-s1     1+1 | 0.86 | 0.98
+   KCg-s2     1+1 | 0.62 | 0.73
+   all Kenyon cells: 2579+2596 | made 0.89 | received 0.85; per cell made 0.88
+the 33 MBON types with the same number of cells a side: made right/left, median 1.06, lowest MBON32 0.33, MBON29 0.60, MBON01 0.67, MBON24 0.73, MBON03 0.80, MBON25,MBON34 0.90; highest MBON02 2.04, MBON31 1.62, MBON06 1.45, MBON23 1.39
+the 129 output (descending) types that count: made right/left median 1.04; over x2 either way: 8; received right/left median 1.06, over x1.5 either way: 14
+   62 s

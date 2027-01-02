@@ -1,0 +1,33 @@
+5 draws, 7 cords, bias 5.04 mV. Read through the first cord (lowest and highest of the others in brackets). Unit: what 8 cells of LC10a at 60 Hz ask alone
+sight | alone | then, for each state: times alone (each draw's own ratio: lowest to highest) and the lean
+LC10a 8 cells at 60 Hz: alone +1.00 [+1.00 +1.00], lean +0.98
+   hunger (the neck)          x3.42 [3.30 3.58] draws 1.60 to 25.72 | lean -1.23
+   bias, entrance of LC10a    x1.44 [1.40 1.51] draws 0.64 to 12.91 | lean +0.40
+   bias, entrance of LPLC2    x0.93 [0.93 0.94] draws 0.46 to 1.35 | lean +0.88
+   bias, entrance of PFL3     x1.47 [1.45 1.50] draws 1.11 to 7.64 | lean +1.04
+LC10a 24 cells at 60 Hz: alone +3.65 [+3.53 +3.81], lean +1.12
+   hunger (the neck)          x2.12 [2.12 2.19] draws 1.94 to 2.28 | lean -1.49
+   bias, entrance of LC10a    x1.10 [1.10 1.13] draws 0.91 to 1.34 | lean +0.88
+   bias, entrance of LPLC2    x1.01 [1.01 1.01] draws 0.97 to 1.06 | lean +1.11
+   bias, entrance of PFL3     x0.87 [0.84 0.87] draws 0.70 to 0.96 | lean +1.42
+LPLC2 8 cells at 100 Hz: alone +0.01 [+0.01 +0.03], lean -0.01
+   hunger (the neck)          x9.89 [7.34 11.45] draws -902.64 to 13.40 | lean -3.45
+   bias, entrance of LC10a    x2.16 [1.50 2.54] draws -3.40 to 57.87 | lean -0.02
+   bias, entrance of LPLC2    x-81.94 [-113.67 -30.70] draws -4333.79 to 29.86 | lean +0.16
+   bias, entrance of PFL3     x3.17 [1.26 3.65] draws -6.41 to 3.52 | lean -0.06
+LPLC2 24 cells at 100 Hz: alone -0.06 [-0.09 -0.06], lean -0.05
+   hunger (the neck)          x35.22 [26.84 35.22] draws 26.99 to 53.33 | lean -3.42
+   bias, entrance of LC10a    x0.76 [0.75 0.78] draws 0.19 to 1.75 | lean -0.07
+   bias, entrance of LPLC2    x35.52 [28.72 35.52] draws 22.38 to 43.52 | lean -0.81
+   bias, entrance of PFL3     x12.57 [9.62 12.57] draws 10.90 to 16.92 | lean -0.00
+PFL3 4 cells at 30 Hz: alone -5.06 [-5.35 -4.95], lean +0.27
+   hunger (the neck)          x1.55 [1.54 1.58] draws 1.09 to 1.79 | lean -1.11
+   bias, entrance of LC10a    x0.77 [0.76 0.77] draws 0.74 to 0.82 | lean +0.32
+   bias, entrance of LPLC2    x1.02 [1.01 1.02] draws 0.98 to 1.08 | lean +0.10
+   bias, entrance of PFL3     x0.98 [0.93 1.04] draws 0.85 to 1.13 | lean +1.03
+PFL3 12 cells at 30 Hz: alone -9.22 [-9.97 -9.07], lean -0.06
+   hunger (the neck)          x1.38 [1.36 1.40] draws 1.35 to 1.49 | lean -1.02
+   bias, entrance of LC10a    x0.88 [0.88 0.88] draws 0.87 to 0.89 | lean +0.02
+   bias, entrance of LPLC2    x1.00 [1.00 1.00] draws 0.98 to 1.05 | lean -0.07
+   bias, entrance of PFL3     x1.01 [0.98 1.05] draws 0.99 to 1.02 | lean +1.53
+   21 s

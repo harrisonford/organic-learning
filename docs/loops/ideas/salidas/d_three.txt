@@ -1,0 +1,4 @@
+three: share of 40 pairs that come near | distance left
+  three pieces, two seams, only the first one senses         0.00 | 3.84
+  the same, second seam sewn after the first                 0.00 | 4.83
+exit 0

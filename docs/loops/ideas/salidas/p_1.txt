@@ -1,0 +1,11 @@
+1 | A sewn onto Z by Z's own bursts | 0.47 | 0.52
+1 | the same, no sharing, no brake | 0.07 | 6.75
+1 | the same, with sharing, no brake | 0.07 | 6.36
+1 | the same, no sharing, with brake | 0.42 | 0.56
+1 | A alone: its own cord, onto the muscles | 0.00 | 0.80
+1 | the same, with short twitches | 0.00 | 0.79
+1 | Z alone: every command equally on | 0.00 | 1.00
+1 | A onto commands of Z at random | 0.00 | 3.30
+1 | sewn in a body whose legs push other ways | 0.03 | 6.10
+1 | sewn, and the rhythm of Z is removed | 0.00 | 0.96
+exit 124

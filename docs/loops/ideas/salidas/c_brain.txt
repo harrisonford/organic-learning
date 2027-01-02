@@ -1,0 +1,12 @@
+  one random layer, 8 cells                      near in 0.25 | left 1.77 | grip 0.336
+  one random layer, 32 cells                     near in 0.70 | left 0.01 | grip 0.326
+  one random layer, 128 cells                    near in 1.00 | left 0.00 | grip 0.333
+  one random layer, 512 cells                    near in 1.00 | left 0.00 | grip 0.330
+  2 random layers, 128 cells                     near in 0.77 | left 0.00 | grip 0.244
+  3 random layers, 128 cells                     near in 0.03 | left 5.86 | grip 0.210
+  positive synapses, own side with chance 0.50   near in 0.00 | left 7.09 | grip 0.232
+  positive synapses, own side with chance 0.80   near in 0.33 | left 1.63 | grip 0.314
+  positive synapses, own side with chance 0.95   near in 0.35 | left 2.40 | grip 0.451
+  positive synapses, own side with chance 1.00   near in 0.60 | left 0.05 | grip 0.504
+  over 600 brains: grip measured in the nest against distance left, rank correlation -0.18
+exit 0

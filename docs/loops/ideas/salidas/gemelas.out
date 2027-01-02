@@ -1,0 +1,10 @@
+96 MBON cells of 35 types; 8 rounds; 7 cords
+before: a thing on the left asks -0.544, on the right +2.053 (+ = turn left); flight from the right over flight from the left x3.77 | MBON27 with the thing on its side L 69 R 78 Hz, MBON32 with the thing on its side L 22 R 12 Hz, MBON35 with the thing on its side L 3 R 0 Hz
+after:  a thing on the left asks -0.698, on the right +1.889; flight from the right over flight from the left x2.71 | MBON27 L 73 R 75 Hz, MBON32 L 19 R 10 Hz, MBON35 L 7 R 0 Hz
+the largest biases, mV: MBON09 l -4.2, MBON09 r +3.9, MBON09 r +3.4, MBON09 l -3.1, MBON32 r +2.9, MBON32 l -2.9, MBON35 r +1.3, MBON35 l -1.3; at the limit: 0 of 96
+   MBON32: bias left -2.94, right +2.94 mV
+   MBON35: bias left -1.31, right +1.31 mV
+   MBON27: bias left +1.05, right -1.05 mV
+before: output cells in all, thing on the left: left 26 right 130 Hz; thing on the right: left 292 right 1 Hz
+after: output cells in all, thing on the left: left 95 right 246 Hz; thing on the right: left 264 right 0 Hz
+   3 s

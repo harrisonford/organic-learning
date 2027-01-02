@@ -1,0 +1,17 @@
+HS cells: 3 left, 3 right; contacts they make onto output cells of their side and of the other: left 199 and 0, right 356 and 5
+3 draws, 7 cords (one firing read by all of them: the repeats are the draws). + = turn left. Median of the cords; in brackets each draw
+at rest the cords ask +0.000 [+0.000 +0.000 +0.000]; hunger's hand -1.138 [-0.941 -1.265 -1.223]
+sated, HS at 100 Hz: the left ones ask +0.197 [+0.146 +0.252 +0.193], the right ones ask -0.129 [-0.100 -0.132 -0.155]
+hungry, the left HS at 25 Hz add +0.110 [-0.221 +0.314 +0.245]; share of the hand taken off +0.10 [-0.23 +0.25 +0.20]
+hungry, the left HS at 50 Hz add +0.226 [+0.018 +0.462 +0.193]; share of the hand taken off +0.20 [+0.02 +0.36 +0.16]
+hungry, the left HS at 100 Hz add +0.335 [+0.114 +0.554 +0.384]; share of the hand taken off +0.29 [+0.12 +0.44 +0.31]
+hungry, the right HS at 25 Hz add +0.143 [-0.218 +0.321 +0.312]; share of the hand taken off +0.13 [-0.23 +0.25 +0.26]
+hungry, the right HS at 50 Hz add -0.290 [-0.480 -0.328 -0.047]; share of the hand taken off -0.25 [-0.51 -0.26 -0.04]
+hungry, the right HS at 100 Hz add -0.387 [-0.598 -0.234 -0.321]; share of the hand taken off -0.34 [-0.64 -0.18 -0.26]
+   at rest               output cells in all, Hz: left 0 right 0 | left·right: DNa02 0·0, DNp15 0·0, DNge007 0·0, DNg13 0·0
+   hunger                output cells in all, Hz: left 656 right 1052 | left·right: DNa02 15·29, DNp15 0·0, DNge007 4·42, DNg13 24·37
+   sated, left HS 100    output cells in all, Hz: left 30 right 6 | left·right: DNa02 14·0, DNp15 11·0, DNge007 0·0, DNg13 0·0
+   sated, right HS 100   output cells in all, Hz: left 0 right 76 | left·right: DNa02 0·1, DNp15 0·58, DNge007 0·0, DNg13 0·0
+   hungry, left HS 100   output cells in all, Hz: left 719 right 1062 | left·right: DNa02 27·28, DNp15 8·0, DNge007 5·41, DNg13 25·36
+   hungry, right HS 100  output cells in all, Hz: left 672 right 1185 | left·right: DNa02 14·39, DNp15 0·45, DNge007 5·45, DNg13 26·40
+   5 s

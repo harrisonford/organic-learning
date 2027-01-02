@@ -1,0 +1,7 @@
+1 1 | need hushed by the sight of its thing, and it opens its own eyes | meals of each kind a minute, median body 0.00 | worst-fed kind 0.00 | bodies that eat all kinds once a minute 0.04 | mean need 1.00
+1 1 | the same, but the eyes are open to every thing all the time | meals of each kind a minute, median body 0.10 | worst-fed kind 0.10 | bodies that eat all kinds once a minute 0.06 | mean need 0.97
+1 1 | need that only eating hushes | meals of each kind a minute, median body 0.10 | worst-fed kind 0.10 | bodies that eat all kinds once a minute 0.06 | mean need 0.95
+1 1 | eyes only | meals of each kind a minute, median body 0.00 | worst-fed kind 0.00 | bodies that eat all kinds once a minute 0.00 | mean need 1.00
+1 1 | need hushed by the sight of another life's thing | meals of each kind a minute, median body 0.10 | worst-fed kind 0.10 | bodies that eat all kinds once a minute 0.06 | mean need 0.95
+1 1 | whole, and the cord never learns | meals of each kind a minute, median body 0.00 | worst-fed kind 0.00 | bodies that eat all kinds once a minute 0.04 | mean need 0.99
+exit 0

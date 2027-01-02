@@ -1,0 +1,14 @@
+contacts 0.5 fedei seed 0 | inside cells kept 52380 of 52380 | cells firing over 5 Hz, median of the tests 394 | turns kept: away 8 of 8, towards 2 of 2 | LPLC2 -0.94 -0.90 LPLC1 -0.74 -1.15 LC4 -0.48 -0.50 LC6 -0.67 -0.59 LC16 -0.30 -0.18 LC15 -0.54 -0.49 LC22 -0.41 -0.99 LC12 -0.32 -0.18 LC10a +2.30 +3.60 LC10d +1.57 +2.38
+   13 s
+cells 1.0 fedin seed 0 | inside cells kept 52380 of 52380 | cells firing over 5 Hz, median of the tests 410 | turns kept: away 8 of 8, towards 2 of 2 | LPLC2 -0.80 -1.01 LPLC1 -0.59 -0.89 LC4 -0.34 -0.40 LC6 -0.65 -0.59 LC16 -0.63 -0.34 LC15 -0.77 -0.53 LC22 -0.37 -1.04 LC12 -0.50 -0.32 LC10a +2.40 +3.71 LC10d +2.20 +2.95
+   13 s
+cells 0.5 fedin seed 0 | inside cells kept 26190 of 52380 | cells firing over 5 Hz, median of the tests 1440 | turns kept: away 6 of 8, towards 2 of 2 | LPLC2 -2.50 -1.64 LPLC1 -2.18 -0.64 LC4 -1.77 -0.76 LC6 +1.27 +0.52 LC16 -1.15 -0.58 LC15 -3.10 -1.64 LC22 -2.46 -2.15 LC12 +0.00 +0.06 LC10a +1.94 +3.14 LC10d +2.64 +3.44
+   21 s
+cells 0.5 fedei seed 0 | inside cells kept 26190 of 52380 | cells firing over 5 Hz, median of the tests 1052 | turns kept: away 6 of 8, towards 2 of 2 | LPLC2 -1.70 -1.26 LPLC1 -1.61 -0.75 LC4 -1.48 -0.75 LC6 +0.68 +0.43 LC16 -0.61 -0.44 LC15 -1.36 -0.78 LC22 -2.07 -1.43 LC12 +0.34 +0.11 LC10a +1.29 +2.60 LC10d +1.98 +2.31
+   19 s
+lump 0.5 fedin seed 0 | inside cells kept 26190 of 52380 | cells firing over 5 Hz, median of the tests 2948 | turns kept: away 6 of 8, towards 2 of 2 | LPLC2 -0.45 -0.12 LPLC1 -1.35 -2.77 LC4 -5.63 -7.28 LC6 -1.08 -1.84 LC16 -0.08 -0.06 LC15 -1.26 -2.63 LC22 -0.53 -1.36 LC12 +0.07 +0.41 LC10a +6.54 +6.24 LC10d +6.95 +7.13
+   50 s
+lump 0.5 fedei seed 0 | inside cells kept 26190 of 52380 | cells firing over 5 Hz, median of the tests 1509 | turns kept: away 5 of 8, towards 2 of 2 | LPLC2 -5.46 -6.97 LPLC1 -4.72 -6.33 LC4 -5.42 -6.89 LC6 +0.15 +1.11 LC16 +0.19 +0.24 LC15 -1.19 -1.73 LC22 -0.90 -2.34 LC12 -0.04 +0.24 LC10a +5.60 +6.33 LC10d +5.52 +5.79
+   37 s
+cells 0.25 fedei seed 0 | inside cells kept 13095 of 52380 | cells firing over 5 Hz, median of the tests 2422 | turns kept: away 3 of 8, towards 2 of 2 | LPLC2 +3.42 +3.09 LPLC1 +0.51 -0.35 LC4 +0.48 +0.50 LC6 +0.62 +0.77 LC16 -2.78 -2.82 LC15 -0.09 -0.28 LC22 -2.82 -3.59 LC12 -1.44 -2.24 LC10a +1.88 +2.98 LC10d +3.83 +5.26
+   29 s

@@ -1,0 +1,26 @@
+the eye's cells 756 (101 output); hunger's own 143 (47 output); shared 127 (46 output, 81 not)
+contacts:
+  hunger's own -> shared, not output: 1055 pairs, 13953 contacts (+1647 with sign), from 137 cells onto 79
+  shared, not output -> hunger's own: 1158 pairs, 17414 contacts (-4012 with sign), from 78 cells onto 138
+  hunger's own -> shared output cells: 1153 pairs, 19629 contacts (+5801 with sign), from 119 cells onto 46
+  hunger's own, not output -> any output cell (the neck cut): 4284 pairs, 51081 contacts (-9211 with sign), from 93 cells onto 747
+  between hunger's own and all the rest, not landing on output (the seam cut): 138518 pairs, 634841 contacts (+23747 with sign), from 36543 cells onto 35408
+  shared, not output -> output cells: 3788 pairs, 47069 contacts (-10885 with sign), from 80 cells onto 855
+  the walking command itself -> shared, not output: 3 pairs, 7 contacts (+7 with sign), from 3 cells onto 1
+shared cells that are not output, by kind: {np.str_('central'): 66, np.str_('visual_centrifugal'): 6, np.str_('motor'): 5, np.str_('visual_projection'): 3, np.str_('optic'): 1}
+  types: PS279 5, PS059 4, PS019 4, SAD043 2, CB0918 2, PPM1201 2, cL20 2, LT37 2, CB0244 2, PS100 2, CB0574 2, CB0030 2, CB0202 2, CB0009 2, CB2825 2, PLP132 2, MTe47 2, PS116 2, PS051 2, CB0676 2, CB0049 1, CB0705 1, VESa2_H02 1, CB0671 1, LAL018 1
+shared output cells, types: DNge046 4, DNg13 2, DNge033 2, DNg111 2, DNg75 2, DNa13 2, DNg97 2, DNae002 2, DNa16 2, DNge043 2, DNa06 2, DNge018 2, DNg31 2, DNg100 2, DNg16 2, DNg90 1, DNg43 1, DNge123 1, DNg96 1, DNpe023 1
+shared, not output: 81 cells; with the eye at 30 Hz they add up to 278 Hz, with hunger on 1311 Hz (x4.71)
+shared output cells: 46 cells; with the eye at 30 Hz they add up to 312 Hz, with hunger on 1051 Hz (x3.37)
+the eye's other cells, not output: 574 cells; with the eye at 30 Hz they add up to 5265 Hz, with hunger on 5240 Hz (x1.00)
+the eye's other output cells: 55 cells; with the eye at 30 Hz they add up to 94 Hz, with hunger on 176 Hz (x1.87)
+cells that fire only with the eye at 30 Hz and hunger together (with neither alone): 11 (3 output)
+
+hunger's own cells make 67787 pairs inside the brain that do not land on output cells; 1055 of them land on the shared cells
+brain | times hunger raises the shared cells that are not output | output cells with the eye and hunger, Hz in all | the shared cells, Hz in all
+whole                        x4.56 |   1910 |   1335
+cut onto the shared cells    x3.86 |   2266 |    982
+as many pairs by lot, 1      x4.57 |   1916 |   1328
+as many pairs by lot, 2      x4.57 |   1916 |   1338
+as many pairs by lot, 3      x4.52 |   1884 |   1311
+   10 s

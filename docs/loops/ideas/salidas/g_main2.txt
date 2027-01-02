@@ -1,0 +1,6 @@
+main (draw 2): share of 40 that come near | distance left
+  piece Z with its own sense                                     0.90 | 0.02
+  Z blind, hears A through the units                             0.42 | 0.24
+  the same, the two halves twitched in different bodies          0.03 | 6.16
+  the same contacts onto random cells of Z                       0.00 | 4.96
+exit 0

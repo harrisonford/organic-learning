@@ -1,0 +1,18 @@
+arm | output cells Hz in all: left, right | lean (+ left) | DNa02 left, right Hz
+all 7 (3 left, 4 right)               687   1085 | -0.225 |  16.8  30.0
+3 and 3, without right cell 1         541    942 | -0.270 |  12.5  24.9
+3 and 3, without right cell 2         458    805 | -0.275 |  11.9  21.7
+3 and 3, without right cell 3         647   1061 | -0.243 |  14.9  28.7
+3 and 3, without right cell 4         527    905 | -0.264 |  12.9  26.6
+the 3 left alone                      250    469 | -0.304 |   6.5  14.4
+the 4 right alone                     315    407 | -0.128 |   6.4   8.4
+right cell 1 alone                      0      0 | +1.000 |   0.0   0.0
+right cell 2 alone                      9     11 | -0.075 |   0.2   0.2
+right cell 3 alone                      0      0 | +0.000 |   0.0   0.0
+right cell 4 alone                      0      0 | -0.333 |   0.0   0.0
+left cell 1 alone                       8     11 | -0.160 |   0.0   0.2
+left cell 2 alone                       2      2 | +0.000 |   0.0   0.0
+left cell 3 alone                       0      0 | +0.000 |   0.0   0.0
+CL210 left: contacts each cell makes [283, 246, 129]; onto left output cells [7, 6, 6], onto right [39, 32, 28]
+CL210 right: contacts each cell makes [156, 218, 137, 365]; onto left output cells [39, 34, 11, 42], onto right [13, 17, 9, 35]
+   3 s

@@ -1,0 +1,5 @@
+  complaint behind 0.00 of the worst | ends in front 1.00 | the map has its ridge at +-90 deg, so says 0.50
+  complaint behind 0.25 of the worst | ends in front 1.00 | the map has its ridge at +-103 deg, so says 0.57
+  complaint behind 0.50 of the worst | ends in front 1.00 | the map has its ridge at +-120 deg, so says 0.67
+  complaint behind 1.00 of the worst | ends in front 1.00 | the map has its ridge at +-180 deg, so says 1.00
+exit 0

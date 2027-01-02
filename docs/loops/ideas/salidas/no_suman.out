@@ -1,0 +1,14 @@
+3 draws, 7 cords, 7 hunger cells, 4 chase cells. + = turn left. Median of the cords; in brackets each draw
+   nothing             the cords ask +0.000 [+0.000 +0.000 +0.000] | output cells in all, Hz: left 0 right 0, difference over sum +0.000 [+0.000 +0.000 +0.000]
+   hunger 50           the cords ask -0.155 [-0.126 -0.072 -0.263] | output cells in all, Hz: left 97 right 148, difference over sum -0.207 [-0.182 -0.154 -0.254]
+   hunger 100          the cords ask -1.042 [-0.862 -1.423 -0.861] | output cells in all, Hz: left 727 right 1119, difference over sum -0.213 [-0.207 -0.250 -0.183]
+   hunger 200          the cords ask -0.560 [-0.390 -0.486 -0.803] | output cells in all, Hz: left 1537 right 1816, difference over sum -0.083 [-0.069 -0.078 -0.104]
+   chase               the cords ask +0.213 [-0.185 +0.491 +0.336] | output cells in all, Hz: left 491 right 581, difference over sum -0.084 [-0.155 -0.042 -0.056]
+   chase + hunger 100  the cords ask +0.168 [-0.096 -0.049 +0.643] | output cells in all, Hz: left 1021 right 1146, difference over sum -0.057 [-0.083 -0.069 -0.020]
+0. hunger alone asks -1.042; on top of the chase state it adds -0.063 [+0.089 -0.574 +0.293]: 0.06 of what it asks alone [-0.10 0.40 -0.34]
+1. left·right Hz with hunger 100 | chase | both: DNge007 4·45 | 0·9 | 5·42; DNge006 0·16 | 0·13 | 0·12; DNge026 0·14 | 0·0 | 0·9; DNg75 27·46 | 25·28 | 43·47; DNg13 27·38 | 7·0 | 31·26; DNa02 18·30 | 37·32 | 39·32
+2. hunger's lean of the output cells at 50, 100, 200 Hz: -0.207 -0.213 -0.083; at 200 it is 0.40 of what it is at 50; the cords ask -0.155 -1.042 -0.560
+hunger's hand, the types that carry the most of it (their part of the ask with hunger 100 | chase | both | both minus the other alone): DNge007 -0.12 | -0.03 | -0.11 | -0.09; DNg100 -0.12 | -0.12 | -0.20 | -0.08; DNg111 -0.12 | -0.06 | -0.09 | -0.03; DNg75 -0.09 | +0.03 | +0.06 | +0.03; DNg13 -0.09 | +0.03 | -0.01 | -0.04; DNge006 -0.07 | -0.06 | -0.05 | +0.01; DNge018 -0.06 | -0.05 | -0.09 | -0.05; DNde003 +0.05 | +0.00 | +0.04 | +0.04
+the chase state's hand, the types that carry the most of it (their part of the ask with hunger 100 | chase | both | both minus the other alone): DNa02 +0.01 | +0.22 | +0.25 | +0.24; DNae002 -0.02 | +0.13 | +0.13 | +0.15; DNg100 -0.12 | -0.12 | -0.20 | -0.08; DNa16 +0.00 | +0.08 | +0.11 | +0.11; DNg111 -0.12 | -0.06 | -0.09 | +0.03; DNge006 -0.07 | -0.06 | -0.05 | +0.02; DNge018 -0.06 | -0.05 | -0.09 | -0.03; DNg97 -0.03 | +0.04 | +0.03 | +0.07
+sum over all types: hunger -1.11, chase +0.18, both +0.04; if they added: -0.93
+   4 s

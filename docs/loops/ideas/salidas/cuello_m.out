@@ -1,0 +1,8 @@
+the eye alone (LC10a, 100 Hz, either side) fires 756 cells, 101 of them output cells. 7 draws; times the eye asks for more with the state, cord 1 and cord 2
+whole brain, hunger at 100 Hz: the output cells add up to 1841 Hz (lowest 1718, highest 1950); the eye asks x[1.4  1.32]
+no seam, hunger at 100 Hz: output cells 3822 Hz (2.08 of the whole) | the eye asks x[1.88 1.66], each draw 1.97,1.69 1.78,1.61 1.81,1.68 2.02,1.75 1.93,1.73 1.82,1.56 1.85,1.62 | draws above the whole brain's [7 7] of 7
+no seam, hunger at 90 Hz: output cells 2968 Hz (1.61 of the whole) | the eye asks x[1.78 1.6 ], each draw 1.77,1.58 1.66,1.51 1.74,1.58 1.91,1.69 1.80,1.65 1.78,1.59 1.80,1.61 | draws above the whole brain's [7 7] of 7
+no seam, hunger at 80 Hz: output cells 2249 Hz (1.22 of the whole) | the eye asks x[1.64 1.51], each draw 1.71,1.53 1.57,1.47 1.63,1.50 1.79,1.59 1.58,1.51 1.56,1.45 1.64,1.50 | draws above the whole brain's [7 7] of 7
+no seam, hunger at 70 Hz: output cells 1531 Hz (0.83 of the whole) | the eye asks x[1.49 1.39], each draw 1.55,1.42 1.42,1.36 1.54,1.46 1.54,1.44 1.49,1.42 1.41,1.31 1.49,1.35 | draws above the whole brain's [7 6] of 7
+no seam, hunger at 60 Hz: output cells 806 Hz (0.44 of the whole) | the eye asks x[1.29 1.23], each draw 1.32,1.25 1.23,1.18 1.29,1.25 1.34,1.24 1.25,1.25 1.23,1.18 1.37,1.26 | draws above the whole brain's [0 1] of 7
+   13 s

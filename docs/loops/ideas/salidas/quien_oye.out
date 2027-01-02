@@ -1,0 +1,19 @@
+
+shared: 79 cells; transmitters {np.str_('gaba'): 31, np.str_('acetylcholine'): 30, np.str_('glutamate'): 16, np.str_('dopamine'): 2}; kinds {np.str_('central'): 60, np.str_('motor'): 8, np.str_('visual_centrifugal'): 6, np.str_('visual_projection'): 3, np.str_('optic'): 2}
+  onto output cells: 3575 pairs, 42791 contacts, -8093 with sign; onto the output cells the eye fires: 17273 contacts, +2783 with sign
+  cells that add on output cells 32, that take away 46
+  with the eye at 30 Hz: 241 Hz in all, median cell 0.2 Hz; follows the side of the eye 0.88 (0 the same on both sides, 1 one side only)
+  contacts straight from LC10a: 5 onto 3 cells
+  types: PS279 5, PS059 4, PS019 4, CB2825 3, SAD043 2, CB0918 2, CB0705 2, PPM1201 2, cL20 2, LT37 2, CB0244 2, PS100 2, Pm14 2, CB0030 2
+
+other: 79 cells; transmitters {np.str_('acetylcholine'): 38, np.str_('gaba'): 25, np.str_('glutamate'): 16}; kinds {np.str_('central'): 71, np.str_('visual_projection'): 4, np.str_('visual_centrifugal'): 2, np.str_('motor'): 2}
+  onto output cells: 2160 pairs, 33483 contacts, -12467 with sign; onto the output cells the eye fires: 13866 contacts, -900 with sign
+  cells that add on output cells 38, that take away 39
+  with the eye at 30 Hz: 289 Hz in all, median cell 0.0 Hz; follows the side of the eye 0.99 (0 the same on both sides, 1 one side only)
+  contacts straight from LC10a: 9121 onto 27 cells
+  types: LAL113 3, CB1080 3, CB0784 3, CB0739 3, AOTU008d 2, LT82b 2, cL21 2, PVLP004,PVLP005 2, CB0007 2, CB2070 2, LAL152 2, PS057 2, LT52 2, CB1750 2
+
+sugar: 32 cells at 100 Hz for 0.15 s over hunger (CL210 at 100 Hz). Mean Hz a cell, 7 draws: hungry | contact 0-50, 50-100, 100-150 ms | after 0-150, 150-300, 300-450, 450-600 ms
+DNg34 (2 cells): 8.2 | 8.6 4.3 1.4 | 7.1 11.9 10.0 8.1 | the whole contact 4.8 (0.58 of hungry)
+octopamine cells hunger fires (4 cells, OA-AL2i1, OA-VUMa3): 8.3 | 12.9 3.6 0.7 | 7.1 9.3 7.4 6.7 | the whole contact 5.7 (0.69 of hungry)
+   5 s

@@ -1,0 +1,11 @@
+6987 types with about the same number of cells a side (a tenth at most apart); 10042 connections with 200 contacts or more on the larger side
+the larger side over the smaller: median x1.18, 90% under x1.75, 99% under x4.75; over x2: 680, over x3: 242
+of those over x2: a cell flagged outlier_seg on the thin side (either end) in 113; any flag at either end on either side in 182
+   KCg-d onto MBON32, same side: left 610, right 169 (x0.28); number 171 from the most lopsided of 10042 (more than 98.30%)
+   KCg-d onto MBON35, same side: left 367, right 104 (x0.29); number 181 from the most lopsided of 10042 (more than 98.20%)
+   KCg-d onto MBON27, same side: left 835, right 856 (x1.03); number 9202 from the most lopsided of 10042 (more than 8.36%)
+   KCg-d onto MBON11, same side: left 456, right 497 (x1.09); number 7229 from the most lopsided of 10042 (more than 28.01%)
+what the KCg-d make onto each type of their side, right over left (100 contacts or more), thinnest first: MBON32 0.28, MBON35 0.29, PAM12 0.29, PPL103 0.33, MBON20 0.46, MBON33 0.49, MBON09 0.55, DPM 0.57, PPL101 0.60, KCg-m 0.61, PAM01 0.63, KCg-d 0.68, APL 0.73, KCg-s2 0.80
+   ... and fullest: KCg-d 0.68, APL 0.73, KCg-s2 0.80, MBON22 0.83, PAM08 0.94, MBON27 1.03, MBON11 1.09, LHPV3c1 1.49
+connections over x2 that end on an output (descending) type: 36 of 416; the largest: BM_Taste L onto DNge036 L 1409 vs 177, BM_Taste L onto DNg48 R 998 vs 199, LPLC4 L onto DNp03 L 926 vs 29, BM_Taste L onto DNg85 L 908 vs 189, LC9 L onto DNp09 L 385 vs 866, LPLC1 L onto DNp03 L 848 vs 45, BM_Taste L onto DNg37 R 830 vs 105, SMP594 L onto DNpe053 L 576 vs 185
+   6 s

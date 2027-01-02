@@ -1,0 +1,10 @@
+   shut, then open | forward +0.95 · +0.76 · +1.01 · +0.99 · +0.99 · +0.82 · +0.68 (sum +6.20) | back +0.67 · +0.68 · +0.62 · +0.55 · +0.52 · +0.71 · +0.51 (sum +4.26)
+   open, then shut | forward +0.88 · +1.11 · +0.91 · +0.89 · +1.07 · +0.70 · +0.75 (sum +6.32) | back +0.37 · +0.55 · +0.58 · +0.45 · +0.39 · +0.65 · +0.62 (sum +3.62)
+with the eye last, against hunger last: forward push missing +0.12, back push added +0.64; share that is forward push missing 0.15
+1. more than half is forward push missing: 0.15 -> failed
+2. the back part is larger with the eye last, in 6 seeds of 7: 6 -> met
+3. the forward part is smaller with the eye last, in 6 of 7: 3 -> failed
+F56, 1. hunger last sums 1.0 or more over the eye last: +0.75 -> failed
+F56, 2. the share that is forward push missing is between 0.35 and 0.65: 0.15 -> failed
+F56, 3. the forward part is smaller with the eye last, in 6 seeds of 7: 3 -> failed
+what kills 'half and half': the share under 0.2 or over 0.8 -> met

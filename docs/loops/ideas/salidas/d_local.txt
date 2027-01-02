@@ -1,0 +1,7 @@
+local: share of 40 pairs that come near | distance left
+  300 twitches, noise 0 times the echo                       0.25 | 1.86
+  1200 twitches, noise 0 times the echo                      0.25 | 1.65
+  1200 twitches, noise 2 times the echo                      0.20 | 1.85
+  1200 twitches, noise 5 times the echo                      0.25 | 1.83
+  4800 twitches, noise 5 times the echo                      0.23 | 1.63
+exit 0

@@ -1,0 +1,17 @@
+KCg-d: 147 left, 148 right; contacts they make in all: 22367, 15384; receive: 22051, 16950
+cell (side it is on, transmitter sign) | contacts from KCg-d left, right | all it receives | all it makes | onto output cells left, right | onto the MBON of the table, by name
+MBON27  right +1 |      0    856 |   3806 |   2003 |   183    11 | MBON27 l 8, MBON32 r 2
+MBON27  left  +1 |    835      0 |   3444 |   1937 |     7   139 | 
+MBON32  left  -1 |    610      0 |   7954 |   3297 |    41   229 | MBON27 l 69, MBON35 l 25
+MBON32  right -1 |      0    169 |   5119 |   1078 |    59    25 | MBON27 r 15, MBON35 r 4
+MBON35  right +1 |      0    104 |   8630 |   4695 |    16   200 | MBON32 r 10
+MBON35  left  +1 |    367      0 |  11253 |   4563 |   223    26 | MBON32 l 32
+MBON11  right -1 |      0    497 |  11126 |   3935 |     2     5 | MBON27 l 1, MBON11 l 38
+MBON11  left  -1 |    456      0 |   9427 |   2905 |     0     5 | MBON11 r 47
+MBON27 right: through one cell, contacts x contacts onto output cells left 493996, right 211778; it talks most to DNa03 l 139, LAL120b l 96, MBON26 l 80, LAL018 l 66, LAL119 l 61, LAL123 l 57
+MBON27 left: through one cell, contacts x contacts onto output cells left 166151, right 416138; it talks most to LAL159 r 100, DNa03 r 87, MBON26 r 67, VES011 r 53, LAL183 r 48, LAL018 r 44
+MBON32 left: through one cell, contacts x contacts onto output cells left 377606, right 726421; it talks most to LAL170 l 200, MBON26 r 162, LAL169 r 151, LAL171,LAL172 l 136, LAL171,LAL172 l 125, MBON26 l 109
+MBON32 right: through one cell, contacts x contacts onto output cells left 199207, right 117437; it talks most to MBON26 l 94, MBON26 r 59, LAL170 r 43, LAL169 l 33, LAL171,LAL172 r 32, LAL018 l 30
+MBON35 right: through one cell, contacts x contacts onto output cells left 222615, right 506100; it talks most to CRE011 r 394, LAL129 r 159, CRE041 r 129, SMP164 r 129, LAL008 l 121, LAL144a r 117
+MBON35 left: through one cell, contacts x contacts onto output cells left 438038, right 225850; it talks most to CRE011 l 355, LAL045 l 125, SMP164 l 124, LAL129 l 116, LAL144a l 109, LAL149 l 94
+   4 s

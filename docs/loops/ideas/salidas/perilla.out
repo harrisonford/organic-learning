@@ -1,0 +1,25 @@
+started 08:32
+1303 output cells; 140 loops: visual projection types with 10 cells or more on each side, by side
+140 loops with a path through one cell in between (of 140)
+   MTe01b     right | the two largest carry 0.18 (PS051 right - and PS126 right +) | effective cells 41.2 | dealt at random 0.19 | straight onto outputs 0.60
+   LPLC4      right | the two largest carry 0.12 (PLP029 right - and CB0527 right -) | effective cells 55.3 | dealt at random 0.22 | straight onto outputs 0.59
+   LPLC4      left  | the two largest carry 0.09 (CB0527 left - and PLP029 left -) | effective cells 63.5 | dealt at random 0.19 | straight onto outputs 0.61
+   MeTu1      left  | the two largest carry 0.24 (MTe01c left + and MTe01c left +) | effective cells 15.6 | dealt at random 0.30 | straight onto outputs 0.00
+   MeTu1      right | the two largest carry 0.24 (MeMe_e02 right - and MTe01c right +) | effective cells 16.0 | dealt at random 0.33 | straight onto outputs 0.00
+   MTe01b     left  | the two largest carry 0.16 (PS051 left - and PS156 left -) | effective cells 44.6 | dealt at random 0.20 | straight onto outputs 0.65
+   MTe01a     right | the two largest carry 0.22 (PS126 right + and PS276 right -) | effective cells 26.4 | dealt at random 0.17 | straight onto outputs 0.42
+   LT51       left  | the two largest carry 0.07 (PS065 left - and PS049 left -) | effective cells 78.2 | dealt at random 0.12 | straight onto outputs 0.58
+   LC10a      left  | the two largest carry 0.16 (AOTU019 left - and CB0359 left +) | effective cells 33.6 | dealt at random 0.19 | straight onto outputs 0.12
+   MTe01a     left  | the two largest carry 0.12 (PS276 left - and WED098 left -) | effective cells 49.7 | dealt at random 0.19 | straight onto outputs 0.44
+   LT51       right | the two largest carry 0.07 (AN_multi_36 right + and PLP034 right -) | effective cells 86.8 | dealt at random 0.18 | straight onto outputs 0.60
+   LC9        left  | the two largest carry 0.19 (PVLP143 left + and PVLP114 left +) | effective cells 24.4 | dealt at random 0.23 | straight onto outputs 0.29
+   LLPC1      left  | the two largest carry 0.21 (Nod1 left + and Nod1 left +) | effective cells 22.4 | dealt at random 0.23 | straight onto outputs 0.33
+   LC22       right | the two largest carry 0.13 (CB0527 right - and IB008 right -) | effective cells 40.7 | dealt at random 0.18 | straight onto outputs 0.32
+the two largest carry: median 0.18, quartiles 0.14 to 0.24; dealt at random, median 0.23; effective cells, median 29.8
+1. LC10a left: the two largest are AOTU019 left - and CB0359 left + -> failed (predicted AOTU019 or AOTU025)
+1. LC10a right: the two largest are AOTU014 right + and AOTU019 right - -> failed (predicted AOTU019 or AOTU025)
+2. loops whose two largest carry 0.3 or more: 0.18 -> failed (predicted half or more)
+3. different largest cells over loops: 123 of 140 (0.88) -> met (predicted half or more)
+what kills 'each loop has a knob': under a fifth of the loops are that narrow -> met
+   6 s
+08:32

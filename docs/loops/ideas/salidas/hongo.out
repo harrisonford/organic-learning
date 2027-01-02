@@ -1,0 +1,19 @@
+started 09:54
+the left optic lobe: 43071 cells, 3926685 pairs in contact; 1411 lamina cells with a line of sight; 4008 cells of 327 types leave it | 2 s
+lamina cells inside each thing, by place: disc 26 22 23 25 31 24 | upright 31 21 30 23 33 28 | flat 30 24 24 27 35 36
+   eye          |  1411 sources,   228 that answer | carried 0.06 | confused 0.04 | carried - confused +0.01 | two things at the same place 0.15
+   scrap/cells  |  4008 sources,  3595 that answer | carried 0.02 | confused 0.02 | carried - confused -0.00 | two things at the same place 0.05
+   scrap/types  |   327 sources,   321 that answer | carried 0.02 | confused 0.02 | carried - confused +0.01 | two things at the same place 0.08
+     not scaled |   327 sources,   321 that answer | carried 0.72 | confused 0.71 | carried - confused +0.01 | two things at the same place 0.83
+   mixed/cells  |  4008 sources,  4003 that answer | carried 0.02 | confused 0.02 | carried - confused +0.00 | two things at the same place 0.06
+   mixed/types  |   327 sources,   327 that answer | carried 0.02 | confused 0.02 | carried - confused +0.01 | two things at the same place 0.08
+1. scrap/types carries what more than it confuses it, by 0.15 or more: failed
+2. scrap/cells does not (under 0.05): met
+3. eye does not (under 0.05): met
+4. mixed/types does not (under 0.05): met
+5. scrap/types tells two things apart at the same place (0.7 or less in common): met
+what kills 'a socket wired at random on the scrap's glomeruli gives a code of what': scrap/types under 0.05 -> met
+what kills 'and that comes from the scrap's wires': mixed/types reaches half of scrap/types or more -> met
+5 s
+   7 s
+09:54

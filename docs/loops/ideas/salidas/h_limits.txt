@@ -1,0 +1,12 @@
+limits 1 | 100 twitches, noise 2 times the echo | 0.40 | 0.67
+limits 1 | 300 twitches, noise 2 times the echo | 0.68 | 0.32
+limits 1 | 1200 twitches, noise 10 times the echo | 0.78 | 0.27
+limits 1 | pieces of 16 cells | 0.20 | 0.95
+limits 1 | pieces of 64 cells | 0.72 | 0.33
+exit 0
+limits 2 | 100 twitches, noise 2 times the echo | 0.42 | 0.58
+limits 2 | 300 twitches, noise 2 times the echo | 0.62 | 0.29
+limits 2 | 1200 twitches, noise 10 times the echo | 0.88 | 0.28
+limits 2 | pieces of 16 cells | 0.17 | 0.90
+limits 2 | pieces of 64 cells | 0.78 | 0.31
+exit 0
