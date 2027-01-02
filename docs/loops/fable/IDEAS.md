@@ -575,3 +575,23 @@ La línea de plasticidad le enseña a su cerebro un cuerpo que tira a 120°/s y 
 Lo que ya tengo cerca: cuerpos con una rueda débil o que responden tarde, con la regla puesta despierto ([F03](F03.md), [F10](F10.md)). Lo que no tengo: un tirón que gira el cuerpo todo el tiempo, y un sentido del propio giro (las propuestas H25 y H28 de la línea de ideas).
 
 **La prueba sería:** el robot libre despierto, con la regla puesta, y el cuerpo tirando a un lado; medir a cuántos grados queda la bola y si al quitar el tirón queda sobrante. Va después del cordón que nace de a poco, porque los dos tocan lo mismo: qué guarda el cordón cuando el cuerpo o los sentidos cambian.
+
+### Lo que dice la biología (leído por un agente el 2 de enero, 07:40; según PubMed; yo no abrí los artículos)
+
+**Cuándo deja de cambiar.**
+- El reflejo de retirada de la rata se afina por uso entre los días 10 y 21 ("completely blocked by anesthetizing the tail") y queda "adult-like at P20-25"; quitarle el tacto a un adulto "failed to affect" el reflejo ([Waldenström et al. 2003](https://doi.org/10.1523/JNEUROSCI.23-20-07719.2003); [Holmberg y Schouenborg 1996](https://doi.org/10.1113/jphysiol.1996.sp021379)). Es el mismo sistema de donde sale la regla del cordón: **se afina con uso y después se cierra**.
+- En las motoneuronas de la larva de mosca el cambio de dendritas se acaba a las 8 horas ("no remodeling occurring at 8 h ALH or beyond"), y lo cierra una vecina: quitar los astrocitos lo alarga ([Ackerman et al. 2021](https://doi.org/10.1038/s41586-021-03441-2)). La señal del cierre es local.
+- Una neurona nacida en el adulto tiene su ventana blanda por edad de la célula: "a critical period between 1 and 1.5 months of the cell age" ([Ge et al. 2007](https://doi.org/10.1016/j.neuron.2007.05.002)).
+
+**Quién nace primero.** En la médula del pez cebra "neurons driving the fastest, most powerful swimming in larvae develop first" y las del nado lento aparecen después ([McLean y Fetcho 2009](https://doi.org/10.1523/JNEUROSCI.3277-09.2009)).
+
+**Qué llama a un nacimiento y quién sobrevive.**
+- En la médula del pez cebra adulto, dos semanas de ejercicio triplican las células nuevas; la acetilcolina de las neuronas que mueven activa a las progenitoras y el GABA las tiene quietas ([Chang et al. 2021](https://doi.org/10.1038/s41467-021-25052-1)). **El nacimiento lo llama el uso del lugar.** Nacimientos llamados por una señal sin dueño: no se encontró.
+- Nacen de más y mueren las que no encuentran blanco: en el pollo sobreviven 6 de cada 10 motoneuronas y una pata extra salva más ([Hamburger 1975](https://doi.org/10.1002/cne.901600408); [Hollyday y Hamburger 1976](https://doi.org/10.1002/cne.901700304)). En las nacidas en el adulto la mitad muere dentro de una ventana, y sobrevivir depende de su propia actividad en esa ventana ([Petreanu y Alvarez-Buylla 2002](https://doi.org/10.1523/JNEUROSCI.22-14-06106.2002); [Tashiro et al. 2006](https://doi.org/10.1038/nature05028)).
+
+**El diseño que sale de ahí, sin calendario.** Células entre las de salida y las unidades, en camadas:
+1. nacen donde las unidades se mueven (el uso llama);
+2. cada una es blanda un tiempo de su propia edad y después no cambia;
+3. la que no se usó en su ventana muere.
+
+**Lo que hay que decir como dado:** el largo de la ventana contra el largo de la vida (en el animal, días o semanas; aquí, minutos) y cuánto uso llama a una camada. **La prueba:** las vidas de [F53](F53.md). Si con camadas el orden de la cría (ojos cerrados primero) conserva el empuje, los nacimientos son lo que guarda. Por la cuenta de la línea de ideas, esperaría que guarde la mitad.
