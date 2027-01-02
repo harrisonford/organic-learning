@@ -1,0 +1,57 @@
+"""H16: does the neck say how much and the entrance say what? Bench with spikes, nothing learns, no robot.
+Three senses fire one side at a time (LC10a at 30 Hz, PFL3 at 30 Hz, LPLC2 at 100 Hz) and the turn each asks for is read through two cords of the Fable line.
+States: none; hunger (CL210 at 100 Hz, which has its own contacts on the output cells: the neck); and a steady bias (5.04 mV, as in the Fable line's F40) on the
+entrance of one sense: the 142 cells that receive the most direct contacts from that sense's cells and are not output cells, nor cells of the three senses, nor hunger's.
+Read apart, as the Fable line's F41 taught: the gain (turn towards the side that fires, times the sense alone) and the lean (what is asked whichever side fires).
+Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   que.py CORD.npz CORD.npz [draws]"""
+import sys
+
+import numpy as np
+
+from recorte import WAY, fire
+
+from experiments.lazo.brain import Fly, Spikes
+
+MV, DOOR = 5.04, 142
+fly = Fly()
+m, dn, sign = fly.graph(), np.load(sys.argv[1])["dn"], fly.sign()
+dn = np.flatnonzero(np.isin(fly.ids, dn)) if dn.max() > fly.n else dn
+m.data = m.data.astype("f4")
+pull = [WAY @ np.maximum(np.load(p)["s"], 0) * sign[dn] / 100 for p in sys.argv[1:3]]
+senses = {"LC10a": 30., "PFL3": 30., "LPLC2": 100.}
+cells = {k: [fly.pick(k, s) for s in ("left", "right")] for k in senses}
+hunger = fly.pick("CL210")
+apart = np.zeros(fly.n, bool)
+apart[np.r_[hunger, np.concatenate([np.r_[a, b] for a, b in cells.values()])]] = True
+apart |= fly.kind == "descending"
+A = abs(m).tocsr()
+door = {}
+for k, (a, b) in cells.items():
+    got = np.asarray(A[np.r_[a, b]].sum(0)).ravel()
+    got[apart] = 0
+    door[k] = np.argsort(-got)[:DOOR]
+    print(f"entrance of {k}: {len(a)} + {len(b)} cells of the sense; the {DOOR} cells take {got[door[k]].sum():.0f} of its {got.sum():.0f} contacts onto cells that count, the last one {got[door[k]][-1]:.0f}")
+for i, a in enumerate(senses):
+    for b in list(senses)[i + 1:]:
+        print(f"   cells in both entrances, {a} and {b}: {len(np.intersect1d(door[a], door[b]))}")
+states = [("nothing", None), ("hunger (the neck)", ("fire", hunger))] + [(f"bias on the entrance of {k}", ("bias", door[k])) for k in senses]
+
+
+def drive(c, hz, state):
+    if state is None:
+        return c, hz
+    if state[0] == "fire":
+        return np.r_[c, state[1]], np.r_[np.full(len(c), hz), np.full(len(state[1]), 100.)]
+    return c, hz, state[1], MV
+
+
+drives = [drive(c, senses[k], st) for _, st in states for k in senses for c in cells[k]]
+whole, n = Spikes(m), int(sys.argv[3]) if len(sys.argv) > 3 else 3
+r = np.mean([fire(whole, drives, first=3001 + 1000 * s) for s in range(n)], 0)[dn]
+t = np.stack([p @ r for p in pull], 1).reshape(len(states), len(senses), 2, len(pull))       # state, sense, side that fires, cord
+gain, lean = (t[:, :, 0] - t[:, :, 1]) / 2, (t[:, :, 0] + t[:, :, 1]) / 2
+unit = np.abs(gain[0, 0])
+print(f"{n} draws. Alone, towards the side that fires, in units of LC10a alone (cord 1, cord 2): " + "; ".join(f"{k} {gain[0, j, 0] / unit[0]:+.2f} {gain[0, j, 1] / unit[1]:+.2f}" for j, k in enumerate(senses)))
+print("state | for each sense: times its own turn alone (cord 1, cord 2) and the lean in units of LC10a alone (+ left)")
+for i, (name, _) in enumerate(states):
+    print(f"{name:32} | " + " | ".join(f"{k} x{gain[i, j, 0] / gain[0, j, 0]:.2f} x{gain[i, j, 1] / gain[0, j, 1]:.2f} lean {lean[i, j, 0] / unit[0]:+.2f} {lean[i, j, 1] / unit[1]:+.2f}" for j, k in enumerate(senses)))
