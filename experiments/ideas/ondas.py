@@ -7,7 +7,7 @@ and scales G so that the spread of all it hears over the waves fits its range, S
 Then F59's look: a dark disc of 22 deg (and of 8.5) at -60, -30, +30, +60 deg. Do the LC10a cells that look at it change more than those that look away?
 Arms: tuned (each cell its own numbers); alike (every cell with the median numbers of the tuned ones); born (G = 1 / the contacts it receives, b = 0; no prediction).
 Needs the plasticity line's code for the map and the lines of sight: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.
-    ondas.py          tunes and looks          ondas.py tune      tunes and says how far each cell got, no look          ondas.py fake
+    ondas.py          tunes and looks          ondas.py tune      tunes and says how far each cell got, no look          ondas.py settle 30      the same, every 5 rounds          ondas.py fake
 """
 import sys
 import time
@@ -55,10 +55,16 @@ def tune(W, lam, where, up, rng, rounds=ROUNDS):
     """where, up: the lamina cells' lines of sight. Returns each cell's own G and b"""
     G, b = born(W)
     for _ in range(rounds):
-        r = run(W, G, b, lam, waves(rng, where, up))
-        hears = G * (W @ r).std(1)                                                   # the spread, over the waves, of all that the cell hears
-        b = np.clip(b + .5 * (R0 - r.mean(1)), -1, 1).astype("f4")                   # how much it fires by itself: back to its mean rate
-        G = np.where(hears > 1e-6, G * np.sqrt(S0 / np.maximum(hears, 1e-6)), G).astype("f4")      # how much it answers: what it hears is scaled to fit its range (half the way each round)
+        G, b = once(W, G, b, lam, where, up, rng)
+    return G, b
+
+
+def once(W, G, b, lam, where, up, rng):
+    """one batch of waves, and every cell moves its two numbers"""
+    r = run(W, G, b, lam, waves(rng, where, up))
+    hears = G * (W @ r).std(1)                                                       # the spread, over the waves, of all that the cell hears
+    b = np.clip(b + .5 * (R0 - r.mean(1)), -1, 1).astype("f4")                       # how much it fires by itself: back to its mean rate
+    G = np.where(hears > 1e-6, G * np.sqrt(S0 / np.maximum(hears, 1e-6)), G).astype("f4")          # how much it answers: what it hears is scaled to fit its range (half the way each round)
     return G, b
 
 
@@ -136,6 +142,21 @@ if __name__ == "__main__":
     inner = np.ones(len(sub), bool)
     inner[lam] = False
     print(f"{len(sub)} cells of the optic and visual projection classes, {W.nnz} pairs in contact; {len(lam)} lamina cells with a line of sight, {len(lc)} LC10a cells | {time.time() - t0:.0f} s", flush=True)
+    if sys.argv[1:2] == ["settle"]:          # no look at any disc: does the tuning keep getting closer, and do the rates come to rest? Prints every 5 rounds, up to the number given
+        ok = lambda v: float(((v >= R0 / 2) & (v <= R0 * 2)).mean())
+        G, b = born(W)
+        for k in range(1, int(sys.argv[2]) + 1):
+            G, b = once(W, G, b, lam, where[lam], up[lam], rng)
+            if k % 5 == 0:
+                X = waves(np.random.default_rng(1), where[lam], up[lam], 16)
+                r = run(W, G, b, lam, X)
+                step = np.clip(G[:, None] * (W @ r) + b[:, None], 0, 1)
+                step[lam] = X
+                hears = G * (W @ r).std(1)
+                print(f"round {k:2d}: mean rate within a factor 2 of {R0}: all {ok(r[inner].mean(1)):.2f}, LC10a {ok(r[lc].mean(1)):.2f} | spread of what it hears within a factor 2: all {ok(hears[inner]):.2f}, LC10a {ok(hears[lc]):.2f} | "
+                      f"LC10a rate: mean {r[lc].mean():.2f}, spread over waves {r[lc].std(1).mean():.3f} | still moving at the last step (mean change of rate over mean rate): all {np.abs(step - r)[inner].mean() / r[inner].mean():.3f}, "
+                      f"LC10a {np.abs(step - r)[lc].mean() / r[lc].mean():.3f} | {time.time() - t0:.0f} s", flush=True)
+        sys.exit()
     G, b = tune(W, lam, where[lam], up[lam], rng)
     r = run(W, G, b, lam, waves(np.random.default_rng(1), where[lam], up[lam], 32))
     m, s = r[inner].mean(1), (G * (W @ r).std(1))[inner]
