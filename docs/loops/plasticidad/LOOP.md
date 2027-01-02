@@ -22,6 +22,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L11](L11.md) | ¿Lo aprendido sirve para alcanzar el blanco avanzando? | sí, a medias: 0,11 contra 0 de los controles y 0,22 del cuerpo normal. Pedía 0,15 |
 | [L12](L12.md) | ¿La misma regla sirve para otros cuerpos? | en cola: qué cuerpos descomponen al cerebro de nacimiento |
 | [L13](L13.md) | ¿Aprende con intentos que nacen en el complejo central? | las PFL3 mandan girar por el cableado, vaivén parecido al dado. Aprendizaje en cola |
+| [L77](L77.md) | ¿Gana la mosca a cerebros revueltos con la misma fuerza en cada célula? | **sí**: 0,91 contra 0,33 de media en siete revueltos. El control de L03 se sostiene |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
