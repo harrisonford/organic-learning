@@ -1,6 +1,6 @@
-"""Which way the ball was going: the tracking runs of F26c, F34, F38 and F40 read again, split by the ball's way round (it changes every
-15 s in every run). Nothing is run. The ideas line asked: the brain leans to one side with what it sees and to the other with hunger, so a
-ball that always circles one way would mix hunger with the brain's hand.
+"""Which way the ball was going: the tracking runs of F34, F38 and F40 read again, split by the ball's way round (it changes every 15 s in
+every run), and what the robot asks as lean + gain * how far off the ball is. Nothing is run. The ideas line asked: the brain leans to one
+side with what it sees and to the other with hunger, so one score over both ways mixes hunger with the brain's hand.
 
 python -m experiments.fable.mano
 """
@@ -16,36 +16,36 @@ from .f26 import SKIP, TURNS
 ARMS = (("whole, sated", "f34_entero", False), ("whole, hungry", "f34_entero", True), ("no seam, hungry", "f34_costura", True), ("no neck, hungry", "f34_cuello", True),
         ("F38 shared, bias", "f38_comp_sesgo", False), ("F38 other, bias", "f38_otras_sesgo", False), ("entrance, bias", "f40_entrada", False), ("inside, bias", "f40_adentro", False))
 
+
+def read(name, hungry):
+    """per cord: ball ahead while it goes left, while it goes right, gain and lean of what the robot asks (ball within 60 deg)"""
+    got = {}
+    for p in sorted((OUT / name).glob("*.json")):
+        j = json.loads(p.read_text())
+        if (j["hz"] > 0) != hungry or (name == "f34_costura" and j["hz"] != 100):
+            continue
+        z = np.load(p.with_suffix(".npz"))
+        rng = np.random.default_rng(8000 + j["seed"])            # the run's own draw of where the ball starts and which way it goes first
+        rng.uniform(-180, 180)
+        i = np.arange(len(z["bear"])) + round(SKIP / STEP)
+        left = rng.choice([-1, 1]) * (-1) ** (i * STEP // TURNS) > 0
+        ok, near = np.abs(z["bear"]) < AHEAD, np.abs(z["bear"]) <= 60
+        gain, lean = np.polyfit(z["bear"][near], z["ask"][near], 1) if near.sum() > 50 else (np.nan, np.nan)
+        got[j["seed"]] = (ok[left].mean(), ok[~left].mean(), gain, lean)
+    return got
+
+
+def report(arms):
+    print("cords 91 to 97 | ball ahead while it goes to the robot's left | while it goes to its right | gain, x0.001 of turn per deg | lean (+ left) | deg off at which it asks nothing")
+    for arm, name, hungry in arms:
+        got = read(name, hungry)
+        if len(got) != 7:
+            print(f"{arm:22s} | {len(got)} runs found")
+            continue
+        l, r, g, k = (np.array([got[s][i] for s in sorted(got)]) for i in range(4))
+        print(f"{arm:22s} | " + " ".join(f"{x:.2f}" for x in l) + " | " + " ".join(f"{x:.2f}" for x in r) + " | " + " ".join(f"{x * 1e3:4.1f}" for x in g) + " | " + " ".join(f"{x:+.2f}" for x in k)
+              + " | " + " ".join(f"{-b / a:+4.0f}" if a > 1e-4 else "   ." for a, b in zip(g, k)) + f" | both ways 0.5 or more in {int(((l >= .5) & (r >= .5)).sum())} of 7; medians: gain {np.median(g) * 1e3:.1f}, lean {np.median(k):+.2f}")
+
+
 if __name__ == "__main__":
-    print("ball ahead, share of the time, cords 91 to 97: while the ball goes to the robot's left | while it goes to its right | mean gaze turn asked (+ left) over the run")
-    for arm, name, hungry in ARMS:
-        rows = {}
-        for p in sorted((OUT / name).glob("*.json")):
-            j = json.loads(p.read_text())
-            if (j["hz"] > 0) != hungry or j.get("cut", 0) not in (0, 1, 2) or (name == "f34_costura" and j["hz"] != 100):
-                continue
-            z = np.load(p.with_suffix(".npz"))
-            rng = np.random.default_rng(8000 + j["seed"])            # the run's own draw of where the ball starts and which way it goes first
-            rng.uniform(-180, 180)
-            i = np.arange(len(z["bear"])) + round(SKIP / STEP)
-            left = rng.choice([-1, 1]) * (-1) ** (i * STEP // TURNS) > 0
-            ok = np.abs(z["bear"]) < AHEAD
-            rows[j["seed"]] = (ok[left].mean(), ok[~left].mean(), z["ask"].mean())
-        if len(rows) == 7:
-            l, r, k = (np.array([rows[s][i] for s in sorted(rows)]) for i in range(3))
-            print(f"{arm:18s} | " + " ".join(f"{x:.2f}" for x in l) + " | " + " ".join(f"{x:.2f}" for x in r) + f" | left minus right, median {np.median(l - r):+.2f}, left better in {int((l > r).sum())} of 7 | ask " + " ".join(f"{x:+.2f}" for x in k))
-        else:
-            print(f"{arm:18s} | {len(rows)} runs found")
-    print("\nwhat the robot asks, ball within 60 deg: ask = lean + gain * (deg the ball is off, + left); cords 91 to 97; gain x0.001 of turn per deg | lean | deg off at which it asks nothing")
-    for arm, name, hungry in ARMS:
-        fit = {}
-        for p in sorted((OUT / name).glob("*.json")):
-            j = json.loads(p.read_text())
-            if (j["hz"] > 0) != hungry or (name == "f34_costura" and j["hz"] != 100):
-                continue
-            z = np.load(p.with_suffix(".npz"))
-            near = np.abs(z["bear"]) <= 60
-            fit[j["seed"]] = np.polyfit(z["bear"][near], z["ask"][near], 1) if near.sum() > 50 else (np.nan, np.nan)
-        if len(fit) == 7:
-            g, l = (np.array([fit[s][i] for s in sorted(fit)]) for i in range(2))
-            print(f"{arm:18s} | " + " ".join(f"{x * 1e3:+5.1f}" for x in g) + " | " + " ".join(f"{x:+.2f}" for x in l) + " | " + " ".join(f"{-b / a:+4.0f}" if a > 1e-4 else "   ." for a, b in zip(g, l)))
+    report(ARMS)
