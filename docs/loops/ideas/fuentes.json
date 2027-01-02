@@ -18,6 +18,15 @@
   "title": "Brainwide Projections of Mouse Dopaminergic Zona Incerta Neurons",
   "year": 2025
  },
+ "10.1002/cne.901700304": {
+  "authors": [
+   "Hollyday",
+   "Hamburger"
+  ],
+  "journal": "Journal of Comparative Neurology",
+  "title": "Reduction of the naturally occurring motor neuron loss by enlargement of the periphery",
+  "year": 1976
+ },
  "10.1007/bf00188119": {
   "authors": [
    "Wolf",
@@ -493,6 +502,17 @@
   "journal": "Nature",
   "title": "A single population of olfactory sensory neurons mediates an innate avoidance behaviour in Drosophila",
   "year": 2004
+ },
+ "10.1038/nature05028": {
+  "authors": [
+   "Tashiro",
+   "Sandler",
+   "Toni",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "NMDA-receptor-mediated, cell-specific integration of new neurons in adult dentate gyrus",
+  "year": 2006
  },
  "10.1038/nature07983": {
   "authors": [
@@ -1100,6 +1120,17 @@
   "title": "Interacting Adaptive Processes with Different Timescales Underlie Short-Term Motor Learning",
   "year": 2006
  },
+ "10.1371/journal.pbio.0050214": {
+  "authors": [
+   "Dupret",
+   "Fabre",
+   "Döbrössy",
+   "et al."
+  ],
+  "journal": "PLoS Biology",
+  "title": "Spatial Learning Depends on Both the Addition and Removal of New Hippocampal Neurons",
+  "year": 2007
+ },
  "10.1371/journal.pbio.0060260": {
   "authors": [
    "Tripodi",
@@ -1140,6 +1171,15 @@
   "journal": "The Journal of Neuroscience",
   "title": "Sensorimotor Processing in the Newborn Rat Red Nucleus during Active Sleep",
   "year": 2015
+ },
+ "10.1523/jneurosci.10-02-00403.1990": {
+  "authors": [
+   "Kimura",
+   "Truman"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Postmetamorphic cell death in the nervous and muscular systems of Drosophila melanogaster",
+  "year": 1990
  },
  "10.1523/jneurosci.1431-19.2019": {
   "authors": [
