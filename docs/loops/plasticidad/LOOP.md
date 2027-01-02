@@ -4,6 +4,8 @@
 
 **Cada vuelta.** Ver qué terminó, escribir el resultado contra su predicción, revisar la cola de PR, dejar corriendo la siguiente prueba.
 
+**Registro (desde el 2 de enero, por el [registro común](../REGISTRO.md)).** [Fuentes](FUENTES.md): cada fuente citada, qué páginas la citan y cuánto dicen haber leído. [Intentos](INTENTOS.md): cada corrida que guarda el registro del sistema, también las que fallaron o se interrumpieron, con su orden, su commit y su página. Las dos las hace [record.py](../../../experiments/lazo/record.py) y se rehacen al cerrar una prueba.
+
 **Turnos con Astra.** Astra parte y mide solo si no hay ninguna unidad `organic-plasticidad-*` viva. Todo cálculo de esta línea entra por
 [turn.sh](../../../experiments/lazo/turn.sh): espera mientras Astra espera o trabaja, y después corre una sola tarea de 25 minutos como máximo. Varias tareas cortas van
 juntas en un turno con [batch.py](../../../experiments/lazo/batch.py), para no gastar una espera en cada una. Durante el turno de
