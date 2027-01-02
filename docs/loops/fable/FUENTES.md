@@ -199,3 +199,22 @@ Leído el 1 de enero de 2027, el resumen, según PubMed. Para [F25](F25.md) y [F
 | Fuente | Qué muestra | Dónde se usa | Hasta dónde llega |
 |---|---|---|---|
 | Schretter y otros 2025, Nature ([doi](https://doi.org/10.1038/s41586-024-08255-6)) **[R]** | En la hembra en estado agresivo la visión cambia por tres formas de cableado: "convergence of excitatory inputs", "dendritic disinhibition" y "a switch that toggles between two visual feature detectors" | F25 mide en el banco si un estado abre el camino del ojo al cuerpo; F26 lo prueba en conducta | Un modelo de un punto por célula solo puede dar la primera forma (entradas que suman en la misma célula). El artículo nombra las `aIPg`; la tabla que uso no tiene ese nombre y usé `pC1d` y `pC1e`, que son de ese circuito según la misma tabla, sin haber leído en el artículo cómo las enciende |
+| Chiappe, Seelig, Reiser y Jayaraman 2010, Curr Biol ([doi](https://doi.org/10.1016/j.cub.2010.06.072)) **[R]** | Las células HS de la mosca "showed stronger calcium transients in response to visual motion when flies were walking rather than resting" | El hallazgo de F25, F26 y F26c tiene un pariente medido: el estado de andar sube lo que la visión entrega. En el modelo, el hambre entra por la orden de caminar | Son células de movimiento de campo ancho y el estado es andar, no hambre. La sala del robot es gris y no tiene ese movimiento |
+
+## Un lado propio, y cómo gira una mosca
+
+Leído el 1 de enero de 2027, los resúmenes, según PubMed. Para [F27](F27.md), [F28](F28.md) y [F29](F29.md): el robot con hambre gira más a un lado.
+
+| Fuente | Qué muestra | Dónde se usa | Hasta dónde llega |
+|---|---|---|---|
+| Buchanan, Kain y de Bivort 2015, PNAS ([doi](https://doi.org/10.1073/pnas.1500804112)) **[R]** | "individual flies exhibit significant bias in their left vs. right locomotor choices"; dura toda la vida y no se hereda | Que un individuo tenga un lado no es por sí solo una falla del modelo: las moscas lo tienen | En la mosca cada individuo tiene el suyo. En el robot los seis cordones giran al mismo lado, así que viene del mapa o del modelo y no de cada vida |
+| Rayshubskiy y otros 2025, eLife ([doi](https://doi.org/10.7554/eLife.102230)) **[R]** | Dos tipos de células descendentes del giro dan "'see-saw' steering commands, so that increasing output from one brain hemisphere is accompanied by decreasing output from the other hemisphere" | El giro de la mosca sale de la diferencia entre lados. En F28 el lado del robot libre casi se anula entre mitades y el del auto no | No medí esas células una por una en el modelo. El resumen no dice qué pasa con un cuerpo que no gira por diferencia |
+
+## El tiempo de la consecuencia y la infancia
+
+Leído el 1 de enero de 2027, los resúmenes, según PubMed. Para [F30](F30.md).
+
+| Fuente | Qué muestra | Dónde se usa | Hasta dónde llega |
+|---|---|---|---|
+| Yagishita y otros 2014, Science ([doi](https://doi.org/10.1126/science.1255514)) **[R]** | "dopamine promoted spine enlargement only during a narrow time window (0.3 to 2 seconds) after the glutamatergic inputs" | El rango de las memorias largas de F30 (hasta 1,6 s): una sinapsis puede guardar por ese tiempo la marca de lo que hizo | Estriado de ratón, y la señal tardía es dopamina. En el cordón de F30 lo que llega tarde es lo que cambió en las células descendentes, no una recompensa |
+| Thornton y McAuliffe 2006, Science ([doi](https://doi.org/10.1126/science.1128727)) **[R]** | Los suricatos adultos "alter their prey-provisioning methods as pups grow older", y así las crías aprenden a manejar presas | El destete de F30: la presa se trae cerca primero y después más lejos, por edad | Lo que cambia en el suricato es cuán entera y viva llega la presa, no la distancia. Tomo solo la idea de graduar por edad; las distancias son mías |
