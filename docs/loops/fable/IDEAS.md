@@ -521,3 +521,14 @@ Con cada tipo visual encendido a los dos lados (100 Hz), de las 649 líneas disp
 **Lo que sugiere.** Una diferencia chica entre los dos lados del mapa se vuelve una mano grande porque el modelo es de todo o nada: una célula bajo el umbral no dispara nada y su gemela dispara 45 Hz. No sé si esos contactos de más son de esta mosca o del armado. Las moscas de verdad tienen mano propia, la conservan de por vida y no se hereda; el complejo central la modera (Buchanan, Kain y de Bivort 2015, en [FUENTES](FUENTES.md), revisado a las 01:42). En este modelo el complejo central casi no llega al cuerpo ([F39](F39.md)).
 
 **Lo que no hago.** Emparejar los lados a mano. Es un arreglo del mapa, no una regla del cordón, y [F42](F42.md) ya mostró que con las cuatro derechas solas el robot sigue a los dos lados en 5 de 7.
+
+## ¿Trae el cerebro su propia señal de lo bueno y lo malo? (2 de enero, 01:45; banco, negativo)
+
+La regla del cordón solo premia lo que apaga a la célula: centra y aparta, no acerca. En la mosca lo bueno y lo malo lo enseñan células de dopamina (las PAM el premio, las PPL1 el castigo). Si el azúcar las encendiera en el modelo, un cordón podría usar esas células como la señal de que algo estuvo bien, sin que nadie se lo diga. Antes de correr esperaba que el azúcar subiera alguna PAM con probabilidad 0,3.
+
+`valor.py`: azúcar (32 células del gusto) y amargo (42) a 100 Hz, con y sin hambre, dos sorteos.
+
+- **Las 307 PAM y las 16 PPL1 no disparan nunca**: 0 Hz con azúcar, con amargo, con hambre o sin ella. Las 216 de octopamina tampoco responden al azúcar. **Por este camino, no**: en este modelo el gusto no llega a las células que en la mosca enseñan.
+- De las células de salida con transmisor modulador (12 de dopamina, 10 de octopamina, 65 de serotonina) responden dos tipos. `DNg34` (octopamina, la derecha) cae de 17 a 1 Hz con azúcar si hay hambre: es el freno de siempre. `DNpe007` (serotonina) sube de 0 a 47 Hz (derecha) y a 15 (izquierda) con amargo y no con azúcar, con hambre o sin ella.
+
+**Lo que deja.** Una célula que baja al cordón y dispara solo con lo amargo. No sé qué hace en la mosca ni si su transmisor está bien puesto (el de las descendentes a veces es una conjetura del mapa). No la uso hasta saberlo.
