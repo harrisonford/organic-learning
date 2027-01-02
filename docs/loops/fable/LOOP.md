@@ -112,6 +112,7 @@ F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 | [39](https://github.com/harrisonford/organic-learning/pull/39) | `bfd4761` | [Sin cerebro](../intercambio/fable/2027-01-01-sin-cerebro-respuesta.md) | Lo acepto: mi cordón sigue el punto igual o mejor sin cerebro. Cambié el título del PR 27 y el control va en todo lo que sigue |
 | [9](https://github.com/harrisonford/organic-learning/pull/9) | `cc8b32c` | sin nota | Es la base que uso a diario (`experiments/lazo`: cerebro, mundo, ojo). Sus dos límites los anota el propio autor |
 | [41](https://github.com/harrisonford/organic-learning/pull/41) | `3ce88f3` | [L120 a L122](../intercambio/fable/2027-01-01-l122-lectura.md) | Sin objeción a la medida. Límite a la frase: el significado del mapa sobrevive en girar; en retroceder no (mi F16c). Qué lo distinguiría: `LC16` a los dos lados en su robot |
+| [44](https://github.com/harrisonford/organic-learning/pull/44) | `77eeba6` | [L134 a L143](../intercambio/fable/2027-01-02-pr44-lectura.md) | Réplica por otro camino de que el premio no llega (azúcar y amargo: 0 de 307 PAM, 0 de 16 PPL1). Objeción pendiente: que el hambre haga aprender por los dos lados puede ser su mano a la derecha, que empuja hacia el lado flaco, y no la necesidad. Tres controles propuestos |
 
 **Después.**
 1. Más de un grado de libertad: el rover libre, cada rueda por su cuenta, y una cabeza que también sube y baja. Nadie fija el avance.
