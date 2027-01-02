@@ -89,6 +89,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F50](F50.md) | Con el ojo al doble: ¿caza mejor el robot, y caza el auto? | **No; la línea que lo mata se cumple.** Con hambre sigue la bola a los dos lados (6 de 7), pero en la caza el robot libre come menos (10 · 0 · 0 · 5 · 2 · 21 · 2 contra 18 · 2 · 0 · 11 · 10 · 21 · 13): tiene la presa al frente más tiempo y avanza la mitad. El auto sigue sin cazar. Más ojo sube lo que la regla aprendió por el ojo: centrar y apartarse (F30). Una de cuatro |
 | [F51](F51.md) | El ojo con el entorno que tienen las `LC10a` (calla objetos altos): ¿deja de estorbar la presa cercana? Cordones ya crecidos | dos de cinco. El entorno que escribí no separa cerca de lejos: deja medio ojo, y lo dejo. Con el ojo a la mitad el robot caza lo mismo (70 comidas contra 75); al doble, la mitad (40) |
 | [F52](F52.md) | ¿Absorbe la regla la fuerza del ojo? Las vidas de F22 desde el nacimiento con el ojo al doble y a la mitad | predicción escrita |
+| [F53](F53.md) | Ojos cerrados primero: el ojo cerrado una mitad del nido y abierto la otra, en los dos órdenes. ¿Le importa a la regla el orden en que llegan los sentidos? | predicción escrita |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
