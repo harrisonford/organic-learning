@@ -1,11 +1,11 @@
 """H34: does a scrap tune itself with its own activity, before it is used? The fly's optic lobe in rates. Map only: no spikes, none of the lines' engines.
 Cells: the map's optic and visual projection classes. rate = clip(G x (signed contacts @ rates) + b, 0, 1). The lamina cells L1, L2, L3 are drawn: 1 inside a disc, 0 outside
 (as in the Fable line's F59, where the same disc on the same cells reached no LC10a cell in the spiking model).
-Each cell has two numbers of its own that the map does not bring: b, how much it fires by itself, and G, how much it answers to a contact.
-Tuning, with no eye open: waves (bands across the lamina, at any slant and place). After each batch of waves every cell moves b to bring its mean rate to R0
-and scales G so that the spread of all it hears over the waves fits its range, S0. Local and slow; no labels, no task, nothing about LC10a.
+Each cell has two numbers of its own: G, how much it answers to a contact, and b, how much it fires by itself. G is one over the contacts the cell receives (as born).
+Tuning, with no eye open: waves (bands across the lamina, at any slant and place). After each batch of waves every cell moves b to bring its mean rate to R0.
+Local and slow; no labels, no task, nothing about LC10a. (Two earlier procedures also scaled G to a range; the net did not come to rest. See the page.)
 Then F59's look: a dark disc of 22 deg (and of 8.5) at -60, -30, +30, +60 deg. Do the LC10a cells that look at it change more than those that look away?
-Arms: tuned (each cell its own numbers); alike (every cell with the median numbers of the tuned ones); born (G = 1 / the contacts it receives, b = 0; no prediction).
+Arms: tuned (each cell its own G and its own b); alike (every cell with the median G and the median b); born (its own G, b = 0; no prediction).
 Needs the plasticity line's code for the map and the lines of sight: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.
     ondas.py          tunes and looks          ondas.py tune      tunes and says how far each cell got, no look          ondas.py settle 30      the same, every 5 rounds          ondas.py fake
 """
@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 
-R0, S0, A, T, B, ROUNDS = .1, .1, .6, 10, 16, 20
+R0, S0, A, T, B, ROUNDS = .1, .1, .15, 40, 8, 20          # A, T: small steps, and many, so that loops that hold back do not swing
 AT, SIZE, BAR = (-60, -30, 30, 60), (22., 8.5), 3.
 
 
@@ -62,10 +62,8 @@ def tune(W, lam, where, up, rng, rounds=ROUNDS):
 def once(W, G, b, lam, where, up, rng):
     """one batch of waves, and every cell moves its two numbers"""
     r = run(W, G, b, lam, waves(rng, where, up))
-    hears = G * (W @ r).std(1)                                                       # the spread, over the waves, of all that the cell hears
     b = np.clip(b + .5 * (R0 - r.mean(1)), -1, 1).astype("f4")                       # how much it fires by itself: back to its mean rate
-    G = np.where(hears > 1e-6, G * np.sqrt(S0 / np.maximum(hears, 1e-6)), G).astype("f4")          # how much it answers: what it hears is scaled to fit its range (half the way each round)
-    return G, b
+    return G, b                                                                       # how much it answers stays as born: one over the contacts it receives (scaling it to a range made the net swing by itself)
 
 
 def look(W, G, b, lam, where, up, lc, lcwhere, rng):
@@ -147,7 +145,7 @@ if __name__ == "__main__":
         G, b = born(W)
         for k in range(1, int(sys.argv[2]) + 1):
             G, b = once(W, G, b, lam, where[lam], up[lam], rng)
-            if k % 5 == 0:
+            if k % 10 == 0:
                 X = waves(np.random.default_rng(1), where[lam], up[lam], 16)
                 r = run(W, G, b, lam, X)
                 step = np.clip(G[:, None] * (W @ r) + b[:, None], 0, 1)
