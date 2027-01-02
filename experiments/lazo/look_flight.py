@@ -5,6 +5,7 @@ A control by hand, asked by the review of the ideas line: the map says that a th
 python -m experiments.lazo.look_flight FOLDER_OF_F03_LIVES [cords] [in|out|inout]"""
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -52,7 +53,8 @@ if __name__ == "__main__":
     how = sys.argv[3] if len(sys.argv) > 3 else ""
     if how:
         print(f"by hand ({how}): thin side, what its thing cells say x, what the output cell says x:", evened(G["net"][0], kinds, side, how), flush=True)
-    for seed in [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else "21,22,23").split(",")]:
+    seeds, turns = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else "21,22,23").split(",")], []
+    for seed in seeds:
         rider = l123.Rider(seed, True)
         l129.awake(seed, l88.RATE)
         b = G["net"][0].twin(7700 + seed)
@@ -73,4 +75,7 @@ if __name__ == "__main__":
                     x, log = show(b, rider, p, [(thing[s], a, z)], z, watch=watch)
                     g.append(x[-1] - x[a - 1]), h.append(log[a + 5:].mean(0))
                 h = np.mean(h, 0)
+                turns.append(np.mean(g))
                 print(f"cord {seed} | thing {name} on the {s:<5}: turns {np.mean(g):+.0f} deg ({' '.join(f'{v:+.0f}' for v in g)}) | " + " ".join(f"{t} L {h[2 * i]:.0f} R {h[2 * i + 1]:.0f}" for i, t in enumerate(READ)), flush=True)
+    Path("out/lazo/flight").mkdir(parents=True, exist_ok=True)
+    np.savez(f"out/lazo/flight/{how or 'asis'}.npz", turn=np.array(turns).reshape(len(seeds), 2, 2), seeds=seeds)        # cords x thing (A, B) x side the thing is on (left, right); deg, + = to the left

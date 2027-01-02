@@ -7,7 +7,7 @@ side      the thing's cells of the side where the dot is, 100 Hz (L138; within 5
 both      the thing's cells of both sides, 100 Hz each
 halves    the thing's cells of both sides, 50 Hz each (the drive of `side`, spread over the two sides)
 on the map as it is and with the thin side of the learning centre raised by hand (L143, look_flight.evened `inout`).
-python -m experiments.lazo.l144 FOLDER_OF_F03_LIVES [maps: asis,even] [cords] [repeats]; python -m experiments.lazo.l144 table"""
+python -m experiments.lazo.l144 FOLDER_OF_F03_LIVES [maps: asis,even,zone] [cords] [repeats]; python -m experiments.lazo.l144 table"""
 import multiprocessing as mp
 import os
 import sys
@@ -21,6 +21,7 @@ from .l136 import SHARE, SIDES, steps
 from .l138 import NEAR, SECONDS, START
 from .learn import MET, Plastic
 from .look_flight import evened
+from .look_zone import zoned
 from .world import STEP, wrap
 
 G, OUT = l02.G, Path("out/lazo/l144")
@@ -53,7 +54,9 @@ def life(job):
     which, seed, repeats = job
     f = G["fly"]
     kinds, side = f.type.astype(str), f.side.astype(str)
-    by = evened(G["net"][0], kinds, side, "inout") if which == "even" else {}      # in this process only: every job is its own fork
+    if which == "zone":                                           # every type the seeing Kenyon cells reach, the right side scaled to the left's sum (look_zone.py), and what the flagged output cell says
+        zoned(G["net"][0], kinds, side)
+    by = evened(G["net"][0], kinds, side, "inout" if which == "even" else "out") if which in ("even", "zone") else {}      # in this process only: every job is its own fork
     rider = l123.Rider(seed, True)
     l129.awake(seed, l88.RATE)
     b = G["net"][0].twin(7700 + seed)
