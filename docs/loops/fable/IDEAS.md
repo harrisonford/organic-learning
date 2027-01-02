@@ -567,3 +567,11 @@ Calza con lo que Kris pide para todo el proyecto: que el nacimiento de neuronas 
 **Cómo lo haría, y qué falta leer antes.** Células entre las de salida y las unidades, que nacen donde llega una señal que ninguna célula blanda puede tomar, aprenden con la regla de siempre mientras son jóvenes y dejan de cambiar al madurar por uso. Sin calendario: nace donde hace falta. Antes de construir: qué dice la biología sobre cuándo madura una célula de la médula (ventana por edad o por uso) y sobre qué llama a un nacimiento.
 
 **Lo que predice la cuenta de la línea de ideas:** protegería la mitad (el avance que el ojo quita) y no la otra (el retroceso que agrega), salvo que la lección nueva vaya a células distintas.
+
+## Un cuerpo que tira, despierto (2 de enero, 07:37; propuesta de la línea de plasticidad, nada corrido)
+
+La línea de plasticidad le enseña a su cerebro un cuerpo que tira a 120°/s y ve que esa lección es lenta, es un solo empuje que se corre y no guarda dos cuerpos (su L153). Me avisa de dónde lo aprende la mosca. Según PubMed (resúmenes leídos por esa línea, no por mí): una mosca sujeta aprende a girar a un lado solo por lo que le pasa al girar, y ese aprendizaje necesita una proteína en las motoneuronas del ala, no en el cerebro ([Ehweiner, Duch y Brembs 2024](https://doi.org/10.12688/f1000research.146347.2)). O sea, del lado del cordón.
+
+Lo que ya tengo cerca: cuerpos con una rueda débil o que responden tarde, con la regla puesta despierto ([F03](F03.md), [F10](F10.md)). Lo que no tengo: un tirón que gira el cuerpo todo el tiempo, y un sentido del propio giro (las propuestas H25 y H28 de la línea de ideas).
+
+**La prueba sería:** el robot libre despierto, con la regla puesta, y el cuerpo tirando a un lado; medir a cuántos grados queda la bola y si al quitar el tirón queda sobrante. Va después del cordón que nace de a poco, porque los dos tocan lo mismo: qué guarda el cordón cuando el cuerpo o los sentidos cambian.
