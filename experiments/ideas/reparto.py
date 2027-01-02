@@ -2,7 +2,7 @@
 Output cells by who fires them on its bench, over 5 Hz: hunger alone (CL210 at 100 Hz, dulce_CL210.npz), the eye of either side (LC10a at 100 Hz, visual.npz).
 Hunger's push is what hunger alone fires times the saved cord, forward minus back units (as its f19_empuje.py), here split by class of output cell,
 for the cords raised with half the eye, the usual eye and twice the eye (seeds 91 to 97). Also what each life's record keeps of the nest (meals begun, time tasting).
-python reparto.py FABLE_OUT [f53 [order]]      python reparto.py fake"""
+python reparto.py FABLE_OUT [f53 [order] | f54]      python reparto.py fake"""
 import json
 import sys
 from pathlib import Path
@@ -12,6 +12,7 @@ import numpy as np
 FB = np.array([1, -1, 1, -1.])                                   # units of the free rover: left forward, left back, right forward, right back
 REARED = (("half", "f52_mitad"), ("usual", "f22"), ("twice", "f52_doble"))
 F53 = (("shut, then open", "f53_ciego_ve"), ("open, then shut", "f53_ve_ciego"))
+F54 = (("half", "f54_mitad"), ("usual", "f54_uno"), ("twice", "f54_doble"))            # the Fable line's repeat of F52 on seeds never run (101 to 107)
 HALF, USUAL = 2.91, 1.44                                          # the shared cells' sums in the cords raised with half and with the usual eye (this script, 05:16)
 SEEDS = range(91, 98)
 
@@ -83,6 +84,11 @@ def report(alone, eye, sign, cords, nest=None):
         m = sum(x["begins"] for x in nest["twice"]) / max(sum(x["begins"] for x in nest["half"]), 1)
         print(f"3. the nest's meals do not explain it (twice ate two thirds or more of half): {m:.2f} -> {'met' if m >= 2 / 3 else 'failed'}")
     print(f"what kills 'the fight is inside the shared cells': the cells only hunger fires keep no more than 0.15 above the shared ones -> {'met' if kept['only hunger'] <= kept['hunger and the eye'] + .15 else 'not met'}")
+    h, u, w = (tot["hunger and the eye", r] for r in ("half", "usual", "twice"))
+    line = h + (w - h) / 3                                        # a straight line in the amount of eye (0.5, 1, 2) gives this at the usual eye
+    below = sum(push(s, alone, sign, cl["hunger and the eye"]) < 0 for s in cords["twice"])
+    print(f"the shared cells against the amount of eye: half {h:+.2f}, usual {u:+.2f}, twice {w:+.2f}; a straight line gives {line:+.2f} at the usual eye, off by {abs(u - line):.2f} -> {'within 0.5' if abs(u - line) <= .5 else 'not within 0.5'}")
+    print(f"the shared cells raised with twice the eye are below zero in {below} of {len(cords['twice'])}")
     return kept
 
 
@@ -101,9 +107,9 @@ if __name__ == "__main__":
     z, v = np.load(out / "sentidos/dulce_CL210.npz"), np.load(out / "sentidos/visual.npz")
     assert (z["dn"] == v["dn"]).all()
     cords, nest = {}, {}
-    for r, folder in (F53 if "f53" in sys.argv else REARED):
+    for r, folder in (F53 if "f53" in sys.argv else F54 if "f54" in sys.argv else REARED):
         cords[r], nest[r] = [], []
-        for seed in SEEDS:
+        for seed in (range(101, 108) if "f54" in sys.argv else SEEDS):
             c, j = np.load(out / "f19" / folder / f"azucar_libre_{seed}.npz"), json.load(open(out / "f19" / folder / f"azucar_libre_{seed}.json"))
             assert (c["dn"] == z["dn"]).all()
             got = push(c["s"], z["alone"], v["sign"], np.ones(len(z["alone"]), bool))
