@@ -16,6 +16,7 @@ With ROOM out of reach the cord is the cord of F09, step by step (python -m expe
 
 python -m experiments.fable.f58 NAME ROOM "0,1" "azucar libre SEEDS fill=20 branches=4" ...    the eye x0 the first half of the nest, x1 the second
         ("1,1": the eye open all along). Results in out/fable/f19/NAME, with the births of each unit
+python -m experiments.fable.f58 tabla [TAG]
 """
 import json
 import os
@@ -88,9 +89,50 @@ def same(steps=3000, cells=60, units=4):
     print("with a small ROOM: cells matured by unit", c.born.tolist(), "| contact, mature and young:", round(float(c.old.sum()), 3), round(float(c.young.sum()), 3), "| largest young cell", round(float(c.young.sum((0, 2)).max()), 3))
 
 
+SEEDS = list(range(91, 98)) + list(range(101, 108))
+OLD = dict(ciego_ve=("f53_ciego_ve", "f53_ciego_ve"), ve_ciego=("f53_ve_ciego", "f53_ve_ciego"), siempre=("f22", "f54_uno"))      # the cord of F09, same lives: seeds 91-97, 101-107
+
+
+def table(tag="f58"):
+    """the cord that is born little by little beside the cord of F09, same lives and seeds"""
+    out = f19.OUT
+
+    def life(name, s):
+        q = out / name / f"azucar_libre_{s}.json"
+        return json.loads(q.read_text()) if q.exists() else None
+
+    def meals(name, s):
+        for q in (out / name).glob("*.json"):
+            j = json.loads(q.read_text())
+            if j["seed"] == s and j["see"] == 1 and j["world"] == 1 and j.get("speed", 0) == 0 and j.get("far", .8) == .8:
+                return j["hunt"]["meals"]
+
+    push, eat = {}, {}
+    for arm in OLD:
+        new = {s: life(f"{tag}_{arm}", s) for s in SEEDS}
+        old = {s: life(OLD[arm][s > 100], s) for s in SEEDS}
+        push[arm] = ([new[s]["push"]["net"] if new[s] else np.nan for s in SEEDS], [old[s]["push"]["net"] for s in SEEDS])
+        eat[arm] = ([meals(f"{tag}_{arm}_caza", s) for s in SEEDS], [meals(("f22_caza" if arm == "siempre" and s < 100 else OLD[arm][s > 100] + "_caza"), s) for s in SEEDS])
+        say = lambda v, f: " · ".join("-" if x is None or x != x else format(x, f) for x in v)
+        print(f"{arm:9s} push, born little by little: {say(push[arm][0], '+.2f')} | mean {np.nanmean(push[arm][0]):+.2f}\n{'':9s} push, cord of F09:           {say(push[arm][1], '+.2f')} | mean {np.mean(push[arm][1]):+.2f}")
+        print(f"{'':9s} meals in new places:          {say(eat[arm][0], 'd')} | total {sum(x for x in eat[arm][0] if x is not None)}\n{'':9s} meals, cord of F09:           {say(eat[arm][1], 'd')} | total {sum(x for x in eat[arm][1] if x is not None)}")
+        if all(new.values()):
+            print(f"{'':9s} cells matured per unit, mean: {say([float(np.mean(new[s]['born'])) for s in SEEDS], '.1f')} | contact per unit {np.mean([np.mean(new[s]['contact']) for s in SEEDS]):.1f} (cord of F09 {np.mean([np.mean(old[s]['contact']) for s in SEEDS]):.1f})")
+    for k, name in ((0, "born little by little"), (1, "cord of F09")):
+        a, b = np.array(push["ciego_ve"][k]), np.array(push["ve_ciego"][k])
+        print(f"order, {name:21s}: closed->open over open->closed, ratio of mean pushes {np.nanmean(a) / np.nanmean(b):.2f} | open->closed higher in {int(np.nansum(b > a))} of {int(np.isfinite(a + b).sum())} | mean difference {np.nanmean(b - a):+.2f}")
+    a, b = np.array(push["ciego_ve"][0]), np.array(push["ciego_ve"][1])
+    print(f"closed->open, push higher born little by little than in the cord of F09 in {int(np.nansum(a > b))} of {int(np.isfinite(a).sum())}")
+    a, b = np.array(push["ve_ciego"][0]), np.array(push["ve_ciego"][1])
+    print(f"open->closed, push lower born little by little than in the cord of F09 in {int(np.nansum(a < b))} of {int(np.isfinite(a).sum())}")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "igual":
         same()
+        sys.exit()
+    if sys.argv[1] == "tabla":
+        table(*sys.argv[2:])
         sys.exit()
     os.environ.setdefault("MUJOCO_GL", "egl")
     name, room, (a, b) = sys.argv[1], float(sys.argv[2]), (float(x) for x in sys.argv[3].split(","))
