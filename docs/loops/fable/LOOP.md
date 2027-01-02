@@ -62,7 +62,8 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F26b](F26b.md) | ¿Eso es del cerebro o del cordón? El hambre pegada después del cerebro. | **Del cerebro; mi explicación por el cordón era falsa** (27 corridas). Con el hambre pegada después del cerebro el robot lleva la bola 41° a 52° a un lado y nunca al frente; con el hambre por el cerebro, 6° a 16°. Cinco grupos más de células al azar no hacen nada. |
 | [F27](F27.md) | Banco: ¿el giro a la derecha del robot con hambre viene de que la orden de caminar tiene 3 células a un lado y 4 al otro? | **No; la línea que lo mata se cumple.** Las 3 izquierdas solas piden girar a la derecha en los seis cordones; con 3 y 3 el sesgo no baja. El lado está en el cableado que sigue. |
 | [F28](F28.md) | Banco: el lado del robot contra lo que puede pedir su ojo, en el robot libre y en el auto. | **Separa a los dos cuerpos** (se cumplen las dos predicciones). Lado ÷ ojo: robot libre 0,08 · 0,17 · 0,17; auto 0,99 · 0,76 · 0,66. El ojo le pide al volante ocho veces menos que a las ruedas, con el mismo lado. |
-| [F29](F29.md) | ¿Caza el auto si se le quita el lado a mano? Cuatro controles de banco. | Escrito antes de correr. Corriendo. |
+| [F29](F29.md) | ¿Caza el auto si se le quita el lado a mano? Cuatro controles de banco. | **No; la línea que la mata se cumple** (12 cazas). Sin lado va derecho y no se vuelve a la presa (0,03 · 0,02 · 0,09; azar 0,17). Con el volante por 8, con las dos cosas o sin reversa, tampoco. Tercera explicación mía del auto que falla hoy; no pruebo más parches a mano. |
+| [F26c](F26c.md) | ¿Necesita cerebro el hambre para encender la persecución? El brazo sin cerebro que le faltó a F26, con siete cordones nuevos. | Escrito antes de correr. Corriendo. |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
