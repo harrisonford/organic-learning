@@ -5,6 +5,7 @@ The runners are F49's follow and F19f's hunt, with the brain's own copy of the m
 
 python -m experiments.fable.f57 sigue NAME TYPE BY "SEEDS eye=LC10a source=f22" ...            results in out/fable/f19/f49_NAME
 python -m experiments.fable.f57 caza NAME FROM TYPE BY "azucar libre SEEDS world=1" ...         results in out/fable/f19/NAME
+python -m experiments.fable.f57 banco                                                           prints
 """
 import os
 import sys
@@ -25,10 +26,43 @@ def knob(types, by):
     return make
 
 
+def bench(seed=91, seconds=30.):
+    """Looked at after the result, no prediction: the robot held still and sated, the ball going round at 60 deg/s. What the two paths
+    and the descending cells fire, and what the cord asks, with the usual eye and with it doubled, with and without the knob."""
+    from experiments.lazo.world import STEP, Motion
+    from .f09 import Late
+    from .f17 import body
+    from .f19 import OUT
+    from .f26 import FAR
+    from .sentidos import WAY
+    f, dn, net, lc = G["fly"], G["dn"], G["net"][0], G["lc"]
+    s = np.load(OUT / "f22" / f"azucar_libre_{seed}.npz")["s"]
+    read = {t: np.flatnonzero(f.type == t) for t in ("AOTU019", "AOTU025")}
+    for gain in (100., 200.):
+        for by in (1., 3.):
+            b, brain = body("libre"), knob("AOTU019", by)(net, 3000 + seed)
+            cord = Late(len(dn), b.units, G["sign"][dn], 3000 + seed, .5, tuple(range(1, len(s) + 1)))
+            cord.s[:] = s
+            eye, rover, fired, ask = Motion(G["az"][lc], G["el"][lc], f.side[lc] == "left"), b.model.body("rover").id, [], []
+            for i in range(round(seconds / STEP)):
+                pos, a = b.d.xpos[rover][:2].copy(), 60. * i * STEP
+                at = pos + FAR * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+                b.d.mocap_pos[0] = [at[0], at[1], .17]
+                n = brain.run(STEP * 1e3, lc, eye(b.look()) * gain)
+                ask.append(float(cord.step(n[dn], False, False, None, True) @ WAY))
+                fired.append(np.r_[n[read["AOTU019"]], n[read["AOTU025"]], n[dn].sum(), (n[dn] > 0).sum()])
+                b.act(np.zeros(b.units))
+            fired, ask = np.array(fired), np.array(ask)
+            print(f"eye x{gain / 100:g}, AOTU019 x{by:g} | Hz of AOTU019 {fired[:, 0].mean() / STEP:5.1f} {fired[:, 1].mean() / STEP:5.1f}, of AOTU025 {fired[:, 2].mean() / STEP:5.1f} {fired[:, 3].mean() / STEP:5.1f} | "
+                  f"descending cells: {fired[:, 4].mean() / STEP:6.0f} spikes/s in all, {fired[:, 5].mean():4.1f} cells firing per step | the cord asks to turn, mean size {np.abs(ask).mean():.3f}", flush=True)
+
+
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
     ready([0])
-    if sys.argv[1] == "sigue":
+    if sys.argv[1] == "banco":
+        bench()
+    elif sys.argv[1] == "sigue":
         f49.own = knob(sys.argv[3], float(sys.argv[4]))
         for spec in sys.argv[5:]:
             seeds, *rest = spec.split()
