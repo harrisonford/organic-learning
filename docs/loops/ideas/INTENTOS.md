@@ -45,7 +45,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | `no_suman.py` | f57412f 2027-01-02 02:32 | f57412f 2027-01-02 02:32 | [H22](H22.md), [README](README.md) | [`no_suman.out`](salidas/no_suman.out) |
 | `numero.py` | e9ec5ca 2027-01-02 10:32 | e9ec5ca 2027-01-02 10:32 | [H33](H33.md), [README](README.md) | [`numero.out`](salidas/numero.out) |
 | `ondas.py` | 61a7155 2027-01-02 09:25 | 5b9f670 2027-01-02 09:34 | [H34](H34.md), [README](README.md) | [`ondas.out`](salidas/ondas.out) [`ondas_settle.out`](salidas/ondas_settle.out) [`ondas_settle2.out`](salidas/ondas_settle2.out) [`ondas_settle3.out`](salidas/ondas_settle3.out) [`ondas_tune.out`](salidas/ondas_tune.out) [`ondas_tune2.out`](salidas/ondas_tune2.out) |
-| `oye.py` | sin commit aún | sin commit aún | [H45](H45.md), [README](README.md) | [`oye_rate.out`](salidas/oye_rate.out) |
+| `oye.py` | fe46e6c 2027-01-02 13:50 | 7f1fac0 2027-01-02 13:52 | [H45](H45.md), [README](README.md) | [`oye.out`](salidas/oye.out) [`oye_rate.out`](salidas/oye_rate.out) [`oye_short.out`](salidas/oye_short.out) [`oye_short_len.out`](salidas/oye_short_len.out) |
 | `parche.py` | c683eaf 2027-01-02 00:45 | c683eaf 2027-01-02 00:45 | [H16](H16.md), [README](README.md) | [`parche.out`](salidas/parche.out) |
 | `parecido.py` | c3fab4b 2027-01-01 15:24 | c3fab4b 2027-01-01 15:24 | [H7](H7.md) | no se guardó |
 | `parejas.py` | e1b63ed 2027-01-02 00:58 | abf4156 2027-01-02 01:12 | [H13](H13.md), [H17](H17.md), [README](README.md) | [`parejas.out`](salidas/parejas.out) |
