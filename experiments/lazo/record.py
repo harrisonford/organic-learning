@@ -24,7 +24,7 @@ cell = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).replace("|", "/"
 
 def read(near):
     """what the words around a citation say of how it was read"""
-    whole = re.search(r"texto (entero|completo)|le[ií]d[oa] (enter|complet)[oa]|le[ií]d[oa] por partes|PMC\d", near, re.I)
+    whole = re.search(r"textos? (entero|completo|abierto)s?|le[ií]d[oa] (enter|complet)[oa]|le[ií]d[oa] por partes|PMC\d", near, re.I)
     if whole:
         return "texto completo" + (", por un ayudante" if "ayudante" in near else "")
     if re.search(r"resumen|abstract", near, re.I):
