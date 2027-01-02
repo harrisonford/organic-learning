@@ -4,7 +4,10 @@ Read: how much of that command is left on the output cells it fires (the brake, 
 its output cells that dopamine lands. Two groups, as the plasticity line named them in L134 before this count: AWAY, the types that push a robot away (weaken them and it
 comes near), and NEAR, the types that pull it near (weaken them and it goes away). Landing on a group = mean Hz of the dopamine cells, weighted by their contacts on it.
 Controls: five groups of 30 sensory cells that are not taste, drawn by lot; and the contacts dealt by lot among the dopamine cells (1000 deals).
-Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   premio.py"""
+Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   premio.py [senses]
+"senses": every other sense (not taste, not the eye), one type at a time, both sides: which of them reach the dopamine cells, and on which group it lands."""
+import sys
+
 import numpy as np
 from scipy.stats import spearmanr
 
@@ -23,6 +26,25 @@ taste = [np.flatnonzero((cls == "gustatory") & (sub == k)) for k in names]
 walk, out, dan = fly.pick("CL210"), np.flatnonzero(fly.kind == "descending"), np.flatnonzero(cls == "DAN")
 size = abs(m[dan]).tocsc()
 on = np.stack([np.asarray(size[:, fly.pick(g)].sum(1)).ravel() for g in (AWAY, NEAR)])     # group x dopamine cell: contacts
+if "senses" in sys.argv:                                                                    # every other sense, one type at a time: which of them reach the dopamine cells?
+    ok = (fly.kind == "sensory") & ~np.isin(cls, ("gustatory", "visual", "optic_lobes")) & (fly.type != "")
+    kinds = [k for k in sorted(set(fly.type[ok])) if (ok & (fly.type == k)).sum() >= 5]
+    groups = [np.flatnonzero(ok & (fly.type == k)) for k in kinds]
+    r = fire(Spikes(m), [(g, 100.) for g in groups], ms=1000)
+    land = on @ r[dan] / on.sum(1, keepdims=True)
+    pam, ppl = (np.char.startswith(fly.type[dan], q) for q in ("PAM", "PPL1"))
+    print(f"{len(kinds)} sensory types of 5 cells or more, not taste, not the eye. Those that land 1 Hz or more on a group, the largest first:")
+    print("type | class | cells | PAM, PPL1 cells over 5 Hz | lands on AWAY, on NEAR (Hz)")
+    for i in np.argsort(-land.sum(0)):
+        if land[:, i].max() >= 1 or kinds[i] in ("ORN_DM1", "ORN_VA2", "ORN_V"):
+            print(f"{kinds[i]:16} {cls[groups[i][0]][:14]:14} {len(groups[i]):4} | {int((r[dan, i][pam] > LEAST).sum()):3} {int((r[dan, i][ppl] > LEAST).sum()):2} | {land[0, i]:6.1f} {land[1, i]:6.1f}")
+    reach = land.max(0) >= 1
+    print(f"reach: {int(reach.sum())} of {len(kinds)}; more on AWAY {int((reach & (land[0] > land[1])).sum())}, more on NEAR {int((reach & (land[1] > land[0])).sum())}; "
+          f"over twice on AWAY {int((reach & (land[0] > 2 * land[1])).sum())}, over twice on NEAR {int((reach & (land[1] > 2 * land[0])).sum())}")
+    for c in sorted(set(cls[ok])):
+        j = [i for i in range(len(kinds)) if cls[groups[i][0]] == c]
+        print(f"  {c}: {len(j)} types, {int(reach[j].sum())} reach")
+    sys.exit()
 other = np.flatnonzero((fly.kind == "sensory") & (cls != "gustatory"))
 lots = [np.random.default_rng(s).choice(other, 30, replace=False) for s in range(5)]
 drives = [(g, 100.) for g in taste + lots] + [(walk, 100.)] + [(np.r_[walk, g], 100.) for g in taste]
