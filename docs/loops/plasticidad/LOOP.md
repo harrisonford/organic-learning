@@ -100,6 +100,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L163](L163.md) | el número de la célula en la vida con cosas y premio: la vida de L158 sin perilla a mano, con la regla de L161 en las cuatro células de los dos caminos, desde el nacimiento o tras diez minutos de juego libre. ¿Reemplaza a la perilla? | en cola; predicciones escritas antes |
 | [L164](L164.md) | un número para las dos gemelas (propuesta de la línea de ideas): una corriente y una fluctuación por par, las vidas de L161. ¿También un cuerpo que tira para un lado aprende una ganancia? | en cola; predicciones escritas antes |
 | [L165](L165.md) | el número en todas las células que oyen al ojo: ¿el cuerpo encuentra solo a `AOTU019` entre ellas, sin que yo elija las cuatro? | **la cuenta, 2 de 3:** oyen al ojo 3.247 células; dependen de él (más de 0,05 de su entrada) 295 de 59 tipos; `AOTU019` y `AOTU025` son el 6.º y 7.º tipo por lo que reciben. La vida (las 295 con número, libre y con tirón): en cola; predicciones escritas antes |
+| [L166](L166.md) | la célula solo sabe de sí lo que dispara: la traza de la regla es de (disparo − disparo habitual) y no de la fluctuación que pone el programa. ¿Jugando sube `AOTU019` igual? ¿Se queda quieta donde no hay nada que aprender? | en cola; predicciones escritas antes |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
