@@ -44,7 +44,7 @@ class Steered(Spikes):
 
 
 class Central(Plastic):
-    base, local = 10., False
+    base, local, surprise = 10., False, None                    # surprise: what of it the cell did not foresee (foresee.py); nobody uses it unless asked
 
     def __init__(self, brain, *a, **k):
         super().__init__(brain, *a, **k)
@@ -72,6 +72,8 @@ class Central(Plastic):
             self.fast += (now - self.fast) * STEP / .1
             self.slow += (self.fast - self.slow) * STEP / 1.
             self.noise = SIZE * (self.fast - self.slow)
+            if self.surprise:
+                self.noise = self.surprise(self.noise)
         super().step(n, consequence)
 
 

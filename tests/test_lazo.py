@@ -281,3 +281,57 @@ def test_without_the_pump_the_see_saw_is_the_old_one(monkeypatch):
     drop = (old - tires).mean(1)
     assert drop[0] == 0 and np.all(np.diff(drop) >= 0)                      # it only builds up while the cells fire the same
     assert drop[-1] == pytest.approx(70 * .5 * (1 - np.exp(-399 * .02 / 6.)), rel=.01)      # 1 spike per 20 ms is 50 Hz
+
+
+class Cell:
+    """two steering cells (2, 3), an eye cell (0) that tells both where the dot is, and the see-saw (1), that is marked as still"""
+    pre, post, goal = np.array([0, 1, 0, 1]), np.array([0, 0, 1, 1]), np.array([2, 3])
+    still, at = np.array([False, True, False, True]), np.array([0, 1, 0, 1])
+    x = np.zeros(2)
+
+
+@pytest.mark.parametrize("how", ["quick", "foresees"])
+def test_a_slow_answer_to_the_eye_is_not_a_try(how):
+    """what the see-saw says = a slow answer to the dot + a fast push of its own: the cell should be left with the push"""
+    from experiments.lazo import foresee
+    p = Cell()
+    p = foresee.quick(p) if how == "quick" else foresee.foresees(p, .1)
+    rng, felt, left, push = np.random.default_rng(5), [], [], []
+    for k in range(6000):
+        dot, own = 1 + np.sin(2 * np.pi * k * STEP / 8), rng.normal() * .5
+        p.x = np.array([dot, 0.])
+        said = np.array([dot + own, -dot - own])
+        felt.append(said[0]), push.append(own), left.append(p.surprise(said)[0])
+    felt, left, push = (np.array(v[3000:]) for v in (felt, left, push))
+    assert np.corrcoef(left, push)[0, 1] > .9 > np.corrcoef(felt, push)[0, 1] + .2
+    assert abs(left.mean()) < .05
+
+
+def test_foreseeing_uses_neither_the_see_saw_nor_the_other_steering_cells():
+    from experiments.lazo import foresee
+    p = foresee.foresees(Cell(), .1)
+    p.x = np.array([0., 1.])                                                 # only the see-saw speaks: nothing to foresee it from
+    for _ in range(200):
+        np.testing.assert_array_equal(p.surprise(np.array([1., -1.])), [1., -1.])
+
+
+@pytest.mark.parametrize("how", ["within", "dealt"])
+def test_a_new_deal_keeps_the_contacts_and_changes_who_gets_them(monkeypatch, how):
+    from types import SimpleNamespace
+
+    from experiments.lazo import l55, l123, l129, l133
+    n, side = 42, np.array(["left", "right"] * 21)
+    out = np.arange(2, n)                                                    # 40 output cells; cell 0 is of the see-saw, cell 1 is not
+    b = SimpleNamespace(ptr=np.r_[0, 12, 20, np.full(n - 2, 20)], dst=np.r_[np.arange(2, 26, 2), np.arange(2, 10)], w=np.arange(20.))
+    was = b.dst.copy()
+    monkeypatch.setattr(l123, "Rider", lambda *_: SimpleNamespace(dn=out))
+    monkeypatch.setattr(l129, "steers", dict)
+    monkeypatch.setitem(l133.G, "fly", SimpleNamespace(type=np.array([l55.TURNS[0]] + ["other"] * (n - 1)), side=side))
+    monkeypatch.setitem(l133.G, "net", {0: b})
+    monkeypatch.setitem(l133.G, "map", None)
+    l133.deal(how, 3)
+    np.testing.assert_array_equal(b.dst[12:], was[12:])                      # nobody else's contacts move
+    np.testing.assert_array_equal(b.w, np.arange(20.))
+    new = b.dst[:12]
+    assert len(set(new)) == 12 and set(new) <= set(out) and set(new) != set(was[:12])
+    assert (set(side[new]) == {"left"}) == (how == "within")
