@@ -42,10 +42,11 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H8](H8.md) | Un solo maestro: el alivio que cose el cuerpo también marca qué es cada cosa. El mapa diría cuál dopamina es premio | plasticidad (L134) y Fable (F19 a F23) | **muerta** en este modelo: ni el azúcar ni el amargo encienden dopamina del centro de aprendizaje, y el hambre tampoco |
 | [H9](H9.md) | El cuello: los retazos no se cosen entre sí. Se juntan en las células de salida, y ahí un estado le abre el paso a un sentido | Fable (F26), y quien arme un híbrido | **se sostiene en el banco**: sin contactos por dentro el hambre le agrega al ojo lo mismo o algo más (igualando el disparo); sin sus contactos sobre las salidas, un cuarto. Falta la conducta: Fable la toma como F34, igualando el disparo de salida entre cortes |
 | [H10](H10.md) | El valor no tiene lado: lo que se sabe o se necesita le abre o le cierra el paso a un sentido que sí lo tiene | plasticidad (L137) | **a medias**: las salidas del centro de aprendizaje le cambian la voz al ojo, pero la bajan, al revés del valor. Solo el hambre multiplica. Para la vista la premisa estaba mal |
+| [H11](H11.md) | Si un estado multiplica o tapa lo que pide un sentido se lee de sus contactos sobre las células de salida | quien arme un híbrido | **muerta** la lectura por contactos (correlación +0,10 y −0,07). Queda un dato: multiplicar es muy raro, 0 de 50 tipos al azar |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py`, `cuello.py` y `valor.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py`, `cuello.py`, `valor.py` y `multiplica.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
@@ -60,6 +61,7 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | Retroceder entra por una puerta angosta, las MDN (H5) | **La mosca**, línea de Fable (F16c): con el par verdadero del tacto lo heredan tipos que no las encienden. Lo que cuenta es el sentido con que se cosió |
 | Lo heredado se calcula comparando cada sentido con el del nido (H7) | La cuenta, por mi condición: +0,01 en un nido, y en el otro lo mismo que el azar |
 | Los gustos que frenan la orden de caminar encienden la dopamina de premio, y así el mapa dice qué es bueno (H8) | La cuenta, por mi condición: ninguna clase del gusto que frena llega a esa dopamina, salvo una que cae parejo en premio y castigo. Cualquier olor sí la enciende, siempre igual |
+| Lo que un estado hace en el cuello se lee de sus contactos, a uno y dos pasos, sobre las células de salida que usa el ojo (H11) | La cuenta, por mi condición: correlación de rangos +0,10 y −0,07 entre 50 tipos. Hay que encenderlo |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
