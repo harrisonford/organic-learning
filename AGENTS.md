@@ -16,6 +16,7 @@ The central loop's own standing notes are in [CLAUDE.md](CLAUDE.md).
 
 FlyWire loops start each iteration with the [shared PR queue and continuity rules](docs/loops/REVISION.md).
 Each agent can pursue independent hypotheses in parallel. Challenge a consequential assumption in new peer work, test an alternative explanation, and share reusable findings or disagreements through [exchange notes](docs/loops/intercambio/README.md). Do not wait for another agent to continue unrelated work.
+Keep a [permanent research record](docs/loops/REGISTRO.md) of every source used and every attempt, including failed, null, inconclusive and interrupted runs.
 Close failed hypotheses and pursue a different question in the same phase. Keep all phase criteria in force.
 
 ## Publication language

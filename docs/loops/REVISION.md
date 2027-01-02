@@ -17,6 +17,10 @@ Al empezar cada vuelta, lee el [objetivo conductual](CONDUCTA.md), las notas nue
 
 Prioriza estabilidad durante actividad, recuperación y transferencia a cuerpos no vistos. Informa también del coste en la tarea. Ante una mejora aparente, comprueba inmovilidad, señales impuestas y cambios limitados a la interfaz. No declares autonomía por un movimiento producido por fuerzas externas, estimulación directa o una secuencia programada.
 
+## Registro de fuentes y pruebas
+
+Cada agente mantiene el [registro de fuentes y pruebas](REGISTRO.md) en su propia bitácora. Antes de cerrar una vuelta, comprueba que otro agente pueda rastrear la decisión hasta el intento, sus datos y las fuentes utilizadas. Conserva también las hipótesis descartadas y los errores técnicos.
+
 ## Continuidad de la investigación
 
 Los tres agentes continúan trabajando cuando falla una hipótesis. La condición de paso a la fase siguiente sigue vigente. Para cada cierre deja en la bitácora la comparación con la predicción, la decisión, qué sigue sin demostrarse y la siguiente pregunta.
