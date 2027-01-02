@@ -5,7 +5,7 @@ pooling cell that hears the same eye (AOTU041) brakes them. This count asks wher
     triad cell      a cell outside S that gets SHARE or more of its input from S, and BRAKE or more of all its brake from pooling brakes of S
     on a road       a triad cell that is a descending neuron or gives ROAD or more of the input of one
 The control: the pooling brakes keep whom they brake and swap among themselves which senses they hear (rows shuffled among the braking cells).
-    triadas.py            the census (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap)
+    triadas.py [LIST.tsv] the census (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap); with a file name, writes the whole list there
     triadas.py fake       the census on a map of twelve cells made by hand
 """
 import sys
@@ -121,7 +121,7 @@ WORDS = {1: f"the known one comes out: with {KNOWN[0]} as the sense, every {' an
          "kill": f"under {LOW} times the shuffled control, or the known triad does not come out"}
 
 
-def tell(got, senses, kinds, side, brakes):
+def tell(got, senses, kinds, side, brakes, table=None):
     ok, per, onroad, first = bets(got, senses, kinds, side)
     t, lot, wide = got["t"], got["lot"], got["wide"]
     cells = np.unique(t.nonzero()[0])
@@ -146,6 +146,14 @@ def tell(got, senses, kinds, side, brakes):
         print(f"  {senses[j][0]:<14} {senses[j][1]:<18} {len(senses[j][2]):>5} {len(per[j]):>5} {onroad[j]:>5}   " + ", ".join(kind[np.argsort(-count)][:6]))
     for k, v in ok.items():
         print(f"  {k}. {WORDS[k]}: {('reached' if v else 'not reached') if k == 'kill' else ('met' if v else 'fails')}")
+    if table:                                                                  # the whole list, one sense a row
+        pool = got["pool"].tocsc()
+        rows = ["sense\tkind\tcells\ttriad_cells\ton_a_road\tpooling_brakes\ttypes_on_a_road"]
+        for j in np.argsort(-np.array(onroad), kind="stable"):
+            c = per[j][got["road"][per[j]]]
+            kind, count = np.unique(kinds[c][kinds[c] != ""], return_counts=True)
+            rows.append(f"{senses[j][0]}\t{senses[j][1]}\t{len(senses[j][2])}\t{len(per[j])}\t{onroad[j]}\t{pool.indptr[j + 1] - pool.indptr[j]}\t" + ", ".join(kind[np.argsort(-count)][:8]))
+        open(table, "w").write("\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":
@@ -173,4 +181,4 @@ if __name__ == "__main__":
     f = Fly()
     a = abs(f.graph()).tocsr().astype("f4")
     kinds, side = f.type.astype(str), f.side.astype(str)
-    tell(census(a, f.sign() < 0, groups(f.kind.astype(str), kinds, side), np.flatnonzero(f.kind.astype(str) == "descending"), rng), groups(f.kind.astype(str), kinds, side), kinds, side, f.sign() < 0)
+    tell(census(a, f.sign() < 0, groups(f.kind.astype(str), kinds, side), np.flatnonzero(f.kind.astype(str) == "descending"), rng), groups(f.kind.astype(str), kinds, side), kinds, side, f.sign() < 0, sys.argv[1] if sys.argv[1:] else None)

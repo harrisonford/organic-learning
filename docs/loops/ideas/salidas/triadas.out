@@ -1,0 +1,29 @@
+started 14:30
+235 senses (sensory types with 10 cells or more) | braking cells 50293 | triads (cell, sense) 7181, in 6235 cells, 854 of them on a road to a descending neuron | shuffled control: mean 1456, largest 1619 (4.9 times)
+senses with a triad cell: 126 | with one on a road: 75 (0.32) | by kind, with one on a road: sensory 36 of 122, visual_projection 33 of 98, ascending 6 of 15
+the pooling brakes hear more cells of the sense than the triad cells in 0.66 of 126 senses; median ratio 1.1
+LC10a: 231 triad cells, 44 on a road | AOTU019 right yes (hears the sense 0.11), AOTU019 left yes (hears the sense 0.10), AOTU025 right yes (hears the sense 0.21), AOTU025 left yes (hears the sense 0.24) | its pooling brakes: 45 cells, types AOTU019 x2, AOTU022 x1, AOTU041 x4, AOTU059 x10, AOTU063a x2, AOTU063b x2, CB1851 x1, LT52 x11, PS008 x7, TuTuAa x2, TuTuAb x2
+the 15 senses with most triad cells on a road (sense, kind, its cells, triad cells, on a road, some of their types):
+  BM_InOm        sensory             1113   221   160   DNg12_e, AN_GNG_69, CB1475, CB0988, CB3412, CB2282
+  BM_Taste       sensory               72   129    97   CB2039, AN_GNG_107, AN_GNG_23, AN_GNG_26, CB0152, CB0157
+  BM_Vib         sensory               37   102    69   CB2282, ALIN7, AN_GNG_40, AN_GNG_126, BM_vOcci_vPoOr, BM_MaPa
+  MeTu1          visual_projection    244   377    48   MTe01b, MeMe_e02, MTe10, MTe01c, MeMe_e04, MTe29
+  LPLC4          visual_projection    110    95    47   DNg82, PS106, PLP009, CB1745, DNbe007, DNp07
+  LC10a          visual_projection    234   231    44   CB0739, CB0007, AOTU007, AOTU008c, AOTU019, AOTU025
+  LC10d          visual_projection    188   128    40   CB0739, CB0007, AOTU007, AOTU008c, AOTU019, AOTU025
+  AN_IPS_GNG_7   ascending             12    89    40   AN_IPS_GNG_3, AN_multi_58, CB0194, CB0121, CB0495, LAL167a
+  BM_Ant         sensory               41    56    37   BM_Fr, CB0241, AN_GNG_75, CB0065, DNg15, CB3129
+  AN_GNG_197     ascending             15    83    33   BM_vOcci_vPoOr, BM_dOcci, AN_GNG_167, AN_GNG_198, CB0241, CB1475
+  LC9            visual_projection    179   110    31   PVLP004,PVLP005, CL067, LAL054, CL333, PVLP114, PVLP020
+  JO-EV1         sensory               70    38    29   CB1125, CB0986, CB0980, DNge111, DNge091, SAD003
+  LB3c           sensory               32    49    27   LB3a, AN_GNG_30, CB0118, CB0062, CB0616, DNg67
+  LC22           visual_projection     89    44    22   PLP009, PLP208, PS020, PS021, PS112, cL20
+  LB3d           sensory               29    52    22   AN_GNG_21, AN_GNG_30, AN_GNG_68, AN_multi_117, CB0062, CB0445
+  1. the known one comes out: with LC10a as the sense, every AOTU019 and AOTU025 is a triad cell: met
+  2. the shape is not chance: 2 times or more the triads of the shuffled control, and more than its largest: met
+  3. it is in most senses: more than half of the senses have a triad cell on a road to a descending neuron: fails
+  4. the brake pools wider than the cell it brakes: in 60% or more of the senses with triads, the pooling brakes hear more cells of the sense than the triad cells do (medians): met
+  5. not only the eye: of the 15 senses with most triad cells on a road, 5 or more are not visual: met
+  kill. under 1.2 times the shuffled control, or the known triad does not come out: not reached
+   27 s
+14:30
