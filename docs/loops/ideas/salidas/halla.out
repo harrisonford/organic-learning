@@ -1,0 +1,18 @@
+started 11:39
+234 eye cells (115 left) | steering cells: 23 left, 22 right | cells for which the eye is more than 0.05 of the input: 294 of 59 types
+AOTU019 before choosing the sign: eye -1.00 +1.00, road -0.2256 +0.3595 (one step -0.2075 +0.3155) | sign chosen +1
+which eye the 294 hear: only one (|eye| over 0.9) 294, both about alike (under 0.2) 0
+
+by u1: positive 151, negative 99, about none 44 | the first is 3.8 times the third and 10 times the 10th
+  AOTU019: R u1 +0.2256, rank 2, eye share 0.11, hears 34 deg from the front | L u1 +0.3595, rank 1, eye share 0.10, hears 46 deg from the front
+  AOTU025: R u1 +0.0930, rank 4, eye share 0.21, hears 74 deg from the front | L u1 +0.0952, rank 3, eye share 0.24, hears 80 deg from the front
+  first 30: AOTU019 L +0.360, AOTU019 R +0.226, AOTU025 L +0.095, AOTU025 R +0.093, AOTUv3B_P01 R +0.054, AOTUv3B_P01 L +0.048, AOTU026 R +0.045, LAL028, LAL029 R +0.041, LAL027 L +0.039, AOTU015b L +0.035, LAL027 R +0.035, AOTU026 L +0.032, LAL028, LAL029 L +0.032, AOTU015a R +0.031, AOTU015a R +0.031, AOTU015b R +0.031, LAL027 L +0.030, AOTU027 R +0.029, LAL028, LAL029 L +0.027, AOTUv3B_P02 L +0.026, AOTUv3B_P02 R +0.026, LAL026 L +0.025, AOTU015a L +0.023, LAL028, LAL029 R +0.023, AOTU027 L +0.021, AOTU015a L +0.021, CB0359 R +0.019, CB0359 L +0.017, CB1294 R +0.015, CB0007 R +0.014
+  last 10: CB3127 L -0.025, CB3127 R -0.017, CB3127 R -0.015, CB1080 L -0.014, CB3127 L -0.013, CB2070 L -0.013, CB1080 R -0.012, CB1080 R -0.011, CB1080 R -0.010, CB2070 R -0.010
+
+by u2: positive 94, negative 78, about none 122 | the first is 9.6 times the third and 17 times the 10th
+  AOTU019: R u2 +0.1413, rank 2, eye share 0.11, hears 34 deg from the front | L u2 +0.1742, rank 1, eye share 0.10, hears 46 deg from the front
+  AOTU025: R u2 +0.0168, rank 5, eye share 0.21, hears 74 deg from the front | L u2 +0.0101, rank 10, eye share 0.24, hears 80 deg from the front
+  first 30: AOTU019 L +0.174, AOTU019 R +0.141, AOTU015a R +0.018, AOTU027 R +0.018, AOTU025 R +0.017, AOTU015a R +0.016, AOTU027 L +0.011, AOTU015a L +0.011, CB1294 R +0.010, AOTU025 L +0.010, AOTU015b R +0.009, AOTU026 R +0.008, AOTU015a L +0.008, CB1294 L +0.007, CB0007 R +0.007, AOTU015b L +0.007, AOTU012 R +0.006, CB0359 R +0.005, CB0007 R +0.004, AOTUv4B_P02 R +0.004, CB0359 L +0.003, CB0007 L +0.003, CB0007 L +0.003, AOTUv3B_P02 L +0.003, AOTUv4B_P02 L +0.003, CB0739 R +0.003, CB0007 R +0.003, AOTU026 L +0.003, CB1294 R +0.003, AOTU018,AOTU031 R +0.002
+  last 10: CB1080 R -0.011, CB3127 R -0.010, CB2070 R -0.009, CB1080 R -0.009, CB1080 R -0.009, CB1080 L -0.008, CB2070 R -0.008, CB3127 L -0.008, CB2070 L -0.007, CB2070 L -0.007
+   5 s
+11:39

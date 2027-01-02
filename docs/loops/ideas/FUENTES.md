@@ -7,7 +7,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 - **Consulta registrada:** el día en que una consulta a PubMed o bioRxiv de esta línea devolvió los metadatos y el resumen de ese DOI (`cotejo.json`, sacado del registro de la propia sesión; hora de Chile). Esta línea no abrió ningún texto entero: todo lo suyo son resúmenes.
 - Lo que leyó otra línea se cita como de esa línea en la página que lo usa.
 
-**104 fuentes** en 32 páginas. 95 con consulta registrada. **Pendientes:** 16 usos en que la página no dice cómo se leyó (4 de ellos sin consulta registrada), y 1 fuentes que la página da como de PubMed sin consulta registrada en esta sesión.
+**104 fuentes** en 33 páginas. 95 con consulta registrada. **Pendientes:** 16 usos en que la página no dice cómo se leyó (4 de ellos sin consulta registrada), y 1 fuentes que la página da como de PubMed sin consulta registrada en esta sesión.
 
 | Fuente | Ficha (Crossref, automática) | Dónde se usa y cómo dice la página que se leyó | Consulta registrada |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | [Chen y otros 2023](https://doi.org/10.1038/s41593-023-01281-z) | Chen, Aymanns, Minegishi, et al. (2023). Ascending neurons convey behavioral state to integrative sensory and action selection brain regions. *Nature Neuroscience* | [H28](H28.md): resumen | 2027-01-02 |
 | [Chiappe y otros 2010](https://doi.org/10.1016/j.cub.2010.06.072) | Chiappe, Seelig, Reiser, et al. (2010). Walking Modulates Speed Sensitivity in Drosophila Motion Vision. *Current Biology* | [H24](H24.md): resumen | 2027-01-02 |
 | [Collie y otros 2025](https://doi.org/10.1101/2025.04.23.650240) | Collie, Jin, Rockwell, et al. (2025). Specialized parallel pathways for adaptive control of visual object pursuit. *?* | [H28](H28.md): leído por esa línea, no por mí | 2027-01-01 |
-| [Collie y otros 2026](https://doi.org/10.1016/j.neuron.2026.01.001) | Collie, Jin, Rockwell, et al. (2026). Specialized parallel pathways for adaptive control of visual object pursuit. *Neuron* | [H37](H37.md): Según PubMed; resumen; texto entero y cita que el estado produce "a large depolarization and a large increase in firing rate in AOTU019 cells" | 2027-01-02 |
+| [Collie y otros 2026](https://doi.org/10.1016/j.neuron.2026.01.001) | Collie, Jin, Rockwell, et al. (2026). Specialized parallel pathways for adaptive control of visual object pursuit. *Neuron* | [H37](H37.md): Según PubMed; resumen; texto entero y cita que el estado produce "a large depolarization and a large increase in firing rate in AOTU019 cells"<br>[H38](H38.md): según PubMed, resumen | 2027-01-02 |
 | [Cruz y otros 2021](https://doi.org/10.1016/j.cub.2021.08.041) | Cruz, Pérez, Chiappe (2021). Fast tuning of posture control by visual feedback underlies gaze stabilization in walking Drosophila. *Current Biology* | [H20](H20.md): no lo dice la página |  |
 | [Dasgupta y otros 2017](https://doi.org/10.1126/science.aam9868) | Dasgupta, Stevens, Navlakha (2017). A neural algorithm for a fundamental computing problem. *Science* | [H35](H35.md): según PubMed | 2027-01-02 |
 | [Davis y Mongeau 2023](https://doi.org/10.1371/journal.pcbi.1011746) | Davis, Mongeau (2023). The influence of saccades on yaw gaze stabilization in fly flight. *PLOS Computational Biology* | [H30](H30.md): según PubMed; resúmenes (lo dice el encabezado de la sección) | 2027-01-02 |

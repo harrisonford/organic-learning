@@ -25,8 +25,9 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | `enchufes.py` | a66b09b 2027-01-02 02:03 | a66b09b 2027-01-02 02:03 | [H21](H21.md), [README](README.md) | [`enchufes.out`](salidas/enchufes.out) |
 | `endereza.py` | 483f9a4 2027-01-02 01:54 | 483f9a4 2027-01-02 01:54 | [H20](H20.md), [README](README.md) | [`endereza.out`](salidas/endereza.out) |
 | `espiral.py` | ca2c1db 2027-01-02 02:54 | ca2c1db 2027-01-02 02:54 | [H23](H23.md), [README](README.md) | no se guardó |
-| `fuentes.py` | sin commit aún | sin commit aún | [README](README.md) | no se guardó |
+| `fuentes.py` | 5d8af52 2027-01-02 11:12 | 5d8af52 2027-01-02 11:12 | [README](README.md) | no se guardó |
 | `gemelas.py` | 7e59901 2027-01-02 01:21 | 5234d5d 2027-01-02 01:22 | [H18](H18.md), [README](README.md) | [`gemelas.out`](salidas/gemelas.out) [`gemelas32.out`](salidas/gemelas32.out) [`gemelas_s.out`](salidas/gemelas_s.out) |
+| `halla.py` | sin commit aún | sin commit aún | [H38](H38.md), [README](README.md) | [`halla.out`](salidas/halla.out) [`halla_pred.json`](salidas/halla_pred.json) |
 | `hambre.py` | 24a5775 2027-01-01 11:39 | 38672cf 2027-01-01 12:24 | [H2](H2.md), [README](README.md) | no se guardó |
 | `hongo.py` | ae36dc4 2027-01-02 09:53 | 5a4c3ca 2027-01-02 09:58 | [H35](H35.md), [README](README.md) | [`hongo.out`](salidas/hongo.out) [`hongo_why.out`](salidas/hongo_why.out) |
 | `huida.py` | ad559b8 2027-01-02 04:05 | ad559b8 2027-01-02 04:05 | [H22](H22.md), [README](README.md) | [`huida.out`](salidas/huida.out) |
