@@ -1,6 +1,6 @@
 """F52 · The table: cords raised with the eye at twice and at half its strength (and the cords of F22, raised with the usual eye).
 
-python -m experiments.fable.f52_tabla [f52|f53|f54]
+python -m experiments.fable.f52_tabla [f52|f53|f54|f56]
 """
 import json
 
@@ -71,6 +71,9 @@ if __name__ == "__main__":
     elif which == "f53":
         show(("f22", "f52_mitad", "f53_ciego_ve", "f53_ve_ciego"), ("f53_ciego_ve_doble", "f53_ve_ciego_doble"),
              (("f53_ciego_ve_caza", 1.), ("f53_ciego_ve_caza", 2.), ("f53_ve_ciego_caza", 1.), ("f53_ve_ciego_caza", 2.)))
+    elif which == "f56":
+        show(("f54_uno", "f54_mitad", "f53_ciego_ve", "f53_ve_ciego"), ("f53_ciego_ve_doble", "f53_ve_ciego_doble"),
+             (("f54_uno_caza", 1.), ("f54_mitad_caza", 1.), ("f53_ciego_ve_caza", 1.), ("f53_ciego_ve_caza", 2.), ("f53_ve_ciego_caza", 1.), ("f53_ve_ciego_caza", 2.)), range(101, 108))
     else:
         show(("f54_mitad", "f54_uno", "f54_doble"), ("f54_mitad_doble", "f54_uno_doble", "f54_doble_doble"),
              (("f54_mitad_caza", 1.), ("f54_uno_caza", 1.), ("f54_doble_caza", 1.), ("f54_mitad_caza", 2.), ("f54_uno_caza", 2.), ("f54_doble_caza", 2.)), range(101, 108))
