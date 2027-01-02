@@ -5,7 +5,8 @@ in the seven cords of F22, follows to one side only (F41). Here the seven cords 
 and with hunger and pC1d, pC1e together. Firing cells by programme is a bench control.
 
 python -m experiments.fable.f26 f47 "91,...,97 speed=60 state=pC1d+pC1e source=f22" ...      the closed-loop runs (the runner of F26)
-python -m experiments.fable.f47 banco "ARM SPEED DRAW" ...      open loop as in F45 (robot held still); arms: aroused, aroused_hungry, pC1c
+python -m experiments.fable.f47 banco "ARM SPEED DRAW" ...      open loop as in F45 (robot held still); arms: the keys of ARMS
+python -m experiments.fable.f47 sigue NAME "SEEDS cut=entrance|out [state=pC1d+pC1e]"      closed loop with the state cells' direct contacts cut
 python -m experiments.fable.f47 cuenta                            direct contacts of the state cells, from the map alone
 python -m experiments.fable.f47 tabla
 """
@@ -18,7 +19,7 @@ import numpy as np
 
 from experiments.lazo.world import STEP, Motion, wrap
 
-from . import f45_banco
+from . import f26, f45_banco
 from .f01 import G, ready
 from .f06 import own
 from .f09 import Late
@@ -28,15 +29,34 @@ from .f26 import FAR, SKIP, TURNS
 from .sentidos import WAY
 
 DIR = Path("out/fable/sentidos/f47")
-ARMS = dict(aroused=("pC1d+pC1e", 0.), aroused_hungry=("pC1d+pC1e", 100.), pC1c=("pC1c", 0.))
-RUNS = (("sated (F26c)", "f26c", "none", 0.), ("hungry (F26c)", "f26c", "none", 100.), ("pC1d + pC1e", "f47", "pC1d+pC1e", 0.), ("pC1c", "f47", "pC1c", 0.), ("hungry and pC1d + pC1e", "f47", "pC1d+pC1e", 100.))
+ARMS = dict(aroused=("pC1d+pC1e", 0., ""), aroused_hungry=("pC1d+pC1e", 100., ""), pC1c=("pC1c", 0., ""),
+            pC1a_pC1c=("pC1a+pC1c", 0., ""), no_entrance=("pC1d+pC1e", 0., "entrance"), no_out=("pC1d+pC1e", 0., "out"))
+RUNS = (("sated (F26c)", "f26c", "none", 0.), ("hungry (F26c)", "f26c", "none", 100.), ("pC1d + pC1e", "f47", "pC1d+pC1e", 0.), ("pC1c", "f47", "pC1c", 0.), ("hungry and pC1d + pC1e", "f47", "pC1d+pC1e", 100.),
+        ("pC1a + pC1c", "f47", "pC1a+pC1c", 0.), ("pC1d + pC1e, not on the entrance", "f47_entrance", "pC1d+pC1e", 0.), ("pC1d + pC1e, not on output cells", "f47_out", "pC1d+pC1e", 0.))
+
+
+def cut(brain, names, where):
+    """silence the direct contacts of the state cells on the 142 cells at the eye's entrance (F40), or on the output cells"""
+    if where:
+        f, net = G["fly"], G["net"][0]
+        to = np.zeros(f.n, bool)
+        to[np.load("out/fable/sentidos/f40_empuje.npz")["entrada"] if where == "entrance" else G["dn"]] = True
+        row = np.repeat(np.arange(f.n, dtype="i4"), np.diff(net.ptr))
+        brain.w[np.flatnonzero(np.isin(f.type, names.split("+"))[row] & to[net.dst])] = 0
+    return brain
+
+
+def follow(job):
+    where, names = job.pop("cut"), job.setdefault("state", "pC1d+pC1e")
+    f26.own = lambda net, seed: cut(own(net, seed), names, where)
+    return f26.follow(job | dict(name=f"f47_{where}", speed=60., source="f22"))
 
 
 def bench(arm, speed, draw):
     """F45's pass with state cells fired: the robot is held still and the ball goes round it"""
     f, lc, dn = G["fly"], G["lc"], G["dn"]
-    names, hz = ARMS[arm]
-    b, brain = body("libre"), own(G["net"][0], 3000 + draw)
+    names, hz, where = ARMS[arm]
+    b, brain = body("libre"), cut(own(G["net"][0], 3000 + draw), names, where)
     cords = []
     for k in range(91, 98):
         s = np.load(OUT / "f22" / f"azucar_libre_{k}.npz")["s"]
@@ -98,7 +118,7 @@ def table():
         g = by_way(name, state, hz)
         s = sorted(g)
         if s:
-            print(f"{label:24s} | " + " ".join(f"{g[k][0]:.2f}" for k in s) + " | " + " ".join(f"{g[k][1]:.2f}" for k in s) + f" | {sum(min(g[k][:2]) >= .7 for k in s)} | " + " ".join(f"{g[k][2]:+.2f}" for k in s))
+            print(f"{label:33s} | " + " ".join(f"{g[k][0]:.2f}" for k in s) + " | " + " ".join(f"{g[k][1]:.2f}" for k in s) + f" | {sum(min(g[k][:2]) >= .7 for k in s)} | " + " ".join(f"{g[k][2]:+.2f}" for k in s))
     for speed in (60., 30.):
         f45_banco.DIR = Path("out/fable/sentidos/f45")
         ref = f45_banco.read("sated", speed)
@@ -121,6 +141,12 @@ if __name__ == "__main__":
     ready([0])
     if sys.argv[1] == "cuenta":
         count()
+        sys.exit()
+    if sys.argv[1] == "sigue":
+        for spec in sys.argv[2:]:
+            seeds, *rest = spec.split()
+            for s in seeds.split(","):
+                f26.show(follow(dict(seed=int(s)) | dict(x.split("=") for x in rest)))
         sys.exit()
     for spec in sys.argv[2:]:
         arm, speed, draw = spec.split()
