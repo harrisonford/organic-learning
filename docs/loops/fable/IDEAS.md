@@ -544,3 +544,13 @@ Tres caminos con animal detrás, ninguno corrido:
 - **Un ojo más fino.** El entorno de F51 no separó lejos de cerca con 13 filas de 5°. La preferencia de tamaño de las `LC10a` (15° a 30°) pide un ojo con más filas. El ojo es de la base común; lo propondría a la línea que la mantiene.
 
 **Lo que no hago.** Poner el signo del avance a mano, ni subir o bajar constantes hasta que cace.
+
+## Que cada sentido ajuste su propia fuerza (2 de enero, 04:29; abierto, nada corrido)
+
+La fuerza del ojo es una constante puesta a mano y de ella cuelga mucho ([F49](F49.md) a [F52](F52.md)). En la mosca esa fuerza no es fija. Según PubMed (búsqueda hecha por un agente; las citas textuales son suyas, yo no abrí los artículos):
+
+- **Rápido, en la vía del movimiento.** La ganancia de Mi1 cambia "by a factor of ~4", "on the scale of 100–200 ms", según el contraste reciente de la propia célula ([Matulis et al. 2020](https://doi.org/10.1016/j.cub.2019.11.077)). Otra parte la divide la actividad de las vecinas, en unos 30° a 40° ([Drews et al. 2020](https://doi.org/10.1016/j.cub.2019.10.035)).
+- **En células columnares de la lóbula.** Las `LC11` se adaptan rápido y por posición; su modelo divide la entrada por su propia copia lenta, con 300 ms ([Tanaka y Clark 2020](https://doi.org/10.1016/j.cub.2020.04.068)). El movimiento de campo entero baja la ganancia de varias `LC` ([Turner et al. 2022](https://doi.org/10.7554/eLife.82587)). De las `LC10a`, nada encontrado.
+- **Lento, en la sinapsis** (propuesta de la línea de ideas, su H27). En el lóbulo antenal la corriente de una sinapsis "is matched to the size of its dendritic arbor" ([Kazama y Wilson 2008](https://doi.org/10.1016/j.neuron.2008.02.030)); en el músculo, la neurona suelta más "within minutes" si le bloquean los receptores ([Frank et al. 2006](https://doi.org/10.1016/j.neuron.2006.09.029)).
+
+**Lo que me frena.** Un ajuste lento hacia un ritmo fijo devuelve cualquier ojo al de siempre por construcción: cambia una constante por otra (el ritmo al que apunta), aunque sea una sola para todos los sentidos. El rápido sí predice algo: menos ganancia ante la presa cercana, que enciende mucho y sostenido, y más ante la bola lejana. Pero pide elegir dónde va, con qué tiempo y con qué piso, y no hay dato de las `LC10a`. No lo corro hasta poder fijar eso de antemano.
