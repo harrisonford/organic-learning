@@ -355,6 +355,17 @@
   "title": "A Critical Period for Enhanced Synaptic Plasticity in Newly Generated Neurons of the Adult Brain",
   "year": 2007
  },
+ "10.1016/j.neuron.2007.10.035": {
+  "authors": [
+   "Sachse",
+   "Rueckert",
+   "Keller",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Activity-Dependent Plasticity in an Olfactory Circuit",
+  "year": 2007
+ },
  "10.1016/j.neuron.2008.02.030": {
   "authors": [
    "Kazama",
@@ -383,6 +394,15 @@
   "journal": "Neuron",
   "title": "Learning by the Dendritic Prediction of Somatic Spiking",
   "year": 2014
+ },
+ "10.1016/j.neuron.2015.03.014": {
+  "authors": [
+   "D’amour",
+   "Froemke"
+  ],
+  "journal": "Neuron",
+  "title": "Inhibitory and Excitatory Spike-Timing-Dependent Plasticity in the Auditory Cortex",
+  "year": 2015
  },
  "10.1016/j.neuron.2016.03.014": {
   "authors": [
@@ -982,6 +1002,17 @@
   "title": "Morphological analysis of descending tracts in mouse spinal cord using tissue clearing, tissue expansion and tiling light sheet microscopy techniques",
   "year": 2023
  },
+ "10.1073/pnas.1106411108": {
+  "authors": [
+   "Das",
+   "Sadanandappa",
+   "Dervan",
+   "et al."
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "Plasticity of local GABAergic interneurons drives olfactory habituation",
+  "year": 2011
+ },
  "10.1073/pnas.1500804112": {
   "authors": [
    "Buchanan",
@@ -1169,6 +1200,17 @@
   "journal": "Science",
   "title": "Neuronal Competition and Selection During Memory Formation",
   "year": 2007
+ },
+ "10.1126/science.1211095": {
+  "authors": [
+   "Vogels",
+   "Sprekeler",
+   "Zenke",
+   "et al."
+  ],
+  "journal": "Science",
+  "title": "Inhibitory Plasticity Balances Excitation and Inhibition in Sensory Pathways and Memory Networks",
+  "year": 2011
  },
  "10.1126/science.280.5361.289": {
   "authors": [
