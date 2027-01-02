@@ -3,7 +3,7 @@ Three senses fire one side at a time (LC10a at 30 Hz, PFL3 at 30 Hz, LPLC2 at 10
 States: none; hunger (CL210 at 100 Hz, which has its own contacts on the output cells: the neck); and a steady bias (5.04 mV, as in the Fable line's F40) on the
 entrance of one sense: the 142 cells that receive the most direct contacts from that sense's cells and are not output cells, nor cells of the three senses, nor hunger's.
 Read apart, as the Fable line's F41 taught: the gain (turn towards the side that fires, times the sense alone) and the lean (what is asked whichever side fires).
-Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   que.py CORD.npz CORD.npz [draws]"""
+Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   que.py CORD.npz CORD.npz [draws] [F40 sets.npz]"""
 import sys
 
 import numpy as np
@@ -35,6 +35,13 @@ for i, a in enumerate(senses):
     for b in list(senses)[i + 1:]:
         print(f"   cells in both entrances, {a} and {b}: {len(np.intersect1d(door[a], door[b]))}")
 states = [("nothing", None), ("hunger (the neck)", ("fire", hunger))] + [(f"bias on the entrance of {k}", ("bias", door[k])) for k in senses]
+if len(sys.argv) > 4:                                                                       # the Fable line's own sets of F40, as saved
+    z = np.load(sys.argv[4])
+    kinds = lambda c: ", ".join(f"{k} {v}" for k, v in sorted(zip(*np.unique(fly.kind[c], return_counts=True)), key=lambda kv: -kv[1])[:4])
+    states += [("bias on the Fable line's entrance", ("bias", z["entrada"])), ("bias on the Fable line's inside", ("bias", z["adentro"]))]
+    print(f"the Fable line's entrance: {len(z['entrada'])} cells, {len(np.intersect1d(z['entrada'], door['LC10a']))} of them in my entrance of LC10a; kinds: {kinds(z['entrada'])} | mine: {kinds(door['LC10a'])}")
+    sg = fly.sign()
+    print(f"   cells that brake (sign < 0): the Fable line's entrance {int((sg[z['entrada']] < 0).sum())}, mine {int((sg[door['LC10a']] < 0).sum())}; their inside {int((sg[z['adentro']] < 0).sum())}")
 
 
 def drive(c, hz, state):
