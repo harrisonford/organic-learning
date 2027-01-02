@@ -90,6 +90,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F51](F51.md) | El ojo con el entorno que tienen las `LC10a` (calla objetos altos): ¿deja de estorbar la presa cercana? Cordones ya crecidos | dos de cinco. El entorno que escribí no separa cerca de lejos: deja medio ojo, y lo dejo. Con el ojo a la mitad el robot caza lo mismo (70 comidas contra 75); al doble, la mitad (40) |
 | [F52](F52.md) | ¿Absorbe la regla la fuerza del ojo? Las vidas de F22 desde el nacimiento con el ojo al doble y a la mitad | seis de ocho. **La regla no absorbe la fuerza del ojo: el ojo y el hambre compiten por las mismas células de salida.** Criado con el doble sigue la bola saciado (7 de 7) y no caza (12 comidas entre los siete, empuje más bajo en 7 de 7). Criado con la mitad caza mejor que los de siempre con cualquier ojo después (102 · 137 · 124 comidas contra 70 · 75 · 40) y no sigue saciado |
 | [F53](F53.md) | Ojos cerrados primero: el ojo cerrado una mitad del nido y abierto la otra, en los dos órdenes. ¿Le importa a la regla el orden en que llegan los sentidos? | predicción escrita, corriendo |
+| [F54](F54.md) | Lo de F52 con semillas nuevas (101 a 107): 21 vidas desde el nacimiento con el ojo a la mitad, como siempre y al doble | predicción escrita, en cola |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
