@@ -35,16 +35,16 @@ def read(name, hungry):
     return got
 
 
-def report(arms):
-    print("cords 91 to 97 | ball ahead while it goes to the robot's left | while it goes to its right | gain, x0.001 of turn per deg | lean (+ left) | deg off at which it asks nothing")
+def report(arms, n=7):
+    print("cords in order | ball ahead while it goes to the robot's left | while it goes to its right | gain, x0.001 of turn per deg | lean (+ left) | deg off at which it asks nothing")
     for arm, name, hungry in arms:
         got = read(name, hungry)
-        if len(got) != 7:
-            print(f"{arm:22s} | {len(got)} runs found")
+        if len(got) != n:
+            print(f"{arm:28s} | {len(got)} runs found")
             continue
         l, r, g, k = (np.array([got[s][i] for s in sorted(got)]) for i in range(4))
-        print(f"{arm:22s} | " + " ".join(f"{x:.2f}" for x in l) + " | " + " ".join(f"{x:.2f}" for x in r) + " | " + " ".join(f"{x * 1e3:4.1f}" for x in g) + " | " + " ".join(f"{x:+.2f}" for x in k)
-              + " | " + " ".join(f"{-b / a:+4.0f}" if a > 1e-4 else "   ." for a, b in zip(g, k)) + f" | both ways 0.5 or more in {int(((l >= .5) & (r >= .5)).sum())} of 7; medians: gain {np.median(g) * 1e3:.1f}, lean {np.median(k):+.2f}")
+        print(f"{arm:28s} | " + " ".join(f"{x:.2f}" for x in l) + " | " + " ".join(f"{x:.2f}" for x in r) + " | " + " ".join(f"{x * 1e3:4.1f}" for x in g) + " | " + " ".join(f"{x:+.2f}" for x in k)
+              + " | " + " ".join(f"{-b / a:+4.0f}" if a > 1e-4 else "   ." for a, b in zip(g, k)) + f" | both ways 0.5 or more in {int(((l >= .5) & (r >= .5)).sum())} of {n}; medians: gain {np.median(g) * 1e3:.1f}, lean {np.median(k):+.2f}")
 
 
 if __name__ == "__main__":
