@@ -10,7 +10,7 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 - Los datos por corrida quedan en el clon de la línea, en `out/lazo/<programa>/` (no se publican). Los ensayos cortos escriben en `out/tmp/` y se borran al revisarlos: su resultado es la línea que la página cita.
 - Lo que se pidió y no llegó a empezar (una orden detenida mientras esperaba memoria, o que no partió porque su commit no estaba) no está en el registro del sistema y no aparece aquí.
 
-278 corridas desde el 30-12-2026.
+280 corridas desde el 30-12-2026.
 
 | Intento | Empezó | Duró | Memoria | Cómo terminó | Orden | Commit antes | Página |
 |---|---|---|---|---|---|---|---|
@@ -291,4 +291,6 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta331 | 02-01 10:38 | 15min 26.429s | 915M | terminó | `python -m experiments.lazo.l162 CARPETA play` | 4ff4ed57 | [L162](L162.md) |
 | vuelta338 | 02-01 10:53 | 3min 20.067s | 599.4M | terminó | `python -m experiments.lazo.l163 CARPETA played 21 2` | 051d4791 | [L163](L163.md) |
 | vuelta336 | 02-01 10:57 | 44.518s | 599M | terminó | `python -m experiments.lazo.l164 CARPETA pull 21 20` | a77d6e07 | [L164](L164.md) |
-| vuelta332 | 02-01 10:57 | — | — | corriendo | `python -m experiments.lazo.l162 CARPETA turns` | a77d6e07 | [L162](L162.md) |
+| vuelta332 | 02-01 10:57 | 27min 19.677s | 719.6M | terminó | `python -m experiments.lazo.l162 CARPETA turns` | a77d6e07 | [L162](L162.md) |
+| vuelta342 | 02-01 11:25 | 3.421s | 777.3M | terminó | `python -m experiments.lazo.look_heard CARPETA` | aca2ed69 | [L165](L165.md) |
+| vuelta339 | 02-01 11:25 | — | — | corriendo | `python -m experiments.lazo.l163 CARPETA cells 21,22` | aca2ed69 | [L163](L163.md) |
