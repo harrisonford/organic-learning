@@ -34,11 +34,12 @@ def life(job):
     f, rider, pull = G["fly"], l123.Rider(seed, True), (1 if seed % 2 else -1) * PULL
     kinds, side, b = f.type.astype(str), f.side.astype(str), G["net"][0]
     evened(b, kinds, side, "inout")                               # in this process only: every life is its own fork
-    for c in np.flatnonzero(kinds == KNOB):                       # the knob, by hand, before the rule is made
-        b.w[b.ptr[c]:b.ptr[c + 1]] *= GAIN
+    rows = np.concatenate([np.arange(b.ptr[c], b.ptr[c + 1]) for c in np.flatnonzero(kinds == KNOB)])
+    b.w[rows] *= GAIN                                             # the knob, by hand, before the rule is made
+    turned = b.w[rows].copy()
     l129.awake(seed, l88.RATE)
-    p = l132.rule("quick", seed)                                  # the steering rule on its searching brain: the only brain of this life
-    assert p.b.w is b.w
+    p = l132.rule("quick", seed)                                  # the steering rule on its searching brain: the only brain of this life, with its own copy of the synapses
+    assert np.array_equal(p.b.w[rows], turned) and np.array_equal(p.w0, p.b.w[p.slot])
     knob = kinds[p.pre] == KNOB
     p.eta *= ARMS[arm]
     rng, kc, things = np.random.default_rng(136 + seed), np.flatnonzero(kinds == "KCg-d"), [{}, {}]
