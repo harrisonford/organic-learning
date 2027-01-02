@@ -82,6 +82,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L147](L147.md) | ¿la regla que aprende el cuerpo (L132) endereza un ladeo que viene de adentro, el del hueco del mapa? ¿Y dónde queda la corrección: en la cosa o en todo? | **no lo endereza: tras diez minutos el ladeo sigue en 32° en dos cordones, y en el tercero el robot deja de seguir. La línea que mataba se cumple.** Un ladeo que deja el punto a la vista no le da error a la regla; y la regla sola, sin nada que corregir, corre al robot 5° a 7° en dos cordones. 2 de 5 |
 | [L148](L148.md) | los dos aprendizajes en una vida (el cuerpo y qué cosa paga), en el mapa reparado y mirando también en el cerebro que busca: ¿conviven? | en la cola |
 | [L149](L149.md) | ¿qué del hambre deja al robot ganarse el primer premio por el lado del que huye? En vez del hambre: el estado de alerta de la mosca (`pC1d`, `pC1e`; F47 de la línea de Fable), sus hermanas, y un ojo más fuerte a mano | en la cola |
+| [L150](L150.md) | una cosa que elige el ojo de la mosca: sus células de Kenyon son las que encienden unos tipos del ojo en el mapa, no un sorteo mío. ¿La aprende igual? | en la cola |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
