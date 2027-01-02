@@ -45,6 +45,37 @@ if "senses" in sys.argv:                                                        
         j = [i for i in range(len(kinds)) if cls[groups[i][0]] == c]
         print(f"  {c}: {len(j)} types, {int(reach[j].sum())} reach")
     sys.exit()
+if "more" in sys.argv:                                                                      # looks after H8 died, no prediction
+    eye = ("LPLC2", "LPLC1", "LC4", "LC6", "LC16", "LC15", "LC22", "LC12", "LC10a", "LC10d")
+    label = [n[:14] for n in names] + ["CL210", "CL210+sugar", "ORN_DM1"] + [e + " left" for e in eye]
+    drives = [(g, 100.) for g in taste] + [(walk, 100.), (np.r_[walk, taste[names.index("sugar")]], 100.), (fly.pick("ORN_DM1"), 100.)] + [(fly.pick(e, "left"), 100.) for e in eye]
+    r = fire(Spikes(m), drives, ms=1000)
+    land = on @ r[dan] / on.sum(1, keepdims=True)
+    oa, kc, apl = np.flatnonzero(np.char.startswith(fly.type, "OA-")), np.flatnonzero(cls == "Kenyon_Cell"), fly.pick("APL")
+    pam, ppl = dan[np.char.startswith(fly.type[dan], "PAM")], dan[np.char.startswith(fly.type[dan], "PPL1")]
+    M = m.tocsc()
+    gain = np.asarray(M[:, pam].T @ r).T if False else (M[:, pam].T @ r)                    # PAM cell x drive: signed contacts x Hz it receives
+    gain = np.asarray(gain).mean(0)
+    print(f"{len(oa)} octopamine cells with an OA name, {len(kc)} Kenyon cells, APL {len(apl)}")
+    print("drive | octopamine cells over 5 Hz (types) | Kenyon cells over 5 Hz | APL Hz | what a PAM cell receives, mean (contacts x Hz, signed) | PAM, PPL1 over 5 Hz | lands AWAY, NEAR | MBON27, MBON32, MBON35 Hz (max)")
+    for i, n in enumerate(label):
+        hot = oa[r[oa, i] > LEAST]
+        print(f"{n:14} | {len(hot):2} ({', '.join(sorted(set(fly.type[hot])))[:70]}) | {int((r[kc, i] > LEAST).sum()):4} | {r[apl, i].mean() if len(apl) else 0:5.0f} | {gain[i]:9.0f} | "
+              f"{int((r[pam, i] > LEAST).sum()):3} {int((r[ppl, i] > LEAST).sum()):2} | {land[0, i]:5.1f} {land[1, i]:5.1f} | "
+              + " ".join(f"{r[fly.pick(q), i].max():4.0f}" for q in ("MBON27", "MBON32", "MBON35")), flush=True)
+    A = abs(m).tocsr()
+    print("contacts each octopamine type makes on PAM cells | on PPL1 | on all cells (types with 20 or more on dopamine cells)")
+    for q in sorted(set(fly.type[oa])):
+        c = fly.pick(q)
+        a, b, all_ = A[c][:, pam].sum(), A[c][:, ppl].sum(), A[c].sum()
+        if a + b >= 20:
+            print(f"  {q:10} {len(c)} cells | {a:5.0f} | {b:5.0f} | {all_:6.0f}")
+    by = {}
+    kt = fly.type[kc]
+    for q in sorted(set(kt)):
+        by[q] = [int((r[kc[kt == q], i] > LEAST).sum()) for i in (label.index("ORN_DM1"), label.index("LC10a left"), label.index("LPLC2 left"))] + [int((kt == q).sum())]
+    print("Kenyon cells over 5 Hz by type, for ORN_DM1 | LC10a left | LPLC2 left | of: " + "; ".join(f"{q} {v[0]} {v[1]} {v[2]} /{v[3]}" for q, v in by.items()))
+    sys.exit()
 other = np.flatnonzero((fly.kind == "sensory") & (cls != "gustatory"))
 lots = [np.random.default_rng(s).choice(other, 30, replace=False) for s in range(5)]
 drives = [(g, 100.) for g in taste + lots] + [(walk, 100.)] + [(np.r_[walk, g], 100.) for g in taste]
