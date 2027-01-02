@@ -31,6 +31,7 @@ ARMS = dict(things_body=(("things", "body"), 0), body_things=(("body", "things")
 
 class Robot:
     """a body, its eye and the cord, under a brain; 20 ms at a time"""
+    rate = 100.                                                    # Hz at which the programme fires the cells of a thing fully seen
     def __init__(self, b, rider, goal, pull=0.):
         self.b, self.rider, self.goal = b, rider, goal
         self.eye, self.body, self.now = l35.Eye(), l123.Pulled("eje", strength=(-1., -1.)), np.zeros(len(rider.dn))
@@ -45,7 +46,7 @@ class Robot:
         if thing is not None and at is not None and seen > 0:
             left = float(np.clip(.5 + wrap(at - self.body.gaze()) / 10., 0., 1.))      # in front, within 5 deg, both sides share it
             cells += [thing["left"], thing["right"]]
-            hz += [np.full(len(thing["left"]), 100. * seen * left), np.full(len(thing["right"]), 100. * seen * (1. - left))]
+            hz += [np.full(len(thing["left"]), self.rate * seen * left), np.full(len(thing["right"]), self.rate * seen * (1. - left))]
         if len(fire):
             cells, hz = cells + [fire], hz + [np.full(len(fire), 100.)]
         n = self.b.run(STEP * 1e3, np.concatenate(cells), np.concatenate(hz), self.goal, l55.REST if rule is None else rule.own())
