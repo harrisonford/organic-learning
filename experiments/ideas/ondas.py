@@ -2,8 +2,8 @@
 Cells: the map's optic and visual projection classes. rate = clip(G x (signed contacts @ rates) + b, 0, 1). The lamina cells L1, L2, L3 are drawn: 1 inside a disc, 0 outside
 (as in the Fable line's F59, where the same disc on the same cells reached no LC10a cell in the spiking model).
 Each cell has two numbers of its own that the map does not bring: b, how much it fires by itself, and G, how much it answers to a contact.
-Tuning, with no eye open: waves (discs at random places and of random sizes on the lamina). After each batch of waves every cell moves b to bring its mean rate to R0
-and scales G to bring the spread of its rate over the waves to S0. Local and slow; no labels, no task, nothing about LC10a.
+Tuning, with no eye open: waves (bands across the lamina, at any slant and place). After each batch of waves every cell moves b to bring its mean rate to R0
+and scales G so that the spread of all it hears over the waves fits its range, S0. Local and slow; no labels, no task, nothing about LC10a.
 Then F59's look: a dark disc of 22 deg (and of 8.5) at -60, -30, +30, +60 deg. Do the LC10a cells that look at it change more than those that look away?
 Arms: tuned (each cell its own numbers); alike (every cell with the median numbers of the tuned ones); born (G = 1 / the contacts it receives, b = 0; no prediction).
 Needs the plasticity line's code for the map and the lines of sight: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.
@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 
-R0, S0, A, T, B, ROUNDS, CAP = .1, .1, .6, 10, 16, 20, 50.
+R0, S0, A, T, B, ROUNDS = .1, .1, .6, 10, 16, 20
 AT, SIZE, BAR = (-60, -30, 30, 60), (22., 8.5), 3.
 
 
@@ -37,7 +37,13 @@ def disc(where, up, at, lift, size):
 
 
 def waves(rng, where, up, n=B):
-    return np.stack([disc(where, up, rng.uniform(-100, 100), rng.uniform(-50, 50), rng.uniform(8.5, 30)) for _ in range(n)], 1)
+    """bands of 30 to 90 deg across the lamina, at any slant and place: each covers about a quarter of the field, so every cell is inside one often enough to know its own range"""
+    got = []
+    for _ in range(n):
+        slant = rng.uniform(0, np.pi)
+        p = where * np.cos(slant) + up * np.sin(slant)
+        got.append((np.abs(p - rng.uniform(p.min(), p.max())) <= rng.uniform(30, 90) / 2).astype("f4"))
+    return np.stack(got, 1)
 
 
 def born(W):
@@ -48,12 +54,11 @@ def born(W):
 def tune(W, lam, where, up, rng, rounds=ROUNDS):
     """where, up: the lamina cells' lines of sight. Returns each cell's own G and b"""
     G, b = born(W)
-    top = CAP * G
     for _ in range(rounds):
         r = run(W, G, b, lam, waves(rng, where, up))
-        m, s = r.mean(1), r.std(1)
-        b = np.clip(b + .5 * (R0 - m), -1, 1).astype("f4")
-        G = np.minimum(G * np.sqrt(np.clip(S0 / np.maximum(s, 1e-3), .5, 2)), top).astype("f4")
+        hears = G * (W @ r).std(1)                                                   # the spread, over the waves, of all that the cell hears
+        b = np.clip(b + .5 * (R0 - r.mean(1)), -1, 1).astype("f4")                   # how much it fires by itself: back to its mean rate
+        G = np.where(hears > 1e-6, G * np.sqrt(S0 / np.maximum(hears, 1e-6)), G).astype("f4")      # how much it answers: what it hears is scaled to fit its range (half the way each round)
     return G, b
 
 
@@ -133,9 +138,9 @@ if __name__ == "__main__":
     print(f"{len(sub)} cells of the optic and visual projection classes, {W.nnz} pairs in contact; {len(lam)} lamina cells with a line of sight, {len(lc)} LC10a cells | {time.time() - t0:.0f} s", flush=True)
     G, b = tune(W, lam, where[lam], up[lam], rng)
     r = run(W, G, b, lam, waves(np.random.default_rng(1), where[lam], up[lam], 32))
-    m, s = r[inner].mean(1), r[inner].std(1)
+    m, s = r[inner].mean(1), (G * (W @ r).std(1))[inner]
     ok = lambda v: float(((v >= R0 / 2) & (v <= R0 * 2)).mean())
-    print(f"after {ROUNDS} rounds of {B} waves, on 32 waves never seen: cells whose mean rate is within a factor 2 of {R0}: {ok(m):.2f}; whose spread is: {ok(s):.2f}; LC10a: mean {r[lc].mean():.2f}, spread {r[lc].std(1).mean():.2f} | "
+    print(f"after {ROUNDS} rounds of {B} waves, on 32 waves never seen: cells whose mean rate is within a factor 2 of {R0}: {ok(m):.2f}; whose spread of what they hear is: {ok(s):.2f}; LC10a: mean {r[lc].mean():.2f}, spread {r[lc].std(1).mean():.2f} | "
           f"G against born, quartiles {' · '.join(f'{x:.1f}' for x in np.percentile((G / born(W)[0])[inner], (25, 50, 75)))}; b, quartiles {' · '.join(f'{x:+.2f}' for x in np.percentile(b[inner], (25, 50, 75)))} | {time.time() - t0:.0f} s", flush=True)
     if sys.argv[1:] == ["tune"]:
         sys.exit()
