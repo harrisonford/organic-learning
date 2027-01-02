@@ -741,3 +741,9 @@ El cuerpo permaneció inmóvil. La señal fue transitoria y podría proceder de 
 2026-12-31 · Tras 198 s de experiencia pasiva, devolver 2.595 conexiones a sus valores iniciales cambió la señal recuperada menos del 0,002 % de la actividad de referencia en las 6 pruebas.
 
 El cuerpo permaneció inmóvil durante el examen. La actividad previa todavía podía conservar efectos de la experiencia.
+
+## R134 · La reserva energética apenas cambió la respuesta al sabor
+
+2027-01-02 · Con la misma señal gustativa, aumentar la reserva simulada no redujo la respuesta motora por encima de los dos umbrales en ninguna de las 12 pruebas. En el cableado original la respuesta volvió al nivel de referencia en 170 a 220 ms.
+
+El cuerpo permaneció inmóvil y la reserva se impuso en el modelo. Quedan otras vías posibles de saciedad.
