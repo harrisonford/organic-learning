@@ -1,5 +1,7 @@
-"""A look after L148: on the searching brain, once the steering rule has learned a pull, the robot loses every thing, prized or not, with the pull and without it. Who undoes the correction?
-The steering synapses that a life of L148 left (out/lazo/l148/things_body_CORD.npz, `steer`) are put on a newborn searching brain, on the same map (the thin side raised by hand). Nothing learns.
+"""A look after L148: on the searching brain, once the steering rule has learned a pull, the robot holds a thing about 30 deg off the front. What do the thing's outputs add to the body's correction?
+(Written when I read that as "it loses every thing"; and the searching brain of L148's first run never had what was learned of the thing. Here the thing is a newborn one, so neither matters.)
+The steering synapses that a life of L148 left (out/lazo/l148/things_body_CORD.npz, `steer`: learned on the searching brain, following a dot alone) are put on a newborn searching brain,
+on the same map (the thin side raised by hand). Nothing learns. One brain only: the cuts go into the synapses that brain runs on.
 Looks of 8 s from both sides, without the pull and with it, with the newborn steering synapses and with the learned ones:
 dot        the dot alone
 B          thing B, never prized
@@ -32,8 +34,7 @@ def life(seed):
     evened(base, kinds, side, "inout")                            # in this process only
     l129.awake(seed, l88.RATE)
     p = l132.rule("quick", seed)
-    b = p.b
-    assert np.shares_memory(b.w, base.w)
+    b = p.b                                                       # the rule gives its brain its own copy of the synapses (learn.own): everything here reads and writes that copy
     rng, kc = np.random.default_rng(136 + seed), np.flatnonzero(kinds == "KCg-d")
     thing = {}
     for s in SIDES:                                               # thing B of L136 to L148
@@ -43,16 +44,16 @@ def life(seed):
     with np.load(f"out/lazo/l148/things_body_{seed}.npz") as q:
         learned, pull = q["steer"], float(q["pull"])
     slots = np.concatenate([np.arange(base.ptr[c], base.ptr[c + 1]) for s in SIDES for c in thing[s]])
-    to, keep = kinds[base.dst[slots]], base.w[slots].copy()
+    to, keep = kinds[base.dst[slots]], b.w[slots].copy()
     cuts = {"dot": None, "B": (), "B-27": ("MBON27",), "B-toward": ("MBON32", "MBON35"), "B-all": tuple(sorted(t for t in set(to) if t.startswith("MBON")))}
     dn = {(t, s): np.flatnonzero((kinds[rider.dn] == t) & (side[rider.dn] == s)) for t in READ for s in SIDES}
     err, hz = [], []
     for m in (p.m.copy(), learned):
         p.put(m)
         for what, cut in cuts.items():
-            base.w[slots] = keep
+            b.w[slots] = keep
             if cut:
-                base.w[slots[np.isin(to, cut)]] = 0.
+                b.w[slots[np.isin(to, cut)]] = 0.
             for x in (0., pull):
                 for s in (1, -1):
                     r = Robot(b, rider, p.goal, x)
@@ -63,7 +64,7 @@ def life(seed):
                         now.append([r.now[i].mean() if len(i) else 0. for i in dn.values()])
                     err.append(e)
                     hz.append(np.mean(now[steps(2.):], 0))
-    base.w[slots] = keep
+    b.w[slots] = keep
     shape = (2, len(cuts), 2, 2)
     err, hz = np.reshape(err, shape + (-1,)), np.reshape(hz, shape + (-1,))        # steering (newborn, learned) x what x pull (none, this one) x side x ...
     OUT.mkdir(parents=True, exist_ok=True)

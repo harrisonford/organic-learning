@@ -21,7 +21,7 @@ from .l140 import EPISODES
 from .l142 import LONG, PULL, front, live, looks, pulled
 from .look_flight import evened
 
-G, OUT = l02.G, Path("out/lazo/l148")
+G, OUT = l02.G, Path("out/lazo/l148b")                           # out/lazo/l148 holds the first run, where the two brains did not share their synapses
 ARMS, WHAT = dict(things_body=("things", "body"), body_things=("body", "things")), ("dot", "A", "B")
 
 
@@ -37,7 +37,9 @@ def life(job):
     evened(G["net"][0], kinds, side, "inout")                     # in this process only: every life is its own fork
     l129.awake(seed, l88.RATE)
     p = l132.rule("quick", seed)                                  # the steering rule on its searching brain
-    b = G["net"][0].twin(7700 + seed)                             # the same synapses with no search: the episodes
+    b = G["net"][0].twin(7700 + seed)                             # no search: the episodes
+    b.w = p.b.w                                                   # the same synapses, really: the rule gives its brain its own copy (learn.own). In the first run (out/lazo/l148) this line was
+    assert np.shares_memory(b.w, p.b.w)                           # missing, and what each brain learned never reached the other
     rng, kc, things = np.random.default_rng(136 + seed), np.flatnonzero(kinds == "KCg-d"), [{}, {}]
     for s in SIDES:                                               # the same two things as in L136 to L147
         c = rng.permutation(kc[side[kc] == s])
@@ -57,6 +59,7 @@ def life(job):
         tests.append(both())
         kept.append([[float(centre.m[np.isin(pre, t[s]) & (post == "MBON27")].mean()) for s in SIDES] for t in things])      # thing x side
     OUT.mkdir(parents=True, exist_ok=True)
+    assert b.w is p.b.w
     np.savez(OUT / f"{arm}_{seed}.npz", tests=np.array(tests), log=log, curve=curve, kept=kept, pull=pull, steer=p.m)
     return arm, seed, np.array(tests), log, curve, np.array(kept)
 
