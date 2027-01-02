@@ -27,7 +27,7 @@ def read(near):
     whole = re.search(r"textos? (entero|completo|abierto)s?|le[ií]d[oa] (enter|complet)[oa]|le[ií]d[oa] por partes|PMC\d", near, re.I)
     if whole:
         return "texto completo" + (", por un ayudante" if "ayudante" in near else "")
-    if re.search(r"resumen|abstract", near, re.I):
+    if re.search(r"res[uú]men(es)?|abstract", near, re.I):
         return "resumen"
     return "PubMed, sin decir cuánto" if re.search("pubmed", near, re.I) else NONE
 
