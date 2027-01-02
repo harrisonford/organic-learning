@@ -91,6 +91,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F52](F52.md) | ¿Absorbe la regla la fuerza del ojo? Las vidas de F22 desde el nacimiento con el ojo al doble y a la mitad | seis de ocho. **La regla no absorbe la fuerza del ojo: el ojo y el hambre compiten por las mismas células de salida.** Criado con el doble sigue la bola saciado (7 de 7) y no caza (12 comidas entre los siete, empuje más bajo en 7 de 7). Criado con la mitad caza mejor que los de siempre con cualquier ojo después (102 · 137 · 124 comidas contra 70 · 75 · 40) y no sigue saciado |
 | [F53](F53.md) | Ojos cerrados primero: el ojo cerrado una mitad del nido y abierto la otra, en los dos órdenes. ¿Le importa a la regla el orden en que llegan los sentidos? | dos de cuatro. **A la regla le importa el orden y gana el contrario al de la cría: lo último que se aprende queda.** Ojo abierto y después cerrado: 132 comidas en lugares nuevos (empuje más alto en 7 de 7). Ojo cerrado y después abierto: 84, como los de siempre (75). El ojo que llega después gasta lo que el hambre aprendió |
 | [F54](F54.md) | Lo de F52 con semillas nuevas (101 a 107): 21 vidas desde el nacimiento con el ojo a la mitad, como siempre y al doble | predicción escrita, corriendo |
+| [F55](F55.md) | El auto criado con poco ojo (la mitad desde el nacimiento): ¿cambia el signo de lo que el ojo pide a la tracción? | predicción escrita, en cola |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
