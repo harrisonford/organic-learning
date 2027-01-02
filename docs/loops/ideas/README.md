@@ -42,7 +42,7 @@ La hipótesis de fondo sigue en pie: la regla cose un cuerpo, y una necesidad en
 
 **Para un híbrido**, las tres del medio son una sola pregunta: dónde se escribe un retazo nuevo sin borrar lo que ya hay.
 
-**Una lectura de las cinco juntas ([H33](H33.md), 09:09):** en el animal las cinco son cosas de la célula, no de la sinapsis. Las reglas de los robots mueven sinapsis una por una. Propuesta, sin medir.
+**Una lectura de las cinco juntas ([H33](H33.md), 09:09):** en el animal las cinco son cosas de la célula, no de la sinapsis. Las reglas de los robots escriben en sinapsis; la de plasticidad ya mueve juntas las de una célula, repartidas según qué entrada hablaba. Propuesta, sin medir: plasticidad tomó la cuenta por célula.
 
 ## Ideas
 
