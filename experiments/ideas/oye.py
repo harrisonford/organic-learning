@@ -11,6 +11,8 @@ A life is three stages of STAGE s: the pull, the opposite pull, the first again;
 and nothing fluctuating: 8 s from each side with no pull, with the first pull and with its opposite.
     oye.py         the bench          oye.py rate    only the arm `current`, only stage 1: the number it writes for a few rates (to set ETA before anything else is looked at)
     oye.py fake    the world and the report, on numbers put by hand
+    oye.py short   only `gain`, only stage 1: the number it has written after a few lengths of the stage (to choose a length that leaves it mid-way)
+    oye.py short T   `gain` and `current` with a first stage of T s and then the whole opposite stage: is a number that is not at the top kept?
 """
 import sys
 
@@ -22,7 +24,7 @@ GAP, DRIVE, TURN, LAG = 7., 10., 20., .05             # mV from rest to threshol
 SIZE, HOLD, TRACE, USUAL, TOP = 6., .2, .3, 1., 10.   # the robot's rule: mV and s of the fluctuation; s of the trace; s of the usual complaint; mV the number stays within
 ETA = 15.                                             # the lowest of the five rates of `oye.py rate` (arm `current` alone, stage 1): all five write what the robot wrote
 ARMS = dict(current=(0, 0), gain=(1, 1), trial=(1, 0), kept=(0, 1))     # (the fluctuation is multiplied by what the cell hears, the number is)
-THIRD, HALF, HELD, MOST = 1 / 3, .5, .8, 4
+THIRD, HALF, HELD, MOST, NEARBY = 1 / 3, .5, .8, 4, 1.5
 
 
 def wrap(a):
@@ -59,7 +61,7 @@ def looks(number, arm, first):
     return out
 
 
-def live(arms, seeds, eta=ETA, stages=3):
+def live(arms, seeds, eta=ETA, stages=3, lengths=None):
     """-> numbers after each stage (runs, stages + 1, 2), share of each stage's second half at the front (runs, stages), looks (runs, stages + 1, 3, 2), share of time a cell fires with
     the thing out of its side (runs, stages)"""
     arm = np.array([ARMS[x] for x in arms for _ in range(seeds)], bool)
@@ -68,8 +70,9 @@ def live(arms, seeds, eta=ETA, stages=3):
     first = np.tile(np.where(np.arange(seeds) % 2 == 0, PULL, -PULL), len(arms))          # the first pull, by seed: half the lives start pulled each way
     number, noise, e, usual, turn, a = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros((n, 2)), np.zeros(n), np.zeros(n), np.zeros(n)
     numbers, front, seen, idle = [number.copy()], [], [looks(number, arm, first)], []
-    k, steps, every = DT / HOLD, int(STAGE / DT), int(EVERY / DT)
+    k, every = DT / HOLD, int(EVERY / DT)
     for stage in range(stages):
+        steps = int((lengths[stage] if lengths else STAGE) / DT)
         pull = first * (-1 if stage % 2 else 1)
         near, stray = np.zeros(n), np.zeros(n)
         for i in range(steps):
@@ -163,6 +166,20 @@ if __name__ == "__main__":
             side = (np.arange(SEEDS) % 2 == 0).astype(int)
             print(f"rate {eta:>5.0f}: `current`, stage 1, the cell that helps ends at {' · '.join(f'{q:+.1f}' for q in numbers[np.arange(SEEDS), 1, side])} mV"
                   f" | at the front in the second half {' · '.join(f'{q:.2f}' for q in front[:, 0])}")
+        sys.exit()
+    if a[:1] == ["short"]:
+        side = (np.arange(SEEDS) % 2 == 0).astype(int)
+        if len(a) == 1:
+            for length in (4., 8., 16., 32., 64.):
+                numbers, *_ = live(["gain"], SEEDS, stages=1, lengths=[length])
+                print(f"first stage of {length:>3.0f} s: `gain`, the cell that helps has {' · '.join(f'{q:+.1f}' for q in numbers[np.arange(SEEDS), 1, side])} mV")
+            sys.exit()
+        for x in ("gain", "current"):
+            numbers, front, seen, *_ = live([x], SEEDS, stages=2, lengths=[float(a[1]), STAGE])
+            was, now = numbers[np.arange(SEEDS), 1, side], numbers[np.arange(SEEDS), 2, side]
+            print(f"{x:<8} first stage of {float(a[1]):.0f} s, the cell that helps: {' · '.join(f'{q:+.1f}' for q in was)} mV | after the whole opposite stage: {' · '.join(f'{q:+.1f}' for q in now)}"
+                  f" | moved {' · '.join(f'{q:+.1f}' for q in now - was)} | within {NEARBY} mV in {int((np.abs(now - was) <= NEARBY).sum())} of {SEEDS}"
+                  f" | holds the first pull after it (both sides): {(seen[:, 2, 1] >= HELD).all(1).astype(int)} | the opposite: {(seen[:, 2, 2] >= HELD).all(1).astype(int)}")
         sys.exit()
     numbers, front, seen, idle, first = live(arms, SEEDS)
     out = score(arms, SEEDS, numbers, front, seen, first)
