@@ -7,6 +7,7 @@ pooling cell that hears the same eye (AOTU041) brakes them. This count asks wher
 The control: the pooling brakes keep whom they brake and swap among themselves which senses they hear (rows shuffled among the braking cells).
     triadas.py [LIST.tsv] the census (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap); with a file name, writes the whole list there
     triadas.py cells LIST.json OUT.json   for the cells of a kept list (halla_pred.json): what each hears of the known sense, how much of its brake pools it, whether it is on a road
+    triadas.py score FOLDER_OF_L173   the bets on the plasticity line's L173 `many` (needs only numpy)
     triadas.py fake       the census on a map of twelve cells made by hand
 """
 import sys
@@ -73,6 +74,17 @@ def heard_brake(a, brakes, d):
     return (sparse.diags(1 / np.maximum(np.asarray(ab.sum(0)).ravel(), 1e-12)) @ (ab.T.tocsr() @ pool)).tocsr()
 
 
+def echo(a, brakes, cells):
+    """for each cell of the list: the share of its own brake that is its echo, in one step. Over the braking cells it talks to: the share it is of that cell's input, times the share
+    that cell is of its brake"""
+    got = np.asarray(a.sum(0)).ravel()
+    ab = (sparse.diags(brakes.astype("f4")) @ a).tocsc()
+    gotb = np.asarray(ab.sum(0)).ravel()
+    x = (a[cells] @ sparse.diags(1 / np.maximum(got, 1e-12))).tocsr()              # (list, all): what each gives, as a share of the receiver's input
+    y = (ab[:, cells] @ sparse.diags(1 / np.maximum(gotb[cells], 1e-12))).T.tocsr()  # (list, all): what each braking cell gives back, as a share of the cell's brake
+    return np.asarray(x.multiply(y).sum(1)).ravel()
+
+
 def roads(a, got, down):
     """-> for every cell: it is a descending neuron or gives ROAD or more of the input of one"""
     r = np.zeros(a.shape[0], bool)
@@ -123,6 +135,34 @@ def bets(got, senses, kinds, side):
             "kill": t.nnz < LOW * np.mean(got["lot"]) or not (len(want) > 0 and bool(np.isin(want, known).all()))}, per, onroad, first
 
 
+def many(kept, who, lives):
+    """the bets on the plasticity line's L173 `many`. kept: the per-cell list; who: the cells of the life, in its order; lives: {cord: (pull, numbers after the first stage, numbers at the end)}"""
+    at = {int(c): i for i, c in enumerate(kept["cell"])}
+    ix = np.array([at.get(int(w), -1) for w in who])
+    ok = ix >= 0
+    road, brake, kinds, side = (np.where(ok, np.array(kept[k])[ix], v) for k, v in (("road", 0), ("brake", 0.), ("type", ""), ("side", "")))
+    on = (road == 1) & (np.where(ok, np.array(kept["triad"])[ix], 0) == 1)
+    deep = on & (brake >= np.median(brake[on]))
+    n, more, both, helps, tops = [], [], [], [], []
+    for pull, first, end in lives.values():
+        top = np.argsort(-end)[:HIGH]
+        tops.append(set(top.tolist()))
+        n.append(int(on[top].sum()))
+        more.append(bool(end[deep].mean() > end[on & ~deep].mean()))
+        both.append(bool(np.isin(np.flatnonzero(kinds == "AOTU019"), top).all()))
+        mine = side == ("right" if pull > 0 else "left")
+        helps.append(bool(first[on & mine].mean() > first[on & ~mine & (side != "")].mean()))
+    same = len(set.intersection(*tops))
+    return {1: np.mean(n) >= 12, 2: sum(more) >= 2, 3: sum(both) >= 2, 4: sum(helps) >= 2, 5: same >= 5, "kill": np.mean(n) <= 6}, dict(on_a_road=n, chance=HIGH * on.sum() / len(who), more=more, both=both, helps=helps, same=same)
+
+
+HIGH = 30
+MANY_WORDS = {1: "the road says which: of the 30 cells with the highest number after the three stages, 12 or more are among the 44 on a road (mean of the cords)",
+              2: "the brake adds: among those on a road, the half with more of its brake pooling the eye ends higher than the other half, in 2 cords of 3",
+              3: "both AOTU019 among the 30 highest after the three stages, in 2 cords of 3",
+              4: "the first pull writes a side: after the first stage, of those on a road the ones on the helping side are higher on average than the others, in 2 cords of 3",
+              5: "they repeat: 5 cells or more are among the 30 highest in all three cords",
+              "kill": "6 or fewer of the 30 highest are on a road (mean of the cords)"}
 WORDS = {1: f"the known one comes out: with {KNOWN[0]} as the sense, every {' and '.join(KNOWN[1])} is a triad cell",
          2: f"the shape is not chance: {TWICE:.0f} times or more the triads of the shuffled control, and more than its largest",
          3: "it is in most senses: more than half of the senses have a triad cell on a road to a descending neuron",
@@ -188,7 +228,35 @@ if __name__ == "__main__":
         assert got["wide"] == {0: (3., 3.)}, got["wide"]                                       # C hears three cells of S and so does its brake
         k = heard_brake(a, brakes, shares(a, np.asarray(a.sum(0)).ravel(), senses)[1]).toarray()
         assert np.allclose(k[[3, 5, 8], 0], [1, 0, 1]) and k[:, 1].sum() == 0, k                 # C and C3 are braked only by the brake that pools S; C2 by one that does not
+        b = a.toarray()
+        b[3, 4] = 15                                                                            # now C talks to its own brake: half of that brake's input, and that brake is all of C's brake
+        assert np.allclose(echo(sparse.csr_matrix(b), brakes, np.array([3, 5, 8])), [.5, 0, 0]), echo(sparse.csr_matrix(b), brakes, np.array([3, 5, 8]))
+        kept = dict(cell=list(range(100, 160)), road=[1] * 20 + [0] * 40, triad=[1] * 60, brake=[.3] * 10 + [.1] * 10 + [.2] * 40, type=["AOTU019", "AOTU019"] + ["X"] * 58, side=["right", "left"] * 30)
+        who = np.arange(100, 160)[::-1]
+        up = np.where(np.isin(who, np.arange(100, 110)), 5., np.where(np.isin(who, np.arange(110, 120)), 2., 0.))      # the ten on a road with more brake highest, then the other ten
+        first = np.where(np.isin(who, np.arange(100, 120, 2)), 3., 0.)                                                 # after the first stage the right ones on a road are up
+        lives = {c: (120., first, up + .01 * np.arange(60)[::-1] * (c - 20)) for c in (21, 22, 23)}
+        ok, n = many(kept, who, lives)
+        assert ok == {1: True, 2: True, 3: True, 4: True, 5: True, "kill": False} and n["on_a_road"] == [20, 20, 20] and n["chance"] == 10., (ok, n)
+        ok, n = many(kept, who, {c: (-120., first, -up) for c in (21, 22, 23)})
+        assert ok == {1: False, 2: False, 3: False, 4: False, 5: True, "kill": True}, (ok, n)
         sys.exit(print("fake: as expected"))
+    if sys.argv[1:2] == ["score"]:                                             # needs only numpy: the kept per-cell list and the folder of the plasticity line's L173
+        import json
+        from pathlib import Path
+        kept = json.load(open(Path(__file__).resolve().parents[2] / "docs/loops/ideas/salidas/triadas_cells.json"))
+        with np.load(Path(sys.argv[2]) / "who.npz") as z:
+            who = z["who"]
+        lives = {}
+        for c in (21, 22, 23):
+            with np.load(Path(sys.argv[2]) / f"many_{c}.npz") as z:
+                lives[c] = (float(z["pull"]), z["nums"][2], z["nums"][-1])
+        ok, n = many(kept, who, lives)
+        print(f"{len(who)} cells | of the {HIGH} highest at the end, on a road: {n['on_a_road']} (by chance {n['chance']:.1f}) | the half with more brake higher: {n['more']} | both AOTU019 among them: {n['both']}"
+              f" | the helping side higher after the first stage: {n['helps']} | among the {HIGH} highest in all three cords: {n['same']}")
+        for k, v in ok.items():
+            print(f"  {k}. {MANY_WORDS[k]}: {('reached' if v else 'not reached') if k == 'kill' else ('met' if v else 'fails')}")
+        sys.exit()
     from experiments.lazo.brain import Fly
     f = Fly()
     a = abs(f.graph()).tocsr().astype("f4")
@@ -205,7 +273,8 @@ if __name__ == "__main__":
         triad[one[0][2]] = False
         cells = np.array(json.load(open(sys.argv[2]))["cell"])
         json.dump(dict(sense=KNOWN[0], cell=cells.tolist(), type=kinds[cells].tolist(), side=side[cells].tolist(), hears=np.round(d[cells], 4).tolist(), brake=np.round(k[cells], 4).tolist(),
-                       triad=triad[cells].astype(int).tolist(), road=road[cells].astype(int).tolist(), all_on_a_road=np.flatnonzero(triad & road).tolist()), open(sys.argv[3], "w"), indent=0)
+                       triad=triad[cells].astype(int).tolist(), road=road[cells].astype(int).tolist(), all_on_a_road=np.flatnonzero(triad & road).tolist(),
+                       echo=np.round(echo(a, f.sign() < 0, cells), 5).tolist(), brakes=(f.sign()[cells] < 0).astype(int).tolist()), open(sys.argv[3], "w"), indent=0)
         sys.exit(print(f"{len(cells)} cells of the list | triad cells of {KNOWN[0]} among them {int(triad[cells].sum())}, on a road {int((triad & road)[cells].sum())} | in the whole map {int(triad.sum())} and {int((triad & road).sum())}"
                        f" | share of their brake that pools the sense, quartiles over the list: {np.round(np.quantile(k[cells], [.25, .5, .75]), 3).tolist()}"))
     tell(census(a, f.sign() < 0, groups(f.kind.astype(str), kinds, side), down, rng), groups(f.kind.astype(str), kinds, side), kinds, side, f.sign() < 0, sys.argv[1] if sys.argv[1:] else None)
