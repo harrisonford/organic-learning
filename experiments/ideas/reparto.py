@@ -36,7 +36,7 @@ def halves(s, alone, sign, who):
     return float(u[0] + u[2]), float(u[1] + u[3])
 
 
-def order(alone, eye, sign, cords):
+def order(alone, eye, sign, cords, fresh=False):
     """H30: between the two orders of F53, in the cells hunger shares with the eye: is the missing push forward contact gone or back contact added?"""
     who = classes(alone, eye)["hunger and the eye"]
     part = {r: np.array([halves(s, alone, sign, who) for s in cs]) for r, cs in cords.items()}        # reared -> seed x (forward, back)
@@ -50,6 +50,11 @@ def order(alone, eye, sign, cords):
     b, f = int((last[:, 1] > first[:, 1]).sum()), int((last[:, 0] < first[:, 0]).sum())
     print(f"2. the back part is larger with the eye last, in 6 seeds of 7: {b} -> {'met' if b >= 6 else 'failed'}")
     print(f"3. the forward part is smaller with the eye last, in 6 of 7: {f} -> {'met' if f >= 6 else 'failed'}")
+    if fresh:                                                                                         # the bets written before the Fable line's F56 (the same two orders, seeds 101 to 107)
+        print(f"F56, 1. hunger last sums 1.0 or more over the eye last: {gone + added:+.2f} -> {'met' if gone + added >= 1 else 'failed'}")
+        print(f"F56, 2. the share that is forward push missing is between 0.35 and 0.65: {share:.2f} -> {'met' if .35 <= share <= .65 else 'failed'}")
+        print(f"F56, 3. the forward part is smaller with the eye last, in 6 seeds of 7: {f} -> {'met' if f >= 6 else 'failed'}")
+        print(f"what kills 'half and half': the share under 0.2 or over 0.8 -> {'met' if not .2 <= share <= .8 else 'not met'}")
     return part
 
 
@@ -107,9 +112,10 @@ if __name__ == "__main__":
     z, v = np.load(out / "sentidos/dulce_CL210.npz"), np.load(out / "sentidos/visual.npz")
     assert (z["dn"] == v["dn"]).all()
     cords, nest = {}, {}
-    for r, folder in (F53 if "f53" in sys.argv else F54 if "f54" in sys.argv else REARED):
+    new = "f54" in sys.argv or "f56" in sys.argv                 # the Fable line's repeats on seeds never run (101 to 107): F54 of F52, F56 of F53
+    for r, folder in (F53 if "f53" in sys.argv or "f56" in sys.argv else F54 if "f54" in sys.argv else REARED):
         cords[r], nest[r] = [], []
-        for seed in (range(101, 108) if "f54" in sys.argv else SEEDS):
+        for seed in (range(101, 108) if new else SEEDS):
             c, j = np.load(out / "f19" / folder / f"azucar_libre_{seed}.npz"), json.load(open(out / "f19" / folder / f"azucar_libre_{seed}.json"))
             assert (c["dn"] == z["dn"]).all()
             got = push(c["s"], z["alone"], v["sign"], np.ones(len(z["alone"]), bool))
@@ -117,5 +123,5 @@ if __name__ == "__main__":
             cords[r].append(c["s"]), nest[r].append(j["nest"])
     eye = v["rate"][[str(t) for t in v["types"]].index("LC10a")]
     if "order" in sys.argv:
-        sys.exit(order(z["alone"], eye, v["sign"], cords) and None)
+        sys.exit(order(z["alone"], eye, v["sign"], cords, "f56" in sys.argv) and None)
     report(z["alone"], eye, v["sign"], cords, nest)
