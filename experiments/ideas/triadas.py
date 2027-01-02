@@ -6,6 +6,7 @@ pooling cell that hears the same eye (AOTU041) brakes them. This count asks wher
     on a road       a triad cell that is a descending neuron or gives ROAD or more of the input of one
 The control: the pooling brakes keep whom they brake and swap among themselves which senses they hear (rows shuffled among the braking cells).
     triadas.py [LIST.tsv] the census (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap); with a file name, writes the whole list there
+    triadas.py cells LIST.json OUT.json   for the cells of a kept list (halla_pred.json): what each hears of the known sense, how much of its brake pools it, whether it is on a road
     triadas.py fake       the census on a map of twelve cells made by hand
 """
 import sys
@@ -61,6 +62,15 @@ def triads(a, brakes, m, d, order=None):
     t = (t - t.multiply(m)).tocsr()                                            # a cell of the sense is not its own triad cell
     t.eliminate_zeros()
     return t, pool, ab
+
+
+def heard_brake(a, brakes, d):
+    """-> (cell x sense) share of each cell's brake that comes from the pooling brakes of each sense (not cut at BRAKE)"""
+    pool = d.multiply(sparse.csr_matrix(brakes[:, None].astype("f4"))).tocsr()
+    pool.data = (pool.data >= POOL).astype("f4")
+    pool.eliminate_zeros()
+    ab = (sparse.diags(brakes.astype("f4")) @ a).tocsr()
+    return (sparse.diags(1 / np.maximum(np.asarray(ab.sum(0)).ravel(), 1e-12)) @ (ab.T.tocsr() @ pool)).tocsr()
 
 
 def roads(a, got, down):
@@ -176,9 +186,26 @@ if __name__ == "__main__":
         assert t[:, 0].nonzero()[0].tolist() == [3] and t[:, 1].sum() == 0, t                 # only C is a triad cell: C2's brake hears another thing, C3 does not hear the sense
         assert got["road"][[3, 9]].all() and not got["road"][[5, 8]].any(), got["road"]
         assert got["wide"] == {0: (3., 3.)}, got["wide"]                                       # C hears three cells of S and so does its brake
+        k = heard_brake(a, brakes, shares(a, np.asarray(a.sum(0)).ravel(), senses)[1]).toarray()
+        assert np.allclose(k[[3, 5, 8], 0], [1, 0, 1]) and k[:, 1].sum() == 0, k                 # C and C3 are braked only by the brake that pools S; C2 by one that does not
         sys.exit(print("fake: as expected"))
     from experiments.lazo.brain import Fly
     f = Fly()
     a = abs(f.graph()).tocsr().astype("f4")
     kinds, side = f.type.astype(str), f.side.astype(str)
-    tell(census(a, f.sign() < 0, groups(f.kind.astype(str), kinds, side), np.flatnonzero(f.kind.astype(str) == "descending"), rng), groups(f.kind.astype(str), kinds, side), kinds, side, f.sign() < 0, sys.argv[1] if sys.argv[1:] else None)
+    down = np.flatnonzero(f.kind.astype(str) == "descending")
+    if sys.argv[1:2] == ["cells"]:                                             # for the cells of a kept list: what each hears of the known sense and how much of its brake pools it
+        import json
+        one = [s for s in groups(f.kind.astype(str), kinds, side) if s[0] == KNOWN[0]]
+        got = np.asarray(a.sum(0)).ravel()
+        m, d, _ = shares(a, got, one)
+        k, road = heard_brake(a, f.sign() < 0, d), roads(a, got, down)
+        d, k = np.asarray(d.todense()).ravel(), np.asarray(k.todense()).ravel()
+        triad = (d >= SHARE) & (k >= BRAKE)
+        triad[one[0][2]] = False
+        cells = np.array(json.load(open(sys.argv[2]))["cell"])
+        json.dump(dict(sense=KNOWN[0], cell=cells.tolist(), type=kinds[cells].tolist(), side=side[cells].tolist(), hears=np.round(d[cells], 4).tolist(), brake=np.round(k[cells], 4).tolist(),
+                       triad=triad[cells].astype(int).tolist(), road=road[cells].astype(int).tolist(), all_on_a_road=np.flatnonzero(triad & road).tolist()), open(sys.argv[3], "w"), indent=0)
+        sys.exit(print(f"{len(cells)} cells of the list | triad cells of {KNOWN[0]} among them {int(triad[cells].sum())}, on a road {int((triad & road)[cells].sum())} | in the whole map {int(triad.sum())} and {int((triad & road).sum())}"
+                       f" | share of their brake that pools the sense, quartiles over the list: {np.round(np.quantile(k[cells], [.25, .5, .75]), 3).tolist()}"))
+    tell(census(a, f.sign() < 0, groups(f.kind.astype(str), kinds, side), down, rng), groups(f.kind.astype(str), kinds, side), kinds, side, f.sign() < 0, sys.argv[1] if sys.argv[1:] else None)
