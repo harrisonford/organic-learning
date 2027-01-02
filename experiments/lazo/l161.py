@@ -6,6 +6,8 @@ the usual value of the steering rule. The steering rule itself does not learn (i
 pull    the body pulls at 120 deg/s
 late    the same, and the wheels answer 0.3 s late (look_late)
 free    no pull
+hold, holdlate    as pull and late, and the dot does not wander: it is put 40 deg to a side of where the robot looks, stays 8 s, then goes to the other side (the dot of the looks where the knob was
+        measured). Added after a trial of 20 s and before any life ran: under the pull the newborn robot cannot follow the dot that wanders and has it within 20 deg 0 to 16 % of the time
 At birth and at the end, nothing learning and no fluctuation: looks of 8 s with the dot 40 deg to a side, with no pull, with the cord's pull and with its opposite, in the body of the arm.
 That cells of the fly learn their own excitability so is a hypothesis (in Aplysia, Brembs et al. 2002, doi 10.1126/science.1069434). The fluctuation is put in by the programme, not made by cells.
 python -m experiments.lazo.l161 FOLDER_OF_F03_LIVES [arms] [cords] [seconds]; python -m experiments.lazo.l161 table"""
@@ -27,7 +29,7 @@ from .world import STEP, wrap
 
 G, OUT = l02.G, Path("out/lazo/l161")
 KINDS, TOP, TRIED = ("AOTU019", "AOTU025"), 10., (0, 1, -1)       # mV the current stays within; the pulls of the looks, in units of the cord's pull
-ARMS = dict(pull=(1, 0.), late=(1, .3), free=(0, 0.))             # the pull of the life, in units of the cord's pull; s the wheels answer late
+ARMS = dict(pull=(1, 0., True), late=(1, .3, True), free=(0, 0., True), hold=(1, 0., False), holdlate=(1, .3, False))  # the life's pull, in units of the cord's; s the wheels answer late; the dot wanders
 
 
 class Cells:
@@ -83,6 +85,17 @@ def looks(p, rider, pull, cells, lag):
     return np.reshape(out, (len(TRIED), 2, -1))
 
 
+def dots(wander, seed, seconds, r):
+    """where the dot is at each step of the life, deg in the world"""
+    if wander:
+        yield from l02.path(13200 + seed, seconds)               # the path of L151's first stage
+        return
+    for i in range(steps(seconds)):                               # the dot of the looks: 40 deg to a side of where the robot looks now, still for 8 s, then to the other side
+        if i % steps(SECONDS) == 0:
+            at = r.body.gaze() + (1 if i // steps(SECONDS) % 2 == 0 else -1) * START
+        yield at
+
+
 def life(job):
     arm, seed, seconds = job
     f, rider, pull = G["fly"], l123.Rider(seed, True), (1 if seed % 2 else -1) * PULL
@@ -92,11 +105,11 @@ def life(job):
     assert len(who) == 2 * len(KINDS), len(who)
     cells = Cells(who, 161 + seed, p.eta)                         # the steering rule's own rate
     p.eta *= 0                                                    # the steering rule does not learn; its search stays
-    k, lag = ARMS[arm]
+    k, lag, wander = ARMS[arm]
     tests, errs, lifts = [looks(p, rider, pull, cells, lag)], [], []
     r = robot(p, rider, k * pull, lag)
     p.b.rest()
-    for i, a in enumerate(l02.path(13200 + seed, seconds)):      # the path of L151's first stage
+    for i, a in enumerate(dots(wander, seed, seconds, r)):
         if i % steps(10.) == 0:
             lifts.append(cells.lift.copy())
         errs.append(r.step(a, cells, rule=p, learn=True))
@@ -110,7 +123,7 @@ def life(job):
 def show(arm, seed, pull, tests, errs, lifts):
     last = tests[..., steps(2.):]                                 # (born, end) x pull tried x side x step
     mid, sd, e, q = np.median(last, -1), last.std(-1), errs[:len(errs) // 10 * 10].reshape(10, -1), lifts[np.linspace(0, len(lifts) - 1, 11).round().astype(int)]
-    print(f"{arm:<5} cord {seed}, its pull {pull:+.0f} | own current at the end, mV (left/right): " + " | ".join(f"{t} {lifts[-1][2 * j]:+.1f}/{lifts[-1][2 * j + 1]:+.1f}" for j, t in enumerate(KINDS)))
+    print(f"{arm:<8} cord {seed}, its pull {pull:+.0f} | own current at the end, mV (left/right): " + " | ".join(f"{t} {lifts[-1][2 * j]:+.1f}/{lifts[-1][2 * j + 1]:+.1f}" for j, t in enumerate(KINDS)))
     for j, t in enumerate(KINDS):
         print(f"    {t}, mean of its two cells, by tenths of the life: " + " ".join(f"{v:+.1f}" for v in q[:, 2 * j:2 * j + 2].mean(1)))
     print(f"    the dot in the life, by tenths: {' '.join(f'{v:+.0f}' for v in np.median(e, 1))} | within 20 deg: {' '.join(f'{v:.2f}' for v in (np.abs(e) < 20).mean(1))}")
