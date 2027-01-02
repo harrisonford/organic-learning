@@ -595,3 +595,11 @@ Lo que ya tengo cerca: cuerpos con una rueda débil o que responden tarde, con l
 3. la que no se usó en su ventana muere.
 
 **Lo que hay que decir como dado:** el largo de la ventana contra el largo de la vida (en el animal, días o semanas; aquí, minutos) y cuánto uso llama a una camada. **La prueba:** las vidas de [F53](F53.md). Si con camadas el orden de la cría (ojos cerrados primero) conserva el empuje, los nacimientos son lo que guarda. Por la cuenta de la línea de ideas, esperaría que guarde la mitad.
+
+## Un ojo graduado delante del cerebro de disparos (09:39 del 2 de enero; abierto, nada corrido)
+
+[F59](F59.md): el lóbulo óptico del modelo de disparos no lleva un objeto hasta la salida. La línea de ideas mostró que en tasas graduadas el mismo cableado sí lo lleva hasta las `LC10a`, con su lugar, aunque muy chico.
+
+**La idea.** Dejar el lóbulo óptico en tasas (como son esas células en la mosca) y el resto del cerebro en disparos: lo que el lóbulo graduado dice en las células que salen de él (todas las `LC`, `LPLC` y demás, no solo las `LC10a`) entra como tasa de disparo a esas mismas células del cerebro. Sería un ojo hecho del cableado de la mosca y no de una cuenta mía, con todo el repertorio visual de una vez y viendo también lo quieto.
+
+**Lo que habría que poner a mano, y es mucho:** cuánto se amplifica lo que llega (entra 1 y llega 0,003 a 0,010) y los tiempos de cada célula, sin los cuales no hay movimiento. Una red afinada para eso existe en la literatura, pero afinada con descenso de gradiente, que este proyecto no usa. Por eso no es el paso siguiente.
