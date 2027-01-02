@@ -1,0 +1,5 @@
+pieces (draw 1): share of 40 that come near | distance left
+  three in a row, A to C to Z, only A senses                     0.00 | 1.38
+  A senses two axes, C the third; Z blind hears only A           0.00 | 0.90
+  ... Z hears both: what neither knows alone                     0.03 | 0.72
+exit 0

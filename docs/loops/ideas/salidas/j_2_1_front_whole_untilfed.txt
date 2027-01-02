@@ -1,0 +1,3 @@
+2 1 front | need hushed by the sight of its thing, and it opens its own eyes | 0.00 | 0.00 | 0.02 | 1.00 | 0.98 1.00 0.59
+2 1 front | need that only eating hushes | 0.00 | 0.00 | 0.02 | 1.00 | 1.00 1.00 0.52
+exit 0

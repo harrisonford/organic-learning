@@ -1,0 +1,5 @@
+1 | one brain that feels the three axes | 0.47 | 0.52
+1 | a brain that feels two of the three axes | 0.07 | 0.77
+1 | a brain that feels only the third | 0.00 | 0.96
+1 | both, each sewn on its own | 0.57 | 0.44
+exit 0

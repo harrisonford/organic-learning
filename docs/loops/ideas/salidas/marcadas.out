@@ -1,0 +1,8 @@
+the whole map: 139262 cells, flagged outlier_seg 344, outlier_bio 314; 3397 pairs that count
+pairs lopsided over x2.0: 73. A cell flagged on the thin side: outlier_seg 31, outlier_bio 0, either 31; flagged on the full side only: 1; no flag at all: 41
+pairs lopsided over x1.5: 193. A cell flagged on the thin side: outlier_seg 48, outlier_bio 3, either 51; flagged on the full side only: 2; no flag at all: 140
+pairs with a cell flagged outlier_seg: 96; lopsided over x1.5: 49, over x2: 32; median x1.51 (all pairs: x1.10); the flagged side is the thin one in 84
+pairs with a cell flagged outlier_bio: 55; lopsided over x1.5: 5, over x2: 0; median x1.10 (all pairs: x1.10); the flagged side is the thin one in 34
+output (descending) pairs that count: 129; over x2: 8: DNa06 x2.18 seg, DNg100 x0.49, DNg51 x0.49, DNge094 x0.49, DNp23 x0.48, DNp27 x0.37 seg, DNpe023 x0.47, DNpe045 x2.23
+the twelve most lopsided pairs: ExR4 x0.03 seg, FB3A x0.06 seg, FB4B x0.12 seg, LNO2 x0.18 seg, OA-AL2b1 x4.77, FB4G x0.21, AN_multi_9 x4.48, AN_AVLP_44 x4.27, CB0272 x4.01, CB0233 x0.29, AN_AVLP_22 x3.47, AN_GNG_80 x3.26
+   3 s

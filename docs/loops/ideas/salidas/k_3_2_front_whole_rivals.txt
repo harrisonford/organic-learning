@@ -1,0 +1,3 @@
+3 2 front | need hushed by the sight of its thing, and it opens its own eyes | 0.00 | 0.00 | 0.27 | 1.00 | 1.00 1.00 0.49 | 0.83 0.87 0.62 | out of reach when the nest ended 0.37
+3 2 front | whole, and the needs hold each other back: one at a time speaks and opens its eyes | 0.40 | 0.30 | 0.67 | 0.57 | 0.83 0.83 0.49 | 0.76 0.78 0.60 | out of reach when the nest ended 0.37
+exit 0

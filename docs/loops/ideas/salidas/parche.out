@@ -1,0 +1,26 @@
+3 draws, 7 cords, bias 5.04 mV. Turn towards the side that fires, in units of the whole eye at 30 Hz alone; one value a cord
+the whole eye, 30 Hz
+   nothing                asks +1.00 +1.00 +1.00 +1.00 +1.00 +1.00 +1.00 | times alone 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | lean +0.40 +0.40 +0.37 +0.39 +0.42 +0.29 +0.33
+   hunger (the neck)      asks +1.54 +1.56 +1.54 +1.57 +1.55 +1.57 +1.58 | times alone 1.54 1.56 1.54 1.57 1.55 1.57 1.58 | lean +0.25 +0.22 +0.10 +0.18 +0.27 -0.06 +0.22
+   bias on the entrance   asks +0.57 +0.56 +0.58 +0.56 +0.58 +0.59 +0.58 | times alone 0.57 0.56 0.58 0.56 0.58 0.59 0.58 | lean +0.14 +0.12 +0.09 +0.12 +0.16 +0.03 +0.07
+   bias on the inside     asks +0.89 +0.89 +0.88 +0.88 +0.89 +0.89 +0.89 | times alone 0.89 0.89 0.88 0.88 0.89 0.89 0.89 | lean +0.15 +0.13 +0.12 +0.13 +0.16 +0.05 +0.07
+8 cells, 60 Hz
+   nothing                asks +0.09 +0.09 +0.09 +0.09 +0.09 +0.09 +0.09 | times alone 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | lean +0.06 +0.06 +0.06 +0.06 +0.06 +0.06 +0.05
+   hunger (the neck)      asks +0.24 +0.24 +0.24 +0.25 +0.23 +0.25 +0.24 | times alone 2.54 2.60 2.68 2.62 2.55 2.77 2.67 | lean -0.18 -0.16 -0.24 -0.21 -0.18 -0.34 -0.11
+   bias on the entrance   asks +0.14 +0.13 +0.12 +0.13 +0.14 +0.12 +0.13 | times alone 1.45 1.42 1.36 1.38 1.48 1.39 1.47 | lean +0.02 +0.02 +0.03 +0.03 +0.02 +0.02 +0.02
+   bias on the inside     asks +0.11 +0.11 +0.11 +0.11 +0.11 +0.11 +0.11 | times alone 1.19 1.20 1.19 1.19 1.18 1.20 1.20 | lean +0.05 +0.06 +0.06 +0.06 +0.05 +0.05 +0.05
+8 cells, 30 Hz
+   nothing                asks +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 | times alone 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | lean +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01
+   hunger (the neck)      asks +0.05 +0.05 +0.06 +0.06 +0.05 +0.06 +0.05 | times alone 6.39 6.60 7.31 6.63 6.25 7.53 6.71 | lean -0.35 -0.33 -0.41 -0.39 -0.34 -0.51 -0.28
+   bias on the entrance   asks +0.07 +0.07 +0.07 +0.07 +0.07 +0.07 +0.07 | times alone 8.79 8.71 8.35 8.41 9.02 8.77 9.39 | lean +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01
+   bias on the inside     asks +0.02 +0.02 +0.02 +0.02 +0.02 +0.02 +0.01 | times alone 1.90 1.95 1.96 1.93 1.92 1.97 1.96 | lean +0.02 +0.02 +0.02 +0.02 +0.02 +0.02 +0.01
+24 cells, 60 Hz
+   nothing                asks +0.23 +0.22 +0.22 +0.23 +0.23 +0.23 +0.23 | times alone 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | lean -0.00 -0.00 -0.01 -0.00 +0.01 -0.03 -0.02
+   hunger (the neck)      asks +0.61 +0.62 +0.61 +0.63 +0.61 +0.63 +0.64 | times alone 2.67 2.79 2.71 2.78 2.71 2.73 2.76 | lean -0.30 -0.31 -0.40 -0.36 -0.29 -0.52 -0.26
+   bias on the entrance   asks +0.30 +0.30 +0.31 +0.30 +0.30 +0.32 +0.31 | times alone 1.30 1.33 1.37 1.31 1.32 1.38 1.32 | lean +0.03 +0.02 +0.01 +0.02 +0.05 -0.02 -0.00
+   bias on the inside     asks +0.28 +0.28 +0.28 +0.28 +0.28 +0.29 +0.29 | times alone 1.23 1.25 1.24 1.24 1.23 1.25 1.24 | lean -0.03 -0.03 -0.03 -0.03 -0.02 -0.06 -0.05
+nothing: the entrance cells fire, Hz in all (first draw, left side lit): the whole eye, 30 Hz 1434, 8 cells, 60 Hz 100, 8 cells, 30 Hz 26, 24 cells, 60 Hz 548
+hunger (the neck): the entrance cells fire, Hz in all (first draw, left side lit): the whole eye, 30 Hz 1382, 8 cells, 60 Hz 121, 8 cells, 30 Hz 52, 24 cells, 60 Hz 584
+bias on the entrance: the entrance cells fire, Hz in all (first draw, left side lit): the whole eye, 30 Hz 2291, 8 cells, 60 Hz 324, 8 cells, 30 Hz 181, 24 cells, 60 Hz 1120
+bias on the inside: the entrance cells fire, Hz in all (first draw, left side lit): the whole eye, 30 Hz 1387, 8 cells, 60 Hz 98, 8 cells, 30 Hz 36, 24 cells, 60 Hz 586
+   8 s

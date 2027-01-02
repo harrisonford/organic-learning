@@ -1,0 +1,13 @@
+3 draws, 7 cords; cells: alert 4, sisters 4, hunger 7, eye 115 and 119. Flight = what the cords ask with the thing minus without it, away from the thing
+   nothing     alone asks +0.00 | flight from the left +0.51 [+0.55 +0.42 +0.55], from the right +2.03 [+1.97 +2.09 +2.02]; right over left x4.01; right over its value with nothing 1.00, left 1.00 | MBON32 L 23 R 12; MBON35 L 3 R 0; MBON27 L 68 R 78 Hz with the thing on its side; DNa02 with the thing on the right L 52 R 0
+   alert       alone asks +0.32 | flight from the left +0.24 [+0.56 -0.07 +0.24], from the right +0.68 [+0.63 +0.73 +0.69]; right over left x2.80; right over its value with nothing 0.34, left 0.48 | MBON32 L 23 R 4; MBON35 L 9 R 0; MBON27 L 62 R 60 Hz with the thing on its side; DNa02 with the thing on the right L 50 R 25
+   sisters     alone asks +0.64 | flight from the left +0.03 [+0.19 +0.01 -0.11], from the right +0.09 [+0.09 +0.01 +0.16]; right over left x2.97; right over its value with nothing 0.04, left 0.06 | MBON32 L 6 R 0; MBON35 L 1 R 0; MBON27 L 64 R 12 Hz with the thing on its side; DNa02 with the thing on the right L 37 R 22
+   hunger      alone asks -1.01 | flight from the left +0.14 [+0.32 +0.33 -0.24], from the right +3.34 [+3.08 +3.25 +3.69]; right over left x24.00; right over its value with nothing 1.65, left 0.28 | MBON32 L 25 R 13; MBON35 L 2 R 0; MBON27 L 68 R 79 Hz with the thing on its side; DNa02 with the thing on the right L 53 R 10
+   eye 50 Hz   alone asks +1.12 | flight from the left +0.50 [+0.55 +0.56 +0.39], from the right +0.16 [+0.04 +0.01 +0.44]; right over left x0.32; right over its value with nothing 0.08, left 0.99 | MBON32 L 23 R 4; MBON35 L 14 R 3; MBON27 L 60 R 75 Hz with the thing on its side; DNa02 with the thing on the right L 0 R 8
+   eye 120 Hz  alone asks +0.56 | flight from the left +0.01 [-0.25 +0.15 +0.15], from the right +0.06 [+0.10 +0.09 -0.01]; right over left x3.97; right over its value with nothing 0.03, left 0.03 | MBON32 L 28 R 12; MBON35 L 9 R 0; MBON27 L 40 R 68 Hz with the thing on its side; DNa02 with the thing on the right L 0 R 10
+1. flight from the right under each state over its value with nothing: 0.34 0.04 1.65 -> under 0.5 in 2 of 3 (predicted two or more)
+2. right over left under each state: 2.80 2.97 24.00 -> under 2 in 0 of 3 (predicted two or more); with nothing x4.01
+3. with the eye on, flight from the right at 120 Hz over at 50 Hz: 0.36 (predicted under 0.67)
+what kills the reading: flight from the right over 0.8 of its value with nothing under all three states -> not met
+   6 s
+04:07

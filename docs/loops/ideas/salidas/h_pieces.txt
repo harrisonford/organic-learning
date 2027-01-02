@@ -1,0 +1,12 @@
+pieces 1 | three in a row, only the first one senses | 0.47 | 0.50
+pieces 1 | Z blind hears A, which feels two of the three axes | 0.15 | 0.79
+pieces 1 | Z blind hears A and C, which feels only the third | 0.78 | 0.35
+pieces 1 | old seam, new body, only the cord twitched again | 0.23 | 0.82
+pieces 1 | new body, seam and cord twitched again | 0.82 | 0.35
+exit 0
+pieces 2 | three in a row, only the first one senses | 0.45 | 0.52
+pieces 2 | Z blind hears A, which feels two of the three axes | 0.10 | 0.72
+pieces 2 | Z blind hears A and C, which feels only the third | 0.78 | 0.31
+pieces 2 | old seam, new body, only the cord twitched again | 0.23 | 0.96
+pieces 2 | new body, seam and cord twitched again | 0.78 | 0.28
+exit 0

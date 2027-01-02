@@ -1,0 +1,66 @@
+116 sensory types of 5 cells or more, not taste, not the eye. Those that land 1 Hz or more on a group, the largest first:
+type | class | cells | PAM, PPL1 cells over 5 Hz | lands on AWAY, on NEAR (Hz)
+ORN_VA2          olfactory        67 |  83 13 |   13.6  113.0
+ORN_VL2a         olfactory        71 |  82 13 |   13.5  109.2
+ORN_DM6          olfactory        52 |  84 13 |   13.5  109.2
+ORN_DM2          olfactory        54 |  84 13 |   13.2  109.3
+ORN_DC3          olfactory        33 |  82 13 |   13.5  108.0
+ORN_DL1          olfactory        69 |  84 13 |   13.6  107.7
+ORN_DA1          olfactory       126 |  84 13 |   13.8  107.3
+ORN_VA4          olfactory        31 |  82 13 |   13.4  107.5
+ORN_VA6          olfactory        60 |  82 13 |   13.2  106.8
+ORN_VA3          olfactory        29 |  83 13 |   13.3  106.0
+ORN_VC3          olfactory        31 |  84 13 |   13.5  105.5
+ORN_VC5          olfactory        25 |  81 13 |   13.1  105.2
+ORN_DC1          olfactory        39 |  81 13 |   13.3  105.0
+ORN_DM4          olfactory        41 |  84 13 |   13.4  104.3
+ORN_DM1          olfactory        68 |  84 13 |   13.5  104.0
+ORN_DC4          olfactory        22 |  83 13 |   13.9  103.5
+ORN_VM3          olfactory        37 |  81 13 |   13.2  104.2
+ORN_VM2          olfactory        37 |  85 13 |   13.2  104.2
+ORN_VA1d         olfactory        97 |  82 13 |   13.4  103.8
+ORN_VL2p         olfactory        28 |  83 13 |   13.2  103.7
+ORN_DL2d         olfactory        14 |  83 13 |   13.4  102.9
+ORN_VC2          olfactory        29 |  85 13 |   13.5  102.8
+ORN_D            olfactory        31 |  83 13 |   13.2  103.0
+ORN_VM1          olfactory        25 |  84 13 |   13.5  102.6
+ORN_VM7v         olfactory        26 |  84 12 |   13.3  102.7
+ORN_VM4          olfactory        75 |  83 13 |   13.2  102.5
+ORN_DL2v         olfactory        18 |  83 13 |   13.3  102.3
+ORN_DC2          olfactory        20 |  83 13 |   13.1  102.5
+ORN_DM3          olfactory        61 |  84 13 |   13.2  101.9
+ORN_VC1          olfactory        26 |  82 13 |   13.5  101.5
+ORN_DL3          olfactory        79 |  84 13 |   13.6  101.1
+ORN_VA5          olfactory        12 |  83 13 |   13.3  100.7
+ORN_VM5d         olfactory        67 |  86 13 |   12.8  101.1
+ORN_VM5v         olfactory        23 |  84 13 |   13.6  100.1
+ORN_DA4l         olfactory        40 |  83 13 |   13.1  100.4
+TRN_VP1m         thermosensory    13 |  83 13 |   13.1  100.1
+ORN_VM6m         olfactory        33 |  85 13 |   13.4   99.9
+HRN_VP1l         hygrosensory     13 |  83 13 |   13.4   99.9
+ORN_V            olfactory        67 |  85 13 |   13.2  100.1
+ORN_DA4m         olfactory        40 |  83 13 |   13.3   99.8
+ORN_DA2          olfactory        39 |  83 13 |   13.2   99.5
+ORN_DM5          olfactory        42 |  85 13 |   13.5   99.2
+HRN_VP1d         hygrosensory     16 |  83 13 |   13.3   99.3
+ORN_DL4          olfactory        52 |  84 13 |   13.3   99.2
+ORN_VA1v         olfactory        94 |  84 12 |   12.5   99.7
+TRN_VP2          thermosensory     7 |  84 13 |   13.0   99.2
+HRN_VP4          hygrosensory     29 |  85 13 |   13.3   98.8
+ORN_VM6l         olfactory        21 |  84 13 |   13.4   98.7
+ORN_DL5          olfactory        42 |  84 13 |   13.5   98.3
+ORN_VA7l         olfactory        16 |  83 13 |   13.1   98.7
+ORN_VM7d         olfactory        33 |  85 13 |   13.2   98.5
+ORN_DP1l         olfactory        24 |  85 13 |   13.3   97.5
+ORN_VM6v         olfactory        26 |  85 12 |   13.2   96.3
+ORN_DP1m         olfactory        32 |  85 13 |   13.0   94.2
+ORN_DA3          olfactory        30 |  83 13 |   12.3   89.9
+ORN_VA7m         olfactory        22 |  84 13 |   11.1   81.2
+ORN_VC4          olfactory        23 |  82 12 |    9.1   58.7
+reach: 57 of 116; more on AWAY 0, more on NEAR 57; over twice on AWAY 0, over twice on NEAR 57
+  hygrosensory: 4 types, 3 reach
+  mechanosensory: 50 types, 0 reach
+  olfactory: 53 types, 52 reach
+  thermosensory: 3 types, 2 reach
+  unknown_sensory: 6 types, 0 reach
+   70 s

@@ -1,0 +1,13 @@
+started 08:34
+LC10a left: 827 middle cells; the ten largest: AOTU019 l 0.092, CB0359 l 0.067, AOTU014 l 0.061, AOTU023 l 0.040, AOTUv3B_P02 l 0.036, AOTU063a l 0.031, AOTU025 l 0.031, PS008 l 0.027, AOTU063b l 0.026, CB0007 l 0.026
+      AOTU019 right: place 104863, carries 0.000; 0 contacts from the type, 1594 onto output cells
+      AOTU019 left: place 1, carries 0.092; 1345 contacts from the type, 2721 onto output cells
+      AOTU025 right: place 25914, carries 0.000; 0 contacts from the type, 607 onto output cells
+      AOTU025 left: place 7, carries 0.031; 1446 contacts from the type, 560 onto output cells
+LC10a right: 785 middle cells; the ten largest: AOTU014 r 0.072, AOTU019 r 0.061, AOTUv3B_P02 r 0.047, AOTU063a r 0.036, PS008 r 0.035, AOTU025 r 0.033, AOTU063b r 0.032, CB0359 r 0.031, CB0007 r 0.026, AOTUv3B_P01 r 0.025
+      AOTU019 right: place 2, carries 0.061; 1594 contacts from the type, 1594 onto output cells
+      AOTU019 left: place 113344, carries 0.000; 0 contacts from the type, 2721 onto output cells
+      AOTU025 right: place 6, carries 0.033; 1373 contacts from the type, 607 onto output cells
+      AOTU025 left: place 127163, carries 0.000; 0 contacts from the type, 560 onto output cells
+   3 s
+08:34

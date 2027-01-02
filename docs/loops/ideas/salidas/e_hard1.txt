@@ -1,0 +1,6 @@
+hard (draw 1): share of 40 that come near | distance left
+  300 twitches, noise 2 times the echo                           0.03 | 0.85
+  1200 twitches, noise 5 times the echo                          0.05 | 0.81
+  4800 twitches, noise 5 times the echo                          0.00 | 0.73
+  4800 twitches, noise 10 times the echo                         0.03 | 0.75
+exit 0

@@ -1,0 +1,18 @@
+entrance of LC10a: 115 + 119 cells of the sense; the 142 cells take 56257 of its 71672 contacts onto cells that count, the last one 82
+entrance of PFL3: 12 + 12 cells of the sense; the 142 cells take 23419 of its 25239 contacts onto cells that count, the last one 17
+entrance of LPLC2: 108 + 102 cells of the sense; the 142 cells take 43708 of its 62098 contacts onto cells that count, the last one 35
+   cells in both entrances, LC10a and PFL3: 6
+   cells in both entrances, LC10a and LPLC2: 0
+   cells in both entrances, PFL3 and LPLC2: 0
+the Fable line's entrance: 142 cells, 118 of them in my entrance of LC10a; kinds: central 107, visual_projection 33, visual_centrifugal 2 | mine: central 111, visual_projection 31
+   cells that brake (sign < 0): the Fable line's entrance 56, mine 43; their inside 84
+3 draws, 7 cords. Alone, towards the side that fires, in units of LC10a alone (one value a cord): LC10a +1.00 +1.00 +1.00 +1.00 +1.00 +1.00 +1.00; PFL3 -0.98 -1.00 -0.97 -0.99 -0.98 -1.00 -1.01; LPLC2 -0.64 -0.63 -0.62 -0.63 -0.66 -0.62 -0.65
+state | for each sense: times its own turn alone (cord 1, cord 2) and the lean in units of LC10a alone (+ left)
+nothing                          | LC10a x 1.00 1.00 1.00 1.00 1.00 1.00 1.00 lean +0.40 +0.40 +0.37 +0.39 +0.42 +0.29 +0.33 | PFL3 x 1.00 1.00 1.00 1.00 1.00 1.00 1.00 lean +0.00 -0.02 -0.05 -0.02 +0.01 -0.14 -0.07 | LPLC2 x 1.00 1.00 1.00 1.00 1.00 1.00 1.00 lean +0.10 +0.12 +0.12 +0.11 +0.15 +0.08 +0.07
+hunger (the neck)                | LC10a x 1.58 1.60 1.58 1.61 1.59 1.60 1.61 lean +0.34 +0.30 +0.18 +0.27 +0.35 +0.02 +0.30 | PFL3 x 1.40 1.40 1.38 1.41 1.41 1.37 1.41 lean -0.11 -0.12 -0.24 -0.17 -0.09 -0.39 -0.11 | LPLC2 x 1.80 1.82 1.88 1.87 1.78 1.96 1.77 lean -0.29 -0.27 -0.30 -0.31 -0.24 -0.39 -0.30
+bias on the entrance of LC10a    | LC10a x 0.87 0.86 0.87 0.87 0.87 0.88 0.87 lean +0.29 +0.28 +0.25 +0.28 +0.30 +0.16 +0.21 | PFL3 x 1.01 1.01 1.01 1.01 1.01 1.01 1.01 lean +0.02 -0.00 -0.03 -0.01 +0.03 -0.12 -0.05 | LPLC2 x 0.99 0.99 0.99 0.99 0.99 0.99 0.99 lean +0.10 +0.12 +0.12 +0.11 +0.16 +0.08 +0.07
+bias on the entrance of PFL3     | LC10a x 0.78 0.77 0.74 0.76 0.78 0.73 0.76 lean +0.31 +0.31 +0.30 +0.31 +0.33 +0.25 +0.26 | PFL3 x 1.00 1.01 0.99 0.99 1.05 0.98 0.99 lean +0.15 +0.15 +0.10 +0.13 +0.21 +0.02 +0.08 | LPLC2 x 0.93 0.93 0.93 0.93 0.93 0.92 0.92 lean +0.17 +0.19 +0.19 +0.18 +0.22 +0.16 +0.15
+bias on the entrance of LPLC2    | LC10a x 1.01 1.03 1.04 1.03 1.02 1.05 1.03 lean +0.31 +0.29 +0.24 +0.28 +0.34 +0.15 +0.24 | PFL3 x 1.00 1.00 1.01 1.00 1.00 1.01 1.00 lean -0.01 -0.02 -0.06 -0.03 +0.00 -0.15 -0.07 | LPLC2 x 1.11 1.09 1.11 1.09 1.14 1.09 1.10 lean +0.22 +0.22 +0.22 +0.21 +0.29 +0.17 +0.19
+bias on the Fable line's entrance | LC10a x 0.56 0.55 0.56 0.55 0.57 0.57 0.56 lean +0.16 +0.14 +0.11 +0.14 +0.18 +0.05 +0.09 | PFL3 x 0.91 0.91 0.91 0.90 0.91 0.91 0.91 lean -0.01 -0.02 -0.06 -0.03 +0.01 -0.14 -0.08 | LPLC2 x 0.70 0.69 0.70 0.69 0.71 0.69 0.70 lean +0.12 +0.13 +0.12 +0.11 +0.17 +0.09 +0.09
+bias on the Fable line's inside  | LC10a x 0.92 0.92 0.91 0.91 0.92 0.92 0.92 lean +0.18 +0.17 +0.16 +0.17 +0.20 +0.08 +0.11 | PFL3 x 1.08 1.09 1.09 1.09 1.08 1.11 1.09 lean -0.16 -0.18 -0.23 -0.19 -0.14 -0.33 -0.24 | LPLC2 x 1.08 1.09 1.10 1.10 1.08 1.09 1.07 lean +0.24 +0.26 +0.25 +0.25 +0.29 +0.21 +0.21
+   15 s

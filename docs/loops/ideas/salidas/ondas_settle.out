@@ -1,0 +1,10 @@
+started 09:31
+85579 cells of the optic and visual projection classes, 8359300 pairs in contact; 3565 lamina cells with a line of sight, 234 LC10a cells | 2 s
+round  5: mean rate within a factor 2 of 0.1: all 0.55, LC10a 0.09 | spread of what it hears within a factor 2: all 0.88, LC10a 0.72 | LC10a rate: mean 0.25, spread over waves 0.040 | still moving at the last step (mean change of rate over mean rate): all 0.449, LC10a 0.275 | 13 s
+round 10: mean rate within a factor 2 of 0.1: all 0.61, LC10a 0.06 | spread of what it hears within a factor 2: all 0.89, LC10a 0.88 | LC10a rate: mean 0.02, spread over waves 0.011 | still moving at the last step (mean change of rate over mean rate): all 0.687, LC10a 0.782 | 24 s
+round 15: mean rate within a factor 2 of 0.1: all 0.64, LC10a 0.27 | spread of what it hears within a factor 2: all 0.92, LC10a 0.89 | LC10a rate: mean 0.08, spread over waves 0.036 | still moving at the last step (mean change of rate over mean rate): all 0.720, LC10a 0.677 | 34 s
+round 20: mean rate within a factor 2 of 0.1: all 0.64, LC10a 0.18 | spread of what it hears within a factor 2: all 0.91, LC10a 0.89 | LC10a rate: mean 0.23, spread over waves 0.028 | still moving at the last step (mean change of rate over mean rate): all 0.726, LC10a 0.281 | 41 s
+round 25: mean rate within a factor 2 of 0.1: all 0.60, LC10a 0.13 | spread of what it hears within a factor 2: all 0.89, LC10a 0.83 | LC10a rate: mean 0.04, spread over waves 0.019 | still moving at the last step (mean change of rate over mean rate): all 0.666, LC10a 0.931 | 52 s
+round 30: mean rate within a factor 2 of 0.1: all 0.58, LC10a 0.10 | spread of what it hears within a factor 2: all 0.85, LC10a 0.59 | LC10a rate: mean 0.45, spread over waves 0.067 | still moving at the last step (mean change of rate over mean rate): all 0.629, LC10a 0.273 | 63 s
+   63 s
+09:32

@@ -1,0 +1,4 @@
+newbody (draw 1): share of 40 that come near | distance left
+  old seam, old cord, new body                                   0.03 | 3.09
+  old seam, cord learned again by twitching in the new body      0.07 | 0.86
+exit 0

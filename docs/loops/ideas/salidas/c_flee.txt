@@ -1,0 +1,13 @@
+  complaint behind 0.0, born at  17 deg: follows 1.00, turns its back 0.00
+  complaint behind 0.0, born at  57 deg: follows 0.99, turns its back 0.01
+  complaint behind 0.0, born at 115 deg: follows 0.08, turns its back 0.92
+  complaint behind 0.0, born at 178 deg: follows 0.00, turns its back 1.00
+  complaint behind 0.5, born at  17 deg: follows 1.00, turns its back 0.00
+  complaint behind 0.5, born at  57 deg: follows 0.99, turns its back 0.01
+  complaint behind 0.5, born at 115 deg: follows 0.15, turns its back 0.85
+  complaint behind 0.5, born at 178 deg: follows 0.00, turns its back 1.00
+  complaint behind 1.0, born at  17 deg: follows 1.00, turns its back 0.00
+  complaint behind 1.0, born at  57 deg: follows 1.00, turns its back 0.00
+  complaint behind 1.0, born at 115 deg: follows 0.67, turns its back 0.33
+  complaint behind 1.0, born at 178 deg: follows 0.01, turns its back 0.99
+exit 0

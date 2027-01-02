@@ -1,0 +1,50 @@
+cord 21: place (deg from the front), eye slow -> fast, pooling cell slow -> fast (per second and cell), ratios
+  right 105 to 120 |   4.4 ->   8.9 |    56 ->   106 (right) | x2.00 and x1.91
+  right  90 to 105 |   4.7 ->   8.0 |    68 ->   111 (right) | x1.70 and x1.62
+  right  75 to  90 |   5.2 ->   6.8 |    86 ->   111 (right) | x1.32 and x1.29
+  right  60 to  75 |   5.2 ->   8.4 |   100 ->   141 (right) | x1.62 and x1.41
+  right  45 to  60 |   4.8 ->   9.1 |    94 ->   151 (right) | x1.87 and x1.61
+  right  30 to  45 |   6.2 ->  11.0 |   116 ->   166 (right) | x1.77 and x1.44
+  right  15 to  30 |   8.1 ->  12.5 |   120 ->   160 (right) | x1.55 and x1.33
+  left   15 to  30 |   8.6 ->  13.5 |    94 ->   128 (left) | x1.58 and x1.37
+  left   30 to  45 |   7.2 ->  12.7 |   105 ->   145 (left) | x1.77 and x1.38
+  left   45 to  60 |   5.1 ->  10.6 |   100 ->   150 (left) | x2.08 and x1.50
+  left   60 to  75 |   4.9 ->   8.1 |   103 ->   143 (left) | x1.65 and x1.38
+  left   75 to  90 |   5.8 ->   8.3 |   110 ->   145 (left) | x1.44 and x1.31
+  left   90 to 105 |   5.3 ->   9.5 |    90 ->   140 (left) | x1.80 and x1.55
+  left  105 to 120 |   8.1 ->  11.5 |   103 ->   137 (left) | x1.42 and x1.32
+cord 22: place (deg from the front), eye slow -> fast, pooling cell slow -> fast (per second and cell), ratios
+  right 105 to 120 |   5.8 ->   8.4 |    70 ->   100 (right) | x1.46 and x1.43
+  right  90 to 105 |   5.3 ->   7.4 |    78 ->   104 (right) | x1.38 and x1.34
+  right  75 to  90 |   3.8 ->   7.3 |    66 ->   118 (right) | x1.93 and x1.80
+  right  60 to  75 |   4.4 ->   8.1 |    86 ->   138 (right) | x1.83 and x1.60
+  right  45 to  60 |   5.6 ->  10.3 |   108 ->   160 (right) | x1.83 and x1.49
+  right  30 to  45 |   6.6 ->  10.9 |   118 ->   163 (right) | x1.66 and x1.38
+  right  15 to  30 |   7.5 ->  12.8 |   116 ->   158 (right) | x1.70 and x1.36
+  left   15 to  30 |   7.8 ->  12.6 |    90 ->   119 (left) | x1.62 and x1.32
+  left   30 to  45 |   6.7 ->  12.8 |    98 ->   146 (left) | x1.90 and x1.49
+  left   45 to  60 |   5.4 ->  10.2 |   104 ->   146 (left) | x1.90 and x1.40
+  left   60 to  75 |   5.2 ->   8.4 |   109 ->   146 (left) | x1.60 and x1.34
+  left   75 to  90 |   5.2 ->   8.7 |   102 ->   148 (left) | x1.69 and x1.45
+  left   90 to 105 |   6.2 ->   9.7 |   100 ->   147 (left) | x1.57 and x1.47
+  left  105 to 120 |   7.2 ->  11.2 |    93 ->   130 (left) | x1.55 and x1.40
+cord 23: place (deg from the front), eye slow -> fast, pooling cell slow -> fast (per second and cell), ratios
+  right 105 to 120 |   5.7 ->   9.3 |    70 ->   107 (right) | x1.62 and x1.54
+  right  90 to 105 |   4.1 ->   7.4 |    62 ->   108 (right) | x1.79 and x1.76
+  right  75 to  90 |   4.4 ->   7.4 |    75 ->   119 (right) | x1.67 and x1.59
+  right  60 to  75 |   5.0 ->   8.3 |    94 ->   137 (right) | x1.65 and x1.47
+  right  45 to  60 |   5.8 ->   9.6 |   111 ->   156 (right) | x1.66 and x1.41
+  right  30 to  45 |   5.9 ->  10.9 |   110 ->   163 (right) | x1.86 and x1.49
+  right  15 to  30 |   6.4 ->  12.5 |   101 ->   155 (right) | x1.95 and x1.53
+  left   15 to  30 |   8.8 ->  13.0 |    94 ->   120 (left) | x1.48 and x1.27
+  left   30 to  45 |   7.2 ->  12.3 |   108 ->   142 (left) | x1.70 and x1.32
+  left   45 to  60 |   5.6 ->   9.8 |   105 ->   143 (left) | x1.76 and x1.36
+  left   60 to  75 |   4.8 ->   8.2 |   100 ->   147 (left) | x1.71 and x1.47
+  left   75 to  90 |   5.5 ->   8.2 |   106 ->   142 (left) | x1.51 and x1.33
+  left   90 to 105 |   6.1 ->  10.1 |    97 ->   145 (left) | x1.66 and x1.49
+  left  105 to 120 |   7.1 ->  10.8 |    91 ->   133 (left) | x1.52 and x1.46
+places of 14, cord by cord: eye 14 · 14 · 14 | pool 14 · 14 · 14 | squeeze 14 · 14 · 14 | flat 0 · 0 · 0
+  1. the eye grows with speed: 20 % more or over at 90 deg/s in 12 or more of the 14 places, in 2 cords of 3: met
+  2. the pooling cell grows too: 20 % more or over in 10 or more of 14, in 2 cords of 3: met
+  3. the pooling cell squeezes: its fast/slow ratio is under the eye's in 10 or more of 14, in 2 cords of 3: met
+  kill. the pooling cell stays within 10 % between the two speeds in 10 or more of 14, in 2 cords of 3: not reached

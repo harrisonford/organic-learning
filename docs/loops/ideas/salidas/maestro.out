@@ -1,0 +1,39 @@
+started 12:39
+234 eye cells (115 left), 12 of them look across the midline | steering cells 23 left, 22 right | eye cells that ask the other way: 59 | bins of 15 deg; steady = rank correlation with distance over the bins from 22.5 deg back
+
+left eye, bins' middles      7.5   22.5   37.5   52.5   67.5   82.5   97.5  112.5  127.5  142.5
+  cover (cells)              17     16     11     10     14     10     16     12      7      2 | steady -0.55 | best bin 7.5
+  pull, share of its best  -0.07   0.30   0.38   0.54   0.56   0.64   0.82   1.00   0.51   0.07 | steady +0.15 | best bin 112.5
+  pull per cell            -0.05   0.22   0.41   0.65   0.48   0.77   0.61   1.00   0.88   0.45 | steady +0.55
+  steady types: 11 of 40 (AOTU019 -0.98 AOTU023 -0.98 CB0007 -0.91 AOTU063b -1.00 CB2070 -0.96 AOTU063a -0.92 AOTU027 -1.00 LC9 -0.90 LC14a1 -0.93 LT82b -0.99 AOTU028 -0.96) | by chance 0.3 | the pull steady by chance in 0.01 of the deals
+     1 TuTuAa           0.71   0.96   0.81   0.85   1.00   0.75   1.00   0.81   0.28   0.03 | steady -0.52 | best bin 97.5
+     2 AOTU041          0.57   0.82   1.00   0.68   0.93   0.75   0.96   0.75   0.36   0.03 | steady -0.62 | best bin 37.5
+     3 LT52             0.44   0.89   0.62   0.48   0.56   0.56   1.00   0.68   0.24   0.01 | steady -0.45 | best bin 97.5
+     4 LC10d            0.26   0.68   0.39   0.40   0.68   0.48   1.00   0.69   0.22   0.05 | steady -0.22 | best bin 97.5
+     5 AOTU014          0.04   0.15   0.44   0.33   0.65   0.57   1.00   0.76   0.29   0.02 | steady +0.00 | best bin 97.5
+     6 AOTU019          0.47   0.91   1.00   0.66   0.64   0.48   0.22   0.10   0.00   0.00 | steady -0.98 | best bin 37.5
+     7 AOTU025          0.00   0.38   0.16   0.61   0.71   0.77   0.89   1.00   0.27   0.00 | steady +0.02 | best bin 112.5
+     8 AOTU023          1.00   1.00   0.48   0.44   0.30   0.11   0.04   0.01   0.00   0.00 | steady -0.98 | best bin 7.5
+     9 CB0007           0.19   0.88   1.00   0.46   0.62   0.63   0.39   0.09   0.00   0.00 | steady -0.91 | best bin 37.5
+    10 TuTuAb           0.38   0.71   0.62   0.57   0.66   0.62   0.97   1.00   0.59   0.08 | steady -0.21 | best bin 112.5
+
+right eye, bins' middles      7.5   22.5   37.5   52.5   67.5   82.5   97.5  112.5  127.5  142.5
+  cover (cells)              31     15     11     11     10      8      9     10      9      5 | steady -0.84 | best bin 7.5
+  pull, share of its best  -0.51   0.45   0.87   0.93   1.00   0.74   0.71   0.71   0.43   0.14 | steady -0.57 | best bin 67.5
+  pull per cell            -0.16   0.30   0.80   0.85   1.00   0.92   0.78   0.71   0.48   0.27 | steady -0.38
+  steady types: 20 of 40 (TuTuAa -1.00 AOTU041 -1.00 LT52 -1.00 LC10d -0.98 AOTU014 -1.00 AOTU019 -1.00 AOTU023 -0.97 CB0007 -0.98 AOTU008a -0.91 AOTU063b -1.00 CB2070 -0.96 AOTU063a -0.92 LMa1 -0.93 AOTU015a -0.97 AOTU027 -0.91 AOTU007 -0.95 LC9 -0.91 LT82b -0.96 AOTU008d -0.91 LC10e -0.96) | by chance 0.8 | the pull steady by chance in 0.01 of the deals
+     1 TuTuAa           1.00   0.77   0.59   0.58   0.48   0.29   0.29   0.25   0.11   0.05 | steady -1.00 | best bin 7.5
+     2 AOTU041          1.00   0.84   0.60   0.47   0.43   0.23   0.19   0.12   0.06   0.02 | steady -1.00 | best bin 7.5
+     3 LT52             1.00   0.94   0.61   0.51   0.46   0.25   0.19   0.16   0.03   0.01 | steady -1.00 | best bin 7.5
+     4 LC10d            0.83   1.00   0.83   0.65   0.60   0.34   0.19   0.24   0.14   0.05 | steady -0.98 | best bin 22.5
+     5 AOTU014          1.00   0.76   0.54   0.43   0.37   0.25   0.15   0.08   0.02   0.00 | steady -1.00 | best bin 7.5
+     6 AOTU019          0.99   1.00   0.95   0.56   0.35   0.10   0.09   0.03   0.00   0.00 | steady -1.00 | best bin 22.5
+     7 AOTU025          0.00   0.08   0.40   0.96   1.00   0.59   0.55   0.46   0.17   0.01 | steady -0.27 | best bin 67.5
+     8 AOTU023          1.00   0.65   0.38   0.55   0.33   0.18   0.20   0.16   0.01   0.00 | steady -0.97 | best bin 7.5
+     9 CB0007           0.47   1.00   0.86   0.54   0.17   0.02   0.01   0.00   0.00   0.00 | steady -0.98 | best bin 22.5
+    10 TuTuAb           1.00   0.69   0.84   0.84   0.70   0.48   0.48   0.42   0.19   0.05 | steady -0.90 | best bin 7.5
+
+steady in both eyes: 9 of 40: AOTU019 AOTU023 CB0007 AOTU063b CB2070 AOTU063a AOTU027 LC9 LT82b
+the pull's best bin against the cover's: left 112.5 against 7.5, right 67.5 against 7.5
+   9 s
+12:39

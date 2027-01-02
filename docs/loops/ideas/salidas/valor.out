@@ -1,0 +1,48 @@
+draw 3001: the eye alone asks [ 1.009 13.167]
+draw 4001: the eye alone asks [ 0.994 12.442]
+draw 5001: the eye alone asks [ 0.989 12.021]
+draw 6001: the eye alone asks [ 0.938 12.615]
+draw 7001: the eye alone asks [ 0.969 12.186]
+draw 8001: the eye alone asks [ 0.982 12.232]
+draw 9001: the eye alone asks [ 0.989 12.129]
+
+35 MBON types. Times the eye asks for more with the state on both sides (cord 1, cord 2): mean of 7 draws, lowest, highest | output cells with the state alone, Hz in all
+hunger (CL210)     7 cells | x1.40 x1.32 | 1.34 1.23 | 1.44 1.40 |   1832  <-- a fifth or more, both cords
+MBON27             2 cells | x1.15 x1.04 | 1.03 0.95 | 1.34 1.15 |    940
+AWAY group         4 cells | x1.06 x1.07 | 1.00 1.00 | 1.11 1.14 |   1208
+MBON29             2 cells | x1.08 x1.04 | 1.00 0.95 | 1.14 1.08 |    102
+MBON21             2 cells | x1.05 x1.03 | 1.00 0.97 | 1.10 1.07 |    125
+MBON15-like        5 cells | x1.01 x1.01 | 0.94 0.95 | 1.09 1.05 |      0
+MBON30             2 cells | x1.00 x1.01 | 0.93 0.89 | 1.10 1.08 |      0
+MBON03             2 cells | x0.98 x1.03 | 0.93 0.99 | 1.06 1.08 |      0
+MBON02             2 cells | x0.99 x1.01 | 0.95 0.97 | 1.02 1.07 |      0
+MBON24             2 cells | x0.98 x1.01 | 0.96 0.94 | 1.02 1.08 |      0
+MBON11             2 cells | x0.99 x1.00 | 0.95 0.96 | 1.04 1.03 |      0
+MBON09             4 cells | x0.99 x1.00 | 0.96 0.93 | 1.08 1.07 |      0
+MBON04             2 cells | x0.99 x1.00 | 0.96 0.98 | 1.04 1.03 |      0
+MBON06             2 cells | x0.97 x1.02 | 0.95 0.95 | 1.04 1.07 |      0
+MBON07             4 cells | x1.00 x0.99 | 0.94 0.90 | 1.06 1.03 |      0
+MBON20             2 cells | x0.99 x1.00 | 0.93 0.93 | 1.04 1.07 |      0
+MBON25,MBON34      6 cells | x0.98 x1.00 | 0.95 0.91 | 1.02 1.08 |      0
+MBON10             9 cells | x0.98 x0.99 | 0.94 0.91 | 1.01 1.04 |      0
+MBON22             2 cells | x0.96 x1.00 | 0.90 0.96 | 1.00 1.05 |      0
+MBON19             4 cells | x0.94 x1.00 | 0.89 0.91 | 1.01 1.13 |    137
+MBON01             2 cells | x0.94 x0.96 | 0.92 0.86 | 0.99 1.02 |      0
+MBON26             2 cells | x0.91 x0.99 | 0.84 0.92 | 0.98 1.05 |    859
+MBON17             2 cells | x0.87 x0.98 | 0.82 0.91 | 0.91 1.04 |   1007
+MBON17-like        2 cells | x0.90 x0.95 | 0.83 0.91 | 0.95 0.99 |    682
+MBON05             2 cells | x0.88 x0.96 | 0.83 0.89 | 0.96 1.02 |   1210
+MBON32             2 cells | x0.89 x0.95 | 0.82 0.88 | 0.93 1.01 |      0
+MBON23             2 cells | x0.88 x0.94 | 0.84 0.76 | 0.93 1.04 |    566
+MBON13             2 cells | x0.86 x0.95 | 0.81 0.89 | 0.91 1.02 |   1182
+MBON16             2 cells | x0.83 x0.92 | 0.78 0.83 | 0.91 0.98 |   1370
+MBON18             2 cells | x0.82 x0.90 | 0.80 0.84 | 0.86 0.95 |   1670
+MBON31             2 cells | x0.81 x0.90 | 0.79 0.87 | 0.86 0.95 |      0
+MBON28             2 cells | x0.81 x0.89 | 0.70 0.85 | 0.89 0.99 |    405
+MBON15             4 cells | x0.82 x0.88 | 0.79 0.82 | 0.86 0.91 |   1556
+MBON14             4 cells | x0.82 x0.87 | 0.76 0.72 | 0.89 0.91 |   1694
+MBON12             4 cells | x0.80 x0.81 | 0.77 0.77 | 0.92 0.88 |   1486
+MBON33             2 cells | x0.78 x0.83 | 0.72 0.70 | 0.83 0.93 |   1275
+MBON35             2 cells | x0.75 x0.78 | 0.73 0.75 | 0.79 0.81 |   1524  <-- a fifth or more, both cords
+NEAR group         8 cells | x0.69 x0.78 | 0.65 0.75 | 0.75 0.82 |   1246  <-- a fifth or more, both cords
+   120 s

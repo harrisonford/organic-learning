@@ -1,0 +1,12 @@
+the eye alone (LC10a, 100 Hz, either side) fires 756 cells, 101 of them output cells
+
+hunger (CL210): 7 cells fired; its own cells 143 (47 output cells); fired by both 127
+  whole brain: the eye asks [ 1.01 13.17] alone and [ 1.36 16.17] with the state: x[1.35 1.23]
+  seam: 138518 contact pairs cut (634841 contacts; the state's cells make 378357): the eye asks [ 1.11 14.13] alone and [ 2.2  23.81] with the state: x[1.97 1.69]; kept of what the state adds [2.78 3.  ]
+  neck: 4284 contact pairs cut (51081 contacts; the state's cells make 378357): the eye asks [ 0.95 12.44] alone and [ 1.09 13.44] with the state: x[1.15 1.08]; kept of what the state adds [0.42 0.35]
+
+pC1d with pC1e: 4 cells fired; its own cells 159 (23 output cells); fired by both 97
+  whole brain: the eye asks [ 1.01 13.17] alone and [ 1.13 12.9 ] with the state: x[1.12 0.98]
+  seam: 120589 contact pairs cut (556891 contacts; the state's cells make 347501): the eye asks [ 1.   12.92] alone and [ 1.52 17.07] with the state: x[1.52 1.32]; kept of what the state adds [  4.31 -16.  ]
+  neck: 3090 contact pairs cut (26868 contacts; the state's cells make 347501): the eye asks [ 1.01 13.23] alone and [ 0.8  10.26] with the state: x[0.79 0.78]; kept of what the state adds [-1.77 11.21]
+   5 s

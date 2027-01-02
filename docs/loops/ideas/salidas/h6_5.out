@@ -1,0 +1,18 @@
+  left: block of 2619 cells, 266 of the 693 that carry the turns; radius 86 um
+  right: block of 2619 cells, 238 of the 863 that carry the turns; radius 83 um
+blocks 0.1 not fed seed 0 | inside cells kept 5238 of 52380 | cells firing over 5 Hz, median of the tests 428 | turns kept: away 6 of 8, towards 2 of 2 | LPLC2 -1.39 -1.77 LPLC1 -1.44 -1.90 LC4 -0.90 -1.19 LC6 -2.39 -2.25 LC16 -0.13 -0.10 LC15 +0.64 +0.46 LC22 -1.14 -1.95 LC12 +0.04 +0.04 LC10a +6.04 +7.58 LC10d +5.24 +6.72
+   14 s
+  left: block of 786 cells, 148 of the 693 that carry the turns; radius 71 um
+  right: block of 786 cells, 109 of the 863 that carry the turns; radius 68 um
+blocks 0.03 not fed seed 0 | inside cells kept 1572 of 52380 | cells firing over 5 Hz, median of the tests 376 | turns kept: away 4 of 8, towards 2 of 2 | LPLC2 +0.58 +0.32 LPLC1 -1.08 -1.60 LC4 -0.53 -0.71 LC6 -3.99 -4.14 LC16 -0.11 -0.08 LC15 -0.25 -0.18 LC22 +0.16 +0.28 LC12 +0.00 +0.00 LC10a +7.39 +10.03 LC10d +7.79 +9.87
+   12 s
+  left: block of 6548 cells, 439 of the 693 that carry the turns; radius 123 um
+  right: block of 6548 cells, 419 of the 863 that carry the turns; radius 173 um
+blocks 0.25 not fed seed 0 | inside cells kept 13096 of 52380 | cells firing over 5 Hz, median of the tests 332 | turns kept: away 7 of 8, towards 2 of 2 | LPLC2 -0.48 -0.69 LPLC1 -0.52 -0.91 LC4 -0.20 -0.26 LC6 -1.05 -0.94 LC16 -0.23 -0.18 LC15 -0.40 -0.31 LC22 -0.50 -1.22 LC12 +0.00 +0.00 LC10a +2.98 +4.86 LC10d +1.97 +3.97
+   14 s
+  left: block of 262 cells, 77 of the 693 that carry the turns; radius 53 um
+  right: block of 262 cells, 52 of the 863 that carry the turns; radius 75 um
+blocks 0.01 not fed seed 0 | inside cells kept 524 of 52380 | cells firing over 5 Hz, median of the tests 250 | turns kept: away 2 of 8, towards 2 of 2 | LPLC2 -0.09 -0.30 LPLC1 -0.04 -0.32 LC4 -0.10 -0.34 LC6 -0.32 -0.24 LC16 -0.06 -0.05 LC15 -0.02 -0.01 LC22 -0.15 -0.44 LC12 +0.00 +0.00 LC10a +1.78 +0.85 LC10d +1.95 +0.94
+   11 s
+path 0.01 not fed seed 1 | inside cells kept 524 of 52380 | cells firing over 5 Hz, median of the tests 294 | turns kept: away 7 of 8, towards 2 of 2 | LPLC2 -0.39 -0.30 LPLC1 -0.42 -1.02 LC4 -0.29 -0.30 LC6 -0.70 -0.42 LC16 -0.51 -0.25 LC15 -0.49 -0.47 LC22 -0.32 -0.94 LC12 -0.00 +0.01 LC10a +2.79 +3.81 LC10d +2.48 +3.19
+   12 s

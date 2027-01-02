@@ -1,0 +1,11 @@
+minutes awake: 5 · 20 · 50 · 110
+only hunger        cord 1 | forward 1.16 · 1.83 · 2.26 · 3.33 (x2.87) | back 0.35 · 0.41 · 0.71 · 0.87 (x2.48) | push per contact +0.54 · +0.63 · +0.52 · +0.59
+only hunger        cord 2 | forward 1.39 · 1.90 · 2.41 · 2.97 (x2.14) | back 0.29 · 0.36 · 0.62 · 1.14 (x3.94) | push per contact +0.66 · +0.68 · +0.59 · +0.45
+only hunger        cord 3 | forward 1.14 · 1.65 · 2.52 · 4.27 (x3.75) | back 0.36 · 0.46 · 0.56 · 0.71 (x1.99) | push per contact +0.52 · +0.56 · +0.64 · +0.72
+hunger and the eye cord 1 | forward 1.65 · 2.36 · 2.99 · 4.24 (x2.57) | back 0.99 · 1.16 · 1.91 · 2.43 (x2.46) | push per contact +0.25 · +0.34 · +0.22 · +0.27
+hunger and the eye cord 2 | forward 1.68 · 2.15 · 2.79 · 3.41 (x2.03) | back 1.16 · 1.40 · 1.89 · 3.24 (x2.80) | push per contact +0.18 · +0.21 · +0.19 · +0.03
+hunger and the eye cord 3 | forward 1.67 · 2.26 · 2.93 · 4.89 (x2.92) | back 1.15 · 1.34 · 1.98 · 2.57 (x2.23) | push per contact +0.19 · +0.26 · +0.19 · +0.31
+1. in the shared cells the back part grows faster than the forward part, in 2 of 3: 1 -> failed
+2. in the cells only hunger fires the two parts grow alike (one within 0.8 to 1.25 of the other), in 2 of 3: 1 -> failed
+3. in the shared cells the push per contact falls, in 3 of 3: 1 -> failed
+what kills 'awake, the eye keeps teaching': the back part does not grow faster in 2 of 3 -> met

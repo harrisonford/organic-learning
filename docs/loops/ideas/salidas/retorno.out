@@ -1,0 +1,31 @@
+cells by class: ? 14, ascending 1750, central 32383, descending 1303, endocrine 80, motor 110, optic 77541, sensory 16907, sensory_ascending 612, visual_centrifugal 524, visual_projection 8038
+the 1750 ascending cells make 1227099 contacts: onto output cells 0.184, onto other ascending 0.038, onto the brain's own cells 0.712, onto visual projection 0.011
+the 32383 cells of the brain's own make 21170126: onto output cells 0.069
+1. share of their contacts that go straight onto output cells, ascending over the brain's own: x2.64 (predicted 2 or more)
+2. of the 1303 output cells the cords read, 1128 hear ascending cells with 10 contacts or more (0.87; predicted half or more); of all 1303 output cells, 0.87. Of what the read ones receive, 0.102 comes from ascending cells (all cells of the map receive 0.023 from them)
+3. part of what each path receives that comes from ascending cells:
+      the entrance of the robot's eye (142 cells): 142 cells, 0.0070
+      LC10a themselves: 234 cells, 0.0000
+      HS cells: 6 cells, 0.0000
+      VS cells: 32 cells, 0.0000
+      the learning centre's outputs (MBON): 96 cells, 0.0007
+      its reward dopamine cells (PAM): 307 cells, 0.0011
+      its punishment dopamine cells (PPL1): 16 cells, 0.0017
+      the compass (EPG): 47 cells, 0.0000
+      hunger (CL210): 7 cells, 0.0607
+      the alert state (pC1d, pC1e): 4 cells, 0.0218
+   HS over the entrance of the eye: 0.0000 against 0.0070 (predicted HS larger)
+      DNa02: 2 cells, 799 contacts from ascending cells, 0.031 of what it receives
+      DNa01: 2 cells, 1015 contacts from ascending cells, 0.081 of what it receives
+      DNa03: 2 cells, 363 contacts from ascending cells, 0.014 of what it receives
+      DNg13: 2 cells, 596 contacts from ascending cells, 0.065 of what it receives
+      DNp15: 2 cells, 213 contacts from ascending cells, 0.064 of what it receives
+      DNae002: 2 cells, 78 contacts from ascending cells, 0.004 of what it receives
+      DNa16: 2 cells, 177 contacts from ascending cells, 0.010 of what it receives
+      MDN: 4 cells, 1225 contacts from ascending cells, 0.116 of what it receives
+      DNp09: 2 cells, 172 contacts from ascending cells, 0.017 of what it receives
+      DNg75: 2 cells, 1760 contacts from ascending cells, 0.078 of what it receives
+the ascending types with the most contacts onto the read output cells: AN_multi_28 7397, ? 6492, AN_multi_12 5430, AN_GNG_109 5165, AN_IPS_GNG_7 3424, AN_GNG_107 2610, AN_multi_8 2574, AN_multi_11 2545, AN_multi_47 1984, AN_GNG_178 1839, AN_multi_14 1802, AN_GNG_158 1799
+what kills it as a fact of the map: ratio 1 or less and under a tenth of the read outputs -> not met
+   3 s
+04:53

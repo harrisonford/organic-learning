@@ -1,0 +1,14 @@
+main 1 | Z with its own sense | 1.00 | 0.03
+main 1 | Z blind, hears A, sewn by the same twitches | 0.78 | 0.25
+main 1 | sewn in different bodies | 0.03 | 6.74
+main 1 | the same contacts onto random cells of Z | 0.00 | 5.20
+main 1 | no units between: change together, join together | 0.42 | 0.56
+main 1 | units that do not hold back their opposite | 0.33 | 0.66
+exit 0
+main 2 | Z with its own sense | 1.00 | 0.02
+main 2 | Z blind, hears A, sewn by the same twitches | 0.93 | 0.26
+main 2 | sewn in different bodies | 0.03 | 5.72
+main 2 | the same contacts onto random cells of Z | 0.00 | 5.07
+main 2 | no units between: change together, join together | 0.47 | 0.53
+main 2 | units that do not hold back their opposite | 0.30 | 0.67
+exit 0

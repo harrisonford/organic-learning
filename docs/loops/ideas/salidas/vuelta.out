@@ -1,0 +1,15 @@
+649 lines, 7 cords. The eye of one side, flipping part in each cord (+ = towards the side that fires): +7.11 +7.66 +8.07 +7.38 +6.72 +7.00 +7.34
+lines that ask a tenth of the eye or more in 5 cords: 19. Sorted by side: 6 (towards their side 5, away 1); ascending 6 of 552, sensory 0 of 58, sensory_ascending 0 of 39
+   cords dealt at random among all output cells: median 0, 95th percentile 1, most 1
+   cords dealt at random within each side: median 0, 95th percentile 1, most 2
+the strongest sorted lines | kind | cells left, right | flipping part over the eye's, median and range over cords | fixed part, median | output cells over 5 Hz: left side fires, right side fires
+   AN_IPS_GNG_7       ascending   6   6 | +0.35 (+0.34 to +0.36) | +0.02 | 68, 89
+   AN_multi_106       ascending   2   2 | -0.31 (-0.31 to -0.29) | -0.11 | 60, 47
+   AN_multi_47        ascending   1   1 | +0.22 (+0.21 to +0.22) | +0.03 | 28, 21
+   AN_LAL_1           ascending   1   1 | +0.20 (+0.18 to +0.21) | +0.07 | 20, 14
+   AN_GNG_162         ascending   4   4 | +0.12 (+0.12 to +0.13) | +0.05 | 25, 20
+   AN_multi_52        ascending   1   1 | +0.11 (+0.11 to +0.12) | -0.01 | 12, 15
+4. thirty sorted lines or more: 6 -> failed
+5. one way holds two thirds or more: 5 of 6 (0.83) -> met
+6. the strongest asks half the eye or more: 0.35 -> failed
+what kills it: fewer than ten, or no more than the random deal among all cells gives (1) -> met

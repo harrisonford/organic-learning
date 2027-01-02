@@ -1,0 +1,5 @@
+size (draw 1): share of 40 that come near | distance left
+  pieces of 16 cells                                             0.00 | 0.87
+  pieces of 64 cells                                             0.30 | 0.29
+  pieces of 256 cells                                            0.47 | 0.23
+exit 0

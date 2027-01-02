@@ -1,0 +1,28 @@
+CL210: 7 cells fire 85 output cells over 5 Hz. Dopamine cells: 307 PAM, 16 PPL1, 331 in all. Contacts on AWAY 996 (PAM 966, PPL1 30), on NEAR 805 (PAM 104, PPL1 700)
+CL210 alone lands 0.0 Hz on AWAY and 0.0 on NEAR; at rest the model is silent
+dopamine types CL210 alone fires most: none over 5 Hz
+class | cells | left of the walking command | PAM, PPL1 cells over 5 Hz | lands on AWAY, on NEAR (Hz) | the same with hunger on | dopamine types that fire most
+SA_VTV_pro_meso_meta        74 | 1.09 |   7  6 |   3.7   4.1 |   4.4   4.8 | PPL107 185, PPL201 68, PPL101 54, PPL102 53
+accessory_pharyngeal_nerve  36 | 0.41 |  10  6 |   4.1   3.8 |   4.3   3.9 | PPL107 205, PPL201 68, PAM06 64, PAM08 55
+bitter                      42 | 1.06 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+glutamate                   23 | 1.12 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+high_salt/heavy_metal       29 | 0.73 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+putative_attractive         14 | 0.21 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+putative_aversive           15 | 0.73 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+sugar                       32 | 0.50 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+sugar/low_salt              25 | 0.70 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+taste peg                   73 | 0.03 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+water                       30 | 1.00 |   0  0 |   0.0   0.0 |   0.0   0.0 | 
+lot 0: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: 84 13 | lands  13.3  99.8
+lot 1: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: 0 0 | lands   0.0   0.0
+lot 2: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: 0 2 | lands   1.0   0.7
+lot 3: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: 6 6 | lands   3.0   2.5
+lot 4: 30 sensory cells, not taste | PAM, PPL1 over 5 Hz: 0 0 | lands   0.0   0.0
+
+11 classes: rank correlation of the brake (1 - left) with AWAY minus NEAR: +0.47 (p 0.14)
+sugar: AWAY minus NEAR +0.00 Hz; with the contacts dealt by lot among the dopamine cells, mean +0.00, share of deals below it 0.000
+bitter: AWAY minus NEAR +0.00 Hz; with the contacts dealt by lot among the dopamine cells, mean +0.00, share of deals below it 0.000
+sugar minus bitter: +0.00 Hz; share of deals below it 0.000
+sugar fires these output cells of the learning centre (Hz of the most active cell): 
+bitter fires these output cells of the learning centre (Hz of the most active cell): 
+   6 s

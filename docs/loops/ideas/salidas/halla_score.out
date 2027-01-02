@@ -1,0 +1,10 @@
+cord 21: 295 cells, 294 of them in my list of 294 | rank by rise: AOTU019 [1, 75], AOTU025 [9, 232] | own current at the end: sd 1.44 mV, the 30th that rose most +1.92
+cord 22: 295 cells, 294 of them in my list of 294 | rank by rise: AOTU019 [120, 108], AOTU025 [155, 145] | own current at the end: sd 1.42 mV, the 30th that rose most +1.84
+cord 23: 295 cells, 294 of them in my list of 294 | rank by rise: AOTU019 [4, 22], AOTU025 [127, 222] | own current at the end: sd 1.38 mV, the 30th that rose most +1.74
+mean of the three cords: of my first 10, among the 30 that rose most: u1 5, u2 4 (by chance 1.0) | rank correlation over the 40 with most to say: u1 +0.17, u2 +0.31
+  1. both AOTU019 among the 30 that rose most, in 2 cords of 3: fails
+  2. in the mean of the three cords, 4 or more of my first 10 by u1 are among the 30 that rose most: met
+  3. in the mean of the three cords, over the 40 cells with most |u1| the rank correlation of u1 with the rise is 0.3 or more: fails
+  4. neither AOTU025 among the 30 that rose most, in 2 cords of 3: met
+  5. counting the front (u2) reads better than u1: its correlation over its own 40 cells is higher: met
+  kill. at most 1 of my first 10 among the 30 that rose most and that correlation under 0.1: the map, read so, does not say which cells the body writes: not reached

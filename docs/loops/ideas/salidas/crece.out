@@ -1,0 +1,30 @@
+cord 21, AOTU019|left: 373 braking groups fired, 41 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LT51|left 0.114 -0.11 0.54; LC33|left 0.079 +0.14 0.22; AOTU041|left 0.055 +0.91 0.00
+    median place of the real brakes 0.22 | rank correlation over those that reach it +0.25 | real brakes fire together with the cell +0.31, with its twin -0.16 | of the first 10, reach it 6
+    the first by firing together (group, fires together, share of the brake): AOTU041|left +0.91 0.055; AOTU063b|left +0.89 0.007; TuTuAa|left +0.82 0.002; DNg111|left +0.75 0.0; CB0527|left +0.66 0.0; LT52|left +0.60 0.04; VES041|left +0.60 0.001; AVLP086|left +0.59 0.0; cL15|left +0.59 0.0; DNg74_a|right +0.58 0.0
+cord 21, AOTU019|right: 373 braking groups fired, 47 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LC33|right 0.073 -0.05 0.57
+    median place of the real brakes 0.57 | rank correlation over those that reach it +0.25 | real brakes fire together with the cell -0.05, with its twin -0.12 | of the first 10, reach it 5
+    the first by firing together (group, fires together, share of the brake): AOTU041|right +0.93 0.047; DNg111|right +0.91 0.0; TuTuAa|right +0.85 0.001; DNg44|right +0.85 0.0; LAL102|right +0.83 0.0; DNge026|right +0.80 0.0; PS049|right +0.77 0.011; LT52|right +0.73 0.035; AOTU063b|right +0.72 0.004; DNg96|right +0.71 0.0
+cord 22, AOTU019|left: 359 braking groups fired, 40 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LT51|left 0.114 -0.10 0.52; LC33|left 0.079 +0.13 0.22; AOTU041|left 0.055 +0.91 0.00
+    median place of the real brakes 0.22 | rank correlation over those that reach it +0.26 | real brakes fire together with the cell +0.31, with its twin -0.15 | of the first 10, reach it 4
+    the first by firing together (group, fires together, share of the brake): AOTU041|left +0.91 0.055; AOTU063b|left +0.90 0.007; TuTuAa|left +0.81 0.002; PS137|left +0.77 0.0; CB0527|left +0.75 0.0; DNg111|left +0.74 0.0; DNg74_a|right +0.68 0.0; AVLP001|left +0.65 0.0; DNg74_a|left +0.64 0.0; cL15|left +0.63 0.0
+cord 22, AOTU019|right: 359 braking groups fired, 46 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LC33|right 0.073 -0.07 0.55
+    median place of the real brakes 0.55 | rank correlation over those that reach it +0.26 | real brakes fire together with the cell -0.07, with its twin -0.13 | of the first 10, reach it 5
+    the first by firing together (group, fires together, share of the brake): AOTU041|right +0.93 0.047; DNg111|right +0.88 0.0; TuTuAa|right +0.85 0.001; LAL102|right +0.82 0.0; DNg44|right +0.78 0.0; PS049|right +0.77 0.011; AOTU063b|right +0.75 0.004; DNge026|right +0.73 0.0; DNb01|right +0.73 0.0; LAL099|right +0.72 0.003
+cord 23, AOTU019|left: 374 braking groups fired, 40 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LT51|left 0.114 -0.11 0.55; LC33|left 0.079 +0.15 0.20; AOTU041|left 0.055 +0.91 0.00
+    median place of the real brakes 0.20 | rank correlation over those that reach it +0.23 | real brakes fire together with the cell +0.32, with its twin -0.16 | of the first 10, reach it 5
+    the first by firing together (group, fires together, share of the brake): AOTU041|left +0.91 0.055; AOTU063b|left +0.89 0.007; TuTuAa|left +0.82 0.002; PS137|left +0.77 0.0; DNg111|left +0.75 0.0; CB0527|left +0.65 0.0; AVLP086|left +0.62 0.0; cL15|left +0.60 0.0; VES041|left +0.60 0.001; DNg74_a|right +0.58 0.0
+cord 23, AOTU019|right: 374 braking groups fired, 47 of them reach the cell | real brakes (group, share of its brake, fires together, place from 0 = first to 1 = last): LC33|right 0.073 -0.04 0.46
+    median place of the real brakes 0.46 | rank correlation over those that reach it +0.26 | real brakes fire together with the cell -0.04, with its twin -0.12 | of the first 10, reach it 4
+    the first by firing together (group, fires together, share of the brake): AOTU041|right +0.93 0.047; DNg111|right +0.90 0.0; TuTuAa|right +0.84 0.001; LAL102|right +0.83 0.0; DNg44|right +0.82 0.0; PS049|right +0.77 0.011; DNge026|right +0.76 0.0; DNg96|right +0.75 0.0; DNb01|right +0.74 0.0; LAL099|right +0.72 0.003
+  1. the real brakes are what co-activity picks: the median rank of a cell's real brakes is in the first quarter of the braking groups that fired, in 4 or more of the 6 cases: fails
+  2. more firing together, more brake: over the braking groups that reach the cell, the rank correlation of firing together with the share of its brake is 0.3 or more, in 4 of 6: fails
+  3. it picks the side: a cell's real brakes fire together with it more than with its twin (means), in 4 of 6: met
+  4. few false teachers: of the 10 braking groups that fire most together with the cell, 5 or more reach it in the map, in 4 of 6: met
+  kill. the median rank of the real brakes is in the second half, in 4 or more of the 6 cases: not reached
+not in the bets, the other pair:
+  cord 21, AOTU025|left: median place of its 2 real brakes 0.27 | rank correlation -0.41 | of the first 10, reach it 3
+  cord 21, AOTU025|right: median place of its 3 real brakes 0.75 | rank correlation -0.20 | of the first 10, reach it 1
+  cord 22, AOTU025|left: median place of its 2 real brakes 0.28 | rank correlation -0.41 | of the first 10, reach it 3
+  cord 22, AOTU025|right: median place of its 3 real brakes 0.75 | rank correlation -0.15 | of the first 10, reach it 1
+  cord 23, AOTU025|left: median place of its 2 real brakes 0.26 | rank correlation -0.40 | of the first 10, reach it 3
+  cord 23, AOTU025|right: median place of its 3 real brakes 0.76 | rank correlation -0.14 | of the first 10, reach it 1

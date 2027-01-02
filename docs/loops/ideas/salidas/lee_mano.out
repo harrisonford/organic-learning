@@ -1,0 +1,22 @@
+1415 types in the pool, 48 drawn, 2 draws, 7 cords. 24 groups fire output cells (over 20 Hz in all)
+the map says the side right in 13 of 24; rank correlation of the sizes (signed) +0.55, of the sizes without sign +0.72
+   among the half with the larger hand: side right in 8 of 12
+group | cells | output cells Hz in all | the map says (in its own units) | the cords ask, in units of both eyes (LC10a) alone (+ left)
+   PS058                2 |    588 |      +1.5 | +0.54
+   PLP196               2 |    234 |      +1.5 | +0.50
+   CB3343               2 |     94 |      +1.5 | +0.35
+   SMP456               2 |    324 |      -0.1 | -0.31
+   CL161b               4 |    133 |      +0.1 | -0.25
+   CB1053               6 |    792 |      -0.4 | -0.22
+   CRE015               2 |    140 |      +0.5 | +0.19
+   CB0100               2 |    364 |      +0.2 | -0.19
+   CB0662               2 |    537 |      +0.0 | -0.16
+   CB3376               2 |     56 |      -0.3 | -0.15
+   CB0742               4 |     61 |      +0.5 | +0.13
+   CB0596               2 |    466 |      +0.1 | -0.13
+   AVLP502              2 |    123 |      +0.0 | +0.12
+   AVLP433_a            2 |     98 |      +0.0 | -0.10
+   CL210 (hunger)       7 |   1782 |      -0.1 | -0.87
+   LC10a, both eyes   234 |   1910 |      +0.4 | +1.00
+   pC1d with pC1e       4 |   1054 |      -0.1 | +0.00
+   33 s

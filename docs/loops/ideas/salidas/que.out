@@ -1,0 +1,14 @@
+entrance of LC10a: 115 + 119 cells of the sense; the 142 cells take 56257 of its 71672 contacts onto cells that count, the last one 82
+entrance of PFL3: 12 + 12 cells of the sense; the 142 cells take 23419 of its 25239 contacts onto cells that count, the last one 17
+entrance of LPLC2: 108 + 102 cells of the sense; the 142 cells take 43708 of its 62098 contacts onto cells that count, the last one 35
+   cells in both entrances, LC10a and PFL3: 6
+   cells in both entrances, LC10a and LPLC2: 0
+   cells in both entrances, PFL3 and LPLC2: 0
+3 draws. Alone, towards the side that fires, in units of LC10a alone (cord 1, cord 2): LC10a +1.00 +1.00; PFL3 -0.96 -0.92; LPLC2 -0.75 -0.76
+state | for each sense: times its own turn alone (cord 1, cord 2) and the lean in units of LC10a alone (+ left)
+nothing                          | LC10a x1.00 x1.00 lean +0.42 -0.40 | PFL3 x1.00 x1.00 lean -0.03 -0.71 | LPLC2 x1.00 x1.00 lean +0.08 -0.26
+hunger (the neck)                | LC10a x1.42 x1.29 lean +0.38 -0.43 | PFL3 x1.33 x1.18 lean -0.05 -0.76 | LPLC2 x1.60 x1.36 lean -0.22 -0.47
+bias on the entrance of LC10a    | LC10a x0.77 x0.92 lean +0.32 -0.63 | PFL3 x1.01 x1.00 lean -0.02 -0.72 | LPLC2 x0.96 x0.98 lean +0.10 -0.27
+bias on the entrance of PFL3     | LC10a x0.85 x0.71 lean +0.23 -0.16 | PFL3 x1.04 x1.03 lean +0.09 -0.53 | LPLC2 x0.94 x0.91 lean +0.17 -0.12
+bias on the entrance of LPLC2    | LC10a x0.97 x1.01 lean +0.36 -0.40 | PFL3 x1.00 x0.99 lean -0.03 -0.70 | LPLC2 x1.02 x1.12 lean +0.23 -0.12
+   18 s

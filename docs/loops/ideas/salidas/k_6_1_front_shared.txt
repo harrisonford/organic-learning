@@ -1,0 +1,2 @@
+6 1 front | the loudest need chooses what one shared pair of eyes looks at | 0.31 | 0.20 | 0.88 | 0.35 | 1.00 1.00 0.31 | 1.00 1.00 0.83 | out of reach when the nest ended 0.32
+exit 0

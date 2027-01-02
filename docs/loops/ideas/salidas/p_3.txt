@@ -1,0 +1,13 @@
+3 | A sewn onto Z by Z's own bursts | 0.55 | 0.47
+3 | the same, no sharing, no brake | 0.12 | 4.55
+3 | the same, with sharing, no brake | 0.17 | 4.44
+3 | the same, no sharing, with brake | 0.40 | 0.62
+3 | A alone: its own cord, onto the muscles | 0.00 | 0.78
+3 | the same, with short twitches | 0.00 | 0.78
+3 | Z alone: every command equally on | 0.00 | 1.00
+3 | A onto commands of Z at random | 0.00 | 2.81
+3 | sewn in a body whose legs push other ways | 0.00 | 6.10
+3 | sewn, and the rhythm of Z is removed | 0.00 | 0.96
+3 | a brain that feels two of the three axes | 0.00 | 0.81
+3 | two brains, one feels two axes and the other the third | 0.62 | 0.34
+exit 0

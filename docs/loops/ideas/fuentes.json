@@ -1,0 +1,1591 @@
+{
+ "10.1002/bies.201100185": {
+  "authors": [
+   "Bargmann"
+  ],
+  "journal": "BioEssays",
+  "title": "Beyond the connectome: How neuromodulators shape neural circuits",
+  "year": 2012
+ },
+ "10.1002/cne.70039": {
+  "authors": [
+   "Bono",
+   "Negishi",
+   "Dumiaty",
+   "et al."
+  ],
+  "journal": "Journal of Comparative Neurology",
+  "title": "Brainwide Projections of Mouse Dopaminergic Zona Incerta Neurons",
+  "year": 2025
+ },
+ "10.1002/cne.901700304": {
+  "authors": [
+   "Hollyday",
+   "Hamburger"
+  ],
+  "journal": "Journal of Comparative Neurology",
+  "title": "Reduction of the naturally occurring motor neuron loss by enlargement of the periphery",
+  "year": 1976
+ },
+ "10.1002/cne.902990303": {
+  "authors": [
+   "Fetcho"
+  ],
+  "journal": "Journal of Comparative Neurology",
+  "title": "Morphological variability, segmental relationships, and functional role of a class of commissural interneurons in the spinal cord of goldfish",
+  "year": 1990
+ },
+ "10.1007/bf00188119": {
+  "authors": [
+   "Wolf",
+   "Heisenberg"
+  ],
+  "journal": "Journal of Comparative Physiology A",
+  "title": "Visual control of straight flight in Drosophila melanogaster",
+  "year": 1990
+ },
+ "10.1007/bf00194898": {
+  "authors": [
+   "Wolf",
+   "Heisenberg"
+  ],
+  "journal": "Journal of Comparative Physiology A",
+  "title": "Basic organization of operant behavior as revealed in Drosophila flight orientation",
+  "year": 1991
+ },
+ "10.1016/j.cell.2008.10.008": {
+  "authors": [
+   "Turrigiano"
+  ],
+  "journal": "Cell",
+  "title": "The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses",
+  "year": 2008
+ },
+ "10.1016/j.cell.2009.08.035": {
+  "authors": [
+   "Krashes",
+   "DasGupta",
+   "Vreede",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "A Neural Circuit Mechanism Integrating Motivational State with Memory Expression in Drosophila",
+  "year": 2009
+ },
+ "10.1016/j.cell.2011.02.008": {
+  "authors": [
+   "Root",
+   "Ko",
+   "Jafari",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Presynaptic Facilitation by Neuropeptide Signaling Mediates Odor-Driven Food Search",
+  "year": 2011
+ },
+ "10.1016/j.cell.2015.01.033": {
+  "authors": [
+   "Chen",
+   "Lin",
+   "Kuo",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Sensory Detection of Food Rapidly Modulates Arcuate Feeding Circuits",
+  "year": 2015
+ },
+ "10.1016/j.cell.2016.06.046": {
+  "authors": [
+   "Jourjine",
+   "Mullaney",
+   "Mann",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption",
+  "year": 2016
+ },
+ "10.1016/j.cell.2018.06.020": {
+  "authors": [
+   "Ribeiro",
+   "Drews",
+   "Bahl",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Visual Projection Neurons Mediating Directed Courtship in Drosophila",
+  "year": 2018
+ },
+ "10.1016/j.cell.2019.05.040": {
+  "authors": [
+   "Handler",
+   "Graham",
+   "Cohn",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning",
+  "year": 2019
+ },
+ "10.1016/j.cell.2024.03.042": {
+  "authors": [
+   "Throesch",
+   "bin Imtiaz",
+   "Muñoz-Castañeda",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Functional sensory circuits built from neurons of two species",
+  "year": 2024
+ },
+ "10.1016/j.celrep.2017.11.036": {
+  "authors": [
+   "Su",
+   "Alhadeff",
+   "Betley"
+  ],
+  "journal": "Cell Reports",
+  "title": "Nutritive, Post-ingestive Signals Are the Primary Regulators of AgRP Neuron Activity",
+  "year": 2017
+ },
+ "10.1016/j.cub.2010.06.072": {
+  "authors": [
+   "Chiappe",
+   "Seelig",
+   "Reiser",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Walking Modulates Speed Sensitivity in Drosophila Motion Vision",
+  "year": 2010
+ },
+ "10.1016/j.cub.2012.10.034": {
+  "authors": [
+   "Suver",
+   "Mamiya",
+   "Dickinson"
+  ],
+  "journal": "Current Biology",
+  "title": "Octopamine Neurons Mediate Flight-Induced Modulation of Visual Processing in Drosophila",
+  "year": 2012
+ },
+ "10.1016/j.cub.2013.04.075": {
+  "authors": [
+   "Blumberg",
+   "Marques",
+   "Iida"
+  ],
+  "journal": "Current Biology",
+  "title": "Twitching in Sensorimotor Development from Sleeping Rats to Robots",
+  "year": 2013
+ },
+ "10.1016/j.cub.2013.05.029": {
+  "authors": [
+   "Bräcker",
+   "Siju",
+   "Varela",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Essential Role of the Mushroom Body in Context-Dependent CO2 Avoidance in Drosophila",
+  "year": 2013
+ },
+ "10.1016/j.cub.2014.07.053": {
+  "authors": [
+   "Tiriac",
+   "Del Rio-Bermudez",
+   "Blumberg"
+  ],
+  "journal": "Current Biology",
+  "title": "Self-Generated Movements with “Unexpected” Sensory Consequences",
+  "year": 2014
+ },
+ "10.1016/j.cub.2014.09.026": {
+  "authors": [
+   "Kohsaka",
+   "Takasu",
+   "Morimoto",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "A Group of Segmental Premotor Interneurons Regulates the Speed of Axial Locomotion in Drosophila Larvae",
+  "year": 2014
+ },
+ "10.1016/j.cub.2014.10.042": {
+  "authors": [
+   "Fenk",
+   "Poehlmann",
+   "Straw"
+  ],
+  "journal": "Current Biology",
+  "title": "Asymmetric Processing of Visual Motion for Simultaneous Object and Background Responses",
+  "year": 2014
+ },
+ "10.1016/j.cub.2015.01.036": {
+  "authors": [
+   "Huetteroth",
+   "Perisse",
+   "Lin",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Sweet Taste and Nutrient Value Subdivide Rewarding Dopaminergic Neurons in Drosophila",
+  "year": 2015
+ },
+ "10.1016/j.cub.2016.06.041": {
+  "authors": [
+   "Grillner",
+   "Robertson"
+  ],
+  "journal": "Current Biology",
+  "title": "The Basal Ganglia Over 500 Million Years",
+  "year": 2016
+ },
+ "10.1016/j.cub.2017.02.063": {
+  "authors": [
+   "Omoto",
+   "Keleş",
+   "Nguyen",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Visual Input to the Drosophila Central Complex by Developmentally and Functionally Distinct Neuronal Populations",
+  "year": 2017
+ },
+ "10.1016/j.cub.2017.03.077": {
+  "authors": [
+   "Del Rio-Bermudez",
+   "Kim",
+   "Sokoloff",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Theta Oscillations during Active Sleep Synchronize the Developing Rubro-Hippocampal Sensorimotor Network",
+  "year": 2017
+ },
+ "10.1016/j.cub.2018.04.007": {
+  "authors": [
+   "Wang",
+   "Dewell",
+   "Zhu",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Feedforward Inhibition Conveys Time-Varying Stimulus Information in a Collision Detection Circuit",
+  "year": 2018
+ },
+ "10.1016/j.cub.2019.11.004": {
+  "authors": [
+   "Sen",
+   "Wang",
+   "Dickson"
+  ],
+  "journal": "Current Biology",
+  "title": "TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila",
+  "year": 2019
+ },
+ "10.1016/j.cub.2021.08.041": {
+  "authors": [
+   "Cruz",
+   "Pérez",
+   "Chiappe"
+  ],
+  "journal": "Current Biology",
+  "title": "Fast tuning of posture control by visual feedback underlies gaze stabilization in walking Drosophila",
+  "year": 2021
+ },
+ "10.1016/j.cub.2022.04.023": {
+  "authors": [
+   "Tanaka",
+   "Clark"
+  ],
+  "journal": "Current Biology",
+  "title": "Neural mechanisms to exploit positional geometry for collision avoidance",
+  "year": 2022
+ },
+ "10.1016/j.cub.2025.01.025": {
+  "authors": [
+   "Triphan",
+   "Ferreira",
+   "Huetteroth"
+  ],
+  "journal": "Current Biology",
+  "title": "Play-like behavior exhibited by the vinegar fly Drosophila melanogaster",
+  "year": 2025
+ },
+ "10.1016/j.cub.2026.10.053": {
+  "authors": [
+   "Smolin",
+   "Dombrovski",
+   "Hina",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "A connectome and transcriptome identity shift through a single transcription factor isoform",
+  "year": 2026
+ },
+ "10.1016/j.neuron.2006.05.021": {
+  "authors": [
+   "Pugh",
+   "Raman"
+  ],
+  "journal": "Neuron",
+  "title": "Potentiation of Mossy Fiber EPSCs in the Cerebellar Nuclei by NMDA Receptor Activation followed by Postinhibitory Rebound Current",
+  "year": 2006
+ },
+ "10.1016/j.neuron.2006.09.029": {
+  "authors": [
+   "Frank",
+   "Kennedy",
+   "Goold",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Mechanisms Underlying the Rapid Induction and Sustained Expression of Synaptic Homeostasis",
+  "year": 2006
+ },
+ "10.1016/j.neuron.2007.05.002": {
+  "authors": [
+   "Ge",
+   "Yang",
+   "Hsu",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "A Critical Period for Enhanced Synaptic Plasticity in Newly Generated Neurons of the Adult Brain",
+  "year": 2007
+ },
+ "10.1016/j.neuron.2007.10.035": {
+  "authors": [
+   "Sachse",
+   "Rueckert",
+   "Keller",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Activity-Dependent Plasticity in an Olfactory Circuit",
+  "year": 2007
+ },
+ "10.1016/j.neuron.2008.02.030": {
+  "authors": [
+   "Kazama",
+   "Wilson"
+  ],
+  "journal": "Neuron",
+  "title": "Homeostatic Matching and Nonlinear Amplification at Identified Central Synapses",
+  "year": 2008
+ },
+ "10.1016/j.neuron.2010.09.025": {
+  "authors": [
+   "McElvain",
+   "Bagnall",
+   "Sakatos",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Bidirectional Plasticity Gated by Hyperpolarization Controls the Gain of Postsynaptic Firing Responses at Central Vestibular Nerve Synapses",
+  "year": 2010
+ },
+ "10.1016/j.neuron.2013.11.030": {
+  "authors": [
+   "Urbanczik",
+   "Senn"
+  ],
+  "journal": "Neuron",
+  "title": "Learning by the Dendritic Prediction of Somatic Spiking",
+  "year": 2014
+ },
+ "10.1016/j.neuron.2015.03.014": {
+  "authors": [
+   "D’amour",
+   "Froemke"
+  ],
+  "journal": "Neuron",
+  "title": "Inhibitory and Excitatory Spike-Timing-Dependent Plasticity in the Auditory Cortex",
+  "year": 2015
+ },
+ "10.1016/j.neuron.2016.03.014": {
+  "authors": [
+   "Filosa",
+   "Barker",
+   "Dal Maschio",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Feeding State Modulates Behavioral Choice and Processing of Prey Stimuli in the Zebrafish Tectum",
+  "year": 2016
+ },
+ "10.1016/j.neuron.2016.07.032": {
+  "authors": [
+   "Burgess",
+   "Ramesh",
+   "Sugden",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Hunger-Dependent Enhancement of Food Cue Responses in Mouse Postrhinal Cortex and Lateral Amygdala",
+  "year": 2016
+ },
+ "10.1016/j.neuron.2016.08.032": {
+  "authors": [
+   "Burnett",
+   "Li",
+   "Webber",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Hunger-Driven Motivational State Competition",
+  "year": 2016
+ },
+ "10.1016/j.neuron.2017.01.030": {
+  "authors": [
+   "Litwin-Kumar",
+   "Harris",
+   "Axel",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Optimal Degrees of Synaptic Connectivity",
+  "year": 2017
+ },
+ "10.1016/j.neuron.2017.05.021": {
+  "authors": [
+   "Titley",
+   "Brunel",
+   "Hansel"
+  ],
+  "journal": "Neuron",
+  "title": "Toward a Neurocentric View of Learning",
+  "year": 2017
+ },
+ "10.1016/j.neuron.2019.01.008": {
+  "authors": [
+   "Akin",
+   "Bajar",
+   "Keles",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Cell-type-Specific Patterned Stimulus-Independent Neuronal Activity in the Drosophila Visual System during Synapse Formation",
+  "year": 2019
+ },
+ "10.1016/j.neuron.2019.01.026": {
+  "authors": [
+   "Semedo",
+   "Zandvakili",
+   "Machens",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Cortical Areas Interact through a Communication Subspace",
+  "year": 2019
+ },
+ "10.1016/j.neuron.2022.02.013": {
+  "authors": [
+   "Klapoetke",
+   "Nern",
+   "Rogers",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "A functionally ordered visual feature map in the Drosophila brain",
+  "year": 2022
+ },
+ "10.1016/j.neuron.2022.04.008": {
+  "authors": [
+   "Fujiwara",
+   "Brotas",
+   "Chiappe"
+  ],
+  "journal": "Neuron",
+  "title": "Walking strides direct rapid and flexible recruitment of visual circuits for course control in Drosophila",
+  "year": 2022
+ },
+ "10.1016/j.neuron.2023.09.043": {
+  "authors": [
+   "Ripoll-Sánchez",
+   "Watteyne",
+   "Sun",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "The neuropeptidergic connectome of C. elegans",
+  "year": 2023
+ },
+ "10.1016/j.neuron.2026.01.001": {
+  "authors": [
+   "Collie",
+   "Jin",
+   "Rockwell",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Specialized parallel pathways for adaptive control of visual object pursuit",
+  "year": 2026
+ },
+ "10.1016/s0079-6123(03)43008-2": {
+  "authors": [],
+  "journal": "Progress in Brain Research",
+  "title": "Key mechanisms for setting the input–output gain across the motoneuron pool",
+  "year": 2004
+ },
+ "10.1016/s0079-6123(08)62228-1": {
+  "authors": [
+   "Pompeiano"
+  ],
+  "journal": "Progress in Brain Research",
+  "title": "Chapter 27 Relationship of noradrenergic locus coeruleus neurones to vestibulospinal reflexes",
+  "year": 1989
+ },
+ "10.1016/s0896-6273(02)00820-6": {
+  "authors": [
+   "Chance",
+   "Abbott",
+   "Reyes"
+  ],
+  "journal": "Neuron",
+  "title": "Gain Modulation from Background Synaptic Input",
+  "year": 2002
+ },
+ "10.1016/s0896-6273(03)00641-x": {
+  "authors": [
+   "Nelson",
+   "Krispel",
+   "Sekirnjak",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Long-Lasting Increases in Intrinsic Excitability Triggered by Inhibition",
+  "year": 2003
+ },
+ "10.1016/s0896-6273(03)00761-x": {
+  "authors": [
+   "Seung"
+  ],
+  "journal": "Neuron",
+  "title": "Learning in Spiking Neural Networks by Reinforcement of Stochastic Synaptic Transmission",
+  "year": 2003
+ },
+ "10.1016/s0960-9822(02)01141-7": {
+  "authors": [
+   "Schuster",
+   "Strauss",
+   "Götz"
+  ],
+  "journal": "Current Biology",
+  "title": "Virtual-Reality Techniques Resolve the Visual Cues Used by Fruit Flies to Evaluate Object Distances",
+  "year": 2002
+ },
+ "10.1017/s0033583500002523": {
+  "authors": [
+   "Reichardt",
+   "Poggio"
+  ],
+  "journal": "Quarterly Reviews of Biophysics",
+  "title": "Visual control of orientation behaviour in the fly: Part I. A quantitative analysis",
+  "year": 1976
+ },
+ "10.1038/36103": {
+  "authors": [
+   "Turrigiano",
+   "Leslie",
+   "Desai",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Activity-dependent scaling of quantal amplitude in neocortical neurons",
+  "year": 1998
+ },
+ "10.1038/382252a0": {
+  "authors": [
+   "Brashers-Krug",
+   "Shadmehr",
+   "Bizzi"
+  ],
+  "journal": "Nature",
+  "title": "Consolidation in human motor memory",
+  "year": 1996
+ },
+ "10.1038/430983a": {
+  "authors": [
+   "Tanimoto",
+   "Heisenberg",
+   "Gerber"
+  ],
+  "journal": "Nature",
+  "title": "Event timing turns punishment to reward",
+  "year": 2004
+ },
+ "10.1038/nature01719": {
+  "authors": [
+   "Petersson",
+   "Waldenström",
+   "Fåhraeus",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Spontaneous muscle twitches during sleep guide spinal self-organization",
+  "year": 2003
+ },
+ "10.1038/nature02980": {
+  "authors": [
+   "Suh",
+   "Wong",
+   "Hergarden",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "A single population of olfactory sensory neurons mediates an innate avoidance behaviour in Drosophila",
+  "year": 2004
+ },
+ "10.1038/nature05028": {
+  "authors": [
+   "Tashiro",
+   "Sandler",
+   "Toni",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "NMDA-receptor-mediated, cell-specific integration of new neurons in adult dentate gyrus",
+  "year": 2006
+ },
+ "10.1038/nature06292": {
+  "authors": [
+   "Chalasani",
+   "Chronis",
+   "Tsunozaki",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Dissecting a circuit for olfactory behaviour in Caenorhabditis elegans",
+  "year": 2007
+ },
+ "10.1038/nature06927": {
+  "authors": [
+   "Suzuki",
+   "Thiele",
+   "Faumont",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Functional asymmetry in Caenorhabditis elegans taste neurons and its computational role in chemotaxis",
+  "year": 2008
+ },
+ "10.1038/nature07983": {
+  "authors": [
+   "Semmelhack",
+   "Wang"
+  ],
+  "journal": "Nature",
+  "title": "Select Drosophila glomeruli mediate innate olfactory attraction and aversion",
+  "year": 2009
+ },
+ "10.1038/nature11529": {
+  "authors": [
+   "Ackman",
+   "Burbridge",
+   "Crair"
+  ],
+  "journal": "Nature",
+  "title": "Retinal waves coordinate patterned activity throughout the developing visual system",
+  "year": 2012
+ },
+ "10.1038/nature11614": {
+  "authors": [
+   "Burke",
+   "Huetteroth",
+   "Owald",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Layered reward signalling through octopamine and dopamine in Drosophila",
+  "year": 2012
+ },
+ "10.1038/nature11747": {
+  "authors": [
+   "Gaudry",
+   "Hong",
+   "Kain",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila",
+  "year": 2012
+ },
+ "10.1038/nature12063": {
+  "authors": [
+   "Caron",
+   "Ruta",
+   "Abbott",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Random convergence of olfactory inputs in the Drosophila mushroom body",
+  "year": 2013
+ },
+ "10.1038/nature14416": {
+  "authors": [
+   "Betley",
+   "Xu",
+   "Cao",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Neurons for hunger and thirst transmit a negative-valence teaching signal",
+  "year": 2015
+ },
+ "10.1038/nature17955": {
+  "authors": [
+   "Cai",
+   "Aharoni",
+   "Shuman",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "A shared neural ensemble links distinct contextual memories encoded close in time",
+  "year": 2016
+ },
+ "10.1038/nature22375": {
+  "authors": [
+   "Livneh",
+   "Ramesh",
+   "Burgess",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Homeostatic circuits selectively gate food cue responses in insular cortex",
+  "year": 2017
+ },
+ "10.1038/nmeth.2451": {
+  "authors": [
+   "Bargmann",
+   "Marder"
+  ],
+  "journal": "Nature Methods",
+  "title": "From the connectome to brain function",
+  "year": 2013
+ },
+ "10.1038/nn.2492": {
+  "authors": [
+   "Maimon",
+   "Straw",
+   "Dickinson"
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Active flight increases the gain of visual motion processing in Drosophila",
+  "year": 2010
+ },
+ "10.1038/nn.3386": {
+  "authors": [
+   "Bahl",
+   "Ammer",
+   "Schilling",
+   "et al."
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Object tracking in motion-blind flies",
+  "year": 2013
+ },
+ "10.1038/nn.3660": {
+  "authors": [
+   "Lin",
+   "Bygrave",
+   "de Calignon",
+   "et al."
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Sparse, decorrelated odor coding in the mushroom body enhances learned odor discrimination",
+  "year": 2014
+ },
+ "10.1038/nn.4083": {
+  "authors": [
+   "Kim",
+   "Fitzgerald",
+   "Maimon"
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Cellular evidence for efference copy in Drosophila visuomotor processing",
+  "year": 2015
+ },
+ "10.1038/nn.4435": {
+  "authors": [
+   "Fujiwara",
+   "Cruz",
+   "Bohnslav",
+   "et al."
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "A faithful internal representation of walking movements in the Drosophila visual system",
+  "year": 2016
+ },
+ "10.1038/nn1352": {
+  "authors": [
+   "Prinz",
+   "Bucher",
+   "Marder"
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Similar network activity from disparate circuit parameters",
+  "year": 2004
+ },
+ "10.1038/nn1367": {
+  "authors": [
+   "Linkenhoker",
+   "von der Ohe",
+   "Knudsen"
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Anatomical traces of juvenile learning in the auditory system of adult barn owls",
+  "year": 2004
+ },
+ "10.1038/nn1769": {
+  "authors": [
+   "Farrow",
+   "Haag",
+   "Borst"
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Nonlinear, binocular interactions underlying flow field selectivity of a motion-sensitive neuron",
+  "year": 2006
+ },
+ "10.1038/s41467-022-32247-7": {
+  "authors": [
+   "Matheson",
+   "Lanz",
+   "Medina",
+   "et al."
+  ],
+  "journal": "Nature Communications",
+  "title": "A neural circuit for wind-guided olfactory navigation",
+  "year": 2022
+ },
+ "10.1038/s41586-021-03714-w": {
+  "authors": [
+   "Hindmarsh Sten",
+   "Li",
+   "Otopalik",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Sexual arousal gates visual processing during Drosophila courtship",
+  "year": 2021
+ },
+ "10.1038/s41586-021-04143-5": {
+  "authors": [
+   "Low",
+   "Goldstein",
+   "Gaunt",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Reverse-translational identification of a cerebellar satiation network",
+  "year": 2021
+ },
+ "10.1038/s41586-022-05277-w": {
+  "authors": [
+   "Revah",
+   "Gore",
+   "Kelley",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Maturation and circuit integration of transplanted human cortical organoids",
+  "year": 2022
+ },
+ "10.1038/s41586-022-05525-z": {
+  "authors": [
+   "Dohnalová",
+   "Lundgren",
+   "Carty",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "A microbiome-dependent gut–brain pathway regulates motivation for exercise",
+  "year": 2022
+ },
+ "10.1038/s41586-023-06812-z": {
+  "authors": [
+   "Yao",
+   "van Velthoven",
+   "Kunst",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "A high-resolution transcriptomic and spatial atlas of cell types in the whole mouse brain",
+  "year": 2023
+ },
+ "10.1038/s41586-023-07006-3": {
+  "authors": [
+   "Mussells Pires",
+   "Zhang",
+   "Parache",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Converting an allocentric goal into an egocentric steering signal",
+  "year": 2024
+ },
+ "10.1038/s41586-024-07523-9": {
+  "authors": [
+   "Braun",
+   "Hurtak",
+   "Wang-Chen",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Descending networks transform command signals into population motor control",
+  "year": 2024
+ },
+ "10.1038/s41586-024-07890-3": {
+  "authors": [
+   "Cazalé-Debat",
+   "Scheunemann",
+   "Day",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Mating proximity blinds threat perception",
+  "year": 2024
+ },
+ "10.1038/s41586-024-07939-3": {
+  "authors": [
+   "Lappalainen",
+   "Tschopp",
+   "Prakhya",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Connectome-constrained networks predict neural activity across the fly visual system",
+  "year": 2024
+ },
+ "10.1038/s41586-024-08255-6": {
+  "authors": [
+   "Schretter",
+   "Hindmarsh Sten",
+   "Klapoetke",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Social state alters vision using three circuit mechanisms in Drosophila",
+  "year": 2024
+ },
+ "10.1038/s41586-026-10191-6": {
+  "authors": [
+   "Cox",
+   "Devason",
+   "de Araujo",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Intestinal interoceptive dysfunction drives age-associated cognitive decline",
+  "year": 2026
+ },
+ "10.1038/s41593-023-01281-z": {
+  "authors": [
+   "Chen",
+   "Aymanns",
+   "Minegishi",
+   "et al."
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Ascending neurons convey behavioral state to integrative sensory and action selection brain regions",
+  "year": 2023
+ },
+ "10.1038/s41598-023-43610-z": {
+  "authors": [
+   "Xie",
+   "Feng",
+   "Chen",
+   "et al."
+  ],
+  "journal": "Scientific Reports",
+  "title": "Morphological analysis of descending tracts in mouse spinal cord using tissue clearing, tissue expansion and tiling light sheet microscopy techniques",
+  "year": 2023
+ },
+ "10.1073/pnas.1106411108": {
+  "authors": [
+   "Das",
+   "Sadanandappa",
+   "Dervan",
+   "et al."
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "Plasticity of local GABAergic interneurons drives olfactory habituation",
+  "year": 2011
+ },
+ "10.1073/pnas.1500804112": {
+  "authors": [
+   "Buchanan",
+   "Kain",
+   "de Bivort"
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "Neuronal control of locomotor handedness in Drosophila",
+  "year": 2015
+ },
+ "10.1073/pnas.1921294117": {
+  "authors": [
+   "Apostolopoulou",
+   "Lin"
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "Mechanisms underlying homeostatic plasticity in the Drosophila mushroom body in vivo",
+  "year": 2020
+ },
+ "10.1073/pnas.2102157118": {
+  "authors": [
+   "Sridhar",
+   "Li",
+   "Gorbonos",
+   "et al."
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "The geometry of decision-making in individuals and collectives",
+  "year": 2021
+ },
+ "10.1073/pnas.2311893121": {
+  "authors": [
+   "Moore",
+   "Genkin",
+   "Tournoy",
+   "et al."
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "The neuron as a direct data-driven controller",
+  "year": 2024
+ },
+ "10.1073/pnas.91.22.10380": {
+  "authors": [
+   "Allen",
+   "Stevens"
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "An evaluation of causes for unreliability of synaptic transmission.",
+  "year": 1994
+ },
+ "10.1086/393866": {
+  "authors": [
+   "Spinka",
+   "Newberry",
+   "Bekoff"
+  ],
+  "journal": "The Quarterly Review of Biology",
+  "title": "Mammalian Play: Training for the Unexpected",
+  "year": 2001
+ },
+ "10.1093/cercor/bhac446": {
+  "authors": [
+   "Taymourtash",
+   "Schwartz",
+   "Nenning",
+   "et al."
+  ],
+  "journal": "Cerebral Cortex",
+  "title": "Fetal development of functional thalamocortical and cortico–cortical connectivity",
+  "year": 2022
+ },
+ "10.1093/cercor/bhz223": {
+  "authors": [
+   "Del Rio-Bermudez",
+   "Kim",
+   "Sokoloff",
+   "et al."
+  ],
+  "journal": "Cerebral Cortex",
+  "title": "Active Sleep Promotes Coherent Oscillatory Activity in the Cortico-Hippocampal System of Infant Rats",
+  "year": 2020
+ },
+ "10.1097/00001756-199707280-00035": {
+  "authors": [
+   "Cameron",
+   "Dutia"
+  ],
+  "journal": "NeuroReport",
+  "title": "Cellular basis of vestibular compensation",
+  "year": 1997
+ },
+ "10.1098/rsfs.2016.0103": {
+  "authors": [
+   "Muijres",
+   "Iwasaki",
+   "Elzinga",
+   "et al."
+  ],
+  "journal": "Interface Focus",
+  "title": "Flies compensate for unilateral wing damage through modular adjustments of wing and body kinematics",
+  "year": 2017
+ },
+ "10.1098/rsif.2018.0466": {
+  "authors": [
+   "Fabian",
+   "Sumner",
+   "Wardill",
+   "et al."
+  ],
+  "journal": "Journal of The Royal Society Interface",
+  "title": "Interception by two predatory fly species is explained by a proportional navigation feedback controller",
+  "year": 2018
+ },
+ "10.1098/rsob.250269": {
+  "authors": [
+   "Sharma",
+   "Russell",
+   "Dixon",
+   "et al."
+  ],
+  "journal": "Open Biology",
+  "title": "Extracellular spike waveform analysis reveals cell type-specific changes in the superior colliculus of fragile X mice",
+  "year": 2026
+ },
+ "10.1101/2024.06.14.598883": {
+  "authors": [
+   "Smolin",
+   "Dombrovski",
+   "Hina",
+   "et al."
+  ],
+  "journal": "bioRxiv",
+  "title": "Neuronal identity control at the resolution of a single transcription factor isoform",
+  "year": 2024
+ },
+ "10.1101/2025.04.23.650240": {
+  "authors": [
+   "Collie",
+   "Jin",
+   "Rockwell",
+   "et al."
+  ],
+  "journal": "?",
+  "title": "Specialized parallel pathways for adaptive control of visual object pursuit",
+  "year": 2025
+ },
+ "10.1101/2025.10.25.684569": {
+  "authors": [
+   "Rother",
+   "Januszewski",
+   "Jain",
+   "et al."
+  ],
+  "journal": "bioRxiv",
+  "title": "The songbird basal ganglia connectome",
+  "year": 2025
+ },
+ "10.1103/physrevlett.97.048104": {
+  "authors": [
+   "Fiete",
+   "Seung"
+  ],
+  "journal": "Physical Review Letters",
+  "title": "Gradient Learning in Spiking Neural Networks by Dynamic Perturbation of Conductances",
+  "year": 2006
+ },
+ "10.1126/science.1069434": {
+  "authors": [
+   "Brembs",
+   "Lorenzetti",
+   "Reyes",
+   "et al."
+  ],
+  "journal": "Science",
+  "title": "Operant Reward Learning in Aplysia : Neuronal Correlates and Mechanisms",
+  "year": 2002
+ },
+ "10.1126/science.1139438": {
+  "authors": [
+   "Han",
+   "Kushner",
+   "Yiu",
+   "et al."
+  ],
+  "journal": "Science",
+  "title": "Neuronal Competition and Selection During Memory Formation",
+  "year": 2007
+ },
+ "10.1126/science.1211095": {
+  "authors": [
+   "Vogels",
+   "Sprekeler",
+   "Zenke",
+   "et al."
+  ],
+  "journal": "Science",
+  "title": "Inhibitory Plasticity Balances Excitation and Inhibition in Sensory Pathways and Memory Networks",
+  "year": 2011
+ },
+ "10.1126/science.280.5361.289": {
+  "authors": [
+   "Chan",
+   "Prete",
+   "Dickinson"
+  ],
+  "journal": "Science",
+  "title": "Visual Input to the Efferent Control System of a Fly's \"Gyroscope\"",
+  "year": 1998
+ },
+ "10.1126/science.290.5498.1968": {
+  "authors": [
+   "Anderson",
+   "Lampl",
+   "Gillespie",
+   "et al."
+  ],
+  "journal": "Science",
+  "title": "The Contribution of Noise to Contrast Invariance of Orientation Tuning in Cat Visual Cortex",
+  "year": 2000
+ },
+ "10.1126/science.7291985": {
+  "authors": [
+   "Bell"
+  ],
+  "journal": "Science",
+  "title": "An Efference Copy Which Is Modified by Reafferent Input",
+  "year": 1981
+ },
+ "10.1126/science.aam9868": {
+  "authors": [
+   "Dasgupta",
+   "Stevens",
+   "Navlakha"
+  ],
+  "journal": "Science",
+  "title": "A neural algorithm for a fundamental computing problem",
+  "year": 2017
+ },
+ "10.1146/annurev.ne.04.030181.001421": {
+  "authors": [
+   "Miles",
+   "Lisberger"
+  ],
+  "journal": "Annual Review of Neuroscience",
+  "title": "Plasticity in the Vestibulo-Ocular Reflex: A New Hypothesis",
+  "year": 1981
+ },
+ "10.1152/jn.00773.2012": {
+  "authors": [
+   "Howard",
+   "Wolpert",
+   "Franklin"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "The effect of contextual cues on the encoding of motor memories",
+  "year": 2013
+ },
+ "10.1152/jn.01311.2006": {
+  "authors": [
+   "Fiete",
+   "Fee",
+   "Seung"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "Model of Birdsong Learning Based on Gradient Estimation by Dynamic Perturbation of Neural Conductances",
+  "year": 2007
+ },
+ "10.1152/jn.1983.49.5.1285": {
+  "authors": [
+   "Hikosaka",
+   "Wurtz"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "Visual and oculomotor functions of monkey substantia nigra pars reticulata. IV. Relation of substantia nigra to superior colliculus",
+  "year": 1983
+ },
+ "10.1152/jn.1985.53.1.266": {
+  "authors": [
+   "Hikosaka",
+   "Wurtz"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "Modification of saccadic eye movements by GABA-related substances. I. Effect of muscimol and bicuculline in monkey superior colliculus",
+  "year": 1985
+ },
+ "10.1159/000114367": {
+  "authors": [
+   "Fetcho"
+  ],
+  "journal": "Brain, Behavior and Evolution",
+  "title": "Spinal Network of the Mauthner Cell (Part 1 of 2)",
+  "year": 2008
+ },
+ "10.1242/jeb.133652": {
+  "authors": [
+   "Isakov",
+   "Buchanan",
+   "Sullivan",
+   "et al."
+  ],
+  "journal": "Journal of Experimental Biology",
+  "title": "Recovery of locomotion after injury inDrosophiladepends on proprioception",
+  "year": 2016
+ },
+ "10.12688/f1000research.146347.2": {
+  "authors": [
+   "Ehweiner",
+   "Duch",
+   "Brembs"
+  ],
+  "journal": "F1000Research",
+  "title": "Wings of Change: aPKC/FoxP-dependent plasticity in steering motor neurons underlies operant self-learning in Drosophila",
+  "year": 2024
+ },
+ "10.1371/journal.pbio.0040179": {
+  "authors": [
+   "Smith",
+   "Ghazizadeh",
+   "Shadmehr"
+  ],
+  "journal": "PLoS Biology",
+  "title": "Interacting Adaptive Processes with Different Timescales Underlie Short-Term Motor Learning",
+  "year": 2006
+ },
+ "10.1371/journal.pbio.0050214": {
+  "authors": [
+   "Dupret",
+   "Fabre",
+   "Döbrössy",
+   "et al."
+  ],
+  "journal": "PLoS Biology",
+  "title": "Spatial Learning Depends on Both the Addition and Removal of New Hippocampal Neurons",
+  "year": 2007
+ },
+ "10.1371/journal.pbio.0060260": {
+  "authors": [
+   "Tripodi",
+   "Evers",
+   "Mauss",
+   "et al."
+  ],
+  "journal": "PLoS Biology",
+  "title": "Structural Homeostasis: Compensatory Adjustments of Dendritic Arbor Geometry in Response to Variations of Synaptic Input",
+  "year": 2008
+ },
+ "10.1371/journal.pcbi.1011746": {
+  "authors": [
+   "Davis",
+   "Mongeau"
+  ],
+  "journal": "PLOS Computational Biology",
+  "title": "The influence of saccades on yaw gaze stabilization in fly flight",
+  "year": 2023
+ },
+ "10.1523/jneurosci.0340-13.2013": {
+  "authors": [
+   "Haikala",
+   "Joesch",
+   "Borst",
+   "et al."
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Optogenetic Control of Fly Optomotor Responses",
+  "year": 2013
+ },
+ "10.1523/jneurosci.0564-15.2015": {
+  "authors": [
+   "Del Rio-Bermudez",
+   "Sokoloff",
+   "Blumberg"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Sensorimotor Processing in the Newborn Rat Red Nucleus during Active Sleep",
+  "year": 2015
+ },
+ "10.1523/jneurosci.10-02-00403.1990": {
+  "authors": [
+   "Kimura",
+   "Truman"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Postmetamorphic cell death in the nervous and muscular systems of Drosophila melanogaster",
+  "year": 1990
+ },
+ "10.1523/jneurosci.1431-19.2019": {
+  "authors": [
+   "Lancer",
+   "Evans",
+   "Fabian",
+   "et al."
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "A Target-Detecting Visual Neuron in the Dragonfly Locks on to Selectively Attended Targets",
+  "year": 2019
+ },
+ "10.1523/jneurosci.16-16-05225.1996": {
+  "authors": [
+   "Fayyazuddin",
+   "Dickinson"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Haltere Afferents Provide Direct, Electrotonic Input to a Steering Motor Neuron in the Blowfly,Calliphora",
+  "year": 1996
+ },
+ "10.1523/jneurosci.1741-04.2004": {
+  "authors": [
+   "Kojima",
+   "Iwamoto",
+   "Yoshida"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Memory of Learning Facilitates Saccadic Adaptation in the Monkey",
+  "year": 2004
+ },
+ "10.1523/jneurosci.2282-04.2004": {
+  "authors": [
+   "Mee",
+   "Pym",
+   "Moffat",
+   "et al."
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Regulation of Neuronal Excitability through Pumilio-Dependent Control of a Sodium Channel Gene",
+  "year": 2004
+ },
+ "10.1523/jneurosci.3277-09.2009": {
+  "authors": [
+   "McLean",
+   "Fetcho"
+  ],
+  "journal": "The Journal of Neuroscience",
+  "title": "Spinal Interneurons Differentiate Sequentially from Those Driving the Fastest Swimming Movements in Larval Zebrafish to Those Driving the Slowest Ones",
+  "year": 2009
+ },
+ "10.1523/jneurosci.4284-09.2010": {
+  "authors": [
+   "Legenstein",
+   "Chase",
+   "Schwartz",
+   "et al."
+  ],
+  "journal": "Journal of Neuroscience",
+  "title": "A Reward-Modulated Hebbian Learning Rule Can Explain Experimentally Observed Network Reorganization in a Brain Control Task",
+  "year": 2010
+ },
+ "10.3389/fnbeh.2017.00008": {
+  "authors": [
+   "Kakaria",
+   "de Bivort"
+  ],
+  "journal": "Frontiers in Behavioral Neuroscience",
+  "title": "Ring Attractor Dynamics Emerge from a Spiking Model of the Entire Protocerebral Bridge",
+  "year": 2017
+ },
+ "10.4161/fly.28000": {
+  "authors": [
+   "Siju",
+   "Bräcker",
+   "Grunwald Kadow"
+  ],
+  "journal": "Fly",
+  "title": "Neural mechanisms of context-dependent processing of CO 2 avoidance behavior in fruit flies",
+  "year": 2014
+ },
+ "10.64898/2026.03.13.711751": {
+  "authors": [
+   "Ito",
+   "Haufler",
+   "Fraile",
+   "et al."
+  ],
+  "journal": "bioRxiv",
+  "title": "Deep-learning-assisted simulation of a cortical circuit: integrating anatomy, physiology and function",
+  "year": 2026
+ },
+ "10.7554/elife.14009": {
+  "authors": [
+   "Vogt",
+   "Aso",
+   "Hige",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Direct neural pathways convey distinct visual information to Drosophila mushroom bodies",
+  "year": 2016
+ },
+ "10.7554/elife.21022": {
+  "authors": [
+   "Wu",
+   "Nern",
+   "Williamson",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Visual projection neurons in the Drosophila lobula link feature detection to distinct behavioral programs",
+  "year": 2016
+ },
+ "10.7554/elife.46348": {
+  "authors": [
+   "Chen",
+   "Essner",
+   "Kosar",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Sustained NPY signaling enables AgRP neurons to drive feeding",
+  "year": 2019
+ },
+ "10.7554/elife.47889": {
+  "authors": [
+   "Smith",
+   "Sümbül",
+   "Graybuck",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Single-cell transcriptomic evidence for dense intracortical neuropeptide networks",
+  "year": 2019
+ },
+ "10.7554/elife.53103": {
+  "authors": [
+   "Huang",
+   "Song",
+   "Su",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "High-fat diet enhances starvation-induced hyperactivity via sensitizing hunger-sensing neurons in Drosophila",
+  "year": 2020
+ },
+ "10.7554/elife.56954": {
+  "authors": [
+   "Amin",
+   "Apostolopoulou",
+   "Suárez-Grimalt",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Localized inhibition in the Drosophila mushroom body",
+  "year": 2020
+ },
+ "10.7554/elife.62576": {
+  "authors": [
+   "Li",
+   "Lindsey",
+   "Marin",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "The connectome of the adult Drosophila mushroom body provides insights into function",
+  "year": 2020
+ },
+ "10.7554/elife.67510": {
+  "authors": [
+   "Mark",
+   "Lai",
+   "Zarin",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "A developmental framework linking neurogenesis and circuit formation in the Drosophila CNS",
+  "year": 2021
+ },
+ "10.7554/elife.85756": {
+  "authors": [
+   "Aso",
+   "Yamada",
+   "Bushey",
+   "et al."
+  ],
+  "journal": "eLife",
+  "title": "Neural circuit mechanisms for transforming learned olfactory valences into wind-oriented movement",
+  "year": 2023
+ }
+}

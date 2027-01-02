@@ -1,0 +1,20 @@
+SEIZURE, read 0.5 s: cells 1.0 fed seed 0 | inside cells kept 52380 of 52380 | cells firing over 5 Hz, median of the tests 8499 | turns kept: away 5 of 8, towards 2 of 2 | LPLC2 -1.49 -2.61 LPLC1 +0.11 +0.73 LC4 -0.04 -0.28 LC6 -0.77 -1.22 LC16 -0.14 +0.09 LC15 -0.78 -1.08 LC22 -0.70 -1.37 LC12 -0.41 -0.25 LC10a +1.54 +3.97 LC10d +1.43 +2.21
+   16 s
+failed (code 1): cells 1. fedin
+   4 s
+failed (code 1): cells .5 fedin
+   5 s
+failed (code 1): cells .5 fedei
+   5 s
+failed (code 1): lump .5 fedin
+   5 s
+failed (code 1): lump .5 fedei
+   5 s
+failed (code 1): contacts .5 fedei
+   4 s
+failed (code 1): lump .1 fedin
+   4 s
+failed (code 1): lump .1 fedei
+   5 s
+failed (code 1): cells .25 fedei
+   6 s

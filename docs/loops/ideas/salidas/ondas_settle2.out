@@ -1,0 +1,6 @@
+started 09:32
+85579 cells of the optic and visual projection classes, 8359300 pairs in contact; 3565 lamina cells with a line of sight, 234 LC10a cells | 2 s
+round 10: mean rate within a factor 2 of 0.1: all 0.57, LC10a 0.06 | spread of what it hears within a factor 2: all 0.84, LC10a 0.72 | LC10a rate: mean 0.03, spread over waves 0.014 | still moving at the last step (mean change of rate over mean rate): all 0.228, LC10a 0.297 | 21 s
+round 20: mean rate within a factor 2 of 0.1: all 0.49, LC10a 0.12 | spread of what it hears within a factor 2: all 0.77, LC10a 0.78 | LC10a rate: mean 0.06, spread over waves 0.029 | still moving at the last step (mean change of rate over mean rate): all 0.232, LC10a 0.267 | 40 s
+   41 s
+09:33

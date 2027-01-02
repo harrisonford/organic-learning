@@ -1,0 +1,5 @@
+2 | 150 bursts, noise 2 times the echo | 0.47 | 0.54
+2 | 600 bursts, noise 2 times the echo | 0.70 | 0.35
+2 | 2400 bursts, noise 2 times the echo | 0.82 | 0.27
+2 | 600 bursts, noise 0 times the echo | 0.68 | 0.33
+exit 0

@@ -1,0 +1,16 @@
+L151         | opposite pull on the first pull's      | cord 21: 580 moved, share 0.35 (x13), slope -0.52 · cord 22: 772 moved, share 0.43 (x12), slope +0.01 · cord 23: 831 moved, share 0.41 (x10), slope +0.10
+L151         | rest with no pull on the first pull's  | cord 21: 580 moved, share 0.32 (x12), slope -0.13 · cord 22: 772 moved, share 0.44 (x12), slope +0.16 · cord 23: 831 moved, share 0.53 (x14), slope +0.06
+L153 change  | opposite pull on the first pull's      | cord 21: 347 moved, share 0.26 (x16), slope -1.08 · cord 22: 350 moved, share 0.24 (x15), slope -0.26 · cord 23: 150 moved, share 0.11 (x16), slope -0.41
+L153 change  | rest with no pull on the first pull's  | cord 21: 347 moved, share 0.14 (x9), slope +0.04 · cord 22: 350 moved, share 0.38 (x23), slope -0.01 · cord 23: 150 moved, share 0.16 (x22), slope -0.07
+L153 same    | stage 2 on stage 1's                   | cord 21: 347 moved, share 0.26 (x16), slope +0.06 · cord 22: 350 moved, share 0.21 (x13), slope -0.03 · cord 23: 150 moved, share 0.15 (x21), slope -0.28
+L153 same    | stage 3 on stage 2's                   | cord 21: 0 moved, share nan (xnan), slope +nan · cord 22: 0 moved, share nan (xnan), slope +nan · cord 23: 1 moved, share 0.00 (x27), slope -0.75
+L153 same    | stage 4 on stage 3's                   | cord 21: 0 moved, share nan (xnan), slope +nan · cord 22: 37 moved, share 0.06 (x32), slope +0.09 · cord 23: 64 moved, share 0.07 (x24), slope +0.05
+L151: 1. the opposite pull lands on the first pull's synapses (5 times their share or more), in 3 of 3: 3 -> met
+L151: 2. and puts them back (slope -0.3 or below), in 2 of 3: 1 -> failed
+L151: 3. the rest with no pull puts them back (slope -0.3 or below), in 2 of 3: 0 -> failed
+L151: what kills 'one wire for the body': under twice their share in 2 of 3: 0 -> not met
+L153 change: 1. the opposite pull lands on the first pull's synapses (5 times their share or more), in 3 of 3: 3 -> met
+L153 change: 2. and puts them back (slope -0.3 or below), in 2 of 3: 2 -> met
+L153 change: 3. the rest with no pull puts them back (slope -0.3 or below), in 2 of 3: 0 -> failed
+L153 change: what kills 'one wire for the body': under twice their share in 2 of 3: 0 -> not met
+L153 same: 4. each stage puts back what the stage before moved (slope -0.3 or below), in 6 of 9: 1 -> failed

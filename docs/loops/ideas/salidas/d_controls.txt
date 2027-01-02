@@ -1,0 +1,8 @@
+controls: share of 40 pairs that come near | distance left
+  B with its own sense                                       1.00 | 0.00
+  sewn by the same twitches                                  0.30 | 2.04
+  both signs allowed                                         0.20 | 2.08
+  halves that remember different twitches                    0.03 | 5.92
+  random seam, same sizes                                    0.00 | 7.12
+  no twitches: the world moves, the body lies still          0.53 | 0.15
+exit 0
