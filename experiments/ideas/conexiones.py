@@ -1,6 +1,6 @@
 """H17: a hole may sit in a connection and not in a cell. Map only, no spikes. Every connection between two cell types is compared with its mirror:
 what type P makes onto type Q on the left against the same on the right (and left-to-right against right-to-left).
-Only types with the same number of cells a side, and connections with 200 contacts or more on the larger side.
+Only types whose number of cells differs by a tenth at most between the sides, and connections with 200 contacts or more on the larger side.
 Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB."""
 import numpy as np
 import pandas as pd
@@ -16,7 +16,7 @@ types, side = fly.type.astype(str), fly.side.astype(str)
 name, inv = np.unique(types, return_inverse=True)
 L, R = side == "left", side == "right"
 nL, nR = np.bincount(inv, L, len(name)), np.bincount(inv, R, len(name))
-ok = (nL == nR) & (nL > 0) & ~np.isin(name, ("", "nan"))
+ok = (np.abs(nL - nR) <= .1 * np.maximum(nL, nR)) & (nL > 0) & (nR > 0) & ~np.isin(name, ("", "nan"))       # KCg-d has 147 and 148 cells: "the same number" left it out
 k = len(name)
 grp = np.where(L, inv, np.where(R, inv + k, -1))                           # type on the left, type on the right
 use = (grp >= 0) & ok[inv]
@@ -31,7 +31,7 @@ b = np.asarray(D[mirror(G.row), mirror(G.col)]).ravel()
 first = (G.row < k)                                                        # count each connection once: the one that leaves the left side
 big = first & (np.maximum(a, b) >= LEAST)
 lop = np.abs(np.log2((a + 1) / (b + 1)))
-print(f"{int(ok.sum())} types with the same number of cells a side; {int(big.sum())} connections with {LEAST} contacts or more on the larger side")
+print(f"{int(ok.sum())} types with about the same number of cells a side (a tenth at most apart); {int(big.sum())} connections with {LEAST} contacts or more on the larger side")
 q = np.percentile(lop[big], [50, 90, 99])
 print(f"the larger side over the smaller: median x{2 ** q[0]:.2f}, 90% under x{2 ** q[1]:.2f}, 99% under x{2 ** q[2]:.2f}; over x2: {int((lop[big] > 1).sum())}, over x3: {int((lop[big] > np.log2(3)).sum())}")
 thin_pre, thin_post = np.where(a < b, G.row, mirror(G.row)), np.where(a < b, G.col, mirror(G.col))
