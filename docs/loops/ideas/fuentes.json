@@ -278,6 +278,15 @@
   "title": "Homeostatic Matching and Nonlinear Amplification at Identified Central Synapses",
   "year": 2008
  },
+ "10.1016/j.neuron.2013.11.030": {
+  "authors": [
+   "Urbanczik",
+   "Senn"
+  ],
+  "journal": "Neuron",
+  "title": "Learning by the Dendritic Prediction of Somatic Spiking",
+  "year": 2014
+ },
  "10.1016/j.neuron.2016.03.014": {
   "authors": [
    "Filosa",
@@ -953,6 +962,15 @@
   "title": "The songbird basal ganglia connectome",
   "year": 2025
  },
+ "10.1103/physrevlett.97.048104": {
+  "authors": [
+   "Fiete",
+   "Seung"
+  ],
+  "journal": "Physical Review Letters",
+  "title": "Gradient Learning in Spiking Neural Networks by Dynamic Perturbation of Conductances",
+  "year": 2006
+ },
  "10.1126/science.1069434": {
   "authors": [
    "Brembs",
@@ -1022,6 +1040,16 @@
   "journal": "Annual Review of Neuroscience",
   "title": "Plasticity in the Vestibulo-Ocular Reflex: A New Hypothesis",
   "year": 1981
+ },
+ "10.1152/jn.01311.2006": {
+  "authors": [
+   "Fiete",
+   "Fee",
+   "Seung"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "Model of Birdsong Learning Based on Gradient Estimation by Dynamic Perturbation of Neural Conductances",
+  "year": 2007
  },
  "10.1152/jn.1983.49.5.1285": {
   "authors": [
@@ -1162,6 +1190,17 @@
   "journal": "The Journal of Neuroscience",
   "title": "Spinal Interneurons Differentiate Sequentially from Those Driving the Fastest Swimming Movements in Larval Zebrafish to Those Driving the Slowest Ones",
   "year": 2009
+ },
+ "10.1523/jneurosci.4284-09.2010": {
+  "authors": [
+   "Legenstein",
+   "Chase",
+   "Schwartz",
+   "et al."
+  ],
+  "journal": "Journal of Neuroscience",
+  "title": "A Reward-Modulated Hebbian Learning Rule Can Explain Experimentally Observed Network Reorganization in a Brain Control Task",
+  "year": 2010
  },
  "10.3389/fnbeh.2017.00008": {
   "authors": [
