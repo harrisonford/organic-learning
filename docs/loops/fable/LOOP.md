@@ -93,6 +93,7 @@ una tarea a la vez. No parte en los tres minutos antes de :00 y :30, cuando Astr
 | [F54](F54.md) | Lo de F52 con semillas nuevas (101 a 107): 21 vidas desde el nacimiento con el ojo a la mitad, como siempre y al doble | cinco de cinco. **Lo de F52 se repite en semillas nuevas.** Comidas en lugares nuevos: criados con la mitad 134, con el ojo de siempre 84, con el doble 32; el empuje del hambre se ordena igual en 7 de 7; seguir saciado, doble 7 de 7 y mitad 0 de 7 |
 | [F55](F55.md) | El auto criado con poco ojo (la mitad desde el nacimiento): ¿cambia el signo de lo que el ojo pide a la tracción? | dos de cuatro. Parte de lo del auto era la competencia de F52: criado con medio ojo, el pedido de retroceder cae 4 a 9 veces y el auto llega a la presa y a veces come (0 · 5 · 1 en lugares nuevos; antes 0 · 0 · 0). El signo no cambia y no alcanza para cazador |
 | [F56](F56.md) | Lo de F53 (el orden en que llegan los sentidos) con semillas nuevas, 101 a 107 | predicción escrita, corriendo |
+| [F57](F57.md) | La perilla de la mosca: lo que dice `AOTU019` (el camino fino del ojo al giro) por 3, en vez del ojo entero al doble. ¿Sigue saciado el mejor cazador sin dejar de cazar? | predicción escrita, en cola |
 
 F02 no existe: el cuerpo que cambia a mitad de la vida entró en F03.
 
