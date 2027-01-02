@@ -1,7 +1,7 @@
 """H30, second count: is a second body written on the wire of the first? The plasticity line's saved steering synapses (L151: pull, none, opposite, none;
 L153 `change`: the same with things and prizes; L153 `same`: the same pull four times). No brain is run: only the saved multipliers are read.
 
-    python cable.py LAZO_OUT [sizes]      python cable.py fake
+    python cable.py LAZO_OUT [sizes]      python cable.py L156_FOLDER again      python cable.py fake
 """
 import sys
 from pathlib import Path
@@ -67,6 +67,21 @@ def sizes(out):
             print(f"L153 {arm} cord {c}: net per stage {f(np.abs(d).sum(1))} | moved: {(np.abs(d) >= LEAST).sum(1)} | path inside the stage {f(path)} | from birth at the end {np.abs(s[-1, -1] - 1).sum():.1f}")
 
 
+def again(lives):
+    """L156 (the plasticity line's savings test). lives: {cord: (states of `back`: pull, opposite, the first pull again; states of `new`: none, opposite, that pull for the first time)}.
+    Over the synapses the first pull moved in `back`: does going back re-do what was written the first time, and is the same pull written the same way by a life that never knew it?"""
+    got = {}
+    for c, (back, new) in lives.items():
+        b, n = stages(back), stages(new)
+        got[c] = wire(b[0], b[2]), wire(b[0], n[2]), wire(b[0], b[1])
+        print(f"cord {c}: the first pull moved {got[c][0][3]} | going back: share {got[c][0][0]:.2f} (x{got[c][0][1]:.0f}), slope {got[c][0][2]:+.2f}"
+              f" | the same pull, never lived: share {got[c][1][0]:.2f} (x{got[c][1][1]:.0f}), slope {got[c][1][2]:+.2f} | the opposite pull in between: slope {got[c][2][2]:+.2f}")
+    x, y = sum(g[0][2] >= .3 for g in got.values()), sum(g[1][2] >= .3 for g in got.values())
+    print(f"4. going back re-does what the first time wrote (slope +0.3 or more), in 2 of 3: {x} -> {'met' if x >= 2 else 'failed'}")
+    print(f"5. a life that never knew the pull writes it the same way (slope +0.3 or more), in 2 of 3: {y} -> {'met' if y >= 2 else 'failed'}")
+    return got
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "fake":
         r = np.random.default_rng(0)
@@ -78,8 +93,14 @@ if __name__ == "__main__":
         assert np.allclose(got["L151", 0, 2][1][:3], (1, 20, -1)), got["L151", 0, 2]
         assert np.allclose(got["L153 change", 0, 2][1][:3], (0, 0, 0)), got["L153 change", 0, 2]
         assert np.allclose(got["L153 same", 1, 2][1][:3], (1, 20, -1))
+        one = np.ones(1000)
+        got = again({1: (np.cumsum([one, a, -a, a], 0), np.cumsum([one, 0 * a, other, other], 0))})
+        assert np.allclose(got[1][0][:3], (1, 20, 1)) and np.allclose(got[1][1][:3], (0, 0, 0)) and np.isclose(got[1][2][2], -1), got
         sys.exit(print("fake: as expected"))
     out = Path(sys.argv[1])
+    if "again" in sys.argv:                                       # python cable.py FOLDER_WITH_back_AND_new again
+        ends = lambda arm, c: np.vstack([np.ones((1, 21136)), np.load(out / f"{arm}_{c}.npz")["steer"][:, -1]])
+        sys.exit(again({c: (ends("back", c), ends("new", c)) for c in (21, 22, 23)}) and None)
     if "sizes" in sys.argv:
         sys.exit(sizes(out))
     l151 = {c: np.load(out / "l151" / f"{c}.npz")["steer"] for c in (21, 22, 23)}
