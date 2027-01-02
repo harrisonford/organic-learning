@@ -218,3 +218,14 @@ Leído el 1 de enero de 2027, los resúmenes, según PubMed. Para [F30](F30.md).
 |---|---|---|---|
 | Yagishita y otros 2014, Science ([doi](https://doi.org/10.1126/science.1255514)) **[R]** | "dopamine promoted spine enlargement only during a narrow time window (0.3 to 2 seconds) after the glutamatergic inputs" | El rango de las memorias largas de F30 (hasta 1,6 s): una sinapsis puede guardar por ese tiempo la marca de lo que hizo | Estriado de ratón, y la señal tardía es dopamina. En el cordón de F30 lo que llega tarde es lo que cambió en las células descendentes, no una recompensa |
 | Thornton y McAuliffe 2006, Science ([doi](https://doi.org/10.1126/science.1128727)) **[R]** | Los suricatos adultos "alter their prey-provisioning methods as pups grow older", y así las crías aprenden a manejar presas | El destete de F30: la presa se trae cerca primero y después más lejos, por edad | Lo que cambia en el suricato es cuán entera y viva llega la presa, no la distancia. Tomo solo la idea de graduar por edad; las distancias son mías |
+
+## Lo que hace una mosca con cosas quietas y con el campo que se mueve
+
+Leído el 1 de enero de 2027, los resúmenes, según PubMed. Para [F31](F31.md) y [F33](F33.md).
+
+| Fuente | Qué muestra | Dónde se usa | Hasta dónde llega |
+|---|---|---|---|
+| Strauss y Pichler 1998, J Comp Physiol A ([doi](https://doi.org/10.1007/s003590050190)) **[R]** | "a fly walks persistently back and forth between two inaccessible landmarks" | En F31, tres cordones van y vienen entre dos postes oscuros. Observación, mirada después | En la mosca las marcas no se alcanzan; en el robot los postes se alcanzan y se atraviesan. Un solo sorteo de postes |
+| Busch, Borst y Mauss 2018, Curr Biol ([doi](https://doi.org/10.1016/j.cub.2018.11.010)) **[R]** | Las HS "respond with depolarization to front-to-back motion and hyperpolarization to the opposite direction"; en la mosca que camina "de- and hyperpolarization evoke opposite turning behavior"; en los dos lados a la vez, "a negative effect ... on walking velocity" | Las predicciones de F33: encender las HS de un lado, y de los dos | El sentido del giro no está en el resumen; lo deduje yo y lo digo en F33 |
+| Haikala, Joesch, Borst y Mauss 2013, J Neurosci ([doi](https://doi.org/10.1523/JNEUROSCI.0340-13.2013)) **[R]** | Encender las HS "elicits robust yaw head movements and yaw turning responses in fixed and tethered flying flies" | F33 | Mosca en vuelo sujeto; las HS son células de potencial graduado y el modelo las hace disparar |
+

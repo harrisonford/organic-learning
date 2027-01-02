@@ -36,6 +36,18 @@ if __name__ == "__main__":
         g = [(rows[s]["gris"][0]["meals"], rows[s][name][0]["meals"]) for s in HUNTERS if s in rows and "gris" in rows[s] and name in rows[s]]
         if g:
             print(f"{name:7s} of {len(g)} hunters: eats a third or less of its grey-room meals in {sum(3 * b <= a for a, b in g)}, half or more in {sum(2 * b >= a for a, b in g)}")
+    print("looked at afterwards, in the room with posts: the posts each cord comes within 0.3 m of, in order | how many of its moves from one post to another go back to the one before | longest stay")
+    for p in sorted((OUT / f"f31_r{ROOMS['postes']}").glob("*.npz")):
+        pos = np.load(p)["pos"]
+        d = np.hypot(pos[:, None, 0] - AT[None, :, 0], pos[:, None, 1] - AT[None, :, 1])
+        k, by = d.argmin(1), d.min(1) < NEAR
+        seq = []
+        for i in np.flatnonzero(by):
+            if not seq or seq[-1] != k[i]:
+                seq.append(int(k[i]))
+        stay = np.diff(np.flatnonzero(np.diff(np.r_[0, by.astype(int), 0])).reshape(-1, 2), axis=1).ravel() * .02
+        back = sum(a == c for a, c in zip(seq, seq[2:]))
+        print(f"{p.stem.split('_')[2]:>3s} | {' '.join(map(str, seq)) or '-'} | {back} of {max(len(seq) - 2, 0)} | {stay.max() if len(stay) else 0:.0f} s")
     g = [(rows[s]["gris"][1], rows[s]["postes"][1]) for s in HUNTERS if s in rows and "gris" in rows[s] and "postes" in rows[s]]
     if g:
         print(f"near a post at least twice its grey-room track: {sum(b >= 2 * a and b > 0 for a, b in g)} of {len(g)}")
