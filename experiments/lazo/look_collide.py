@@ -6,7 +6,7 @@ B          thing B, never prized
 B-27       thing B with what its Kenyon cells say to MBON27 (away) cut by hand: what a prized thing is after learning
 B-toward   thing B with what they say to MBON32 and MBON35 (toward) cut
 B-all      thing B with what they say to every output cell of the learning centre cut: the Kenyon cells fire and no output cell hears them
-Read: the share of the last 6 s with the dot within 20 deg of the front, where it ends, and the Hz of the steering cells the cord reads, left and right.
+Read: the share of the last 6 s with the dot within 20 deg of the front, where the robot holds it (median and sd of those 6 s), and the Hz of the steering cells the cord reads, left and right.
 python -m experiments.lazo.look_collide FOLDER_OF_F03_LIVES [cords]"""
 import multiprocessing as mp
 import os
@@ -72,13 +72,14 @@ def life(seed):
 
 
 def show(seed, pull, err, hz, what, cells):
-    front, ends = (np.abs(err[..., steps(2.):]) < NEAR).mean(-1), err[..., -steps(1.):].mean(-1)
+    last = err[..., steps(2.):]
+    front, mid, sd = (np.abs(last) < NEAR).mean(-1), np.median(last, -1), last.std(-1)
     print(f"cord {seed}, pull {pull:+.0f} deg/s. Cells the cord reads, left/right: " + ", ".join(f"{t} {cells[2 * i]}/{cells[2 * i + 1]}" for i, t in enumerate(READ)))
     for j, name in enumerate(("newborn steering", "learned steering")):
         for k, w in enumerate(what):
             for x, tag in enumerate(("no pull", "pulled ")):
                 rates = " ".join(f"{t} {hz[j, k, x, :, 2 * i].mean():.0f}/{hz[j, k, x, :, 2 * i + 1].mean():.0f}" for i, t in enumerate(READ))
-                print(f"  {name} | {w:<8} | {tag} | in front from the left/right {front[j, k, x, 0]:.2f}/{front[j, k, x, 1]:.2f} | ends {ends[j, k, x, 0]:+.0f}/{ends[j, k, x, 1]:+.0f} deg | Hz left/right: {rates}", flush=True)
+                print(f"  {name} | {w:<8} | {tag} | in front from the left/right {front[j, k, x, 0]:.2f}/{front[j, k, x, 1]:.2f} | where it holds the dot, deg (median of the last 6 s; + = to the left) {mid[j, k, x, 0]:+.0f}/{mid[j, k, x, 1]:+.0f}, sd {sd[j, k, x, 0]:.0f}/{sd[j, k, x, 1]:.0f} | Hz left/right: {rates}", flush=True)
 
 
 if __name__ == "__main__":
