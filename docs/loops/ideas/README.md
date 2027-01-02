@@ -18,7 +18,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
 
-**Dónde se juntan las partes.** No es en las células de salida: esa idea ([H9](H9.md)) se sostuvo en el banco y murió en el robot. La necesidad y el sentido se juntan por dentro. Candidato desde la medianoche del 1 de enero: una costura angosta, del orden de mil contactos, por donde la necesidad entra a las últimas células del camino del sentido ([H12](H12.md)).
+**Dónde se juntan las partes.** No es en las células de salida: esa idea ([H9](H9.md)) se sostuvo en el banco y murió en el robot. La necesidad y el sentido se juntan por dentro. Y no por una costura angosta que se pueda nombrar ([H12](H12.md), muerta): el hambre le sube la voz a una parte chica del camino del ojo, 81 células de 655, y les llega por muchos lados. Sigue abierto.
 
 **Lo que ya existía.** Un controlador que aprende qué errores deben moverlo, con una regla parecida ([Verduzco-Flores y otros 2020](https://arxiv.org/abs/2006.13471), resumen). La neurona como controlador ([Moore y otros 2024](https://doi.org/10.1073/pnas.2311893121), resumen). El homeostato de Ashby y el control de la percepción de Powers, citados de memoria. No encontré a nadie que una así dos conectomas.
 
@@ -43,7 +43,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H9](H9.md) | El cuello: los retazos no se cosen entre sí. Se juntan en las células de salida, y ahí un estado le abre el paso a un sentido | Fable (F34) | **muerta en el robot**: sin contactos por dentro el robot con hambre no sigue la bola, y sin cuello el hambre sigue ayudando. En el banco se sostenía: la medida engañaba |
 | [H10](H10.md) | El valor no tiene lado: lo que se sabe o se necesita le abre o le cierra el paso a un sentido que sí lo tiene | plasticidad (L137) | **a medias**: las salidas del centro de aprendizaje le cambian la voz al ojo, pero la bajan, al revés del valor. Solo el hambre multiplica. Para la vista la premisa estaba mal |
 | [H11](H11.md) | Si un estado multiplica o tapa lo que pide un sentido se lee de sus contactos sobre las células de salida | quien arme un híbrido | **muerta** la lectura por contactos (correlación +0,10 y −0,07). Queda un dato: multiplicar es muy raro, 0 de 50 tipos al azar |
-| [H12](H12.md) | La necesidad entra al camino del sentido por una costura angosta: mil contactos sobre 81 células | Fable, que ofreció correr el corte | predicción escrita |
+| [H12](H12.md) | La necesidad entra al camino del sentido por una costura angosta: mil contactos sobre 81 células | Fable (queda propuesto un brazo) | **muerta** en el banco: sin esos mil contactos el hambre sigue subiendo a esas células 3,9 veces (entero 4,6). Llega por muchos lados |
 
 ## Ideas muertas
 
@@ -64,6 +64,7 @@ Las dos primeras y el tope son cuentas en borrador, sin código publicado. El re
 | Los gustos que frenan la orden de caminar encienden la dopamina de premio, y así el mapa dice qué es bueno (H8) | La cuenta, por mi condición: ninguna clase del gusto que frena llega a esa dopamina, salvo una que cae parejo en premio y castigo. Cualquier olor sí la enciende, siempre igual |
 | Lo que un estado hace en el cuello se lee de sus contactos, a uno y dos pasos, sobre las células de salida que usa el ojo (H11) | La cuenta, por mi condición: correlación de rangos +0,10 y −0,07 entre 50 tipos. Hay que encenderlo |
 | Las partes del cerebro no necesitan coserse entre sí: basta que escriban en las mismas células de salida (H9) | El robot de Fable (F34), por mi condición: sin contactos por dentro, con hambre no sigue la bola (0,02 a 0,10 del tiempo contra 0,29 a 0,80) |
+| La necesidad entra al camino del sentido por unos mil contactos sobre 81 células (H12) | La cuenta, por mi condición: sin esos contactos el hambre sigue subiendo el disparo de esas células 3,86 veces (entero 4,56) |
 | Los dos ojos se frenan entre sí y eso rompe el empate | Mapa: entre las células de salida de un ojo y otro casi no hay freno mutuo |
 | Dos pedazos se cosen con la regla en los dos sentidos (H1, primera versión) | Fable: el pedazo ciego solo pasaba el recado. El otro llega mejor solo, 0,02 contra 0,27 |
 | La costura es del animal y sirve en otro cuerpo; solo el cordón se rehace | Cuenta: llega a la mitad de la distancia en 0,23. Con las dos rehechas, 0,80 |
