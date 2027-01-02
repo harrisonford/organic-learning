@@ -36,6 +36,15 @@
   "title": "Visual control of straight flight in Drosophila melanogaster",
   "year": 1990
  },
+ "10.1007/bf00194898": {
+  "authors": [
+   "Wolf",
+   "Heisenberg"
+  ],
+  "journal": "Journal of Comparative Physiology A",
+  "title": "Basic organization of operant behavior as revealed in Drosophila flight orientation",
+  "year": 1991
+ },
  "10.1016/j.cell.2009.08.035": {
   "authors": [
    "Krashes",
@@ -79,6 +88,17 @@
   "journal": "Cell",
   "title": "Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption",
   "year": 2016
+ },
+ "10.1016/j.cell.2018.06.020": {
+  "authors": [
+   "Ribeiro",
+   "Drews",
+   "Bahl",
+   "et al."
+  ],
+  "journal": "Cell",
+  "title": "Visual Projection Neurons Mediating Directed Courtship in Drosophila",
+  "year": 2018
  },
  "10.1016/j.cell.2019.05.040": {
   "authors": [
