@@ -14,7 +14,7 @@ Registro pedido por [REGISTRO.md](../REGISTRO.md). Lo arma `experiments/ideas/fu
 | `camino.py` | e11557f 2027-01-01 22:45 | e11557f 2027-01-01 22:45 | [H6](H6.md), [README](README.md) | no se guardó |
 | `centro_lado.py` | c3d86d5 2027-01-02 00:57 | c3d86d5 2027-01-02 00:57 | [H13](H13.md), [README](README.md) | [`centro_lado.out`](salidas/centro_lado.out) |
 | `compartidas.py` | 2baa512 2027-01-01 23:55 | 2baa512 2027-01-01 23:55 | [H12](H12.md), [README](README.md) | [`compartidas.out`](salidas/compartidas.out) [`compartidas_c.out`](salidas/compartidas_c.out) |
-| `completa.py` | sin commit aún | sin commit aún | [H43](H43.md), [README](README.md) | [`completa.out`](salidas/completa.out) [`completa_pred.json`](salidas/completa_pred.json) |
+| `completa.py` | ea9170e 2027-01-02 13:09 | ea9170e 2027-01-02 13:09 | [H43](H43.md), [README](README.md) | [`completa.out`](salidas/completa.out) [`completa_born.out`](salidas/completa_born.out) [`completa_pred.json`](salidas/completa_pred.json) |
 | `conexiones.py` | aa14057 2027-01-02 01:27 | 91f2fbe 2027-01-02 01:28 | [H17](H17.md), [README](README.md) | [`conexiones.out`](salidas/conexiones.out) [`conexiones_1.out`](salidas/conexiones_1.out) |
 | `convergen.py` | fa6af13 2027-01-01 14:44 | 14a6d49 2027-01-01 14:47 | [H5](H5.md) | [`convergen.out`](salidas/convergen.out) |
 | `cose.py` | f964644 2027-01-01 11:28 | b9dcffa 2027-01-01 11:53 | [README](README.md) | no se guardó |
