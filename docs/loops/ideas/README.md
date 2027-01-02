@@ -13,7 +13,7 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | Un cerebro con un cuerpo | la célula se conecta al motor cuya sacudida la calla | funciona en la mosca: línea de Fable, [PR 27](https://github.com/harrisonford/organic-learning/pull/27) |
 | Un cerebro con otro cerebro | la misma regla un piso más arriba: se sacuden las células del pedazo que ya maneja el cuerpo | [H1](H1.md), cuenta hecha, sin mosca |
 | Un cuerpo nuevo con sentidos que no ha usado | el cordón se cose con un sentido, y los demás llegan por las mismas células de salida | [H5](H5.md), funciona en la mosca: líneas de Fable y de plasticidad |
-| Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | [H2](H2.md), cuenta hecha, sin mosca |
+| Un cerebro con una tarea | una célula de necesidad que se calla al *acercarse* a lo que falta | [H2](H2.md), **funciona en la mosca**: línea de Fable, F19c a F23, con el hambre y el freno de comer que el cerebro ya trae |
 | Una necesidad con lo que la alivia | se sacude la puerta de lo que se mira, y la necesidad se queda con la que la calla | [H4](H4.md), cuenta hecha, sin mosca |
 
 **Por qué importa frente a sim2real.** Un controlador entrenado guarda *cómo* moverse, y eso vale para el cuerpo en que se entrenó. Aquí se hereda *qué molesta*, y el cómo lo encuentra cada cuerpo al sacudirse. En la cuenta, con 6 motores, el cordón hecho en el propio cuerpo recorre más de la mitad del camino en 0,97 de los cuerpos sorteados, y el traído de otro cuerpo en 0,00 a 0,10. Falta verlo en la mosca: los cuerpos sorteados de F04 lo prueban.
@@ -22,6 +22,8 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 
 **Lo que el conectoma no pone, hasta hoy.** Tres pruebas con un solo sentido, y en ninguna el cerebro supera al reflejo: seguir un punto ([PR 39](https://github.com/harrisonford/organic-learning/pull/39)), elegir entre dos ([L117](https://github.com/harrisonford/organic-learning/blob/loop/plasticidad/dos-puntos/docs/loops/plasticidad/L117.md)) y seguir uno con otro al lado ([F12](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F12.md)). Entonces quizás lo que pone no es la conducta, sino **lo que no se ha vivido**: se cose el cuerpo con un sentido, y los demás llegan cosidos porque ya convergían en las mismas células. La pregunta es de Fable, y hasta ahora la respuesta es sí, al girar y al retroceder ([H5](H5.md)). Dice qué tiene que traer un retazo para servir: no una conducta, sino varios sentidos que ya se encuentran.
 
+**Lo que sí pone, desde la tarde del 1 de enero.** Tres cosas que un reflejo no da, las tres medidas por Fable con un brazo sin cerebro: los sentidos no vividos ([H5](H5.md)); **qué es comida**, porque el gusto que frena la orden de caminar enseña a cazar y sin cerebro nadie caza ([F19e](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F19e.md), [F23](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F23.md)); y **cuándo perseguir**, porque sin cerebro el robot sigue siempre y con el cerebro de la mosca solo con hambre ([F26b](https://github.com/harrisonford/organic-learning/blob/loop/fable/huella/docs/loops/fable/F26b.md)). La línea de plasticidad agrega un lugar donde guardar qué es cada cosa, con el lado ya puesto (L134).
+
 **La advertencia que vale para todo esto.** Un conectoma de gusano hizo caminar a un cuerpo de mosca, porque una red entrenada entre ambos hacía todo el trabajo. Sus autores dicen que una red al azar habría servido igual ([Brunton y otros 2026](https://elifesciences.org/reviewed-preprints/111516)). Por eso cada idea de aquí lleva un control al azar y dice qué está dado.
 
 ## Ideas
@@ -29,12 +31,13 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | | Idea | Para quién | Estado |
 |---|---|---|---|
 | [H1](H1.md) | Coser de afuera hacia adentro: un cerebro se une a un cordón ajeno por las ráfagas de ese cordón | Fable, en su lista después de F09 y F10 | segunda versión; la mirada previa en la mosca pasó |
-| [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | propuesta; con un ojo que ve crecer necesita un freno, y la mosca tiene uno |
+| [H2](H2.md) | Una tarea es una queja que se calla al acercarse. El cuerpo se aprende una vez y las necesidades se enchufan | Fable, para el cuerpo libre; Astra, por el origen de la motivación | **funciona en el robot** (Fable, F19c a F23): aprenden a cazar 17 de 19 vidas con un gusto que frena la orden de caminar, y 3 de 22 con uno que no |
 | [H3](H3.md) | Elegir: la intención calla a un ojo, y la célula que escucha el frente sostiene la elección | Plasticidad | **cayó** en la mosca (L117) |
 | [H4](H4.md) | Qué calla a cada necesidad se aprende con la misma regla, sacudiendo la puerta de lo que se mira | quien tome H2 | propuesta; va después de H2 |
 | [H5](H5.md) | Lo que trae un retazo: sentidos que ya se encuentran en las mismas células de salida | Fable, F13 y F14 | **se sostiene** en dos ejes (girar y retroceder), con las células encendidas por programa; falta un objeto de verdad y un retazo de verdad |
-| [H6](H6.md) | Recortar la mosca: una célula que repone las entradas que perdió podría salvar un retazo incompleto | quien arme un híbrido; Fable, si la cuenta vale | predicciones escritas, sin correr |
-| [H7](H7.md) | Leer un retazo antes de coserlo: encender sus sentidos de un lado y buscar en qué discrepan izquierda y derecha | Fable, con las líneas que suben encendidas de un solo lado | primera cuenta: separa acercarse de huir en 51 de 54 pares, sin cordón; mi predicción sobre la puerta falló |
+| [H6](H6.md) | Recortar la mosca: una célula que repone las entradas que perdió podría salvar un retazo incompleto | quien arme un híbrido; Fable, si la cuenta vale | corrida: reponer arregla un mapa ralo y no uno al que le faltan pedazos; un bloque del 10 % bien puesto guarda 8 giros de 10 |
+| [H7](H7.md) | Leer un retazo antes de coserlo: encender sus sentidos de un lado y buscar en qué discrepan izquierda y derecha | Fable, con las líneas que suben encendidas de un solo lado | primera cuenta: separa acercarse de huir en 51 de 54 pares, sin cordón; mis dos predicciones sobre la puerta fallaron (con la vista y con las líneas del cuerpo). Un retazo trae varios ejes con lado, no uno |
+| [H8](H8.md) | Un solo maestro: el alivio que cose el cuerpo también marca qué es cada cosa. El mapa diría cuál dopamina es premio | plasticidad (L134) y Fable (F19 a F23) | predicción escrita, cuenta en curso |
 
 ## Ideas muertas
 
