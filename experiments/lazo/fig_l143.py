@@ -41,8 +41,8 @@ if __name__ == "__main__":
             print(f"thing A ahead, coming from the {side} side, {name}:", y.round(2).tolist(), "arrivals", [int((q["log"][(q["log"][:, 0] == 0) & (q["log"][:, 1] == 1 - 2 * k)][:, 2] > 0).sum()) for q in z])
         ax.set_xticks(range(2), ("At birth", "After a life of\n32 episodes"))
         ax.set_ylabel("Share of the time with the prized thing ahead")
-    axs[1].set_title("The prized thing, coming from the whole side:\nas the map is, learning that side alone makes it worse", loc="left", fontsize=10.5, color=INK, pad=46)
-    axs[2].set_title("Coming from the thin side: as the map is the robot\nnever arrives; repaired, it earns the prize and learns", loc="left", fontsize=10.5, color=INK, pad=46)
+    axs[1].set_title("Coming from the whole side: as the map is,\nlearning that side alone makes it worse", loc="left", fontsize=10.5, color=INK, pad=46)
+    axs[2].set_title("Coming from the thin side: as the map is,\nit never arrives; repaired, it learns", loc="left", fontsize=10.5, color=INK, pad=46)
     for k, ax in enumerate(axs):
         ax.set_facecolor(FACE), ax.grid(axis="y", color=GRID, lw=1), ax.set_axisbelow(True), ax.tick_params(length=0)
         ax.set_xlim(-.25, 1.25)
@@ -54,7 +54,7 @@ if __name__ == "__main__":
         else:
             ax.set_ylim(0, 140), ax.set_yticks(range(0, 141, 20))
     axs[0].legend(loc="lower left", bbox_to_anchor=(-.03, 1.0), frameon=False, fontsize=9, handlelength=2.6, labelcolor=INK, borderaxespad=0.)
-    fig.text(.05, .945, "One side of the fly's learning centre is thin in the map. Raised by hand, the robot earns its prize from both sides and learns", fontsize=12.5, fontweight="bold", color=INK)
+    fig.text(.05, .945, "One side of the fly's learning centre is thin in the map. Repaired by hand, the robot learns from both sides", fontsize=12.5, fontweight="bold", color=INK)
     fig.subplots_adjust(left=.05, right=.99, top=.72, bottom=.13, wspace=.27)
     fig.savefig(out, facecolor=FACE)
     print(out)

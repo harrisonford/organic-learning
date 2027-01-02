@@ -1,6 +1,7 @@
 """A look: can a thing reach the learning centre through the fly's own eye, one step before the Kenyon cells? The cells of the eye that bring most to the seeing Kenyon cells (KCg-d; look_eyeside.py)
 are fired by programme, one type and one side at a time, a second at 100 Hz, robot with nothing to see. How many Kenyon cells of each side answer (5 Hz or more), the Hz of the output cells of each side,
-and the deg the robot turns (+ = to the left). Then two groups of types as two "things": how many Kenyon cells they share.
+and the deg the robot turns (+ = to the left). Then two groups of types as two "things": how many Kenyon cells they share, and what those Kenyon cells do when the programme fires them
+directly at the rate given, as the plug of L136 fires its fifth.
 python -m experiments.lazo.look_channels FOLDER_OF_F03_LIVES [cord] [Hz]"""
 import os
 import sys
@@ -55,3 +56,10 @@ if __name__ == "__main__":
     for s in SIDES:
         x, y = lit[f"thing A {s}"], lit[f"thing B {s}"]
         print(f"on the {s}: thing A lights {len(x)} Kenyon cells, thing B {len(y)}, both {len(x & y)}")
+    own = {k: np.sort(list(v)) for k, v in lit.items() if k.startswith("thing")}
+    rng = np.random.default_rng(136 + seed)
+    fifth = {s: np.sort(rng.permutation(kc[side[kc] == s])[:round(.2 * (side[kc] == s).sum())]) for s in SIDES}       # thing A of L136, the plug so far
+    print("the Kenyon cells each thing lights through the eye, now fired by programme as the plug of L136 does (and that plug beside them), three times each:")
+    for name, cells in [(f"{k}, its own", v) for k, v in own.items()] + [(f"a fifth, {s}", fifth[s]) for s in SIDES]:
+        for _ in range(3):
+            look(name, cells)
