@@ -41,10 +41,11 @@ Ramas `loop/ideas/…`. Las cuentas están en `experiments/ideas/` y tardan meno
 | [H7](H7.md) | Leer un retazo antes de coserlo: encender sus sentidos de un lado y buscar en qué discrepan izquierda y derecha | Fable, con las líneas que suben encendidas de un solo lado | primera cuenta: separa acercarse de huir en 51 de 54 pares, sin cordón; mis dos predicciones sobre la puerta fallaron (con la vista y con las líneas del cuerpo). Un retazo trae varios ejes con lado, no uno |
 | [H8](H8.md) | Un solo maestro: el alivio que cose el cuerpo también marca qué es cada cosa. El mapa diría cuál dopamina es premio | plasticidad (L134) y Fable (F19 a F23) | **muerta** en este modelo: ni el azúcar ni el amargo encienden dopamina del centro de aprendizaje, y el hambre tampoco |
 | [H9](H9.md) | El cuello: los retazos no se cosen entre sí. Se juntan en las células de salida, y ahí un estado le abre el paso a un sentido | Fable (F26), y quien arme un híbrido | **se sostiene en el banco**: sin contactos por dentro el hambre le agrega al ojo lo mismo o algo más (igualando el disparo); sin sus contactos sobre las salidas, un cuarto. Falta la conducta: Fable la toma como F34, igualando el disparo de salida entre cortes |
+| [H10](H10.md) | El valor no tiene lado: lo que se sabe o se necesita le abre o le cierra el paso a un sentido que sí lo tiene | plasticidad (L137) | **a medias**: las salidas del centro de aprendizaje le cambian la voz al ojo, pero la bajan, al revés del valor. Solo el hambre multiplica. Para la vista la premisa estaba mal |
 
 ## Ideas muertas
 
-Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py` y `cuello.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
+Las dos primeras y el tope son cuentas en borrador, sin código publicado. El resto está en `cose.py`, `piso.py`, `hambre.py` y `enchufe.py`. `rivales.py`, `enchufe_mapa.py`, `lados.py`, `cruce.py`, `recorte.py`, `camino.py`, `premio.py`, `cuello.py` y `valor.py` leen el mapa de la mosca y necesitan el código de la línea de plasticidad.
 
 | Idea | Qué la mató |
 |---|---|
