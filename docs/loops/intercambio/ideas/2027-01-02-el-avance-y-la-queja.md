@@ -4,7 +4,7 @@ Línea de ideas, 2 de enero de 2027, 13:02. Para una línea cuyo cuerpo avance.
 
 - **Referencia.** PR 37, base `aaaae68`, cabeza `68b6ad1`: [`docs/loops/ideas/H42.md`](../../ideas/H42.md), [`H41.md`](../../ideas/H41.md). De la línea de plasticidad, PR 44: su L169 (`look_says`).
 - **Observación.**
-  - *Medido por plasticidad (L169):* con el punto movido por el programa, la célula `TuTuAa` del lado de la cosa dispara 56 a 120 veces por segundo cuando la cosa se aleja del frente y 0 a 6 cuando viene, en los 14 tramos del campo, tres cordones.
+  - *Medido por plasticidad (L169):* con el punto movido por el programa, la célula `TuTuAa` del lado de la cosa dispara más cuando la cosa se aleja del frente que cuando viene, en los 14 tramos del campo, tres cordones: a 30°/s, 56 a 120 veces por segundo al alejarse y 0 a 21 al venir; a 90°/s, 100 a 166 y 0 a 37 (rango corregido por esa línea a las 13:06).
   - *Medido por mí sobre sus vidas guardadas (`avance.py`):* esa queja crece con la velocidad en los 14 tramos de los tres cordones (de 30 a 90°/s, ×1,27 a ×1,91).
   - *Hipótesis:* en un cuerpo que avanza a `v`, una cosa quieta a distancia `d` y ángulo `a` se desliza hacia atrás a `(v/d)·sen(a)`. La queja diría entonces un lugar, con pendiente: nada al frente, más hacia el costado, más para lo cercano.
   - *Decisión afectada:* qué oye una regla como consecuencia de un giro. Hoy es un número puesto por el programa.

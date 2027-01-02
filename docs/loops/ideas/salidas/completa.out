@@ -1,0 +1,11 @@
+10 pairs of one cell a side with a road of 0.005 or more on both | the right twin is the weaker in 5
+  AOTU019          right over left road x0.63 -> the right one should end higher
+  AOTU026          right over left road x1.41 -> the left one should end higher
+  AOTU027          right over left road x1.37 -> the left one should end higher
+  AOTUv4B_P02      right over left road x1.18 -> the left one should end higher
+  AOTU015b         right over left road x0.86 -> the right one should end higher
+  AOTU012          right over left road x0.87 -> the right one should end higher
+  AOTUv3B_P01      right over left road x1.12 -> the left one should end higher
+  CB0359           right over left road x1.08 -> the left one should end higher
+  AOTU025          right over left road x0.98 -> the right one should end higher
+  AOTUv3B_P02      right over left road x0.99 -> the right one should end higher

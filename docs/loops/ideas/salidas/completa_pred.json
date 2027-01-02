@@ -1,0 +1,72 @@
+[
+ {
+  "type": "AOTU012",
+  "left": 48782,
+  "right": 53349,
+  "log_right_over_left": -0.1429,
+  "weaker": "right"
+ },
+ {
+  "type": "AOTU015b",
+  "left": 61760,
+  "right": 13490,
+  "log_right_over_left": -0.1491,
+  "weaker": "right"
+ },
+ {
+  "type": "AOTU019",
+  "left": 113343,
+  "right": 104857,
+  "log_right_over_left": -0.466,
+  "weaker": "right"
+ },
+ {
+  "type": "AOTU025",
+  "left": 127139,
+  "right": 25892,
+  "log_right_over_left": -0.0234,
+  "weaker": "right"
+ },
+ {
+  "type": "AOTU026",
+  "left": 40413,
+  "right": 91350,
+  "log_right_over_left": 0.3431,
+  "weaker": "left"
+ },
+ {
+  "type": "AOTU027",
+  "left": 78486,
+  "right": 9110,
+  "log_right_over_left": 0.3147,
+  "weaker": "left"
+ },
+ {
+  "type": "AOTUv3B_P01",
+  "left": 112424,
+  "right": 51521,
+  "log_right_over_left": 0.1177,
+  "weaker": "left"
+ },
+ {
+  "type": "AOTUv3B_P02",
+  "left": 65387,
+  "right": 108838,
+  "log_right_over_left": -0.0145,
+  "weaker": "right"
+ },
+ {
+  "type": "AOTUv4B_P02",
+  "left": 34633,
+  "right": 59082,
+  "log_right_over_left": 0.164,
+  "weaker": "left"
+ },
+ {
+  "type": "CB0359",
+  "left": 62226,
+  "right": 96223,
+  "log_right_over_left": 0.0802,
+  "weaker": "left"
+ }
+]
