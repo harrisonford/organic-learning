@@ -507,6 +507,14 @@
   "title": "Long-Lasting Increases in Intrinsic Excitability Triggered by Inhibition",
   "year": 2003
  },
+ "10.1016/s0896-6273(03)00761-x": {
+  "authors": [
+   "Seung"
+  ],
+  "journal": "Neuron",
+  "title": "Learning in Spiking Neural Networks by Reinforcement of Stochastic Synaptic Transmission",
+  "year": 2003
+ },
  "10.1016/s0960-9822(02)01141-7": {
   "authors": [
    "Schuster",
@@ -536,6 +544,16 @@
   "journal": "Nature",
   "title": "Activity-dependent scaling of quantal amplitude in neocortical neurons",
   "year": 1998
+ },
+ "10.1038/382252a0": {
+  "authors": [
+   "Brashers-Krug",
+   "Shadmehr",
+   "Bizzi"
+  ],
+  "journal": "Nature",
+  "title": "Consolidation in human motor memory",
+  "year": 1996
  },
  "10.1038/430983a": {
   "authors": [
@@ -974,6 +992,15 @@
   "title": "The neuron as a direct data-driven controller",
   "year": 2024
  },
+ "10.1073/pnas.91.22.10380": {
+  "authors": [
+   "Allen",
+   "Stevens"
+  ],
+  "journal": "Proceedings of the National Academy of Sciences",
+  "title": "An evaluation of causes for unreliability of synaptic transmission.",
+  "year": 1994
+ },
  "10.1086/393866": {
   "authors": [
    "Spinka",
@@ -1159,6 +1186,16 @@
   "journal": "Annual Review of Neuroscience",
   "title": "Plasticity in the Vestibulo-Ocular Reflex: A New Hypothesis",
   "year": 1981
+ },
+ "10.1152/jn.00773.2012": {
+  "authors": [
+   "Howard",
+   "Wolpert",
+   "Franklin"
+  ],
+  "journal": "Journal of Neurophysiology",
+  "title": "The effect of contextual cues on the encoding of motor memories",
+  "year": 2013
  },
  "10.1152/jn.01311.2006": {
   "authors": [
