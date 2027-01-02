@@ -74,6 +74,14 @@ def line(arm, tests, log, curve, kept):
             f"B {' > '.join(f'{k[1][0]:.2f}/{k[1][1]:.2f}' for k in kept)}")
 
 
+def where(arm, tests):
+    """where the robot holds what it sees, deg: the median of the last 6 s of each look, from the left/right (+ = to the left)"""
+    m = np.median(tests[..., round(2. / .02):], -1)               # stage x brain x pull x what x side
+    names = ("born", *(f"after {s}" for s in ARMS[arm]))
+    return "\n".join(f"    {bn}, {pn} | " + " > ".join(f"{n}: " + " ".join(f"{w} {m[i, j, k, q, 0]:+.0f}/{m[i, j, k, q, 1]:+.0f}" for q, w in enumerate(WHAT)) for i, n in enumerate(names))
+                     for j, bn in ((1, "searching brain"), (0, "no search")) for k, pn in enumerate(("no pull", "pulled")))
+
+
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
     t0, G["folder"] = time.time(), sys.argv[1]
@@ -84,6 +92,7 @@ if __name__ == "__main__":
                 if (OUT / f"{arm}_{s}.npz").exists():
                     q = np.load(OUT / f"{arm}_{s}.npz")
                     print(f"{arm:<12} cord {s} | {line(arm, q['tests'], q['log'], q['curve'], q['kept'])}")
+                    print(where(arm, q["tests"]))
         sys.exit()
     seconds, episodes = float(sys.argv[4]) if len(sys.argv) > 4 else LONG, int(sys.argv[5]) if len(sys.argv) > 5 else EPISODES
     if (seconds, episodes) != (LONG, EPISODES):
