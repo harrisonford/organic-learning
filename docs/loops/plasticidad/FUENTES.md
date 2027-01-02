@@ -7,7 +7,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 - **Cómo se leyó** sale de las palabras de la página: las que rodean la cita (250 letras a cada lado), si no su párrafo, y si no las líneas anteriores de su sección (hasta 12; ahí lo marca). Dice *texto completo*, *resumen*, *PubMed, sin decir cuánto* o *no lo dice*. "No lo dice" queda pendiente de cotejo: la página no permite saber cuánto se leyó. Las citas de otra línea que una página repite cuentan como cita de esa página.
 - El pasaje, la figura o la afirmación que se usó está en la página que cita, junto a la cita.
 
-119 fuentes en 75 páginas.
+119 fuentes en 76 páginas.
 
 | Fuente | Título y publicación | DOI | Citada desde | Cómo se leyó, y en qué páginas |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Kim y otros, 2015 | Cellular evidence for efference copy in Drosophila visuomotor processing. *Nature Neuroscience* | [10.1038/nn.4083](https://doi.org/10.1038/nn.4083) | 2026-12-31 | resumen: L20 |
 | Kim y otros, 2019 | Generation of stable heading representations in diverse visual scenes. *Nature* | [10.1038/s41586-019-1767-1](https://doi.org/10.1038/s41586-019-1767-1) | 2027-01-01 | PubMed, sin decir cuánto (lo dice su sección, no la cita): L119 |
 | Kojima y otros, 2004 | Memory of Learning Facilitates Saccadic Adaptation in the Monkey. *The Journal of Neuroscience* | [10.1523/JNEUROSCI.1741-04.2004](https://doi.org/10.1523/JNEUROSCI.1741-04.2004) | 2027-01-02 | PubMed, sin decir cuánto: L156 |
-| Legenstein y otros, 2010 | A Reward-Modulated Hebbian Learning Rule Can Explain Experimentally Observed Network Reorganization in a Brain Control Task. *Journal of Neuroscience* | [10.1523/JNEUROSCI.4284-09.2010](https://doi.org/10.1523/JNEUROSCI.4284-09.2010) | 2026-12-30 | resumen: L05 |
+| Legenstein y otros, 2010 | A Reward-Modulated Hebbian Learning Rule Can Explain Experimentally Observed Network Reorganization in a Brain Control Task. *Journal of Neuroscience* | [10.1523/JNEUROSCI.4284-09.2010](https://doi.org/10.1523/JNEUROSCI.4284-09.2010) | 2026-12-30 | resumen: L05, L166 |
 | Li y otros, 2020 | The connectome of the adult Drosophila mushroom body provides insights into function. *eLife* | [10.7554/eLife.62576](https://doi.org/10.7554/eLife.62576) | 2027-01-01 | resumen (lo dice su sección, no la cita): L134 |
 | Li y otros, 2020 | Visual Input into the Drosophila melanogaster Mushroom Body. *Cell Reports* | [10.1016/j.celrep.2020.108138](https://doi.org/10.1016/j.celrep.2020.108138) | 2027-01-02 | PubMed, sin decir cuánto: L150 |
 | Liessem y otros, 2026 | Control of walking direction by descending and dopaminergic neurons in Drosophila. *Current Biology* | [10.1016/j.cub.2026.06.045](https://doi.org/10.1016/j.cub.2026.06.045) | 2026-12-30 | PubMed, sin decir cuánto (lo dice su sección, no la cita): L08 |
