@@ -3,6 +3,7 @@ about 30 Hz with nothing to see (L88, L129). AOTU019 is a brake on the other sid
 AOTU019 says times 3 changed nothing (its F57). Here the newborn robot looks at a dot (8 s from 40 deg to a side, with the cord's pull and without it) with its steering cells settled at 30 Hz (as
 always), at 10 Hz and with no current of their own, each with the map as it is and with AOTU019 times 3.
 python -m experiments.lazo.look_own FOLDER_OF_F03_LIVES [cords]"""
+import gc
 import multiprocessing as mp
 import os
 import sys
@@ -43,6 +44,8 @@ def probe(seed):
                     out.append([r.step(s * START) for _ in range(steps(SECONDS))])
             kept[f"{rate:g} Hz x{gain:g}"] = np.reshape(out, (2, 2, -1))      # pull (the cord's, none) x side x step
         b.w[rows] = old
+        del p, b, r                                               # one brain at a time in memory
+        gc.collect()
     OUT.mkdir(parents=True, exist_ok=True)
     np.savez(OUT / f"{seed}.npz", pull=pull, **kept, **{f"rest {k}": v for k, v in rest.items()})
     return seed, pull, kept, rest
