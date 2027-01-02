@@ -6,6 +6,8 @@ the eye sees of a dot that wanders (most at the front). Three rules for the numb
     residual   its own is what it fired minus what its input asked for; what the input asks is a line the cell fits as it lives (what its dendrite predicts of its soma)
 Three bodies: useful (the gaze answers at once), late (it answers 0.3 s late), none (the gaze does not answer: the cell causes nothing).
     propio.py            the bench, 5 seeds of 600 s, a few seconds          propio.py fake
+    propio.py room       the second and last bench: a higher threshold and a stronger eye (THRESH 8, A 14), so that the number has room to help before the cell fires with no dot
+                         on its side, and the angle wraps at 180 deg, so that a gaze that lost the dot comes round to it
 Everything here is made up to see the logic of the rules; it says nothing of the fly.
 """
 import sys
@@ -18,6 +20,7 @@ RULES, BODIES = ("own", "fired", "residual"), ("useful", "late", "none")
 A, THRESH, SIZE, HOLD, TURN, LATE = 10., 4., 3., .2, 8., .3          # drive per unit seen, mV; threshold; fluctuation sd, mV, and how long it holds; deg/s per unit fired; the late body's delay
 RATE, TRACE, USUAL, CAP, FIT, BASE = .2, .3, 3., 10., 5., .2         # the rule's rate; its trace, s; the time of "usual", s; the limit, mV; the rates of the cell's fit of its own input (slope, floor)
 MOVED, QUIET = 2., 1.5                                               # mV: a number moved; a number stayed
+WRAP = False
 
 
 def live(seed, seconds=LONG, rate=RATE, fluct=SIZE):
@@ -38,7 +41,7 @@ def live(seed, seconds=LONG, rate=RATE, fluct=SIZE):
             xi = fluct * np.repeat(rng.standard_normal((1, len(BODIES), 2)), len(RULES), 0)      # the same draws for the three rules
         vel += -vel * DT + 40. * np.sqrt(2 * DT) * rng.standard_normal((1, len(BODIES)))         # the dot's speed wanders (sd 40 deg/s) and it is held loosely near the front
         dot += (vel - dot / 5.) * DT
-        e = dot - gaze
+        e = (dot - gaze + 180) % 360 - 180 if WRAP else dot - gaze
         seen = np.exp(-e ** 2 / (2 * 30. ** 2))
         hears = seen[..., None] * np.stack([1 / (1 + np.exp(e / 8.)), 1 / (1 + np.exp(-e / 8.))], -1)      # the left cell hears the dot at the left
         asked = A * hears - THRESH + lift
@@ -90,6 +93,8 @@ if __name__ == "__main__":
         made[:, 2, 2], made[:2, 0, 0] = -4, 0
         assert score(made) == {1: False, 2: False, 3: True, 4: True, "kill": True}, score(made)
         sys.exit(print("fake: as expected"))
+    if sys.argv[1:] == ["room"]:
+        THRESH, A, WRAP = 8., 14., True
     t0 = time.time()
     got = [live(s) for s in range(1, SEEDS + 1)]
     lifts, near, left = (np.array([g[j] for g in got]) for j in range(3))
@@ -97,6 +102,8 @@ if __name__ == "__main__":
     for r, rule in enumerate(RULES):
         for b, body in enumerate(BODIES):
             print(f"  {rule:<9} {body:<7} " + " · ".join(f"{x[r, b, 0]:+.1f}/{x[r, b, 1]:+.1f}" for x in lifts) + f" | {near[:, r, b].mean():.2f} | left unexplained by the cell's fit {left[:, r, b].mean():.2f}")
+    m = lifts.mean((0, -1))
+    print("  mean of the seeds and the two cells, mV: " + " | ".join(f"{rule} " + " ".join(f"{body} {m[r, b]:+.1f}" for b, body in enumerate(BODIES)) for r, rule in enumerate(RULES)))
     for k, ok in score(lifts).items():
         print(f"  {k}. {WORDS[k]}: {('reached' if ok else 'not reached') if k == 'kill' else ('met' if ok else 'fails')}")
     print(f"{time.time() - t0:.0f} s")

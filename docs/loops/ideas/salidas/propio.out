@@ -1,0 +1,16 @@
+5 seeds of 600 s | the number at the end, mV (left/right), seed by seed; then the share of the last third with the dot within 20 deg (mean of the seeds)
+  own       useful  -0.2/+1.9 · +0.7/+2.1 · +1.5/+1.8 · +0.1/-0.6 · +2.1/-0.5 | 0.34 | left unexplained by the cell's fit 0.64
+  own       late    -1.1/+0.6 · +0.2/+1.4 · -0.5/+0.6 · -1.9/-1.4 · -0.7/+0.8 | 0.05 | left unexplained by the cell's fit 0.83
+  own       none    +1.5/-4.4 · -2.3/-0.1 · -0.5/-0.1 · +1.0/-2.1 · -1.1/+1.4 | 0.19 | left unexplained by the cell's fit 0.55
+  fired     useful  +4.0/+3.3 · +5.7/+4.8 · +4.0/+4.8 · +5.0/+5.9 · +6.5/+5.7 | 0.00 | left unexplained by the cell's fit 0.98
+  fired     late    +5.9/+4.7 · +9.0/+9.9 · +5.4/+6.4 · +2.8/+2.2 · +2.8/+4.1 | 0.00 | left unexplained by the cell's fit 0.98
+  fired     none    +9.9/+10.0 · +9.9/+10.0 · +10.0/+10.0 · +10.0/+10.0 · +10.0/+10.0 | 0.19 | left unexplained by the cell's fit 0.56
+  residual  useful  -0.5/-1.0 · +0.2/-0.2 · -0.6/-0.4 · -0.1/-0.5 · +0.7/-0.5 | 0.28 | left unexplained by the cell's fit 0.57
+  residual  late    -0.6/-1.2 · -1.2/-0.9 · -1.0/-0.9 · -1.6/-1.1 · -0.7/-0.8 | 0.20 | left unexplained by the cell's fit 0.59
+  residual  none    +0.4/-1.1 · -0.3/-0.5 · -0.2/+0.0 · +0.1/-0.6 · -0.5/+0.0 | 0.19 | left unexplained by the cell's fit 0.53
+  1. where the cell causes nothing, fired moves the number and own and residual leave it: met
+  2. in the useful body own and residual raise both cells: fails
+  3. residual ends near own, in the useful body and in the late one: met
+  4. in the late body own and residual leave the number: met
+  kill. fired leaves the number where nothing is caused, or residual moves it there: not reached
+17 s
