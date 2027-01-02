@@ -63,7 +63,9 @@ def follow(job):
                      forward=round(float((go[:, 0] * np.cos(np.radians(r["gaze"][:-1])) + go[:, 1] * np.sin(np.radians(r["gaze"][:-1]))).sum()), 2),
                      near=round(float(near.mean()), 3))
     (OUT / j["name"]).mkdir(parents=True, exist_ok=True)
-    (OUT / j["name"] / f"{seed}_speed{j['speed']:g}_hz{j['hz']:g}_{j['state'] or 'none'}.json").write_text(json.dumps(j))
+    stem = OUT / j["name"] / f"{seed}_speed{j['speed']:g}_hz{j['hz']:g}_{j['state'] or 'none'}"
+    np.savez_compressed(f"{stem}.npz", bear=r["bear"].astype(np.float32), ask=r["ask"].astype(np.float32))      # the trace, for readings by bearing
+    stem.with_name(stem.name + ".json").write_text(json.dumps(j))
     return j
 
 
