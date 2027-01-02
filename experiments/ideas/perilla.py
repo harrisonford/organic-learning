@@ -89,6 +89,23 @@ if __name__ == "__main__":
     types, kind, side, sign = fly.type.astype(str), fly.kind.astype(str), fly.side.astype(str), fly.sign()
     out = np.flatnonzero(kind == "descending")
     sides = [s for s in ("left", "right") if (side == s).any()]
+    if sys.argv[1:2] == ["who"]:                                 # after the fact: where named middle cells stand in one type's path.   perilla.py who LC10a AOTU019 AOTU025
+        inv = 1 / np.maximum(np.asarray(A.sum(0)).ravel(), 1)
+        w = np.zeros(A.shape[0], "f4")
+        w[out] = inv[out]
+        g = np.asarray(A @ w).ravel()
+        for s in sides:
+            cells = np.flatnonzero((types == sys.argv[2]) & (side == s))
+            p = np.asarray(A[cells].sum(0)).ravel() * inv * g
+            p[types == sys.argv[2]] = 0
+            p[out] = 0
+            rank = np.argsort(-p)
+            place = {int(c): k + 1 for k, c in enumerate(rank)}
+            print(f"{sys.argv[2]} {s}: {int((p > 0).sum())} middle cells; the ten largest: " + ", ".join(f"{types[c] or '?'} {side[c][0]} {p[c] / p.sum():.3f}" for c in rank[:10]))
+            for n in sys.argv[3:]:
+                for c in np.flatnonzero(types == n):
+                    print(f"      {n} {side[c]}: place {place[int(c)]}, carries {p[c] / p.sum():.3f}; {np.asarray(A[cells][:, c].sum()):.0f} contacts from the type, {A[c][:, out].sum():.0f} onto output cells")
+        sys.exit()
     groups = {}
     for t in np.unique(types[kind == "visual_projection"]):
         if t and all(((types == t) & (side == s)).sum() >= LEAST for s in sides):
