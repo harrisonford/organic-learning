@@ -509,3 +509,15 @@ Con cada tipo visual encendido a los dos lados (100 Hz), de las 649 líneas disp
 
 `LC16` y `LC6` a los dos lados: 276 células a 50 Hz dan 25 Hz en las MDN; 138 a 100 Hz, 27; 83 a 100 Hz, cero; 28 a 200 Hz, cero. Es un umbral duro. Mi ojo de crecimiento, con una pelota o una pared que se vienen de verdad, enciende unas 60 células sobre 20 Hz: cinco veces por debajo. Con el ojo puesto sobre `LC17`, `LPLC1` y `LC6`, los cordones de F16c piden retroceder un octavo de lo que piden con la luz por programa (6 a 9 contra 47 a 76; los cordones sin tacto, 2 a 3), y lo que más dispara es la fibra gigante (40 a 50 Hz): en este modelo lo que se viene encima pide salto antes que retroceso.
 
+## Dónde vive la mano del hambre (2 de enero, 01:33; mirada al mapa, sin predicción)
+
+`mano_mapa.py` dispara las `CL210` por lado a 100 Hz, sin ojo, y lee por los siete cordones de F22 qué células de salida llevan el giro. Después cuenta contactos directos.
+
+- Las siete juntas piden derecha (−59, en unidades de esta cuenta). Las tres izquierdas solas, −41. Las cuatro derechas solas, −4.
+- Contactos directos sobre células de salida: las tres izquierdas ponen 19 en su lado y 99 en el otro. Las cuatro derechas, 74 en su lado y 126 en el otro. Las izquierdas cruzan casi todo; las derechas no. Si las derechas fueran el espejo de las izquierdas sobrarían unos 55 contactos de 318.
+- La mano va repartida en muchas parejas. En varias dispara un solo lado: `DNge007` (3 Hz izquierda, 45 derecha), `DNge006` (0 y 16), `DNge026` (0 y 13). En otras disparan los dos y más el derecho: `DNg75` (26 y 48), `DNg13` (24 y 39), `DNa06` (23 y 34). Estas últimas están en el camino del ojo: el cordón les enseñó bien "la derecha gira a la derecha", y el hambre enciende más a la derecha.
+- En dos parejas las dos células piden derecha (`DNge033`, `DNg100`): ahí la mano es del cordón, no del disparo.
+
+**Lo que sugiere.** Una diferencia chica entre los dos lados del mapa se vuelve una mano grande porque el modelo es de todo o nada: una célula bajo el umbral no dispara nada y su gemela dispara 45 Hz. No sé si esos contactos de más son de esta mosca o del armado. Las moscas de verdad tienen mano propia y la conservan de por vida (por revisar en la literatura antes de usarlo).
+
+**Lo que no hago.** Emparejar los lados a mano. Es un arreglo del mapa, no una regla del cordón, y [F42](F42.md) ya mostró que con las cuatro derechas solas el robot sigue a los dos lados en 5 de 7.
