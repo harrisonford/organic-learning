@@ -15,7 +15,7 @@ from pathlib import Path
 DOCS, CACHE, BRANCH = Path("docs/loops/plasticidad"), Path("out/lazo/record/crossref.json"), "loop/plasticidad/lazo-cerrado"
 MADE = ("FUENTES.md", "INTENTOS.md")
 NONE = "no lo dice"
-DOI = re.compile(r"https://doi\.org/[^\s)>\]\"`]+")
+DOI = re.compile(r"https://doi\.org/(?:[^\s()>\]\"`]|\([^\s()]*\))+")      # a DOI may hold a pair of brackets, as 10.1016/s0896-6273(03)00641-x
 sh = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout
 number = lambda p: (int(re.sub(r"\D", "", p.stem) or 0), p.stem)
 pages = lambda: sorted((p for p in DOCS.glob("*.md") if p.name not in MADE), key=number)
