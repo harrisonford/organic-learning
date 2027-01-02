@@ -102,6 +102,7 @@ Astra se escribe, se lee, se programa y se analiza.
 | [L165](L165.md) | el número en todas las células que oyen al ojo: ¿el cuerpo encuentra solo a `AOTU019` entre ellas, sin que yo elija las cuatro? | **la cuenta, 2 de 3:** oyen al ojo 3.247 células; dependen de él (más de 0,05 de su entrada) 295 de 59 tipos; `AOTU019` y `AOTU025` son el 6.º y 7.º tipo por lo que reciben. La vida (las 295 con número, libre y con tirón): en cola; predicciones escritas antes |
 | [L166](L166.md) | la célula solo sabe de sí lo que dispara: la traza de la regla es de (disparo − disparo habitual) y no de la fluctuación que pone el programa. ¿Jugando sube `AOTU019` igual? ¿Se queda quieta donde no hay nada que aprender? | en cola; predicciones escritas antes |
 | [L167](L167.md) | un cuerpo que cambia de a poco: la vida de L163 con cada cambio de tirón repartido en cuatro pasos. ¿Aprende la célula los tirones que de golpe no aprendió? | en cola; predicciones escritas antes |
+| [L168](L168.md) | idea de la línea de ideas (H39): lo propio de una célula es lo que dispara sin que su entrada se lo pida. La traza de la regla es de (disparo − una recta sobre lo que le entra, que la célula ajusta). ¿Jugando sube `AOTU019`? ¿Se queda quieta donde no hay nada que aprender? | en cola; predicciones escritas antes |
 | L09, rama `loop/plasticidad/freno` | ¿Puede el cerebro estar activo sin encenderse? | exploración: sí, con sinapsis que se gastan. Copia de trabajo aparte hasta que termine L06 |
 
 **Después.**
