@@ -532,3 +532,15 @@ La regla del cordón solo premia lo que apaga a la célula: centra y aparta, no 
 - De las células de salida con transmisor modulador (12 de dopamina, 10 de octopamina, 65 de serotonina) responden dos tipos. `DNg34` (octopamina, la derecha) cae de 17 a 1 Hz con azúcar si hay hambre: es el freno de siempre. `DNpe007` (serotonina) sube de 0 a 47 Hz (derecha) y a 15 (izquierda) con amargo y no con azúcar, con hambre o sin ella.
 
 **Lo que deja.** Una célula que baja al cordón y dispara solo con lo amargo. No sé qué hace en la mosca ni si su transmisor está bien puesto (el de las descendentes a veces es una conjetura del mapa). No la uso hasta saberlo.
+
+## El signo de avanzar hacia lo que se ve (2 de enero, 03:38; abierto)
+
+Lo que dejó el día ([F47](F47.md) a [F51](F51.md)): la fuerza del ojo es una constante puesta a mano y de ella colgaba "el estado abre el seguimiento"; más ojo hace mirar mejor y cazar peor; el ojo dado responde más que a nada a una presa grande y cercana, y por ahí la regla aprende a apartarse.
+
+Tres caminos con animal detrás, ninguno corrido:
+
+- **La vista de la comida calla el hambre.** Según PubMed, en el ratón "the sensory detection of food is sufficient to rapidly reverse the activation state of these neurons... before any food is consumed" ([Chen et al. 2015](https://doi.org/10.1016/j.cell.2015.01.033), resumen). En [F18](F18.md) escribí "doy menos que eso": el hambre solo calla en la boca. Con la regla de siempre, un hambre que baja cuando la presa se ve más le daría contacto a avanzar en cada acercamiento, no solo en cada comida. Riesgo que veo: el hambre también es lo que empuja; si calla entera al ver la presa cerca, el robot se para antes de llegar. En el ratón otra cosa sostiene el comer.
+- **El ojo sube con el propio movimiento** (propuesta de la línea de ideas, su H24). Según PubMed, la ganancia de las células de movimiento de la mosca cambia con el estado de marcha (Maimon et al. 2010; Chiappe et al. 2010, citados por esa línea; no los leí yo). Medido en las de campo entero, no en las `LC10a`.
+- **Un ojo más fino.** El entorno de F51 no separó lejos de cerca con 13 filas de 5°. La preferencia de tamaño de las `LC10a` (15° a 30°) pide un ojo con más filas. El ojo es de la base común; lo propondría a la línea que la mantiene.
+
+**Lo que no hago.** Poner el signo del avance a mano, ni subir o bajar constantes hasta que cace.
