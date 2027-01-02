@@ -10,6 +10,7 @@ and the prey. Here saved cords hunt (f19_caza.hunt, untouched) in rooms with som
 python -m experiments.fable.f31 foto                                       what the three cameras see in each room (out/fable/f31/*.png)
 python -m experiments.fable.f31 vista                                      saves where each cell of the given eye looks (needs the fly's map once)
 python -m experiments.fable.f31 ojo                                        bench, no brain: what the given eye fires in each room, the robot moved by programme
+python -m experiments.fable.f31 ojo2                                       the same with the prey standing still in the room (in ojo it is carried along, so a motion eye cannot see it)
 python -m experiments.fable.f31 NAME SOURCE "ARM BODY SEEDS room=2 [options of f19_caza]" ...     hunts in out/fable/f19/NAME
 python -m experiments.fable.f19_caza tabla NAME
 """
@@ -112,6 +113,26 @@ def eye_of(name, room):
         print(f"{name:7s} {'prey 30 deg left' if prey else 'no prey':16s} | " + " | ".join(row), flush=True)
 
 
+def eye_fixed(name, room):
+    """as eye_of, with the prey standing still in the room, 0.8 m away and 30 deg to the left of where the robot starts: half a second still,
+    then a second and a half moving, which is what is read"""
+    enter(room)
+    z = np.load(VISTA)
+    for prey in (False, True):
+        row = []
+        for move, u in MOVES.items():
+            b, eye, fired = cuerpo.Body("libre"), Motion(z["az"], z["el"], z["left"]), []
+            b.d.mocap_pos[0] = [.8 * np.cos(np.radians(30)), .8 * np.sin(np.radians(30)), .17 if prey else -5.]
+            for i in range(round(2 / STEP)):
+                r = eye(b.look())
+                if i * STEP >= .5:
+                    fired.append((r[z["left"]].mean(), r[~z["left"]].mean()))
+                b.act(np.array(u if i * STEP >= .5 else MOVES["quieto"], float))
+            l, r = np.mean(fired, 0) * 100
+            row.append(f"{move} {l:5.1f} {r:5.1f}")
+        print(f"{name:7s} {'prey 30 deg left' if prey else 'no prey':16s} | " + " | ".join(row), flush=True)
+
+
 if __name__ == "__main__":
     os.environ.setdefault("MUJOCO_GL", "egl")
     if sys.argv[1] == "foto":
@@ -125,6 +146,11 @@ if __name__ == "__main__":
         lc = lc[~np.isnan(az[lc])]
         np.savez_compressed(VISTA, az=az[lc], el=el[lc], left=f.side[lc] == "left", lc=lc)
         print(len(lc), "cells")
+    elif sys.argv[1] == "ojo2":
+        print("the prey stands still in the room. Mean Hz asked of the eye's cells, left eye and right eye, over a second and a half of movement")
+        for name, room in ROOMS.items():
+            with mp.get_context("fork").Pool(1) as pool:
+                pool.apply(eye_fixed, (name, room))
     elif sys.argv[1] == "ojo":
         print("mean Hz asked of the eye's cells, left eye and right eye, from second 1 to 6 (100 Hz is the most)")
         for name, room in ROOMS.items():
