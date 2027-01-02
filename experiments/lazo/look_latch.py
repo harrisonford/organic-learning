@@ -29,16 +29,19 @@ def probe(seed):
     q = np.load(f"out/lazo/l151/{seed}.npz")
     mine = np.zeros(p.b.n, bool)
     mine[p.goal] = True
-    between, out = mine[p.pre], []                                 # the synapses whose sender is itself a steering cell
+    between, out, kept = mine[p.pre], [], {}                       # the synapses whose sender is itself a steering cell
     for i in MOMENTS:
         m = q["steer"][i]
         for name, use in (("saved", m), ("outside", np.where(between, 1., m)), ("between", np.where(between, m, 1.))):
             p.m[:] = use
             p.put()
-            t = looks(p, rider, pull)[..., steps(2.):]             # pull (none, first, opposite) x side x step
+            kept[f"{i}_{name}"] = looks(p, rider, pull)            # pull (none, first, opposite) x side x step
+            t = kept[f"{i}_{name}"][..., steps(2.):]
             out.append((seed, i, name, np.median(t, -1), t.std(-1), int((np.abs(use - 1) >= .05).sum())))
         old = np.median(q["tests"][i][..., steps(2.):], -1)
         out.append((seed, i, "as the life saw it", old, q["tests"][i][..., steps(2.):].std(-1), -1))
+    Path("out/lazo/look_latch").mkdir(parents=True, exist_ok=True)
+    np.savez(f"out/lazo/look_latch/{seed}.npz", **kept)
     return int(between.sum()), out
 
 
@@ -53,6 +56,6 @@ if __name__ == "__main__":
         for n, rows in pool.imap_unordered(probe, seeds, chunksize=1):
             for seed, i, name, m, sd, moved in rows:
                 print(f"cord {seed} | {NAMES[i]:<18} | {name:<18} | where it holds the dot, left/right (* = not still): " +
-                      " | ".join(f"{k} {m[j, 0]:+.0f}{'*' if sd[j, 0] >= 20 else ''}/{m[j, 1]:+.0f}{'*' if sd[j, 1] >= 20 else ''}" for j, k in enumerate(("no pull", "first pull", "opposite"))) +
+                      " | ".join(f"{k} {m[j, 0]:+.0f}{'*' if sd[j, 0] >= 20 else ''}/{m[j, 1]:+.0f}{'*' if sd[j, 1] >= 20 else ''} (sd {sd[j, 0]:.0f}/{sd[j, 1]:.0f})" for j, k in enumerate(("no pull", "first pull", "opposite"))) +
                       (f" | synapses 0.05 or more from birth: {moved}, of them between steering cells: see the two rows above" if name == "saved" else f" | {moved}" if moved >= 0 else ""), flush=True)
             print(f"  {n} of the rule's synapses go between steering cells | {round(time.time() - t0)} s", flush=True)
