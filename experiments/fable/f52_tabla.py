@@ -52,12 +52,12 @@ def show(lives, follows, hunts, seeds=SEEDS):
         print(f"{name:13s} raised: hunger's push {row(life, lambda j: format(j['push']['net'], '+.2f'), seeds)} | contact per unit, mean {row(life, lambda j: format(np.mean(j['contact']), '.0f'), seeds)} | meals in its own hunt {row(life, lambda j: str(j['hunt']['meals']), seeds)}")
     print("sated, ball ahead going left | right, and cords with both >= 0.70")
     for name in follows:
-        r = by_way(f"f49_{name}")
+        r = {k: v for k, v in by_way(f"f49_{name}").items() if k in seeds}      # only the seeds asked for: a folder can hold two sets
         if r:
             print(f"  {name:19s} {row(r, lambda x: format(x[0], '.2f'), seeds)} | {row(r, lambda x: format(x[1], '.2f'), seeds)} | {sum(min(x) >= .7 for x in r.values())} of {len(r)}")
     print("meals hunting in new places")
     for name, see in hunts:
-        m = meals(name, see)
+        m = {k: v for k, v in meals(name, see).items() if k in seeds}
         if m:
             print(f"  {name:18s} eye x{see:g}: {row(m, str, seeds)} | total {sum(m.values())} of {len(m)} cords")
 
