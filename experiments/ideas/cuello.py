@@ -27,13 +27,13 @@ out = fly.kind == "descending"
 row, col = np.repeat(np.arange(fly.n, dtype="i4"), np.diff(m.indptr)), m.indices
 
 
-def both(cells):
-    return [(np.r_[e, cells], np.r_[np.full(len(e), EYE), np.full(len(cells), 100.)]) for e in eye]
+def both(cells, hz=100.):
+    return [(np.r_[e, cells], np.r_[np.full(len(e), EYE), np.full(len(cells), hz)]) for e in eye]
 
 
-def times(brain, cells, first=3001):
+def times(brain, cells, first=3001, hz=100.):
     """turn the eye asks for, alone and with the state: one value a cord"""
-    t = asks(fire(brain, [(e, EYE) for e in eye] + both(cells), first=first)[dn], pull)
+    t = asks(fire(brain, [(e, EYE) for e in eye] + both(cells, hz), first=first)[dn], pull)
     return t[1] / t[0]
 
 
@@ -43,6 +43,21 @@ r0 = fire(whole, [(e, 100.) for e in eye] + [(c, 100.) for c in states.values()]
 seen = (r0[:, 0] > LEAST) | (r0[:, 1] > LEAST)
 seen[np.r_[eye[0], eye[1]]] = True
 print(f"the eye alone (LC10a, 100 Hz, either side) fires {int(seen.sum())} cells, {int((seen & out).sum())} of them output cells. {len(SEEDS)} draws; times the eye asks for more with the state, cord 1 and cord 2")
+if "match" in sys.argv:                                                                     # the seam-cut brain with hunger turned down until the output cells fire as in the whole brain
+    cells = states["hunger (CL210)"]
+    own = (r0[:, 2] > LEAST) & ~seen
+    own[cells] = True
+    g = sparse.csr_matrix((np.where((own[row] != own[col]) & ~out[col], 0, m.data).astype("f4"), col.copy(), m.indptr.copy()), shape=m.shape)
+    g.eliminate_zeros()
+    cut, base = Spikes(g), np.array([times(whole, cells, s) for s in SEEDS])
+    ref = np.array([fire(whole, [(cells, 100.)], first=s)[out, 0].sum() for s in SEEDS])
+    print(f"whole brain, hunger at 100 Hz: the output cells add up to {ref.mean():.0f} Hz (lowest {ref.min():.0f}, highest {ref.max():.0f}); the eye asks x{base.mean(0).round(2)}")
+    for hz in (100., 90., 80., 70., 60.):
+        v = np.array([times(cut, cells, s, hz) for s in SEEDS])
+        tot = np.array([fire(cut, [(cells, hz)], first=s)[out, 0].sum() for s in SEEDS])
+        print(f"no seam, hunger at {hz:.0f} Hz: output cells {tot.mean():.0f} Hz ({tot.mean() / ref.mean():.2f} of the whole) | the eye asks x{v.mean(0).round(2)}, each draw " + " ".join(f"{a:.2f},{b:.2f}" for a, b in v)
+              + f" | draws above the whole brain's {(v > base).sum(0)} of {len(SEEDS)}", flush=True)
+    sys.exit()
 for k, (name, cells) in enumerate(states.items()):
     own = (r0[:, 2 + k] > LEAST) & ~seen
     own[cells] = True
