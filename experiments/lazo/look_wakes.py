@@ -36,7 +36,8 @@ for word, cells in state.items():
     rows = sorted(((w[name[s] == t].sum() / total, t, len(np.unique(s[name[s] == t])), float(np.sign(b.w[pick][name[s] == t]).mean())) for t in np.unique(name[s])), reverse=True)
     print("  most, by type (share of all they receive | cells | excites +1 or holds back -1): " + "; ".join(f"{t} {v:.3f} | {n} | {sg:+.1f}" for v, t, n, sg in rows[:14]))
     says = cells[src]
-    print(f"  of all they say ({int(says.sum())} synapses), by type: " + "; ".join(f"{t} {v:.3f}" for v, t in sorted(((size[says & (name[b.dst] == t)].sum() / size[says].sum(), t) for t in np.unique(name[b.dst[says]])), reverse=True)[:14]))
+    to, sz = name[b.dst[says]], size[says]                       # names only of the cells they talk to: the names of all 15 million synapses' cells do not fit in memory
+    print(f"  of all they say ({int(says.sum())} synapses), by type: " + "; ".join(f"{t} {v:.3f}" for v, t in sorted(((sz[to == t].sum() / sz.sum(), t) for t in np.unique(to)), reverse=True)[:14]))
 TARGETS = (("AOTU015", np.char.startswith(kinds, "AOTU015")), ("AOTU023", kinds == "AOTU023"), ("IB112", old == "IB112"), ("TuTuAa", kinds == "TuTuAa"), ("TuTuAb", kinds == "TuTuAb"),
            ("SMP054", (kinds == "SMP054") | (old == "SMP054")), ("the robot's eye (LC10a)", eye), ("AOTU019", kinds == "AOTU019"), ("AOTU025", kinds == "AOTU025"), ("steering cells", steer))
 print("\nof all that each of these receives, the share that comes from the state cells (aIPg | pC1d and pC1e), and its sign:")

@@ -41,7 +41,7 @@ def probe(seed):
         kept[name] = np.reshape(out, (2, 2, -1))                  # pull (the cord's, none) x side x step
     b.w[rows] = old
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez(OUT / f"{seed}.npz", pull=pull, direct=int(direct.sum()), total=len(rows), share=float(np.abs(old[direct]).sum() / np.abs(old).sum()), **kept)
+    np.savez(OUT / f"{seed}.npz", pull=pull, n_direct=int(direct.sum()), total=len(rows), share=float(np.abs(old[direct]).sum() / np.abs(old).sum()), **kept)
     return seed, pull, kept, int(direct.sum()), len(rows), float(np.abs(old[direct]).sum() / np.abs(old).sum())
 
 
