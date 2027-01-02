@@ -23,7 +23,8 @@ from .sentidos import WAY
 READ = ("pC1e right", "pC1d right", "pC1e left", "pC1d left")
 ARMS = (("LC10a alone, sated (F26c)", "f26c"), ("LC10a and LC10d", "f49_ad"), ("LC10d alone", "f49_d"), ("LC10a and LC10e", "f49_ae"), ("LC10a and LC10b", "f49_ab"),
         ("LC10a and LC10d, pC1d silenced", "f49_ad_mudo"), ("LC10a and LC10d, hungry", "f49_ad_hambre"),
-        ("LC10a alone, eye twice as strong", "f49_a_doble"), ("LC10a and LC10d, eye half as strong", "f49_ad_mitad"))
+        ("LC10a alone, eye twice as strong", "f49_a_doble"), ("LC10a and LC10d, eye half as strong", "f49_ad_mitad"),
+        ("LC10a alone, twice as strong, hungry", "f49_a_doble_hambre"))
 
 
 def follow(job):
