@@ -1,0 +1,19 @@
+5 seeds of 400 s | complaint at the end (mean of the cells, last fifth), seed by seed
+  no cord, new body             0.97 · 1.01 · 0.93 · 0.98 · 0.96
+  fresh cord, new body          0.31 · 0.32 · 0.29 · 0.30 · 0.31
+  none  change: first body     0.19 · 0.21 · 0.20 · 0.19 · 0.20 | then the new body 0.19 · 0.19 · 0.19 · 0.21 · 0.19
+  none  same body all along    0.13 · 0.14 · 0.14 · 0.14 · 0.14
+  none  mature cells alive by tenths of the life, seed 1: change [0, 2, 5, 5, 6, 9, 10, 13, 14, 14] | same [0, 2, 5, 5, 6, 7, 8, 9, 9, 11]
+  none  mature cells alive at the end: change 14 · 16 · 15 · 16 · 16 | same 11 · 10 · 11 · 11 · 11
+  pay   change: first body     0.19 · 0.21 · 0.20 · 0.19 · 0.20 | then the new body 0.24 · 0.27 · 0.28 · 0.31 · 0.24
+  pay   same body all along    0.13 · 0.14 · 0.14 · 0.14 · 0.14
+  pay   mature cells alive by tenths of the life, seed 1: change [0, 2, 5, 5, 6, 7, 7, 8, 11, 11] | same [0, 2, 5, 5, 6, 7, 8, 9, 9, 11]
+  pay   mature cells alive at the end: change 11 · 9 · 8 · 7 · 10 | same 11 · 10 · 11 · 11 · 11
+  pay   deaths in the change life: before the change 0 · 0 · 0 · 0 · 0 | after 4 · 7 · 7 · 8 · 4 | of those after, born in the first body 4 · 6 · 5 · 6 · 3 | deaths in the same-body life 0 · 0 · 0 · 0 · 0
+  1. after the new body, the cord where nobody dies ends worse than a fresh cord (complaint 10 % higher or more): fails
+  2. with death it ends within 5 % of the fresh cord: met
+  3. after the change, 70 % or more of the cells that die were born in the first body: met
+  4. in a body that does not change, with death the cord stops growing (under 10 % in the last fifth) and without it does not: fails
+  5. in a body that does not change, death costs nothing (complaint within 5 %): met
+  kill. with death the cord ends worse than without after the change, or loses over 10 % in a body that does not change: reached
+30 s
