@@ -555,3 +555,13 @@ La fuerza del ojo es una constante puesta a mano y de ella cuelga mucho ([F49](F
 - **Lento, en la sinapsis** (propuesta de la línea de ideas, su H27). En el lóbulo antenal la corriente de una sinapsis "is matched to the size of its dendritic arbor" ([Kazama y Wilson 2008](https://doi.org/10.1016/j.neuron.2008.02.030)); en el músculo, la neurona suelta más "within minutes" si le bloquean los receptores ([Frank et al. 2006](https://doi.org/10.1016/j.neuron.2006.09.029)).
 
 **Lo que me frena.** Un ajuste lento hacia un ritmo fijo devuelve cualquier ojo al de siempre por construcción: cambia una constante por otra (el ritmo al que apunta), aunque sea una sola para todos los sentidos. El rápido sí predice algo: menos ganancia ante la presa cercana, que enciende mucho y sostenido, y más ante la bola lejana. Pero pide elegir dónde va, con qué tiempo y con qué piso, y no hay dato de las `LC10a`. No lo corro hasta poder fijar eso de antemano.
+
+## Un cordón que nace de a poco (2 de enero, 06:41; abierto, nada corrido)
+
+[F53](F53.md): lo último que se aprende queda, y la cría hace lo contrario. Algo guarda lo que aprende primero. La línea de ideas propone (su H30) que sean los nacimientos: lo primero queda en células que maduraron y lo nuevo lo aprenden células nacidas después. Sus fuentes, según PubMed (resúmenes leídos por esa línea, no por mí): en la médula del pez cebra las neuronas nacen en orden y quedan en capas ([McLean y Fetcho 2009](https://doi.org/10.1523/JNEUROSCI.3277-09.2009)); en la larva de mosca la conexión va con cuándo nació la célula ([Mark et al. 2021](https://doi.org/10.7554/eLife.67510)); las neuronas recién nacidas son blandas y el circuito maduro es estable ([Ge et al. 2007](https://doi.org/10.1016/j.neuron.2007.05.002)).
+
+Calza con lo que Kris pide para todo el proyecto: que el nacimiento de neuronas sea parte del modelo, con reglas locales y sin calendario dado. Hoy el cordón de esta línea nace entero: todas las ramas de todos los contactos existen desde el primer paso y ninguna madura.
+
+**Cómo lo haría, y qué falta leer antes.** Células entre las de salida y las unidades, que nacen donde llega una señal que ninguna célula blanda puede tomar, aprenden con la regla de siempre mientras son jóvenes y dejan de cambiar al madurar por uso. Sin calendario: nace donde hace falta. Antes de construir: qué dice la biología sobre cuándo madura una célula de la médula (ventana por edad o por uso) y sobre qué llama a un nacimiento.
+
+**Lo que predice la cuenta de la línea de ideas:** protegería la mitad (el avance que el ojo quita) y no la otra (el retroceso que agrega), salvo que la lección nueva vaya a células distintas.
