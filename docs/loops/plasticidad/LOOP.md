@@ -195,7 +195,7 @@ Antes se alternaban con [turn.sh](../../../experiments/lazo/turn.sh); los docume
 
 **Mientras haya pasos en cola** no cambiar `lif.cpp`, `brain.py`, `learn.py`, `l05.py`, `l06.py`, `l12.py`, `l13.py`, `l15.py`, `l17.py`, `l18.py`, `l19.py`, `l20.py`, `l21.py`, `l11.py`, `l22.py`, `l23.py`, `l24.py`, `l25.py`, `l26.py`, `l27.py`, `l28.py`, `l29.py`, `l30.py`, `l31.py`, `l32.py`, `l33.py`, `l35.py`, `l36.py`, `l37.py`, `l38.py`, `l39.py`, `l40.py`, `l41.py`, `l42.py`, `l43.py`, `l44.py`, `l46.py`, `l47.py`, `l48.py`, `l49.py`, `l50.py`, `l51.py`, `l52.py`, `l53.py`, `l55.py`, `l56.py`, `l57.py`, `l58.py`, `l59.py`, `l60.py`, `l61.py`, `l62.py`, `l63.py`, `l64.py`, `teach.py`, `l03.py`, `layers.py` ni `hold.py` en esta copia: los pasos en cola los cargan al partir.
 
-**Dónde aprende la mosca a girar.** Ehweiner, Duch y Brembs 2024 (https://doi.org/10.12688/f1000research.146347.2). En vuelo sujeto, aprender por ensayo propio a preferir un lado
+**Dónde aprende la mosca a girar.** Ehweiner, Duch y Brembs 2024 (https://doi.org/10.12688/f1000research.146347.2; según PubMed, texto entero, en [L157](L157.md)). En vuelo sujeto, aprender por ensayo propio a preferir un lado
 necesita aPKC en las motoneuronas de dirección del ala que expresan FoxP. Apoya que el cambio ocurra cerca de la salida motora, y no en estas mismas células:
 son motoneuronas del ala, y aquí cambian las entradas de las descendentes de la marcha.
 
