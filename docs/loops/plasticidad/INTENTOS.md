@@ -61,20 +61,20 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta15 | 31-12 05:51 | 9min 35.689s | 2.1G | terminó | `python -m experiments.lazo.batch l24 then "l22 41,42,43,44,45,46,47 43,44"` | cbf7ca4e | [L22](L22.md), [L24](L24.md) |
 | vuelta14 | 31-12 06:13 | 15min 8.912s | 1.9G | terminó | `python -m experiments.lazo.batch "l21 75,150 inverted,whole 1,2,3 900"` | 0f9b2f64 | L21 |
 | vuelta13 | 31-12 06:28 | 15min 7.549s | 3.6G | terminó | `python -m experiments.lazo.batch "l21 300 inverted,whole 1,2,3 900" "l17 back 44,46" then "hold out/lazo/l17 '[an]*_4[1-7].npz' -1 104,105,106" "hold out/lazo/l17 '[bf]*_4[1-7].npz' 1 104,105,106"` | 6f1840c8 | L21 |
-| vuelta17 | 31-12 06:53 | 12min 47.453s | 2.1G | terminó | `python -m experiments.lazo.batch "l26 41,42,43,44,45,46,47"` | 23c14199 | L26 |
+| vuelta17 | 31-12 06:53 | 12min 47.453s | 2.1G | terminó | `python -m experiments.lazo.batch "l26 41,42,43,44,45,46,47"` | 23c14199 | [L26](L26.md) |
 | vuelta18 | 31-12 07:21 | 11min 38.243s | 1.9G | terminó | `python -m experiments.lazo.batch "l27 fly 41,42,43,44,45,46,47"` | a776fcbe | L27 |
 | afinidad | 31-12 07:25 | — | — | sin cierre en el registro | `python -c "import os; print(sorted(os.sched_getaffinity(0)))"` | a776fcbe | — |
 | prueba | 31-12 07:26 | — | — | sin cierre en el registro | `python -m timeit -n1 -r1 "import os; print(sorted(os.sched_getaffinity(0)))"` | f7c59571 | — |
 | vuelta19 | 31-12 07:43 | 10min 7.302s | 2.4G | terminó | `python -m experiments.lazo.batch "l27 shuffled 41,42,43,44,45,46,47"` | 11c5e0ec | L27 |
 | vuelta20 | 31-12 07:54 | 16min 51.524s | 2.3G | terminó | `python -m experiments.lazo.batch l28` | accebd65 | [L28](L28.md) |
 | vuelta21 | 31-12 08:11 | 21min 37.829s | 1.8G | terminó | `python -m experiments.lazo.batch "l29 front 41,42,43,44,45,46,47" then "l29 lent 41,42,43,44,45,46,47"` | a2f77526 | [L29](L29.md) |
-| vuelta22 | 31-12 08:32 | 14min 52.765s | 2G | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.batch "l30 fixed 41,42,43,44,45,46,47" then "l30 normal 41,42,43,44,45,46,47"` | be6445c4 | L30 |
+| vuelta22 | 31-12 08:32 | 14min 52.765s | 2G | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.batch "l30 fixed 41,42,43,44,45,46,47" then "l30 normal 41,42,43,44,45,46,47"` | be6445c4 | [L30](L30.md) |
 | vuelta26 | 31-12 08:47 | 27min 37.151s | 1.9G | terminó | `python -m experiments.lazo.l33 "normal 41,42,43,44,45,46,47" "free 42,44" "inverted 41,42,43,44,45,46,47"` | cc55a72d | [L33](L33.md) |
 | vuelta27 | 31-12 09:15 | 24min 45.168s | 2.1G | terminó | `python -m experiments.lazo.batch "l35 own 41,42,43,44,45,46,47" then "l35 lent 41,42,43,44,45,46,47"` | 27623f68 | [L35](L35.md) |
 | vuelta28 | 31-12 09:39 | 15min 26.466s | 2G | terminó | `python -m experiments.lazo.batch "l35 program 41,42,43,44,45,46,47" then "l35 born 41,42,43"` | 15e0ff70 | [L35](L35.md) |
 | vuelta30 | 31-12 09:55 | 20min 47.403s | 1.8G | terminó | `python -m experiments.lazo.batch "l37 central 41,42,43,44,45,46,47" then "l37 other 41,42,43,44,45,46,47"` | ff16d1ec | L37 |
 | vuelta31 | 31-12 10:16 | 23min 47.976s | 2G | terminó | `python -m experiments.lazo.batch "l38 whole 41,42,43,44,45,46,47" then "l38 lent 41,42,43,44,45,46,47"` | 8d1d7399 | L38 |
-| vuelta33 | 31-12 10:39 | 11min 36.263s | 1.7G | terminó | `python -m experiments.lazo.batch "l40 bouts 1,2 900 1,2,4"` | b13ffe8f | L40 |
+| vuelta33 | 31-12 10:39 | 11min 36.263s | 1.7G | terminó | `python -m experiments.lazo.batch "l40 bouts 1,2 900 1,2,4"` | b13ffe8f | [L40](L40.md) |
 | vuelta32 | 31-12 10:51 | 36min 52.762s | 2G | terminó | `python -m experiments.lazo.batch "l39 any 41,42,43,44,45,46,47" then "l39 sight 41,42,43,44,45,46,47" then "l39 slip 41,42,43,44,45,46,47"` | f14c9e5b | [L39](L39.md) |
 | vuelta34 | 31-12 11:28 | 25min 44.460s | 2.1G | terminó | `python -m experiments.lazo.batch "l41 whole 41,42,43,44,45,46,47" then "l41 lent 41,42,43,44,45,46,47"` | 896535f1 | [L41](L41.md) |
 | vuelta35 | 31-12 11:54 | 38min 52.405s | 2G | terminó | `python -m experiments.lazo.batch "l42 normal 41,42,43,44,45,46,47" then "l42 lent 41,42,43,44,45,46,47" then "l42 bare 41,42,43,44,45,46,47"` | 4ab7f872 | [L42](L42.md) |
