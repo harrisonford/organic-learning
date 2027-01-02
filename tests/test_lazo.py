@@ -335,3 +335,88 @@ def test_a_new_deal_keeps_the_contacts_and_changes_who_gets_them(monkeypatch, ho
     new = b.dst[:12]
     assert len(set(new)) == 12 and set(new) <= set(out) and set(new) != set(was[:12])
     assert (set(side[new]) == {"left"}) == (how == "within")
+
+
+def test_dopamine_weakens_only_what_fired_with_it_where_it_fell():
+    """two Kenyon cells, two output cells; one dopamine cell touches each output cell"""
+    from types import SimpleNamespace
+
+    from experiments.lazo.centre import UNIT, Centre
+    kinds = np.array(["KCa", "KCb", "MBON1", "MBON2", "PPL101", "PAM01", "other"])
+    w = np.zeros((7, 7), "f4")
+    w[0, 2] = w[0, 3] = w[1, 2] = w[1, 3] = 10 * UNIT
+    w[4, 2], w[5, 3], w[6, 2] = 100 * UNIT, 100 * UNIT, 5 * UNIT
+    g = sparse.csr_matrix(w)
+
+    def lived(fire, seconds=2., eta=1., order=False):
+        """fire: step -> cells that fire once in it"""
+        b = SimpleNamespace(n=7, ptr=g.indptr, dst=g.indices, w=g.data.copy())
+        c = Centre(b, kinds, eta, order)
+        for k in range(round(seconds / STEP)):
+            n = np.zeros(7)
+            n[list(fire(k))] = 1
+            c.step(n)
+        return {(int(c.kc[a]), int(c.mb[z])): round(float(m), 3) for a, z, m in zip(c.pre, c.post, c.m)}, b.w
+
+    both, w1 = lived(lambda k: (0, 4))                                       # KCa with the dopamine that touches MBON1
+    x, left = 0., 1.
+    for _ in range(100):                                                     # one spike a step is 50 Hz: the mark goes to .5, and 100 contacts at 50 Hz are half of FULL
+        x += (.5 - x) * STEP
+        left -= STEP * x * .5
+    assert both[0, 2] == pytest.approx(left, abs=2e-3) and both[0, 3] == both[1, 2] == both[1, 3] == 1
+    assert w1[g.indices == 6].tolist() == g.data[g.indices == 6].tolist() and w1[5] == g.data[5]      # nothing else moves
+    assert all(m == 1 for m in lived(lambda k: (4, 5))[0].values())         # dopamine alone
+    assert all(m == 1 for m in lived(lambda k: (0, 1))[0].values())         # Kenyon cells alone
+    assert all(m == 1 for m in lived(lambda k: (0, 4), eta=0.)[0].values())
+    soon = lived(lambda k: (0,) if k < 25 else (4,) if 50 <= k < 75 else ())[0][0, 2]      # dopamine half a second after the cell stopped
+    late = lived(lambda k: (0,) if k < 25 else (4,) if 350 <= k < 375 else (), seconds=8.)[0][0, 2]
+    assert soon < .99 and 1 - late < (1 - soon) / 50
+    # the other half: the order decides the sign (Handler et al. 2019)
+    first = lambda k: (0,) if k < 25 else (4,) if 25 <= k < 50 else ()                               # the Kenyon cell, then the dopamine
+    after = lambda k: (4,) if k < 25 else (0,) if 50 <= k < 75 else ()                               # the dopamine, and the Kenyon cell half a second after it ends
+    weak, strong = lived(first, order=True)[0], lived(after, order=True)[0]
+    assert weak[0, 2] < .99 and strong[0, 2] > 1.01 and weak[0, 3] == weak[1, 2] == strong[0, 3] == strong[1, 2] == 1
+    assert lived(after)[0][0, 2] == 1                                                                # without the other half, dopamine first teaches nothing
+    back = lived(lambda k: first(k) if k < 150 else after(k - 150), seconds=6., order=True)[0][0, 2]
+    assert weak[0, 2] < back                                                                         # one pairing the other way turns it back
+    assert all(m == 1 for m in lived(lambda k: (4, 5), order=True)[0].values()) and all(m == 1 for m in lived(lambda k: (0, 1), order=True)[0].values())
+    late = lived(lambda k: (4,) if k < 25 else (0,) if 325 <= k < 350 else (), seconds=8., order=True)[0][0, 2]
+    assert late - 1 < (strong[0, 2] - 1) / 50
+
+
+def test_dopamine_strengthens_only_a_cell_that_was_silent_when_it_came():
+    """the other half of the fly's rule, written again (order="primed"): the circuit of the test above"""
+    from types import SimpleNamespace
+
+    from experiments.lazo.centre import UNIT, Centre
+    kinds = np.array(["KCa", "KCb", "MBON1", "MBON2", "PPL101", "PAM01", "other"])
+    w = np.zeros((7, 7), "f4")
+    w[0, 2] = w[0, 3] = w[1, 2] = w[1, 3] = 10 * UNIT
+    w[4, 2], w[5, 3], w[6, 2] = 100 * UNIT, 100 * UNIT, 5 * UNIT
+    g = sparse.csr_matrix(w)
+
+    def lived(fire, seconds=2., order="primed"):
+        b = SimpleNamespace(n=7, ptr=g.indptr, dst=g.indices, w=g.data.copy())
+        c = Centre(b, kinds, 1., order)
+        for k in range(round(seconds / STEP)):
+            n = np.zeros(7)
+            n[list(fire(k))] = 1
+            c.step(n)
+        return {(int(c.kc[a]), int(c.mb[z])): float(m) for a, z, m in zip(c.pre, c.post, c.m)}
+
+    with_it = lambda k: (0, 4) if 50 <= k < 100 else (0,) if k < 100 else ()                         # a cell firing at 50 Hz, the dopamine in its second second
+    half, primed, old = (lived(with_it, 3., order)[0, 2] for order in (False, "primed", True))
+    assert primed == half < .9 and old > half + .05                  # a cell that is firing when the dopamine comes is only weakened; the first form strengthened it too
+    assert lived(lambda k: (0, 4))[0, 2] == lived(lambda k: (0, 4), order=False)[0, 2]              # starting together: only weakened
+    first = lambda k: (0,) if k < 25 else (4,) if 25 <= k < 50 else ()                               # the Kenyon cell, then the dopamine
+    after = lambda k: (4,) if k < 25 else (0,) if 50 <= k < 75 else ()                               # the dopamine, and the Kenyon cell half a second after it ends
+    weak, strong = lived(first), lived(after)
+    assert weak[0, 2] < .99 and strong[0, 2] > 1.01 and weak[0, 3] == weak[1, 2] == strong[0, 3] == strong[1, 2] == 1
+    assert .5 < (strong[0, 2] - 1) / (1 - weak[0, 2]) < 2                                            # the two halves are of one size
+    back = lived(lambda k: first(k) if k < 150 else after(k - 150), seconds=6.)[0, 2]
+    assert weak[0, 2] < back                                                                         # one pairing the other way turns it back
+    assert all(m == 1 for m in lived(lambda k: (4, 5)).values()) and all(m == 1 for m in lived(lambda k: (0, 1)).values())
+    late = lived(lambda k: (4,) if k < 25 else (0,) if 325 <= k < 350 else (), seconds=8.)[0, 2]
+    assert late - 1 < (strong[0, 2] - 1) / 50
+    two = lived(lambda k: (0,) if k < 25 else (4,) if 25 <= k < 50 else (1,) if 60 <= k < 85 else (), seconds=3.)       # one burst of dopamine between two cells
+    assert two[0, 2] < .99 and two[1, 2] > 1.01 and two[0, 3] == two[1, 3] == 1                      # weakens the one before it and strengthens the one after
