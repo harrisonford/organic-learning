@@ -35,6 +35,10 @@ pam, ppl = (np.char.startswith(fly.type[dan], p) for p in ("PAM", "PPL1"))
 print(f"CL210: {len(walk)} cells fire {len(W)} output cells over {LEAST:.0f} Hz. Dopamine cells: {pam.sum()} PAM, {ppl.sum()} PPL1, {len(dan)} in all. Contacts on AWAY "
       f"{on[0].sum():.0f} (PAM {on[0][pam].sum():.0f}, PPL1 {on[0][ppl].sum():.0f}), on NEAR {on[1].sum():.0f} (PAM {on[1][pam].sum():.0f}, PPL1 {on[1][ppl].sum():.0f})")
 print(f"CL210 alone lands {land[0, k + 5]:.1f} Hz on AWAY and {land[1, k + 5]:.1f} on NEAR; at rest the model is silent")
+hun = {}
+for t_, x in zip(fly.type[dan], alone[dan]):
+    hun[t_] = hun.get(t_, 0) + x
+print("dopamine types CL210 alone fires most: " + (", ".join(f"{a} {x:.0f}" for a, x in sorted(hun.items(), key=lambda q: -q[1])[:6] if x >= LEAST) or "none over 5 Hz"))
 print("class | cells | left of the walking command | PAM, PPL1 cells over 5 Hz | lands on AWAY, on NEAR (Hz) | the same with hunger on | dopamine types that fire most")
 cut, lean = [], []
 for i, name in enumerate(names):
