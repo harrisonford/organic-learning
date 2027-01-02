@@ -3,7 +3,7 @@ cells it fires together with (the inhibitory Hebbian rule of Vogels and others 2
 A count on a saved look of the plasticity line (look_says: the robot with its brain as born, the dot swept across the eye; firing of every group of cells, type and side, by arm, way and place):
 for each AOTU019, rank the braking groups that fired by how much they fire together with it (correlation over arm x way x place), and ask whether its real brakes (0.05 or more of its brake in the
 map) are the ones the rule would pick. It does not run the rule: it asks whether the map's teachers are where co-activity points.
-    crece.py map LOOK.npz OUT.json     the wiring part (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap)
+    crece.py map FOLDER_OF_look_says OUT.json     the wiring part (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap)
     crece.py FOLDER_OF_look_says MAP.json   the count (needs only numpy)
     crece.py fake                      the count on numbers made by hand"""
 import json
@@ -97,8 +97,7 @@ if __name__ == "__main__":
         from scipy import sparse
         from experiments.lazo.brain import Fly
         f = Fly()
-        with np.load(sys.argv[2]) as z:
-            names = z["name"].astype(str)
+        names = np.unique(np.concatenate([np.load(q)["name"].astype(str) for q in sorted(Path(sys.argv[2]).glob("*.npz"))]))       # every group that fired in some cord
         group = np.char.add(np.char.add(f.type.astype(str), "|"), f.side.astype(str))
         a, neg = abs(f.graph()).tocsc(), f.sign() < 0
         uniq, ix = np.unique(group, return_inverse=True)
