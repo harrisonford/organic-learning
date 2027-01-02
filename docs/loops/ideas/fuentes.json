@@ -263,6 +263,17 @@
   "title": "Theta Oscillations during Active Sleep Synchronize the Developing Rubro-Hippocampal Sensorimotor Network",
   "year": 2017
  },
+ "10.1016/j.cub.2018.04.007": {
+  "authors": [
+   "Wang",
+   "Dewell",
+   "Zhu",
+   "et al."
+  ],
+  "journal": "Current Biology",
+  "title": "Feedforward Inhibition Conveys Time-Varying Stimulus Information in a Collision Detection Circuit",
+  "year": 2018
+ },
  "10.1016/j.cub.2019.11.004": {
   "authors": [
    "Sen",
@@ -313,6 +324,15 @@
   "title": "A connectome and transcriptome identity shift through a single transcription factor isoform",
   "year": 2026
  },
+ "10.1016/j.neuron.2006.05.021": {
+  "authors": [
+   "Pugh",
+   "Raman"
+  ],
+  "journal": "Neuron",
+  "title": "Potentiation of Mossy Fiber EPSCs in the Cerebellar Nuclei by NMDA Receptor Activation followed by Postinhibitory Rebound Current",
+  "year": 2006
+ },
  "10.1016/j.neuron.2006.09.029": {
   "authors": [
    "Frank",
@@ -343,6 +363,17 @@
   "journal": "Neuron",
   "title": "Homeostatic Matching and Nonlinear Amplification at Identified Central Synapses",
   "year": 2008
+ },
+ "10.1016/j.neuron.2010.09.025": {
+  "authors": [
+   "McElvain",
+   "Bagnall",
+   "Sakatos",
+   "et al."
+  ],
+  "journal": "Neuron",
+  "title": "Bidirectional Plasticity Gated by Hyperpolarization Controls the Gain of Postsynaptic Firing Responses at Central Vestibular Nerve Synapses",
+  "year": 2010
  },
  "10.1016/j.neuron.2013.11.030": {
   "authors": [
