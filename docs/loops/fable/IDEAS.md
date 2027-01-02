@@ -603,3 +603,19 @@ Lo que ya tengo cerca: cuerpos con una rueda débil o que responden tarde, con l
 **La idea.** Dejar el lóbulo óptico en tasas (como son esas células en la mosca) y el resto del cerebro en disparos: lo que el lóbulo graduado dice en las células que salen de él (todas las `LC`, `LPLC` y demás, no solo las `LC10a`) entra como tasa de disparo a esas mismas células del cerebro. Sería un ojo hecho del cableado de la mosca y no de una cuenta mía, con todo el repertorio visual de una vez y viendo también lo quieto.
 
 **Lo que habría que poner a mano, y es mucho:** cuánto se amplifica lo que llega (entra 1 y llega 0,003 a 0,010) y los tiempos de cada célula, sin los cuales no hay movimiento. Una red afinada para eso existe en la literatura, pero afinada con descenso de gradiente, que este proyecto no usa. Por eso no es el paso siguiente.
+
+## Los frenos de la primera estación del olfato (13:02 del 2 de enero; abierto, nada corrido)
+
+[F60](F60.md): con el olfato a su tasa de reposo el modelo queda unas diez veces más activo que la mosca. Según PubMed, la mosca tiene ahí dos frenos que el modelo no tiene: inhibición sobre las terminales del olfato que crece con la entrada total ([Olsen y Wilson 2008](https://doi.org/10.1038/nature06864)) y sinapsis que se agotan con el uso ([Kazama y Wilson 2008](https://doi.org/10.1016/j.neuron.2008.02.030)).
+
+**Por qué el modelo no puede frenar.** Las neuronas del olfato se disparan por programa (`hz=`) y nada del cerebro las toca. Lo mismo vio la línea de plasticidad en el ojo: `TuTuAa` le devuelve un freno a las `LC10a` en la mosca y aquí no actúa.
+
+**Dos formas, de menos a más trabajo.**
+1. **Un número medido.** Bajar por igual lo que las neuronas del olfato mandan, hasta que las que siguen queden en lo medido en reposo (1 a 5 Hz). Es un solo número y sale de una medida, no de un puntaje. Solo vale para el reposo: con un olor, los dos frenos cambian con la entrada. Lo que se probaría sin haberlo ajustado: la tasa de reposo de las células de salida (medido, 3,1 ± 1,9 Hz).
+2. **El freno del mapa.** Las neuronas locales ya tocan a las del olfato en el conectoma. Para que actúen, una célula de sentido tendría que recibir su estímulo como entrada ruidosa bajo el umbral y no como disparo forzado. El motor no lo hace: hay que agregárselo. Serviría igual para el ojo.
+
+No es el paso siguiente: primero el cordón que nace y muere ([F61](F61.md)).
+
+## Una señal del mapa de "se me va" (13:02; de la línea de plasticidad, su L169; abierto)
+
+`TuTuAa` (una célula por lado) dispara 56 a 120 Hz cuando la cosa se aleja del frente y 0 a 6 cuando viene, en todo el campo. Es una señal de cómo va la persecución que el mapa ya trae. Para esta línea: podría decirle al cordón despierto si lo que hizo sirvió, sin un número puesto por el programa. Su medida, no la mía.
