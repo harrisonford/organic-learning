@@ -4,7 +4,7 @@ A count on a saved look of the plasticity line (look_says: the robot with its br
 for each AOTU019, rank the braking groups that fired by how much they fire together with it (correlation over arm x way x place), and ask whether its real brakes (0.05 or more of its brake in the
 map) are the ones the rule would pick. It does not run the rule: it asks whether the map's teachers are where co-activity points.
     crece.py map FOLDER_OF_look_says OUT.json     the wiring part (needs the plasticity line's brain.py: run from that checkout with PYTHONPATH=. under a memory cap)
-    crece.py FOLDER_OF_look_says MAP.json   the count (needs only numpy)
+    crece.py FOLDER_OF_look_says MAP.json [after]   the count (needs only numpy); with after, a look added after the count at whether the cell drives the groups that fire most with it
     crece.py fake                      the count on numbers made by hand"""
 import json
 import sys
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-REAL, QUARTER, HALF, RHO, FIRST, REACH, MOST, CORDS = .05, .25, .5, .3, 10, 5, 4, (21, 22, 23)
+REAL, QUARTER, HALF, RHO, FIRST, REACH, MOST, CORDS, DRIVEN = .05, .25, .5, .3, 10, 5, 4, (21, 22, 23), .01
 CELLS = ("AOTU019|left", "AOTU019|right")
 ALSO = ("AOTU025|left", "AOTU025|right")
 WORDS = {1: f"the real brakes are what co-activity picks: the median rank of a cell's real brakes is in the first quarter of the braking groups that fired, in {MOST} or more of the 6 cases",
@@ -107,7 +107,12 @@ if __name__ == "__main__":
             by = np.bincount(ix, col, len(uniq))
             share[cell] = {str(n): round(float(v / max(by.sum(), 1e-12)), 5) for n, v in zip(uniq, by) if v > 0}
         frac = np.bincount(ix, neg, len(uniq)) / np.bincount(ix, minlength=len(uniq))
-        json.dump(dict(brakes={str(n): int(frac[np.searchsorted(uniq, n)] > .5) for n in names}, share=share), open(sys.argv[3], "w"), indent=0)
+        got = np.bincount(ix, np.asarray(a.sum(0)).ravel(), len(uniq))                                     # all the input of each group
+        ar, gives = a.tocsr(), {}
+        for cell in CELLS + ALSO:                                                                          # added after the count: what part of each group's input comes from the cell (does the cell drive it?)
+            by = np.bincount(ix, np.asarray(ar[np.flatnonzero(group == cell)].sum(0)).ravel(), len(uniq))
+            gives[cell] = {str(n): round(float(v / max(g, 1e-12)), 5) for n, v, g in zip(uniq, by, got) if v > 0}
+        json.dump(dict(brakes={str(n): int(frac[np.searchsorted(uniq, n)] > .5) for n in names}, share=share, gives=gives), open(sys.argv[3], "w"), indent=0)
         sys.exit(print(f"{len(names)} groups of the look, {sum(frac[np.searchsorted(uniq, names)] > .5)} of them braking | groups that brake each cell: " + ", ".join(f"{c} {len(v)}" for c, v in share.items())))
     wiring = json.load(open(sys.argv[2]))
     cases, labels = [], []
@@ -118,6 +123,13 @@ if __name__ == "__main__":
             cases.append(case(fired, count, names, wiring, cell, twin))
             labels.append(f"cord {cord}, {cell}")
     tell(cases, labels)
+    if "gives" in wiring and sys.argv[3:] == ["after"]:                       # a look after the count, not in the bets: are the first by firing together cells that the cell itself drives?
+        print(f"after the count: of the first {FIRST} by firing together, how many get {DRIVEN} or more of their input from the cell itself, and how many of those reach it back")
+        for c, label in zip(cases, labels):
+            cell = label.split(", ")[1]
+            g = [wiring["gives"][cell].get(n, 0.) for n, _, _ in c["top"]]
+            print(f"  {label}: driven by the cell {sum(x >= DRIVEN for x in g)} of {FIRST}, of them reach it back {sum(x >= DRIVEN and s > 0 for x, (_, _, s) in zip(g, c['top']))} | "
+                  + "; ".join(f"{n} {x:.3f}" for (n, _, _), x in zip(c["top"], g)))
     print("not in the bets, the other pair:")
     for cord in CORDS:
         with np.load(Path(sys.argv[1]) / f"{cord}.npz") as z:
