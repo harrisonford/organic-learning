@@ -7,7 +7,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 - **Cómo se leyó** sale de las palabras de la página: las que rodean la cita (250 letras a cada lado), si no su párrafo, y si no las líneas anteriores de su sección (hasta 12; ahí lo marca). Dice *texto completo*, *resumen*, *PubMed, sin decir cuánto* o *no lo dice*. "No lo dice" queda pendiente de cotejo: la página no permite saber cuánto se leyó. Las citas de otra línea que una página repite cuentan como cita de esa página.
 - El pasaje, la figura o la afirmación que se usó está en la página que cita, junto a la cita.
 
-123 fuentes en 80 páginas.
+124 fuentes en 80 páginas.
 
 | Fuente | Título y publicación | DOI | Citada desde | Cómo se leyó, y en qué páginas |
 |---|---|---|---|---|
@@ -91,6 +91,7 @@ Cada fuente que citan las páginas de esta carpeta, como pide el [registro comú
 | Namiki y otros, 2018 | The functional organization of descending sensory-motor pathways in Drosophila. *eLife* | [10.7554/eLife.34272](https://doi.org/10.7554/eLife.34272) | 2026-12-31 | texto completo (lo dice su sección, no la cita): L19 |
 | Nelson y otros 2003 | pendiente: el DOI no está en Crossref | [10.1016/s0896-6273(03](https://doi.org/10.1016/s0896-6273(03) | 2027-01-02 | resumen: L170 |
 | Neuser y otros, 2008 | Analysis of a spatial orientation memory in Drosophila. *Nature* | [10.1038/nature07003](https://doi.org/10.1038/nature07003) | 2027-01-02 | resumen: L163 |
+| Omoto y otros, 2017 | Visual Input to the Drosophila Central Complex by Developmentally and Functionally Distinct Neuronal Populations. *Current Biology* | [10.1016/j.cub.2017.02.063](https://doi.org/10.1016/j.cub.2017.02.063) | pendiente | resumen: L170 |
 | Owald y otros, 2015 | Activity of Defined Mushroom Body Output Neurons Underlies Learned Olfactory Behavior in Drosophila. *Neuron* | [10.1016/j.neuron.2015.03.025](https://doi.org/10.1016/j.neuron.2015.03.025) | 2027-01-01 | resumen: L137 |
 | Palazzo y otros, 2020 | Identification of FoxP circuits involved in locomotion and object fixation in Drosophila. *Open Biology* | [10.1098/rsob.200295](https://doi.org/10.1098/rsob.200295) | 2027-01-02 | resumen (lo dice su sección, no la cita): L155 |
 | Papadopoulou y otros, 2011 | Normalization for Sparse Encoding of Odors by a Wide-Field Interneuron. *Science* | [10.1126/science.1201835](https://doi.org/10.1126/science.1201835) | 2027-01-02 | resumen: L150 |
