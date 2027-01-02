@@ -8,22 +8,21 @@ import sys
 
 import numpy as np
 
-from . import l35, l68, l98, l129, l132
+from . import l68, l98, l129
 from .l02 import G
 
 G["folder"] = sys.argv[1]
 l68.ready()
 l98.setup("steady")
-G["map"] = G["read"] = {s: [(ix, 1)] for s, ix in l129.steers().items()}
-p = l132.rule("quick", 21)                                       # only for the map under it: the same in every cord
-f, b = G["fly"], p.b
+G["map"] = {s: [(ix, 1)] for s, ix in l129.steers().items()}
+f, b = G["fly"], G["net"][0]                                     # the map itself: no brain is made, so it fits in little memory
+goal = np.unique(np.concatenate([ix for k in G["map"].values() for ix, _ in k]))
 kinds, old = f.type.astype(str), f.cells.hemibrain_type.fillna("").to_numpy(str)
 name = np.where(kinds == "", np.char.add(old, "*"), kinds)       # a cell with no type in this map goes by its older name, starred
 eye, steer = np.zeros(b.n, bool), np.zeros(b.n, bool)
-eye[l35.Eye().cells], steer[p.goal] = True, True
-src, size = np.repeat(np.arange(b.n), np.diff(b.ptr)), np.abs(b.w).astype("f8")
-got = np.zeros(b.n)
-np.add.at(got, b.dst, size)                                      # all that each cell receives
+eye[G["lc"]], steer[goal] = True, True                           # the LC10a cells the camera drives, and the 45 steering cells
+src, size = np.repeat(np.arange(b.n, dtype="i4"), np.diff(b.ptr)), np.abs(b.w)
+got = np.bincount(b.dst, size, b.n)                                      # all that each cell receives
 state = dict(aIPg=np.char.startswith(old, "aIPg"), pC1=np.isin(kinds, ("pC1d", "pC1e")))
 FAMILY = (("the robot's eye (LC10a)", eye), ("the other LC10 cells", np.char.startswith(kinds, "LC10") & ~eye), ("the pursuit roads (AOTU019, AOTU025)", np.isin(kinds, ("AOTU019", "AOTU025"))),
           ("steering cells", steer), ("learning centre's output (MBON)", np.char.startswith(kinds, "MBON")), ("hunger (CL210)", kinds == "CL210"),
