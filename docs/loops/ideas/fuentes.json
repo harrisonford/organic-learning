@@ -195,6 +195,16 @@
   "title": "A Group of Segmental Premotor Interneurons Regulates the Speed of Axial Locomotion in Drosophila Larvae",
   "year": 2014
  },
+ "10.1016/j.cub.2014.10.042": {
+  "authors": [
+   "Fenk",
+   "Poehlmann",
+   "Straw"
+  ],
+  "journal": "Current Biology",
+  "title": "Asymmetric Processing of Visual Motion for Simultaneous Object and Background Responses",
+  "year": 2014
+ },
  "10.1016/j.cub.2015.01.036": {
   "authors": [
    "Huetteroth",
@@ -480,6 +490,15 @@
   "title": "Virtual-Reality Techniques Resolve the Visual Cues Used by Fruit Flies to Evaluate Object Distances",
   "year": 2002
  },
+ "10.1017/s0033583500002523": {
+  "authors": [
+   "Reichardt",
+   "Poggio"
+  ],
+  "journal": "Quarterly Reviews of Biophysics",
+  "title": "Visual control of orientation behaviour in the fly: Part I. A quantitative analysis",
+  "year": 1976
+ },
  "10.1038/36103": {
   "authors": [
    "Turrigiano",
@@ -533,6 +552,28 @@
   "journal": "Nature",
   "title": "NMDA-receptor-mediated, cell-specific integration of new neurons in adult dentate gyrus",
   "year": 2006
+ },
+ "10.1038/nature06292": {
+  "authors": [
+   "Chalasani",
+   "Chronis",
+   "Tsunozaki",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Dissecting a circuit for olfactory behaviour in Caenorhabditis elegans",
+  "year": 2007
+ },
+ "10.1038/nature06927": {
+  "authors": [
+   "Suzuki",
+   "Thiele",
+   "Faumont",
+   "et al."
+  ],
+  "journal": "Nature",
+  "title": "Functional asymmetry in Caenorhabditis elegans taste neurons and its computational role in chemotaxis",
+  "year": 2008
  },
  "10.1038/nature07983": {
   "authors": [
@@ -637,6 +678,17 @@
   "journal": "Nature Neuroscience",
   "title": "Active flight increases the gain of visual motion processing in Drosophila",
   "year": 2010
+ },
+ "10.1038/nn.3386": {
+  "authors": [
+   "Bahl",
+   "Ammer",
+   "Schilling",
+   "et al."
+  ],
+  "journal": "Nature Neuroscience",
+  "title": "Object tracking in motion-blind flies",
+  "year": 2013
  },
  "10.1038/nn.3660": {
   "authors": [
