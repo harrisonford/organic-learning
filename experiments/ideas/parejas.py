@@ -28,7 +28,7 @@ for t in ("MBON32", "MBON35", "MBON27", "MBON11", "MBON26", "DNa02", "DNa03", "C
     i = np.flatnonzero(name == t)
     if len(i):
         i = i[0]
-        print(f"   {t:7} cells {n[i, 0]:.0f}+{n[i, 1]:.0f}: made L {mk[i, 0]:.0f} R {mk[i, 1]:.0f} (x{mk[i, 1] / mk[i, 0]:.2f}), received L {gt[i, 0]:.0f} R {gt[i, 1]:.0f} (x{gt[i, 1] / gt[i, 0]:.2f}); more lopsided than {100 * (lop[big] < lop[i]).mean():.0f}% of the pairs")
+        print(f"   {t:7} cells {n[i, 0]:.0f}+{n[i, 1]:.0f}: made L {mk[i, 0]:.0f} R {mk[i, 1]:.0f} (x{mk[i, 1] / mk[i, 0]:.2f}), received L {gt[i, 0]:.0f} R {gt[i, 1]:.0f} (x{gt[i, 1] / gt[i, 0]:.2f}); number {int((lop[big] > lop[i]).sum()) + 1} from the most lopsided of the pairs (more than {100 * (lop[big] < lop[i]).mean():.2f}%)")
 kc = np.array([t.startswith("KC") for t in name])
 print("Kenyon cells, by type: cells L+R | made right/left | received right/left")
 for i in np.flatnonzero(kc):
