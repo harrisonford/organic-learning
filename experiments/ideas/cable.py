@@ -1,7 +1,7 @@
 """H30, second count: is a second body written on the wire of the first? The plasticity line's saved steering synapses (L151: pull, none, opposite, none;
 L153 `change`: the same with things and prizes; L153 `same`: the same pull four times). No brain is run: only the saved multipliers are read.
 
-    python cable.py LAZO_OUT      python cable.py fake
+    python cable.py LAZO_OUT [sizes]      python cable.py fake
 """
 import sys
 from pathlib import Path
@@ -52,6 +52,21 @@ def report(l151, change, same):
     return out
 
 
+def sizes(out):
+    """after the fact: how much each stage writes (sum of |change| over the steering synapses), and in L153 the path inside the stage (sum over its four blocks)"""
+    f = lambda v: " · ".join(f"{x:.1f}" for x in v)
+    for c in (21, 22, 23):
+        d = stages(np.load(out / "l151" / f"{c}.npz")["steer"])
+        print(f"L151 cord {c} (pull, none, opposite, none): {f(np.abs(d).sum(1))} | moved {LEAST} or more: {(np.abs(d) >= LEAST).sum(1)}")
+    for arm in ("change", "same"):
+        for c in (21, 22, 23):
+            s = np.load(out / "l153" / f"{arm}_{c}.npz")["steer"]                                 # stage x block x synapse
+            birth = np.ones((1, s.shape[2]))
+            d = stages(np.vstack([birth, s[:, -1]]))
+            path = np.abs(stages(np.vstack([birth, s.reshape(-1, s.shape[2])]))).sum(1).reshape(len(s), -1).sum(1)
+            print(f"L153 {arm} cord {c}: net per stage {f(np.abs(d).sum(1))} | moved: {(np.abs(d) >= LEAST).sum(1)} | path inside the stage {f(path)} | from birth at the end {np.abs(s[-1, -1] - 1).sum():.1f}")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "fake":
         r = np.random.default_rng(0)
@@ -65,6 +80,8 @@ if __name__ == "__main__":
         assert np.allclose(got["L153 same", 1, 2][1][:3], (1, 20, -1))
         sys.exit(print("fake: as expected"))
     out = Path(sys.argv[1])
+    if "sizes" in sys.argv:
+        sys.exit(sizes(out))
     l151 = {c: np.load(out / "l151" / f"{c}.npz")["steer"] for c in (21, 22, 23)}
     ends = lambda arm: {c: np.vstack([np.ones((1, 21136)), np.load(out / "l153" / f"{arm}_{c}.npz")["steer"][:, -1]]) for c in (21, 22, 23)}
     report(l151, ends("change"), ends("same"))
