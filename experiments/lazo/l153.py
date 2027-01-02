@@ -28,7 +28,8 @@ from .look_flight import evened
 
 G, OUT = l02.G, Path("out/lazo/l153")
 TRIED = (0, 1, -1)                                               # the pulls of the looks, in units of the cord's first pull
-ARMS = dict(change=((1, 0, -1, 0), False), outside=((1, 0, -1, 0), True), short=((1,), True), same=((1, 1, 1, 1), False))      # the pull of each stage; is the rule kept out of the synapses between steering cells
+ARMS = dict(change=((1, 0, -1, 0), False), outside=((1, 0, -1, 0), True), short=((1,), True), same=((1, 1, 1, 1), False),
+            back=((1, -1, 1), False), new=((0, -1, 1), False))                                                       # L156: back to a body it knew, and the same last two stages without having known it      # the pull of each stage; is the rule kept out of the synapses between steering cells
 
 
 def looks(b, rider, goal, thing, pull):
