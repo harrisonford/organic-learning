@@ -10,7 +10,7 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 - Los datos por corrida quedan en el clon de la línea, en `out/lazo/<programa>/` (no se publican). Los ensayos cortos escriben en `out/tmp/` y se borran al revisarlos: su resultado es la línea que la página cita.
 - Lo que se pidió y no llegó a empezar (una orden detenida mientras esperaba memoria, o que no partió porque su commit no estaba) no está en el registro del sistema y no aparece aquí.
 
-298 corridas desde el 30-12-2026.
+304 corridas desde el 30-12-2026.
 
 | Intento | Empezó | Duró | Memoria | Cómo terminó | Orden | Commit antes | Página |
 |---|---|---|---|---|---|---|---|
@@ -311,4 +311,10 @@ Cada corrida de esta línea que guarda el registro del sistema de la máquina, c
 | vuelta359 | 02-01 13:15 | 14min 43.945s | 598.5M | terminó | `python -m experiments.lazo.l169 CARPETA tutu 23` | a24ea1a4 | [L169](L169.md) |
 | vuelta363 | 02-01 13:30 | 53.356s | 680.5M | terminó | `python -m experiments.lazo.look_ownbrake CARPETA` | 872049a2 | [L170](L170.md) |
 | vuelta357 | 02-01 13:31 | 10min 37.504s | 821M | terminó | `python -m experiments.lazo.l165 CARPETA` | 872049a2 | [L165](L165.md) |
-| vuelta364 | 02-01 13:41 | — | — | corriendo | `python -m experiments.lazo.l170 CARPETA brake 21,22` | a2eda0ac | [L170](L170.md) |
+| vuelta364 | 02-01 13:41 | 15min 44.184s | 816.5M | terminó | `python -m experiments.lazo.l170 CARPETA brake 21,22` | a2eda0ac | [L170](L170.md) |
+| vuelta365 | 02-01 13:57 | 5min 13.832s | 864.5M | terminó | `python -m experiments.lazo.l170 CARPETA late` | 266d99c0 | [L170](L170.md) |
+| vuelta366 | 02-01 14:02 | 15min 10.670s | 832.1M | terminó | `python -m experiments.lazo.l170 CARPETA brake,whole 23` | cad13ddb | [L170](L170.md) |
+| vuelta367 | 02-01 14:17 | 15min 51.011s | 806.6M | terminó | `python -m experiments.lazo.l170 CARPETA whole 21,22` | 5e71eefc | [L170](L170.md) |
+| vuelta372 | 02-01 14:33 | 2min 58.120s | 879.7M | terminó | `python -m experiments.lazo.look_loud CARPETA` | 4cc2b5f8 | [L170](L170.md) |
+| vuelta371 | 02-01 14:36 | 36.994s | 950M | interrumpida: pasó su tope de memoria | `python -m experiments.lazo.look_otherbody CARPETA` | c3a48a72 | [L172](L172.md) |
+| vuelta368 | 02-01 14:37 | — | — | corriendo | `python -m experiments.lazo.l171 CARPETA trial 21,22` | c3a48a72 | [L171](L171.md) |
