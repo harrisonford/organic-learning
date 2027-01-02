@@ -11,7 +11,7 @@ Sources, the arms:
 The measure: what was learned about thing A at one place is the cells that fired. At the next place (20 deg away), how many of them fire for A again (carried), and how many
 for another thing B (confused)? carried - confused says whether the code is of what, and not only of where.
 Needs the plasticity line's code for the map and the lines of sight: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.
-    hongo.py          the count          hongo.py fake
+    hongo.py          the count          hongo.py why      after the fact: what each pooled type follows, the thing or the place          hongo.py fake
 """
 import sys
 import time
@@ -146,5 +146,24 @@ if __name__ == "__main__":
     print(f"the left optic lobe: {len(sub)} cells, {W.nnz} pairs in contact; {len(lam)} lamina cells with a line of sight; {len(out)} cells of {len(np.unique(types[out]))} types leave it | {time.time() - t0:.0f} s", flush=True)
     X = looks(where[lam], up[lam])
     print("lamina cells inside each thing, by place: " + " | ".join(f"{t} " + " ".join(f"{int(X[:, k * len(PLACES) + p].sum())}" for p in range(len(PLACES))) for k, t in enumerate(THINGS)))
+    if sys.argv[1:2] == ["why"]:             # after the fact, no prediction: of what each type says when its cells are pooled, how much goes with the thing and how much with the place?
+        r, names = run(W, *born(W), lam, X)[out], np.unique(types[out])
+        size = np.array([(types[out] == t).sum() for t in names])
+        for least in (1, 20):
+            keep = names[size >= least]
+            P = pool(r, types[out])[size >= least]
+            P = P[P.max(1) > 0]
+            Q = (P / P.mean(1, keepdims=True)).reshape(len(P), len(THINGS), len(PLACES))
+            total = ((Q - 1) ** 2).sum((1, 2))
+            thing, place = len(PLACES) * ((Q.mean(2) - 1) ** 2).sum(1) / total, len(THINGS) * ((Q.mean(1) - 1) ** 2).sum(1) / total
+            print(f"types of {least} cells or more: {len(keep)}, {len(P)} that answer | of what a type's pool changes over the 18 looks, the share that goes with the thing: quartiles "
+                  f"{' · '.join(f'{x:.2f}' for x in np.percentile(thing, (25, 50, 75)))}; with the place: {' · '.join(f'{x:.2f}' for x in np.percentile(place, (25, 50, 75)))}; "
+                  f"how much the pool changes at all (sd over mean), quartiles {' · '.join(f'{x:.2f}' for x in np.percentile(np.sqrt(total / 18), (25, 50, 75)))}")
+            arm(f"types >= {least}", P)
+            arm("  not scaled", P, False)
+        lit = X.sum(0).reshape(len(THINGS), len(PLACES))
+        print(f"lamina cells lit: sd over mean across the 18 looks {lit.std() / lit.mean():.2f}; the share of that which goes with the thing {len(PLACES) * ((lit.mean(1) - lit.mean()) ** 2).sum() / ((lit - lit.mean()) ** 2).sum():.2f}, with the place "
+              f"{len(THINGS) * ((lit.mean(0) - lit.mean()) ** 2).sum() / ((lit - lit.mean()) ** 2).sum():.2f}")
+        sys.exit(print(f"{time.time() - t0:.0f} s"))
     score(count(W, lam, where[lam], up[lam], out, types[out], rng))
     print(f"{time.time() - t0:.0f} s")
