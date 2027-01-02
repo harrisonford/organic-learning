@@ -3,7 +3,7 @@ Every cell fires by itself at LEVEL Hz (the engine's `own`: the same rate for al
 A patch of the eye (8 LC10a cells of one side, drawn by lot, 60 Hz), with and without hunger (CL210 at 100 Hz). Read through the Fable line's cords (+ = turn left):
 what serves = half the change in the turn asked when the patch goes from the left to the right; the hand = what is asked wherever the patch is (their mean).
 With a background the whole brain is awake and a firing costs 10 to 30 times more: `ms` shortens the reading. The small arrays are kept in `save=` so the report can be printed again (`load=`).
-Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   ruido.py CORD.npz [CORD.npz ...] [draws] [levels=0,0.5,2] [ms=1000] [save=FILE.npz | load=FILE.npz]"""
+Needs the plasticity line's code: run it from that checkout with PYTHONPATH=. and a memory cap of 1 GB.   ruido.py CORD.npz [CORD.npz ...] [draws] [levels=0,0.5,2] [ms=1000] [hunger=100] [save=FILE.npz | load=FILE.npz]"""
 import sys
 
 import numpy as np
@@ -12,6 +12,7 @@ arg = lambda key, default: next((a[len(key) + 1:] for a in sys.argv[1:] if a.sta
 CORDS = [a for a in sys.argv[1:] if a.endswith(".npz") and "=" not in a]
 N, MS = next((int(a) for a in sys.argv[1:] if a.isdigit()), 3), float(arg("ms", "1000"))
 LEVELS = [float(x) for x in arg("levels", "0,0.5,2").split(",")]
+HUNGER = float(arg("hunger", "100"))                                                                     # Hz of the hunger cells
 NAMED = ("DNge007", "DNge006", "DNge026", "DNg75", "DNg13", "DNa02")
 ARMS = 6                                                                                                 # nothing, hunger, patch L, patch R, patch L + hunger, patch R + hunger
 
@@ -32,7 +33,7 @@ def measure():
 
     def drive(c, hz, hungry, own):
         cells = np.r_[np.asarray(c, int), hunger if hungry else []].astype(int)
-        rate = np.r_[np.full(len(c), hz), np.full(len(hunger) if hungry else 0, 100.)]
+        rate = np.r_[np.full(len(c), hz), np.full(len(hunger) if hungry else 0, HUNGER)]
         return cells, rate, (), (), None, own
 
     t, side_hz, named = np.zeros((N, len(LEVELS), ARMS, len(pull))), np.zeros((N, len(LEVELS), ARMS, 2)), np.zeros((N, len(LEVELS), 2, len(NAMED), 2))
